@@ -40,6 +40,8 @@ mod clipboard;
 mod colour;
 mod colour_blob;
 mod colour_drag;
+#[cfg(test)]
+mod colour_fill_tests;
 mod colour_models;
 mod colour_press;
 mod crop;
@@ -67,6 +69,8 @@ mod history;
 mod hooks;
 mod host;
 mod hues;
+#[cfg(test)]
+mod idle_tests;
 #[cfg(test)]
 mod import_tests;
 mod interface_size;
@@ -130,6 +134,8 @@ mod quick_menu;
 mod quickshape;
 #[cfg(test)]
 mod quickshape_tests;
+#[cfg(test)]
+mod quickshape_undo_tests;
 mod recolor;
 mod reference_view;
 mod reference_window;
@@ -309,10 +315,10 @@ pub use project::{
 pub use project::{PackageTimeLapse, artwork_plays, artwork_preview_png, package_time_lapse, preview_side};
 pub use project::{PagesOutcome, PsdOutcome, import_pages, import_psd};
 pub use quick_menu::{
-    QuickAction, QuickMenuSet, pen_button_actions, pen_button_actions_saved, pen_button_choices,
-    pen_button_plugin_actions, pen_buttons_saved, quick_action_adjusts, quick_action_label, quick_actions_listed,
-    quick_adjustments_listed, quick_menu_active_after, quick_menu_added, quick_menu_renamed, quick_menu_saved,
-    quick_menu_slots, quick_menus, quick_menus_saved,
+    QUICK_BUTTON, QUICK_HOLD_MS, QUICK_SLOTS, QuickAction, QuickMenuSet, pen_button_actions, pen_button_actions_saved,
+    pen_button_choices, pen_button_plugin_actions, pen_buttons_saved, quick_action_adjusts, quick_action_label,
+    quick_actions_listed, quick_adjustments_listed, quick_menu_active_after, quick_menu_added, quick_menu_aim,
+    quick_menu_hold_ms, quick_menu_renamed, quick_menu_saved, quick_menu_slots, quick_menus, quick_menus_saved,
 };
 pub use quickshape::{QuickShapeAnchor, QuickShapeInfo, QuickShapeKind};
 pub use reference_view::{
@@ -787,6 +793,9 @@ pub(crate) struct State {
     /// A frame wanted at this time, not before: the selection's bands drift slowly, so a frame
     /// shows them moved only every so often (a pixel at a time).
     pub(crate) frame_due: Option<std::time::Instant>,
+    /// When to look at the history being packed off the GPU next, while it is (see
+    /// [`State::look_at_packing`]): no frame is drawn for it.
+    pub(crate) pack_look: Option<std::time::Instant>,
     /// The least time between the beginnings of two frames: a little under the screen's refresh
     /// period, once the app has said what that is (see [`CanvasSession::set_refresh_rate`]).
     #[cfg_attr(not(any(target_os = "android", target_os = "ios")), allow(dead_code))]
@@ -853,6 +862,9 @@ pub(crate) struct State {
     pub(crate) brushes_changed: bool,
     /// The pad shows only its sample scribble: a stroke of one's own takes it away.
     pub(crate) pad_sample: bool,
+    /// A pen or finger is on the pad, its stroke open: the pad isn't drawn again with a changed
+    /// brush until it lifts (see [`CanvasSession::sync_pad`]).
+    pub(crate) pad_touching: bool,
     /// The pad drawn as a sphere, the flat pad's strokes set aside meanwhile.
     pub(crate) sphere: Option<crate::studio::SpherePad>,
     pub(crate) frame_interval_ms: f32,
@@ -1249,15 +1261,19 @@ impl State {
         }
     }
 
-    /// What brush sizes are multiplied by: 1 relative to the canvas; relative to the screen, the
-    /// canvas fitted to the window over the zoom now, so a brush looks the same size at any zoom.
+    /// What brush sizes are multiplied by: 1 relative to the canvas (the default); relative to the
+    /// screen, the canvas pixels a point of the screen covers at the zoom now, so that the size
+    /// slider's sizes are points on the screen, the same at any zoom (and the canvas's own where a
+    /// canvas pixel is a point: twice the actual size's zoom on a screen of two pixels a point).
+    /// Never on the brush studio's pad, which is the canvas's own size. (The brush engine holds
+    /// the size it scales to what the brush's spacing allows: see `StrokeBuilder::scaled`.)
     fn brush_scale(&self) -> f32 {
-        if !self.brush_on_screen {
+        if !self.brush_on_screen || self.pad_strokes.is_some() {
             return 1.0;
         }
-        let fit = View::fit((self.doc.width(), self.doc.height()), self.window_size).zoom();
-        let zoom = self.view.map_or(fit, |v| v.zoom());
-        if zoom > 0.0 && fit.is_finite() { (fit / zoom).clamp(0.01, 100.0) } else { 1.0 }
+        let Some(zoom) = self.view.map(|v| v.zoom()) else { return 1.0 };
+        let per_point = self.display_scale / zoom;
+        if per_point.is_finite() && per_point > 0.0 { per_point.clamp(1e-3, 1e3) } else { 1.0 }
     }
 
     fn brush(&self, tool: ToolKind) -> &Brush {
@@ -2654,6 +2670,7 @@ impl CanvasSession {
             x_ray: false,
             needs_frame: false,
             frame_due: None,
+            pack_look: None,
             frame_spacing: None,
             holding_frames: false,
             frame_held: false,
@@ -2681,6 +2698,7 @@ impl CanvasSession {
             engine_studio: None,
             brushes_changed: false,
             pad_sample: false,
+            pad_touching: false,
             sphere: None,
             frame_interval_ms: 0.0,
             error: None,
@@ -2897,9 +2915,51 @@ impl CanvasSession {
 
     /// A stroke starts: `samples` are its first input.
     pub fn stroke_begin(&self, pointer: PointerKind, samples: Vec<PenSample>) {
-        // the brush's pictures still to be drawn (it was chosen just now) drawn before the canvas is
-        // held, so that the frames go on meanwhile
-        // (and its big pictures let go of memory read again, as the stroke would under the canvas)
+        self.brush_pictures_ahead(pointer);
+        let mut guard = self.shared.lock();
+        self.stroke_begin_held(&mut guard, pointer, samples);
+    }
+
+    /// More input for the stroke (including the samples batched in between). While something holds
+    /// the canvas (a frame laying a stroke's paint, which on a slow GPU takes a while) the samples
+    /// wait in a queue of their own, taken all together by the next frame or the next input: the
+    /// pen is never held up by the GPU's work, nor does each event's work pile up behind it.
+    pub fn stroke_add(&self, samples: Vec<PenSample>) {
+        let Some(mut guard) = self.shared.try_lock() else {
+            self.shared.queue_input(samples, false);
+            return;
+        };
+        let st = &mut *guard;
+        let samples = self.shared.with_queued(samples);
+        self.shared.add_samples(st, samples);
+    }
+
+    /// Where the input is predicted to go next: drawn ahead of the stroke until the next input,
+    /// never kept. Waiting for the canvas, only the newest is kept (see
+    /// [`CanvasSession::stroke_add`]).
+    pub fn stroke_predict(&self, samples: Vec<PenSample>) {
+        // (the touches' own input kept for the canvas comes first: a prediction now would run
+        // ahead of where the stroke has got to, and the next comes after it)
+        if self.shared.touch_input_kept() {
+            return;
+        }
+        let samples = self.pen_predicted(samples);
+        let Some(mut guard) = self.shared.try_lock() else {
+            self.shared.queue_input(samples, true);
+            return;
+        };
+        let st = &mut *guard;
+        self.shared.take_queued_input(st);
+        self.shared.predict_samples(st, samples);
+    }
+}
+
+impl CanvasSession {
+    /// The pictures of the brush a stroke by `pointer` would draw with that are still to be drawn
+    /// (it was chosen just now), drawn before the canvas is held, so that the frames go on
+    /// meanwhile (and its big pictures let go of memory read again, as the stroke would under the
+    /// canvas).
+    pub(crate) fn brush_pictures_ahead(&self, pointer: PointerKind) {
         let (pictures, bigs) = {
             let st = self.shared.lock();
             let tool = if pointer == PointerKind::StylusEraser { ToolKind::Erase } else { st.tool };
@@ -2908,8 +2968,10 @@ impl CanvasSession {
         };
         crate::big_pictures::read_ahead(&bigs);
         crate::brushes::draw_these(&pictures);
-        let mut guard = self.shared.lock();
-        let st = &mut *guard;
+    }
+
+    /// A stroke starts, as [`CanvasSession::stroke_begin`] starts it, the canvas held.
+    pub(crate) fn stroke_begin_held(&self, st: &mut State, pointer: PointerKind, samples: Vec<PenSample>) {
         self.shared.forget_painted_turn();
         // (input left waiting by a stroke that has gone is for no stroke now)
         self.shared.drop_queued_input();
@@ -2936,6 +2998,7 @@ impl CanvasSession {
         }
         if let Some(kept) = st.pad_strokes.as_mut() {
             kept.push((pointer, samples.clone()));
+            st.pad_touching = true;
             // nobody undoes on the pad: its canvas keeps its newest step alone (its strokes drawn
             // again at each change of the brush were a step each, a hundred deep, their pixels on
             // the GPU)
@@ -3145,37 +3208,77 @@ impl CanvasSession {
         self.shared.frame(st);
     }
 
-    /// More input for the stroke (including the samples batched in between). While something holds
-    /// the canvas (a frame laying a stroke's paint, which on a slow GPU takes a while) the samples
-    /// wait in a queue of their own, taken all together by the next frame or the next input: the
-    /// pen is never held up by the GPU's work, nor does each event's work pile up behind it.
-    pub fn stroke_add(&self, samples: Vec<PenSample>) {
-        let Some(mut guard) = self.shared.try_lock() else {
-            self.shared.queue_input(samples, false);
-            return;
-        };
-        let st = &mut *guard;
-        let samples = self.shared.with_queued(samples);
-        self.shared.add_samples(st, samples);
-    }
-
-    /// Where the input is predicted to go next: drawn ahead of the stroke until the next input,
-    /// never kept. Waiting for the canvas, only the newest is kept (see
-    /// [`CanvasSession::stroke_add`]).
-    pub fn stroke_predict(&self, samples: Vec<PenSample>) {
-        // (the touches' own input kept for the canvas comes first: a prediction now would run
-        // ahead of where the stroke has got to, and the next comes after it)
-        if self.shared.touch_input_kept() {
-            return;
-        }
-        let samples = self.pen_predicted(samples);
-        let Some(mut guard) = self.shared.try_lock() else {
-            self.shared.queue_input(samples, true);
-            return;
-        };
-        let st = &mut *guard;
+    /// The stroke ends, as [`CanvasSession::stroke_end`] ends it, the canvas held: whether plugins
+    /// are to be told it was kept (once the canvas is let go).
+    pub(crate) fn stroke_end_held(&self, st: &mut State, samples: Vec<PenSample>) -> bool {
+        self.shared.forget_painted_turn();
+        st.pad_touching = false;
+        // (the input waiting for the canvas came before)
         self.shared.take_queued_input(st);
-        self.shared.predict_samples(st, samples);
+        let mut samples = samples;
+        st.press(None, &mut samples);
+        st.airbrush = None;
+        if st.plugin_touch(plugin_artwork::Phase::Up, &samples) {
+            self.shared.frame(st);
+            return false;
+        }
+        if st.plugin_stepping > 0 {
+            return false;
+        }
+        // a paint stroke's colour goes into the history (painting an adjustment on uses none)
+        if st.tool == ToolKind::Paint
+            && !st.adjusting
+            && let Some(history) = &st.colour_history
+        {
+            history.painted(history::hex(st.color));
+        }
+        if st.scene_shown() {
+            st.scene_stroke_add(&samples, true);
+            self.shared.frame(st);
+            return false;
+        }
+        st.keep_pad_input(&samples);
+        let canvas_samples = st.assisted(st.to_canvas(&samples));
+        // a snapped shape stays open to be edited, until the next thing done keeps it
+        if st.shape.is_some() {
+            if let Some(to) = canvas_samples.iter().rev().find(|s| s.is_finite()).map(|s| s.pos) {
+                st.follow_shape(to);
+            }
+            st.let_go_shape();
+            self.shared.frame(st);
+            return false;
+        }
+        // (painted into an open adjustment, it tells no plugin: what one did would end it)
+        let tells = !st.adjusting;
+        st.tell_under();
+        st.engine_asking = plugin_brushes::Asking::default();
+        st.read_finer(&samples);
+        st.ahead = false;
+        st.ahead_of.clear();
+        // a stroke filling what it encloses fills it
+        if !st.end_fill(&canvas_samples) {
+            let (Some(mut builder), Some(canvas)) = (st.stroke.take().map(|b| *b), st.canvas.as_mut()) else {
+                return false;
+            };
+            let mut second = st.second.take().map(|b| *b);
+            lift_samples(canvas, &mut builder, second.as_mut(), &canvas_samples, &st.doc.stroke_guide());
+            match st.recording.take() {
+                // on a plugin's layer, handed to the plugin
+                Some(mut recording) => {
+                    recording.lift(&canvas_samples);
+                    st.end_recorded(recording, builder, second);
+                }
+                None => close_stroke(canvas, builder, second, &st.doc.stroke_guide()),
+            }
+        }
+        st.redraw_painted_on();
+        st.bake_painted_on();
+        st.remember_last_stroke();
+        // plugins told it was kept, before the next touch is taken: whether any listens is asked
+        // now, as taking the canvas again after would wait on the frame laying the stroke
+        let told = tells && st.hooks.as_ref().is_some_and(|h| h.listens(plugin_run::Hook::StrokeKept));
+        self.shared.frame(st);
+        told
     }
 }
 
@@ -3281,71 +3384,7 @@ impl CanvasSession {
     /// The stroke ends (the pen or finger lifted) after `samples`.
     pub fn stroke_end(&self, samples: Vec<PenSample>) {
         let mut guard = self.shared.lock();
-        let st = &mut *guard;
-        self.shared.forget_painted_turn();
-        // (the input waiting for the canvas came before)
-        self.shared.take_queued_input(st);
-        let mut samples = samples;
-        st.press(None, &mut samples);
-        st.airbrush = None;
-        if st.plugin_touch(plugin_artwork::Phase::Up, &samples) {
-            self.shared.frame(st);
-            return;
-        }
-        if st.plugin_stepping > 0 {
-            return;
-        }
-        // a paint stroke's colour goes into the history (painting an adjustment on uses none)
-        if st.tool == ToolKind::Paint
-            && !st.adjusting
-            && let Some(history) = &st.colour_history
-        {
-            history.painted(history::hex(st.color));
-        }
-        if st.scene_shown() {
-            st.scene_stroke_add(&samples, true);
-            self.shared.frame(st);
-            return;
-        }
-        st.keep_pad_input(&samples);
-        let canvas_samples = st.assisted(st.to_canvas(&samples));
-        // a snapped shape stays open to be edited, until the next thing done keeps it
-        if st.shape.is_some() {
-            if let Some(to) = canvas_samples.iter().rev().find(|s| s.is_finite()).map(|s| s.pos) {
-                st.follow_shape(to);
-            }
-            st.let_go_shape();
-            self.shared.frame(st);
-            return;
-        }
-        // (painted into an open adjustment, it tells no plugin: what one did would end it)
-        let tells = !st.adjusting;
-        st.tell_under();
-        st.engine_asking = plugin_brushes::Asking::default();
-        st.read_finer(&samples);
-        st.ahead = false;
-        st.ahead_of.clear();
-        // a stroke filling what it encloses fills it
-        if !st.end_fill(&canvas_samples) {
-            let (Some(mut builder), Some(canvas)) = (st.stroke.take().map(|b| *b), st.canvas.as_mut()) else { return };
-            let mut second = st.second.take().map(|b| *b);
-            lift_samples(canvas, &mut builder, second.as_mut(), &canvas_samples, &st.doc.stroke_guide());
-            match st.recording.take() {
-                // on a plugin's layer, handed to the plugin
-                Some(mut recording) => {
-                    recording.lift(&canvas_samples);
-                    st.end_recorded(recording, builder, second);
-                }
-                None => close_stroke(canvas, builder, second, &st.doc.stroke_guide()),
-            }
-        }
-        st.redraw_painted_on();
-        st.bake_painted_on();
-        st.remember_last_stroke();
-        // plugins told it was kept, before the next touch is taken: whether any listens is asked
-        // now, as taking the canvas again after would wait on the frame laying the stroke
-        let told = tells && st.hooks.as_ref().is_some_and(|h| h.listens(plugin_run::Hook::StrokeKept));
-        self.shared.frame(st);
+        let told = self.stroke_end_held(&mut guard, samples);
         drop(guard);
         if told {
             self.tell_plugins(plugin_run::Hook::StrokeKept);
@@ -3359,6 +3398,7 @@ impl CanvasSession {
         self.shared.forget_painted_turn();
         self.shared.drop_queued_input();
         st.airbrush = None;
+        st.pad_touching = false;
         if st.plugin_touch(plugin_artwork::Phase::Off, &[]) {
             self.shared.frame(st);
             return;

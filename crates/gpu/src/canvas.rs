@@ -190,6 +190,26 @@ const DRY_LEAST: u64 = 16 << 20;
 const TIP_WORK_FIRST: u64 = 16 << 20;
 const TIP_WORK_LEAST: u64 = 1 << 20;
 const TIP_WORK_MOST: u64 = 4 << 30;
+
+/// The most work the tips are given a render on OpenGL (ES) (see [`tip_work_most`]): enough for a
+/// tip laid in place beside the stamps its stroke lays (a small wet dual brush's needs some 30 MB of
+/// it; held to what the tips get at first, they were left out of 37,317 renders of 37,322).
+const TIP_WORK_GL_MOST: u64 = 128 << 20;
+
+/// The most work the tips are given a render on a device (see [`TIP_WORK_FIRST`]): no more than
+/// [`TIP_WORK_MOST`], than what a storage binding of its GPU holds (`binding`, bytes, taken as so
+/// much work), nor than a quarter of the memory its canvases are given (`budget`, bytes; none: no
+/// most); and on OpenGL (ES) (`gl`) no more than [`TIP_WORK_GL_MOST`]. There a render's end can be
+/// told done before the GPU is through it, so the tips grew a sixteenth a frame on a GPU that fell
+/// further behind with each, up to 4 GiB of work (a Mali-G57 tablet's app grew to nearly 10 GB as
+/// one long line of a small dual brush was drawn; unproven as the cause). Never under
+/// [`TIP_WORK_LEAST`].
+fn tip_work_most(gl: bool, binding: u64, budget: u64) -> u64 {
+    let budget = if budget == 0 { u64::MAX } else { budget / 4 };
+    let most = TIP_WORK_MOST.min(binding).min(budget);
+    let most = if gl { most.min(TIP_WORK_GL_MOST) } else { most };
+    most.max(TIP_WORK_LEAST)
+}
 /// What laying again the stamps waiting for the rest of their display frame is taken to cost a tip
 /// laid in place, against what the stroke's own stamps laid in place this render take: a tip laid in
 /// place is laid only where the work it is given covers that.
@@ -3791,6 +3811,10 @@ pub struct Canvas {
     /// [`RELAY_AT_ONCE`]), and whether one is being laid over several (the picture held meanwhile).
     relay_at_once: std::time::Duration,
     relaying: bool,
+    /// The open stroke was last drawn again from scratch in place of a stroke that no longer stands
+    /// (see [`Canvas::replace_drawn_with_shape`]): laid over several renders, it shows as far as it
+    /// is laid, the picture as it was not held for it.
+    drawn_replaced: bool,
     /// How long a render that shows the canvas records a stroke's stamps (see [`RECORD_MOST`]).
     record_most: std::time::Duration,
     /// The last render that laid a stroke laid again, as sent (its submission, when it was sent, and
@@ -3829,6 +3853,10 @@ pub struct Canvas {
     filter_run: Option<plugin_filter::FilterRun>,
     /// How many times the composite has been redrawn.
     composites: u64,
+    /// How many times a layer shown was left out of the composite, having no texture (see
+    /// [`Canvas::layers_left_out`]), and how many of those the log has been told of.
+    left_out: AtomicU64,
+    left_out_told: AtomicU64,
     /// The part of the composite last redrawn.
     last_composited: IRect,
     active: Option<ActiveStroke>,
@@ -4302,6 +4330,7 @@ impl Canvas {
             joins_synthesis: true,
             relay_at_once: RELAY_AT_ONCE,
             relaying: false,
+            drawn_replaced: false,
             record_most: RECORD_MOST,
             relay_sent: None,
             relay_budget: u64::MAX,
@@ -4324,6 +4353,8 @@ impl Canvas {
             region_laid: 0,
             filter_run: None,
             composites: 0,
+            left_out: AtomicU64::new(0),
+            left_out_told: AtomicU64::new(0),
             last_composited: IRect::EMPTY,
             active: None,
             smudge: None,
@@ -4960,6 +4991,30 @@ impl Canvas {
         self.composites
     }
 
+    /// How many times a layer shown was left out of a composite because it had no texture (kept off
+    /// the GPU and not brought back for it): the picture showed without it. None ever should be.
+    pub fn layers_left_out(&self) -> u64 {
+        self.left_out.load(Ordering::Relaxed)
+    }
+
+    /// Layer `id`, shown, had no texture as it was composited, and was left out (#476): counted,
+    /// and the first few times said in the log, with what the canvas held then.
+    fn left_out(&self, id: LayerId) {
+        self.left_out.fetch_add(1, Ordering::Relaxed);
+        if self.left_out_told.fetch_add(1, Ordering::Relaxed) < LEFT_OUT_TOLD {
+            log::warn!(
+                "layer {id:?} shown but not on the GPU as the picture was composited, left out: parked {}, {} \
+                 layers on the GPU of {} that fit, caches {}, being remade {}, transforming {}",
+                self.parked.contains_key(&id),
+                self.layers.len(),
+                self.most_resident(),
+                self.caches.is_some(),
+                self.remake.is_some(),
+                self.transforming.is_some(),
+            );
+        }
+    }
+
     /// The part of the composite redrawn last time it was (see [`Canvas::composites`]).
     pub fn last_composited(&self) -> IRect {
         self.last_composited
@@ -4973,6 +5028,7 @@ impl Canvas {
     /// Starts a stroke on `layer` (finishing one still open).
     pub fn begin_stroke(&mut self, layer: LayerId, style: StrokeStyle) {
         self.end_stroke();
+        self.drawn_replaced = false;
         self.may_lay_again = true;
         self.second_may_lay_again = true;
         // (another brush may take more or less: its tips find how much the GPU keeps up with anew)
@@ -5185,9 +5241,21 @@ impl Canvas {
         self.laid_count = stamps.len();
     }
 
+    /// Replaces the open stroke, the stroke as drawn, with the stroke of the QuickShape it snapped to
+    /// (`stamps`, and a dual brush's second's), as [`Canvas::replace_shape_stamps`] does; laid over
+    /// several renders (a heavy brush's on a slow GPU), it shows as far as it is laid, the stroke as
+    /// drawn gone at once. The picture held as it was until all of it was laid showed the stroke as
+    /// drawn beside the shape meanwhile, for seconds on a tablet. Moved about after, the shape's
+    /// stroke holds the picture as before: it shows the shape as it was until the new one is laid.
+    pub fn replace_drawn_with_shape(&mut self, stamps: &[Stamp], second: Option<&[Stamp]>) {
+        self.replace_shape_stamps(stamps, second);
+        self.drawn_replaced = !self.measuring;
+    }
+
     /// Replaces the painted outline of a QuickShape. When both tips start over, any queued
     /// tail of the previous outline would be drawn just to be cleared again.
     pub fn replace_shape_stamps(&mut self, stamps: &[Stamp], second: Option<&[Stamp]>) {
+        self.drawn_replaced = false;
         if let Some(second) = second {
             if let Some(active) = self.active.as_mut().filter(|a| a.second.is_some() && !a.pencil)
                 && laid_before(self.laid.as_deref(), stamps, false).is_none()
@@ -6117,14 +6185,23 @@ impl Canvas {
 
     /// Work left for the renders after (`rest`, `relaying` an ended stroke laid again): the picture
     /// held as it was meanwhile where a stroke is being laid again (its end, the rest of it from
-    /// scratch or from where it went back to, of which some is laid), else the stroke shown as far
-    /// as it is laid.
+    /// scratch or from where it went back to, of which some is laid), unless what it was no longer
+    /// stands (see [`Canvas::shows_as_laid`]); else the stroke shown as far as it is laid.
     fn hold_or_catch_up(&mut self, rest: &[Op], relaying: bool) {
-        if holds_picture(rest, relaying) {
+        if holds_picture(rest, relaying) && !self.shows_as_laid(rest) {
             self.relaying = true;
         } else {
             self.catching_up = true;
         }
+    }
+
+    /// Whether the open stroke, drawn again in place of one that no longer stands (see
+    /// [`Canvas::replace_drawn_with_shape`]), shows as far as it is laid with `rest` left to lay:
+    /// once each of its parts has begun again from scratch (until then, the stroke as it was would
+    /// show where it was put back only in part).
+    fn shows_as_laid(&self, rest: &[Op]) -> bool {
+        self.drawn_replaced
+            && !rest.iter().any(|op| matches!(op, Op::Stamps { clear: true, pencil: false, tip: false, .. }))
     }
 
     /// Whether the stamps laid in a stroke's textures are laid only as fast as the GPU gets through
@@ -6933,7 +7010,29 @@ impl Canvas {
     /// Whether the canvas has work that more renders do (caches being remade, layers being
     /// parked, the history's pixels being packed): it wants another render soon.
     pub fn wants_render(&self) -> bool {
-        self.busy() || self.parking_left || self.packing.is_some() || self.relaying || self.catching_up
+        self.wants_frame() || self.packing()
+    }
+
+    /// Whether the canvas has work that the renders of the frames do, a part each (caches being
+    /// remade, layers being parked, a stroke laid again or catching up): it wants another frame.
+    /// The history's packing (see [`Canvas::packing`]) isn't such work: its thread does it, and a
+    /// frame drawn while it works shows nothing new.
+    pub fn wants_frame(&self) -> bool {
+        self.busy() || self.parking_left || self.relaying || self.catching_up
+    }
+
+    /// Whether a lot of the history's older pixels is being packed off the GPU on a thread of its
+    /// own (see [`Canvas::pack_history`]): [`Canvas::pack_more`] takes it in once it is done.
+    pub fn packing(&self) -> bool {
+        self.packing.is_some()
+    }
+
+    /// Takes in the lot of the history packed since the last look, if its thread is done with it,
+    /// and starts the next as a render would, recording and drawing nothing: true while a lot is
+    /// still being packed. (A render does the same; the frames needn't be drawn for it.)
+    pub fn pack_more(&mut self, gpu: &Gpu) -> bool {
+        self.pack_history(gpu);
+        self.packing()
     }
 
     /// How the last remake of the caches went (none made yet).
@@ -8336,6 +8435,10 @@ impl Canvas {
                 // (its stroke cleared as it goes into its layer, its second as the next begins)
                 self.end_carried();
                 self.second_marks = None;
+                // what its tips were kept under goes with it (made again by the next stroke's)
+                self.tip_backup = None;
+                self.second_tip_backup = None;
+                self.let_go_of_tip_built_up();
             }
             match op {
                 Op::Stamps { instances, wet, picks, times, style, layer, clear, second: false, tip, again, .. }
@@ -9443,7 +9546,7 @@ impl Canvas {
         // for the renders after as the work it holds back does: the picture held as it was while a
         // stroke is laid again (see `hold_or_catch_up`)
         if deferred && target_shown && !self.relaying && !self.catching_up {
-            if holds_picture(&self.ops, relay_until.is_some()) {
+            if holds_picture(&self.ops, relay_until.is_some()) && !self.shows_as_laid(&self.ops) {
                 self.relaying = true;
             } else {
                 self.catching_up = true;
@@ -12738,7 +12841,11 @@ impl Canvas {
         let ClipGroup { base, look, clipped, looks } = group;
         // a hidden base hides what is clipped to it
         let opacity = base.opacity.clamp(0.0, 1.0) * look.opacity;
-        if !base.visible || opacity <= 0.0 || !self.layers.contains_key(&base.id) {
+        if !base.visible || opacity <= 0.0 {
+            return;
+        }
+        if !self.layers.contains_key(&base.id) {
+            self.left_out(base.id);
             return;
         }
         let (texture, view) = self.clip_group.get(gpu);
@@ -12802,7 +12909,10 @@ impl Canvas {
         if !layer.visible || !clip_visible || opacity <= 0.0 {
             return;
         }
-        let Some(gpu_layer) = self.layers.get(&layer.id) else { return };
+        let Some(gpu_layer) = self.layers.get(&layer.id) else {
+            self.left_out(layer.id);
+            return;
+        };
         let clip_view = clip.and_then(|id| self.layers.get(&id)).map_or(&self.stroke_view, |c| &c.view);
         // clipping follows the base as its mask shows it
         let clip_mask_view = clip
@@ -13135,31 +13245,34 @@ impl Canvas {
         {
             let multiply = matches!(look, Some(SelectionLook::Tint(_)));
             let pipeline = selection_pipelines.entry((target.format, multiply)).or_insert_with(|| {
-                device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
-                    label: Some("selection"),
-                    layout: Some(&*display_pipeline_layout),
-                    vertex: wgpu::VertexState {
-                        module: selection_module,
-                        entry_point: Some("vs_selection"),
-                        compilation_options: Default::default(),
-                        buffers: &[],
+                crate::render_pipeline(
+                    device,
+                    &wgpu::RenderPipelineDescriptor {
+                        label: Some("selection"),
+                        layout: Some(&*display_pipeline_layout),
+                        vertex: wgpu::VertexState {
+                            module: selection_module,
+                            entry_point: Some("vs_selection"),
+                            compilation_options: Default::default(),
+                            buffers: &[],
+                        },
+                        primitive: wgpu::PrimitiveState::default(),
+                        depth_stencil: None,
+                        multisample: wgpu::MultisampleState::default(),
+                        fragment: Some(wgpu::FragmentState {
+                            module: selection_module,
+                            entry_point: Some("fs_selection"),
+                            compilation_options: Default::default(),
+                            targets: &[Some(wgpu::ColorTargetState {
+                                format: target.format,
+                                blend: Some(if multiply { MULTIPLY } else { PREMULTIPLIED_OVER }),
+                                write_mask: wgpu::ColorWrites::ALL,
+                            })],
+                        }),
+                        multiview_mask: None,
+                        cache: kept,
                     },
-                    primitive: wgpu::PrimitiveState::default(),
-                    depth_stencil: None,
-                    multisample: wgpu::MultisampleState::default(),
-                    fragment: Some(wgpu::FragmentState {
-                        module: selection_module,
-                        entry_point: Some("fs_selection"),
-                        compilation_options: Default::default(),
-                        targets: &[Some(wgpu::ColorTargetState {
-                            format: target.format,
-                            blend: Some(if multiply { MULTIPLY } else { PREMULTIPLIED_OVER }),
-                            write_mask: wgpu::ColorWrites::ALL,
-                        })],
-                    }),
-                    multiview_mask: None,
-                    cache: kept,
-                })
+                )
             });
             let i = inverse;
             let srgb_flag = if srgb { 1.0 } else { 0.0 };
@@ -13194,35 +13307,38 @@ impl Canvas {
         let style = self.active.filter(|a| !a.pencil).map(|a| a.style).filter(|s| s.tool == StrokeTool::Paint);
         if let Some(style) = style.filter(|_| !predicted.is_empty()) {
             let overlay_pipeline = overlay.entry(target.format).or_insert_with(|| {
-                device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
-                    label: Some("prediction"),
-                    layout: Some(stamp_layout),
-                    vertex: wgpu::VertexState {
-                        module: overlay_module,
-                        entry_point: Some("vs_overlay"),
-                        compilation_options: Default::default(),
-                        buffers: &[Some(wgpu::VertexBufferLayout {
-                            array_stride: size_of::<StampInstance>() as u64,
-                            step_mode: wgpu::VertexStepMode::Instance,
-                            attributes: &STAMP_ATTRIBUTES,
-                        })],
+                crate::render_pipeline(
+                    device,
+                    &wgpu::RenderPipelineDescriptor {
+                        label: Some("prediction"),
+                        layout: Some(stamp_layout),
+                        vertex: wgpu::VertexState {
+                            module: overlay_module,
+                            entry_point: Some("vs_overlay"),
+                            compilation_options: Default::default(),
+                            buffers: &[Some(wgpu::VertexBufferLayout {
+                                array_stride: size_of::<StampInstance>() as u64,
+                                step_mode: wgpu::VertexStepMode::Instance,
+                                attributes: &STAMP_ATTRIBUTES,
+                            })],
+                        },
+                        primitive: wgpu::PrimitiveState::default(),
+                        depth_stencil: None,
+                        multisample: wgpu::MultisampleState::default(),
+                        fragment: Some(wgpu::FragmentState {
+                            module: overlay_module,
+                            entry_point: Some("fs_overlay"),
+                            compilation_options: Default::default(),
+                            targets: &[Some(wgpu::ColorTargetState {
+                                format: target.format,
+                                blend: Some(PREMULTIPLIED_OVER),
+                                write_mask: wgpu::ColorWrites::ALL,
+                            })],
+                        }),
+                        multiview_mask: None,
+                        cache: kept,
                     },
-                    primitive: wgpu::PrimitiveState::default(),
-                    depth_stencil: None,
-                    multisample: wgpu::MultisampleState::default(),
-                    fragment: Some(wgpu::FragmentState {
-                        module: overlay_module,
-                        entry_point: Some("fs_overlay"),
-                        compilation_options: Default::default(),
-                        targets: &[Some(wgpu::ColorTargetState {
-                            format: target.format,
-                            blend: Some(PREMULTIPLIED_OVER),
-                            write_mask: wgpu::ColorWrites::ALL,
-                        })],
-                    }),
-                    multiview_mask: None,
-                    cache: kept,
-                })
+                )
             });
             let c = target.to_screen.then(to_clip);
             let offset = uniforms.push(&OverlayUniform {
@@ -13424,31 +13540,34 @@ impl Canvas {
             )
         });
         frost.entry(target.format).or_insert_with(|| {
-            device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
-                label: Some("frost"),
-                layout: Some(&*display_pipeline_layout),
-                vertex: wgpu::VertexState {
-                    module: backdrop_module,
-                    entry_point: Some("vs_frost"),
-                    compilation_options: Default::default(),
-                    buffers: &[],
+            crate::render_pipeline(
+                device,
+                &wgpu::RenderPipelineDescriptor {
+                    label: Some("frost"),
+                    layout: Some(&*display_pipeline_layout),
+                    vertex: wgpu::VertexState {
+                        module: backdrop_module,
+                        entry_point: Some("vs_frost"),
+                        compilation_options: Default::default(),
+                        buffers: &[],
+                    },
+                    primitive: wgpu::PrimitiveState::default(),
+                    depth_stencil: None,
+                    multisample: wgpu::MultisampleState::default(),
+                    fragment: Some(wgpu::FragmentState {
+                        module: backdrop_module,
+                        entry_point: Some("fs_frost"),
+                        compilation_options: Default::default(),
+                        targets: &[Some(wgpu::ColorTargetState {
+                            format: target.format,
+                            blend: Some(PREMULTIPLIED_OVER),
+                            write_mask: wgpu::ColorWrites::ALL,
+                        })],
+                    }),
+                    multiview_mask: None,
+                    cache: kept,
                 },
-                primitive: wgpu::PrimitiveState::default(),
-                depth_stencil: None,
-                multisample: wgpu::MultisampleState::default(),
-                fragment: Some(wgpu::FragmentState {
-                    module: backdrop_module,
-                    entry_point: Some("fs_frost"),
-                    compilation_options: Default::default(),
-                    targets: &[Some(wgpu::ColorTargetState {
-                        format: target.format,
-                        blend: Some(PREMULTIPLIED_OVER),
-                        write_mask: wgpu::ColorWrites::ALL,
-                    })],
-                }),
-                multiview_mask: None,
-                cache: kept,
-            })
+            )
         });
 
         // the scene, small: the surround and the canvas (its grid lines and the selection's look
@@ -14893,14 +15012,17 @@ impl Pipelines {
             );
             let smudge_pipeline_layout = layout("smudge", &[Some(&smudge_layout), Some(&brush_layout)]);
             let smudge_pass = |label, entry| {
-                device.create_compute_pipeline(&wgpu::ComputePipelineDescriptor {
-                    label: Some(label),
-                    layout: Some(&smudge_pipeline_layout),
-                    module: &smudge_module,
-                    entry_point: Some(entry),
-                    compilation_options: Default::default(),
-                    cache: kept,
-                })
+                crate::compute_pipeline(
+                    device,
+                    &wgpu::ComputePipelineDescriptor {
+                        label: Some(label),
+                        layout: Some(&smudge_pipeline_layout),
+                        module: &smudge_module,
+                        entry_point: Some(entry),
+                        compilation_options: Default::default(),
+                        cache: kept,
+                    },
+                )
             };
             let smudge_carry = smudge_pass("smudge carry", "cs_carry");
             let smudge_dull = smudge_pass("smudge dull", "cs_dull");
@@ -14970,17 +15092,20 @@ impl Pipelines {
             // a pass for each rule, which it takes as a constant (see `rule_laid` in stamp_rule.wgsl)
             let rule_passes = |label, groups: &wgpu::PipelineLayout, entry| {
                 [1u32, 2].map(|rule| {
-                    device.create_compute_pipeline(&wgpu::ComputePipelineDescriptor {
-                        label: Some(label),
-                        layout: Some(groups),
-                        module: &rule_module,
-                        entry_point: Some(entry),
-                        compilation_options: wgpu::PipelineCompilationOptions {
-                            constants: &[("RULE", f64::from(rule))],
-                            ..Default::default()
+                    crate::compute_pipeline(
+                        device,
+                        &wgpu::ComputePipelineDescriptor {
+                            label: Some(label),
+                            layout: Some(groups),
+                            module: &rule_module,
+                            entry_point: Some(entry),
+                            compilation_options: wgpu::PipelineCompilationOptions {
+                                constants: &[("RULE", f64::from(rule))],
+                                ..Default::default()
+                            },
+                            cache: kept,
                         },
-                        cache: kept,
-                    })
+                    )
                 })
             };
             let plain_groups = layout("stamp rule", &[Some(&rule_layout), Some(&brush_layout)]);
@@ -15038,64 +15163,70 @@ impl Pipelines {
         }
         let overlay_module = module("overlay", include_str!("shaders/overlay.wgsl"));
         let stamp_pipeline = |label, blend| {
-            device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
-                label: Some(label),
-                layout: Some(&stamp_layout),
-                vertex: wgpu::VertexState {
-                    module: &stamp_module,
-                    entry_point: Some("vs_stamp"),
-                    compilation_options: Default::default(),
-                    buffers: &[Some(wgpu::VertexBufferLayout {
-                        array_stride: size_of::<StampInstance>() as u64,
-                        step_mode: wgpu::VertexStepMode::Instance,
-                        attributes: &STAMP_ATTRIBUTES,
-                    })],
+            crate::render_pipeline(
+                device,
+                &wgpu::RenderPipelineDescriptor {
+                    label: Some(label),
+                    layout: Some(&stamp_layout),
+                    vertex: wgpu::VertexState {
+                        module: &stamp_module,
+                        entry_point: Some("vs_stamp"),
+                        compilation_options: Default::default(),
+                        buffers: &[Some(wgpu::VertexBufferLayout {
+                            array_stride: size_of::<StampInstance>() as u64,
+                            step_mode: wgpu::VertexStepMode::Instance,
+                            attributes: &STAMP_ATTRIBUTES,
+                        })],
+                    },
+                    primitive: wgpu::PrimitiveState::default(),
+                    depth_stencil: None,
+                    multisample: wgpu::MultisampleState::default(),
+                    fragment: Some(wgpu::FragmentState {
+                        module: &stamp_module,
+                        entry_point: Some("fs_stamp"),
+                        compilation_options: Default::default(),
+                        targets: &[Some(wgpu::ColorTargetState {
+                            format: abilities.stroke_format,
+                            blend: Some(blend),
+                            write_mask: wgpu::ColorWrites::ALL,
+                        })],
+                    }),
+                    multiview_mask: None,
+                    cache: kept,
                 },
-                primitive: wgpu::PrimitiveState::default(),
-                depth_stencil: None,
-                multisample: wgpu::MultisampleState::default(),
-                fragment: Some(wgpu::FragmentState {
-                    module: &stamp_module,
-                    entry_point: Some("fs_stamp"),
-                    compilation_options: Default::default(),
-                    targets: &[Some(wgpu::ColorTargetState {
-                        format: abilities.stroke_format,
-                        blend: Some(blend),
-                        write_mask: wgpu::ColorWrites::ALL,
-                    })],
-                }),
-                multiview_mask: None,
-                cache: kept,
-            })
+            )
         };
         let stamp = stamp_pipeline("stamp", PREMULTIPLIED_OVER);
         let stamp_max = stamp_pipeline("stamp max", MAXIMUM);
         let full = |label, entry, blend| {
-            device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
-                label: Some(label),
-                layout: Some(&composite_layout),
-                vertex: wgpu::VertexState {
-                    module: &composite_module,
-                    entry_point: Some("vs_full"),
-                    compilation_options: Default::default(),
-                    buffers: &[],
+            crate::render_pipeline(
+                device,
+                &wgpu::RenderPipelineDescriptor {
+                    label: Some(label),
+                    layout: Some(&composite_layout),
+                    vertex: wgpu::VertexState {
+                        module: &composite_module,
+                        entry_point: Some("vs_full"),
+                        compilation_options: Default::default(),
+                        buffers: &[],
+                    },
+                    primitive: wgpu::PrimitiveState::default(),
+                    depth_stencil: None,
+                    multisample: wgpu::MultisampleState::default(),
+                    fragment: Some(wgpu::FragmentState {
+                        module: &composite_module,
+                        entry_point: Some(entry),
+                        compilation_options: Default::default(),
+                        targets: &[Some(wgpu::ColorTargetState {
+                            format: LAYER_FORMAT,
+                            blend,
+                            write_mask: wgpu::ColorWrites::ALL,
+                        })],
+                    }),
+                    multiview_mask: None,
+                    cache: kept,
                 },
-                primitive: wgpu::PrimitiveState::default(),
-                depth_stencil: None,
-                multisample: wgpu::MultisampleState::default(),
-                fragment: Some(wgpu::FragmentState {
-                    module: &composite_module,
-                    entry_point: Some(entry),
-                    compilation_options: Default::default(),
-                    targets: &[Some(wgpu::ColorTargetState {
-                        format: LAYER_FORMAT,
-                        blend,
-                        write_mask: wgpu::ColorWrites::ALL,
-                    })],
-                }),
-                multiview_mask: None,
-                cache: kept,
-            })
+            )
         };
         Pipelines {
             layer: full("layer", "fs_layer", Some(PREMULTIPLIED_OVER)),
@@ -15146,35 +15277,38 @@ impl Pipelines {
             filter_layout: filter_pipeline_layout,
             liquify,
             liquify_bits,
-            mesh: device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
-                label: Some("warp"),
-                layout: Some(&transform_pipeline_layout),
-                vertex: wgpu::VertexState {
-                    module: &transform_module,
-                    entry_point: Some("vs_mesh"),
-                    compilation_options: Default::default(),
-                    buffers: &[Some(wgpu::VertexBufferLayout {
-                        array_stride: size_of::<[f32; 4]>() as u64,
-                        step_mode: wgpu::VertexStepMode::Vertex,
-                        attributes: &MESH_ATTRIBUTES,
-                    })],
+            mesh: crate::render_pipeline(
+                device,
+                &wgpu::RenderPipelineDescriptor {
+                    label: Some("warp"),
+                    layout: Some(&transform_pipeline_layout),
+                    vertex: wgpu::VertexState {
+                        module: &transform_module,
+                        entry_point: Some("vs_mesh"),
+                        compilation_options: Default::default(),
+                        buffers: &[Some(wgpu::VertexBufferLayout {
+                            array_stride: size_of::<[f32; 4]>() as u64,
+                            step_mode: wgpu::VertexStepMode::Vertex,
+                            attributes: &MESH_ATTRIBUTES,
+                        })],
+                    },
+                    primitive: wgpu::PrimitiveState::default(),
+                    depth_stencil: None,
+                    multisample: wgpu::MultisampleState::default(),
+                    fragment: Some(wgpu::FragmentState {
+                        module: &transform_module,
+                        entry_point: Some("fs_mesh"),
+                        compilation_options: Default::default(),
+                        targets: &[Some(wgpu::ColorTargetState {
+                            format: LAYER_FORMAT,
+                            blend: Some(PREMULTIPLIED_OVER),
+                            write_mask: wgpu::ColorWrites::ALL,
+                        })],
+                    }),
+                    multiview_mask: None,
+                    cache: kept,
                 },
-                primitive: wgpu::PrimitiveState::default(),
-                depth_stencil: None,
-                multisample: wgpu::MultisampleState::default(),
-                fragment: Some(wgpu::FragmentState {
-                    module: &transform_module,
-                    entry_point: Some("fs_mesh"),
-                    compilation_options: Default::default(),
-                    targets: &[Some(wgpu::ColorTargetState {
-                        format: LAYER_FORMAT,
-                        blend: Some(PREMULTIPLIED_OVER),
-                        write_mask: wgpu::ColorWrites::ALL,
-                    })],
-                }),
-                multiview_mask: None,
-                cache: kept,
-            }),
+            ),
             thumb: sampled_pipeline(
                 device,
                 kept,
@@ -15362,27 +15496,30 @@ fn blended_pipeline(
     format: wgpu::TextureFormat,
     blend: Option<wgpu::BlendState>,
 ) -> wgpu::RenderPipeline {
-    device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
-        label: Some(label),
-        layout: Some(layout),
-        vertex: wgpu::VertexState {
-            module,
-            entry_point: Some(vs),
-            compilation_options: Default::default(),
-            buffers: &[],
+    crate::render_pipeline(
+        device,
+        &wgpu::RenderPipelineDescriptor {
+            label: Some(label),
+            layout: Some(layout),
+            vertex: wgpu::VertexState {
+                module,
+                entry_point: Some(vs),
+                compilation_options: Default::default(),
+                buffers: &[],
+            },
+            primitive: wgpu::PrimitiveState::default(),
+            depth_stencil: None,
+            multisample: wgpu::MultisampleState::default(),
+            fragment: Some(wgpu::FragmentState {
+                module,
+                entry_point: Some(fs),
+                compilation_options: Default::default(),
+                targets: &[Some(wgpu::ColorTargetState { format, blend, write_mask: wgpu::ColorWrites::ALL })],
+            }),
+            multiview_mask: None,
+            cache,
         },
-        primitive: wgpu::PrimitiveState::default(),
-        depth_stencil: None,
-        multisample: wgpu::MultisampleState::default(),
-        fragment: Some(wgpu::FragmentState {
-            module,
-            entry_point: Some(fs),
-            compilation_options: Default::default(),
-            targets: &[Some(wgpu::ColorTargetState { format, blend, write_mask: wgpu::ColorWrites::ALL })],
-        }),
-        multiview_mask: None,
-        cache,
-    })
+    )
 }
 
 fn sampled_pipeline(
@@ -15420,9 +15557,10 @@ impl Canvas {
     /// last such render by now, and halves if it hadn't (see [`TIP_WORK_FIRST`]).
     fn keep_tips_to_the_gpu(&mut self, gpu: &Gpu) {
         let Some(sent) = self.tip_sent.take() else { return };
+        let ever = self.tip_work_most(gpu);
         if gpu.finished(&sent) {
-            self.tip_ceiling = self.tip_ceiling.saturating_add(self.tip_ceiling / 500).min(TIP_WORK_MOST);
-            let most = self.tip_ceiling / 4 * 3;
+            self.tip_ceiling = self.tip_ceiling.saturating_add(self.tip_ceiling / 500).min(ever);
+            let most = (self.tip_ceiling / 4 * 3).max(TIP_WORK_LEAST);
             self.tip_work = self.tip_work.saturating_add(self.tip_work / 16).min(most).max(TIP_WORK_LEAST);
         } else {
             self.tip_ceiling = self.tip_work.max(TIP_WORK_LEAST);
@@ -15548,6 +15686,12 @@ impl Canvas {
         }
         self.tip_stamps = (self.tip_stamps.0 + given, self.tip_stamps.1 + laid);
         ops
+    }
+
+    /// The most work the tips may be given a render on this canvas's device (see
+    /// [`tip_work_most`]).
+    pub fn tip_work_most(&self, gpu: &Gpu) -> u64 {
+        tip_work_most(gpu.is_gl(), gpu.device.limits().max_storage_buffer_binding_size, self.resident_budget)
     }
 
     /// The work the tips are given a render (see [`TIP_WORK_FIRST`]), and the tips' stamps given and
@@ -16254,6 +16398,9 @@ impl CachePicture {
         std::iter::once(&self.texture).chain(self.second.as_ref().map(|(t, _)| t))
     }
 }
+
+/// How many layers left out of the composite the log is told of (see [`Canvas::layers_left_out`]).
+const LEFT_OUT_TOLD: u64 = 8;
 
 /// How many layers a render reads back to park, at most, and how long it goes on reading them
 /// (after the first).
@@ -17328,6 +17475,23 @@ fn start_reading_part(gpu: &Gpu, texture: &wgpu::Texture, rect: IRect) -> Readba
 
 #[cfg(test)]
 mod tests {
+    /// The tips' work is held to the device: a storage binding's worth (a Mali-G57's 256 MB), a
+    /// quarter of the memory its canvases are given, and on OpenGL (ES), whose word on when a render
+    /// is done can't be taken for the GPU's pace, 128 MB of work; never less than the least. A
+    /// computer's GPU (no budget, big bindings) keeps the most there was.
+    #[test]
+    fn the_tips_work_is_held_to_the_device() {
+        use super::{TIP_WORK_GL_MOST, TIP_WORK_LEAST, TIP_WORK_MOST, tip_work_most};
+        const MB: u64 = 1 << 20;
+        assert_eq!(tip_work_most(false, u64::MAX, 0), TIP_WORK_MOST);
+        assert_eq!(tip_work_most(false, 256 * MB, 0), 256 * MB);
+        assert_eq!(tip_work_most(false, 2048 * MB, 512 * MB), 128 * MB);
+        assert_eq!(tip_work_most(true, 256 * MB, 1993 * MB), TIP_WORK_GL_MOST);
+        assert_eq!(tip_work_most(true, u64::MAX, 0), TIP_WORK_GL_MOST);
+        assert_eq!(tip_work_most(true, 64 * MB, 0), 64 * MB);
+        assert_eq!(tip_work_most(false, 0, 1), TIP_WORK_LEAST);
+    }
+
     /// A stroke's stamps paced as renders lay them (see `paced_most` and `seen_rate`) on a model of
     /// the canvas's renders: the stroke's work coming at an even pace, slowly for a second and then
     /// fast for two (a few big stamps a frame), renders `spacing` ms apart (or as long as the GPU
@@ -18342,6 +18506,11 @@ mod tests {
             let mut shown = vec![canvas.read_composite(gpu).unwrap()];
             canvas.begin_transform(id);
             canvas.begin_liquify();
+            // nothing moved yet: the layer exactly as it is, in floats and in integers (a filtered
+            // read at each pixel's middle comes out a level off on an Adreno 750)
+            canvas.set_filter(Filter::Liquify { amount: 1.0 });
+            canvas.render(gpu, &mut doc, None);
+            assert!(canvas.read_composite(gpu).unwrap() == shown[0], "nothing moved, in integers {in_integers}");
             for (k, (mode, amount)) in ways.into_iter().enumerate() {
                 // a short stroke across a patch's edge, a different one each time
                 let (x, y) = (25.0 + 14.0 * k as f32, 22.0 + 9.0 * (k % 4) as f32);
@@ -18631,14 +18800,17 @@ mod tests {
             label: Some("shader probe"),
             source: wgpu::ShaderSource::Wgsl(source.into()),
         });
-        let pipeline = device.create_compute_pipeline(&wgpu::ComputePipelineDescriptor {
-            label: Some("shader probe"),
-            layout: None,
-            module: &module,
-            entry_point: Some("probe"),
-            compilation_options: wgpu::PipelineCompilationOptions::default(),
-            cache: None,
-        });
+        let pipeline = crate::compute_pipeline(
+            device,
+            &wgpu::ComputePipelineDescriptor {
+                label: Some("shader probe"),
+                layout: None,
+                module: &module,
+                entry_point: Some("probe"),
+                compilation_options: wgpu::PipelineCompilationOptions::default(),
+                cache: None,
+            },
+        );
         let bytes: Vec<u8> = inputs.iter().flatten().flat_map(|c| c.to_le_bytes()).collect();
         let size = bytes.len() as u64;
         let values = device.create_buffer(&wgpu::BufferDescriptor {

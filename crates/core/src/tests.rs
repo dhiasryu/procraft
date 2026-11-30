@@ -5995,6 +5995,104 @@ fn a_transform_moves_the_layer_as_one_undo_step() {
     assert_eq!(s.view_matrix(), vec![1.0, 0.0, 0.0, 1.0, 0.0, 0.0]);
 }
 
+/// #476: the current layer moved, stretched by a corner and an edge, distorted and warped over a
+/// coloured background, with layers below and above it, then kept and undone, on a canvas with
+/// room for every layer's texture and on ones with room for two or three (the rest parked, the
+/// composite made around pictures of them, as on a tablet): the background and the other layers
+/// show at every step.
+#[test]
+fn a_layer_transformed_leaves_the_background_and_the_other_layers_showing() {
+    use crate::transform::{TransformHandle, TransformKind};
+    let side = 64u32;
+    for room in [None, Some(3u64), Some(2)] {
+        let Some(s) = session(side, side) else { return };
+        no_streamline(&s);
+        s.set_background_color(0.2, 0.5, 0.8, true);
+        s.set_brush_size(0.15);
+        let line = |rgb: [f32; 3], y: f32| {
+            s.set_color(rgb[0], rgb[1], rgb[2]);
+            s.stroke_begin(PointerKind::Finger, vec![sample(4.0, y, 0.0)]);
+            s.stroke_add((1..12).map(|k| sample(4.0 + 5.0 * k as f32, y, f64::from(k) * 8.0)).collect());
+            s.stroke_end(vec![]);
+        };
+        // below, red across the top; worked on, green across the middle; above, blue at the bottom
+        line([1.0, 0.0, 0.0], 6.0);
+        let worked = s.add_layer();
+        line([0.0, 1.0, 0.0], 32.0);
+        s.add_layer();
+        line([0.0, 0.0, 1.0], 58.0);
+        assert!(s.select_layer(worked));
+        let per = u64::from(side) * u64::from(side) * 4;
+        if let Some(layers) = room {
+            let mut guard = s.shared.lock();
+            let st = &mut *guard;
+            let (canvas, gpu) = (st.canvas.as_mut().unwrap(), st.gpu.as_ref().unwrap());
+            canvas.set_resident_budget(layers * per);
+            canvas.render_finished(gpu, &mut st.doc);
+        }
+        let shown = |what: &str| {
+            let at = |x: u32, y: u32| pixel(&s, x, y);
+            // (the composite is made as the canvas's caches allow: the frames go on till they are)
+            for _ in 0..1000 {
+                let mut guard = s.shared.lock();
+                let st = &mut *guard;
+                let (canvas, gpu) = (st.canvas.as_mut().unwrap(), st.gpu.as_ref().unwrap());
+                canvas.render(gpu, &mut st.doc, None);
+                if !canvas.wants_render() {
+                    break;
+                }
+            }
+            let background = [51, 128, 204, 255];
+            let near = |a: [u8; 4], b: [u8; 4]| a.iter().zip(b).all(|(a, b)| a.abs_diff(b) <= 2);
+            for (x, y) in [(2, 20), (61, 44), (32, 14), (32, 50)] {
+                assert!(
+                    near(at(x, y), background),
+                    "{what}, room {room:?}: the background at ({x}, {y}): {:?}",
+                    at(x, y)
+                );
+            }
+            for x in [10, 32, 54] {
+                assert!(near(at(x, 6), [255, 0, 0, 255]), "{what}, room {room:?}: red below at {x}: {:?}", at(x, 6));
+                assert!(near(at(x, 58), [0, 0, 255, 255]), "{what}, room {room:?}: blue above at {x}: {:?}", at(x, 58));
+            }
+        };
+        shown("as drawn");
+        let b = s.transform_begin().unwrap();
+        shown("begun");
+        s.transform_grab(TransformHandle::Move, 32.0, 32.0);
+        s.transform_drag(34.0, 36.0);
+        shown("moved");
+        assert!(pixel(&s, 32, 36)[1] > 200, "the green moved down: {:?}", pixel(&s, 32, 36));
+        s.transform_release();
+        let [.., x3, y3] = b.corners[..] else { panic!("{b:?}") };
+        s.transform_grab(TransformHandle::Corner { index: 3 }, x3 + 2.0, y3 + 4.0);
+        s.transform_drag(x3 - 2.0, y3 + 6.0);
+        shown("stretched by a corner");
+        s.transform_release();
+        s.transform_grab(TransformHandle::Edge { index: 1 }, b.corners[2], 32.0);
+        s.transform_drag(b.corners[2] - 6.0, 33.0);
+        shown("stretched by an edge");
+        s.transform_release();
+        s.transform_set_kind(TransformKind::Distort);
+        s.transform_grab(TransformHandle::Corner { index: 0 }, b.corners[0], b.corners[1] + 4.0);
+        s.transform_drag(b.corners[0] + 3.0, b.corners[1] + 5.0);
+        shown("distorted");
+        s.transform_release();
+        s.transform_set_kind(TransformKind::Warp);
+        s.transform_grab(TransformHandle::Mesh { index: 5 }, 0.0, 0.0);
+        s.transform_drag(1.0, 2.0);
+        shown("warped");
+        s.transform_release();
+        s.transform_end(true);
+        shown("kept");
+        s.undo();
+        shown("undone");
+        assert!(pixel(&s, 32, 32)[1] > 200, "the green back where it was: {:?}", pixel(&s, 32, 32));
+        let left_out = s.shared.lock().canvas.as_ref().map(|c| c.layers_left_out());
+        assert_eq!(left_out, Some(0), "room {room:?}: a layer shown left out of a composite");
+    }
+}
+
 /// A square outline one pixel wide (columns and rows 30 and 69, from 30 to 69) moved `dx`, `dy`
 /// whole pixels, black on a clear 100 × 100 layer (premultiplied RGBA8).
 fn outline_at(dx: i32, dy: i32) -> Vec<u8> {
@@ -11294,17 +11392,105 @@ fn layers_at_a_point_are_listed_top_first() {
     assert_eq!(s.layers_at(10.0, 10.0), vec![bottom]);
 }
 
+/// #435, Brush scaling (dynamic brush scaling): relative to the canvas, the default, a brush is as
+/// many canvas pixels across at any zoom. Relative to the screen its size is in points on the
+/// screen: at each zoom the canvas pixels a point covers times that (so exactly the canvas's size
+/// where a canvas pixel is a point, twice the actual size's zoom on a screen of two pixels a point),
+/// one size on the screen at any zoom, as the size slider's preview shows it (its size on the
+/// canvas times the zoom). The slider's percentage is the same either way.
 #[test]
-fn brushes_can_keep_their_size_on_the_screen() {
-    let Some(s) = session(100, 100) else { return };
-    let on_canvas = s.info().brush_diameter;
-    // zoomed in twice: relative to the canvas the brush stays; relative to the screen it halves
-    s.view_gesture(50.0, 50.0, 0.0, 0.0, 2.0, 0.0);
-    assert!((s.info().brush_diameter - on_canvas).abs() < 1e-3);
-    s.set_brush_scaling(true);
-    assert!((s.info().brush_diameter - on_canvas / 2.0).abs() < 1e-2, "{} vs {}", s.info().brush_diameter, on_canvas);
+fn brush_scaling_keeps_a_brush_s_size_on_the_canvas_or_in_points_on_the_screen() {
+    let Some(s) = session(400, 400) else { return };
+    let per_point = s.shared.lock().display_scale;
+    s.set_brush_size(0.3);
+    let (canvas_size, size) = (s.info().brush_diameter, s.info().size);
+    assert!(canvas_size > 1.0);
+    let mut zooms = Vec::new();
+    for zoom in [0.25f32, 0.5, 1.0, 2.0, 4.0, 8.0] {
+        s.view_gesture(200.0, 200.0, 0.0, 0.0, zoom / s.info().zoom, 0.0);
+        let z = s.info().zoom;
+        zooms.push(z);
+        s.set_brush_scaling(false);
+        let on_canvas = s.info().brush_diameter;
+        s.set_brush_scaling(true);
+        let on_screen = s.info().brush_diameter;
+        let want = canvas_size * per_point / z;
+        eprintln!(
+            "zoom {z:.3}: {on_canvas:.3} canvas pixels relative to the canvas, {on_screen:.3} relative to the screen              ({:.3} points on the screen)",
+            on_screen * z / per_point
+        );
+        assert!((on_canvas - canvas_size).abs() < 1e-3, "{on_canvas} {canvas_size}");
+        assert!((on_screen - want).abs() < 1e-3 * want, "{on_screen} {want}");
+        // the preview: the canvas-relative size's points, whatever the zoom
+        assert!((on_screen * z - canvas_size * per_point).abs() < 1e-3 * canvas_size * per_point);
+        assert_eq!(s.info().size, size);
+    }
+    // (it went through zooms in and out, and one where a canvas pixel is a point)
+    assert!(zooms.windows(2).all(|w| w[1] > w[0] * 1.5), "{zooms:?}");
+    assert!(zooms.iter().any(|z| (z / per_point - 1.0).abs() < 1e-3), "{zooms:?}");
     s.set_brush_scaling(false);
-    assert!((s.info().brush_diameter - on_canvas).abs() < 1e-3);
+    assert!((s.info().brush_diameter - canvas_size).abs() < 1e-3);
+}
+
+/// #435: a stroke laid with brush sizes relative to the screen is as wide as told on the canvas:
+/// where a canvas pixel is a point as wide as relative to the canvas, half as wide at twice that
+/// zoom, twice at half (the ink across a pen line of the Dip Pen, its hard tip's growth of the line
+/// aside); relative to the canvas, as wide at every zoom.
+#[test]
+fn a_stroke_relative_to_the_screen_is_as_wide_on_the_canvas_as_the_zoom_makes_it() {
+    // the ink across a pen line in canvas pixels of full paint, zoomed `zoom` times from 1 window
+    // pixel a canvas pixel, relative to the screen or not
+    let ink = |on_screen: bool, zoom: f32| {
+        let s = session(400, 400)?;
+        let dip = s.shared.lock().library.iter().enumerate().find_map(|(set, brushes)| {
+            brushes.brushes.iter().position(|b| b.name == "Dip Pen").map(|i| (set as u32, i as u32))
+        });
+        let (set, index) = dip.unwrap();
+        assert!(s.select_brush(set, index));
+        s.set_brush_size(0.45);
+        s.set_brush_scaling(on_screen);
+        s.view_gesture(200.0, 200.0, 0.0, 0.0, zoom / s.info().zoom, 0.0);
+        let z = s.info().zoom;
+        assert!((z - zoom).abs() < 1e-3, "{z} {zoom}");
+        let at = |i: usize| {
+            let x = 200.0 + (155.0 + i as f32 * 0.9 - 200.0) * zoom;
+            PenSample { pressure: 1.0, ..sample(x, 200.0, i as f64 * 8.0) }
+        };
+        s.stroke_begin(PointerKind::Stylus, vec![at(0)]);
+        for i in 1..100 {
+            s.stroke_add(vec![at(i)]);
+        }
+        s.stroke_end(vec![at(100)]);
+        let _ = pixel(&s, 0, 0);
+        let px = {
+            let mut guard = s.shared.lock();
+            let st = &mut *guard;
+            st.canvas.as_mut().unwrap().read_composite(st.gpu.as_ref().unwrap()).unwrap()
+        };
+        let column =
+            |x: u32| (150..250u32).map(|y| 1.0 - f32::from(px[((y * 400 + x) * 4) as usize]) / 255.0).sum::<f32>();
+        Some(((195..205).map(column).sum::<f32>() / 10.0, s.info().brush_diameter))
+    };
+    let Some((canvas, size)) = ink(false, 2.0) else { return };
+    for zoom in [1.0, 4.0] {
+        let (ink, _) = ink(false, zoom).unwrap();
+        assert!((ink - canvas).abs() < 0.05, "relative to the canvas at {zoom}: {ink} {canvas}");
+    }
+    let [(half, half_size), (same, same_size), (twice, twice_size)] =
+        [4.0, 2.0, 1.0].map(|zoom| ink(true, zoom).unwrap());
+    eprintln!(
+        "relative to the canvas {canvas:.2} ({size:.2} across); to the screen: zoom 4 {half:.2} ({half_size:.2}),          2 {same:.2} ({same_size:.2}), 1 {twice:.2} ({twice_size:.2})"
+    );
+    assert!((same_size - size).abs() < 1e-3 && (half_size - size / 2.0).abs() < 1e-3);
+    assert!((twice_size - size * 2.0).abs() < 1e-3);
+    assert!((same - canvas).abs() < 0.05, "{same} {canvas}");
+    // the ink past the size across at each zoom: the hard tip's growth of its line, the same
+    // whatever its size (about a pixel and a half), so the line is as much narrower or wider as
+    // its size is
+    let grown = canvas - size;
+    for (ink, across) in [(half, half_size), (twice, twice_size)] {
+        assert!((ink - across - grown).abs() < 0.3, "{ink} {across} {grown}");
+    }
 }
 
 #[test]
@@ -26627,6 +26813,99 @@ fn a_studio_slider_dragged_never_leaves_the_pad_out_of_images() {
     assert_eq!(lost, 0, "no image let go unshown");
     assert!(during >= 1, "frames shown as the slider moved");
     assert!(stroke, "a stroke after the drag shows");
+}
+
+/// #470: a finger drawing on the pad as the studio's brush changes (a slider let go just as it
+/// landed, or moved by the other hand): its stroke goes on as it began and is drawn whole, and once
+/// it lifts the pad is drawn again with the brush as changed, that stroke with the one before. (The
+/// change ended the stroke where it had got to, and the rest of it drew nothing.)
+#[test]
+fn a_stroke_on_the_pad_as_the_brush_changes_goes_on_and_is_drawn_whole() {
+    let Some(pad) = pad_with_a_stroke() else { return };
+    let studio = CanvasSession::new(64, 64);
+    let running = run_loop(&pad, READY);
+    settled(&pad);
+    let along = |k: u32| sample(10.0 + 9.0 * k as f32, 140.0, f64::from(k) * 8.0);
+    pad.begin_own_stroke();
+    pad.stroke_begin(PointerKind::Finger, vec![along(0)]);
+    pad.stroke_add((1..10).map(along).collect());
+    // the brush changes, red, with the finger down
+    std::sync::Arc::clone(&pad).sync_pad(std::sync::Arc::clone(&studio), 1.0, 0.0, 0.0);
+    std::thread::sleep(std::time::Duration::from_millis(150));
+    let waited = pad.pad_syncing();
+    pad.stroke_add((10..20).map(along).collect());
+    pad.stroke_end(vec![along(20)]);
+    for _ in 0..500 {
+        if !pad.pad_syncing() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    settled(&pad);
+    drop(running);
+    let kept = pad.shared.lock().pad_strokes.clone().unwrap_or_default();
+    let along_line: Vec<[u8; 4]> = [20, 60, 100, 140, 180].iter().map(|&x| pixel(&pad, x, 140)).collect();
+    eprintln!(
+        "drawn again {waited} with the finger down; along it {along_line:?}; kept {:?}",
+        kept.iter().map(|(_, s)| s.len()).collect::<Vec<_>>()
+    );
+    assert!(waited, "the pad is drawn again once the finger lifts, not under it");
+    for (x, px) in [20, 60, 100, 140, 180].iter().zip(&along_line) {
+        assert_eq!(px[..3], [255, 0, 0], "the stroke whole, in the changed colour, at {x}");
+    }
+    assert_eq!(pixel(&pad, 100, 60)[..3], [255, 0, 0], "the stroke before it drawn again");
+    assert_eq!(kept.iter().map(|(_, s)| s.len()).collect::<Vec<_>>(), [2, 21], "kept as drawn");
+}
+
+/// #470: strokes drawn on the pad while it is drawn again and again (a slider moving all along):
+/// each comes before or after a redraw, never inside one, so every stroke is kept as it was drawn,
+/// none cut short and none joined to another. (A touch landing between two strokes being drawn
+/// again ended the one under way, and its input went into the next.)
+#[test]
+fn strokes_on_the_pad_as_it_is_drawn_again_are_kept_as_drawn() {
+    let Some(pad) = pad_with_a_stroke() else { return };
+    let studio = CanvasSession::new(64, 64);
+    let running = run_loop(&pad, READY);
+    settled(&pad);
+    let moving = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(true));
+    let slider = {
+        let (pad, studio, moving) = (std::sync::Arc::clone(&pad), std::sync::Arc::clone(&studio), moving.clone());
+        std::thread::spawn(move || {
+            let mut k = 0u32;
+            while moving.load(std::sync::atomic::Ordering::SeqCst) {
+                std::sync::Arc::clone(&pad).sync_pad(std::sync::Arc::clone(&studio), (k % 10) as f32 / 9.0, 1.0, 1.0);
+                k += 1;
+                std::thread::sleep(std::time::Duration::from_millis(1));
+            }
+        })
+    };
+    // 24 strokes of 12 samples each, down the pad
+    for n in 0..24u32 {
+        let y = 70.0 + 5.0 * n as f32;
+        let at = |k: u32| sample(10.0 + 15.0 * k as f32, y, f64::from(k) * 8.0);
+        pad.stroke_begin(PointerKind::Finger, vec![at(0)]);
+        for k in 1..11 {
+            pad.stroke_add(vec![at(k)]);
+            std::thread::sleep(std::time::Duration::from_millis(1));
+        }
+        pad.stroke_end(vec![at(11)]);
+    }
+    moving.store(false, std::sync::atomic::Ordering::SeqCst);
+    let _ = slider.join();
+    for _ in 0..500 {
+        if !pad.pad_syncing() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    settled(&pad);
+    drop(running);
+    let kept: Vec<usize> =
+        pad.shared.lock().pad_strokes.clone().unwrap_or_default().iter().map(|(_, s)| s.len()).collect();
+    eprintln!("kept: {kept:?}");
+    let mut want = vec![2];
+    want.extend([12; 24]);
+    assert_eq!(kept, want, "every stroke kept as drawn");
 }
 
 /// The other image the render loop lets go unshown, on any canvas: one given as the window changed
