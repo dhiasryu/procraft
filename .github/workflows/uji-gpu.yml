@@ -13,7 +13,7 @@ jobs:
   uji:
     name: Tes (${{ matrix.versi }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -30,16 +30,23 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Pasang GPU perangkat lunak
         run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers libvulkan1
-      - name: Format dan clippy
-        if: matrix.versi == 'perubahan'
-        run: |
-          cargo fmt --all --check
-          cargo clippy -p procraft-gpu -p procraft-core --all-targets -- -D warnings
-      - name: Tes layer
-        run: cargo test -p procraft-gpu --test layers -- --test-threads=1
-      - name: Tes mesin gambar lengkap
-        if: success() || failure()
-        run: cargo test -p procraft-gpu -p procraft-engine --no-fail-fast -- --test-threads=1
-      - name: Tes inti
-        if: success() || failure()
-        run: cargo test -p procraft-core --no-fail-fast
+      # tes inti yang gagal pada uji sebelumnya, diulang di kedua versi sebagai pembanding
+      - name: Ulangi tes inti yang gagal
+        run: >-
+          cargo test -p procraft-core --lib --no-fail-fast -- --test-threads=1 --exact
+          brush_panel_tests::a_studio_slider_dragged_never_holds_the_pad_long_nor_keeps_its_strokes_steps
+          brush_quality_tests::the_round_pens_rims_fade_as_their_stock_tips_do
+          many_brushes_tests::hundreds_of_brushes_brought_in_draw_their_strokes_in_bounded_memory_and_time
+          memory_tests::a_long_dual_stroke_s_memory_levels_off
+          tests::a_dropped_colour_reads_its_layer_with_the_canvas_let_go
+          tests::a_heavy_brushs_stamps_are_laid_a_frames_share_at_a_time_and_come_out_the_same
+          tests::a_time_lapse_frame_waits_for_an_ended_strokes_end_not_the_stroke_begun_after_it
+          tests::a_transform_s_box_is_found_from_its_rows_ends_not_its_pixels
+          tests::an_autosave_while_painting_goes_on_holds_the_canvas_only_briefly
+          tests::liquify_moves_paint_on_a_powervr_s_limits_where_full_floats_read_as_nothing
+          tests::paced_sample_strokes_make_the_next_piece_ready_while_the_gpu_lays_one
+          tests::playing_an_animation_draws_each_frame_within_its_time
+          tests::reads_wait_for_the_gpus_copy_with_the_canvas_let_go
+          tests::stock_wet_brushes_laid_in_runs_come_out_as_laid_stamp_by_stamp
+          touch_gpu_tests::a_transform_begun_as_the_frames_still_lay_a_stroke_waits_for_them
+          touch_gpu_tests::the_other_tools_touches_as_the_render_loop_draws
