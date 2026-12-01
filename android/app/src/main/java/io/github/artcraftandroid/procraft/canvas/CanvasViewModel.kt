@@ -1405,9 +1405,6 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Where the adjustment's menu is open (window pixels), after a tap on the canvas. */
     var adjustMenuAt by mutableStateOf<Offset?>(null)
-    /** The layer shows as it was before the adjustment. */
-    var adjustPreview by mutableStateOf(false)
-        private set
     /** Colour balance: the tone shown (shadows, midtones, highlights) and its nine sliders (0..1, 0.5 none). */
     var balanceTone by mutableStateOf(1)
         private set
@@ -8723,7 +8720,6 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         pluginFilter = a.plugin
         adjustAmount = a.amount
         adjustPencil = a.pencil
-        adjustPreview = a.preview
         hue50 = a.hsb.getOrElse(0) { 0.5f }
         saturation50 = a.hsb.getOrElse(1) { 0.5f }
         brightness50 = a.hsb.getOrElse(2) { 0.5f }
@@ -9075,10 +9071,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         if (layersShown) refreshThumbnails()
     }
 
-    fun togglePreview() {
-        session?.adjustmentPreview(!adjustPreview)
-        readAdjust()
-        adjustMenuAt = null
+    fun previewAdjustment(held: Boolean) {
+        session?.adjustmentPreview(held)
     }
 
     fun cancelAdjustment() = endAdjustment(false)
@@ -10318,18 +10312,23 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     fun movingWith(l: LayerInfo): Set<ULong> = session?.movingWith(l.id)?.toSet() ?: setOf(l.id)
 
     /**
-     * Where layer [id] (with what goes with it), dragged in the layers panel, lands if let go with
-     * its middle at window height [y], by the panel's [rows] where they are laid out; [held]: the
-     * row it has been held over for [rowHoldSeconds] (the shared core decides). With no [id],
-     * layers brought in from elsewhere.
+     * Where layers brought in from elsewhere ([id] none), or layer [id] with what goes with it, land
+     * if let go at window height [y], by the panel's [rows] where they are laid out; [held]: a row
+     * held over long enough to go onto it (the shared core decides).
      */
-    fun rowDrop(id: ULong?, rows: Map<ULong, androidx.compose.ui.geometry.Rect>, y: Float, held: ULong?): io.github.artcraftandroid.procraft.core.RowDrop {
-        val shown = rows.map { (k, r) -> io.github.artcraftandroid.procraft.core.ShownRow(k, r.top, r.bottom) }
-        return session?.rowDrop(id, shown, y, held) ?: io.github.artcraftandroid.procraft.core.RowDrop.Stays
-    }
+    fun rowDrop(id: ULong?, rows: Map<ULong, androidx.compose.ui.geometry.Rect>, y: Float, held: ULong?): io.github.artcraftandroid.procraft.core.RowDrop =
+        session?.rowDrop(id, shownRows(rows), y, held) ?: io.github.artcraftandroid.procraft.core.RowDrop.Stays
 
-    /** How long a dragged row is held over another to go onto it when let go, seconds. */
-    val rowHoldSeconds = io.github.artcraftandroid.procraft.core.rowHoldSeconds()
+    /** The panel's [rows] where they are laid out (window pixels), as the shared core takes them. */
+    fun shownRows(rows: Map<ULong, androidx.compose.ui.geometry.Rect>): List<io.github.artcraftandroid.procraft.core.ShownRow> =
+        rows.map { (k, r) -> io.github.artcraftandroid.procraft.core.ShownRow(k, r.top, r.bottom) }
+
+    /**
+     * Layer [id] (with what goes with it) dragged in the layers panel, followed by the shared core:
+     * told where its middle is each frame, it says where it lands, how far the other rows stand
+     * aside to show it, and a row held over. None without a canvas.
+     */
+    fun dragRows(id: ULong): io.github.artcraftandroid.procraft.core.RowDragging? = session?.dragRows(id)
 
     /**
      * Moves [l] (with what goes with it) to [place], as [rowDrop] placed it; a chosen layer with

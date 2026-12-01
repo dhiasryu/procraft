@@ -6711,6 +6711,168 @@ fn an_automatic_selection_reads_the_reference_layer_as_colordrop_does() {
     assert!(selected(50, 50) && selected(5, 5));
 }
 
+/// #480: a ring drawn with a textured pencil (6B Pencil), whose line never covers fully, and a tap
+/// inside it with Automatic selection at its usual threshold (a half). Colours are as far apart as
+/// their most different channel, as ColorDrop measures them: what is selected is the plain flood of
+/// that measure, at the threshold's share of a channel's range. Added up against twice a channel's
+/// range (as before), black ink of any cover was within a half of the clear layer: the selection
+/// ran through even a plain round brush's opaque line there, and at any threshold through a
+/// pencil's line wherever it covered less than twice as much as now. Now a line holds where it
+/// covers more than half the way round: a round brush's always, a firmly drawn pencil's where its
+/// grain leaves no gap (said, with how much of the way round it covers more than half); a pencil
+/// drawn lightly lets the selection through, as the measure says it must. Printed: each line's
+/// cover and what each measure selects.
+#[test]
+fn an_automatic_selection_stops_at_a_textured_pencil_s_line() {
+    use crate::selection::SelectionJoin;
+    const SIDE: usize = 400;
+    // the plain four-way flood from `seed` over the pixels `near` takes
+    let flood = |px: &[u8], seed: (usize, usize), near: &dyn Fn(&[u8], &[u8]) -> bool| -> Vec<bool> {
+        let at = |x: usize, y: usize| &px[(y * SIDE + x) * 4..(y * SIDE + x) * 4 + 4];
+        let target = at(seed.0, seed.1).to_vec();
+        let mut taken = vec![false; SIDE * SIDE];
+        let mut stack = vec![seed];
+        while let Some((x, y)) = stack.pop() {
+            if taken[y * SIDE + x] || !near(at(x, y), &target) {
+                continue;
+            }
+            taken[y * SIDE + x] = true;
+            for (nx, ny) in [(x.wrapping_sub(1), y), (x + 1, y), (x, y.wrapping_sub(1)), (x, y + 1)] {
+                if nx < SIDE && ny < SIDE {
+                    stack.push((nx, ny));
+                }
+            }
+        }
+        taken
+    };
+    let most_apart = |a: &[u8], b: &[u8]| a.iter().zip(b).map(|(x, y)| x.abs_diff(*y)).max().unwrap_or(0);
+    let added_up = |a: &[u8], b: &[u8]| a.iter().zip(b).map(|(x, y)| u32::from(x.abs_diff(*y))).sum::<u32>();
+    for (brush, pressure) in [("Round Pen", 1.0), ("6B Pencil", 1.0), ("HB Pencil", 1.0), ("6B Pencil", 0.45)] {
+        let Some(s) = session(SIDE as u32, SIDE as u32) else { return };
+        let at = {
+            let st = s.shared.lock();
+            st.library.iter().enumerate().find_map(|(set, entry)| {
+                let at = entry.brushes.iter().position(|b| b.name == brush)?;
+                Some((set as u32, at as u32))
+            })
+        };
+        let (set, index) = at.unwrap_or_else(|| panic!("no {brush} in the library"));
+        assert!(s.select_brush(set, index));
+        crate::big_pictures::wait_for_big_pictures(std::time::Duration::from_secs(60));
+        s.set_brush_size(0.3);
+        s.set_color(0.0, 0.0, 0.0);
+        let ring: Vec<PenSample> = (0..=180)
+            .map(|i| {
+                let t = i as f32 / 180.0 * std::f32::consts::TAU;
+                PenSample { pressure, ..sample(200.0 + 120.0 * t.cos(), 200.0 + 110.0 * t.sin(), f64::from(i) * 8.0) }
+            })
+            .collect();
+        s.stroke_begin(PointerKind::Stylus, ring[..1].to_vec());
+        s.stroke_add(ring[1..].to_vec());
+        s.stroke_end(vec![]);
+        let px = {
+            let mut st = s.shared.lock();
+            let layer = st.doc.current();
+            st.layer_pixels(layer).expect("the layer's pixels")
+        };
+        s.select_by_colour(200.0, 200.0, 0.5, SelectionJoin::Add, false);
+        let mask = s.shared.lock().selection.clone().expect("a selection");
+        let selected: Vec<bool> = mask.data.iter().map(|&v| v > 127).collect();
+        // the plain floods of each measure at a half: a channel's range times it (127), or twice
+        // that added up (255)
+        let now = flood(&px, (200, 200), &|p, t| most_apart(p, t) <= 127);
+        let before = flood(&px, (200, 200), &|p, t| added_up(p, t) <= 255);
+        assert!(selected == now, "{brush} at {pressure}: not the plain flood of the measure");
+        // how much of the way round the line covers more than half: the most cover along each of
+        // 720 rays from the middle out across it
+        let dark = (0..720)
+            .filter(|&k| {
+                let t = k as f32 / 720.0 * std::f32::consts::TAU;
+                (60..190).any(|r| {
+                    let (x, y) = ((200.0 + r as f32 * t.cos()) as usize, (200.0 + r as f32 * 0.92 * t.sin()) as usize);
+                    px.get((y * SIDE + x) * 4 + 3).is_some_and(|&a| a > 127)
+                })
+            })
+            .count() as f32
+            / 720.0;
+        let (leaks, leaked) = (now[5 * SIDE + 5], before[5 * SIDE + 5]);
+        let count = |m: &[bool]| m.iter().filter(|&&v| v).count();
+        // the highest cut (of `most`) at which the line still holds the selection, by a measure
+        let holds_to = |apart: &dyn Fn(&[u8], &[u8]) -> u32, most: u32| -> Option<u32> {
+            let leaks = |cut: u32| flood(&px, (200, 200), &|p, t| apart(p, t) <= cut)[5 * SIDE + 5];
+            if leaks(0) {
+                return None;
+            }
+            let (mut lo, mut hi) = (0u32, most);
+            while lo < hi {
+                let mid = (lo + hi).div_ceil(2);
+                if leaks(mid) { hi = mid - 1 } else { lo = mid }
+            }
+            Some(lo)
+        };
+        let held = holds_to(&|a, b| u32::from(most_apart(a, b)), 255).map_or(0.0, |c| f64::from(c) / 255.0);
+        let held_before = holds_to(&added_up, 510).map_or(0.0, |c| f64::from(c) / 510.0);
+        println!(
+            "{brush} at pressure {pressure}: holds the selection at thresholds up to {:.0}% (as before, up to {:.0}%)",
+            held * 100.0,
+            held_before * 100.0
+        );
+        // black ink differs from clear in its cover alone: a line holds at twice the threshold it did
+        assert!(held >= held_before, "{brush} at {pressure}: holds to {held:.3}, before {held_before:.3}");
+        println!(
+            "{brush} at pressure {pressure}: covers more than half on {:.1}% of the way round; selected {} px \
+             (leaks: {leaks}), as before {} px (leaked: {leaked})",
+            dark * 100.0,
+            count(&now),
+            count(&before)
+        );
+        assert!(now[200 * SIDE + 200] && now[200 * SIDE + 260], "{brush} at {pressure}: inside selected");
+        match (brush, pressure) {
+            ("Round Pen", _) => {
+                assert!(!leaks, "a round brush's line holds the selection");
+                assert!(leaked, "as before, opaque black counted as near the clear layer");
+                // about the ring's inside (π·120·110 ≈ 41,500 px, less the line's inner half)
+                assert!((30_000..42_000).contains(&count(&now)), "{} px", count(&now));
+            }
+            (_, p) if p >= 1.0 && dark >= 0.999 => assert!(!leaks, "{brush}: a firm line covering all the way round"),
+            _ => {}
+        }
+    }
+}
+
+/// The Recent set is read for the app's thread at once while a frame holds the canvas (as last
+/// read), and afresh once it is free: a tablet's app thread waited 2.3 s for it behind a frame.
+#[test]
+fn the_recent_set_is_read_at_once_while_a_frame_holds_the_canvas() {
+    use std::time::{Duration, Instant};
+    let s = CanvasSession::new(64, 64);
+    let library = s.brush_library();
+    let set = library.iter().position(|set| set.brushes.len() > 1).expect("a set");
+    s.shared.lock().note_recent((set, 0));
+    let before = s.recent_brushes();
+    assert_eq!(before.first().map(|b| (b.set as usize, b.index)), Some((set, 0)), "{before:?}");
+    let (held, go) = (std::sync::mpsc::channel(), std::sync::mpsc::channel::<()>());
+    let holder = {
+        let (s, held) = (std::sync::Arc::clone(&s), held.0);
+        std::thread::spawn(move || {
+            let _st = s.shared.lock();
+            let _ = held.send(());
+            let _ = go.1.recv_timeout(Duration::from_secs(5));
+        })
+    };
+    held.1.recv_timeout(Duration::from_secs(5)).expect("the other thread holds the canvas");
+    let t = Instant::now();
+    let busy = s.recent_brushes();
+    let quick = t.elapsed();
+    let _ = go.0.send(());
+    holder.join().expect("the holder ends");
+    assert_eq!(busy, before);
+    assert!(quick < Duration::from_millis(200), "{quick:?}");
+    // free again: read afresh
+    s.shared.lock().note_recent((set, 1));
+    assert_eq!(s.recent_brushes().first().map(|b| (b.set as usize, b.index)), Some((set, 1)));
+}
+
 /// A ring on the bottom layer, made the reference (returned), and an empty layer above it, current.
 fn ring_under_an_empty_layer(s: &CanvasSession) -> u64 {
     s.set_brush_size(0.05);
@@ -8063,18 +8225,29 @@ fn a_held_stroke_snaps_to_a_shape_and_is_edited() {
     s.stroke_end(vec![]);
     // still open, and undo is there for it
     assert!(s.info().can_undo);
-    // shown as a circle, then a handle dragged
+    // shown as a circle, then a handle dragged: the opposite handle stays where it was and the
+    // other axis keeps its length, so the circle becomes an ellipse
     let circle = s.quickshape_choose(QuickShapeKind::Circle).unwrap();
     assert_eq!(circle.kind, QuickShapeKind::Circle);
     let moved = s.quickshape_move_handle(0, 190.0, 100.0).unwrap();
     assert!((moved.handles[0] - 190.0).abs() < 1.0, "{:?}", moved.handles);
+    assert_eq!(moved.kind, QuickShapeKind::Ellipse);
+    let (fixed_x, fixed_y) = (circle.handles[4], circle.handles[5]);
+    assert!(
+        (moved.handles[4] - fixed_x).abs() < 0.5 && (moved.handles[5] - fixed_y).abs() < 0.5,
+        "{:?}",
+        moved.handles
+    );
     s.quickshape_done();
     assert!(s.quickshape_info().is_none());
-    // the circle's edge is painted, its middle is not
-    assert_eq!(pixel(&s, 10, 100)[0], 0);
-    assert_eq!(pixel(&s, 100, 100), [255, 255, 255, 255]);
-    s.undo();
+    // the ellipse's edge is painted where the opposite handle stayed, its middle is not, and it
+    // reaches no further left than that (grown about its centre, it reached x = 10)
+    let (edge, middle) = (fixed_x.round() as u32, ((fixed_x + 190.0) / 2.0).round() as u32);
+    assert_eq!(pixel(&s, edge, 100)[0], 0);
+    assert_eq!(pixel(&s, middle, 100), [255, 255, 255, 255]);
     assert_eq!(pixel(&s, 10, 100), [255, 255, 255, 255]);
+    s.undo();
+    assert_eq!(pixel(&s, edge, 100), [255, 255, 255, 255]);
     // a scribble too short to be anything does not snap
     s.stroke_begin(PointerKind::Finger, vec![sample(10.0, 10.0, 0.0)]);
     assert!(s.quickshape_hold().is_none());
@@ -23679,6 +23852,10 @@ fn a_stroke_laid_a_frames_share_at_a_time_shows_each_piece_as_it_is_laid() {
             st.ensure_canvas();
             let Some(canvas) = st.canvas.as_mut() else { continue };
             canvas.set_dry_paced(true, Some(1.0));
+            // (paced as elsewhere than on OpenGL, whose least share a frame is held to what the GPU
+            // gets through: at this crawl a stroke laid again there takes thousands of frames, its
+            // picture held meanwhile; see `slow_gpu_tests`)
+            canvas.pace_as_on_gl(false);
         }
         let Some((set, index)) = library_brush(&s, |b| b.name == name) else { continue };
         assert!(s.select_brush(set, index));
@@ -28532,4 +28709,46 @@ fn the_gaussian_blur_painted_on_reads_its_pyramid_and_on_the_layer_its_sigma() {
     s.adjustment_pencil(true);
     assert_eq!(s.shared.lock().last_filter, Some(Filter::PyramidBlur { amount: 0.6 }));
     s.adjustment_end(false);
+}
+
+/// Preview held shows the layer as it was, let go the adjustment again; Apply or Done while it is
+/// held keeps the adjustment, not the layer as it was (they kept the unadjusted layer).
+#[test]
+fn applying_while_preview_is_held_keeps_the_adjustment() {
+    use crate::Adjustment;
+    let Some(s) = session(64, 64) else { return };
+    s.set_color(1.0, 0.0, 0.0);
+    s.set_brush_size(1.0);
+    s.stroke_begin(PointerKind::Finger, vec![sample(5.0, 32.0, 0.0)]);
+    s.stroke_add((1..12).map(|i| sample(5.0 + i as f32 * 5.0, 32.0, i as f64 * 8.0)).collect());
+    s.stroke_end(vec![]);
+    let red = pixel(&s, 32, 32);
+    assert!(s.adjustment_start(Adjustment::Hsb));
+    s.adjustment_hsb(0.8, 0.5, 0.5);
+    let adjusted = pixel(&s, 32, 32);
+    assert_ne!(adjusted, red);
+    // held (twice, as a hold reports each move), let go
+    s.adjustment_preview(true);
+    s.adjustment_preview(true);
+    assert!(s.adjustment_shown().preview);
+    assert_eq!(pixel(&s, 32, 32), red);
+    s.adjustment_preview(false);
+    assert!(!s.adjustment_shown().preview);
+    assert_eq!(pixel(&s, 32, 32), adjusted);
+    // Apply while held: kept, and the adjustment open again on it
+    s.adjustment_preview(true);
+    s.adjustment_apply();
+    assert_eq!(s.adjustment_shown().adjustment, Some(Adjustment::Hsb));
+    assert!(!s.adjustment_shown().preview);
+    assert_eq!(pixel(&s, 32, 32), adjusted);
+    // Done while held: kept
+    s.adjustment_hsb(0.6, 0.5, 0.5);
+    let again = pixel(&s, 32, 32);
+    assert_ne!(again, adjusted);
+    s.adjustment_preview(true);
+    assert_eq!(pixel(&s, 32, 32), adjusted);
+    assert!(s.adjustment_end(true));
+    assert_eq!(pixel(&s, 32, 32), again);
+    assert!(s.undo().is_some());
+    assert_eq!(pixel(&s, 32, 32), adjusted);
 }

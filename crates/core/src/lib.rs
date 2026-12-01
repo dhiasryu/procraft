@@ -77,6 +77,8 @@ mod interface_size;
 mod kept_colours;
 mod keys;
 mod lasso_fill;
+#[cfg(test)]
+mod lasso_fill_tests;
 #[cfg(target_os = "ios")]
 mod layer;
 mod layer_bundle;
@@ -142,12 +144,15 @@ mod reference_window;
 #[cfg(any(target_os = "android", target_os = "ios"))]
 mod render;
 mod reveal;
+mod row_drag;
 mod run_ends;
 mod scene3d;
 mod selection;
 mod sharp;
 mod side_bar;
 mod side_slider;
+#[cfg(test)]
+mod slow_gpu_tests;
 mod sound_file;
 #[cfg(test)]
 mod stack_tests;
@@ -329,6 +334,7 @@ pub use reference_window::{
     ReferencePictureSize, ReferencePlace, ReferenceShows, ReferenceSize, ReferenceWindowState, reference_picture_size,
     reference_window_first_size, reference_window_fitted, reference_window_size,
 };
+pub use row_drag::{ROW_HOLD_STILL, RowAside, RowDragNow, RowDragging};
 pub use run_ends::{
     CRASH_TARGET, CrashLine, Ended, LoggedRun, RUN_CRASHED, RUN_ENDING, RUN_STARTING_AGAIN, RUN_STOPPED,
     last_runs_in_folder, last_runs_said, log_of_run, run_end_in_folder, runs_in_log,
@@ -1956,14 +1962,16 @@ struct Glass {
 }
 
 /// What the interface reads of the canvas each frame while the view settles (where the view is,
-/// whether it still moves, the guide's lines, the snapped shape's handles), as last read: what it
-/// is told while something holds the canvas a while (see [`Shared::read_seen`]).
+/// whether it still moves, the guide's lines, the snapped shape's handles) and as it draws the
+/// brush library (the Recent set), as last read: what it is told while something holds the canvas
+/// a while (see [`Shared::read_seen`]).
 #[derive(Default)]
 pub(crate) struct Seen {
     pub(crate) view_matrix: Option<Vec<f32>>,
     pub(crate) view_moving: Option<bool>,
     pub(crate) guide: Option<guide::GuideInfo>,
     pub(crate) shape: Option<Option<quickshape::QuickShapeInfo>>,
+    pub(crate) recent_brushes: Option<Vec<brushes::RecentBrush>>,
 }
 
 /// Pen input waiting for the canvas (see [`Shared::queued`]): the stroke's samples in order (those
@@ -3044,6 +3052,10 @@ impl CanvasSession {
         if fill.is_some() {
             style = style.as_fill();
             style.opacity = st.brush(tool).opacity(st.sliders(tool).opacity);
+            // on a plugin's layer it is kept as an item filling its region plainly: shown so
+            if st.plugin_layer_kind(current).is_some() {
+                style.grain = None;
+            }
         }
         let second = st.second_brush(tool, current, &brush, &style).filter(|_| fill.is_none());
         let diameter = diameter * st.brush_scale();
@@ -3163,7 +3175,7 @@ impl CanvasSession {
         });
         // a fill's path goes on with the stroke's
         match fill {
-            Some(shown) => st.begin_fill(shown, &builder, &canvas_samples),
+            Some(shown) => st.begin_fill(shown, &builder, &canvas_samples, style.opacity),
             None => st.filling = None,
         }
         let Some(canvas) = st.canvas.as_mut() else { return };
