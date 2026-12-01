@@ -2819,6 +2819,9 @@ enum Op {
     Fill(LayerId, [u8; 3]),
     /// The document changed structurally; `before` is how it was.
     Record(Box<Document>),
+    /// Only which layers are chosen changed; `before` is the document as it was. An undo step as
+    /// [`Op::Record`] is, but the pictures cached of what isn't worked on stay good.
+    Select(Box<Document>),
     /// Layers were added as copies: (from, to) pairs.
     Duplicate {
         pairs: Vec<(LayerId, LayerId)>,
@@ -3173,6 +3176,7 @@ fn makes_step(op: &Op) -> bool {
             | Op::Invert(..)
             | Op::Fill(..)
             | Op::Record(_)
+            | Op::Select(_)
             | Op::OutsideChange(_)
             | Op::Duplicate { .. }
             | Op::MergeDown { .. }
@@ -6887,6 +6891,16 @@ impl Canvas {
         self.invalidate();
     }
 
+    /// Only which layers are chosen (the current one, those picked) changed in the document:
+    /// `before` is how it was, for undo. Unlike [`Canvas::record_document`] the cached pictures
+    /// are kept: a layer chosen among the items worked on already composites at once, and one
+    /// above them only needs those in between added to the picture of what is below.
+    pub fn record_selection(&mut self, before: Document) {
+        self.dragged = None;
+        self.end_stroke();
+        self.ops.push(Op::Select(Box::new(before)));
+    }
+
     /// `to` (already in the document) was made as a copy of `from`; `before` is the document
     /// without it.
     pub fn duplicate_layer(&mut self, from: LayerId, to: LayerId, before: Document) {
@@ -7935,6 +7949,7 @@ impl Canvas {
         for op in &self.ops {
             match op {
                 Op::Record(d)
+                | Op::Select(d)
                 | Op::Duplicate { before: d, .. }
                 | Op::MergeDown { before: d, .. }
                 | Op::MergeMany { before: d, .. }
@@ -8018,6 +8033,7 @@ impl Canvas {
         }
         for op in &self.ops {
             if let Op::Record(d)
+            | Op::Select(d)
             | Op::Duplicate { before: d, .. }
             | Op::MergeDown { before: d, .. }
             | Op::MergeMany { before: d, .. }
@@ -9393,7 +9409,7 @@ impl Canvas {
                     }
                     self.dirty = self.full();
                 }
-                Op::Record(before) => {
+                Op::Record(before) | Op::Select(before) => {
                     self.push_step(Step {
                         made: 0,
                         name: None,
@@ -11799,6 +11815,28 @@ impl Canvas {
         Some((tops, start..end))
     }
 
+    /// Whether layer `id` needs its texture to composite: it shows, or it is the one worked on
+    /// (or whose settings are dragged). A hidden layer, or one in a hidden group, is drawn
+    /// nowhere: brought back from its compressed copy it only cost time and memory.
+    fn needs_texture(&self, doc: &Document, id: LayerId) -> bool {
+        doc.shows(id) || id == doc.current() || self.dragged == Some(id)
+    }
+
+    /// How many of the items at the bottom of `below_items` the picture in `caches` holds
+    /// already, as they composite now: the picture of what is below goes on from there. None if
+    /// it must be made from the background up.
+    fn below_kept(doc: &Document, caches: &Caches, below_items: &[LayerId]) -> Option<usize> {
+        let kept = caches.below_items.len();
+        let next = below_items.get(kept)?;
+        // (never from within a clipping group, which composites as one)
+        let clipped = doc.layer(*next).is_some_and(|l| l.clipped);
+        let same = kept > 0
+            && !clipped
+            && below_items.starts_with(&caches.below_items)
+            && items_key(doc, &caches.below_items, true) == caches.below_key;
+        same.then_some(kept)
+    }
+
     /// Makes (or keeps) the caches the composite is made around, while they are used: what is
     /// below the items worked on and what is above them, each remade only when what it was made
     /// from changed.
@@ -11825,7 +11863,7 @@ impl Canvas {
             // every layer
             let needed: Vec<LayerId> = match self.shown_frames(doc) {
                 Some(shown) => shown.into_iter().collect(),
-                None => doc.pixel_layer_ids().collect(),
+                None => doc.pixel_layer_ids().filter(|id| self.needs_texture(doc, *id)).collect(),
             };
             self.restore_all(gpu, needed, false);
             return;
@@ -11874,17 +11912,21 @@ impl Canvas {
         let full = self.full();
         let remake_below = caches.below_items != below_items || caches.below_key != below_key;
         let remake_above = caches.above_items != above_items || caches.above_key != above_key;
+        // chosen further up than before, what was below stays below: only those between are added
+        let kept_below = Self::below_kept(doc, &caches, &below_items);
         // what is composited needs its layers: the items worked on (and what the first is clipped
         // to), and what is cached when it is made again
         let mut needed: Vec<LayerId> =
             tops.get(live.clone()).unwrap_or_default().iter().flat_map(|t| item_layers(doc, *t)).collect();
         needed.extend(tops.get(live.start).into_iter().flat_map(|first| clip_base_and_mask(doc, *first)));
         if remake_below {
-            needed.extend(below_items.iter().flat_map(|t| item_layers(doc, *t)));
+            let added = below_items.get(kept_below.unwrap_or(0)..).unwrap_or_default();
+            needed.extend(added.iter().flat_map(|t| item_layers(doc, *t)));
         }
         if remake_above {
             needed.extend(above_items.iter().flat_map(|t| item_layers(doc, *t)));
         }
+        needed.retain(|id| self.needs_texture(doc, *id));
         let most = self.most_resident();
         // (a group has no texture of its own to bring back: only its layers do)
         let missing = needed
@@ -11903,12 +11945,13 @@ impl Canvas {
             keep.extend(tops.get(live.start).into_iter().flat_map(|first| clip_base_and_mask(doc, *first)));
             keep.extend(self.active.map(|a| a.layer));
             keep.extend(self.held.as_ref().map(|h| h.layer));
-            self.restore_all(gpu, keep.iter().copied().collect::<Vec<_>>(), false);
+            let shown: Vec<LayerId> = keep.iter().copied().filter(|id| self.needs_texture(doc, *id)).collect();
+            self.restore_all(gpu, shown, false);
             // the work so far first, so what is cached is made from it
             self.send_now(gpu, encoder, uniforms);
             let mut start = device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("remake") });
             let mut start_uniforms = UniformData::default();
-            if remake_below {
+            if remake_below && kept_below.is_none() {
                 let offset = start_uniforms.push(&self.background_uniform(doc));
                 let mut pass =
                     render_pass(&mut start, "below", &caches.below.view, wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT));
@@ -11931,7 +11974,7 @@ impl Canvas {
             caches.live_layers = caches.live.iter().flat_map(|t| item_layers(doc, *t)).collect();
             self.remake = Some(Remake {
                 caches,
-                below: remake_below.then_some((0, 0)),
+                below: remake_below.then_some((kept_below.unwrap_or(0), 0)),
                 above: remake_above.then_some((0, 0)),
                 below_items,
                 below_key,
@@ -11948,7 +11991,7 @@ impl Canvas {
             return;
         }
         self.restore_all(gpu, needed, false);
-        if remake_below {
+        if remake_below && kept_below.is_none() {
             let offset = uniforms.push(&self.background_uniform(doc));
             {
                 let mut pass =
@@ -11960,7 +12003,8 @@ impl Canvas {
             }
             let stack = caches.below.stack(&self.composite_second, gpu);
             let mut current = 0;
-            self.composite_items(gpu, doc, encoder, uniforms, full, &below_items, true, &stack, &mut current);
+            let added = below_items.get(kept_below.unwrap_or(0)..).unwrap_or_default();
+            self.composite_items(gpu, doc, encoder, uniforms, full, added, true, &stack, &mut current);
             stack.settle(gpu, encoder, full, current);
             caches.below_items = below_items;
             caches.below_key = below_key;
@@ -12459,6 +12503,8 @@ impl Canvas {
                 let mut more: Vec<LayerId> =
                     items.get(unit.clone()).unwrap_or_default().iter().flat_map(|t| item_layers(doc, *t)).collect();
                 more.extend(clip_base_and_mask(doc, item));
+                // (what is hidden stays where it is: nothing of it is drawn)
+                more.retain(|id| self.needs_texture(doc, *id));
                 // the time counts bringing layers back, not the compositing after: the count
                 // keeps a part whose layers come back quickly from compositing too long
                 let late = std::time::Instant::now() >= deadline;
@@ -12648,7 +12694,10 @@ impl Canvas {
             | Op::Name(_)
             | Op::OutsideChange(_)
             | Op::Collapse
-            | Op::Within(_) => true,
+            | Op::Within(_)
+            // (which layers are chosen changes no pixels: the caches are made again only as far
+            // as what is worked on moved, see `ensure_caches`)
+            | Op::Select(_) => true,
             Op::Undo => only_live(self.undo.last()),
             Op::Redo => only_live(self.redo.last()),
             Op::TransformBegin(id)

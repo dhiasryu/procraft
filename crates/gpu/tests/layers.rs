@@ -1674,3 +1674,169 @@ fn the_gpu_memory_set_aside_stays_near_what_is_used() {
     assert!(between >= before);
     assert_eq!(gpu.errors(), 0);
 }
+
+/// Layers chosen one after another, as the Layers panel does: the caches are kept, or the picture
+/// of what is below goes on from the one made, and every composite is the full one's, with room
+/// for every layer and with most of them parked.
+#[test]
+fn layers_chosen_one_after_another_composite_the_same() {
+    let Some((gpu, _, _)) = setup() else { return };
+    for budget in [1u64 << 30, 3 * u64::from(W * W * 4)] {
+        let docs = [Document::new(W, W), Document::new(W, W)];
+        let canvases = [Canvas::new(&gpu, &docs[0]).unwrap(), Canvas::new(&gpu, &docs[1]).unwrap()];
+        let mut t = Twins { docs, canvases };
+        t.canvases[0].set_resident_budget(budget);
+        let modes = [BlendMode::Normal, BlendMode::Multiply, BlendMode::Screen, BlendMode::Difference];
+        t.each(|doc, canvas| {
+            let base = doc.current();
+            fill(canvas, doc, base, [180, 180, 180]);
+            let add = |doc: &mut Document, canvas: &mut Canvas, i: u8| {
+                let id = doc.add_layer();
+                doc.set_blend(id, modes[usize::from(i) % modes.len()]);
+                let at = Vec2::new(f32::from(i % 4) * 4.0 + 2.0, f32::from(i / 4) * 4.0 + 3.0);
+                paint(canvas, doc, id, [i.wrapping_mul(23), 220 - i * 12, 90], at, 4.0, StrokeTool::Paint);
+                id
+            };
+            for i in 0..4 {
+                add(doc, canvas, i);
+            }
+            // a layer clipped to the one below it
+            let clipped = add(doc, canvas, 4);
+            doc.set_clipped(clipped, true);
+            // a group of three, one of them hidden
+            let a = add(doc, canvas, 5);
+            let b = add(doc, canvas, 6);
+            let c = add(doc, canvas, 7);
+            doc.set_visible(b, false);
+            doc.set_current(a);
+            doc.toggle_pick(b);
+            doc.toggle_pick(c);
+            let group = doc.group_chosen().unwrap();
+            doc.set_current(group);
+            doc.clear_picks();
+            for i in 8..12 {
+                add(doc, canvas, i);
+            }
+            // and a hidden layer between them
+            let hidden = add(doc, canvas, 12);
+            doc.set_visible(hidden, false);
+            add(doc, canvas, 13);
+            doc.set_current(base);
+            canvas.invalidate();
+        });
+        t.same(&gpu, 2, "made");
+        let ids: Vec<LayerId> = t.docs[0].layers().iter().map(|l| l.id).collect();
+        let choose = |t: &mut Twins, id: LayerId| {
+            t.each(|doc, canvas| {
+                let before = doc.clone();
+                doc.set_current(id);
+                canvas.record_selection(before);
+            });
+        };
+        // up one at a time, then down, then far jumps
+        let up: Vec<usize> = (0..ids.len()).collect();
+        let down: Vec<usize> = (0..ids.len()).rev().collect();
+        let jumps = vec![2, ids.len() - 1, 0, 7, 9, 1, ids.len() - 2];
+        for (k, i) in up.into_iter().chain(down).chain(jumps).enumerate() {
+            let id = ids[i];
+            choose(&mut t, id);
+            t.same(&gpu, 2, &format!("budget {budget}, choice {k}: layer {i}"));
+            // painted on where it can be, and the picture still the full one's
+            let doc = &t.docs[0];
+            let paintable = doc.shows(id) && doc.members(Some(id)).is_empty();
+            if paintable && k % 3 == 0 {
+                t.each(|doc, canvas| {
+                    let at = Vec2::new((k % 14) as f32 + 1.0, (i % 14) as f32 + 1.0);
+                    paint(canvas, doc, id, [250, 20, 200], at, 2.0, StrokeTool::Paint);
+                });
+                t.same(&gpu, 2, &format!("budget {budget}, choice {k}: painted on layer {i}"));
+            }
+        }
+        // a choice is an undo step still
+        t.each(|_, canvas| canvas.undo());
+        t.same(&gpu, 2, &format!("budget {budget}: undone"));
+        // chosen and drawn on before any render between
+        t.each(|doc, canvas| {
+            let before = doc.clone();
+            doc.set_current(ids[2]);
+            canvas.record_selection(before);
+            paint(canvas, doc, ids[2], [0, 250, 0], Vec2::new(7.0, 7.0), 3.0, StrokeTool::Paint);
+        });
+        t.same(&gpu, 2, &format!("budget {budget}: chosen and painted at once"));
+    }
+}
+
+/// Choosing another layer of the group worked on moves nothing between what is cached and what is
+/// composited live: no cache is made again.
+#[test]
+fn choosing_within_the_group_worked_on_keeps_the_caches() {
+    let Some((gpu, mut doc, mut canvas)) = setup() else { return };
+    canvas.set_resident_budget(1 << 30);
+    let base = doc.current();
+    fill(&mut canvas, &doc, base, [90, 90, 90]);
+    let a = doc.add_layer();
+    paint(&mut canvas, &doc, a, [200, 60, 60], Vec2::new(5.0, 5.0), 3.0, StrokeTool::Paint);
+    let b = doc.add_layer();
+    paint(&mut canvas, &doc, b, [60, 200, 60], Vec2::new(9.0, 9.0), 3.0, StrokeTool::Paint);
+    doc.set_current(a);
+    doc.toggle_pick(b);
+    let group = doc.group_chosen().unwrap();
+    doc.set_current(a);
+    doc.clear_picks();
+    assert_ne!(group, a);
+    canvas.invalidate();
+    canvas.render_finished(&gpu, &mut doc);
+    assert!(canvas.composites_cached());
+    for id in [b, a, group, b] {
+        let before = doc.clone();
+        doc.set_current(id);
+        canvas.record_selection(before);
+        canvas.render(&gpu, &mut doc, None);
+        assert!(!canvas.busy(), "the caches made again");
+        assert!(canvas.composites_cached(), "the caches let go");
+    }
+    assert_eq!(gpu.errors(), 0, "GPU validation errors");
+}
+
+/// Layers hidden stay compressed while others are chosen, and come back as they were once shown.
+#[test]
+fn hidden_layers_stay_parked_until_shown() {
+    let Some((gpu, _, _)) = setup() else { return };
+    let mut doc = Document::new(W, W);
+    for _ in 0..11 {
+        doc.add_layer();
+    }
+    let ids: Vec<LayerId> = doc.layers().iter().map(|l| l.id).collect();
+    for &id in &ids[1..9] {
+        doc.set_visible(id, false);
+    }
+    doc.set_current(ids[10]);
+    let pixels: Vec<Vec<u8>> =
+        (0..ids.len()).map(|i| [(i * 20) as u8, 90, 200, 255].repeat((W * W) as usize)).collect();
+    let docs = [doc.clone(), doc];
+    let canvases = [Canvas::new(&gpu, &docs[0]).unwrap(), Canvas::new(&gpu, &docs[1]).unwrap()];
+    let mut t = Twins { docs, canvases };
+    t.canvases[0].set_resident_budget(1 << 30);
+    for (id, px) in ids.iter().zip(&pixels) {
+        t.canvases[0].park_pixels(*id, px).unwrap();
+        t.canvases[1].upload_layer(&gpu, *id, px).unwrap();
+    }
+    t.same(&gpu, 2, "opened");
+    for id in [ids[0], ids[11], ids[9]] {
+        t.each(|doc, canvas| {
+            let before = doc.clone();
+            doc.set_current(id);
+            canvas.record_selection(before);
+        });
+        t.same(&gpu, 2, "chosen");
+    }
+    assert_eq!(t.canvases[0].parked_layers(), 8, "the hidden layers brought back");
+    let shown = ids[8];
+    t.each(|doc, canvas| {
+        let before = doc.clone();
+        doc.set_visible(shown, true);
+        canvas.record_document(before);
+    });
+    t.same(&gpu, 2, "one shown");
+    assert_eq!(t.canvases[0].parked_layers(), 7);
+}

@@ -1,0 +1,45 @@
+name: Uji mesin gambar
+
+# Tes mesin gambar dengan GPU perangkat lunak (Mesa lavapipe), supaya tes GPU tidak dilewati.
+on:
+  push:
+    branches: [optimasi-menu-layer]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  uji:
+    name: Tes (${{ matrix.versi }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        # "main" sebagai pembanding: kegagalan yang sama di sana bukan dari perubahan ini
+        versi: [perubahan, main]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.versi == 'main' && 'main' || github.ref }}
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.99.0"
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Pasang GPU perangkat lunak
+        run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers libvulkan1
+      - name: Format dan clippy
+        if: matrix.versi == 'perubahan'
+        run: |
+          cargo fmt --all --check
+          cargo clippy -p procraft-gpu -p procraft-core --all-targets -- -D warnings
+      - name: Tes layer
+        run: cargo test -p procraft-gpu --test layers -- --test-threads=1
+      - name: Tes mesin gambar lengkap
+        if: success() || failure()
+        run: cargo test -p procraft-gpu -p procraft-engine --no-fail-fast -- --test-threads=1
+      - name: Tes inti
+        if: success() || failure()
+        run: cargo test -p procraft-core --no-fail-fast

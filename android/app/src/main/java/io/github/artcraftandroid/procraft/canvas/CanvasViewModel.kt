@@ -10266,7 +10266,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // no layer's pixels change, so the thumbnails stay (an artwork's hundreds would load again)
-    fun selectLayer(id: ULong) = layerChange(thumbs = false) { it.selectLayer(id) }
+    fun selectLayer(id: ULong) = choiceChange { it.selectLayer(id) }
 
     /**
      * [l]'s box tapped: it shows or hides, saying so in the notice band as measured ("Hide layer"), or, with a
@@ -10489,9 +10489,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     val anyPicked: Boolean get() = layers.any { it.picked }
 
     /** Picks layer [l] to act on with the current one, or unpicks it. */
-    fun pickLayer(l: LayerInfo) = layerChange(thumbs = false) { it.pickLayer(l.id) }
+    fun pickLayer(l: LayerInfo) = choiceChange { it.pickLayer(l.id) }
 
-    fun pickAllLayers() = layerChange(thumbs = false) { it.pickAllLayers() }
+    fun pickAllLayers() = choiceChange { it.pickAllLayers() }
 
     fun groupPicked() = layerChange { it.groupPicked() }
 
@@ -10586,6 +10586,29 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         if (thumbs && layersShown) refreshThumbnails()
     }
 
+    /**
+     * A change of only which layers are chosen: the picture stays as it was, so what shows it (the
+     * Reference windows, the time-lapse, the background, the colour space) isn't read again, each
+     * read waiting for the canvas while it draws.
+     */
+    private fun choiceChange(f: (CanvasSession) -> Any?) {
+        // an animation shows the frames round the current one: choosing another changes the picture
+        if (animation != null) return layerChange(thumbs = false, f)
+        val s = session ?: return
+        f(s)
+        failureWatch.poke()
+        watchFill(s)
+        if (quickShape != null && s.quickshapeInfo() == null) {
+            quickShape = null
+            quickShapeEditing = false
+        }
+        layers = s.layers()
+        followMaskColour()
+        // drawing assist is the current layer's
+        if (guide != null) guide = s.guide()
+        refreshFlags()
+    }
+
     /** Re-reads the layers and undo state from the session. */
     fun refresh() {
         val s = session ?: return
@@ -10624,38 +10647,57 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         if (layersShown) refreshThumbnails()
     }
 
+    private var thumbnailsJob: Job? = null
+    private var thumbnailsStale = false
+
+    /**
+     * One reading at a time, the current layer's first: every row's asked for at once, they all
+     * waited on the canvas together, and the app's own calls behind them.
+     */
     private fun refreshThumbnails() {
-        val s = session ?: return
-        viewModelScope.launch {
-            val versions = withContext(Dispatchers.Default) { runCatching { s.layerVersions() }.getOrNull() } ?: return@launch
-            if (session !== s) return@launch
-            for (v in versions) {
-                if (v.id !in thumbnails || thumbnailVersions[v.id] != v.version) loadThumbnail(v.id, v.version)
-            }
+        if (session == null) return
+        if (thumbnailsJob?.isActive == true) {
+            thumbnailsStale = true
+            return
+        }
+        thumbnailsJob = viewModelScope.launch {
+            do {
+                thumbnailsStale = false
+                val s = session ?: break
+                val versions = withContext(Dispatchers.Default) { runCatching { s.layerVersions() }.getOrNull() } ?: break
+                val current = layers.firstOrNull { it.current }?.id
+                // top row first, as the panel lists them
+                for (v in versions.asReversed().sortedByDescending { it.id == current }) {
+                    if (session !== s) break
+                    if (v.id !in thumbnails || thumbnailVersions[v.id] != v.version) readThumbnail(s, v.id, v.version)
+                }
+            } while (thumbnailsStale)
         }
     }
 
     /** Reads layer [id]'s thumbnail; [version], its pixels' version when asked (none: not known). */
     private fun loadThumbnail(id: ULong, version: ULong? = null) {
         val s = session ?: return
-        viewModelScope.launch {
-            val image = withContext(Dispatchers.Default) {
-                // one the core fails to read keeps the one shown, and goes in the log
-                val t = try {
-                    s.layerThumbnail(id, THUMB_SIDE.toUInt())
-                } catch (fault: io.github.artcraftandroid.procraft.core.InternalException) {
-                    AppLog.e("layers", "a layer's thumbnail failed in the core", fault)
-                    null
-                }
-                if (t == null || t.width == 0u || t.height == 0u || t.rgba.size < t.width.toInt() * t.height.toInt() * 4) return@withContext null
-                val bitmap = io.github.artcraftandroid.procraft.ui.CanvasSpace.tag(Bitmap.createBitmap(t.width.toInt(), t.height.toInt(), Bitmap.Config.ARGB_8888))
-                bitmap.copyPixelsFromBuffer(ByteBuffer.wrap(t.rgba))
-                bitmap.asImageBitmap()
+        viewModelScope.launch { readThumbnail(s, id, version) }
+    }
+
+    private suspend fun readThumbnail(s: CanvasSession, id: ULong, version: ULong?) {
+        val image = withContext(Dispatchers.Default) {
+            // one the core fails to read keeps the one shown, and goes in the log
+            val t = try {
+                s.layerThumbnail(id, THUMB_SIDE.toUInt())
+            } catch (fault: io.github.artcraftandroid.procraft.core.InternalException) {
+                AppLog.e("layers", "a layer's thumbnail failed in the core", fault)
+                null
             }
-            if (image != null && session === s) {
-                thumbnails[id] = image
-                if (version != null) thumbnailVersions[id] = version else thumbnailVersions.remove(id)
-            }
+            if (t == null || t.width == 0u || t.height == 0u || t.rgba.size < t.width.toInt() * t.height.toInt() * 4) return@withContext null
+            val bitmap = io.github.artcraftandroid.procraft.ui.CanvasSpace.tag(Bitmap.createBitmap(t.width.toInt(), t.height.toInt(), Bitmap.Config.ARGB_8888))
+            bitmap.copyPixelsFromBuffer(ByteBuffer.wrap(t.rgba))
+            bitmap.asImageBitmap()
+        }
+        if (image != null && session === s) {
+            thumbnails[id] = image
+            if (version != null) thumbnailVersions[id] = version else thumbnailVersions.remove(id)
         }
     }
 

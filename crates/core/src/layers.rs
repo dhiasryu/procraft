@@ -625,7 +625,7 @@ impl CanvasSession {
             }
         }
         let ok = self
-            .change("select layer", |d| {
+            .change_chosen("select layer", |d| {
                 d.clear_picks();
                 d.set_current(id).then_some(())
             })
@@ -648,12 +648,12 @@ impl CanvasSession {
 
     /// Picks layer `id` to act on with the current one, or unpicks it: an undo step.
     pub fn pick_layer(&self, id: u64) -> bool {
-        self.change("pick layer", |d| d.toggle_pick(LayerId(id)).then_some(())).is_some()
+        self.change_chosen("pick layer", |d| d.toggle_pick(LayerId(id)).then_some(())).is_some()
     }
 
     /// Picks every layer: an undo step.
     pub fn pick_all_layers(&self) -> bool {
-        self.change("select all layers", |d| d.pick_all().then_some(())).is_some()
+        self.change_chosen("select all layers", |d| d.pick_all().then_some(())).is_some()
     }
 
     /// The current and picked layers, bottom first.
@@ -1541,6 +1541,24 @@ impl CanvasSession {
         if let Some(canvas) = st.canvas.as_mut() {
             canvas.name_next_step(name);
             canvas.record_document(before);
+        }
+        st.revision += 1;
+        self.shared.frame(st);
+        Some(out)
+    }
+
+    /// [`CanvasSession::change`] of only which layers are chosen: the canvas keeps its cached
+    /// pictures (see [`procraft_gpu::Canvas::record_selection`]).
+    pub(crate) fn change_chosen<T>(&self, name: &str, f: impl FnOnce(&mut Document) -> Option<T>) -> Option<T> {
+        let mut guard = self.shared.lock();
+        let st = &mut *guard;
+        st.finish_stroke();
+        st.settle();
+        let before = st.doc.clone();
+        let out = f(&mut st.doc)?;
+        if let Some(canvas) = st.canvas.as_mut() {
+            canvas.name_next_step(name);
+            canvas.record_selection(before);
         }
         st.revision += 1;
         self.shared.frame(st);
