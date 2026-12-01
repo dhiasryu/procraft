@@ -11991,9 +11991,10 @@ impl Canvas {
             return;
         }
         self.restore_all(gpu, needed, false);
-        if remake_below && kept_below.is_none() {
-            let offset = uniforms.push(&self.background_uniform(doc));
-            {
+        if remake_below {
+            // from the background up, unless the picture holds the items below already
+            if kept_below.is_none() {
+                let offset = uniforms.push(&self.background_uniform(doc));
                 let mut pass =
                     render_pass(encoder, "below", &caches.below.view, wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT));
                 pass.set_pipeline(&self.pipelines.solid);
