@@ -10,16 +10,24 @@
 //! - PROCRAFT_COMMIT: the commit the build was made from (CI's `GITHUB_SHA`, else git's), its first
 //!   nine digits, and "+" after them where the files differ from it; "unknown" without either. A
 //!   shared log says which build it came from: every test build of a version names that version.
+//! - PROCRAFT_VERSION: the app's version, the one number a release is tagged with
+//!   (procraft.version in android/gradle.properties, as the desktop app reads it too): version 2
+//!   plugins say the oldest app they run on, and are held to it.
 
 use std::path::{Path, PathBuf};
 
 /// The files whose code or tables the pictures are drawn by.
-const DRAWING: [&str; 3] = ["../engine/src/textures.rs", "../engine/src/stock_tones.rs", "src/stand_ins.rs"];
+const DRAWING: [&str; 4] =
+    ["../engine/src/textures.rs", "../engine/src/stock_tones.rs", "../engine/src/stock_spectra.rs", "src/stand_ins.rs"];
 
 /// The folders whose code a sample stroke is drawn by, and the file naming the libraries built
 /// with.
 const PREVIEW_FOLDERS: [&str; 3] = ["../engine/src", "../gpu/src", "src"];
 const LOCK: &str = "../../Cargo.lock";
+/// Where the app's version is written.
+const PROPERTIES: &str = "../../android/gradle.properties";
+const QUICK_LOOKS: &str = "../../assets/brushes/quick-look.zip";
+const STOCK_ART: [&str; 2] = ["../../assets/stock", "../../assets/stock-sources"];
 
 fn main() {
     let drawing: Vec<PathBuf> = DRAWING.iter().map(PathBuf::from).collect();
@@ -29,10 +37,34 @@ fn main() {
         println!("cargo:rerun-if-changed={folder}");
         code_in(Path::new(folder), &mut previews);
     }
+    for folder in STOCK_ART {
+        println!("cargo:rerun-if-changed={folder}");
+        previews.extend(
+            std::fs::read_dir(folder)
+                .into_iter()
+                .flatten()
+                .flatten()
+                .map(|f| f.path())
+                .filter(|p| p.extension().is_some_and(|ext| ext == "png" || ext == "jpg")),
+        );
+    }
+    println!("cargo:rerun-if-changed={QUICK_LOOKS}");
+    println!("cargo:rustc-check-cfg=cfg(stock_quick_looks)");
+    if Path::new(QUICK_LOOKS).is_file() {
+        println!("cargo:rustc-cfg=stock_quick_looks");
+    }
     println!("cargo:rerun-if-changed={LOCK}");
     previews.sort();
     previews.push(PathBuf::from(LOCK));
     println!("cargo:rustc-env=PROCRAFT_PREVIEW_KEY={:016x}", key_of(&previews));
+    println!("cargo:rerun-if-changed={PROPERTIES}");
+    let version = std::fs::read_to_string(PROPERTIES)
+        .ok()
+        .and_then(|text| text.lines().find_map(|l| l.trim().strip_prefix("procraft.version=").map(str::to_owned)))
+        .map(|v| v.trim().to_owned())
+        .filter(|v| !v.is_empty())
+        .unwrap_or_else(|| std::env::var("CARGO_PKG_VERSION").unwrap_or_default());
+    println!("cargo:rustc-env=PROCRAFT_VERSION={version}");
     println!("cargo:rustc-env=PROCRAFT_COMMIT={}", commit());
 }
 
@@ -72,7 +104,8 @@ fn key_of(paths: &[PathBuf]) -> u64 {
         println!("cargo:rerun-if-changed={}", path.display());
         let text = std::fs::read(path).unwrap_or_default();
         let name = path.to_string_lossy().replace('\\', "/");
-        for byte in name.bytes().chain(text.into_iter().filter(|&b| b != b'\r')) {
+        let artwork = path.extension().is_some_and(|ext| ext == "png" || ext == "jpg");
+        for byte in name.bytes().chain(text.into_iter().filter(|&b| artwork || b != b'\r')) {
             key = (key ^ u64::from(byte)).wrapping_mul(0x0100_0000_01b3);
         }
     }

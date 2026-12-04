@@ -156,6 +156,10 @@ pub struct Interface {
     named_layouts: Arc<procraft_core::NamedLayouts>,
     /// The interface is hidden (full screen).
     bars_hidden: bool,
+    /// Automatic Full Screen hid the bars (they come back after its delay; hidden by hand they
+    /// stay), and when a stroke was last laid (the input's clock, seconds).
+    auto_hid_bars: bool,
+    last_laid: f64,
     /// A layer copied or cut, to paste.
     clipboard: Option<procraft_core::ThumbnailImage>,
     /// The system's clipboard: what is copied here goes on it for other apps, and what they copy
@@ -222,6 +226,12 @@ pub struct Interface {
     pdf_for: Option<Format>,
     /// A plugin file's one screen, and the file while it asks.
     plugin_alert: Alert,
+    /// Safe mode's question on this start, while it is up: the app ended in the foreground with
+    /// plugins running last time.
+    safe_alert: Alert,
+    safe_asked: bool,
+    /// The plugins were handed the app's platform (and told it is in the foreground).
+    plugins_platform: bool,
     plugin_file: Option<Vec<u8>>,
     /// An export under way, as its card shows it.
     pub export_card: crate::export_card::ExportCard,
@@ -316,6 +326,8 @@ impl Interface {
             editing_layout: false,
             bar_slides: [0.0; 4],
             bars_hidden: false,
+            auto_hid_bars: false,
+            last_laid: 0.0,
             clipboard: None,
             system_clipboard: SystemClipboard::new(is_picture),
             paste_shown: false,
@@ -355,6 +367,9 @@ impl Interface {
             pdf_alert: Alert::default(),
             pdf_for: None,
             plugin_alert: Alert::default(),
+            safe_alert: Alert::default(),
+            safe_asked: false,
+            plugins_platform: false,
             plugin_file: None,
             export_card: crate::export_card::ExportCard::default(),
             keep_brushes: false,
@@ -575,12 +590,15 @@ impl Interface {
         let typing = self.typing;
         self.gallery_button = None;
         self.show_frame(ui, session, input);
+        let ctx = ui.ctx().clone();
+        self.plugin_commands(&ctx, session);
         // the colour as it now is kept (written only as it changes)
         self.colours.keep();
         // the library closed this frame lets go of what draws its strokes
         self.library.after_frame(session);
         let ctx = ui.ctx();
         self.follow_held(ctx, session);
+        self.follow_auto_bars(ctx, session);
         if !typing && escape_untaken(ctx) && self.canvas_shown() && input.idle() {
             session.settle_upright();
         }
@@ -949,10 +967,10 @@ impl Interface {
             self.prefs.side_bar_centre = centre;
             self.prefs.keep();
         }
-        if taps.undo {
+        for _ in 0..taps.undo {
             self.undo(session);
         }
-        if taps.redo {
+        for _ in 0..taps.redo {
             self.redo(session);
         }
         // the modify button tapped does what Tap □ is set to (opens or closes the eyedropper at
@@ -1669,6 +1687,8 @@ impl Interface {
                 TouchCommand::GuideNodeTapped { point, x, y } => {
                     self.guide_editor.node_tapped(ctx, point, egui::pos2(x, y) / ctx.pixels_per_point());
                 }
+                // (the crop's frame is read each frame)
+                TouchCommand::CropChanged => {}
             }
         }
         // a slid threshold redoes the whole fill: once a frame, at the last
@@ -2151,7 +2171,8 @@ impl Interface {
     /// `held` let go at window point `at`: over a row of the layers panel next to it (back among
     /// their own rows, moved there); over another artwork's canvas above its current layer, one
     /// ready to transform as a picture brought in is; over the canvas they came from, copied to
-    /// the top.
+    /// the top. Brought into another artwork, the import card shows the top one's name with its
+    /// check as they land.
     fn drop_held(&mut self, session: &CanvasSession, held: &crate::held_layers::Held, at: egui::Pos2) {
         let same = held.from.is_some() && held.from == self.artwork_dir;
         if same && let Some(place) = self.layers.drop_at(session, Some(held.layer), at) {
@@ -2170,6 +2191,12 @@ impl Interface {
         if session.drop_layers(Arc::clone(&held.bundle), place).is_none() {
             crate::files::no_room(session);
             return;
+        }
+        if !same && !self.export_card.busy() {
+            // in already: the pie full with its check at once
+            let name = held.bundle.name();
+            let card = self.export_card.start_importing(|| 1.0, Box::new(move || Some(("Importing", name.clone()))));
+            card.ended(true);
         }
         if place == procraft_core::LayerDrop::AboveCurrent && held.items == 1 {
             self.toggle_transform(session);
@@ -2364,7 +2391,7 @@ impl Interface {
             // straight back as a new layer: what is on the clipboard stays there
             Choice::CutAndPaste => {
                 if let Some(cut) = self.layer_cut(session) {
-                    self.paste_image(session, cut, false);
+                    self.paste_selection(session, cut);
                 }
             }
             Choice::Paste => self.paste(ctx, false),
@@ -2465,15 +2492,35 @@ impl Interface {
         self.system_clipboard.busy()
     }
 
-    /// What was copied or cut here, pasted as a new layer (a private one, if `private`).
+    /// What was copied or cut here, pasted as a new layer (a private one, if `private`), ready to
+    /// move as a picture brought in is (Transform on).
     fn paste_own(&mut self, session: &CanvasSession, private: bool) {
         self.open = None;
         let Some(image) = self.clipboard.clone() else { return };
-        self.paste_image(session, image, private);
+        if self.model && !session.model_flat() {
+            if !session.model_picture_begin(image, false) {
+                crate::files::no_room(session);
+            }
+            return;
+        }
+        // a move under way is kept first: the new layer is what moves next
+        if self.transform.on {
+            self.transform.end(session, true);
+            self.selection.changed(session);
+        }
+        // (pasted into the current mask by a plugin: nothing new to move)
+        let into_mask = !private && session.pastes_into_mask();
+        let pasted = if private { session.paste_private(image) } else { session.paste(image) };
+        match pasted {
+            Some(_) if !into_mask => self.toggle_transform(session),
+            Some(_) => {}
+            None => crate::files::no_room(session),
+        }
     }
 
-    /// A copy (`image`) pasted as a new layer (a private one, if `private`).
-    fn paste_image(&mut self, session: &CanvasSession, image: procraft_core::ThumbnailImage, private: bool) {
+    /// A copy of what is selected (`image`) put back at once as a new layer named for it (Cut &
+    /// Paste, Duplicate), placed where it was.
+    fn paste_selection(&mut self, session: &CanvasSession, image: procraft_core::ThumbnailImage) {
         self.open = None;
         if self.model && !session.model_flat() {
             if !session.model_picture_begin(image, false) {
@@ -2481,8 +2528,7 @@ impl Interface {
             }
             return;
         }
-        let pasted = if private { session.paste_private(image) } else { session.paste(image) };
-        if pasted.is_none() {
+        if session.paste_from_selection(image).is_none() {
             crate::files::no_room(session);
         }
     }
@@ -2492,7 +2538,7 @@ impl Interface {
     fn duplicate_current(&mut self, session: &CanvasSession) {
         if session.has_selection() {
             if let Some(copied) = self.layer_copied(session) {
-                self.paste_image(session, copied, false);
+                self.paste_selection(session, copied);
             }
         } else if let Some(current) = session.layers().into_iter().find(|l| l.current)
             && session.duplicate_layer(current.id).is_none()
@@ -2625,6 +2671,12 @@ impl Interface {
     /// A plugin file's screen, while it shows: answered, the file is imported, or it was only
     /// being told something.
     pub fn plugin_alert(&mut self, ctx: &egui::Context) {
+        // version 2 plugins run on threads of their own: a repaint reads what they changed
+        if !std::mem::replace(&mut self.plugins_platform, true) {
+            self.prefs.plugins.use_platform(Arc::new(crate::plugin_platform::DesktopPlatform(ctx.clone())));
+            self.prefs.plugins.set_foreground(true);
+        }
+        self.safe_mode_alert(ctx);
         if let Some(said) = self.prefs.plugins.take_moved_notice() {
             self.plugin_alert.tell("Now a plugin", &said, None);
         }
@@ -2634,6 +2686,55 @@ impl Interface {
             Some(why) => self.plugin_alert.tell("Can't import this plugin", &why, None),
             None => self.prefs.keep(),
         }
+    }
+
+    /// Safe mode's question, once on this start if the app last ended in the foreground with plugins
+    /// running: Turn Them Off keeps those off (written down as their cards keep it), Keep Them On
+    /// (or a tap beside it) starts them.
+    fn safe_mode_alert(&mut self, ctx: &egui::Context) {
+        if !std::mem::replace(&mut self.safe_asked, true)
+            && let Some(offer) = self.prefs.plugins.safe_mode_offer()
+        {
+            self.safe_alert.ask(Asking {
+                title: "Start with plugins off?".to_owned(),
+                message: offer.message,
+                action: "Turn Them Off".to_owned(),
+                icon: None,
+                destructive: false,
+                extra: None,
+                first: Some("Keep Them On".to_owned()),
+                alone: false,
+            });
+        }
+        match self.safe_alert.show(ctx, &mut self.look) {
+            Some(Answer::Action) => {
+                self.prefs.plugins.answer_safe_mode(true);
+                self.prefs.keep();
+            }
+            Some(_) => {
+                self.prefs.plugins.answer_safe_mode(false);
+            }
+            None => {}
+        }
+    }
+
+    /// The app's commands version 2 plugins ran, done as the QuickMenu's buttons and the keyboard's
+    /// shortcuts do them.
+    fn plugin_commands(&mut self, ctx: &egui::Context, session: &CanvasSession) {
+        let commands = self.prefs.plugins.take_commands();
+        if commands.is_empty() {
+            return;
+        }
+        let info = session.info();
+        for command in commands {
+            match command {
+                procraft_core::AppCommand::Quick { action, x, y } => {
+                    self.run_quick(ctx, session, action, egui::pos2(x, y))
+                }
+                procraft_core::AppCommand::Key { shortcut } => self.key_shortcut(ctx, session, &info, shortcut),
+            }
+        }
+        ctx.request_repaint();
     }
 
     /// Says what a model newly opened may not paint well with.
@@ -2747,8 +2848,48 @@ impl Interface {
             return;
         }
         self.bars_hidden = !self.bars_hidden;
+        self.auto_hid_bars = false;
         if self.bars_hidden {
             self.open = None;
+        }
+    }
+
+    /// Automatic Full Screen, each frame: while a stroke is laid the bars step aside if they cover
+    /// any of the canvas; once none has been laid for the delay set they come back (the shared core
+    /// decides: [`procraft_core::auto_bars_step`]).
+    fn follow_auto_bars(&mut self, ctx: &egui::Context, session: &CanvasSession) {
+        use procraft_core::{BarsStep, GesturePurpose};
+        if !self.bars_hidden {
+            self.auto_hid_bars = false;
+        }
+        let on = self.gestures.is_on(GesturePurpose::FullScreen, "AUTO".into());
+        if !on && !self.auto_hid_bars {
+            return;
+        }
+        let painting = session.laying_stroke();
+        let now = ctx.input(|i| i.time);
+        if painting {
+            self.last_laid = now;
+        }
+        let delay = f64::from(self.gestures.delay(GesturePurpose::FullScreen));
+        let shown = !self.bars_hidden;
+        let cover = painting && shown && bars_cover_canvas(ctx, session);
+        match procraft_core::auto_bars_step(on, painting, shown, self.auto_hid_bars, cover, now - self.last_laid, delay)
+        {
+            BarsStep::Hide => {
+                self.bars_hidden = true;
+                self.auto_hid_bars = true;
+            }
+            BarsStep::Show => {
+                self.bars_hidden = false;
+                self.auto_hid_bars = false;
+            }
+            BarsStep::Stay => {}
+        }
+        // let go: looked at again once the delay has gone
+        if self.auto_hid_bars && !painting {
+            let left = (delay - (now - self.last_laid)).max(0.0) + 0.001;
+            ctx.request_repaint_after(std::time::Duration::from_secs_f64(left));
         }
     }
 
@@ -4124,7 +4265,7 @@ fn read_insert(session: &CanvasSession, path: &std::path::Path, private: bool) -
             let at = at - *start.get_or_insert(at);
             while !full && added < MOST_VIDEO_FRAMES && at + 0.5 / fps + 1e-3 >= f64::from(added) / fps {
                 let image = procraft_core::ThumbnailImage { width, height, rgba: rgba.to_vec() };
-                if session.insert_image(image, private).is_some() {
+                if session.insert_frame(image, private).is_some() {
                     added += 1;
                 } else {
                     full = true;
@@ -4163,6 +4304,27 @@ fn read_insert(session: &CanvasSession, path: &std::path::Path, private: bool) -
 }
 
 /// A floating piece's name, on its tab.
+/// Whether the top bar or the side bar, where they show, cover any of the canvas on the window.
+fn bars_cover_canvas(ctx: &egui::Context, session: &CanvasSession) -> bool {
+    let info = session.info();
+    let (w, h) = (info.width as f32, info.height as f32);
+    let m = session.view_matrix();
+    let &[a, b, c, d, e, f] = m.as_slice() else { return false };
+    // the canvas's corners on the window, in points
+    let ppp = ctx.pixels_per_point().max(f32::EPSILON);
+    let corners =
+        [(0.0, 0.0), (w, 0.0), (0.0, h), (w, h)].map(|(x, y)| ((a * x + c * y + e) / ppp, (b * x + d * y + f) / ppp));
+    let low = |v: [f32; 4]| v.into_iter().fold(f32::INFINITY, f32::min);
+    let high = |v: [f32; 4]| v.into_iter().fold(f32::NEG_INFINITY, f32::max);
+    let (xs, ys) = (corners.map(|p| p.0), corners.map(|p| p.1));
+    let canvas = vec![low(xs), low(ys), high(xs), high(ys)];
+    let top = ctx.content_rect().top() + crate::panel::bar_shown(ctx);
+    let side = crate::panel::side_bar_shown_at(ctx)
+        .map(|r| vec![r.left(), r.top(), r.right(), r.bottom()])
+        .unwrap_or_default();
+    procraft_core::bars_cover_canvas(canvas, top, side)
+}
+
 fn piece_title(piece: procraft_core::LayoutPiece) -> &'static str {
     use procraft_core::LayoutPiece;
     match piece {
@@ -4668,7 +4830,7 @@ mod tests {
         assert_eq!(w.steps(), (false, true));
         w.pen_slide(redo, vec2(3.0, -12.0), 3);
         assert_eq!(w.steps(), (true, false));
-        // held a second and a half
+        // held a second and a half: it goes on undoing (the one step there is)
         w.pen_slide(undo, vec2(1.0, 1.0), 90);
         assert_eq!(w.steps(), (false, true));
         // the pen moving the mouse (Windows Ink off), sliding 11 points
@@ -4678,6 +4840,31 @@ mod tests {
         w.pen_slide(undo, vec2(0.0, 40.0), 4);
         w.mouse_slide(undo, vec2(0.0, -40.0), 4);
         assert_eq!(w.steps(), (true, false));
+    }
+
+    /// The side bar's undo held goes on undoing: tapped, one step; held half a second (30 frames),
+    /// a step every 0.05 s from 0.25 s, 6 in all; let go, it stops.
+    #[test]
+    fn the_side_bar_s_undo_held_goes_on_undoing_until_let_go() {
+        let Some(mut w) = Window::open(vec2(1200.0, 800.0), false) else { return };
+        for _ in 0..10 {
+            w.stroke();
+        }
+        let (undo, _) = w.undo_redo(1.0, 1.0);
+        // a tap: one step; held 30 frames (0.5 s): 6 more; let go, none
+        w.pen_slide(undo, vec2(0.0, 0.0), 2);
+        w.pen_slide(undo, vec2(0.0, 0.0), 30);
+        for _ in 0..30 {
+            w.frame();
+        }
+        // seven steps undone (as many as can be redone), the rest of the ten strokes still there
+        assert_eq!(w.steps(), (true, true));
+        let mut undone = 0;
+        while w.steps().1 && undone < 20 {
+            w.session.redo();
+            undone += 1;
+        }
+        assert_eq!(undone, 7);
     }
 
     /// The brush's outline follows the mouse hovering over the canvas; the middle button held to
@@ -5183,5 +5370,91 @@ mod tests {
             assert!(left.upgrade().is_none(), "round {round}: the artwork left is still held");
         }
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Layers held from another artwork and let go over this one's canvas land above its current
+    /// layer with the import card up, its name the top one's; one comes ready to move (Transform
+    /// on), several don't, as several pictures brought in at once don't.
+    #[test]
+    fn layers_brought_in_from_another_artwork_show_the_import_card_and_one_comes_ready_to_move() {
+        let Some(mut w) = Window::open(vec2(1180.0, 820.0), true) else { return };
+        let other = CanvasSession::new(400, 300);
+        other.set_display_scale(1.0);
+        other.use_gpu(w.gpu.clone());
+        other.show_in(w.size.x as u32, w.size.y as u32);
+        let mut rgba = vec![0u8; 400 * 300 * 4];
+        for y in 100..150 {
+            for x in 50..120 {
+                rgba[(y * 400 + x) * 4..][..4].copy_from_slice(&[200, 0, 0, 255]);
+            }
+        }
+        let red = other.paste(procraft_core::ThumbnailImage { width: 400, height: 300, rgba }).unwrap();
+        assert!(other.rename_layer(red, "Red block".to_owned()));
+        let mid = w.ui.canvas_rect.center();
+        let held = |id| {
+            crate::held_layers::Held::new(
+                other.lift_layers(id).unwrap(),
+                id,
+                Some("elsewhere".to_owned()),
+                None,
+                vec2(10.0, 10.0),
+            )
+        };
+        let one = held(red);
+        let before = w.session.layers().len();
+        w.ui.drop_held(&w.session, &one, mid);
+        assert_eq!(w.session.layers().len(), before + 1);
+        assert_eq!(w.session.layers()[0].name, "Red block");
+        assert!(w.ui.export_card.busy(), "the import card is up");
+        assert!(w.ui.transform.on, "one layer comes ready to move");
+        // the card shows its check and goes
+        let since = std::time::Instant::now();
+        while w.ui.export_card.busy() && since.elapsed() < std::time::Duration::from_secs(5) {
+            w.frame();
+            std::thread::sleep(std::time::Duration::from_millis(10));
+        }
+        assert!(!w.ui.export_card.busy(), "the import card went");
+        // two layers at once: the move under way is kept, and they land without Transform
+        let blue = other
+            .paste(procraft_core::ThumbnailImage { width: 400, height: 300, rgba: [0, 0, 200, 255].repeat(400 * 300) })
+            .unwrap();
+        assert!(other.select_layer(blue) && other.pick_layer(red));
+        let two = held(blue);
+        assert_eq!(two.items, 2);
+        w.ui.drop_held(&w.session, &two, mid);
+        assert_eq!(w.session.layers().len(), before + 3);
+        assert!(!w.ui.transform.on, "several land as they are");
+        assert!(w.ui.export_card.busy());
+    }
+
+    /// Paste lands ready to move (Transform on), as a picture brought in does, its layer named
+    /// "Inserted Image"; a copy of what is selected put back (Duplicate) is named "From selection"
+    /// and just placed.
+    #[test]
+    fn a_paste_comes_ready_to_move_and_a_duplicated_selection_just_lands() {
+        let Some(mut w) = Window::open(vec2(1180.0, 820.0), true) else { return };
+        w.stroke();
+        let painted = w.session.layers().into_iter().find(|l| l.current).unwrap().id;
+        w.ui.clipboard = w.session.copy_layer();
+        assert!(w.ui.clipboard.is_some());
+        let before = w.session.layers().len();
+        w.ui.paste_own(&w.session, false);
+        w.frame();
+        let top = w.session.layers().into_iter().find(|l| l.current).unwrap();
+        assert_eq!(w.session.layers().len(), before + 1);
+        assert_eq!(top.name, "Inserted Image");
+        assert!(w.ui.transform.on, "the paste is ready to move");
+        // a second paste keeps the first move and moves the new layer
+        w.ui.paste_own(&w.session, false);
+        assert!(w.ui.transform.on);
+        assert_eq!(w.session.layers().len(), before + 2);
+        w.ui.transform.end(&w.session, true);
+        // Duplicate of a selection: named for it, no Transform
+        assert!(w.session.select_layer(painted));
+        assert!(w.session.select_layer_contents(painted));
+        w.ui.duplicate_current(&w.session);
+        let copy = w.session.layers().into_iter().find(|l| l.current).unwrap();
+        assert_eq!(copy.name, "From selection");
+        assert!(!w.ui.transform.on);
     }
 }

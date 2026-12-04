@@ -876,10 +876,43 @@ fn origin_in(shipped: &[BrushSet], origin: Option<(usize, usize)>) -> Brush {
     origin.and_then(|(s, i)| shipped.get(s).and_then(|set| set.brushes.get(i))).cloned().unwrap_or_else(blank_brush)
 }
 
+/// `a` and `b` paint alike and have the same settings, whatever their names, reset points,
+/// previews, slider places and makers (a dual brush's second compared the same way).
+fn same_settings(a: &Brush, b: &Brush) -> bool {
+    let bare = |x: &Brush| Brush {
+        name: String::new(),
+        reset_point: None,
+        thumbnail: None,
+        author: None,
+        notches: Notches::default(),
+        sliders: [None; 3],
+        touch_opacity: 0.0,
+        secondary: None,
+        ..x.clone()
+    };
+    let seconds = match (a.secondary.as_deref(), b.secondary.as_deref()) {
+        (Some(x), Some(y)) => same_settings(x, y),
+        (None, None) => true,
+        _ => false,
+    };
+    seconds && bare(a) == bare(b)
+}
+
 impl State {
     /// What brush `origin` started as.
     pub(crate) fn origin_brush(&self, origin: Option<(usize, usize)>) -> Brush {
         origin_in(&self.shipped, origin)
+    }
+
+    /// The brush the app came with that brush `i` of set `s` started as, when that one is changed
+    /// from it (see [`CanvasSession::brush_resettable`]).
+    fn resettable_stock(&self, s: usize, i: usize) -> Option<Brush> {
+        let entry = self.library.get(s)?;
+        let brush = entry.brushes.get(i)?;
+        let (os, oi) = entry.origins.get(i).copied().flatten()?;
+        // (one the shelf no longer has: nothing to go back to)
+        let stock = self.shipped.get(os)?.brushes.get(oi)?;
+        (!same_settings(brush, stock)).then(|| stock.clone())
     }
 
     /// Brush `i` of `set` as kept: its origin and its changes from there.
@@ -1030,8 +1063,18 @@ impl State {
                 .map(|r| SavedReset { made: r.made, brush: Box::new(self.saved_brush(&r.brush, from, images)) }),
             shape_stock: brush.stock.shape.as_ref().map(|s| (s.name.clone(), s.inverted)),
             grain_stock: brush.stock.grain.as_ref().map(|s| (s.name.clone(), s.inverted)),
-            metallic_source: brush.metallic.source.as_ref().map(source),
-            roughness_source: brush.roughness.source.as_ref().map(source),
+            metallic_source: brush
+                .stock
+                .metallic
+                .is_none()
+                .then(|| own(&brush.metallic.source, &base.metallic.source))
+                .flatten(),
+            roughness_source: brush
+                .stock
+                .roughness
+                .is_none()
+                .then(|| own(&brush.roughness.source, &base.roughness.source))
+                .flatten(),
             metallic_image: image(brush.metallic.image, base.metallic.image),
             roughness_image: image(brush.roughness.image, base.roughness.image),
             metallic_stock: brush.stock.metallic.as_ref().map(|s| (s.name.clone(), s.inverted)),
@@ -1102,14 +1145,17 @@ impl State {
             brush.name = b.name.chars().take(256).collect();
         }
         // the images first: a brush's own shape sets the unit its sizes are kept in
-        for (kept, image) in [
-            (b.shape_image, &mut brush.shape.image),
-            (b.grain_image, &mut brush.grain.image),
-            (b.metallic_image, &mut brush.metallic.image),
-            (b.roughness_image, &mut brush.roughness.image),
+        for (kept, image, source) in [
+            (b.shape_image, &mut brush.shape.image, &mut brush.shape.source),
+            (b.grain_image, &mut brush.grain.image, &mut brush.grain.source),
+            (b.metallic_image, &mut brush.metallic.image, &mut brush.metallic.source),
+            (b.roughness_image, &mut brush.roughness.image, &mut brush.roughness.source),
         ] {
             if let Some(k) = kept {
                 *image = u32::try_from(k).ok();
+                if source.as_ref().and_then(crate::stock_images::width_of).is_some() {
+                    *source = None;
+                }
             }
         }
         if let Some(text) = &b.shape_source {
@@ -1172,8 +1218,21 @@ impl State {
         {
             if let Some(s) = stock {
                 let texture = Texture::Stock { name: s.name.clone(), inverted: s.inverted };
-                material.image = crate::brush_files::material_for(&texture).0;
+                let (image, source) = crate::brush_files::material_for(&texture);
+                material.image = image;
+                if source.is_some() {
+                    material.source = source;
+                }
             }
+        }
+        // Saved full-image ids from older libraries can refer to their stand-ins.
+        if brush.shape.source.as_ref().and_then(crate::stock_images::width_of).is_some() {
+            brush.shape_file = None;
+        }
+        if let Some(source) = &brush.grain.source
+            && let Some(width) = crate::stock_images::width_of(source)
+        {
+            brush.grain_file = Some(GrainFile { source: source.id, width, full: None });
         }
         brush.set_settings(b.settings.iter().map(|(k, v)| (k.as_str(), *v)));
         // a size left out sits where its origin's did: with a shape of its own (another unit) or
@@ -1590,6 +1649,41 @@ impl CanvasSession {
             }
             _ => false,
         }
+    }
+
+    /// Whether brush `index` of `set` came from the brushes the app comes with and is changed from
+    /// how it came (its name, reset point, preview and slider places aside): its library row then
+    /// offers Reset.
+    pub fn brush_resettable(&self, set: u32, index: u32) -> bool {
+        let st = self.shared.lock();
+        st.resettable_stock(set as usize, index as usize).is_some()
+    }
+
+    /// The places in `set` of the brushes [`CanvasSession::brush_resettable`] says offer Reset.
+    pub fn resettable_brushes(&self, set: u32) -> Vec<u32> {
+        let st = self.shared.lock();
+        let count = st.library.get(set as usize).map_or(0, |s| s.brushes.len());
+        (0..count).filter(|&i| st.resettable_stock(set as usize, i).is_some()).map(|i| i as u32).collect()
+    }
+
+    /// Brush `index` of `set` back to how it came with the app (its library row's Reset, once asked
+    /// "Reset brush?"), keeping its name, reset point and slider places; a tool using it paints so
+    /// from then on. Whether it changed (false for a brush of the user's own, or one unchanged).
+    pub fn reset_brush(&self, set: u32, index: u32) -> bool {
+        let mut guard = self.shared.lock();
+        let st = &mut *guard;
+        let (s, i) = (set as usize, index as usize);
+        let Some(stock) = st.resettable_stock(s, i) else { return false };
+        let Some(brush) = st.library.get_mut(s).and_then(|e| e.brushes.get_mut(i)) else { return false };
+        *brush = Brush {
+            name: std::mem::take(&mut brush.name),
+            reset_point: brush.reset_point.take(),
+            notches: std::mem::take(&mut brush.notches),
+            sliders: brush.sliders,
+            touch_opacity: brush.touch_opacity,
+            ..stock
+        };
+        true
     }
 
     /// Removes a brush; a tool that used it takes the one now in its place.
@@ -2590,6 +2684,52 @@ mod keeping {
         assert_eq!(numbered_copy("42", taken), "42 2");
         assert_eq!(numbered_copy("6B", taken), "6B 2");
         assert_eq!(numbered_copy(" 3", taken), " 3 2");
+    }
+
+    /// A brush the app comes with, once changed, offers Reset in the library; Reset puts its
+    /// settings back as they came, keeping its name and its slider places, and then it offers it no
+    /// more. A brush of the user's own, an unchanged one, or one only renamed or opened in the
+    /// studio has nothing to reset.
+    #[test]
+    fn a_changed_stock_brush_resets_from_the_library_keeping_its_name() {
+        let s = CanvasSession::new(32, 32);
+        assert!(s.select_brush(0, 1));
+        let came = s.current_brush_setting("streamline".into());
+        // as it came, opened in the studio (which makes its reset point) and renamed: nothing to reset
+        assert!(!s.brush_resettable(0, 1));
+        s.studio_begin();
+        s.studio_end(true);
+        assert!(s.rename_brush(0, 1, "My pencil".into()));
+        assert!(!s.brush_resettable(0, 1));
+        assert!(!s.reset_brush(0, 1));
+        // changed in the studio: it offers Reset, which puts the setting back and keeps the name
+        let changed = if came > 0.5 { 0.1 } else { 0.9 };
+        s.studio_begin();
+        s.set_studio_setting("streamline".into(), changed);
+        s.studio_end(true);
+        assert!((s.current_brush_setting("streamline".into()) - changed).abs() < 1e-4);
+        assert!(s.brush_resettable(0, 1));
+        assert_eq!(s.resettable_brushes(0), vec![1]);
+        let others: Vec<String> = s.brush_library()[0].brushes.iter().map(|b| b.name.clone()).collect();
+        assert!(s.reset_brush(0, 1));
+        assert!((s.current_brush_setting("streamline".into()) - came).abs() < 1e-4);
+        assert_eq!(s.current_brush().name, "My pencil");
+        assert!(!s.brush_resettable(0, 1));
+        assert!(s.resettable_brushes(0).is_empty());
+        assert!(!s.reset_brush(0, 1));
+        // the rest of the set as it was
+        let after: Vec<String> = s.brush_library()[0].brushes.iter().map(|b| b.name.clone()).collect();
+        assert_eq!(after, others);
+        // a new brush of the user's own has no stock settings to go back to
+        let new = s.new_brush(0).expect("a new brush");
+        assert!(s.select_brush(0, new));
+        s.studio_begin();
+        s.set_studio_setting("streamline".into(), 0.7);
+        s.studio_end(true);
+        assert!(!s.brush_resettable(0, new));
+        assert!(!s.reset_brush(0, new));
+        // nor does a brush that isn't there
+        assert!(!s.brush_resettable(0, 9999) && !s.brush_resettable(9999, 0));
     }
 
     #[test]

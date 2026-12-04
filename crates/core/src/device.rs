@@ -11,7 +11,9 @@
 //! good would then crash every start. A driver that crashes the app later, once drawing, is told
 //! from how the last runs ended (see [`driver_crashes`]). A Vulkan driver that loses the app's
 //! device again and again, or as a canvas opens, sends the rest of the run, and later starts in the
-//! same build, to OpenGL ES (see [`lost`]), and so does a canvas Vulkan couldn't make at all.
+//! same build, to OpenGL ES (see [`lost`]), and so does a canvas Vulkan couldn't make at all. A
+//! start left on OpenGL ES by a crash in Vulkan's try tries Vulkan once more in each later build
+//! (see [`start_crash`]).
 
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
@@ -21,7 +23,9 @@ use procraft_gpu::Gpu;
 
 mod driver_crashes;
 mod lost;
+mod start_crash;
 
+pub(crate) use driver_crashes::EndedRun;
 pub(crate) use lost::canvas_made;
 #[cfg(any(target_os = "android", target_os = "ios"))]
 pub(crate) use lost::{canvas_failed, canvas_retried, lost, recover};
@@ -151,7 +155,14 @@ pub fn set_gpu_record_folder(dir: String, build: String) {
     // the canvases' pipelines kept there between runs as well, where the GPU can, for this build
     procraft_gpu::keep_pipelines_for(PathBuf::from(&dir), &build);
     procraft_gpu::tell_pipelines(making_pipeline);
+    // the GPU refusing memory lowers what the layers' textures may take (see `memory_ceiling`)
+    procraft_gpu::tell_out_of_memory(crate::memory_ceiling::gpu_refused);
     *RECORD_FOLDER.lock().unwrap_or_else(PoisonError::into_inner) = Some((PathBuf::from(dir), build));
+}
+
+/// The folder the GPU's start record is kept in (the app's own), if it is kept.
+pub(crate) fn record_folder() -> Option<PathBuf> {
+    record().map(|(dir, _)| dir)
 }
 
 /// The log, to Android's (tag "procraft") and to the app's log file once that has begun (see
@@ -187,13 +198,37 @@ pub(crate) fn start_log() {
 
 /// The backend to start from: the next one after a try that never finished (see the module's
 /// note), else the one used last; OpenGL ES, not Vulkan, where Vulkan's driver crashed the app
-/// (see [`start_in`]).
+/// (see [`start_in`]), lost the app's device in this build, or is known to lose it on this GPU
+/// (see [`lost::start_known`]).
 pub(crate) fn first_backend() -> usize {
     let order = Gpu::backends();
     if let Some(opengl) = lost::left_vulkan(&order) {
         return opengl;
     }
-    record().map_or(0, |(dir, build)| lost::start_for(&dir, &build, &order, start_in(&dir, &order)))
+    let known = procraft_gpu::vulkan_known_to_lose();
+    start_by_record(record().as_ref(), &crate::app_log::build_commit(), &order, known.as_deref(), Gpu::backends_named())
+}
+
+/// [`first_backend`] by the record `record` (its folder and the build it is kept for; none: not
+/// kept), the app built from `commit`, of the backends `order` (`named`: only those `WGPU_BACKEND`
+/// names), on a GPU whose Vulkan driver is `known` to lose the app's device (see
+/// [`lost::start_known`]): a try of Vulkan that never finished noted (see [`start_crash`]), then
+/// the start by the record, by Vulkan's losses, by its crashes in another build's try, and by
+/// what is known of the GPU.
+fn start_by_record(
+    record: Option<&(PathBuf, String)>,
+    commit: &str,
+    order: &[procraft_gpu::wgpu::Backends],
+    known: Option<&str>,
+    named: bool,
+) -> usize {
+    let start = record.map_or(0, |(dir, build)| {
+        let key = start_crash::key_of(build, commit);
+        start_crash::note_unfinished(dir, &key, order);
+        let start = lost::start_for(dir, build, order, start_in(dir, order));
+        start_crash::start_from(dir, &key, order, start, named)
+    });
+    lost::start_known(record.map(|(dir, _)| dir.as_path()), order, start, known, named)
 }
 
 /// Backend `backend` is about to be tried.
@@ -274,7 +309,28 @@ fn record() -> Option<(PathBuf, String)> {
 fn note(backend: usize, stage: Stage) {
     TRYING.store(stage == Stage::Trying, Ordering::Relaxed);
     if let Some((dir, build)) = record() {
-        note_in(&dir, &build, backend, stage);
+        noted_for(&dir, &build, &crate::app_log::build_commit(), &Gpu::backends(), backend, stage);
+    }
+}
+
+/// [`note_in`] for the app built from `commit`, of the backends `order`: a try of Vulkan, and a
+/// canvas drawn on it, told to [`start_crash`] as well.
+fn noted_for(
+    dir: &Path,
+    build: &str,
+    commit: &str,
+    order: &[procraft_gpu::wgpu::Backends],
+    backend: usize,
+    stage: Stage,
+) {
+    note_in(dir, build, backend, stage);
+    if order.get(backend) != Some(&procraft_gpu::wgpu::Backends::VULKAN) {
+        return;
+    }
+    match stage {
+        Stage::Trying => start_crash::trying_vulkan(dir, &start_crash::key_of(build, commit)),
+        Stage::Drew => start_crash::drew_on_vulkan(dir),
+        Stage::Made => {}
     }
 }
 

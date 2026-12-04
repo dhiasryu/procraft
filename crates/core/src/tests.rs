@@ -7040,61 +7040,104 @@ fn ring_under_an_empty_layer(s: &CanvasSession) -> u64 {
     bottom
 }
 
-/// While the selection tool is open, the paths of the shapes joined to the selection show dashed
-/// (canvas pixels: a rectangle's four corners, an ellipse's 128 points), those taken away too;
-/// inverting and feathering keep them; an undo, closing the tool or deselecting takes them away.
-/// The feather's line shows from a drag of its slider until it is let go.
+/// While the selection tool is open, a freehand shape joined to the selection waits to be
+/// settled, its path shown dashed (canvas pixels), so a second and a third show theirs beside it;
+/// a rectangle or ellipse settles at once and shows none. Add or Remove settles the shapes waiting
+/// (joined again the other way, as one undo step, if they joined the other way), and so do another
+/// way of selecting, a rectangle, saving, feathering, inverting, an undo, closing the tool and
+/// deselecting: their paths go. The feather's line shows from a drag of its slider until let go.
 #[test]
-fn the_shapes_joined_while_the_tool_is_open_show_their_paths() {
-    use crate::SelectionJoin;
+fn freehand_shapes_show_their_paths_until_add_or_remove_settles_them() {
+    use crate::SelectionJoin::{Add, Remove};
+    use crate::touch::{SelectKind, SelectTouch};
     let Some(s) = session(100, 100) else { return };
-    let how = crate::touch::SelectTouch {
-        kind: crate::touch::SelectKind::Rectangle,
-        join: SelectionJoin::Add,
-        threshold: 0.5,
-    };
-    s.set_touch_selecting(Some(how));
+    let tool = |kind, join| SelectTouch { kind, join, threshold: 0.5 };
+    s.set_touch_selecting(Some(tool(SelectKind::Freehand, Add)));
+    let square = |x0: f32, y0: f32, x1: f32, y1: f32| vec![x0, y0, x1, y0, x1, y1, x0, y1];
     let near = |a: &[f32], b: &[f32]| a.len() == b.len() && a.iter().zip(b).all(|(p, q)| (p - q).abs() < 0.01);
-    s.select_shape(false, 10.0, 10.0, 40.0, 40.0, SelectionJoin::Add);
-    let paths = s.selection_outlines();
-    assert_eq!(paths.len(), 1);
-    assert!(near(&paths[0], &[10.0, 10.0, 40.0, 10.0, 40.0, 40.0, 10.0, 40.0]), "{:?}", paths[0]);
-    s.select_shape(true, 50.0, 50.0, 90.0, 90.0, SelectionJoin::Add);
-    s.select_shape(false, 20.0, 20.0, 30.0, 30.0, SelectionJoin::Remove);
-    let lengths: Vec<usize> = s.selection_outlines().iter().map(Vec::len).collect();
-    assert_eq!(lengths, vec![8, 256, 8]);
-    // inverted and feathered: kept; the feather's line from a drag until let go
-    s.select_invert();
-    s.select_feather(0.1);
-    assert!(s.shared.lock().feather_edge);
-    s.select_feather_let_go();
-    assert!(!s.shared.lock().feather_edge);
-    s.select_feather(0.2);
-    s.select_feather_done();
-    assert!(!s.shared.lock().feather_edge);
-    assert_eq!(s.selection_outlines().len(), 3);
-    // undone: what is selected is the history's, the paths go
+    let paths = |s: &CanvasSession| s.selection_outlines().len();
+    // two overlapping, each its own path; Add settles them as they joined (no step), paths gone
+    s.select_polygon(square(10.0, 10.0, 40.0, 40.0), Add);
+    let shown = s.selection_outlines();
+    assert_eq!(shown.len(), 1);
+    assert!(near(&shown[0], &square(10.0, 10.0, 40.0, 40.0)), "{:?}", shown[0]);
+    s.select_polygon(square(30.0, 30.0, 60.0, 60.0), Add);
+    assert_eq!(paths(&s), 2);
+    let steps = s.shared.lock().canvas.as_deref().map_or(0, procraft_gpu::Canvas::steps_made);
+    assert!(s.settle_selection_shapes(Add));
+    assert_eq!(paths(&s), 0, "settled: the paths go");
+    assert!(selected(&s, 20, 20) && selected(&s, 50, 50), "the selection as it was");
+    assert_eq!(s.shared.lock().canvas.as_deref().map_or(0, procraft_gpu::Canvas::steps_made), steps, "no step");
+    assert!(!s.settle_selection_shapes(Add), "nothing waits");
+    // one more, added; Remove takes it away instead, as one step; undone, it is added again
+    s.select_polygon(square(45.0, 45.0, 70.0, 70.0), Add);
+    assert!(selected(&s, 65, 65));
+    assert!(s.settle_selection_shapes(Remove));
+    assert_eq!(paths(&s), 0);
+    assert!(!selected(&s, 65, 65) && !selected(&s, 50, 50), "taken away instead");
+    assert!(selected(&s, 20, 20) && selected(&s, 40, 40), "the rest kept");
     s.undo();
-    assert!(s.selection_outlines().is_empty());
-    // closing the tool takes them away; open again, deselecting does
-    s.select_shape(false, 10.0, 10.0, 40.0, 40.0, SelectionJoin::Add);
-    assert_eq!(s.selection_outlines().len(), 1);
-    s.set_touch_selecting(None);
-    assert!(s.selection_outlines().is_empty());
-    s.set_touch_selecting(Some(how));
-    s.select_shape(false, 60.0, 10.0, 90.0, 40.0, SelectionJoin::Add);
-    assert_eq!(s.selection_outlines().len(), 1);
-    s.select_none();
-    assert!(s.selection_outlines().is_empty());
-    // closed as the apps close it (before their touches are told): gone, and not back when it opens
-    s.select_shape(false, 60.0, 10.0, 90.0, 40.0, SelectionJoin::Add);
-    assert_eq!(s.selection_outlines().len(), 1);
-    s.select_feather(0.1);
-    assert!(s.shared.lock().feather_edge);
-    s.close_selection_tool(false);
-    assert!(s.selection_outlines().is_empty());
-    assert!(!s.shared.lock().feather_edge, "the feather's line goes with the tool");
+    assert!(selected(&s, 65, 65) && selected(&s, 50, 50), "undone: added again");
+    assert_eq!(paths(&s), 0);
+    // taken away while the tool says Remove, then settled by Add: added instead
+    s.set_touch_selecting(Some(tool(SelectKind::Freehand, Remove)));
+    s.select_polygon(square(10.0, 10.0, 20.0, 20.0), Remove);
+    assert!(!selected(&s, 15, 15));
+    assert_eq!(paths(&s), 1);
+    assert!(s.settle_selection_shapes(Add));
+    assert!(selected(&s, 15, 15), "added instead");
+    s.set_touch_selecting(Some(tool(SelectKind::Freehand, Add)));
+    // a rectangle or ellipse shows no path, and settles the shapes waiting
+    s.select_polygon(square(80.0, 10.0, 90.0, 20.0), Add);
+    assert_eq!(paths(&s), 1);
+    s.select_shape(false, 80.0, 80.0, 90.0, 90.0, Add);
+    assert_eq!(paths(&s), 0);
+    s.select_shape(true, 70.0, 80.0, 79.0, 90.0, Add);
+    assert_eq!(paths(&s), 0);
+    // another way of selecting, saving, feathering and inverting settle them
+    let settles = |what: &dyn Fn()| {
+        s.set_touch_selecting(Some(tool(SelectKind::Freehand, Add)));
+        s.select_polygon(square(80.0, 30.0, 90.0, 40.0), Add);
+        assert_eq!(paths(&s), 1);
+        what();
+        paths(&s) == 0
+    };
+    assert!(settles(&|| s.set_touch_selecting(Some(tool(SelectKind::Ellipse, Add)))), "another way");
+    assert!(
+        settles(&|| {
+            s.save_selection();
+        }),
+        "saved"
+    );
+    assert!(settles(&|| s.select_invert()), "inverted");
+    assert!(
+        settles(&|| {
+            s.select_feather(0.1);
+            assert!(s.shared.lock().feather_edge);
+            s.select_feather_let_go();
+            assert!(!s.shared.lock().feather_edge);
+            s.select_feather_done();
+        }),
+        "feathered"
+    );
+    assert!(
+        settles(&|| {
+            s.undo();
+        }),
+        "undone"
+    );
+    assert!(
+        settles(&|| {
+            s.close_selection_tool(false);
+        }),
+        "the tool closed"
+    );
     assert!(s.has_selection());
+    assert!(settles(&|| s.select_none()), "deselected");
+    // the tool closed: a shape joined then waits for nothing and shows no path
+    s.set_touch_selecting(None);
+    s.select_polygon(square(10.0, 60.0, 30.0, 80.0), Add);
+    assert_eq!(paths(&s), 0);
 }
 
 /// Whether the selection takes canvas pixel (`x`, `y`).
@@ -8207,9 +8250,10 @@ fn preview_held_while_painting_an_adjustment_on_shows_the_layer_as_it_was() {
 #[test]
 fn painting_an_adjustment_on_keeps_only_what_each_stroke_reached_to_undo_it() {
     use crate::adjust_menu::Adjustment;
-    // the canvas four times the window
+    // the canvas four times the window; dabs wide enough that their middles are full (a dab a few
+    // pixels across, its edge read as a disc picture's is, falls a level short of it there)
     let Some(s) = session(2048, 512) else { return };
-    s.set_brush_size(0.1);
+    s.set_brush_size(0.25);
     s.set_color(1.0, 0.0, 0.0);
     let dab = |x: f32| {
         s.stroke_begin(PointerKind::Finger, vec![sample(x, 256.0, 0.0)]);
@@ -18447,6 +18491,63 @@ fn a_dragged_crop_frame_keeps_whole_pixels() {
 }
 
 #[test]
+fn a_snapping_crop_frame_snaps_onto_the_box_round_what_the_layers_shown_have_painted() {
+    let Some(s) = session(1000, 1000) else { return };
+    s.set_brush_size(0.2);
+    // a dot on the first layer, one on a second, and one on a third that is hidden
+    let mut ids = vec![s.layers()[0].id];
+    for (k, (x, y)) in [(300.0, 400.0), (600.0, 700.0), (800.0, 150.0)].into_iter().enumerate() {
+        if k > 0 {
+            ids.push(s.add_layer());
+        }
+        s.stroke_begin(PointerKind::Finger, vec![sample(x, y, 0.0)]);
+        s.stroke_end(vec![]);
+    }
+    assert!(s.set_layer_visible(ids[2], false));
+    let _ = pixel(&s, 0, 0);
+    // each layer's box, as the GPU finds it
+    let boxes: Vec<[f32; 4]> = {
+        let guard = s.shared.lock();
+        let (canvas, gpu) = (guard.canvas.as_ref().unwrap(), guard.gpu.as_ref().unwrap());
+        let ids: Vec<_> = ids.iter().map(|&id| procraft_engine::document::LayerId(id)).collect();
+        canvas
+            .painted_boxes(gpu, &ids)
+            .into_iter()
+            .map(|b| b.map(|b| [b.x0 as f32, b.y0 as f32, b.x1 as f32, b.y1 as f32]).unwrap())
+            .collect()
+    };
+    let shown = [boxes[0][0].min(boxes[1][0]), boxes[0][1].min(boxes[1][1]), boxes[0][2].max(boxes[1][2])];
+    s.crop_begin();
+    s.shared.lock().view_motion = None;
+    s.crop_set_snapping(true);
+    let to_window = |x: f32, y: f32| {
+        let v = s.shared.lock().view.unwrap();
+        v.to_screen().apply(procraft_engine::geom::Vec2::new(x, y))
+    };
+    // the whole canvas framed again (snapping kept), a side taken at its middle and dragged to
+    // `to` (canvas pixels), let go
+    let drag = |from: (f32, f32), to: (f32, f32)| {
+        s.crop_reset();
+        let (a, b) = (to_window(from.0, from.1), to_window(to.0, to.1));
+        s.crop_press(a.x, a.y);
+        s.crop_drag(b.x, b.y);
+        s.crop_release();
+        s.crop_shown().unwrap()
+    };
+    // 6 pixels short of the shown box's left, top and right: onto them
+    assert_eq!(drag((0.0, 500.0), (shown[0] + 6.0, 500.0)).x, shown[0]);
+    assert_eq!(drag((500.0, 0.0), (500.0, shown[1] - 6.0)).y, shown[1]);
+    let c = drag((1000.0, 500.0), (shown[2] + 6.0, 500.0));
+    assert_eq!(c.x + c.width, shown[2]);
+    // not onto the hidden layer's: the right side 6 short of it stays where it is dragged
+    let c = drag((1000.0, 500.0), (boxes[2][2] + 6.0, 500.0));
+    assert_eq!(c.x + c.width, boxes[2][2] + 6.0);
+    // with snapping off, nowhere
+    s.crop_set_snapping(false);
+    assert_eq!(drag((0.0, 500.0), (shown[0] + 6.0, 500.0)).x, shown[0] + 6.0);
+}
+
+#[test]
 fn a_crop_drops_what_was_undone_before_it() {
     let Some(s) = session(100, 100) else { return };
     s.set_brush_size(0.4);
@@ -21634,8 +21735,9 @@ fn a_dip_pen_at_its_least_draws_a_fine_line_at_any_zoom_and_pressure() {
     };
     for off in [0.0, 0.5] {
         let Some(least) = ink(0.01, 1.0, 1.0, off) else { return };
-        // a line of about a pixel and a half at its least, the same zoomed in
-        assert!(least < 1.8, "{least} at {off}");
+        // a line of about a pixel and a half at its least, the same zoomed in (1.80 since its edge
+        // is read as a disc picture's, whose levels at this size are finer than the one-pixel rim)
+        assert!(least < 1.85, "{least} at {off}");
         assert!((ink(0.01, 1.0, 4.0, off).unwrap() - least).abs() < 0.02);
         // a light touch takes its usual size down to about that, a firm one doesn't
         let light = ink(0.335, 0.02, 1.0, off).unwrap();
@@ -23680,7 +23782,8 @@ fn strokes_undo_and_pictures_come_out_alike_where_new_textures_start_stale() {
 /// the canvas draws alike through Vulkan and Direct3D 12 on the same GPU, square by square: its
 /// paint was packed into half floats as each API rounds, and Direct3D's rounding, carried on frame
 /// by frame, came out as specks under the grain and a sharp edge. Nothing is compared where the
-/// two aren't both there (`WGPU_POWER_PREF=low` compares a laptop's integrated GPU).
+/// two aren't both there (`WGPU_POWER_PREF=low` compares a laptop's integrated GPU). A grain is
+/// one of ours or a picture (the stock brushes' are the recreated stock pictures, `stock_images`).
 #[test]
 fn strokes_laid_by_their_rule_draw_alike_through_vulkan_and_direct3d() {
     use procraft_engine::brush::{Brush, GrainMode, Rendering};
@@ -23697,7 +23800,7 @@ fn strokes_laid_by_their_rule_draw_alike_through_vulkan_and_direct3d() {
     }
     let by_rule = |b: &Brush| {
         matches!(b.rendering, Rendering::Gradual | Rendering::Capped)
-            && b.grain.image.is_some()
+            && (b.grain.image.is_some() || b.grain.source.is_some())
             && b.grain.mode == GrainMode::Texturized
             && !b.mixes_wet()
     };
@@ -25845,6 +25948,8 @@ fn smooth_when_zoomed_shows_the_canvas_smoothed_at_400_percent_and_what_is_expor
     assert!(plugins.set_on(VIEW_TOOLS.to_owned(), true));
     let smooth = |on: bool| {
         assert!(plugins.set_switch(format!("{VIEW_TOOLS}.smooth_zoom"), on));
+        // (a version 2 plugin: what it holds, once it has taken the change)
+        crate::plugin_migrate_tests::settled(&plugins);
         s.use_plugins(std::sync::Arc::clone(&plugins));
     };
     // what is shown, exported and picked
@@ -26770,6 +26875,94 @@ fn block(size: u32, rect: (u32, u32, u32, u32), px: [u8; 4]) -> crate::Thumbnail
     crate::ThumbnailImage { width: size, height: size, rgba }
 }
 
+/// Pictures brought in on layers of their own are named and stepped as the reference names them:
+/// pasted, inserted (a photo or file) "Inserted Image" in the step "Imported Image"; a copy of
+/// what is selected put back "From selection"; a video's frame as a new layer is.
+#[test]
+fn pictures_brought_in_are_named_as_inserted_and_copies_of_a_selection_from_selection() {
+    let Some(s) = session(100, 100) else { return };
+    let named = |id: u64| s.layers().into_iter().find(|l| l.id == id).map(|l| l.name).unwrap_or_default();
+    let red = block(100, (10, 10, 40, 40), [255, 0, 0, 255]);
+    // (something on the first layer: an empty one takes the picture itself)
+    let first = s.layers().iter().find(|l| l.current).unwrap().id;
+    assert!(s.fill_layer(first));
+    let pasted = s.paste(red.clone()).unwrap();
+    assert_eq!(named(pasted), "Inserted Image");
+    assert_eq!(s.undo().as_deref(), Some("Imported Image"));
+    assert!(s.redo().is_some());
+    let private = s.paste_private(red.clone()).unwrap();
+    assert_eq!(named(private), "Inserted Image");
+    let inserted = s.insert_image(red.clone(), false).unwrap();
+    assert_eq!(named(inserted), "Inserted Image");
+    assert_eq!(s.undo().as_deref(), Some("Imported Image"));
+    let copy = s.paste_from_selection(red.clone()).unwrap();
+    assert_eq!(named(copy), "From selection");
+    let frame = s.insert_frame(red, false).unwrap();
+    assert!(named(frame).starts_with("Layer "), "{}", named(frame));
+    assert_eq!(s.undo().as_deref(), Some("new layer"));
+}
+
+/// A picture pasted or inserted while the current layer is empty goes into that layer rather than
+/// onto a new one: the layer keeps its name and comes out shown at full opacity, as one "Imported
+/// Image" step undone back to the empty layer. A layer with something on it, a locked one, a group,
+/// or a public one for a private picture gets a new layer as before.
+#[test]
+fn a_picture_brought_in_fills_an_empty_current_layer() {
+    let Some(s) = session(100, 100) else { return };
+    let current = |s: &CanvasSession| s.layers().into_iter().find(|l| l.current).unwrap();
+    let red = block(100, (10, 10, 40, 40), [255, 0, 0, 255]);
+    let blue = block(100, (60, 60, 90, 90), [0, 0, 255, 255]);
+    let first = current(&s);
+    let layers = s.layers().len();
+    // hidden and at half opacity, it still takes the picture, shown and at full opacity
+    assert!(s.set_layer_visible(first.id, false));
+    assert!(s.set_layer_opacity(first.id, 0.5, true));
+    assert_eq!(s.paste(red.clone()), Some(first.id));
+    assert_eq!(s.layers().len(), layers);
+    let filled = current(&s);
+    assert_eq!((filled.id, filled.name.as_str()), (first.id, first.name.as_str()));
+    assert!(filled.visible);
+    assert_eq!(filled.opacity, 1.0);
+    assert_eq!(pixel(&s, 20, 20), [255, 0, 0, 255]);
+    // one step back to the empty layer as it was
+    assert_eq!(s.undo().as_deref(), Some("Imported Image"));
+    let back = current(&s);
+    assert!(!back.visible);
+    assert_eq!(back.opacity, 0.5);
+    assert_eq!(s.copy_layer_contents(first.id).unwrap().rgba.iter().max(), Some(&0));
+    assert!(s.redo().is_some());
+    // now it holds something: the next picture gets a layer of its own
+    let second = s.insert_image(blue.clone(), false).unwrap();
+    assert_ne!(second, first.id);
+    assert_eq!(s.layers().len(), layers + 1);
+    assert_eq!(current(&s).name, "Inserted Image");
+    // an inserted photo fills an empty layer as a paste does
+    let empty = s.add_layer();
+    let before = s.layers().len();
+    assert_eq!(s.insert_image(blue.clone(), false), Some(empty));
+    assert_eq!(s.layers().len(), before);
+    // a private picture fills only a private layer; a public one fills a private layer too
+    let empty = s.add_layer();
+    let private = s.paste_private(red.clone()).unwrap();
+    assert_ne!(private, empty);
+    assert!(current(&s).private);
+    s.undo();
+    s.select_layer(empty);
+    let cleared = s.paste_private(red.clone()).unwrap();
+    s.clear_layer();
+    assert_eq!(cleared, s.paste_private(blue.clone()).unwrap());
+    s.undo();
+    assert_eq!(s.paste(blue.clone()), Some(cleared));
+    assert!(current(&s).private);
+    // a locked empty layer stays as it is
+    let locked = s.add_layer();
+    assert!(s.set_layer_locked(locked, true));
+    assert_ne!(s.paste(red.clone()), Some(locked));
+    // a copy of what is selected put back always gets a layer of its own
+    let empty = s.add_layer();
+    assert_ne!(s.paste_from_selection(red), Some(empty));
+}
+
 /// Layers lifted out of one artwork drop into another with their settings, masks, clipping and
 /// groups, and their pixels as they were.
 #[test]
@@ -26836,7 +27029,7 @@ fn layers_dropped_into_another_artwork_come_as_they_were() {
     assert_eq!(pixel(&b, 90, 10), [0, 255, 0, 255]);
 
     // one undo step takes them all out; redone they are back with their pixels
-    assert_eq!(b.undo().as_deref(), Some("insert layers"));
+    assert_eq!(b.undo().as_deref(), Some("Imported Image"));
     assert_eq!(b.layers(), before);
     assert_eq!(pixel(&b, 90, 10), [255, 255, 255, 255]);
     assert!(b.redo().is_some());
@@ -26848,29 +27041,31 @@ fn layers_dropped_into_another_artwork_come_as_they_were() {
     assert_eq!(pixels(&a, blue), theirs[1]);
 }
 
-/// Layers from a canvas of another size: what is painted of them, together, centred and scaled down
-/// to fit if larger; a layer dropped on a row goes next to it.
+/// Layers from a canvas of another size: the canvas they came from centred and scaled down to fit
+/// if larger, what is painted keeping its place on it; a layer dropped on a row goes next to it.
 #[test]
 fn layers_from_a_canvas_of_another_size_are_centred_and_fitted_together() {
     use crate::LayerDrop;
     let Some(a) = session(200, 200) else { return };
-    // a red block at the top left and a blue one at the bottom right: together 180 × 180
+    // a red block at the top left and a blue one at the bottom right
     let red = a.paste(block(200, (10, 10, 30, 30), [255, 0, 0, 255])).unwrap();
     let blue = a.paste(block(200, (170, 170, 190, 190), [0, 0, 255, 255])).unwrap();
     assert!(a.pick_layer(red));
     let bundle = a.lift_layers(blue).unwrap();
     let Some(b) = session(90, 90) else { return };
     b.drop_layers(bundle.clone(), LayerDrop::AboveCurrent).unwrap();
-    // halved: the red block at 0..10, the blue at 80..90, the two still apart as they were
+    // the 200 × 200 canvas at × 0.45: the red block at 4..13, the blue at 76..85 (each pixel the
+    // nearest of the 200's), each as far in from the canvas's corner as it was
     let layers = b.layers();
     let (b_blue, b_red) = (layers[0].id, layers[1].id);
     let painted = |id: u64| {
         let px = b.copy_layer_contents(id).unwrap();
         crate::layer_ops::painted_rect(&px.rgba, 90).map(|r| (r.x0, r.y0, r.x1, r.y1))
     };
-    assert_eq!(painted(b_red), Some((0, 0, 10, 10)));
-    assert_eq!(painted(b_blue), Some((80, 80, 90, 90)));
-    assert_eq!(pixel(&b, 5, 5), [255, 0, 0, 255]);
+    assert_eq!(painted(b_red), Some((4, 4, 13, 13)));
+    assert_eq!(painted(b_blue), Some((76, 76, 85, 85)));
+    assert_eq!(pixel(&b, 8, 8), [255, 0, 0, 255]);
+    assert_eq!(pixel(&b, 2, 2), [255, 255, 255, 255]);
     // onto a bigger canvas they keep their size, in the middle
     let Some(c) = session(400, 400) else { return };
     let first = c.layers()[0].id;

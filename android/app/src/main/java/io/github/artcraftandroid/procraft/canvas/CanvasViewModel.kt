@@ -710,6 +710,65 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     var pluginList by mutableStateOf(plugins.plugins())
         private set
 
+    init {
+        // version 2 plugins run on threads of their own: woken here to read what they changed
+        plugins.usePlatform(AndroidPluginPlatform { viewModelScope.launch { afterPlugins() } })
+    }
+
+    /** Restricted mode (Prefs › Plugins): while it's on, plugins from outside the app don't run. */
+    var pluginsRestricted by mutableStateOf(plugins.restricted())
+        private set
+
+    /** Restricted mode being turned off, while its warning asks first. */
+    var askingRestrictedOff by mutableStateOf(false)
+        private set
+
+    /** Restricted mode turned [on] or off; off asks first ([askingRestrictedOff]) unless [sure]. */
+    fun changePluginsRestricted(on: Boolean, sure: Boolean = false) {
+        if (!on && !sure) {
+            askingRestrictedOff = true
+            return
+        }
+        askingRestrictedOff = false
+        plugins.setRestricted(on)
+        pluginsRestricted = plugins.restricted()
+        pluginsChanged()
+    }
+
+    fun cancelRestrictedOff() {
+        askingRestrictedOff = false
+    }
+
+    /** What to ask on this start, if the app last ended in the foreground with plugins running: whether to start with them off. */
+    var safeModeOffer by mutableStateOf(plugins.safeModeOffer())
+        private set
+
+    /** The answer to [safeModeOffer]: [turnOff] switches those plugins off (kept off), else they start as usual. */
+    fun answerSafeMode(turnOff: Boolean) {
+        val keys = plugins.answerSafeMode(turnOff)
+        if (keys.isNotEmpty()) interfacePrefs.edit().apply { keys.forEach { putBoolean(it, false) } }.apply()
+        safeModeOffer = null
+        pluginsChanged()
+    }
+
+    /** What version 2 plugins changed off this thread, read again: their panel, their cards, what they said, and the app's commands they ran, done as the QuickMenu and keyboard do them. */
+    private fun afterPlugins() {
+        pluginPanel = plugins.panel()
+        keepPluginControls(plugins.takeControlsSet())
+        session?.let { s ->
+            followPluginBrush(s)
+            s.takeFailure()?.let { showNotice(it) }
+        }
+        readPlugins()
+        for (command in plugins.takeCommands()) {
+            when (command) {
+                is io.github.artcraftandroid.procraft.core.AppCommand.Quick -> runQuickAction(command.action, Offset(command.x, command.y))
+                is io.github.artcraftandroid.procraft.core.AppCommand.Key -> if (screen == Screen.CANVAS) runKeyShortcut(command.shortcut)
+            }
+        }
+        refresh()
+    }
+
     /** Whether a plugin draws in-betweens (the frame options then offer In-between). */
     var tweensOn by mutableStateOf(false)
         private set
@@ -824,6 +883,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     fun appInFront(front: Boolean) {
         if (front == inFront) return
         inFront = front
+        // what safe mode reads on the next start: plugins running while the app is in front
+        plugins.setForeground(front)
         followStrokeSound()
         session?.setShown(front)
         pad?.setShown(front)
@@ -2316,7 +2377,80 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         offerPaste()
     }
 
-    private val clipChanged = android.content.ClipboardManager.OnPrimaryClipChangedListener { lookAtSystemClipboard() }
+    private val clipChanged = android.content.ClipboardManager.OnPrimaryClipChangedListener {
+        lookAtSystemClipboard()
+        if (clipboardRowWanted) lookForClipboardPicture()
+    }
+
+    /** A picture on the system's clipboard, as the New canvas list's Clipboard row offers it: its size as an artwork, and its profile. */
+    data class ClipboardPicture(val width: Int, val height: Int, val p3: Boolean)
+
+    /** The picture the New canvas list's Clipboard row makes an artwork of, while the list is open (none: no row). */
+    var clipboardPicture by mutableStateOf<ClipboardPicture?>(null)
+        private set
+    private var clipboardPictureUri: android.net.Uri? = null
+
+    /** The New canvas list is open: its Clipboard row follows the system's clipboard. */
+    private var clipboardRowWanted = false
+
+    /**
+     * The New canvas list opened ([open]) or closed: open, it looks for a picture on the system's
+     * clipboard for its Clipboard row, and again whenever the clipboard changes.
+     */
+    fun newCanvasListShown(open: Boolean) {
+        clipboardRowWanted = open
+        if (open) lookForClipboardPicture() else clipboardPicture = null
+    }
+
+    /**
+     * Looks for a picture on the system's clipboard for the Clipboard row: only when the clipboard
+     * says it holds one, and a copy made here read from its own file (another app's picture is read
+     * from the clipboard, which the system may tell the user of). Its size is the artwork's, shrunk
+     * as a big picture coming in is.
+     */
+    private fun lookForClipboardPicture() {
+        val kinds = runCatching { systemClipboard?.primaryClipDescription }.getOrNull()
+        if (kinds == null || !isPicture(kinds)) {
+            clipboardPicture = null
+            clipboardPictureUri = null
+            return
+        }
+        viewModelScope.launch {
+            val uri = if (clipIsOwnCopy(kinds.timestamp, clipPutAt) && clipUri != null) {
+                clipUri
+            } else {
+                runCatching { systemClipboard?.primaryClip }.getOrNull()?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.uri
+            }
+            val found = uri?.let { u -> withContext(Dispatchers.IO) { pictureComingIn(u) } }
+            if (!clipboardRowWanted) return@launch
+            clipboardPicture = found
+            clipboardPictureUri = uri.takeIf { found != null }
+        }
+    }
+
+    /** The picture at [uri] as it would come in as an artwork: its size (a big one shrunk by halves) and profile; none if it can't be read. */
+    private fun pictureComingIn(uri: android.net.Uri): ClipboardPicture? = runCatching {
+        val resolver = getApplication<Application>().contentResolver
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+        val p3 = bounds.outColorSpace == android.graphics.ColorSpace.get(android.graphics.ColorSpace.Named.DISPLAY_P3)
+        val sample = halvingsToFit(bounds.outWidth, bounds.outHeight, MAX_PICTURE)
+        if (sample == 1) return ClipboardPicture(bounds.outWidth, bounds.outHeight, p3)
+        // the decoder's own size for it, shrunk
+        val sampled = BitmapFactory.Options().apply {
+            inJustDecodeBounds = true
+            inSampleSize = sample
+        }
+        resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, sampled) }
+        ClipboardPicture(sampled.outWidth.coerceAtLeast(1), sampled.outHeight.coerceAtLeast(1), p3)
+    }.getOrNull()
+
+    /** The New canvas list's Clipboard row: a new artwork of the picture on the system's clipboard, as a picture file brought in makes one. */
+    fun newFromClipboard() {
+        val uri = clipboardPictureUri ?: return
+        newFromPicture(uri)
+    }
 
     init {
         runCatching { systemClipboard?.addPrimaryClipChangedListener(clipChanged) }
@@ -2532,9 +2666,14 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             return false
         }
         savePresets(canvasPresets + p)
+        // the next new one opens as this one is
+        presetPrefs.edit().putString(CUSTOM_LAST, io.github.artcraftandroid.procraft.core.customCanvasKept(p.core())).apply()
         newPresetArtwork(p)
         return true
     }
+
+    /** What Custom Canvas opens with for a new canvas: the size, DPI and profile of the last made there (the shared core decides). */
+    fun customCanvasStart(): CanvasPreset = CanvasPreset.from(io.github.artcraftandroid.procraft.core.customCanvasStart(presetPrefs.getString(CUSTOM_LAST, null)))
 
     fun deletePreset(index: Int) {
         if (index in canvasPresets.indices) savePresets(canvasPresets.filterIndexed { i, _ -> i != index })
@@ -4669,8 +4808,12 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** A copy ([image]) on a new layer; a [private] one is left out of the gallery's thumbnail. */
-    private fun paste(image: io.github.artcraftandroid.procraft.core.ThumbnailImage, private: Boolean) {
+    /**
+     * A copy ([image]) on a new layer, ready to move (Transform on) as a picture brought in is; a
+     * [private] one is left out of the gallery's thumbnail. A copy of what is selected put back at
+     * once ([fromSelection]: Cut & Paste, Duplicate) is named for it and just placed.
+     */
+    private fun paste(image: io.github.artcraftandroid.procraft.core.ThumbnailImage, private: Boolean, fromSelection: Boolean = false) {
         val s = session
         // on a model it is placed on the surface, not in the texture
         if (s != null && modelOpen && !modelFlat) {
@@ -4688,10 +4831,18 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             }
             return
         }
-        if ((if (private) s?.pastePrivate(image) else s?.paste(image)) == null) message = noRoom()
+        // a move under way is kept first: the new layer is what moves next
+        if (!fromSelection && transforming) endTransform(true)
+        val pasted = when {
+            fromSelection -> s?.pasteFromSelection(image)
+            private -> s?.pastePrivate(image)
+            else -> s?.paste(image)
+        }
+        if (pasted == null) message = noRoom()
         closePanels()
         refresh()
         if (layersShown) refreshThumbnails()
+        if (pasted != null && !fromSelection) toggleTransform()
     }
 
     /** Layer Select: the layers drawn under a point (top first), listed there to choose from. */
@@ -4880,6 +5031,12 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         val nudges = transforming || takenBox.isNotEmpty()
         val shortcut = plugins.keyShortcut(name, command, shift, alt, nudges) ?: return pluginPress(press, repeat)
         if (repeat && !movesView(shortcut)) return false
+        runKeyShortcut(shortcut)
+        return true
+    }
+
+    /** Does what keyboard shortcut [shortcut] says: a key pressed, or a plugin running its command. */
+    private fun runKeyShortcut(shortcut: KeyShortcut) {
         when (shortcut) {
             KeyShortcut.Undo -> undo()
             KeyShortcut.Redo -> redo()
@@ -4921,7 +5078,6 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                 followView()
             }
         }
-        return true
     }
 
     /** A press none of the app's shortcuts take, as a plugin gives it one of its switches (flipped, kept as the card keeps it) or actions (run as its row runs it); false if no plugin's. */
@@ -5157,13 +5313,13 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Cut & Paste: what is selected (or the layer) cut out and put back as a new layer; what is on the clipboard stays there. */
     fun cutAndPaste() {
-        layerCut()?.let { paste(it, private = false) }
+        layerCut()?.let { paste(it, private = false, fromSelection = true) }
     }
 
     /** Duplicate: the selection copied to a new layer (what is on the clipboard stays there), or without one the current layer. */
     fun duplicateCurrent() {
         if (hasSelection) {
-            layerCopied()?.let { paste(it, private = false) }
+            layerCopied()?.let { paste(it, private = false, fromSelection = true) }
         } else {
             layers.firstOrNull { it.current }?.let(::duplicate)
         }
@@ -5316,7 +5472,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                     val frame = retriever.getFrameAtTime(us, android.media.MediaMetadataRetriever.OPTION_CLOSEST) ?: continue
                     val image = frameImage(frame)
                     frame.recycle()
-                    if (s.insertImage(image, private) == null) {
+                    if (s.insertFrame(image, private) == null) {
                         full = true
                         break
                     }
@@ -5367,8 +5523,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         val resolver = getApplication<Application>().contentResolver
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
-        var sample = 1
-        while (maxOf(bounds.outWidth, bounds.outHeight) / sample > MAX_PICTURE) sample *= 2
+        val sample = halvingsToFit(bounds.outWidth, bounds.outHeight, MAX_PICTURE)
         val options = BitmapFactory.Options().apply {
             inSampleSize = sample
             inPremultiplied = false
@@ -5711,13 +5866,37 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** While a corner or side of the frame is dragged: the size it frames, by the touch. */
     var cropReadout by mutableStateOf<io.github.artcraftandroid.procraft.core.CropReadout?>(null)
         private set
+    /**
+     * While the frame is dragged with snapping on: the lines it lies on, across the canvas (x0, y0,
+     * x1, y1 in turn, window pixels), each running on [cropSnapFade] window pixels past both ends.
+     */
+    var cropSnapLines by mutableStateOf<List<Float>>(emptyList())
+        private set
+    var cropSnapFade by mutableStateOf(0f)
+        private set
+    /** The window outside the frame (convex polygons, x and y in turn, window pixels), darkened by [cropVeilColour]. */
+    var cropVeil by mutableStateOf<List<List<Float>>>(emptyList())
+        private set
+    var cropVeilColour by mutableStateOf(0)
+        private set
+    /** The frame where it reaches past the canvas (convex polygons), in the background's colour [cropSurroundColour]: the canvas as it would grow. */
+    var cropSurround by mutableStateOf<List<List<Float>>>(emptyList())
+        private set
+    var cropSurroundColour by mutableStateOf(0)
+        private set
 
     /** The crop as the core has it now. */
     private fun readCrop() {
         val c = session?.cropShown()
         cropRect = c?.let { androidx.compose.ui.geometry.Rect(it.x, it.y, it.x + it.width, it.y + it.height) }
         cropReadout = c?.readout
+        cropSnapLines = c?.snapLines ?: emptyList()
+        cropVeil = c?.veil ?: emptyList()
+        cropSurround = c?.surround ?: emptyList()
         if (c == null) return
+        cropVeilColour = c.veilColour.toInt()
+        cropSurroundColour = c.surroundColour.toInt()
+        cropSnapFade = c.snapFade
         cropAngle = c.angle
         cropResample = c.resample
         cropSize = c.sizeWidth.toInt() to c.sizeHeight.toInt()
@@ -5734,40 +5913,30 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** The canvas's size, pixels. */
     fun canvasSize(): Pair<Int, Int> = session?.info()?.let { it.width.toInt() to it.height.toInt() } ?: (0 to 0)
 
-    fun beginCrop() {
+    fun beginCrop() = startCrop(reset = false)
+
+    /** Reset: as Crop and Resize starts, but snapping stays as it is. */
+    fun resetCrop() = startCrop(reset = true)
+
+    private fun startCrop(reset: Boolean) {
         closePanels()
         val (w, _) = canvasSize()
         if (w == 0) return
         // the canvas fitted to the screen and shrunk, in the middle, so the frame's handles are clear
-        session?.cropBegin()
+        if (reset) session?.cropReset() else session?.cropBegin()
         refreshView()
         followView()
         readCrop()
         cropSettingsOpen = false
     }
 
-    fun resetCrop() = beginCrop()
+    /** The canvas's touches moved the crop's frame or let it go (they drag it; two fingers move the canvas with it). */
+    fun cropTouched() = readCrop()
 
-    /** A press on the frame at window point [at]: near a corner or a side's middle it takes that, else the whole frame. */
-    fun cropPress(at: Offset) {
-        session?.cropPress(at.x, at.y)
-        readCrop()
-    }
-
-    /** The drag on the frame reached window point [at]. */
-    fun cropDrag(at: Offset) {
-        session?.cropDrag(at.x, at.y)
-        readCrop()
-    }
-
-    fun cropRelease() {
-        session?.cropRelease()
-        readCrop()
-    }
-
+    /** The turn: the picture turns under the frame, which stays where it shows. */
     fun changeCropAngle(radians: Float) {
         session?.cropSetAngle(radians)
-        readCrop()
+        refreshView()
     }
 
     fun changeCropResample(on: Boolean) {
@@ -6312,7 +6481,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     private var textBeforeStyle: TextInfo? = null
 
     /** The canvas's dots per inch. */
-    fun canvasDpi(): Float = session?.info()?.dpi?.coerceAtLeast(1f) ?: 132f
+    fun canvasDpi(): Float = session?.info()?.dpi?.takeIf { it.isFinite() }?.coerceAtLeast(1f) ?: 132f
 
     fun openTextStyle() {
         textBeforeStyle = textInfo
@@ -6385,7 +6554,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         // a medium sans, sized and placed as new text looks on screen (above the keyboard, about
         // a quarter of the way down)
         var info = TextInfo(
-            text = "Text", font = "sans-serif", style = "Medium",
+            text = "Text", font = "sans-serif", style = TextRenderer.medium.name,
             size = 0f,
             kerning = 0f, tracking = 0f, leading = 0f, baseline = 0f, opacity = 1f,
             align = TextAlignment.CENTER, underline = false, outline = false, vertical = false, allCaps = false,
@@ -6666,6 +6835,16 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
 
     fun deleteBrush(b: BrushInfo) {
         if (session?.deleteBrush(b.set, b.index) == true) libraryChanged()
+    }
+
+    /** The places in set [set] of the brushes that came with the app and are changed: their library rows offer Reset. */
+    fun resettableBrushes(set: Int): Set<UInt> = session?.resettableBrushes(set.toUInt())?.toSet() ?: emptySet()
+
+    /** A changed brush that came with the app back to how it came (its name kept); a tool using it paints so. */
+    fun resetBrush(b: BrushInfo) {
+        if (session?.resetBrush(b.set, b.index) != true) return
+        libraryChanged()
+        readSliders()
     }
 
     /** The brush whose name is being edited in place, from its menu (its place, "set-index"). */
@@ -9180,14 +9359,23 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun chooseSelectionKind(kind: SelectionKind) {
-        closeFreehand()
+        // the freehand shapes waiting (an open path closed first) are settled as they joined
+        settleSelectionShapes()
         selectionKind = kind
         transformPrefs.edit().putString(SELECTION_KIND, kind.name).apply()
         showSelectionLook()
     }
 
+    /** Add or Remove: what comes next joins so, and the freehand shapes waiting (an open path closed first) are joined so now. */
     fun chooseSelectionRemoves(removes: Boolean) {
         selectionRemoves = removes
+        settleSelectionShapes()
+    }
+
+    /** The freehand path still open closed, and the shapes waiting joined to the selection as Add or Remove now says: their dashed paths go. */
+    private fun settleSelectionShapes() {
+        closeFreehand()
+        if (session?.settleSelectionShapes(join) == true) selectionChanged()
     }
 
     /** How a selection joins the one there is: selecting by colour always adds, and so does anything with nothing selected yet (Remove greyed). */
@@ -9937,6 +10125,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             // the guide's lines follow the canvas
             guide = it.guide()
         }
+        // and the crop's frame, what it darkens and what it shows past the canvas
+        if (cropRect != null) readCrop()
         // the shape's handles follow the canvas
         if (quickShape != null) quickShape = session?.quickshapeInfo()
     }
@@ -9945,7 +10135,65 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     fun toggleBars() {
         if (!switchModes(ModeButton.Bars)) return
         barsHidden = !barsHidden
+        autoHidBars = false
         if (barsHidden) panel = Panel.NONE
+    }
+
+    /** Automatic Full Screen hid the bars (they come back after its delay; hidden by hand they stay). */
+    private var autoHidBars = false
+
+    /** When a stroke was last laid ([System.nanoTime]). */
+    private var lastLaid = 0L
+
+    /** The look, the delay after the last stroke, whether the bars come back. */
+    private var autoBarsBack: kotlinx.coroutines.Job? = null
+
+    /**
+     * Automatic Full Screen, after each touch: while a stroke is laid the bars step aside if they
+     * cover any of the canvas; once none has been laid for the delay set they come back (the shared
+     * core decides: [io.github.artcraftandroid.procraft.core.autoBarsStep]).
+     */
+    fun followAutoBars() {
+        val s = session ?: return
+        if (!barsHidden) autoHidBars = false
+        val on = gestures.isOn(GesturePurpose.FULL_SCREEN, "AUTO")
+        if (!on && !autoHidBars) return
+        val painting = s.layingStroke()
+        val now = System.nanoTime()
+        if (painting) lastLaid = now
+        val delay = gestures.delay(GesturePurpose.FULL_SCREEN).toDouble()
+        val step = io.github.artcraftandroid.procraft.core.autoBarsStep(
+            on, painting, !barsHidden, autoHidBars, painting && !barsHidden && barsCoverCanvas(), (now - lastLaid) / 1e9, delay,
+        )
+        when (step) {
+            io.github.artcraftandroid.procraft.core.BarsStep.HIDE -> {
+                barsHidden = true
+                autoHidBars = true
+            }
+            io.github.artcraftandroid.procraft.core.BarsStep.SHOW -> {
+                barsHidden = false
+                autoHidBars = false
+            }
+            io.github.artcraftandroid.procraft.core.BarsStep.STAY -> {}
+        }
+        // let go: looked at again once the delay has gone
+        autoBarsBack?.cancel()
+        if (autoHidBars && !painting) {
+            autoBarsBack = viewModelScope.launch {
+                kotlinx.coroutines.delay((delay * 1000).toLong().coerceAtLeast(0L) + 1L)
+                followAutoBars()
+            }
+        }
+    }
+
+    /** Whether the top bar or the side bar covers any of the canvas on the window. */
+    private fun barsCoverCanvas(): Boolean {
+        val (w, h) = canvasSize()
+        if (w <= 0 || h <= 0) return false
+        val corners = listOf(Offset(0f, 0f), Offset(w.toFloat(), 0f), Offset(0f, h.toFloat()), Offset(w.toFloat(), h.toFloat())).map(::canvasToWindow)
+        val box = listOf(corners.minOf { it.x }, corners.minOf { it.y }, corners.maxOf { it.x }, corners.maxOf { it.y })
+        val side = sideBarBounds?.let { listOf(it.left, it.top, it.right, it.bottom) }.orEmpty()
+        return io.github.artcraftandroid.procraft.core.barsCoverCanvas(box, io.github.artcraftandroid.procraft.ui.Pc.barShown.value * density, side)
     }
 
     /** A stroke finished: its layer's thumbnail and the undo state changed. */
@@ -10448,7 +10696,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
      * The layers held let go at [at] in the window. Over a row of the layers panel they go next to
      * it (back among their own rows, moved there); over another artwork's canvas, above its current
      * layer, one ready to transform as a picture brought in is; over the canvas they came from,
-     * copied to the top. Anywhere else (the gallery) they go nowhere.
+     * copied to the top. Anywhere else (the gallery) they go nowhere. Brought into another artwork,
+     * the import card shows the top one's name with its check as they land.
      */
     fun dropHeld(at: Offset) {
         val h = heldLayers ?: return
@@ -10475,8 +10724,18 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             }
             refresh()
             if (layersShown) refreshThumbnails()
+            if (!same) showBroughtIn(h.name)
             if (place == io.github.artcraftandroid.procraft.core.LayerDrop.AboveCurrent && h.items == 1) toggleTransform()
         }
+    }
+
+    /**
+     * The import card over layers brought in from another artwork: [name] under "Importing", the
+     * pie full with its check at once (they are in already), gone after a moment as an import's is.
+     */
+    private fun showBroughtIn(name: String) {
+        if (importBusy || exportShown != null) return
+        viewModelScope.launch { withImportCard(name) {} }
     }
 
     /** The layers held let go of where they can't land (the finger taken away by the system). */
@@ -10945,6 +11204,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         /** A press of □ this short, used by nothing, is a tap. */
         const val MODIFY_TAP_MS = 500L
         const val PRESETS = "presets"
+        const val CUSTOM_LAST = "custom_last"
         const val INPUT_STABILIZATION = "input_stabilization"
         const val INPUT_MOTION = "input_motion_filtering"
         const val INPUT_EXPRESSION = "input_motion_expression"

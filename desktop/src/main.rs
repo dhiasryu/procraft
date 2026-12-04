@@ -51,6 +51,7 @@ mod overlays;
 mod panel;
 mod pdf;
 mod pen;
+mod plugin_platform;
 mod prefs;
 mod projection;
 mod questions;
@@ -75,6 +76,7 @@ mod tool_header;
 mod touch_keyboard;
 mod transform;
 mod transform_numeric;
+mod trash;
 mod ui;
 mod video;
 mod window_watch;
@@ -596,7 +598,15 @@ fn toggle_full_screen(window: &Window, maximised_before: &mut bool) {
         window.set_maximized(false);
     }
     pen::set_full_screen(true);
-    window.set_fullscreen(Some(winit::window::Fullscreen::Borderless(None)));
+    window.set_fullscreen(Some(full_screen_mode()));
+}
+
+/// How the window fills its screen: borderless, a window over the desktop on the screen it is on,
+/// never exclusive (which changes the screen's mode, takes it from the desktop, and leaves
+/// screenshots black and dialogs unseen). On Windows its client area also stops a pixel short of
+/// the screen's bottom, so no driver makes it exclusive of its own accord (`pen::system`).
+fn full_screen_mode() -> winit::window::Fullscreen {
+    winit::window::Fullscreen::Borderless(None)
 }
 
 /// Tap Assistance holds a finger's touch where it landed this long.
@@ -833,6 +843,7 @@ impl ApplicationHandler for App {
     fn exiting(&mut self, _event_loop: &ActiveEventLoop) {
         // the backend did its run: the next starts on it again
         startup::gpu_ended();
+        self.ui.plugins().set_foreground(false);
         // before winit closes the connection the pen is read on
         pen::stop();
         if std::mem::replace(&mut self.closed, true) {
@@ -865,11 +876,18 @@ impl ApplicationHandler for App {
             return;
         }
         // the window gone full screen or back, by its key or the system's own (a Mac's green
-        // button): logged
+        // button): logged with its screen's size, a drawing that covers all of it on Windows warned
+        // of (see `window_watch::full_screen_said`)
         if let Some(screen) = &self.screen {
             let size = screen.window.inner_size();
-            if let Some(line) = self.window_watch.full_screen(screen.window.fullscreen().is_some(), size.into()) {
-                log::info!("{line}");
+            let full_screen = screen.window.fullscreen().is_some();
+            let screen_size = || screen.window.current_monitor().map(|m| m.size().into());
+            if let Some((line, warned)) = self.window_watch.full_screen(full_screen, size.into(), screen_size) {
+                if warned {
+                    log::warn!("{line}");
+                } else {
+                    log::info!("{line}");
+                }
             }
         }
         // the window's close went on with once the artwork was left without saving
@@ -1169,6 +1187,8 @@ impl App {
 
     /// The window goes and the app ends, the files still being written finished first.
     fn close_window(&mut self, event_loop: &ActiveEventLoop) {
+        // closing as it should: nothing for safe mode to ask on the next start
+        self.ui.plugins().set_foreground(false);
         // the last actions, odd strokes and the drawing's pace into the log before it ends
         procraft_core::log_action_trail("as the app closes".to_owned());
         files::finish_writing();
@@ -1295,6 +1315,15 @@ impl App {
                     let (w, h) = self.gallery.screen_px;
                     let session = CanvasSession::new(w, h);
                     session.set_new_profile(procraft_core::P3.into());
+                    let dir = self.gallery.store.new_folder(folder);
+                    self.open_artwork(session, dir);
+                    self.ui.started_new();
+                }
+            }
+            // the picture on the system's clipboard as an artwork its size, as a picture file makes one
+            Some(gallery::Asked::Clipboard(picture, folder)) => {
+                if !busy {
+                    let session = CanvasSession::from_image(Arc::unwrap_or_clone(picture), "Untitled Artwork".into());
                     let dir = self.gallery.store.new_folder(folder);
                     self.open_artwork(session, dir);
                     self.ui.started_new();
@@ -1977,6 +2006,13 @@ mod tests {
         // the gallery: its title once, nothing to look at again
         assert_eq!(title.gallery(), Some("ProCraft"));
         assert_eq!(title.gallery(), None);
+    }
+
+    /// F11 (and Alt+Enter) fill the screen borderless on the screen the window is on, never in
+    /// exclusive full screen.
+    #[test]
+    fn full_screen_is_borderless_never_exclusive() {
+        assert!(matches!(super::full_screen_mode(), winit::window::Fullscreen::Borderless(None)));
     }
 
     #[test]

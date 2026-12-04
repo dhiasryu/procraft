@@ -655,7 +655,7 @@ fn a_frosted_region_shows_what_is_behind_it_blurred() {
             surround: [0.0, 0.0, 0.0],
             grid: None,
             selection: None,
-            backdrop: Some(Backdrop { regions: &regions, windows: &[], sigma: 24.0 }),
+            backdrop: Some(Backdrop { regions: &regions, windows: &[], sigma: 24.0, window_sigma: 2.0 }),
             convert: None,
             lut: None,
             crisp_from: f32::INFINITY,
@@ -704,7 +704,7 @@ fn the_glass_is_blurred_again_only_when_what_it_shows_changes() {
     // a 300 square canvas a pixel to a pixel at the left of the window; the glass over its top
     // right corner (x 250 to 300, y 0 to 30) and the surround past it
     let regions = [[250.0, 0.0, 390.0, 30.0, 8.0, 1.0]];
-    let backdrop = Some(Backdrop { regions: &regions, windows: &[], sigma: 24.0 });
+    let backdrop = Some(Backdrop { regions: &regions, windows: &[], sigma: 24.0, window_sigma: 2.0 });
     let fitted = View::centred(Vec2::new(150.0, 150.0), 1.0, 0.0, (300, 300)).unwrap().to_screen();
     let show = |canvas: &mut Canvas, doc: &mut Document, view: &wgpu::TextureView, to_screen| {
         canvas.render(
@@ -808,7 +808,7 @@ fn frosted_edge(gpu: &Gpu, regions: &[[f32; 6]], windows: &[[f32; 6]]) -> Vec<u8
             surround: [0.0, 0.0, 0.0],
             grid: None,
             selection: None,
-            backdrop: Some(Backdrop { regions, windows, sigma: 24.0 }),
+            backdrop: Some(Backdrop { regions, windows, sigma: 24.0, window_sigma: 2.0 }),
             convert: None,
             lut: None,
             crisp_from: f32::INFINITY,
@@ -838,6 +838,92 @@ fn a_window_in_the_glass_only_softens_what_is_behind() {
     let alone = frosted_edge(&gpu, &[], &window);
     assert!((20..235).contains(&pixel(&alone, 400, 99, 75)[0]));
     assert_eq!(pixel(&alone, 400, 99, 25)[0], 255, "above the window: as it was");
+}
+
+/// The white canvas on black with its left edge at x = 200 of a 400 x 200 target, frost over the
+/// target's left quarter and a window across the edge, as a screen of `density` pixels a point
+/// has them (the frost blurred 23.5 points, the window `window_pt`); row 100 across the window
+/// (x 150 to 250), and where it rises from 10% to 90% of white (target pixels, between pixels).
+fn edge_through_a_window(gpu: &Gpu, density: f32, window_pt: f32) -> (Vec<u8>, f32, f32) {
+    let mut doc = Document::new(100, 100);
+    doc.background = [1.0, 1.0, 1.0];
+    let mut canvas = Canvas::new(gpu, &doc).unwrap();
+    let format = wgpu::TextureFormat::Rgba8Unorm;
+    let target = gpu.device.create_texture(&wgpu::TextureDescriptor {
+        label: Some("thin glass"),
+        size: wgpu::Extent3d { width: 400, height: 200, depth_or_array_layers: 1 },
+        mip_level_count: 1,
+        sample_count: 1,
+        dimension: wgpu::TextureDimension::D2,
+        format,
+        usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
+        view_formats: &[],
+    });
+    let view = target.create_view(&Default::default());
+    let regions = [[0.0, 0.0, 100.0, 200.0, 0.0, 1.0]];
+    let windows = [[150.0, 40.0, 250.0, 160.0, 0.0, 1.0]];
+    canvas.render(
+        gpu,
+        &mut doc,
+        Some(Target {
+            view: &view,
+            format,
+            size: (400, 200),
+            to_screen: procraft_engine::geom::Affine { a: 2.0, b: 0.0, c: 0.0, d: 2.0, e: 200.0, f: 0.0 },
+            surround: [0.0, 0.0, 0.0],
+            grid: None,
+            selection: None,
+            backdrop: Some(Backdrop {
+                regions: &regions,
+                windows: &windows,
+                sigma: 23.5 * density,
+                window_sigma: window_pt * density,
+            }),
+            convert: None,
+            lut: None,
+            crisp_from: f32::INFINITY,
+            look: None,
+            traced: false,
+        }),
+    );
+    let px = read(gpu, &target, 400, 200);
+    let row: Vec<u8> = (150..250).map(|x| pixel(&px, 400, x, 100)[0]).collect();
+    // where the row first reaches `v`, between the pixels either side
+    let reaches = |v: f32| {
+        let i = row.iter().position(|&p| f32::from(p) >= v).unwrap();
+        let (a, b) = (f32::from(row[i.saturating_sub(1)]), f32::from(row[i]));
+        150.0 + i as f32 - if b > a { (b - v) / (b - a) } else { 0.0 }
+    };
+    (row.clone(), reaches(0.1 * 255.0), reaches(0.9 * 255.0))
+}
+
+#[test]
+fn the_slider_tracks_thin_glass_softens_an_edge_by_its_own_blur_at_every_density() {
+    let Some(gpu) = gpu() else { return };
+    let _check = NoErrors(&gpu);
+    // a Gaussian of sigma s takes an edge from 10% to 90% over 2.563 s
+    for density in [1.0, 1.5, 2.0, 2.625, 3.0] {
+        let sigma = 1.9 * density;
+        let (row, x10, x90) = edge_through_a_window(&gpu, density, 1.9);
+        let width = x90 - x10;
+        // as the window's blur has it (and the canvas's own smoothed edge, about a pixel)
+        let (least, most) = (0.7 * 2.563 * sigma, 1.25 * 2.563 * sigma + 1.5);
+        // the panels' small scene spread over a texel, as the window showed it before (and still
+        // does over a model)
+        let (_, c10, c90) = edge_through_a_window(&gpu, density, 0.0);
+        println!(
+            "density {density}: 10-90% over {width:.2} px (sigma {sigma:.2}: {:.2}); over the panels' scene {:.2}",
+            2.563 * sigma,
+            c90 - c10
+        );
+        assert!((least..=most).contains(&width), "density {density}: {width:.2} px, not {least:.2}..{most:.2}");
+        assert!(width < c90 - c10, "density {density}: no sharper than the panels' scene");
+        // centred on the edge, at x 200 (pixel 199's middle is 199.5)
+        assert!(((x10 + x90) / 2.0 - 200.0).abs() < 1.0, "density {density}: {x10} {x90}");
+        // rising all the way, black to white, with no steps back
+        assert!(row.windows(2).all(|w| u16::from(w[1]) + 1 >= u16::from(w[0])), "density {density}: {row:?}");
+        assert_eq!((row[0], row[99]), (0, 255), "density {density}");
+    }
 }
 
 #[test]
@@ -875,7 +961,7 @@ fn a_window_in_the_glass_shows_a_slanted_edge_without_steps() {
             surround: [0.0, 0.0, 0.0],
             grid: None,
             selection: None,
-            backdrop: Some(Backdrop { regions: &[], windows: &window, sigma: 24.0 }),
+            backdrop: Some(Backdrop { regions: &[], windows: &window, sigma: 24.0, window_sigma: 2.0 }),
             convert: None,
             lut: None,
             crisp_from: f32::INFINITY,
@@ -1023,7 +1109,7 @@ fn glass_cost() {
         each.sort_by(f64::total_cmp);
         (each[each.len() / 2], each[each.len() * 9 / 10])
     };
-    let glass = Some(Backdrop { regions: &regions, windows: &windows, sigma });
+    let glass = Some(Backdrop { regions: &regions, windows: &windows, sigma, window_sigma: 3.8 });
     for round in 0..3 {
         let (none, none_90) = frames(None);
         let (with, with_90) = frames(glass);
@@ -1288,6 +1374,62 @@ fn a_round_tip_under_a_pixel_across_lays_only_its_area_of_one() {
     };
     let (thinnest, thin, full) = (middle(0.25), middle(0.4), middle(1.0));
     assert!(thinnest < 70 && thin > thinnest + 30 && full > 240, "{thinnest} {thin} {full}");
+}
+
+/// A hard round stamp's edge reads as a crisp disc picture's does through its levels, as every tip
+/// of the reference's is read: it falls from nine tenths to a tenth over 1.1 to 1.9 px at radii of
+/// 6, 20 and 60 (the reference's hard round, its picture read so: 1.30 to 1.57), where the
+/// formula's one-pixel rim fell over 0.7 (a stroke of such stamps built its edge up to half a
+/// pixel, a stair of whole pixels zoomed in). Read texel by texel (no filtering) it keeps that rim.
+#[test]
+fn a_round_stamp_s_edge_is_as_soft_as_a_disc_picture_s_read_through_its_levels() {
+    let Some(gpu) = gpu() else { return };
+    let _check = NoErrors(&gpu);
+    let side = 160_u32;
+    let ramp = |radius: f32, sharp: bool| {
+        let mut doc = Document::new(side, side);
+        let mut canvas = Canvas::new(&gpu, &doc).unwrap();
+        let mut s = style(StrokeTool::Paint, 1.0);
+        s.hardness = 1.0;
+        s.shape_sharp = sharp;
+        canvas.begin_stroke(doc.current(), s);
+        let c = Vec2::new(80.3, 80.6);
+        canvas.add_stamps(&[dot(c, radius)]);
+        canvas.end_stroke();
+        canvas.render(&gpu, &mut doc, None);
+        let layer = canvas.read_layer(&gpu, doc.current()).unwrap();
+        // the coverage by distance from the middle: the median of each tenth of a pixel
+        let mut bins = vec![Vec::new(); 1000];
+        for y in 0..side {
+            for x in 0..side {
+                let d = ((x as f32 + 0.5 - c.x).powi(2) + (y as f32 + 0.5 - c.y).powi(2)).sqrt();
+                if let Some(bin) = bins.get_mut((d * 10.0) as usize) {
+                    bin.push(f32::from(pixel(&layer, side, x, y)[3]) / 255.0);
+                }
+            }
+        }
+        let profile: Vec<(f32, f32)> = bins
+            .iter_mut()
+            .enumerate()
+            .filter(|(_, b)| !b.is_empty())
+            .map(|(k, b)| {
+                b.sort_by(f32::total_cmp);
+                (k as f32 / 10.0 + 0.05, b[b.len() / 2])
+            })
+            .collect();
+        let falls_below = |t: f32| {
+            let k = profile.iter().position(|p| p.1 < t).unwrap();
+            let (inner, outer) = (profile[k - 1], profile[k]);
+            inner.0 + (inner.1 - t) / (inner.1 - outer.1).max(1e-6) * (outer.0 - inner.0)
+        };
+        falls_below(0.1) - falls_below(0.9)
+    };
+    for radius in [6.0, 20.0, 60.0] {
+        let (soft, sharp) = (ramp(radius, false), ramp(radius, true));
+        eprintln!("radius {radius}: edge {soft:.2} px read through its levels, {sharp:.2} texel by texel");
+        assert!(soft > 1.1 && soft < 1.9, "radius {radius}: {soft}");
+        assert!(sharp < 1.0, "radius {radius}: {sharp}");
+    }
 }
 
 #[test]
@@ -1711,10 +1853,11 @@ fn adjustments_redraw_the_layer_and_keep_to_the_selection() {
     canvas.set_filter(procraft_gpu::Filter::Blur { sigma: 6.0 });
     canvas.render(&gpu, &mut doc, None);
     let px = canvas.read_layer(&gpu, layer).unwrap();
-    // the left edge of the disc spreads outwards, the right edge stays sharp
+    // the left edge of the disc spreads outwards, the right edge stays sharp (full a pixel inside
+    // its edge's softening, nothing past it)
     assert!(pixel(&px, 64, 9, 32)[3] > 10, "{:?}", pixel(&px, 64, 9, 32));
     assert_eq!(pixel(&px, 64, 53, 32)[3], 0);
-    assert_eq!(pixel(&px, 64, 50, 32), [255, 0, 0, 255]);
+    assert_eq!(pixel(&px, 64, 49, 32), [255, 0, 0, 255]);
     canvas.end_transform(true);
     canvas.render(&gpu, &mut doc, None);
     assert!(canvas.can_undo());
@@ -2793,8 +2936,10 @@ fn wet_paint_mixes_with_what_is_under_it() {
     let layer = canvas.read_layer(&gpu, doc.current()).unwrap();
     let over = pixel(&layer, 64, 32, 32);
     assert!(over[0] > 135 && over[0] < 250, "mixed over the band: {over:?}");
+    // past it, the grey it carries as light as over it, within a few levels (225 over and 226 past
+    // with the round tip's one-pixel rim, 224 and 222 read as a picture is)
     let past = pixel(&layer, 64, 50, 32);
-    assert!(past[3] > 128 && past[0] < 250 && past[0] >= over[0], "past the band: {past:?}");
+    assert!(past[3] > 128 && past[0] < 250 && past[0] + 3 >= over[0], "past the band: {past:?}, over it {over:?}");
     // as one undo step
     canvas.undo();
     canvas.render(&gpu, &mut doc, None);
@@ -3600,6 +3745,130 @@ fn wet_edges_pool_wet_paint_by_how_far_its_stamps_built_up() {
     assert!((thin_pooled - thick_pooled).abs() < 0.03, "thin paint pooled to {thin_pooled}, thick {thick_pooled}");
 }
 
+/// A wet stroke whose stamps of a render go in more than one smudge window (three display frames'
+/// passes laid at once) comes out as it does laid a pass a render, whether the windows go in one
+/// submission or each after the first in one of its own (as on OpenGL: an Adreno 750's OpenGL ES
+/// laid the second window as if the first's hadn't been copied back, and the stroke kept a pixel
+/// in sixteen of its paint).
+#[test]
+fn a_wet_stroke_laid_in_several_windows_at_once_comes_out_as_laid_a_pass_a_render() {
+    let Some(gpu) = gpu() else { return };
+    let _check = NoErrors(&gpu);
+    let laid = |renders: &[usize], apart: Option<bool>| {
+        let mut doc = Document::new(64, 64);
+        let mut canvas = Canvas::new(&gpu, &doc).unwrap();
+        if let Some(apart) = apart {
+            canvas.set_windows_apart(apart);
+        }
+        let style = StrokeStyle {
+            wet_pull: Some(0.5),
+            dilution: 1.0,
+            load: 1.0,
+            attack: 0.0,
+            rendering: Rendering::Gradual,
+            ..StrokeStyle::new(StrokeTool::Paint, [0.0, 0.0, 0.0], 1.0)
+        };
+        canvas.begin_stroke(doc.current(), style);
+        let stamps: Vec<Stamp> = (0..40)
+            .map(|i| Stamp {
+                time_ms: f64::from(i),
+                distance: i as f32 * 0.5,
+                ..Stamp::round(Vec2::new(28.0 + i as f32 * 0.2, 32.0), 20.0, 0.1)
+            })
+            .collect();
+        let mut from = 0;
+        for &to in renders {
+            canvas.add_stamps(&stamps[from..to]);
+            if to < stamps.len() {
+                canvas.render(&gpu, &mut doc, None);
+            }
+            from = to;
+        }
+        canvas.end_stroke();
+        canvas.render(&gpu, &mut doc, None);
+        let windows = (canvas.smudge_windows(), canvas.windows_sent_apart());
+        (canvas.read_layer(&gpu, doc.current()).unwrap(), windows)
+    };
+    // a display frame's input a render (its passes of 17, 17 and 6 stamps), a window each
+    let (a_pass_a_render, _) = laid(&[17, 34, 40], None);
+    let inked = a_pass_a_render.chunks(4).filter(|p| p[3] > 0).count();
+    assert!(inked > 1500, "laid a pass a render: {inked} pixels inked");
+    for apart in [None, Some(true)] {
+        let (at_once, (windows, sent_apart)) = laid(&[40], apart);
+        let off = at_once.chunks(4).zip(a_pass_a_render.chunks(4)).filter(|(a, b)| a != b).count();
+        let inked_at_once = at_once.chunks(4).filter(|p| p[3] > 0).count();
+        println!(
+            "apart {apart:?}: {windows} windows, {sent_apart} sent apart; {inked_at_once} pixels inked, {off} unlike \
+             laid a pass a render ({inked} inked)"
+        );
+        assert!(windows >= 2, "the render laid {windows} windows");
+        if apart == Some(true) {
+            assert!(sent_apart >= 1, "no window went in a submission of its own");
+        }
+        assert_eq!(off, 0, "apart {apart:?}: {off} pixels unlike the stroke laid a pass a render");
+    }
+}
+
+/// Smudge windows drawn back into their textures (as on OpenGL, where a copy from a buffer a
+/// compute pass has just written held the CPU until the GPU got through the pass) come out bit for
+/// bit as copied back: wet paint laid apart (its tiles' colour and coverage drawn back too), paint
+/// laid in place dry, and a smudge, over a painted layer, a render a few stamps at a time.
+#[test]
+fn smudge_windows_drawn_back_come_out_as_copied_back() {
+    let Some(gpu) = gpu() else { return };
+    let _check = NoErrors(&gpu);
+    let wet = StrokeStyle {
+        wet_pull: Some(0.6),
+        dilution: 0.4,
+        load: 0.5,
+        rendering: Rendering::Gradual,
+        wet_edges: 0.5,
+        ..StrokeStyle::new(StrokeTool::Paint, [0.1, 0.3, 0.8], 1.0)
+    };
+    let dry = StrokeStyle {
+        laid_in_place: true,
+        rendering: Rendering::Gradual,
+        ..StrokeStyle::new(StrokeTool::Paint, [0.7, 0.2, 0.1], 0.8)
+    };
+    let smudge = StrokeStyle::new(StrokeTool::Smudge, [0.0; 3], 1.0);
+    for (name, stroke) in [("wet", wet), ("dry in place", dry), ("smudge", smudge)] {
+        let laid = |drawn: bool| {
+            let mut doc = Document::new(160, 96);
+            let mut canvas = Canvas::new(&gpu, &doc).unwrap();
+            canvas.set_windows_drawn_back(drawn);
+            // (in windows on any GPU: where wet paint can keep its paint in textures, it does)
+            canvas.set_wet_textures(false);
+            let layer = doc.current();
+            canvas.fill_layer(layer, [164, 92, 72]);
+            canvas.begin_stroke(layer, style(StrokeTool::Paint, 1.0));
+            canvas.add_stamps(&[dot(Vec2::new(60.0, 40.0), 18.0)]);
+            canvas.end_stroke();
+            canvas.render(&gpu, &mut doc, None);
+            canvas.begin_stroke(layer, stroke);
+            let stamps: Vec<Stamp> = (0..36)
+                .map(|i| Stamp {
+                    time_ms: f64::from(i) * 9.0,
+                    distance: i as f32 * 3.0,
+                    ..Stamp::round(Vec2::new(24.0 + i as f32 * 3.0, 48.0 + (i as f32 * 0.4).sin() * 14.0), 14.0, 0.7)
+                })
+                .collect();
+            for lot in stamps.chunks(5) {
+                canvas.add_stamps(lot);
+                canvas.render(&gpu, &mut doc, None);
+            }
+            canvas.end_stroke();
+            canvas.render(&gpu, &mut doc, None);
+            (canvas.read_layer(&gpu, layer).unwrap(), canvas.windows_drawn_back())
+        };
+        let ((copied, none), (drawn, parts)) = (laid(false), laid(true));
+        let off = copied.chunks(4).zip(drawn.chunks(4)).filter(|(a, b)| a != b).count();
+        println!("{name}: {parts} parts drawn back, {off} pixels unlike copied back");
+        assert_eq!(none, 0, "{name}: drawn back though told not to");
+        assert!(parts > 0, "{name}: nothing drawn back");
+        assert_eq!(off, 0, "{name}: {off} pixels unlike copied back");
+    }
+}
+
 #[test]
 fn wet_edges_pool_paint_laid_in_place() {
     let Some(gpu) = gpu() else { return };
@@ -3775,9 +4044,10 @@ fn a_dual_brush_s_first_fades_into_its_second_s_colour() {
     let [r, _, b, a] = pixel(&both, 64, x, 16);
     assert!(a > 250, "{a}");
     assert!(r > 60 && b > 60, "red {r} blue {b} at {x}");
-    // the first's own colour in its middle, the second's past it
+    // the first's own colour in its middle, the second's past it (inside the second's edge,
+    // which a read of its levels softens a texel and a half each way)
     assert_eq!(pixel(&both, 64, 32, 16), [255, 0, 0, 255]);
-    assert_eq!(pixel(&both, 64, 60, 16), [0, 0, 255, 255]);
+    assert_eq!(pixel(&both, 64, 59, 16), [0, 0, 255, 255]);
 }
 
 #[test]
@@ -6224,7 +6494,9 @@ fn a_tapered_round_tip_thins_its_rim_too() {
     let Some(gpu) = gpu() else { return };
     let _check = NoErrors(&gpu);
     // the same small stamp, as drawn and as a taper thinned a bigger one to: the tapered one
-    // drawn as the whole stamp scaled down, its rim thinner
+    // drawn as the whole stamp scaled down, reaching less far past its size (the ink across its
+    // middle, in pixels of full paint: as its edge is softened, a count of the pixels past half
+    // goes by whole pixels and can't tell them apart)
     let width = |taper: f32| {
         let mut doc = Document::new(64, 64);
         let mut canvas = Canvas::new(&gpu, &doc).unwrap();
@@ -6235,10 +6507,10 @@ fn a_tapered_round_tip_thins_its_rim_too() {
         canvas.end_stroke();
         canvas.render(&gpu, &mut doc, None);
         let px = canvas.read_composite(&gpu).unwrap();
-        (0..64).filter(|&x| pixel(&px, 64, x, 32)[0] < 128).count()
+        (0..64).map(|x| f32::from(255 - pixel(&px, 64, x, 32)[0]) / 255.0).sum::<f32>()
     };
     let (whole, tapered) = (width(1.0), width(0.2));
-    assert!(tapered < whole, "{tapered} {whole}");
+    assert!(tapered + 0.2 < whole, "{tapered} {whole}");
 }
 
 #[test]

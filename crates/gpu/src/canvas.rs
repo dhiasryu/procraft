@@ -109,7 +109,7 @@ struct OverlayUniform {
     shape: i32,
     srgb: u32,
     shape_lod_cap: f32,
-    _pad: u32,
+    sharp: u32,
 }
 /// The most painting sent to the GPU as one piece of work, by [`stamp_work`]. A driver stops work
 /// that runs too long and takes the device, and all it holds, with it: an Adreno 750 did at under
@@ -330,19 +330,23 @@ const TIP_WORK_MOST: u64 = 4 << 30;
 /// it; held to what the tips get at first, they were left out of 37,317 renders of 37,322).
 const TIP_WORK_GL_MOST: u64 = 128 << 20;
 
-/// The most work the tips are given a render on a device (see [`TIP_WORK_FIRST`]): no more than
-/// [`TIP_WORK_MOST`], than what a storage binding of its GPU holds (`binding`, bytes, taken as so
-/// much work), nor than a quarter of the memory its canvases are given (`budget`, bytes; none: no
-/// most); and on OpenGL (ES) (`gl`) no more than [`TIP_WORK_GL_MOST`]. There a render's end can be
-/// told done before the GPU is through it, so the tips grew a sixteenth a frame on a GPU that fell
-/// further behind with each, up to 4 GiB of work (a Mali-G57 tablet's app grew to nearly 10 GB as
-/// one long line of a small dual brush was drawn; unproven as the cause). Never under
-/// [`TIP_WORK_LEAST`].
+/// The most work the tips are given a render on a device (see [`TIP_WORK_FIRST`]): [`TIP_WORK_MOST`];
+/// on OpenGL (ES) (`gl`) no more than [`TIP_WORK_GL_MOST`], than what a storage binding of its GPU
+/// holds (`binding`, bytes, taken as so much work), nor than a quarter of the memory its canvases are
+/// given (`budget`, bytes; none: no most). There a render's end can be told done before the GPU is
+/// through it, so the tips grew a sixteenth a frame on a GPU that fell further behind with each, up
+/// to 4 GiB of work (a Mali-G57 tablet's app grew to nearly 10 GB as one long line of a small dual
+/// brush was drawn; unproven as the cause). Elsewhere the GPU's word holds, and the tips are halved
+/// as soon as it falls behind: held there too, to a binding's worth and a quarter of the memory, a
+/// fast stroke's tip under motion filtering (a 36 px wet dual brush on a desktop's built-in GPU, 500
+/// to 800 MB of work) was cut short where the GPU kept up, and the stroke showed only what the
+/// smoothing had settled, 135 ms behind the pen. Never under [`TIP_WORK_LEAST`].
 fn tip_work_most(gl: bool, binding: u64, budget: u64) -> u64 {
+    if !gl {
+        return TIP_WORK_MOST;
+    }
     let budget = if budget == 0 { u64::MAX } else { budget / 4 };
-    let most = TIP_WORK_MOST.min(binding).min(budget);
-    let most = if gl { most.min(TIP_WORK_GL_MOST) } else { most };
-    most.max(TIP_WORK_LEAST)
+    TIP_WORK_GL_MOST.min(binding).min(budget).max(TIP_WORK_LEAST)
 }
 /// What laying again the stamps waiting for the rest of their display frame is taken to cost a tip
 /// laid in place, against what the stroke's own stamps laid in place this render take: a tip laid in
@@ -808,10 +812,11 @@ pub struct Backdrop<'a> {
     /// Rounded rectangles in target pixels: left, top, right, bottom, corner radius, and how much
     /// the region shows (0..1, as its panel fades).
     pub regions: &'a [[f32; 6]],
-    /// Regions likewise, drawn over those, where the glass is thin: what is behind only softens
-    /// (about a tenth of `sigma`).
+    /// Regions likewise, drawn over those, where the glass is thin: what is behind only softens,
+    /// blurred `window_sigma` target pixels.
     pub windows: &'a [[f32; 6]],
     pub sigma: f32,
+    pub window_sigma: f32,
 }
 
 /// Draws a scene for [`Canvas::frost_over`] into the view given (cleared first), at the size
@@ -834,6 +839,34 @@ struct BackdropGpu {
     binds: [wgpu::BindGroup; 3],
     made: Option<FrostMade>,
 }
+
+/// The windows' own scene (see [`Canvas::windows_ready`]): drawn just where they are, fine enough
+/// for their thin glass, and blurred; and what it was drawn for.
+struct WindowsGpu {
+    small: BackdropGpu,
+    made: Option<WindowsMade>,
+}
+
+/// What the windows' scene was drawn for: the glass's (see [`FrostMade`], its `k` and `sigma` the
+/// windows'), and the target pixel at its corner.
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct WindowsMade {
+    frost: FrostMade,
+    origin: [f32; 2],
+}
+
+/// Where [`Canvas::frost_ready`] left the glass: `k` times smaller than the target, and the
+/// windows' own scene where there is one (the target pixel at its corner, and how many times
+/// smaller it is).
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct GlassReady {
+    k: f32,
+    windows: Option<([f32; 2], f32)>,
+}
+
+/// The windows' scene is worked out over a texture up to this many texels bigger each way than
+/// needed, so a bar sliding in or out doesn't make a new one each frame.
+const WINDOWS_TEXTURE_STEP: u32 = 64;
 
 /// What the glass's blurred scene was drawn for: the canvas where the target had it, its look and
 /// the blur. While these stay and the composite hasn't changed near the glass, the scene is as it
@@ -907,23 +940,31 @@ fn reaches_glass(changed: IRect, to_screen: Affine, reach: f32, backdrop: Backdr
     })
 }
 
-/// The glass [`Canvas::frost_ready`] worked out, `k` times smaller than the target of `size`, drawn
-/// into `pass`: blurred into each region, and the small scene as it is into the windows.
+/// The glass [`Canvas::frost_ready`] worked out (`ready`) drawn into `pass` over a target of `size`:
+/// the panels' blurred scene into each region, and into the windows their own blurred scene (or,
+/// without one, the panels' small scene spread over a texel).
 #[allow(clippy::too_many_arguments)]
 fn draw_glass(
     pass: &mut wgpu::RenderPass<'_>,
     frost: &wgpu::RenderPipeline,
     small: &BackdropGpu,
+    windows: Option<&WindowsGpu>,
     uniform_bind: &wgpu::BindGroup,
     uniforms: &mut UniformData,
     backdrop: Backdrop<'_>,
     size: (u32, u32),
-    k: f32,
+    ready: GlassReady,
 ) {
     let (tw, th) = (size.0.max(1) as f32, size.1.max(1) as f32);
     pass.set_pipeline(frost);
-    for (bind, regions, window) in [(&small.binds[2], backdrop.regions, 0.0), (&small.binds[0], backdrop.windows, 1.0)]
-    {
+    // each: the scene, the regions, how many times smaller it is, whether it is spread over a
+    // texel, and the target pixel at its corner
+    let panels = (&small.binds[2], backdrop.regions, ready.k, 0.0, [0.0, 0.0]);
+    let windows = match (ready.windows, windows) {
+        (Some((origin, k)), Some(w)) => (&w.small.binds[2], backdrop.windows, k, 0.0, origin),
+        _ => (&small.binds[0], backdrop.windows, ready.k, 1.0, [0.0, 0.0]),
+    };
+    for (bind, regions, k, spread, origin) in [panels, windows] {
         pass.set_bind_group(0, bind, &[]);
         for &[x0, y0, x1, y1, corner, alpha] in regions {
             let usable = [x0, y0, x1, y1, corner, alpha].iter().all(|v| v.is_finite());
@@ -933,7 +974,7 @@ fn draw_glass(
             let offset = uniforms.push(&BackdropUniform {
                 v0: [x0, y0, x1, y1],
                 v1: [corner, tw, th, k],
-                v2: [alpha.min(1.0), window, 0.0, 0.0],
+                v2: [alpha.min(1.0), spread, origin[0], origin[1]],
             });
             pass.set_bind_group(1, uniform_bind, &[offset]);
             pass.draw(0..6, 0..1);
@@ -1590,8 +1631,26 @@ fn drawn_radius(style: &StrokeStyle, radius: f32, taper: f32) -> f32 {
         return r;
     }
     let taper = if taper.is_finite() { taper.clamp(0.0, 1.0) } else { 1.0 };
-    let (scale, growth) = round_tip_reach(style.hardness, if taper > 0.0 { r / taper } else { r });
-    r * scale + growth * taper
+    let before = if taper > 0.0 { r / taper } else { r };
+    let (scale, growth) = round_tip_reach(style.hardness, before);
+    // read as a picture is (filtered), its softer edge builds up that much further out
+    let filtered = if style.shape_sharp { 0.0 } else { round_filter_reach(before) };
+    (r * scale + (growth - filtered) * taper).max(0.0)
+}
+
+/// How much further out a stroke of round stamps of radius `r` builds up its edge read as a disc
+/// picture is (blend.wgsl's `round_cover`) than with the one-pixel rim [`round_tip_reach`] was
+/// measured with: a quarter of a pixel for a radius of 2 to 8, falling to half that by 32 as the
+/// softer edge counts for less of a wider line, and none for a radius of a pixel or less, whose
+/// levels' texels are finer than a pixel. Taken off the drawn radius, so a line keeps its width.
+/// (It goes with how densely the stamps lie. Modelled stroke by stroke for a hard tip at radii 4,
+/// 8, 16 and 32: 0.53, 0.44, 0.34 and 0.27 px laid 3% of its width apart, 0.31, 0.22, 0.18 and
+/// 0.12 laid 8% apart; measured on the GPU, 0.17 for Monoline's tip drawn so at radii 3 to 6.)
+fn round_filter_reach(r: f32) -> f32 {
+    if !r.is_finite() {
+        return 0.0;
+    }
+    0.25 * (r - 1.0).clamp(0.0, 1.0) * (1.0 - 0.5 * ((r - 8.0) / 24.0).clamp(0.0, 1.0))
 }
 
 /// A stamp's moving grain's depth and tile size, its share of the secondary colour and its tilt
@@ -3670,6 +3729,8 @@ pub(crate) struct ComputePipelines {
     smudge_synthesize: wgpu::ComputePipeline,
     smudge_wet_plots: wgpu::ComputePipeline,
     wet_textures: Option<smudge::WetPipelines>,
+    /// Smudge windows drawn back into their textures (see [`smudge::WindowBack`]).
+    window_back: Option<smudge::WindowBack>,
 }
 
 /// Liquify's stamps added up and the field carried along by them, the format the field takes
@@ -3979,13 +4040,27 @@ pub struct Canvas {
     /// Compute dispatches recorded for smudges, paint laid in place and stamps laid by their rule.
     dispatched: AtomicU64,
     /// Wet paint and paint laid in place go down a stamp a dispatch, as they did before runs of
-    /// stamps were laid at once (see [`Canvas::lay_stamp_by_stamp`]); and whether wet paint may go
-    /// down in runs on this GPU (see [`Gpu::lays_wet_runs`]).
+    /// stamps were laid at once (see [`Canvas::lay_stamp_by_stamp`]); and whether paint laid in
+    /// place may go down in runs on this GPU (see [`Gpu::lays_runs_in_place`]).
     stamp_by_stamp: bool,
-    wet_runs: bool,
+    runs_in_place: bool,
     /// Each smudge window's passes end with a dispatch over no pixels before the window is copied
     /// back, so that the copy has all its last dispatch wrote: on OpenGL (see `smudge.rs`).
     wet_settle: bool,
+    /// On OpenGL each smudge window after the first in a submission goes in one of its own (see
+    /// `smudge.rs`), unless set otherwise; whether one has been laid in the render's work since it
+    /// was last sent; how many were sent apart so far; and how much of the render's own uniforms
+    /// and wet paint's passes the GPU has been given ahead of such a submission (see
+    /// [`Canvas::give_uniforms_ahead`]).
+    windows_apart: bool,
+    window_unsent: AtomicBool,
+    windows_sent_apart: u64,
+    uniforms_given: AtomicU64,
+    passes_given: usize,
+    /// Smudge windows go back into their textures drawn, not copied (on OpenGL unless set; see
+    /// [`smudge::WindowBack`]), and how many parts of them have been drawn back so far.
+    windows_back: bool,
+    windows_drawn_back: u64,
     /// Strokes painting in place keep marks to go back to as they are laid again (see `rewind.rs`),
     /// within this many bytes (none: as the device's memory gives them); and the marks made and
     /// gone back to so far.
@@ -4232,6 +4307,8 @@ pub struct Canvas {
     /// it is worked out (see [`BACKDROP_TEXELS`]).
     backdrop: Option<BackdropGpu>,
     backdrop_texels: f32,
+    /// The thin glass's own scene, where windows are (see [`Canvas::windows_ready`]).
+    windows_glass: Option<WindowsGpu>,
     /// Where the composite changed since the glass's scene was drawn (canvas pixels), and how many
     /// times it has been drawn.
     frost_stale: IRect,
@@ -4543,8 +4620,15 @@ impl Canvas {
             paced_each: false,
             dispatched: AtomicU64::new(0),
             stamp_by_stamp: false,
-            wet_runs: gpu.lays_wet_runs(),
+            runs_in_place: gpu.lays_runs_in_place(),
             wet_settle: gpu.is_gl(),
+            windows_apart: gpu.is_gl(),
+            window_unsent: AtomicBool::new(false),
+            windows_sent_apart: 0,
+            uniforms_given: AtomicU64::new(0),
+            passes_given: 0,
+            windows_back: gpu.is_gl(),
+            windows_drawn_back: 0,
             rewinds: true,
             rewind_most: None,
             marks_made: 0,
@@ -4669,6 +4753,7 @@ impl Canvas {
             next_plane: 0,
             backdrop: None,
             backdrop_texels: if gpu.is_weak() { BACKDROP_TEXELS_WEAK } else { BACKDROP_TEXELS },
+            windows_glass: None,
             frost_stale: IRect::from_size(width, height),
             frosts: 0,
             shapes,
@@ -5750,6 +5835,8 @@ impl Canvas {
             let radius = drawn_radius(&style, s.radius, s.taper);
             scale.map_or(radius, |k| scaled_radius(&style, radius, k))
         };
+        // (the round tip's edge, softened as a picture's is, stays within this too: see
+        // `round_tip_reaches_no_further_than_its_stamp_s_bounds`)
         let reach = |s: &Stamp| {
             let radius = drawn_at(s);
             let tall = if s.roundness.is_finite() { s.roundness.clamp(1.0, MOST_ROUNDNESS) } else { 1.0 };
@@ -6604,6 +6691,39 @@ impl Canvas {
     #[doc(hidden)]
     pub fn smudge_windows(&self) -> u64 {
         self.windows_laid
+    }
+
+    /// Whether each smudge window after the first in a submission goes in one of its own (on
+    /// OpenGL unless set; see `smudge.rs`): for tests, which compare the two on any GPU.
+    #[doc(hidden)]
+    pub fn set_windows_apart(&mut self, on: bool) {
+        self.windows_apart = on;
+    }
+
+    /// How many smudge windows have gone in a submission of their own (see
+    /// [`Canvas::set_windows_apart`]): for tests.
+    #[doc(hidden)]
+    pub fn windows_sent_apart(&self) -> u64 {
+        self.windows_sent_apart
+    }
+
+    /// Whether smudge windows go back into their textures drawn rather than copied (on OpenGL
+    /// unless set; see [`smudge::WindowBack`]): for tests, which compare the two on any GPU.
+    #[doc(hidden)]
+    pub fn set_windows_drawn_back(&mut self, on: bool) {
+        self.windows_back = on;
+    }
+
+    /// How many parts of smudge windows have been drawn back into their textures (see
+    /// [`Canvas::set_windows_drawn_back`]): for tests.
+    #[doc(hidden)]
+    pub fn windows_drawn_back(&self) -> u64 {
+        self.windows_drawn_back
+    }
+
+    /// Whether smudge windows go back into their textures drawn (see [`smudge::WindowBack`]).
+    fn draws_windows_back(&self) -> bool {
+        self.windows_back && self.pipelines.compute.as_ref().is_some_and(|c| c.window_back.is_some())
     }
 
     /// How many pieces of work were sent early, there being too much for one: for tests.
@@ -8680,6 +8800,7 @@ impl Canvas {
         let mut smudge_uniforms = UniformData::default();
         let mut wet_uniforms = UniformData::default();
         let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("canvas") });
+        self.sent_whole();
 
         let mut next_instance = 0u32;
         let mut history_changed = false;
@@ -8728,6 +8849,11 @@ impl Canvas {
         self.catching_up = false;
         let mut ops = ops.into_iter().peekable();
         while let Some(op) = ops.next() {
+            // (the uniforms of the work recorded so far given first, should a smudge window of
+            // this op's go in a submission of its own: only paint laid in place lays windows)
+            if self.smudge.is_some() || matches!(&op, Op::Stamps { style, .. } if style.in_place()) {
+                self.give_uniforms_ahead(gpu, &uniforms);
+            }
             // (what the paint's next stamps don't take with them is put together before other work)
             let joins = matches!(&op, Op::Stamps { second: false, pencil: false, clear: false, style, .. }
                 if style.in_place());
@@ -10011,6 +10137,7 @@ impl Canvas {
             }
         }
         // (and what the work left to put together, before its uniforms are written)
+        self.give_uniforms_ahead(gpu, &uniforms);
         self.synthesize_due(gpu, &mut encoder, &mut smudge_uniforms);
         if history_changed {
             self.collect_layers(doc);
@@ -10087,6 +10214,7 @@ impl Canvas {
         let at = std::time::Instant::now();
         crate::slow_model::laid(&gpu.device, in_place_laid, dry_laid, target_shown);
         let sent = gpu.queue.submit([encoder.finish()]);
+        self.sent_whole();
         self.strokes_in_a_piece = self.strokes_in_a_piece.max(ended);
         for buffer in uploaded {
             self.uploads.give_back(buffer);
@@ -10671,6 +10799,7 @@ impl Canvas {
             gpu.queue.write_buffer(&self.wet_params, 0, &passes.data);
         }
         *passes = UniformData::default();
+        self.passes_given = 0;
         let most = self.wet_passes_most(&gpu.device);
         self.wet_capacity = self.wet_capacity.max(count).next_power_of_two().min(most);
         self.wet_params = wet_params(&gpu.device, self.wet_capacity);
@@ -10730,7 +10859,7 @@ impl Canvas {
         // of them). Where they come to more than a buffer holds, the pieces listed so far are laid
         // as it fills, with the passes it holds, and the rest listed in another
         let passes_at_most = match style.wet_pull {
-            None if self.stamp_by_stamp => 0,
+            None if self.stamp_by_stamp || !self.runs_in_place => 0,
             None => stamps.len().div_ceil(WET_PASS_MOST) as u64,
             Some(_) => stamps.len() as u64,
         };
@@ -10778,11 +10907,12 @@ impl Canvas {
                         .flat_map(|&(u, bbox)| canvas.bands(smudge::Pipe::Deposit, u, bbox, changes, listed))
                         .collect()
                 };
-                if self.stamp_by_stamp {
+                if self.stamp_by_stamp || !self.runs_in_place {
                     pieces.extend(one_by_one(self, &own, 0));
                     continue;
                 }
                 if !fits && passes.data.len() as u64 / WET_PASS_SLOT >= self.wet_capacity {
+                    self.give_passes_ahead(gpu, passes);
                     self.lay_pieces(gpu, encoder, params, &std::mem::take(&mut pieces), (&brush, second.as_ref()));
                     self.wet_pass_room(gpu, passes, 1);
                 }
@@ -10815,6 +10945,7 @@ impl Canvas {
                 pieces.extend(self.synthesis(changed));
                 self.note_synthesized(changed);
             }
+            self.give_passes_ahead(gpu, passes);
             self.lay_pieces(gpu, encoder, params, &pieces, (&brush, second.as_ref()));
             return;
         }
@@ -10858,6 +10989,7 @@ impl Canvas {
                     *done += group.len().max(1);
                     let n = group.len();
                     if !fits && passes.data.len() as u64 / WET_PASS_SLOT >= self.wet_capacity {
+                        self.give_passes_ahead(gpu, passes);
                         self.lay_pieces(gpu, encoder, params, &std::mem::take(&mut pieces), (&brush, second.as_ref()));
                         self.wet_pass_room(gpu, passes, 1);
                     }
@@ -10931,7 +11063,7 @@ impl Canvas {
                         changed = changed.union(bbox);
                         piece.writes = piece.writes.union(bbox);
                     }
-                    if self.stamp_by_stamp || !self.wet_runs {
+                    if self.stamp_by_stamp || !self.runs_in_place {
                         for &(u, bbox) in own.iter().filter(|(_, bbox)| !bbox.is_empty()) {
                             piece.dispatches.push((smudge::Pipe::Deposit, piece.uniforms.len(), groups(bbox)));
                             piece.uniforms.push(u);
@@ -10945,7 +11077,7 @@ impl Canvas {
                             let run = [u32::try_from(start).unwrap_or(0), u32::try_from(end).unwrap_or(0), 0, 0];
                             // (over the stamps' turned quads; on OpenGL over the run's whole box, as it
                             // was there before: the tighter box changed what an Adreno's OpenGL ES laid,
-                            // which now lays a stamp a dispatch, see `Gpu::lays_wet_runs`)
+                            // which now lays a stamp a dispatch, see `Gpu::lays_runs_in_place`)
                             let dispatch = stamps
                                 .iter()
                                 .fold(IRect::EMPTY, |r, (stamp, bounds)| r.union(wet_deposit_bounds(stamp, *bounds)));
@@ -10972,6 +11104,7 @@ impl Canvas {
             pieces.extend(self.synthesis(changed));
             self.note_synthesized(changed);
         }
+        self.give_passes_ahead(gpu, passes);
         self.lay_pieces(gpu, encoder, params, &pieces, (&brush, second.as_ref()));
     }
 
@@ -12636,7 +12769,38 @@ impl Canvas {
         self.write_uniforms(gpu, uniforms);
         let sent = gpu.queue.submit([done.finish()]);
         *uniforms = UniformData::default();
+        self.window_unsent.store(false, Ordering::Relaxed);
+        self.uniforms_given.store(0, Ordering::Relaxed);
         sent
+    }
+
+    /// The render's work all sent with its uniforms (or a render begins): nothing given ahead,
+    /// no smudge window waiting to be sent (see [`Canvas::give_uniforms_ahead`]).
+    fn sent_whole(&mut self) {
+        self.window_unsent.store(false, Ordering::Relaxed);
+        self.uniforms_given.store(0, Ordering::Relaxed);
+        self.passes_given = 0;
+    }
+
+    /// Gives the GPU the render's own `uniforms` recorded so far, ahead of the submission they go
+    /// with, where smudge windows go in submissions of their own (see `smudge.rs`): one sent in
+    /// the middle of a render takes all the work recorded before it, whose uniforms are otherwise
+    /// written only as the render's work is sent. Written from the start again each time they have
+    /// grown (a later write, of more, holds the same bytes where the two overlap).
+    fn give_uniforms_ahead(&mut self, gpu: &Gpu, uniforms: &UniformData) {
+        let len = uniforms.data.len() as u64;
+        if self.windows_apart && len > self.uniforms_given.load(Ordering::Relaxed) {
+            self.write_uniforms(gpu, uniforms);
+            self.uniforms_given.store(len, Ordering::Relaxed);
+        }
+    }
+
+    /// [`Canvas::give_uniforms_ahead`] for wet paint's `passes`.
+    fn give_passes_ahead(&mut self, gpu: &Gpu, passes: &UniformData) {
+        if self.windows_apart && passes.data.len() > self.passes_given {
+            gpu.queue.write_buffer(&self.wet_params, 0, &passes.data);
+            self.passes_given = passes.data.len();
+        }
     }
 
     /// Lays `instances` (the frame's stamps from `first` on, uploaded already) into `target` by
@@ -12987,6 +13151,7 @@ impl Canvas {
         let sent = self.send_now(gpu, encoder, uniforms);
         *smudge = UniformData::default();
         *wet = UniformData::default();
+        self.passes_given = 0;
         self.pieces_sent = self.pieces_sent.wrapping_add(1);
         // (taken to the render's end where no most is set: for tests, as before there was one)
         if self.rule_lists_at_once == u64::MAX {
@@ -13630,7 +13795,7 @@ impl Canvas {
         uniforms: &mut UniformData,
         target: &Target<'_>,
         predicted: std::ops::Range<u32>,
-        glass: Option<(Backdrop<'_>, f32)>,
+        glass: Option<(Backdrop<'_>, GlassReady)>,
     ) {
         let srgb = target.format.is_srgb();
         let Pipelines {
@@ -13949,7 +14114,7 @@ impl Canvas {
                 shape: style.shape.map_or(-1, |s| s as i32),
                 srgb: u32::from(srgb),
                 shape_lod_cap: style.shape_lod_cap,
-                _pad: 0,
+                sharp: u32::from(style.shape_sharp),
             });
             let size = size_of::<StampInstance>() as u64;
             pass.set_pipeline(overlay_pipeline);
@@ -13963,10 +14128,11 @@ impl Canvas {
         }
 
         // the glass, over everything
-        if let (Some((backdrop, k)), Some(small), Some(frost)) =
+        if let (Some((backdrop, ready)), Some(small), Some(frost)) =
             (glass, self.backdrop.as_ref(), frost.get(&target.format))
         {
-            draw_glass(&mut pass, frost, small, &self.uniform_bind, uniforms, backdrop, target.size, k);
+            let windows = self.windows_glass.as_ref();
+            draw_glass(&mut pass, frost, small, windows, &self.uniform_bind, uniforms, backdrop, target.size, ready);
         }
     }
 
@@ -14054,17 +14220,29 @@ impl Canvas {
             look: None,
             traced: false,
         };
-        let k = self.frost_ready(gpu, &mut encoder, &mut uniforms, &target, backdrop, Some(scene));
+        let ready = self.frost_ready(gpu, &mut encoder, &mut uniforms, &target, backdrop, Some(scene));
         if let (Some(small), Some(frost)) = (self.backdrop.as_ref(), self.screen.frost.get(&target.format)) {
             let mut pass = render_pass(&mut encoder, "frost", target.view, wgpu::LoadOp::Load);
-            draw_glass(&mut pass, frost, small, &self.uniform_bind, &mut uniforms, backdrop, target.size, k);
+            let windows = self.windows_glass.as_ref();
+            draw_glass(
+                &mut pass,
+                frost,
+                small,
+                windows,
+                &self.uniform_bind,
+                &mut uniforms,
+                backdrop,
+                target.size,
+                ready,
+            );
         }
         self.write_uniforms(gpu, &uniforms);
         gpu.queue.submit([encoder.finish()]);
     }
 
-    /// Frosted panels: the canvas and its surround (or what `other` draws) drawn again, small, and
-    /// blurred, for [`draw_glass`]. Returns how many times smaller it is.
+    /// The glass for [`draw_glass`]: the panels' scene (see [`Canvas::panels_ready`]), and with
+    /// the canvas under them, the windows' own (see [`Canvas::windows_ready`]; over what `other`
+    /// draws they show the panels' small scene).
     fn frost_ready(
         &mut self,
         gpu: &Gpu,
@@ -14073,7 +14251,24 @@ impl Canvas {
         target: &Target<'_>,
         backdrop: Backdrop<'_>,
         other: Option<SmallScene<'_>>,
-    ) -> f32 {
+    ) -> GlassReady {
+        let own = other.is_none();
+        let (k, redrawn) = self.panels_ready(gpu, encoder, uniforms, target, backdrop, other);
+        let windows = if own { self.windows_ready(gpu, encoder, uniforms, target, backdrop, redrawn) } else { None };
+        GlassReady { k, windows }
+    }
+
+    /// Frosted panels: the canvas and its surround (or what `other` draws) drawn again, small, and
+    /// blurred. Returns how many times smaller it is, and whether it was drawn again (not kept).
+    fn panels_ready(
+        &mut self,
+        gpu: &Gpu,
+        encoder: &mut wgpu::CommandEncoder,
+        uniforms: &mut UniformData,
+        target: &Target<'_>,
+        backdrop: Backdrop<'_>,
+        other: Option<SmallScene<'_>>,
+    ) -> (f32, bool) {
         let device = &gpu.device;
         let k = (backdrop.sigma / self.backdrop_texels).floor().clamp(1.0, 16.0);
         let size = ((target.size.0 as f32 / k).ceil() as u32, (target.size.1 as f32 / k).ceil() as u32);
@@ -14100,13 +14295,13 @@ impl Canvas {
             && self.backdrop.as_ref().is_some_and(|b| b.made == Some(made))
             && !reaches_glass(near, target.to_screen, reach, backdrop);
         if kept {
-            return k;
+            return (k, false);
         }
-        let Some(small) = self.backdrop.as_mut() else { return k };
+        let Some(small) = self.backdrop.as_mut() else { return (k, false) };
         small.made = other.is_none().then_some(made);
         self.frost_stale = IRect::EMPTY;
         self.frosts += 1;
-        let Some(small) = self.backdrop.as_ref() else { return k };
+        let Some(small) = self.backdrop.as_ref() else { return (k, true) };
         let srgb = target.format.is_srgb();
         let Pipelines { display_module, display_pipeline_layout, display_lut_layout, backdrop_module, .. } =
             &*self.pipelines;
@@ -14211,7 +14406,116 @@ impl Canvas {
             pass.set_bind_group(1, &self.uniform_bind, &[offset]);
             pass.draw(0..3, 0..1);
         }
-        k
+        (k, true)
+    }
+
+    /// The windows' thin glass: the canvas and its surround drawn again over just where the
+    /// windows that show are (and as far round as their blur reaches), at as many texels to their
+    /// blur as the panels' (see [`BACKDROP_TEXELS`]), and blurred `backdrop.window_sigma`. Kept
+    /// while the panels' scene is (`panels_redrawn` false: nothing near the glass changed) and the
+    /// windows lie where they did. Returns the target pixel at its corner and how many times
+    /// smaller it is; none without windows that show (or a pipeline to draw them with yet).
+    fn windows_ready(
+        &mut self,
+        gpu: &Gpu,
+        encoder: &mut wgpu::CommandEncoder,
+        uniforms: &mut UniformData,
+        target: &Target<'_>,
+        backdrop: Backdrop<'_>,
+        panels_redrawn: bool,
+    ) -> Option<([f32; 2], f32)> {
+        let sigma_w = backdrop.window_sigma;
+        if !(sigma_w.is_finite() && sigma_w > 0.0) {
+            return None;
+        }
+        let k = (sigma_w / self.backdrop_texels).floor().clamp(1.0, 16.0);
+        let sigma = sigma_w / k;
+        let radius = (sigma * 3.0).ceil().min(64.0);
+        let reach = (radius + 2.0) * k;
+        // the box round the windows that show, as far as their blur reaches, within the target
+        let (mut x0, mut y0, mut x1, mut y1) = (f32::INFINITY, f32::INFINITY, f32::NEG_INFINITY, f32::NEG_INFINITY);
+        for &[a, b, c, d, corner, alpha] in backdrop.windows {
+            if [a, b, c, d, corner, alpha].iter().all(|v| v.is_finite()) && c > a && d > b && alpha > 0.0 {
+                (x0, y0, x1, y1) = (x0.min(a), y0.min(b), x1.max(c), y1.max(d));
+            }
+        }
+        let (x0, y0) = ((x0 - reach).floor().max(0.0), (y0 - reach).floor().max(0.0));
+        let (x1, y1) = ((x1 + reach).ceil().min(target.size.0 as f32), (y1 + reach).ceil().min(target.size.1 as f32));
+        if !(x1 > x0 && y1 > y0) {
+            return None;
+        }
+        let step = |n: f32| ((n / k).ceil() as u32).max(1).div_ceil(WINDOWS_TEXTURE_STEP) * WINDOWS_TEXTURE_STEP;
+        let size = (step(x1 - x0), step(y1 - y0));
+        let origin = [x0, y0];
+        let made = WindowsMade {
+            frost: FrostMade {
+                to_screen: target.to_screen,
+                k,
+                sigma,
+                surround: target.surround,
+                convert: target.convert,
+                lut: target.lut.map(|l| l.id),
+                look: target.look,
+            },
+            origin,
+        };
+        if self.windows_glass.as_ref().is_none_or(|w| w.small.size != size || w.small.format != target.format) {
+            let small = BackdropGpu::new(gpu, &self.pipelines.sampled_layout, &self.sampler, size, target.format);
+            self.windows_glass = Some(WindowsGpu { small, made: None });
+        }
+        if !panels_redrawn && self.windows_glass.as_ref().is_some_and(|w| w.made == Some(made)) {
+            return Some((origin, k));
+        }
+        let (Some(display), Some(blur)) =
+            (self.screen.display.get(&target.format), self.screen.blur.get(&target.format))
+        else {
+            return None;
+        };
+        let w = self.windows_glass.as_mut()?;
+        // the scene where the windows are, drawn small as the panels' is
+        let srgb = target.format.is_srgb();
+        let (tw, th) = (size.0 as f32, size.1 as f32);
+        let to_clip = Affine { a: 2.0 / tw, b: 0.0, c: 0.0, d: -2.0 / th, e: -1.0, f: 1.0 };
+        let unit_to_canvas = Affine { a: self.width as f32, b: 0.0, c: 0.0, d: self.height as f32, e: 0.0, f: 0.0 };
+        let there = Affine { a: 1.0 / k, b: 0.0, c: 0.0, d: 1.0 / k, e: -x0 / k, f: -y0 / k };
+        let m = unit_to_canvas.then(target.to_screen).then(there).then(to_clip);
+        let offset = uniforms.push(
+            &DisplayUniform::new(
+                [m.a, m.b, m.c, m.d],
+                [m.e, m.f, if srgb { 1.0 } else { 0.0 }, 0.0],
+                target.convert,
+                target.lut.is_some(),
+            )
+            .looking(target.look)
+            .smoothed(&m, (tw, th)),
+        );
+        let surround = target.surround.map(|c| if srgb { srgb_to_linear(c) } else { c });
+        let clear =
+            wgpu::Color { r: f64::from(surround[0]), g: f64::from(surround[1]), b: f64::from(surround[2]), a: 1.0 };
+        {
+            let mut pass = render_pass(encoder, "windows scene", &w.small.views[0], wgpu::LoadOp::Clear(clear));
+            pass.set_pipeline(display);
+            let shown = self.trace.as_ref().filter(|_| target.traced);
+            pass.set_bind_group(0, shown.map_or(&self.display_bind, |t| &t.display_bind), &[]);
+            pass.set_bind_group(1, &self.uniform_bind, &[offset]);
+            pass.set_bind_group(2, target.lut.map_or(&self.identity_lut, |l| &l.bind), &[]);
+            pass.draw(0..6, 0..1);
+        }
+        // blurred across, then down
+        for (from, to, step) in [
+            (&w.small.binds[0], &w.small.views[1], [1.0 / tw, 0.0]),
+            (&w.small.binds[1], &w.small.views[2], [0.0, 1.0 / th]),
+        ] {
+            let offset =
+                uniforms.push(&BackdropUniform { v0: [step[0], step[1], sigma, radius], v1: [0.0; 4], v2: [0.0; 4] });
+            let mut pass = render_pass(encoder, "windows blur", to, wgpu::LoadOp::Clear(clear));
+            pass.set_pipeline(blur);
+            pass.set_bind_group(0, from, &[]);
+            pass.set_bind_group(1, &self.uniform_bind, &[offset]);
+            pass.draw(0..3, 0..1);
+        }
+        w.made = Some(made);
+        Some((origin, k))
     }
 
     /// A layer scaled to fit `max_side` pixels (premultiplied). Runs what is queued first, then
@@ -15183,6 +15487,7 @@ impl Canvas {
         all.extend(self.undo.iter().chain(&self.redo).flat_map(|s| s.pixels.iter().filter_map(Snapshot::texture)));
         all.extend(self.transforming.iter().chain(&self.transform_more).map(|t| &t.before));
         all.extend(self.backdrop.iter().flat_map(|b| b.views.iter().map(wgpu::TextureView::texture)));
+        all.extend(self.windows_glass.iter().flat_map(|w| w.small.views.iter().map(wgpu::TextureView::texture)));
         let mut out: Vec<wgpu::Texture> = Vec::with_capacity(all.len());
         for t in all {
             if !out.contains(t) {
@@ -15725,6 +16030,7 @@ impl Pipelines {
                 smudge_synthesize,
                 smudge_wet_plots,
                 wet_textures: smudge::WetPipelines::new(device, &brush_layout, &smudge_entries, kept),
+                window_back: smudge::WindowBack::new(device, kept),
             }
         });
         let compute = match compute_failed.and_then(|scope| pollster::block_on(scope.pop())) {
@@ -15759,7 +16065,8 @@ impl Pipelines {
                 log::warn!("Liquify can't run on this GPU: neither its passes in floats nor in integers could be made");
             }
         }
-        let overlay_module = module("overlay", include_str!("shaders/overlay.wgsl"));
+        let overlay_module =
+            module("overlay", concat!(include_str!("shaders/blend.wgsl"), include_str!("shaders/overlay.wgsl")));
         let stamp_pipeline = |label, blend| {
             crate::render_pipeline(
                 device,
@@ -18148,6 +18455,60 @@ fn start_reading_part(gpu: &Gpu, texture: &wgpu::Texture, rect: IRect) -> Readba
 
 #[cfg(test)]
 mod tests {
+    /// The round tip's edge, softened as a disc picture's is read through its levels (blend.wgsl's
+    /// `round_cover`, its levels worked out here as there), lays nothing past where a stroke counts
+    /// its stamp as reaching (√2 its radius, and the pixel `IRect::around` adds): its spline goes
+    /// a level's texel and a half past the disc, which is within that at every size, nor past its
+    /// picture's square, which its quad holds. Radii from a tenth of a pixel to 400, both
+    /// filterings' coarsest levels (8 and 16 texels).
+    #[test]
+    fn round_tip_reaches_no_further_than_its_stamp_s_bounds() {
+        use super::{SHAPE_LOD_CAP, SHAPE_LOD_CAP_CLASSIC};
+        let (side, share, quad_reach) = (1024.0f32, 0.797f32, std::f32::consts::FRAC_1_SQRT_2);
+        for cap in [SHAPE_LOD_CAP, SHAPE_LOD_CAP_CLASSIC] {
+            let coarsest = 256.0 / cap.exp2();
+            for k in 1..=4000 {
+                let r = k as f32 * 0.1;
+                let quad = 2.0 * (r / share + quad_reach);
+                let lod = (side / quad).log2().clamp(0.0, (side / coarsest).log2());
+                let level = lod.floor();
+                let t = quad * level.exp2() / side;
+                // the coarser level's texels, where the read mixes some of it in
+                let widest = if lod > level { 2.0 * t } else { t };
+                let laid = (r + 1.5 * widest).min(quad / 2.0 * std::f32::consts::SQRT_2);
+                let counted = r * std::f32::consts::SQRT_2 + 1.0;
+                assert!(laid <= counted, "radius {r}, cap {cap}: lays to {laid}, counted to {counted}");
+                // and its quad holds its picture's square (blend.wgsl's `round_apron`)
+                let apron = (r * (1.0 / share - 1.0) + quad_reach).max(1.0);
+                assert!(r + apron >= quad / 2.0 - 1e-4, "radius {r}: quad {} short of {}", r + apron, quad / 2.0);
+            }
+        }
+    }
+
+    /// A line of round stamps keeps its width with the round tip's edge softened as a picture's is:
+    /// the drawn radius comes in by about as far as that edge builds up further out (none for a
+    /// tip a pixel across, a quarter of a pixel from a radius of 2 to 8, half that by 32), never
+    /// below nothing, and not at all read texel by texel.
+    #[test]
+    fn the_softened_round_tip_comes_in_by_as_far_as_its_edge_goes_out() {
+        use super::{StrokeStyle, StrokeTool, drawn_radius, round_filter_reach};
+        assert_eq!(round_filter_reach(0.5), 0.0);
+        assert_eq!(round_filter_reach(1.0), 0.0);
+        assert!((round_filter_reach(4.0) - 0.25).abs() < 1e-6);
+        assert!((round_filter_reach(32.0) - 0.125).abs() < 1e-6);
+        assert!((round_filter_reach(500.0) - 0.125).abs() < 1e-6);
+        assert_eq!(round_filter_reach(f32::NAN), 0.0);
+        let mut style = StrokeStyle::new(StrokeTool::Paint, [0.0; 3], 1.0);
+        style.hardness = 0.95;
+        let filtered = drawn_radius(&style, 4.0, 1.0);
+        style.shape_sharp = true;
+        let sharp = drawn_radius(&style, 4.0, 1.0);
+        assert!((sharp - filtered - 0.25).abs() < 1e-5, "{sharp} {filtered}");
+        for r in [0.0f32, 0.01, 0.25, 1.0, 3.0] {
+            assert!(drawn_radius(&style, r, 0.0) >= 0.0);
+        }
+    }
+
     /// A stroke painting an adjustment on keeps the mask under it in a rectangle grown on the
     /// grid as it goes: each growth keeps only the strips it grew by, which with what was kept
     /// before cover the new rectangle once each, no pixel twice and none left out.
@@ -18201,21 +18562,25 @@ mod tests {
         assert_eq!(strips(IRect::new(0, 0, 64, 64), IRect::EMPTY), vec![IRect::new(0, 0, 64, 64)]);
     }
 
-    /// The tips' work is held to the device: a storage binding's worth (a Mali-G57's 256 MB), a
-    /// quarter of the memory its canvases are given, and on OpenGL (ES), whose word on when a render
-    /// is done can't be taken for the GPU's pace, 128 MB of work; never less than the least. A
-    /// computer's GPU (no budget, big bindings) keeps the most there was.
+    /// The tips' work is held to the device on OpenGL (ES), whose word on when a render is done
+    /// can't be taken for the GPU's pace: to 128 MB of work, a storage binding's worth (a Mali-G57's
+    /// 256 MB) and a quarter of the memory its canvases are given; never less than the least.
+    /// Elsewhere, where the tips are halved as soon as the GPU falls behind, the most there was,
+    /// whatever the binding and the canvases' memory: a desktop's built-in GPU (2 GB bindings, 1970 MB
+    /// for the canvases) held to a quarter of that cut a fast stroke's tip short.
     #[test]
     fn the_tips_work_is_held_to_the_device() {
         use super::{TIP_WORK_GL_MOST, TIP_WORK_LEAST, TIP_WORK_MOST, tip_work_most};
         const MB: u64 = 1 << 20;
         assert_eq!(tip_work_most(false, u64::MAX, 0), TIP_WORK_MOST);
-        assert_eq!(tip_work_most(false, 256 * MB, 0), 256 * MB);
-        assert_eq!(tip_work_most(false, 2048 * MB, 512 * MB), 128 * MB);
+        assert_eq!(tip_work_most(false, 256 * MB, 0), TIP_WORK_MOST);
+        assert_eq!(tip_work_most(false, 2047 * MB, 1970 * MB), TIP_WORK_MOST);
+        assert_eq!(tip_work_most(false, 2048 * MB, 512 * MB), TIP_WORK_MOST);
         assert_eq!(tip_work_most(true, 256 * MB, 1993 * MB), TIP_WORK_GL_MOST);
         assert_eq!(tip_work_most(true, u64::MAX, 0), TIP_WORK_GL_MOST);
         assert_eq!(tip_work_most(true, 64 * MB, 0), 64 * MB);
-        assert_eq!(tip_work_most(false, 0, 1), TIP_WORK_LEAST);
+        assert_eq!(tip_work_most(true, 2048 * MB, 256 * MB), 64 * MB);
+        assert_eq!(tip_work_most(true, 0, 1), TIP_WORK_LEAST);
     }
 
     /// A stroke paced on OpenGL (ES), its least share held to the GPU's rate (see `least_within`),
@@ -19057,8 +19422,8 @@ mod tests {
                         gpu.old
                     );
                     assert_ne!(runs, patches(150, 110), "{name}: painted");
-                    // (wet paint a stamp a dispatch either way where it isn't laid in runs)
-                    if gpu.computes() && most.is_none() && (gpu.lays_wet_runs() || style.wet_pull.is_none()) {
+                    // (paint laid in place a stamp a dispatch either way where it isn't laid in runs)
+                    if gpu.computes() && most.is_none() && gpu.lays_runs_in_place() {
                         assert!(fewer < more, "{name}: {fewer} dispatches against {more}");
                     }
                 }

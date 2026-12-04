@@ -821,7 +821,12 @@ mod tests {
     fn the_key_is_the_drawing_code_s() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR"));
         let mut key = 0xcbf2_9ce4_8422_2325u64;
-        for path in ["../engine/src/textures.rs", "../engine/src/stock_tones.rs", "src/stand_ins.rs"] {
+        for path in [
+            "../engine/src/textures.rs",
+            "../engine/src/stock_tones.rs",
+            "../engine/src/stock_spectra.rs",
+            "src/stand_ins.rs",
+        ] {
             let text = std::fs::read(root.join(path)).unwrap();
             for byte in path.bytes().chain(text.into_iter().filter(|&b| b != b'\r')) {
                 key = (key ^ u64::from(byte)).wrapping_mul(0x0100_0000_01b3);
@@ -1564,8 +1569,7 @@ mod tests {
     fn stand_in_brush(key: u64) -> Option<(procraft_engine::brushfile::StandIn, Brush)> {
         let stand_in =
             crate::stock_brushes::SETS.iter().flat_map(|s| s.brushes).find_map(|b| b.shape.filter(|s| s.key == key))?;
-        let (image, source, hardness) =
-            crate::brush_files::shape_for(&procraft_engine::brushfile::Texture::Drawn(stand_in));
+        let (image, source, hardness) = crate::stand_ins::drawn_shape(&stand_in);
         let mut brush = Brush { name: "Ramp".to_owned(), ..Brush::round_pen() };
         brush.shape.image = image;
         brush.shape.source = source;

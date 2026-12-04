@@ -20,11 +20,11 @@ use crate::plugins::{
 };
 
 /// The manifest's name in a plugin file, and in its folder.
-const MANIFEST: &str = "craft-extension.json";
+pub(crate) const MANIFEST: &str = "craft-extension.json";
 /// The manifest format read here: a newer one may mean anything, so it is refused.
 const SCHEMA: u64 = 1;
 /// What a plugin's code is written to, see [`crate::plugin_run`]: a newer one is refused too.
-const INTERFACE: u32 = 23;
+pub(crate) const INTERFACE: u32 = 23;
 /// The first interface with features (several plugins' worth in one, each a switch of its own).
 const FEATURES_FROM: u32 = 16;
 /// The interface filter layers came in.
@@ -45,13 +45,13 @@ const MOST_FEATURED_ACTIONS: usize = 32;
 /// The most values a picker's picture is given (its controls' all).
 const MOST_PICTURE_VALUES: usize = 16;
 /// What ids of our own start with: no file may claim one.
-const OWN_PREFIX: &str = "procraft.";
+pub(crate) const OWN_PREFIX: &str = "procraft.";
 /// The file, its entries, one entry, all of them unpacked, and the manifest, in bytes.
 pub(crate) const MOST_FILE: usize = 32 << 20;
-const MOST_ENTRIES: usize = 64;
-const MOST_ENTRY: usize = 16 << 20;
+pub(crate) const MOST_ENTRIES: usize = 64;
+pub(crate) const MOST_ENTRY: usize = 16 << 20;
 const MOST_UNPACKED: usize = 64 << 20;
-const MOST_MANIFEST: usize = 64 << 10;
+pub(crate) const MOST_MANIFEST: usize = 64 << 10;
 const MOST_SHADER: usize = 64 << 10;
 /// A filter's code in its folder.
 pub(crate) const FILTER_CODE: &str = "filter.wgsl";
@@ -88,7 +88,7 @@ const MOST_FILES: usize = 8;
 /// The folder in a plugin's home where the files picked for its file controls are kept.
 const CHOSEN: &str = "chosen";
 /// What a plugin's code keeps of its own (`procraft_keep`), a file in its home.
-const KEPT: &str = "kept";
+pub(crate) const KEPT: &str = "kept";
 /// The folder in a plugin's home where the looks its brush engines gave are kept, each by its
 /// engine and the brush's data. It goes whenever a version of the plugin is kept (a new one may draw
 /// them otherwise), and with the plugin.
@@ -153,9 +153,9 @@ impl Refusal {
 /// A file a manifest lists.
 #[derive(Clone, Debug, PartialEq)]
 pub(crate) struct Listed {
-    path: String,
-    sha256: String,
-    size: usize,
+    pub(crate) path: String,
+    pub(crate) sha256: String,
+    pub(crate) size: usize,
 }
 
 /// A manifest that has held up, its controls' keys carrying the plugin's id.
@@ -186,7 +186,16 @@ pub(crate) struct Manifest {
     pub permissions: Vec<crate::plugin_commands::PluginPermission>,
     /// Which switch each control and action comes under, its filters and what it takes the place of.
     pub shape: Shape,
-    files: Vec<Listed>,
+    pub(crate) files: Vec<Listed>,
+    /// The plugin interface its code is built against, version 2's (`procraft@1` is 1); 0 for a
+    /// version 1 plugin (see [`crate::plugin_v2`]).
+    pub api: u32,
+    /// Version 2's: the oldest app it runs on, its author's page, its GitHub repository
+    /// (`owner/name`) and where to support its author.
+    pub min_app: Option<String>,
+    pub author_url: Option<String>,
+    pub repo: Option<String>,
+    pub funding_url: Option<String>,
 }
 
 /// What a manifest says beyond what its card lists: the switch each control and action comes
@@ -220,6 +229,13 @@ pub(crate) struct Shape {
     /// The plugin it takes the place of whose set of brushes its own is (interface 19): one given
     /// before as that one's isn't given again.
     pub brushes_from: Option<String>,
+    /// What its file holds, as a SHA-256 of its manifest and every file the manifest stands for
+    /// ([`content_digest`]): the same for the file and for the plugin kept from it, and what the
+    /// app's own plugins are known by.
+    pub digest: String,
+    /// A version 2 plugin whose manifest carries a card (controls, actions, filters…, as version 1's
+    /// do): its settings are those controls, kept by the app as version 1's are.
+    pub card: bool,
 }
 
 /// One of the features of a plugin made of several (interface 16): a switch at the top of its list,
@@ -406,8 +422,8 @@ impl Shape {
 /// A plugin file read and checked, ready to keep.
 pub(crate) struct Package {
     pub manifest: Manifest,
-    text: Vec<u8>,
-    files: Vec<(String, Vec<u8>)>,
+    pub(crate) text: Vec<u8>,
+    pub(crate) files: Vec<(String, Vec<u8>)>,
 }
 
 #[cfg(test)]
@@ -940,7 +956,7 @@ struct RawControl {
 
 /// Whether `text`, at most `most` characters, is fit to show: nothing that hides, reorders or
 /// imitates what is around it (controls, bidi marks, zero-width and other invisible characters).
-fn shows_plainly(text: &str, most: usize) -> bool {
+pub(crate) fn shows_plainly(text: &str, most: usize) -> bool {
     text.chars().count() <= most && !text.chars().any(|c| c.is_control() || invisible(c))
 }
 
@@ -966,7 +982,7 @@ fn windows_keeps(name: &str) -> bool {
 /// An id: lowercase, dotted, each part plain, and at least two of them. A moved setting's key has
 /// no dot, so no key of an imported plugin can be one, but for a control that says it keeps it. It
 /// can't end as a stop's note does, or one plugin's folder would be where another's stop is noted.
-fn valid_id(id: &str) -> bool {
+pub(crate) fn valid_id(id: &str) -> bool {
     let plain = |part: &str| {
         !part.is_empty()
             && !part.starts_with('-')
@@ -990,12 +1006,12 @@ pub(crate) fn valid_key(key: &str) -> bool {
 }
 
 /// `MAJOR.MINOR.PATCH` in numbers, also a folder's name.
-fn valid_version(version: &str) -> bool {
+pub(crate) fn valid_version(version: &str) -> bool {
     version_parts(version).is_some() && !version.contains('-') && version.len() <= 24
 }
 
 /// A version's numbers, what comes after a `-` left out.
-fn version_parts(version: &str) -> Option<[u32; 3]> {
+pub(crate) fn version_parts(version: &str) -> Option<[u32; 3]> {
     let numbers = version.split('-').next()?;
     let mut parts = numbers
         .split('.')
@@ -1010,7 +1026,7 @@ pub(crate) fn version_is_older(version: &str, other: &str) -> bool {
 }
 
 /// A path inside a plugin: relative, plain at every step, never out of its folder.
-fn safe_path(path: &str) -> bool {
+pub(crate) fn safe_path(path: &str) -> bool {
     let plain = |part: &str| {
         !part.is_empty()
             && !part.starts_with('.')
@@ -1021,7 +1037,7 @@ fn safe_path(path: &str) -> bool {
     path.len() <= MOST_PATH && path.split('/').count() <= MOST_DEPTH && path.split('/').all(plain)
 }
 
-fn sha_digits(sha: &str) -> bool {
+pub(crate) fn sha_digits(sha: &str) -> bool {
     sha.len() == 64 && sha.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
 }
 
@@ -1169,7 +1185,7 @@ fn checked_control(id: &str, raw: RawControl) -> Result<PluginControl, Refusal> 
 }
 
 /// `text` as a manifest, if it holds up.
-fn read_manifest(text: &[u8]) -> Result<Manifest, Refusal> {
+pub(crate) fn read_manifest(text: &[u8]) -> Result<Manifest, Refusal> {
     if text.len() > MOST_MANIFEST {
         return Err(Refusal::TooBig);
     }
@@ -1261,6 +1277,7 @@ fn read_manifest(text: &[u8]) -> Result<Manifest, Refusal> {
     let controls = raw.controls.into_iter().map(|c| checked_control(&id, c)).collect::<Result<Vec<_>, _>>()?;
     // a menu of its own, setting its controls
     shape.menu = menu_of(&id, raw.menu, &keys, &controls, holds.contains(&PluginPart::Hooks), menu_under)?;
+    shape.digest = content_digest(text, None);
     if id.starts_with(OWN_PREFIX) {
         return Err(Refusal::Described);
     }
@@ -1486,6 +1503,11 @@ fn read_manifest(text: &[u8]) -> Result<Manifest, Refusal> {
         permissions,
         shape,
         files,
+        api: 0,
+        min_app: None,
+        author_url: None,
+        repo: None,
+        funding_url: None,
     })
 }
 
@@ -1724,6 +1746,8 @@ fn shape_of(
         features: Vec::new(),
         brushes_under,
         brushes_from,
+        digest: String::new(),
+        card: false,
     };
     shape.features = features_of(controls, &shape, actions.len())?;
     Ok((shape, menu_under))
@@ -1844,6 +1868,10 @@ pub(crate) fn read_package(bytes: &[u8]) -> Result<Package, Refusal> {
     if !zip.names_agree() {
         return Err(Refusal::Unsafe);
     }
+    // a version 2 plugin: `manifest.json`, and no list of its files
+    if zip.size(MANIFEST).is_none() && zip.size(crate::plugin_v2::MANIFEST).is_some() {
+        return crate::plugin_v2::read_package(&zip);
+    }
     zip.size(MANIFEST).ok_or(Refusal::NotAPlugin)?;
     let text = zip.read(MANIFEST).ok_or(Refusal::Damaged)?;
     let manifest = read_manifest(&text)?;
@@ -1880,7 +1908,7 @@ pub fn read_plugin_file(path: &Path) -> Option<Vec<u8>> {
 }
 
 /// Writes `data` as a new file, on the disk when this returns.
-fn write_new(path: &Path, data: &[u8]) -> std::io::Result<()> {
+pub(crate) fn write_new(path: &Path, data: &[u8]) -> std::io::Result<()> {
     let mut file = std::fs::OpenOptions::new().write(true).create_new(true).open(path)?;
     file.write_all(data)?;
     file.sync_all()
@@ -1899,7 +1927,13 @@ pub(crate) fn keep(dir: &Path, package: &Package) -> Result<PathBuf, Refusal> {
     let stage = spare(dir, "staging");
     let staged = (|| -> std::io::Result<()> {
         std::fs::create_dir_all(&stage)?;
-        write_new(&stage.join(MANIFEST), &package.text)?;
+        if package.manifest.api > 0 {
+            // version 2's manifest, and the list of its files the app makes for it
+            write_new(&stage.join(crate::plugin_v2::MANIFEST), &package.text)?;
+            write_new(&stage.join(crate::plugin_v2::FILES), &crate::plugin_v2::files_list(&package.manifest.files))?;
+        } else {
+            write_new(&stage.join(MANIFEST), &package.text)?;
+        }
         for (path, data) in &package.files {
             let to = stage.join(path);
             if let Some(folder) = to.parent() {
@@ -1941,7 +1975,9 @@ pub(crate) fn keep(dir: &Path, package: &Package) -> Result<PathBuf, Refusal> {
     if let Ok(versions) = std::fs::read_dir(&home) {
         for version in versions.flatten() {
             let name = version.file_name();
-            let other = name.to_str().is_some_and(|v| v != package.manifest.version && v != CHOSEN && v != KEPT);
+            let other = name.to_str().is_some_and(|v| {
+                v != package.manifest.version && v != CHOSEN && v != KEPT && !crate::plugin_v2::KEPT_BESIDE.contains(&v)
+            });
             if other {
                 let _ = std::fs::remove_dir_all(version.path());
             }
@@ -2065,7 +2101,7 @@ pub(crate) fn forget(dir: &Path, id: &str) -> bool {
 
 /// The paths of the plain files under `folder`, `prefix` before each; none if it holds anything
 /// else, or more than a plugin may.
-fn files_under(folder: &Path, prefix: &str, depth: usize, found: &mut Vec<String>) -> Option<()> {
+pub(crate) fn files_under(folder: &Path, prefix: &str, depth: usize, found: &mut Vec<String>) -> Option<()> {
     if depth > MOST_DEPTH {
         return None;
     }
@@ -2098,6 +2134,14 @@ pub(crate) fn read_folder(folder: &Path, id: &str, version: &str) -> Option<Mani
     // (as the files are before they are read: one changed meanwhile is read again next time)
     let stamps = stamps_of(folder, &found);
     if let Some(manifest) = held_up(folder, stamps.as_deref()).filter(|m| m.id == id && m.version == version) {
+        return Some(manifest);
+    }
+    // a version 2 plugin's folder
+    if !found.iter().any(|f| f == MANIFEST) && found.iter().any(|f| f == crate::plugin_v2::MANIFEST) {
+        let manifest = crate::plugin_v2::read_folder(folder, id, version, &found)?;
+        if let Some(stamps) = stamps {
+            hold_up(folder, stamps, &manifest);
+        }
         return Some(manifest);
     }
     let text = read_capped(&folder.join(MANIFEST), MOST_MANIFEST)?;
@@ -2367,7 +2411,7 @@ pub(crate) fn note_order(dir: &Path, order: &[String]) -> bool {
 }
 
 /// `path`, if it is a plain file of at most `most` bytes.
-fn read_capped(path: &Path, most: usize) -> Option<Vec<u8>> {
+pub(crate) fn read_capped(path: &Path, most: usize) -> Option<Vec<u8>> {
     let facts = std::fs::symlink_metadata(path).ok()?;
     if !facts.is_file() || facts.len() > most as u64 {
         return None;
@@ -2399,6 +2443,10 @@ pub(crate) fn read_all(dir: &Path) -> Vec<Manifest> {
             if name == CHOSEN || name == KEPT || name == LOOKS {
                 continue;
             }
+            // what a version 2 plugin keeps beside its versions
+            if name.to_str().is_some_and(|n| crate::plugin_v2::KEPT_BESIDE.contains(&n)) {
+                continue;
+            }
             if name.to_str().is_some_and(|n| n.starts_with('.')) {
                 let _ = std::fs::remove_file(version.path());
                 continue;
@@ -2423,6 +2471,39 @@ pub(crate) fn read_all(dir: &Path) -> Vec<Manifest> {
 }
 
 /// SHA-256 of `data`, in lowercase hex.
+/// What a plugin's file holds, as one SHA-256: of its manifest's text, and for a version 2 plugin,
+/// whose manifest lists no files, of the list of its files the app makes (each path, size and
+/// SHA-256, in path order). A version 1 manifest lists its files' SHA-256 itself. The same for a
+/// file and for the plugin kept from it, so a plugin is known as the app's own by it alone.
+pub(crate) fn content_digest(manifest: &[u8], files: Option<&[Listed]>) -> String {
+    let Some(files) = files else { return sha256(manifest) };
+    let mut listed: Vec<&Listed> = files.iter().collect();
+    listed.sort_by(|a, b| a.path.cmp(&b.path));
+    let mut all = Vec::with_capacity(manifest.len() + 80 * listed.len());
+    all.extend_from_slice(
+        format!(
+            "{}
+",
+            manifest.len()
+        )
+        .as_bytes(),
+    );
+    all.extend_from_slice(manifest);
+    for f in listed {
+        all.extend_from_slice(
+            format!(
+                "
+{}
+{}
+{}",
+                f.path, f.size, f.sha256
+            )
+            .as_bytes(),
+        );
+    }
+    sha256(&all)
+}
+
 pub(crate) fn sha256(data: &[u8]) -> String {
     const K: [u32; 64] = [
         0x428a_2f98,

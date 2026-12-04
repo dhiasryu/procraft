@@ -10,6 +10,11 @@
 //! bindings) hands its canvas view's `CAMetalLayer` to `acquire_layer` (`layer.rs`) the same way,
 //! and the same render thread draws into it.
 
+// the plugins and the sessions reach each other (a running plugin holds the list it is on, the list
+// holds the artwork open): proving all of it can be shared between threads goes deeper than the
+// default allows
+#![recursion_limit = "256"]
+
 uniffi::setup_scaffolding!();
 
 mod activity;
@@ -18,8 +23,10 @@ mod adjust_menu;
 mod adjusting;
 mod animation;
 mod app_log;
+mod app_values;
 #[cfg(test)]
 mod artwork_size_tests;
+mod auto_bars;
 mod bars;
 mod big_pictures;
 #[cfg(test)]
@@ -38,6 +45,7 @@ mod brush_pictures;
 mod brush_quality_tests;
 mod brushes;
 mod bundled;
+mod button_repeat;
 mod clipboard;
 mod colour;
 mod colour_blob;
@@ -46,6 +54,7 @@ mod colour_drag;
 mod colour_fill_tests;
 mod colour_models;
 mod colour_press;
+mod commands;
 mod crop;
 mod crop_edit;
 mod cursor_turn;
@@ -101,6 +110,7 @@ mod lost;
 mod low_storage_tests;
 #[cfg(test)]
 mod many_brushes_tests;
+mod memory_ceiling;
 #[cfg(test)]
 mod memory_tests;
 mod modes;
@@ -117,24 +127,33 @@ mod scroll;
 /// A picker plugin's picture compiled: whose it is, its code, the keys it reads its controls by.
 pub(crate) type PickerProgram = (String, Arc<str>, Option<Arc<[String]>>, Arc<procraft_gpu::PictureProgram>);
 #[cfg(test)]
+#[path = "desktop_trail_tests.rs"]
+mod desktop_trail_bench;
+#[cfg(test)]
 mod heavy_tests;
 #[cfg(test)]
 mod outline_tests;
 mod paper_picture;
+mod plugin_api;
 mod plugin_artwork;
 mod plugin_brushes;
 mod plugin_canvas;
 mod plugin_commands;
 mod plugin_file;
 mod plugin_filter;
+mod plugin_host;
 mod plugin_icon;
 mod plugin_layers;
+#[cfg(test)]
+mod plugin_migrate_tests;
 mod plugin_panel;
 mod plugin_run;
+mod plugin_v2;
 mod plugins;
 mod pour;
 mod presets;
 mod pressure;
+mod previous;
 mod project;
 mod projection;
 mod quick_menu;
@@ -167,6 +186,7 @@ mod sound_file;
 mod stack_tests;
 mod stand_ins;
 mod stock_brushes;
+mod stock_images;
 mod stock_library;
 mod storage;
 mod stroke_sound;
@@ -176,6 +196,8 @@ mod surround;
 mod tests;
 mod text;
 mod text_draw;
+#[cfg(test)]
+mod text_fuzz_tests;
 mod text_runs;
 mod timelapse;
 mod touch;
@@ -187,6 +209,8 @@ mod trail_tests;
 mod transform;
 mod turn;
 mod tween;
+#[cfg(test)]
+mod vendored_tests;
 mod view_look;
 mod watch_notes;
 #[cfg(target_os = "android")]
@@ -222,6 +246,7 @@ pub use animation::{
     export_fps_at, export_fps_fraction, export_fps_label, frame_rate,
 };
 pub use app_log::{build_commit, process_line};
+pub use auto_bars::{BarsStep, auto_bars_step, bars_cover_canvas};
 pub use bars::{BarHang, BarLayout, BarPlace, BarSides, EdgeCollapse, HangSide, LayoutBar, WindowEdge, bar_layout_key};
 pub use big_pictures::{big_pictures_left, wait_for_big_pictures};
 pub use blend_wheel::{
@@ -243,6 +268,7 @@ pub use brush_library::{
     drag_edge_way, prepare_brushes,
 };
 pub use brushes::{BrushInfo, BrushSetInfo, CursorLook, HoverFill, LibraryScroll, RecentBrush, brush_previews_kept};
+pub use button_repeat::{BUTTON_EVERY, BUTTON_HOLD, button_repeats, button_tapped};
 pub use clipboard::{COPY_PIXELS_A_METRE, copy_straight, picture_png, write_copy_png};
 pub use colour::{
     cmyk_profiles, color_profiles, colours_in_p3, convert_color, import_profile, is_cmyk_profile, set_profile_folder,
@@ -258,6 +284,7 @@ pub use colour_models::{
     oklab_tracks, oklab_value_slid, oklab_value_tracks,
 };
 pub use colour_press::{ColourPress, PressTurn};
+pub use commands::{AppCommand, CommandInfo};
 pub use crop_edit::{CropReadout, CropShown};
 pub use cursor_turn::{CursorHover, CursorPen};
 pub use device::keep_device;
@@ -269,9 +296,9 @@ pub use floating::{
 pub use folders::{FOLDER_UNREACHABLE, FolderAccess, FolderBroughtIn, FolderEntry, FolderError, PlainFolderAccess};
 pub use frame::{configure, screen_profile};
 pub use gallery::{
-    ArtworkStore, DragRest, GALLERY_MORE_ALONE, GALLERY_SPRING_MS, GalleryAction, GalleryArtwork, GalleryButton,
-    GalleryEntry, GalleryHeaderFit, GalleryPick, ZipKind, gallery_columns, gallery_header_fit, gallery_pick,
-    gallery_spring_ms, zip_file_kind,
+    ArtworkStore, DELETE_UNDONE, DragRest, GALLERY_MORE_ALONE, GALLERY_SPRING_MS, GalleryAction, GalleryArtwork,
+    GalleryButton, GalleryEntry, GalleryHeaderFit, GalleryPick, ZipKind, gallery_columns, gallery_header_fit,
+    gallery_pick, gallery_pick_ending, gallery_spring_ms, zip_file_kind,
 };
 pub use gestures::{
     GestureOption, GesturePurpose, GestureSettings, KeptGestures, MAX_DELAY_S, MIN_DELAY_S, Trigger, gesture_options,
@@ -307,8 +334,9 @@ pub use open_marks::{
 pub use palettes::{PaletteInfo, Palettes, colour_name};
 pub use pick::Pick;
 pub use pickers::{
-    disc_picture, disc_to_square, disc_to_square_point, harmony_wheel, p3_hsv_of, p3_hsv_to_rgb, rgb_to_p3_hsv,
-    square_to_disc, square_to_disc_point, triangle_picture, triangle_point, triangle_sv,
+    disc_picture, disc_pinch_scale, disc_pinch_settle, disc_ring_knob, disc_to_square, disc_to_square_point, disc_zoom,
+    harmony_wheel, p3_hsv_of, p3_hsv_to_rgb, rgb_to_p3_hsv, square_to_disc, square_to_disc_point, triangle_picture,
+    triangle_point, triangle_sv,
 };
 pub use plugin_canvas::{BadgeLine, PluginBadge, PluginCanvas, PluginExport, PluginKind, plugin_kind_badge};
 pub use plugin_file::read_plugin_file;
@@ -316,15 +344,16 @@ pub use plugin_filter::PluginFilterShown;
 pub use plugin_panel::{PanelBrush, PanelPoint, PanelRow, PluginPanel};
 pub use plugin_run::set_memory_available;
 pub use plugins::{
-    InterfacePart, NoticeKind, PluginAction, PluginChoice, PluginControl, PluginFeature, PluginFileKind, PluginFolder,
-    PluginInfo, PluginMenuPlace, PluginOffer, PluginPart, PluginPicture, PluginPlace, PluginPressed, PluginSlider,
-    PluginSource, PluginSwitch, PluginTexture, Plugins, SliderLook, plugin_file_most_bytes, plugin_slider_along,
+    FULL_ACCESS_WARNING, InterfacePart, NoticeKind, PluginAction, PluginChoice, PluginControl, PluginFeature,
+    PluginFileKind, PluginFolder, PluginHeader, PluginInfo, PluginMenuPlace, PluginOffer, PluginPart, PluginPicture,
+    PluginPlace, PluginPlatform, PluginPressed, PluginRequest, PluginResponse, PluginSlider, PluginSource,
+    PluginSwitch, PluginTexture, Plugins, SafeModeOffer, SliderLook, plugin_file_most_bytes, plugin_slider_along,
     plugin_slider_at, plugin_slider_choice, plugin_slider_choices, plugin_slider_chosen, plugin_slider_shown,
     plugin_slider_whole,
 };
 pub use presets::{
-    CanvasPreset, P3, SRGB, per_inch, preset_height, preset_label, preset_number, preset_width, presets_from_json,
-    presets_json, profile_chip, standard_presets,
+    CanvasPreset, P3, SRGB, custom_canvas_kept, custom_canvas_start, per_inch, preset_height, preset_label,
+    preset_number, preset_width, presets_from_json, presets_json, profile_chip, standard_presets,
 };
 pub use pressure::{pen_pressure, pen_pressure_scale};
 pub use project::{
@@ -376,14 +405,14 @@ pub use studio::{
 };
 pub use text::{TextAlignment, TextDraw, TextDrawn, TextInfo, TextRunInfo, TextSide};
 pub use text_draw::{
-    TextPicture, TextTypeface, add_system_text_fonts, add_text_font, add_text_font_file, draw_chosen_text, draw_text,
-    import_text_font, set_text_family_alias, set_text_font_folder, text_box, text_caret, text_families,
-    text_index_from_utf16, text_index_to_utf16, text_styles, text_typefaces,
+    TextPicture, TextStyleFace, TextTypeface, add_system_text_fonts, add_text_font, add_text_font_file,
+    draw_chosen_text, draw_text, import_text_font, set_text_family_alias, set_text_font_folder, text_box, text_caret,
+    text_families, text_index_from_utf16, text_index_to_utf16, text_style_faces, text_styles, text_typefaces,
 };
 pub use text_runs::TextStyleChange;
 pub use timelapse::{
-    SegmentPlan, TIME_LAPSE_FPS, TimeLapse, TimeLapseSettings, time_lapse_bits_per_pixel, time_lapse_picks,
-    time_lapse_setting_names, time_lapse_side,
+    SegmentPlan, TIME_LAPSE_FPS, TIME_LAPSE_INTRO_FRAMES, TimeLapse, TimeLapseSettings, time_lapse_bits_per_pixel,
+    time_lapse_intro, time_lapse_picks, time_lapse_setting_names, time_lapse_side,
 };
 pub use touch::{
     COMPANION_ZOOM_DISTANCE, CompanionMode, Fill, GestureAction, HoverCursor, LOUPE_LIFT, PenHover, PenPreferred,
@@ -446,6 +475,10 @@ pub(crate) const STRIPE_SPEED_PT: f32 = 10.0;
 #[cfg_attr(not(target_os = "android"), allow(dead_code))]
 /// How far what is behind a frosted panel is blurred (Gaussian sigma, points).
 pub(crate) const BACKDROP_SIGMA_PT: f32 = 23.5;
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
+/// How far what is behind the thin glass of the side bar's slider tracks is softened (Gaussian
+/// sigma, points).
+pub(crate) const WINDOW_SIGMA_PT: f32 = 1.9;
 #[cfg_attr(not(target_os = "android"), allow(dead_code))]
 /// How dark the bands over what is not selected are, at full selection mask visibility.
 pub(crate) const STRIPE_COVERAGE: f32 = 0.25;
@@ -877,6 +910,9 @@ pub(crate) struct State {
     /// Plugins' changes in progress (an action's or a panel touch's): while any is, no stroke
     /// begins and undo and redo wait, or they would join its step.
     pub(crate) plugin_stepping: u32,
+    /// The [`State::revision`] version 2 plugins were last told the layers changed at
+    /// (`layer.change`): told again, at most once a frame, when it moves on.
+    pub(crate) v2_told_revision: u64,
     /// The brush a plugin's brush studio edits (set, index), while it is open; and whether a plugin
     /// changed a brush, or gave the library a set, since the app last asked.
     pub(crate) engine_studio: Option<(usize, usize)>,
@@ -1052,9 +1088,13 @@ pub(crate) struct State {
     feather_base: Option<(procraft_engine::selection::Mask, Vec<f32>)>,
     /// The feather's slider is held: the line where the selection fades out shows.
     feather_edge: bool,
-    /// The shapes joined to the selection while the selection tool has been open (canvas pixels,
-    /// each a closed path), which it shows dashed; gone as it closes or the selection goes.
+    /// The freehand shapes joined to the selection and not yet settled (canvas pixels, each a
+    /// closed path), which the selection tool shows dashed: Add or Remove settles them (joined
+    /// that way), and so do another way of selecting, a rectangle or ellipse, saving, feathering,
+    /// inverting and the tool closing (as they joined). See [`State::settle_shapes`].
     selection_outlines: Vec<Vec<Vec2>>,
+    /// While there are such shapes: the selection before the first of them, and how they joined.
+    selection_pending: Option<(Option<procraft_engine::selection::Mask>, SelectionJoin)>,
     /// The last drag step on the box (window point, when), for its speed.
     last_drag: Option<(Vec2, std::time::Instant)>,
     /// The stroke being drawn as input (canvas points), for QuickShape,
@@ -1085,6 +1125,16 @@ pub(crate) struct State {
 }
 
 impl State {
+    /// The plugins to tell of `event`, if it `happened`, a version 2 plugin subscribed to it, and no
+    /// plugin is changing the artwork (what a plugin does sets no plugin off): all a change with
+    /// none listening pays for is reading a number.
+    pub(crate) fn v2_listener(&self, happened: bool, event: plugin_host::PluginEvent) -> Option<Arc<hooks::Hooks>> {
+        if !happened || self.plugin_stepping > 0 {
+            return None;
+        }
+        self.hooks.as_ref().filter(|h| h.v2_listens(event)).cloned()
+    }
+
     /// Whether frames are being drawn: one was in the last [`FRAMES_HELD_UP`], and the app isn't
     /// away.
     pub(crate) fn frames_drawn(&self) -> bool {
@@ -1936,6 +1986,9 @@ pub(crate) struct Shared {
     /// A save of the artwork, or its time-lapse, found the storage full since its saves last worked:
     /// the next that works says there is room again (see `storage.rs`).
     pub(crate) found_full: std::sync::atomic::AtomicBool,
+    /// Whether the next save keeps the version the artwork's folder holds first, and why (see
+    /// `previous.rs`): once a run, and before a canvas-wide change; read without a lock.
+    pub(crate) previous_due: std::sync::atomic::AtomicU8,
     /// The canvas's touches (they call into the session, so they keep their own lock).
     pub(crate) touches: touch::TouchState,
     /// The brush studio's pad being drawn again off the caller's thread (see
@@ -2387,6 +2440,15 @@ impl Shared {
     }
 
     fn frame(&self, st: &mut State) {
+        // version 2 plugins told the layers changed, if any listens (never of a plugin's own change)
+        if st.revision != st.v2_told_revision && st.plugin_stepping == 0 {
+            let event = plugin_host::PluginEvent::LayerChange;
+            let hooks = st.hooks.as_ref().filter(|h| h.v2_listens(event)).cloned();
+            st.v2_told_revision = st.revision;
+            if let Some(hooks) = hooks {
+                hooks.post_v2(event, &serde_json::json!({ "revision": st.revision }));
+            }
+        }
         if st.holding_frames {
             st.frame_held = true;
             return;
@@ -2642,6 +2704,26 @@ pub struct CanvasSession {
 impl CanvasSession {
     /// Tells the plugins on `hook` (an event's) that it happened: each acts at once, as one step
     /// of its own. Not while a plugin is changing the artwork itself: its changes tell nothing.
+    /// Version 2 plugins subscribed to `event` are sent it, with what `fields` makes; never while a
+    /// plugin changes the artwork (what a plugin does sets no plugin off). For a call that holds the
+    /// canvas anyway, [`State::v2_listener`] asks the same without taking it again.
+    pub(crate) fn post_plugin_event(
+        &self,
+        event: plugin_host::PluginEvent,
+        fields: impl FnOnce() -> serde_json::Value,
+    ) {
+        let hooks = {
+            let st = self.shared.lock();
+            if st.plugin_stepping > 0 {
+                return;
+            }
+            st.hooks.clone()
+        };
+        if let Some(hooks) = hooks.filter(|h| h.v2_listens(event)) {
+            hooks.post_v2(event, &fields());
+        }
+    }
+
     pub(crate) fn tell_plugins(&self, hook: plugin_run::Hook) {
         let hooks = {
             let st = self.shared.lock();
@@ -2783,6 +2865,7 @@ impl CanvasSession {
             wet_pictures: Default::default(),
             library_kept: None,
             plugin_stepping: 0,
+            v2_told_revision: 0,
             engine_studio: None,
             brushes_changed: false,
             pad_sample: false,
@@ -2834,6 +2917,7 @@ impl CanvasSession {
             feather_base: None,
             feather_edge: false,
             selection_outlines: Vec::new(),
+            selection_pending: None,
             adjusting: false,
             adjust: adjusting::Adjusting::default(),
             filters: plugin_filter::Filters::default(),
@@ -2897,6 +2981,7 @@ impl CanvasSession {
                 exports: export_run::Exports::default(),
                 save_failure: Mutex::new((None, false)),
                 found_full: std::sync::atomic::AtomicBool::new(false),
+                previous_due: std::sync::atomic::AtomicU8::new(previous::DUE_OPENED),
                 touches: Mutex::new(touch::Touches::default()),
                 pad_sync: Mutex::new(studio::PadSync::default()),
                 studio_previews: std::sync::atomic::AtomicU64::new(0),
@@ -3934,7 +4019,8 @@ impl CanvasSession {
     /// previous tool" goes back to it).
     pub fn set_tool(&self, tool: ToolKind) {
         let mut st = self.shared.lock();
-        if st.tool != tool {
+        let changed = st.tool != tool;
+        if changed {
             st.previous_tool = Some(st.tool);
             let name = match tool {
                 ToolKind::Paint => "paint",
@@ -3946,6 +4032,17 @@ impl CanvasSession {
         st.tool = tool;
         crate::brushes::warm_pictures([st.brush(tool)]);
         st.load_brush_pictures();
+        // version 2 plugins subscribed are told, once the canvas is let go
+        let told = st.v2_listener(changed, plugin_host::PluginEvent::ToolChange);
+        drop(st);
+        if let Some(hooks) = told {
+            let name = match tool {
+                ToolKind::Paint => "paint",
+                ToolKind::Erase => "erase",
+                ToolKind::Smudge => "smudge",
+            };
+            hooks.post_v2(plugin_host::PluginEvent::ToolChange, &serde_json::json!({ "tool": name }));
+        }
     }
 
     /// The paint colour, sRGB 0..1 (red, green, blue).
@@ -3972,17 +4069,23 @@ impl CanvasSession {
     /// again ([`CanvasSession::layer_text`]) and draws it.
     pub fn set_color(&self, r: f32, g: f32, b: f32) {
         let c = [r, g, b].map(|v| if v.is_finite() { v.clamp(0.0, 1.0) } else { 0.0 });
-        let changed = {
+        let (changed, told) = {
             let mut st = self.shared.lock();
             let changed = std::mem::replace(&mut st.color, c) != c;
             // what Color Fill will fill shows in the colour
             if changed && st.selection_display == selection::SelectionDisplay::ColourFill && st.selection.is_some() {
                 self.shared.frame(&mut st);
             }
-            changed
+            (changed, st.v2_listener(changed, plugin_host::PluginEvent::ColourChange))
         };
         if changed {
             self.text_colour_chosen(c);
+        }
+        // version 2 plugins subscribed are told, once the canvas is let go
+        if let Some(hooks) = told {
+            let byte = |v: f32| (v * 255.0).round() as u32;
+            let rgb = (byte(c[0]) << 16) | (byte(c[1]) << 8) | byte(c[2]);
+            hooks.post_v2(plugin_host::PluginEvent::ColourChange, &serde_json::json!({ "rgb": rgb }));
         }
     }
 

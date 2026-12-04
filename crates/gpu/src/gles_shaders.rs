@@ -45,6 +45,7 @@ pub(crate) const SHADERS: &[(&str, &str)] = &[
             include_str!("shaders/smudge_resident.wgsl")
         ),
     ),
+    ("smudge window back", include_str!("shaders/window_back.wgsl")),
     (
         "stamp rule",
         concat!(
@@ -71,7 +72,7 @@ pub(crate) const SHADERS: &[(&str, &str)] = &[
             include_str!("shaders/smudge_frag.wgsl")
         ),
     ),
-    ("overlay", include_str!("shaders/overlay.wgsl")),
+    ("overlay", concat!(include_str!("shaders/blend.wgsl"), include_str!("shaders/overlay.wgsl"))),
     ("store", include_str!("shaders/store.wgsl")),
     ("prefilter", include_str!("shaders/prefilter.wgsl")),
     ("studio", include_str!("shaders/studio.wgsl")),

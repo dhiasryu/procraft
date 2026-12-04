@@ -432,6 +432,7 @@ final class CanvasModel {
         // the plugins on first: their brush engines make brushes of the files waiting too
         applyPlugins()
         PluginsModel.shared.onChange = { [weak self] in self?.applyPlugins() }
+        PluginsModel.shared.onWake = { [weak self] in self?.pluginsWoke() }
         readLayout()
         addPendingBrushes()
         brushSets = session.brushLibrary()
@@ -676,6 +677,28 @@ final class CanvasModel {
 
     func deleteBrush(_ b: BrushInfo) {
         if session.deleteBrush(set: b.set, index: b.index) {
+            libraryChanged()
+        }
+    }
+
+    /// The places in the shown set of the brushes that came with the app and are changed: their
+    /// rows offer Reset. Asked of the core once a library change (or another set shown).
+    var resettableBrushes: Set<UInt32> {
+        guard shownSet != Self.recentSet, shownSet >= 0 else { return [] }
+        if let kept = resettableKept, kept.set == shownSet, kept.made == previewsMade {
+            return kept.places
+        }
+        let places = Set(session.resettableBrushes(set: UInt32(shownSet)))
+        resettableKept = (shownSet, previewsMade, places)
+        return places
+    }
+
+    @ObservationIgnored private var resettableKept: (set: Int, made: Int, places: Set<UInt32>)?
+
+    /// A changed brush that came with the app back to how it came (its name kept); a tool using it
+    /// paints so.
+    func resetBrush(_ b: BrushInfo) {
+        if session.resetBrush(set: b.set, index: b.index) {
             libraryChanged()
         }
     }
@@ -991,6 +1014,17 @@ final class CanvasModel {
                     self?.showNotice("The brush couldn't be exported.", warning: true)
                 }
             }
+        }
+    }
+
+    /// The import card over layers brought in from another artwork: `name` under "Importing", the
+    /// pie full with its check at once (they are in already), gone after a moment as an import's is.
+    func showBroughtIn(_ name: String) {
+        guard importShown == nil, exportShown == nil else { return }
+        importCancelled = false
+        importShown = ProgressShown(progress: 1, done: true, detail: name)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { [weak self] in
+            self?.importShown = nil
         }
     }
 
@@ -2039,9 +2073,9 @@ final class CanvasModel {
         }
     }
 
-    /// What was cut or copied last, here or in another app, on a new layer; a private one is left
-    /// out of the gallery's thumbnail. Another app's picture comes in as an inserted one does,
-    /// ready to transform.
+    /// What was cut or copied last, here or in another app, on a new layer ready to transform; a
+    /// private one is left out of the gallery's thumbnail. Another app's picture comes in as an
+    /// inserted one does.
     func paste(isPrivate: Bool = false) {
         // a picture copied after the last copy here goes first (only then is the clipboard read)
         if systemPictureNewer {
@@ -2081,8 +2115,10 @@ final class CanvasModel {
         insertPicture(bytes, name: nil, isPrivate: isPrivate)
     }
 
-    /// A copy (`image`) on a new layer; a private one is left out of the gallery's thumbnail.
-    private func paste(_ image: ThumbnailImage, isPrivate: Bool) {
+    /// A copy (`image`) on a new layer, ready to move (Transform on) as a picture brought in is; a
+    /// private one is left out of the gallery's thumbnail. A copy of what is selected put back at
+    /// once (`fromSelection`: Cut & Paste, Duplicate) is named for it and just placed.
+    private func paste(_ image: ThumbnailImage, isPrivate: Bool, fromSelection: Bool = false) {
         // on a model it is placed on the surface, not in the texture
         if scene.shown {
             scene.beginPicture(image, straight: false)
@@ -2103,18 +2139,27 @@ final class CanvasModel {
             }
             return
         }
-        if (isPrivate ? session.pastePrivate(image: image) : session.paste(image: image)) == nil {
+        // a move under way is kept first: the new layer is what moves next
+        if !fromSelection, transforming {
+            endTransform(commit: true)
+        }
+        let pasted = fromSelection ? session.pasteFromSelection(image: image)
+            : isPrivate ? session.pastePrivate(image: image) : session.paste(image: image)
+        if pasted == nil {
             noRoomForLayers()
         }
         closePanels()
         refresh()
+        if pasted != nil, !fromSelection {
+            toggleTransform()
+        }
     }
 
     /// Cut & Paste: what is selected (or the layer) cut out and put back as a new layer; what is
     /// on the clipboard stays there.
     func cutAndPaste() {
         if let cut = layerCut() {
-            paste(cut, isPrivate: false)
+            paste(cut, isPrivate: false, fromSelection: true)
         }
     }
 
@@ -2123,7 +2168,7 @@ final class CanvasModel {
     func duplicateCurrent() {
         if session.hasSelection() {
             if let copied = layerCopied() {
-                paste(copied, isPrivate: false)
+                paste(copied, isPrivate: false, fromSelection: true)
             }
         } else if let l = layers.first(where: { $0.current }) {
             duplicate(l)
@@ -2405,6 +2450,8 @@ final class CanvasModel {
         session.setTouchTransforming(transforming: transforming ? TransformTouch(advancedMesh: transform.advancedMesh) : nil)
         // the guide editor's touch drags a handle; fingers only move the view
         session.setTouchGuideEditing(editing: guide.editing)
+        // Crop and Resize's touch drags its frame; fingers move the canvas with it
+        session.setTouchCropping(cropping: crop.shown != nil)
         // a touch on the canvas closes an adjustment's menu and liquify's popups
         closedAdjustMenu = adjustMenuAt != nil
         if adjustment != nil {
@@ -2475,15 +2522,85 @@ final class CanvasModel {
         if quickShape != nil {
             quickShape = session.quickshapeInfo()
         }
+        // and the crop's frame, what it darkens and what it shows past the canvas
+        if crop.shown != nil {
+            crop.read()
+        }
     }
 
     /// The interface hidden or shown again (not while transforming).
     func toggleBars() {
         guard switchModes(.bars) else { return }
         barsHidden.toggle()
+        autoHidBars = false
         if barsHidden {
             panel = .none
         }
+    }
+
+    /// Automatic Full Screen hid the bars (they come back after its delay; hidden by hand they
+    /// stay), when a stroke was last laid, and the look once the delay has gone.
+    @ObservationIgnored private var autoHidBars = false
+    @ObservationIgnored private var lastLaid = Date.distantPast
+    @ObservationIgnored private var autoBarsBack: DispatchWorkItem?
+
+    /// Automatic Full Screen, after each touch: while a stroke is laid the bars step aside if they
+    /// cover any of the canvas; once none has been laid for the delay set they come back (the
+    /// shared core decides: `autoBarsStep`).
+    func followAutoBars() {
+        if !barsHidden {
+            autoHidBars = false
+        }
+        let gestures = Gestures.shared
+        let on = gestures.isOn(.fullScreen, "AUTO")
+        guard on || autoHidBars else { return }
+        let painting = session.layingStroke()
+        let now = Date()
+        if painting {
+            lastLaid = now
+        }
+        let delay = Double(gestures.delay(.fullScreen))
+        let shown = !barsHidden
+        let cover = painting && shown && barsOverCanvas()
+        let step = autoBarsStep(
+            on: on, painting: painting, shown: shown, hidThem: autoHidBars, cover: cover,
+            idle: now.timeIntervalSince(lastLaid), delay: delay
+        )
+        switch step {
+        case .hide:
+            barsHidden = true
+            autoHidBars = true
+        case .show:
+            barsHidden = false
+            autoHidBars = false
+        case .stay:
+            break
+        }
+        // let go: looked at again once the delay has gone
+        autoBarsBack?.cancel()
+        if autoHidBars, !painting {
+            let back = DispatchWorkItem { [weak self] in self?.followAutoBars() }
+            autoBarsBack = back
+            DispatchQueue.main.asyncAfter(deadline: .now() + max(delay, 0) + 0.001, execute: back)
+        }
+    }
+
+    /// Whether the top bar or the side bar covers any of the canvas on the window.
+    private func barsOverCanvas() -> Bool {
+        let info = session.info()
+        let (w, h) = (CGFloat(info.width), CGFloat(info.height))
+        let corners = [CGPoint(x: 0, y: 0), CGPoint(x: w, y: 0), CGPoint(x: 0, y: h), CGPoint(x: w, y: h)].map(canvasToWindow)
+        let xs = corners.map(\.x)
+        let ys = corners.map(\.y)
+        let canvas = [xs.min() ?? 0, ys.min() ?? 0, xs.max() ?? 0, ys.max() ?? 0].map { Float($0) }
+        // the side bar down its edge, where it is laid out
+        let points = max(pixels, 0.001)
+        let windowWidth = screenCentre.x * 2 / points
+        let fit = sideBarPlace(height: screenCentre.y * 2 / points)
+        let left = AppSettings.shared.rightHanded ? windowWidth - Pc.sideBarShown : 0
+        let tall = Pc.sideBarHeight * Look.shared.scale(.sideBar)
+        let side = [left, CGFloat(fit.top), left + Pc.sideBarShown, CGFloat(fit.top) + tall].map { Float($0) }
+        return barsCoverCanvas(canvas: canvas, top: Float(Pc.barShown), side: side)
     }
 
     func clearCurrentLayer() {
@@ -2581,6 +2698,14 @@ final class CanvasModel {
         if let l = layers.first(where: { $0.current }) {
             _ = session.rasterizeLayer(id: l.id)
             refresh()
+        }
+    }
+
+    /// The text layer a stroke landed on edited instead of rasterized.
+    func editCurrentText() {
+        askRasterize = false
+        if let l = layers.first(where: { $0.current }) {
+            text.edit(l)
         }
     }
 

@@ -428,11 +428,13 @@ struct CanvasScreen: View {
                     content: model.askRasterize ? AlertContent(
                         title: "Rasterize this text layer?",
                         message: "Its text can't be edited afterwards; you can paint on it.",
-                        action: "Rasterize",
-                        destructive: false
+                        action: "Edit Text",
+                        destructive: false,
+                        extra: "Rasterize"
                     ) : nil,
                     onCancel: { model.askRasterize = false },
-                    onAction: { model.rasterizeCurrent() }
+                    onAction: { model.editCurrentText() },
+                    onExtra: { model.rasterizeCurrent() }
                 )
             }
             // while a plugin lays the panels out, a panel may lie over a window, or a window over
@@ -1109,10 +1111,14 @@ final class CanvasViewController: UIViewController, UIPencilInteractionDelegate 
                 model.guide.touched(false)
             case let .guideNodeTapped(point, x, y):
                 model.guide.nodeTapped(point: point, x: x, y: y)
+            case .cropChanged:
+                model.crop.read()
             default:
                 break
             }
         }
+        // Automatic Full Screen: the bars step aside while a stroke is laid
+        model.followAutoBars()
     }
 
     /// Back to the gallery, the artwork kept. An artwork is never left with work only in memory: one
