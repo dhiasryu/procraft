@@ -21,6 +21,12 @@ impl CanvasSession {
         st.window_size = (width.max(1), height.max(1));
         st.place_view();
         st.needs_frame = true;
+        // the brush studio's pad: its canvas as big as the window
+        let told = self.pad_follows_window(&mut st);
+        drop(st);
+        if told {
+            self.tell_plugins(crate::plugin_run::Hook::StrokeKept);
+        }
     }
 
     /// Draws a frame into `view` (`format`, `size` window pixels, its colours shown in `screen`),
@@ -35,6 +41,7 @@ impl CanvasSession {
         screen: Profile,
         started: Instant,
     ) -> Option<Duration> {
+        let began = Instant::now();
         let mut st = self.shared.lock();
         // being redrawn a stroke at a time: the picture as it was until that is done
         if st.holding_frames {
@@ -44,10 +51,18 @@ impl CanvasSession {
         // panels told meanwhile
         self.shared.take_queued_input(&mut st);
         self.shared.take_glass(&mut st);
+        // (the stroke's lag: this frame shows what the stroke took in, once the caller presents it;
+        // see `stroke_lag.rs`)
+        self.shared.stroke_lag.lock().gathered(Instant::now());
+        let waited = procraft_gpu::gpu_waited_here();
         st.draw_frame(view, format, size, screen, started);
+        let waited = procraft_gpu::gpu_waited_here().saturating_sub(waited);
+        self.shared.stroke_lag.lock().shown(Instant::now(), waited);
         self.shared.lands_on.note(&st);
         // (for a slow frame's line: see `CanvasSession::slow_frame_note`)
         self.shared.frame_notes.note(&st);
+        // among the run's worst moments, if it is one (see `worst.rs`)
+        crate::worst::offer(began.elapsed(), "a canvas frame", || self.shared.frame_notes.about());
         crate::activity::Counts::add(&self.shared.counts.frames);
         // what the frame laid (a stroke committed) may be new to save
         self.shared.nudge.nudge();

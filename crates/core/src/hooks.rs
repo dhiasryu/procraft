@@ -182,7 +182,8 @@ impl Hooks {
         at - before
     }
 
-    fn has(&self, hook: Hook) -> bool {
+    /// Whether a version 1 plugin (or a door) is on `hook`.
+    pub(crate) fn has(&self, hook: Hook) -> bool {
         self.hooked.load(Ordering::Relaxed) & hook.bit() != 0
     }
 
@@ -229,7 +230,7 @@ impl Hooks {
             let timed = SAMPLED.fetch_add(1, Ordering::Relaxed).is_multiple_of(HOOK_SAMPLED);
             let started = timed.then(std::time::Instant::now);
             let answer = step(&plugin.id, &mut at_work(&plugin.running), at);
-            if let Some(took) = started.map(|s| s.elapsed()).filter(|t| *t >= crate::watch_notes::PLUGIN_SLOW) {
+            if let Some(took) = started.map(|s| s.elapsed()).filter(|t| *t >= crate::frame_costs::CALL_LEAST) {
                 crate::watch_notes::plugin_took(&plugin.id, &format!("its {hook:?} hook"), took);
             }
             match answer {
@@ -606,6 +607,19 @@ impl Hooks {
     /// The copy of a plugin's code `copy` says (one feature's, interface 16) on `hooks`, in place of
     /// the one there was. A plugin's copies go in their features' order.
     pub(crate) fn put_on_copy(&self, copy: OnCopy, running: Running, hooks: &[Hook]) {
+        self.put_on_copy_with(copy, running, hooks, Vec::new(), None);
+    }
+
+    /// The same, with the brush engines it has and how a copy of its code starts for their
+    /// imports, there as soon as it is (a version 2 plugin's `brush_engine` door).
+    pub(crate) fn put_on_copy_with(
+        &self,
+        copy: OnCopy,
+        running: Running,
+        hooks: &[Hook],
+        brush_engines: Vec<crate::plugin_brushes::BrushEngine>,
+        copier: Option<Copier>,
+    ) {
         let OnCopy { id, feature, features, marks } = copy;
         let mut working = self.working();
         working.on.retain(|p| p.id != id || (feature.is_some() && p.feature != feature));
@@ -625,9 +639,9 @@ impl Hooks {
                 picture: None,
                 events: None,
                 layer_kinds: Vec::new(),
-                brush_engines: Vec::new(),
+                brush_engines,
                 looks: Vec::new(),
-                copier: None,
+                copier,
                 no_looks: Vec::new(),
                 making: Vec::new(),
             },
@@ -1393,11 +1407,57 @@ impl Hooks {
     }
 }
 
+/// How long each part of telling a canvas the plugins took ([`CanvasSession::use_plugins`]): kept
+/// in a test's run, for the tests of how long the interface is held to print; nothing elsewhere.
+pub(crate) struct Lap {
+    #[cfg(test)]
+    at: std::time::Instant,
+    #[cfg(test)]
+    parts: Vec<(&'static str, f64)>,
+}
+
+impl Lap {
+    fn start() -> Lap {
+        Lap {
+            #[cfg(test)]
+            at: std::time::Instant::now(),
+            #[cfg(test)]
+            parts: Vec::new(),
+        }
+    }
+
+    /// The part called `what` done.
+    fn mark(&mut self, what: &'static str) {
+        #[cfg(test)]
+        {
+            let now = std::time::Instant::now();
+            self.parts.push((what, (now - self.at).as_secs_f64() * 1000.0));
+            self.at = now;
+        }
+        #[cfg(not(test))]
+        let _ = what;
+    }
+
+    fn keep(self) {
+        #[cfg(test)]
+        {
+            *TOLD_PARTS.lock().unwrap_or_else(|e| e.into_inner()) = self.parts;
+        }
+    }
+}
+
+/// The parts of the last telling of the plugins and how long each took, milliseconds.
+#[cfg(test)]
+pub(crate) static TOLD_PARTS: Mutex<Vec<(&'static str, f64)>> = Mutex::new(Vec::new());
+
 /// The version 2 event a version 1 event hook is.
 fn v2_event(hook: Hook) -> Option<crate::plugin_host::PluginEvent> {
     match hook {
         Hook::StrokeKept => Some(crate::plugin_host::PluginEvent::StrokeEnd),
         Hook::LayerAdded => Some(crate::plugin_host::PluginEvent::LayerAdd),
+        Hook::ArtworkSaved => Some(crate::plugin_host::PluginEvent::DocumentSave),
+        Hook::VideoExported => Some(crate::plugin_host::PluginEvent::ExportDone),
+        Hook::GalleryOpened => Some(crate::plugin_host::PluginEvent::GalleryOpen),
         _ => None,
     }
 }
@@ -1423,26 +1483,32 @@ impl CanvasSession {
 impl CanvasSession {
     /// Strokes go through the plugins on in `plugins`, as they come and go, from here on.
     pub fn use_plugins(&self, plugins: Arc<Plugins>) {
+        let mut lap = Lap::start();
         // the controls kept with this artwork, as it keeps them, the first time it comes
         if let Some(me) = self.me.upgrade() {
             plugins.take_up_artwork(&me);
         }
         let hooks = plugins.hooks();
+        lap.mark("hooks");
         // where the brush cursor shows goes through them too, as a stroke's samples do
         *self.shared.cursor.hooks.lock() = Some(Arc::clone(&hooks));
         // the filter layers they offer, their code read now rather than as it is drawn
         let layer_filters = plugins.layer_filter_defs();
+        lap.mark("filter layers");
         // how the plugins have the window show the canvas, and the paper they give, asked now
         // rather than as it is drawn
         let look = hooks.view_look();
         let dim = hooks.view_dim_others();
         let smooth = hooks.view_smooth();
+        lap.mark("view");
         let sets = plugins.brush_sets();
+        lap.mark("brush sets");
         // the colour round the canvas and the picture there, read again only as it changes
         let surround =
             hooks.interface_colour(SURROUND_ROLE).map(|rgb| [16, 8, 0].map(|s| ((rgb >> s) & 0xFF) as f32 / 255.0));
         let kept = self.shared.lock().surround_picture.clone();
         let picture = crate::surround::picture_now(plugins.surround_picture_file(), kept);
+        lap.mark("surround");
         // a paper's picture made its tile, again only as the file changes
         let kept_paper = self.shared.lock().paper_picture.clone();
         let mut paper_picture = None;
@@ -1465,6 +1531,7 @@ impl CanvasSession {
                 colour: p.colour.map(|rgb| [16, 8, 0].map(|shift| ((rgb >> shift) & 0xFF) as f32 / 255.0)),
             })
         });
+        lap.mark("paper");
         // each save told to the folders the plugins name (interface 22)
         *self.shared.folders.lock().unwrap_or_else(|e| e.into_inner()) = Some(plugins.folders());
         let mut st = self.shared.lock();
@@ -1505,8 +1572,11 @@ impl CanvasSession {
             self.shared.frame(&mut st);
         }
         drop(st);
+        lap.mark("canvas");
         // the brushes they come with, into the library once it is open
         self.give_plugin_sets();
+        lap.mark("library");
+        lap.keep();
     }
 
     /// The picker plugin's picture for `hue` (0..1), `side` pixels square: premultiplied RGBA rows,
@@ -4178,10 +4248,16 @@ pub(crate) mod tests {
     fn a_long_call_holds_up_no_other_hook() {
         // a plugin on the fill hook at work, and another on the position hook goes on answering
         let hooks = Arc::new(Hooks::default());
-        let body = "(local $i i32) (local.set $i (i32.const 30000000))
+        // long enough to be at work 20 ms on, on either engine (compiled, the loop runs many times
+        // quicker than interpreted)
+        let compiled = craft_plugin_host::runtime::preferred() == craft_plugin_host::runtime::EngineKind::Compiler;
+        let turns = if compiled { 900_000_000 } else { 30_000_000 };
+        let body = format!(
+            "(local $i i32) (local.set $i (i32.const {turns}))
             (loop (local.set $i (i32.sub (local.get $i) (i32.const 1))) (br_if 0 (local.get $i)))
-            (i32.const 0)";
-        let slow = fill_module(FILL_AT, body, "");
+            (i32.const 0)"
+        );
+        let slow = fill_module(FILL_AT, &body, "");
         hooks.put_on("fill".to_owned(), Running::start(&slow, &[]).unwrap(), &[Hook::FillMask]);
         let mut moves = Running::start(&offset(), &[]).unwrap();
         moves.control(0, 1.0).unwrap();

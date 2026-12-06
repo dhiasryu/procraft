@@ -10,6 +10,7 @@ mod adjustments;
 mod alert;
 mod animated_export;
 mod animation;
+mod brush_pointer;
 mod canvas_info;
 mod chrome;
 mod collapse;
@@ -28,6 +29,7 @@ mod filter_list;
 #[cfg(target_os = "macos")]
 mod finder;
 mod floating_panels;
+mod frame_pace;
 mod frame_parts;
 mod gallery;
 mod gesture_controls;
@@ -384,12 +386,15 @@ fn main() {
     finder::watch();
     // the colour profiles imported before
     procraft_core::set_profile_folder(files::app_dir().join("profiles").to_string_lossy().into_owned());
+    // what a plugin changes from its own thread is drawn at once, the window waiting or not
+    plugin_platform::wake_window_with(event_loop.create_proxy());
     let mut app = App {
         wake: event_loop.create_proxy(),
         started: Instant::now(),
         last_frame: Instant::now(),
         input_frame: false,
         gap: Duration::from_millis(15),
+        pace: frame_pace::FramePace::default(),
         again: None,
         finishing_since: None,
         stroke_sound: stroke_sound::StrokeSound::default(),
@@ -416,6 +421,7 @@ fn main() {
         modifiers: winit::keyboard::ModifiersState::empty(),
         maximised_before_full_screen: false,
         window_watch: window_watch::WindowWatch::default(),
+        brush_pointer: brush_pointer::BrushPointer::default(),
         closed: false,
         leave_question: questions::LeaveQuestion::default(),
         left_unsaved: None,
@@ -458,6 +464,8 @@ struct App {
     /// [`frame_gap`]): drawn once it does. And that gap, as the last frame found it.
     input_frame: bool,
     gap: Duration,
+    /// When frames begin where the screen queues them (the last frame and that gap then follow it).
+    pace: frame_pace::FramePace,
     /// Since when a plugin has been finishing a fill.
     finishing_since: Option<Instant>,
     /// The strokes' sound, played while a plugin makes it.
@@ -502,6 +510,8 @@ struct App {
     maximised_before_full_screen: bool,
     /// Whether the window is full screen and counted as hidden, as last seen (for the log).
     window_watch: window_watch::WindowWatch,
+    /// The system's pointer showing the brush cursor while it hovers the canvas.
+    brush_pointer: brush_pointer::BrushPointer,
     /// The window was closed (the artwork open kept): the app's end needs nothing more.
     closed: bool,
     /// Whether to leave the artwork open without saving it, asked once it couldn't be saved; what
@@ -787,7 +797,10 @@ impl ApplicationHandler for App {
                     self.ui.place_canvas(session, interface);
                 }
             }
-            WindowEvent::RedrawRequested => self.frame(),
+            WindowEvent::RedrawRequested => {
+                self.frame();
+                self.show_pointer(event_loop);
+            }
             WindowEvent::DroppedFile(path) => {
                 self.dropped.push(path);
                 screen.window.request_redraw();
@@ -828,10 +841,16 @@ impl ApplicationHandler for App {
         }
     }
 
-    /// A pen read by the app itself moved: its touches and hovering, as winit's would come.
+    /// A pen read by the app itself moved: its touches and hovering, as winit's would come. Or a
+    /// plugin changed what the window shows: it is drawn again.
     fn user_event(&mut self, event_loop: &ActiveEventLoop, (): ()) {
         // (the start's watch asks too)
         startup::answered();
+        if plugin_platform::take_woken()
+            && let Some(screen) = &self.screen
+        {
+            screen.window.request_redraw();
+        }
         let Some(window) = self.screen.as_ref().map(|s| (s.window.id(), s.window.scale_factor())) else { return };
         for event in pen::take_events(window.1) {
             self.window_event(event_loop, window.0, event);
@@ -932,7 +951,9 @@ impl ApplicationHandler for App {
         let Some(session) = self.session.as_ref() else {
             // the gallery: only the interface's own wants, and input's once a refresh
             let input = self.input_frame.then(|| self.last_frame + self.gap);
-            match [self.again, input].into_iter().flatten().min() {
+            // (where the screen queues frames, none begins before it is due)
+            let paced = |due: Instant| if screen.queues_frames() { due.max(self.last_frame + self.gap) } else { due };
+            match [self.again, input].into_iter().flatten().min().map(paced) {
                 Some(due) if Instant::now() >= due => screen.window.request_redraw(),
                 Some(due) => {
                     event_loop.set_control_flow(ControlFlow::WaitUntil(due));
@@ -947,13 +968,16 @@ impl ApplicationHandler for App {
         if let Some(at) = title_at {
             deadline = Some(deadline.map_or(at, |d| d.min(at)));
         }
-        // the touches' waits (a hold, a repeat) run out
-        if self.input.tick(session) || !self.input.commands.is_empty() {
+        // the touches' waits (a hold, a repeat) run out: drawn at once, but where the screen queues
+        // frames once the next is due, as the rest
+        let asked = self.input.tick(session) || !self.input.commands.is_empty();
+        if asked && !screen.queues_frames() {
             screen.window.request_redraw();
         } else if let Some(due) = {
             // what moves by itself (the selection's bands, a fade), and input that came meanwhile,
             // draws once a refresh, not as fast as frames can be made
-            let wanted = ((session.wants_frame() || self.input_frame) && !screen.minimised()).then(Instant::now);
+            let wanted =
+                ((asked || session.wants_frame() || self.input_frame) && !screen.minimised()).then(Instant::now);
             match (self.again, wanted) {
                 (Some(again), Some(wanted)) => Some(again.min(wanted)),
                 (again, wanted) => again.or(wanted),
@@ -1033,6 +1057,43 @@ impl App {
         pad.wants_frame()
     }
 
+    /// Where the screen queues the frames handed to it (see [`frame_pace`]), a frame begins no
+    /// sooner than the screen can show it, and with the screen's picture: asked for here, ahead of
+    /// the frame's input. False if the frame is not to go on now: it comes again once it is due
+    /// (see `about_to_wait`), or at the loop's next turn if its picture was waited for, with the
+    /// input that came meanwhile.
+    fn frame_paced(&mut self) -> bool {
+        let Some(screen) = self.screen.as_mut().filter(|s| s.queues_frames()) else { return true };
+        if screen.holds_picture() {
+            return true;
+        }
+        let now = Instant::now();
+        if self.pace.due().is_some_and(|due| now < due) {
+            self.input_frame = true;
+            return false;
+        }
+        let period = screen_period(&screen.window);
+        self.pace.begins(now, period);
+        self.last_frame = now;
+        self.gap = self.pace.due().map_or(self.gap, |due| due.saturating_duration_since(now));
+        if !screen.ask_picture() {
+            return true;
+        }
+        let seen = self.pace.seen();
+        let waited = self.pace.got(Instant::now());
+        if let Some(shows) = self.pace.seen().filter(|_| self.pace.seen() != seen) {
+            log::info!(
+                "the screen shows a frame every {:.2} ms, not the {:.2} ms the system says: frames follow it",
+                shows.as_secs_f64() * 1000.0,
+                period.as_secs_f64() * 1000.0
+            );
+        }
+        if waited {
+            screen.window.request_redraw();
+        }
+        !waited
+    }
+
     /// Runs the interface, draws the canvas and the interface over it, and does what was asked.
     fn frame(&mut self) {
         if self.screen.is_none() {
@@ -1043,6 +1104,9 @@ impl App {
         // window answers meanwhile)
         if self.screen.as_ref().is_some_and(Screen::gl_busy) {
             self.again = Some(Instant::now() + Duration::from_millis(100));
+            return;
+        }
+        if !self.frame_paced() {
             return;
         }
         self.take_dropped();
@@ -1056,9 +1120,13 @@ impl App {
             self.gallery_frame();
             return;
         };
-        self.last_frame = Instant::now();
         self.input_frame = false;
-        self.gap = frame_gap(&screen.window);
+        if screen.queues_frames() {
+            self.pace.draws(Instant::now());
+        } else {
+            self.last_frame = Instant::now();
+            self.gap = frame_gap(&screen.window);
+        }
         // the canvas made: drawn from now on; a slow one says it is opening
         if self.opening.as_ref().is_some_and(|(_, made)| made.is_finished())
             && let Some((_, made)) = self.opening.take()
@@ -1116,6 +1184,9 @@ impl App {
         frame_parts::part("the drawing pad", pad);
         let Some(screen) = self.screen.as_mut() else { return };
         self.again = screen.draw(Some(&session), self.started, output).map(|after| Instant::now() + after);
+        if screen.queues_frames() {
+            handed_over(&mut self.pace, self.last_frame, &mut self.gap);
+        }
         if pad_soon {
             self.again = Some(Instant::now());
         }
@@ -1144,6 +1215,14 @@ impl App {
         if let Some((then, leave)) = leave_answer {
             self.leave_answered(then, leave, &session);
         }
+    }
+
+    /// The system's pointer as the frame just drawn left it: the hovering brush cursor's picture,
+    /// or the interface's own.
+    fn show_pointer(&mut self, event_loop: &ActiveEventLoop) {
+        let Some(screen) = &self.screen else { return };
+        let look = self.session.as_ref().and_then(|_| self.ui.hover_pointer());
+        self.brush_pointer.show(event_loop, &screen.window, screen.cursor_icon, look);
     }
 
     /// The leave question answered, asked to do `then`: leaving the artwork without saving it
@@ -1200,9 +1279,13 @@ impl App {
     /// The gallery over the whole window, and what a tap in it asked for.
     fn gallery_frame(&mut self) {
         let Some(screen) = self.screen.as_mut() else { return };
-        self.last_frame = Instant::now();
         self.input_frame = false;
-        self.gap = frame_gap(&screen.window);
+        if screen.queues_frames() {
+            self.pace.draws(Instant::now());
+        } else {
+            self.last_frame = Instant::now();
+            self.gap = frame_gap(&screen.window);
+        }
         screen.size_interface(self.ui.plugins(), None);
         self.stroke_sound.follow(None, false);
         let raw = screen.take_input();
@@ -1266,6 +1349,9 @@ impl App {
             }
         });
         self.again = screen.draw(None, self.started, output).map(|after| Instant::now() + after);
+        if screen.queues_frames() {
+            handed_over(&mut self.pace, self.last_frame, &mut self.gap);
+        }
         // looked at again soon while an artwork is read, and once the pipelines have taken long
         // enough to say so (once made, the window is asked to draw again)
         let soon = match waited {
@@ -1740,6 +1826,12 @@ impl App {
     /// windows go, and the app says so and starts again.
     fn gpu_lost(&mut self, event_loop: &ActiveEventLoop) {
         if let Some(session) = self.session.take() {
+            // what the GPU was last given: a driver that stopped it for running too long is told
+            // from one that failed otherwise by the work it had
+            let note = session.last_frame_note();
+            if !note.is_empty() {
+                log::warn!("the graphics device was lost after the last frame drawn{note}");
+            }
             session.stop_autosave();
         }
         // nothing they show can be drawn (and with the screen gone this happens once)
@@ -1962,12 +2054,27 @@ impl App {
     }
 }
 
-/// The least time between two frames: a tenth under the time between the screen's refreshes (a
-/// 60 Hz screen's when it can't be told), so a frame is ready for each as they drift, as the
-/// tablet's are.
-fn frame_gap(window: &Window) -> Duration {
+/// The time between the screen's refreshes, as the system says (a 60 Hz screen's when it can't be
+/// told).
+fn screen_period(window: &Window) -> Duration {
     let millihertz = window.current_monitor().and_then(|m| m.refresh_rate_millihertz()).filter(|&m| m > 0);
-    Duration::from_secs_f64(0.9 * 1000.0 / f64::from(millihertz.unwrap_or(60_000)))
+    Duration::from_secs_f64(1000.0 / f64::from(millihertz.unwrap_or(60_000)))
+}
+
+/// The least time between two frames where the screen shows the newest frame at each refresh: a
+/// tenth under the time between its refreshes, so a frame is ready for each as they drift, as the
+/// tablet's are. (Where it queues frames, [`frame_pace`] says when they begin.)
+fn frame_gap(window: &Window) -> Duration {
+    screen_period(window).mul_f64(0.9)
+}
+
+/// A frame was handed to a screen that queues them: when the next may begin, as the time from
+/// the last frame's beginning (see [`frame_pace`]).
+fn handed_over(pace: &mut frame_pace::FramePace, last_frame: Instant, gap: &mut Duration) {
+    pace.handed(Instant::now());
+    if let Some(due) = pace.due() {
+        *gap = due.saturating_duration_since(last_frame);
+    }
 }
 
 /// Asks for a frame as input wants one: at once when the last was `gap` ago or more, else once it

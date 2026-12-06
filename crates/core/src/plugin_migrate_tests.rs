@@ -95,7 +95,8 @@ pub(crate) fn every_switch_on(plugins: &Plugins, id: &str) {
 /// packing it again for version 2 changes: a newer version, and neither the flag nor permissions,
 /// which version 2 has none of); all it answers and every other field of its card, its settings and
 /// their values included, are compared as they are.
-pub(crate) const MOVED: &[(&str, &str)] = &[("radial-segments", "1.2.0"), ("view-tools", "1.2.0")];
+pub(crate) const MOVED: &[(&str, &str)] =
+    &[("krita-brushes", "1.2.0"), ("radial-segments", "1.2.0"), ("storage-folder", "1.0.0"), ("view-tools", "1.2.0")];
 
 /// The version 1 file of the plugin of the app's in folder `name` that moved, as it was.
 pub(crate) fn moved_file(name: &str, version: &str) -> Vec<u8> {
@@ -476,6 +477,25 @@ fn each_plugin_the_app_comes_with_answers_as_it_did_before_version_2() {
     }
 }
 
+/// The same goldens, every plugin's module run on the interpreter (as on the iPad) where the
+/// compiler runs them here: run again in a process of its own, told to.
+#[test]
+fn each_plugin_the_app_comes_with_answers_the_same_on_the_interpreter() {
+    let asked = std::env::var("CRAFT_PLUGIN_ENGINE").unwrap_or_default();
+    if !craft_plugin_host::runtime::compiler_built_in() || asked == "interpreter" {
+        return;
+    }
+    let me = std::env::current_exe().unwrap();
+    let ran = std::process::Command::new(me)
+        .args(["--exact", "plugin_migrate_tests::each_plugin_the_app_comes_with_answers_as_it_did_before_version_2"])
+        .args(["--test-threads", "1"])
+        .env("CRAFT_PLUGIN_ENGINE", "interpreter")
+        .output()
+        .unwrap();
+    let said = String::from_utf8_lossy(&ran.stdout);
+    assert!(ran.status.success() && said.contains("1 passed"), "on the interpreter: {said}");
+}
+
 // ---- on the GPU
 
 /// Whether there is a step to undo.
@@ -502,8 +522,11 @@ fn each_plugin_the_app_comes_with_answers_the_same_imported_by_hand_as_any_file(
                 settled(&plugins);
             }
         }
-        let (sum, _) = digest(&plugins);
+        let (sum, text) = digest(&plugins);
         if kept.get(&name) != Some(&sum) {
+            if let Some(out) = goldens_out() {
+                std::fs::write(out.join(format!("{}-by-hand.txt", name.replace('/', "-"))), &text).unwrap();
+            }
             differ.push(name.clone());
         }
         drop(plugins);

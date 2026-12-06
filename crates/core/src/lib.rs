@@ -57,8 +57,10 @@ mod colour_press;
 mod commands;
 mod crop;
 mod crop_edit;
+mod cursor_edge;
 mod cursor_turn;
 mod device;
+mod documents;
 mod drawn_previews;
 mod export_run;
 #[cfg(test)]
@@ -67,6 +69,7 @@ mod filter_layers;
 mod floating;
 mod folders;
 mod frame;
+mod frame_costs;
 mod frame_loop;
 mod gallery;
 #[cfg(test)]
@@ -189,6 +192,7 @@ mod stock_brushes;
 mod stock_images;
 mod stock_library;
 mod storage;
+mod stroke_lag;
 mod stroke_sound;
 mod studio;
 mod surround;
@@ -215,6 +219,7 @@ mod view_look;
 mod watch_notes;
 #[cfg(target_os = "android")]
 mod window;
+mod worst;
 // the iPad app's window is its layer: taken and drawn into as Android's is
 #[cfg(target_os = "ios")]
 use layer as window;
@@ -286,6 +291,7 @@ pub use colour_models::{
 pub use colour_press::{ColourPress, PressTurn};
 pub use commands::{AppCommand, CommandInfo};
 pub use crop_edit::{CropReadout, CropShown};
+pub use cursor_edge::outline_edges;
 pub use cursor_turn::{CursorHover, CursorPen};
 pub use device::keep_device;
 pub use filter_layers::PluginLayerFilter;
@@ -323,7 +329,7 @@ pub use layout::{
 };
 pub use liquify::liquify_reach;
 pub use list_slider::{ListSliderTouch, list_slider_touch};
-pub use log_notes::{log_action_trail, log_memory_warning};
+pub use log_notes::{log_action_trail, log_app_in_background, log_crash_trail, log_memory_warning};
 pub use modes::{ModeButton, ModeSwitch, Modes, mode_switch, mode_switch_deselects};
 pub use named_layouts::{NamedLayouts, named_layouts_key};
 pub use open_marks::{
@@ -985,6 +991,9 @@ pub(crate) struct State {
     /// The layers' stores as their files were opened, put on the canvas as it is made (see
     /// `layer_store.rs`).
     pub(crate) pending_stores: Vec<(procraft_engine::document::LayerId, Vec<u8>)>,
+    /// The layers' thumbnails kept with the artwork as it opened, for the Layers panel until the
+    /// canvas is made (see `CanvasSession::layer_thumbnail`).
+    pub(crate) opened_thumbnails: std::collections::HashMap<procraft_engine::document::LayerId, std::path::PathBuf>,
     /// The canvas couldn't be made from these pixels (a failure elsewhere doesn't stop the next try).
     pub(crate) canvas_failed: bool,
     /// The canvas holding the artwork's pixels went with a lost GPU device (see `lost.rs`): none is
@@ -1064,6 +1073,11 @@ pub(crate) struct State {
     /// Crop and Resize as it is edited.
     crop_edit: crop_edit::CropEdit,
     last_filter: Option<procraft_gpu::Filter>,
+    /// A touch drags the open adjustment (its amount, or perspective blur's puck): a motion or
+    /// perspective blur is drawn smaller meanwhile (see `adjust::dragged_divisor`).
+    adjust_dragged: bool,
+    /// The adjustment shows drawn smaller: drawn whole once the drag ends.
+    filter_smaller: bool,
     /// The liquify brush as it goes.
     liquify: liquify::LiquifyRun,
     /// Liquify's undo steps while it is open, and the last closed, set aside to come back; and
@@ -1876,6 +1890,8 @@ impl State {
         }
         let predicted = std::mem::take(&mut self.ahead_of);
         let (Some(builder), Some(canvas)) = (self.stroke.as_mut(), self.canvas.as_mut()) else { return };
+        #[cfg(test)]
+        REACHES_HERE.with(|n| n.set(n.get() + 1));
         let guide = self.doc.stroke_guide();
         if canvas.shows_tip() && builder.shows_tip() {
             // a stroke shown with its tip ends it where the input is predicted to go
@@ -2016,11 +2032,34 @@ pub(crate) struct Shared {
     /// Changes told to the autosave, which waits for one (shared with its thread, which mustn't
     /// keep the rest alive).
     pub(crate) nudge: Arc<activity::Nudge>,
-    /// Pen input that came while something held the canvas (a frame laying a stroke's paint), and
-    /// whether there is any: taken by the next frame or the next input, never waited for (see
+    /// Pen input that came while something held the canvas (a frame laying a stroke's paint), or
+    /// while the frames take it (see [`Shared::pen_waits_for_frames`]), and whether there is any:
+    /// taken by the next frame or the next input, never waited for (see
     /// [`CanvasSession::stroke_add`]).
     queued: parking_lot::Mutex<QueuedInput>,
     input_queued: std::sync::atomic::AtomicBool,
+    /// The lag of the stroke being drawn, told in its line of the log as it ends (see
+    /// `stroke_lag.rs`). Taken after `state` where both are held, never before it.
+    pub(crate) stroke_lag: parking_lot::Mutex<stroke_lag::StrokeLag>,
+    /// A render thread of the session's own draws its frames (the tablets', see
+    /// [`CanvasSession::attach_window`]), and a stroke is open (begun, not yet ended or called
+    /// off): together, the stroke's pen input waits for the frames (see
+    /// [`Shared::pen_waits_for_frames`]).
+    frames_take_pen: std::sync::atomic::AtomicBool,
+    stroke_open: std::sync::atomic::AtomicBool,
+    /// Something waits in the queue to be done in its turn after the stroke's input (what its lift
+    /// set, and its end: see [`Step`]): whatever takes the canvas next does it first (see
+    /// [`Shared::lock`]), a frame in the usual run of things.
+    turn_queued: std::sync::atomic::AtomicBool,
+    /// A stroke's end waits for a frame to take it ([`LIFT_WAITS`]), or one has taken it and the
+    /// app is still to be told ([`LIFT_ENDED`]); else [`LIFT_NONE`] (see
+    /// [`CanvasSession::stroke_lift`]).
+    lift: std::sync::atomic::AtomicU8,
+    /// Plugins are still to be told that the stroke whose end a frame took was kept.
+    kept_to_tell: std::sync::atomic::AtomicBool,
+    /// The stroke begun last dabs on while its pen holds still (an airbrush's: see
+    /// [`State::airbrush`]): the touches look at the canvas for its next dab only then.
+    airbrush_on: std::sync::atomic::AtomicBool,
     /// The memory kept only to make later work quicker is to be let go by the next frame: asked for
     /// while something held the canvas (see [`CanvasSession::trim_memory`]).
     pub(crate) trim_wanted: std::sync::atomic::AtomicBool,
@@ -2079,13 +2118,70 @@ pub(crate) struct Seen {
     pub(crate) recent_brushes: Option<Vec<brushes::RecentBrush>>,
 }
 
+#[cfg(test)]
+std::thread_local! {
+    /// How many times this thread has worked out what runs ahead of an open stroke (see
+    /// [`State::draw_ahead`]): for the tests' count of them a frame.
+    pub(crate) static REACHES_HERE: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+    /// The pen samples this thread has taken into strokes (see [`Shared::add_samples`]): for the
+    /// tests' look at what the app's thread does.
+    pub(crate) static SAMPLES_TAKEN_HERE: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
 /// Pen input waiting for the canvas (see [`Shared::queued`]): the stroke's samples in order (those
-/// of several events together, taken as one), and the newest prediction (older ones dropped).
+/// of several events together, taken as one), the newest prediction (older ones dropped), where
+/// the newest move put the brush for a clone source following it (window pixels), and what comes
+/// after all of those, each in its turn (the stroke's lift).
 #[derive(Default)]
 struct QueuedInput {
     samples: Vec<PenSample>,
     predicted: Option<Vec<PenSample>>,
+    clone_at: Option<(f32, f32)>,
+    steps: Vec<Step>,
 }
+
+impl QueuedInput {
+    /// Whether the stroke's end waits here.
+    fn ends(&self) -> bool {
+        self.steps.iter().any(|step| matches!(step, Step::End(_)))
+    }
+}
+
+/// What waits its turn after the pen input waiting for the canvas (see [`QueuedInput`]): samples
+/// that came after something set, something set between a stroke's input and its end or after it
+/// (the tool and the drawing assist the stroke borrowed, given back as it lifts), and the stroke's
+/// end with the lift's samples.
+enum Step {
+    Samples(Vec<PenSample>),
+    Set(Set),
+    End(Vec<PenSample>),
+}
+
+/// Something of the canvas's set in its turn among a stroke's input (see [`Shared::set_in_turn`]).
+#[derive(Clone, Copy)]
+pub(crate) enum Set {
+    /// The tool a stroke borrows or gives back (not counted as one chosen).
+    Tool(ToolKind),
+    /// Strokes follow the drawing guide whether or not assist is on (see
+    /// [`CanvasSession::set_stroke_assist`]).
+    Assist(bool),
+}
+
+impl Set {
+    fn apply(self, st: &mut State) {
+        match self {
+            Set::Tool(tool) => st.tool = tool,
+            Set::Assist(on) => st.force_assist = on,
+        }
+    }
+}
+
+/// No stroke's end waits for a frame, nor is one taken still to be told (see [`Shared::lift`]).
+const LIFT_NONE: u8 = 0;
+/// A stroke's end waits for a frame to take it.
+const LIFT_WAITS: u8 = 1;
+/// A frame took the stroke's end: the app is to be told ([`TouchCommand::StrokeEnded`]).
+const LIFT_ENDED: u8 = 2;
 
 impl Shared {
     #[track_caller]
@@ -2101,6 +2197,17 @@ impl Shared {
             }
         };
         self.holder.took(at);
+        self.turns_done(guard)
+    }
+
+    /// `guard`, with what waited its turn after the stroke's input done (the stroke's end, left to
+    /// the frames as its pen lifted: see [`CanvasSession::stroke_lift`]): nothing that takes the
+    /// canvas finds a stroke still open whose pen has lifted, however soon after the lift it comes.
+    /// (Not for [`Shared::try_lock`]'s looks at the canvas, which only read what shows.)
+    fn turns_done<'a>(&self, mut guard: parking_lot::MutexGuard<'a, State>) -> parking_lot::MutexGuard<'a, State> {
+        if self.turn_queued.load(std::sync::atomic::Ordering::Acquire) {
+            self.take_queued_input(&mut guard);
+        }
         guard
     }
 
@@ -2112,7 +2219,7 @@ impl Shared {
     ) -> Option<parking_lot::MutexGuard<'_, State>> {
         let guard = self.state.try_lock_for(wait)?;
         self.holder.took(at);
-        Some(guard)
+        Some(self.turns_done(guard))
     }
 
     /// Who holds the lock and for how long, for the log.
@@ -2132,8 +2239,9 @@ impl Shared {
     /// Whether the canvas is free, or comes free within `wait`: not waited for at all if whatever
     /// holds it took it that long ago already (a long hold, which the app's thread mustn't wait
     /// out: see `touch/mail.rs`). Taken and let go at once.
+    #[track_caller]
     pub(crate) fn free_soon(&self, wait: std::time::Duration) -> bool {
-        !self.state.is_locked() || self.lock_soon(wait).is_some()
+        !self.state.is_locked() || self.soon(wait, std::panic::Location::caller()).is_some()
     }
 
     /// Whether something holds the lock now: for tests.
@@ -2145,7 +2253,15 @@ impl Shared {
     /// The lock, if it is free or comes free within `wait` (see [`Shared::free_soon`]).
     #[track_caller]
     pub(crate) fn lock_soon(&self, wait: std::time::Duration) -> Option<parking_lot::MutexGuard<'_, State>> {
-        let at = std::panic::Location::caller();
+        self.soon(wait, std::panic::Location::caller()).map(|guard| self.turns_done(guard))
+    }
+
+    /// [`Shared::lock_soon`] as at `at`, the canvas as it is (what waits its turn left waiting).
+    fn soon(
+        &self,
+        wait: std::time::Duration,
+        at: &'static std::panic::Location<'static>,
+    ) -> Option<parking_lot::MutexGuard<'_, State>> {
         let guard = match self.state.try_lock() {
             Some(guard) => guard,
             None => {
@@ -2215,20 +2331,116 @@ impl Shared {
         self.glass_new.load(std::sync::atomic::Ordering::Acquire)
     }
 
-    /// Pen input for later (the canvas held): samples after those waiting, or (`predicted`) where the
-    /// input is predicted to go, in place of any prediction waiting. A frame is asked for, to take it.
+    /// Pen input for later (the canvas held, or the frames taking it): samples after those waiting,
+    /// or (`predicted`) where the input is predicted to go, in place of any prediction waiting. A
+    /// frame is asked for, to take it.
     fn queue_input(&self, samples: Vec<PenSample>, predicted: bool) {
+        self.queue(samples, predicted, None);
+    }
+
+    /// [`Shared::queue_input`], with (`clone_at`) where the move put the brush for a clone source
+    /// following it.
+    fn queue(&self, samples: Vec<PenSample>, predicted: bool, clone_at: Option<(f32, f32)>) {
         let mut queued = self.queued.lock();
         if predicted {
             queued.predicted = Some(samples);
         } else {
-            queued.samples.extend(samples);
+            if queued.steps.is_empty() {
+                queued.samples.extend(samples);
+            } else {
+                // (after something set in its turn: these keep theirs)
+                queued.steps.push(Step::Samples(samples));
+            }
             // (a prediction made before these samples no longer runs ahead of them)
             queued.predicted = None;
+        }
+        if clone_at.is_some() {
+            queued.clone_at = clone_at;
         }
         self.input_queued.store(true, std::sync::atomic::Ordering::Release);
         drop(queued);
         self.wake.notify_all();
+    }
+
+    /// The open stroke's end with the lift's `samples`, left for the next frame to take after the
+    /// input waiting (see [`CanvasSession::stroke_lift`]).
+    fn queue_end(&self, samples: Vec<PenSample>) {
+        use std::sync::atomic::Ordering;
+        let mut queued = self.queued.lock();
+        queued.steps.push(Step::End(samples));
+        // (nothing runs ahead of a stroke that has ended)
+        queued.predicted = None;
+        self.stroke_open.store(false, Ordering::Release);
+        self.lift.store(LIFT_WAITS, Ordering::Release);
+        self.turn_queued.store(true, Ordering::Release);
+        self.input_queued.store(true, Ordering::Release);
+        drop(queued);
+        self.wake.notify_all();
+    }
+
+    /// Sets `set` in its turn: after the open stroke's input waiting for the frames, or after its
+    /// end waiting for one (the tool and the drawing assist a stroke borrowed are given back as it
+    /// lifts, the app's thread never taking the canvas for them); at once otherwise.
+    pub(crate) fn set_in_turn(&self, set: Set) {
+        use std::sync::atomic::Ordering;
+        if self.pen_waits_for_frames() || self.turn_queued.load(Ordering::Acquire) {
+            let mut queued = self.queued.lock();
+            // (looked at again with the queue held: a frame may have taken the end just now)
+            if self.pen_waits_for_frames() || queued.ends() {
+                queued.steps.push(Step::Set(set));
+                self.turn_queued.store(true, Ordering::Release);
+                self.input_queued.store(true, Ordering::Release);
+                drop(queued);
+                self.wake.notify_all();
+                return;
+            }
+        }
+        set.apply(&mut self.lock());
+    }
+
+    /// Whether the stroke begun last is an airbrush's (see [`Shared::airbrush_on`]).
+    pub(crate) fn airbrush_on(&self) -> bool {
+        self.airbrush_on.load(std::sync::atomic::Ordering::Acquire)
+    }
+
+    /// Whether a stroke's end still waits for a frame to take it (see
+    /// [`CanvasSession::stroke_lift`]).
+    pub(crate) fn lift_waits(&self) -> bool {
+        self.lift.load(std::sync::atomic::Ordering::Acquire) == LIFT_WAITS
+    }
+
+    /// Whether a stroke's end left to the frames is still to be told to the app: waiting for a
+    /// frame, or taken by one since.
+    pub(crate) fn lift_untold(&self) -> bool {
+        self.lift.load(std::sync::atomic::Ordering::Acquire) != LIFT_NONE
+    }
+
+    /// The stroke's end a frame took, to be told to the app now (once): whether there is one, and
+    /// whether plugins are to be told the stroke was kept.
+    pub(crate) fn take_lift_ended(&self) -> Option<bool> {
+        use std::sync::atomic::Ordering;
+        self.lift
+            .compare_exchange(LIFT_ENDED, LIFT_NONE, Ordering::AcqRel, Ordering::Acquire)
+            .ok()
+            .map(|_| self.kept_to_tell.swap(false, Ordering::AcqRel))
+    }
+
+    /// Whether the open stroke's pen input waits for the next frame to take it, whether or not
+    /// anything holds the canvas: while a render thread of the session's own draws its frames (the
+    /// tablets'). Each pen event then costs the app's thread only putting its samples by, and each
+    /// frame takes all that came since the last before it draws, the stretch on to the pen worked
+    /// out once, after the last of them. Taken on the app's thread as they came, every event's
+    /// stamps were made there under the canvas, after waiting out the frame holding it: a pen
+    /// sending 470 events a second fell behind, its line trailing it and catching up in chunks.
+    pub(crate) fn pen_waits_for_frames(&self) -> bool {
+        use std::sync::atomic::Ordering;
+        self.frames_take_pen.load(Ordering::Acquire) && self.stroke_open.load(Ordering::Acquire)
+    }
+
+    /// Whether frames drawn by a render thread of the session's own take the open stroke's pen
+    /// input from now on (see [`Shared::pen_waits_for_frames`]).
+    pub(crate) fn set_frames_take_pen(&self, on: bool) {
+        self.frames_take_pen.store(on, std::sync::atomic::Ordering::Release);
     }
 
     /// Whether pen input is waiting for the canvas.
@@ -2241,24 +2453,58 @@ impl Shared {
         if !self.input_waiting() {
             return;
         }
-        let QueuedInput { samples, predicted } = {
+        use std::sync::atomic::Ordering;
+        let QueuedInput { samples, predicted, clone_at, steps } = {
             let mut queued = self.queued.lock();
-            self.input_queued.store(false, std::sync::atomic::Ordering::Release);
+            self.input_queued.store(false, Ordering::Release);
+            self.turn_queued.store(false, Ordering::Release);
             std::mem::take(&mut *queued)
         };
-        if !samples.is_empty() {
-            self.add_samples(st, samples);
+        let waiting = samples.len()
+            + steps.iter().map(|step| if let Step::Samples(s) = step { s.len() } else { 0 }).sum::<usize>();
+        if waiting > 0 {
+            self.stroke_lag.lock().queued(waiting);
         }
-        if let Some(predicted) = predicted {
+        if let Some(at) = clone_at {
+            st.clone_stroke_held(at, false);
+        }
+        // (all of them taken together: what runs ahead of the stroke is worked out once, after
+        // the last of them and the prediction, by the frame)
+        if !samples.is_empty() {
+            self.add_samples(st, samples, true);
+        }
+        // (nothing runs ahead of a stroke about to end)
+        let ends = steps.iter().any(|step| matches!(step, Step::End(_)));
+        if let Some(predicted) = predicted.filter(|_| !ends) {
             self.predict_samples(st, predicted);
+        }
+        // then what waited its turn after them: the stroke's lift
+        for step in steps {
+            match step {
+                Step::Samples(samples) => self.add_samples(st, samples, true),
+                Step::Set(set) => set.apply(st),
+                Step::End(samples) => {
+                    let told = self.end_stroke_held(st, samples);
+                    // the app is told with its next tick, and plugins that the stroke was kept
+                    if told {
+                        self.kept_to_tell.store(true, Ordering::Release);
+                    }
+                    self.lift.store(LIFT_ENDED, Ordering::Release);
+                    log_notes::tell_pace(false);
+                }
+            }
         }
     }
 
     /// Drops the pen input waiting for the canvas (the stroke it was for has gone).
     fn drop_queued_input(&self) {
         if self.input_waiting() {
+            use std::sync::atomic::Ordering;
             *self.queued.lock() = QueuedInput::default();
-            self.input_queued.store(false, std::sync::atomic::Ordering::Release);
+            self.input_queued.store(false, Ordering::Release);
+            self.turn_queued.store(false, Ordering::Release);
+            // (an end that waited among it is no longer waited for)
+            let _ = self.lift.compare_exchange(LIFT_WAITS, LIFT_ENDED, Ordering::AcqRel, Ordering::Acquire);
         }
     }
 
@@ -2379,6 +2625,7 @@ impl Shared {
         loop {
             let guard = self.state.try_lock().unwrap_or_else(|| self.wait_for(at));
             self.holder.took(at);
+            let guard = self.turns_done(guard);
             // (on the thread that draws the frames, as the desktop's reads are, none come
             // meanwhile: it lays what is left itself, as ever)
             if guard.frame_thread == Some(here) {
@@ -2798,6 +3045,7 @@ impl CanvasSession {
             lay_to: None,
             layer_data_unread: std::collections::HashSet::new(),
             pending_stores: Vec::new(),
+            opened_thumbnails: std::collections::HashMap::new(),
             pour: None,
             reveal: None,
             reduce_motion: false,
@@ -2925,6 +3173,8 @@ impl CanvasSession {
             filter_layers: filter_layers::FilterLayers::default(),
             crop_edit: crop_edit::CropEdit::default(),
             last_filter: None,
+            adjust_dragged: false,
+            filter_smaller: false,
             liquify: liquify::LiquifyRun::default(),
             liquify_steps: liquify_steps::Steps::default(),
             liquify_kept: None,
@@ -2996,6 +3246,13 @@ impl CanvasSession {
                 nudge: Arc::new(activity::Nudge::default()),
                 queued: parking_lot::Mutex::new(QueuedInput::default()),
                 input_queued: std::sync::atomic::AtomicBool::new(false),
+                stroke_lag: parking_lot::Mutex::new(stroke_lag::StrokeLag::default()),
+                frames_take_pen: std::sync::atomic::AtomicBool::new(false),
+                stroke_open: std::sync::atomic::AtomicBool::new(false),
+                turn_queued: std::sync::atomic::AtomicBool::new(false),
+                lift: std::sync::atomic::AtomicU8::new(LIFT_NONE),
+                kept_to_tell: std::sync::atomic::AtomicBool::new(false),
+                airbrush_on: std::sync::atomic::AtomicBool::new(false),
                 trim_wanted: std::sync::atomic::AtomicBool::new(false),
                 touch_mail: parking_lot::Mutex::new(touch::mail::Mail::default()),
                 touch_mail_on: std::sync::atomic::AtomicBool::new(cfg!(all(
@@ -3031,15 +3288,23 @@ impl CanvasSession {
         {
             let native =
                 window::take(window).ok_or_else(|| MobileError::Window { reason: format!("no window {window}") })?;
-            {
+            let told = {
                 let mut st = self.shared.lock();
                 st.window_size = (width.max(1), height.max(1));
                 st.place_view();
+                // the brush studio's pad given another window, of another size: its canvas as big
+                let told = self.pad_follows_window(&mut st);
                 st.stop = false;
                 st.reconfigure = true;
                 self.shared.frame(&mut st);
+                told
+            };
+            if told {
+                self.tell_plugins(plugin_run::Hook::StrokeKept);
             }
             let shared = Arc::clone(&self.shared);
+            // the open stroke's pen input waits for its frames from now on, until the thread ends
+            self.shared.set_frames_take_pen(true);
             let handle = std::thread::Builder::new()
                 .name("procraft-render".to_owned())
                 .spawn(move || {
@@ -3053,8 +3318,13 @@ impl CanvasSession {
                         log::error!("render thread: {reason}");
                         shared.lock().error = Some(reason);
                     }
+                    // (no frames to take the pen's input: taken as it comes again)
+                    shared.set_frames_take_pen(false);
                 })
-                .map_err(|e| MobileError::Window { reason: e.to_string() })?;
+                .map_err(|e| {
+                    self.shared.set_frames_take_pen(false);
+                    MobileError::Window { reason: e.to_string() }
+                })?;
             *self.shared.thread.lock().unwrap_or_else(|e| e.into_inner()) = Some(handle);
             Ok(())
         }
@@ -3073,11 +3343,19 @@ impl CanvasSession {
             st.reconfigure = true;
             self.shared.frame(&mut st);
         }
+        // the brush studio's pad: its canvas as big as the window
+        let told = self.pad_follows_window(&mut st);
+        drop(st);
+        if told {
+            self.tell_plugins(plugin_run::Hook::StrokeKept);
+        }
     }
 
     /// Stops drawing and lets go of the window (call before the platform destroys it). Returns
     /// once the render thread has finished.
     pub fn detach_window(&self) {
+        // (no frames to take the pen's input: taken as it comes again, with whatever waits)
+        self.shared.set_frames_take_pen(false);
         let handle = self.shared.thread.lock().unwrap_or_else(|e| e.into_inner()).take();
         if let Some(handle) = handle {
             {
@@ -3093,24 +3371,34 @@ impl CanvasSession {
     /// A stroke starts: `samples` are its first input.
     pub fn stroke_begin(&self, pointer: PointerKind, samples: Vec<PenSample>) {
         log_notes::ink_arrived();
+        let arrived = std::time::Instant::now();
         self.brush_pictures_ahead(pointer);
         let mut guard = self.shared.lock();
+        let n = samples.len();
         self.stroke_begin_held(&mut guard, pointer, samples);
+        self.shared.watch_lag(&guard, n, arrived);
     }
 
-    /// More input for the stroke (including the samples batched in between). While something holds
-    /// the canvas (a frame laying a stroke's paint, which on a slow GPU takes a while) the samples
-    /// wait in a queue of their own, taken all together by the next frame or the next input: the
-    /// pen is never held up by the GPU's work, nor does each event's work pile up behind it.
+    /// More input for the stroke (including the samples batched in between). While the session's
+    /// own render thread draws the frames (the tablets'), or something holds the canvas (a frame
+    /// laying a stroke's paint, which on a slow GPU takes a while), the samples wait in a queue of
+    /// their own, taken all together by the next frame (or the next input, where no such thread
+    /// draws): the pen is never held up by the GPU's work, nor does each event's work pile up
+    /// behind it (see [`Shared::pen_waits_for_frames`]).
     pub fn stroke_add(&self, samples: Vec<PenSample>) {
         log_notes::ink_arrived();
+        self.shared.stroke_lag.lock().arrived(samples.len(), std::time::Instant::now());
+        if self.shared.pen_waits_for_frames() {
+            self.shared.queue_input(samples, false);
+            return;
+        }
         let Some(mut guard) = self.shared.try_lock() else {
             self.shared.queue_input(samples, false);
             return;
         };
         let st = &mut *guard;
         let samples = self.shared.with_queued(samples);
-        self.shared.add_samples(st, samples);
+        self.shared.add_samples(st, samples, false);
     }
 
     /// Where the input is predicted to go next: drawn ahead of the stroke until the next input,
@@ -3123,6 +3411,14 @@ impl CanvasSession {
             return;
         }
         let samples = self.pen_predicted(samples);
+        if self.shared.pen_waits_for_frames() {
+            self.shared.queue_input(samples, true);
+            return;
+        }
+        // (a stroke's end waiting for its frame: nothing runs ahead of it any more)
+        if self.shared.lift_waits() {
+            return;
+        }
         let Some(mut guard) = self.shared.try_lock() else {
             self.shared.queue_input(samples, true);
             return;
@@ -3134,6 +3430,15 @@ impl CanvasSession {
 }
 
 impl CanvasSession {
+    /// A move of the open stroke's pen while its input waits for the frames (see
+    /// [`Shared::pen_waits_for_frames`]): `samples` put by for the next frame, and where it put
+    /// the brush (`at`, window pixels) for a clone source following it.
+    pub(crate) fn stroke_move_for_frames(&self, at: (f32, f32), samples: Vec<PenSample>) {
+        log_notes::ink_arrived();
+        self.shared.stroke_lag.lock().arrived(samples.len(), std::time::Instant::now());
+        self.shared.queue(samples, false, Some(at));
+    }
+
     /// The pictures of the brush a stroke by `pointer` would draw with that are still to be drawn
     /// (it was chosen just now), drawn before the canvas is held, so that the frames go on
     /// meanwhile (and its big pictures let go of memory read again, as the stroke would under the
@@ -3151,6 +3456,8 @@ impl CanvasSession {
 
     /// A stroke starts, as [`CanvasSession::stroke_begin`] starts it, the canvas held.
     pub(crate) fn stroke_begin_held(&self, st: &mut State, pointer: PointerKind, samples: Vec<PenSample>) {
+        // (its input waits for the frames where they take it, until it ends)
+        self.shared.stroke_open.store(true, std::sync::atomic::Ordering::Release);
         self.shared.forget_painted_turn();
         // (input left waiting by a stroke that has gone is for no stroke now)
         self.shared.drop_queued_input();
@@ -3292,6 +3599,7 @@ impl CanvasSession {
             let every = f64::from(ms) * 0.5;
             (every, *last, last.time_ms + every)
         });
+        self.shared.airbrush_on.store(st.airbrush.is_some(), std::sync::atomic::Ordering::Release);
         let laid = match outside {
             Some(o) => {
                 builder = builder.with_engine(Box::new(o.first));
@@ -3394,15 +3702,61 @@ impl CanvasSession {
     /// The stroke ends, as [`CanvasSession::stroke_end`] ends it, the canvas held: whether plugins
     /// are to be told it was kept (once the canvas is let go).
     pub(crate) fn stroke_end_held(&self, st: &mut State, samples: Vec<PenSample>) -> bool {
-        self.shared.forget_painted_turn();
+        self.shared.end_stroke_held(st, samples)
+    }
+
+    /// The stroke's pen lifted after `samples`, as the touches end it: where the stroke's input
+    /// waits for the frames (see [`Shared::pen_waits_for_frames`]), its end waits for the next too,
+    /// after the input still waiting, and the app's thread neither takes the canvas nor lays the
+    /// stroke's last stretch and taper (it waited out a frame for the canvas, then laid them, as
+    /// the pen's next touch waited behind it). Whether the stroke has ended: where not, the app is
+    /// told ([`TouchCommand::StrokeEnded`]) with the first input or tick after a frame took it,
+    /// asked for by [`CanvasSession::touch_deadline`].
+    pub(crate) fn stroke_lift(&self, samples: Vec<PenSample>) -> bool {
+        if !self.shared.pen_waits_for_frames() {
+            self.stroke_end(samples);
+            return true;
+        }
+        log_notes::ink_arrived();
+        self.shared.stroke_lag.lock().arrived(samples.len(), std::time::Instant::now());
+        self.shared.queue_end(samples);
+        false
+    }
+}
+
+impl Shared {
+    /// [`CanvasSession::stroke_end_held`]; the stroke's line of the log, with its lag (see
+    /// `stroke_lag.rs`).
+    fn end_stroke_held(&self, st: &mut State, samples: Vec<PenSample>) -> bool {
+        let told = self.end_stroke_now(st, samples);
+        if let Some(line) = self.stroke_lag.lock().ended(std::time::Instant::now()) {
+            stroke_lag::tell(line);
+        }
+        told
+    }
+
+    /// Watches the lag of the stroke `st` began with its first `n` samples, which arrived at
+    /// `arrived`: a stroke of a brush's (painting, erasing or smudging) that lays stamps.
+    fn watch_lag(&self, st: &State, n: usize, arrived: std::time::Instant) {
+        let mut lag = self.stroke_lag.lock();
+        if st.stroke.is_some() && matches!(st.tool, ToolKind::Paint | ToolKind::Erase | ToolKind::Smudge) {
+            lag.began(log_notes::BrushNote::of(st, None).to_string(), n, arrived);
+        } else {
+            lag.off();
+        }
+    }
+
+    fn end_stroke_now(&self, st: &mut State, samples: Vec<PenSample>) -> bool {
+        self.forget_painted_turn();
         st.pad_touching = false;
+        self.stroke_open.store(false, std::sync::atomic::Ordering::Release);
         // (the input waiting for the canvas came before)
-        self.shared.take_queued_input(st);
+        self.take_queued_input(st);
         let mut samples = samples;
         st.press(None, &mut samples);
         st.airbrush = None;
         if st.plugin_touch(plugin_artwork::Phase::Up, &samples) {
-            self.shared.frame(st);
+            self.frame(st);
             return false;
         }
         if st.plugin_stepping > 0 {
@@ -3417,7 +3771,7 @@ impl CanvasSession {
         }
         if st.scene_shown() {
             st.scene_stroke_add(&samples, true);
-            self.shared.frame(st);
+            self.frame(st);
             return false;
         }
         st.keep_pad_input(&samples);
@@ -3428,7 +3782,7 @@ impl CanvasSession {
                 st.follow_shape(to);
             }
             st.let_go_shape();
-            self.shared.frame(st);
+            self.frame(st);
             return false;
         }
         // (painted into an open adjustment, it tells no plugin: what one did would end it)
@@ -3444,6 +3798,7 @@ impl CanvasSession {
                 return false;
             };
             let mut second = st.second.take().map(|b| *b);
+            let stamping = std::time::Instant::now();
             lift_samples(canvas, &mut builder, second.as_mut(), &canvas_samples, &st.doc.stroke_guide());
             match st.recording.take() {
                 // on a plugin's layer, handed to the plugin
@@ -3453,6 +3808,7 @@ impl CanvasSession {
                 }
                 None => close_stroke(canvas, builder, second, &st.doc.stroke_guide()),
             }
+            self.stroke_lag.lock().stamped(stamping.elapsed());
         }
         st.redraw_painted_on();
         st.bake_painted_on();
@@ -3460,7 +3816,7 @@ impl CanvasSession {
         // plugins told it was kept, before the next touch is taken: whether any listens is asked
         // now, as taking the canvas again after would wait on the frame laying the stroke
         let told = tells && st.hooks.as_ref().is_some_and(|h| h.listens(plugin_run::Hook::StrokeKept));
-        self.shared.frame(st);
+        self.frame(st);
         told
     }
 }
@@ -3476,12 +3832,21 @@ impl Shared {
         self.input_queued.store(false, std::sync::atomic::Ordering::Release);
         let mut all = std::mem::take(&mut queued.samples);
         queued.predicted = None;
+        drop(queued);
+        if !all.is_empty() {
+            self.stroke_lag.lock().queued(all.len());
+        }
         all.extend(samples);
         all
     }
 
-    /// More input for the stroke, the canvas held (see [`CanvasSession::stroke_add`]).
-    fn add_samples(&self, st: &mut State, samples: Vec<PenSample>) {
+    /// More input for the stroke, the canvas held (see [`CanvasSession::stroke_add`]); with
+    /// `ahead_later`, what runs ahead of the stroke is left to the frame (see [`State::draw_ahead`]),
+    /// as for samples taken together by it, however many events they came in.
+    fn add_samples(&self, st: &mut State, samples: Vec<PenSample>, ahead_later: bool) {
+        #[cfg(test)]
+        SAMPLES_TAKEN_HERE.with(|n| n.set(n.get() + samples.len()));
+        self.stroke_lag.lock().taken(samples.len());
         let mut samples = samples;
         st.press(None, &mut samples);
         if st.plugin_touch(plugin_artwork::Phase::Moved, &samples) {
@@ -3526,8 +3891,12 @@ impl Shared {
         // while the platform predicts input, what runs ahead waits for the frame (its prediction
         // follows these samples): on to the input, until a prediction comes; and a dual brush's
         // tip, or one laid in place, is laid once a frame however many pen events came
-        let later = st.predicting || canvas.shows_dual_tip() || canvas.shows_in_place_tip();
-        if draw_samples(canvas, builder, st.second.as_deref_mut(), &canvas_samples, &st.doc.stroke_guide(), later) {
+        let later = ahead_later || st.predicting || canvas.shows_dual_tip() || canvas.shows_in_place_tip();
+        let stamping = std::time::Instant::now();
+        let drew =
+            draw_samples(canvas, builder, st.second.as_deref_mut(), &canvas_samples, &st.doc.stroke_guide(), later);
+        self.stroke_lag.lock().stamped(stamping.elapsed());
+        if drew {
             st.ahead = later;
             // (a prediction made before these samples no longer runs ahead of them)
             st.ahead_of.clear();
@@ -3567,6 +3936,7 @@ impl CanvasSession {
     /// The stroke ends (the pen or finger lifted) after `samples`.
     pub fn stroke_end(&self, samples: Vec<PenSample>) {
         log_notes::ink_arrived();
+        self.shared.stroke_lag.lock().arrived(samples.len(), std::time::Instant::now());
         let mut guard = self.shared.lock();
         let told = self.stroke_end_held(&mut guard, samples);
         drop(guard);
@@ -3582,6 +3952,7 @@ impl CanvasSession {
         let mut guard = self.shared.lock();
         let st = &mut *guard;
         self.shared.forget_painted_turn();
+        self.shared.stroke_open.store(false, std::sync::atomic::Ordering::Release);
         self.shared.drop_queued_input();
         st.airbrush = None;
         st.pad_touching = false;
@@ -4180,7 +4551,11 @@ impl CanvasSession {
         }
         // cloning, the source goes back to where it was before the stroke
         self.shared.lock().adjust.puck_step(true);
-        self.edit(true);
+        // nothing left to undo: no step is named (the step undone last was, again at every undo,
+        // and the app showed its notice each time)
+        if !self.edit(true) {
+            return None;
+        }
         self.shared.lock().canvas.as_deref().and_then(Canvas::redo_name_ahead)
     }
 
@@ -4250,7 +4625,10 @@ impl CanvasSession {
             return name;
         }
         self.shared.lock().adjust.puck_step(false);
-        self.edit(false);
+        // nothing left to redo: no step is named
+        if !self.edit(false) {
+            return None;
+        }
         self.shared.lock().canvas.as_deref().and_then(Canvas::undo_name_ahead)
     }
 
@@ -4369,8 +4747,11 @@ impl CanvasSession {
     /// Undo (`undo`) or redo, after finishing any open stroke; done at once, so the document is
     /// current when this returns, but for the step of a stroke whose end the frames are still
     /// laying: that waits behind it in the queue, the history read as it will be meanwhile.
-    fn edit(&self, undo: bool) {
+    /// Returns whether the history moved: with nothing left to undo (redo), it doesn't.
+    fn edit(&self, undo: bool) -> bool {
         let f: fn(&mut Canvas) = if undo { Canvas::undo } else { Canvas::redo };
+        // (read on the canvas stepped, before a tile's choice followed moves to another channel's)
+        let ahead = |st: &State| st.canvas.as_deref().map(Canvas::steps_ahead);
         // text being edited is kept first: it is the step undone
         self.text_end(true);
         let mut guard = self.shared.lock();
@@ -4379,23 +4760,27 @@ impl CanvasSession {
         // painting an adjustment on (cloning, or painted nowhere: see `step_painted_on`), undo and
         // redo step through the canvas's steps and it stays open
         if st.adjusting && st.pencil {
+            let before = ahead(st);
             st.restart_painted_on(f);
             st.flush();
+            let moved = ahead(st) != before;
             st.revision += 1;
             self.shared.frame(st);
-            return;
+            return moved;
         }
         st.settle();
         // the step a stroke whose end the frames are still laying (a share at a time): taken back,
         // or brought back, by an undo (redo) queued behind it, shown by the frame that lays it. Its
         // history, as it will be, is what the app reads meanwhile (see `Canvas::can_undo`)
         if st.frames_lay_elsewhere() && st.canvas.as_ref().is_some_and(|c| c.steps_a_queued_stroke(undo)) {
+            let before = ahead(st);
             if let Some(canvas) = st.canvas.as_mut() {
                 f(canvas);
             }
+            let moved = ahead(st) != before;
             st.revision += 1;
             self.shared.frame(st);
-            return;
+            return moved;
         }
         // any other step: the frames lay what they lay a share at a time first, the canvas let go
         // meanwhile (laid at once here, it held the app for seconds)
@@ -4407,9 +4792,12 @@ impl CanvasSession {
         let st = &mut *guard;
         st.flush();
         let before = st.canvas.as_ref().map(|c| (c.undo_step(), c.redo_step()));
+        let counts = ahead(st);
+        let mut moved = false;
         if let Some(canvas) = st.canvas.as_mut() {
             f(canvas);
             st.flush();
+            moved = ahead(st) != counts;
             // a stroke on a model's colour painted its roughness and metalness too; a tile's choice
             // chooses again what was before (or after) it
             if let Some(before) = before {
@@ -4423,6 +4811,7 @@ impl CanvasSession {
             st.revision += 1;
             self.shared.frame(st);
         }
+        moved
     }
 }
 

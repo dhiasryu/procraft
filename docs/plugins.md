@@ -73,8 +73,10 @@ once was: `colour-tools`, `interface-look`, `view-tools`, `brush-extras`, `layer
 `keyboard-shortcuts` rebinds keys from a panel of its own and keeps what it binds, and
 `pop-up-palette` has an action a pen's button runs, which shows a ring of the recent colours and
 brushes where the pen is. `storage-folder` has a [folder](#folders) at the top of its card and three
-features, each naming it on a hook of its own (interface 22): its artworks kept there, the time-lapse
-videos exported put there too, and what changed there brought into the gallery.
+features: its artworks kept there, the time-lapse videos exported put there too, and what changed
+there brought into the gallery. Its version 1 named the folder on a hook for each (interface 22); it
+is version 2 now and does that work itself through the app's generic methods (see
+[`plugins/v2.md`](plugins/v2.md)), going on from what version 1 noted of the folder.
 
 ## What you write
 
@@ -1449,8 +1451,11 @@ when it is gone or the app's permission to it was taken back, is told once, on t
 gallery opens, until it can be again; meanwhile the app goes on as usual. With no plugin on these
 hooks the app asks nothing and writes nothing.
 
-Storage folder, which the app comes with, names its folder on each hook while that feature is on:
-Keep artworks in a folder, Save time-lapse videos there and Bring in changes from the folder.
+Storage folder, which the app comes with, named its folder on each hook while that feature was on
+(Keep artworks in a folder, Save time-lapse videos there and Bring in changes from the folder) until
+it moved to version 2, where it does the same work itself: `document.save`, `export.done` and
+`gallery.open` tell it, and `gallery.list`, `document.export`, `gallery.import` and its folder's
+`files.*` do it. The notes the app kept of its folder are the ones it reads (`files.note`).
 
 ### Limits
 
@@ -1943,7 +1948,7 @@ manifest lists its engines:
 ```
 
 A plugin can list up to four engines. `accepts` names the endings of the files each reads, one to
-eight, each a few lower-case letters or digits. `studio` is optional: the key of one of its actions,
+eight, each one to sixteen lower-case letters or digits. `studio` is optional: the key of one of its actions,
 which needs the `panel` permission. The import screen says the plugin can read brush files and draw
 their brushes its own way.
 
@@ -1995,7 +2000,9 @@ procraft_brush_under(stroke: i32, len: i32) -> i32   // optional: the colours un
     lays dabs by time: until the pen lifts, the app hands it the pen as it last was, at the time
     then, every half of that.
   - field 2, how its dabs build up (u8): 0 each laid over the last, 1 each towards its opacity by its
-    flow, never past it and never back.
+    flow, never past it and never back, 2 none over another (each pixel keeps the strongest dab laid
+    on it), 3 each adding its opacity of what is left, squared (an app that knows only 0 and 1 lays
+    the others as 0).
   - field 3, the blend mode it lays its stroke with (u32, the layers' modes in the order the Layers
     panel lists them from Normal 0, Multiply 1, Darken 2 ...; 29 behind).
   - field 4, 1 if it erases whatever the tool.
@@ -2006,10 +2013,19 @@ procraft_brush_under(stroke: i32, len: i32) -> i32   // optional: the colours un
     the heights weighed as image editors weigh them, each at the dab's strength; 48 on the same,
     softly (the strength taking the texture away, not the paint); 46 its grey the dab's colour's
     lightness (as a lightness tip's), 47 its grey a colour between the colour and the secondary
-    colour, mixed in at the dab's strength.
+    colour, mixed in at the dab's strength; below 32, a blend mode's number, combining as a brush's
+    grain combines with its shape: the coverage mixed towards the texture blended over it by that
+    mode (0 Normal: the texture's grey plus the coverage over what it leaves) as far as the
+    strength, or (27, 28) the coverage raised twelvefold by the strength as a height the texture
+    cuts into, plainly or also thinned over the texture's light. With field 6 (f32, 0..1) it is fixed
+    to the canvas over the whole stroke as its dabs build it, at that strength (the dabs' own
+    strengths aside), rather than read by each dab; field 7 (f32 radians) turns it.
   - field 6, a second stroke along the same path whose coverage combines with the first's, as a
     dual brush's does: its tips (field 1 each), how they build up (field 2) and how it combines
     (field 3, u32, a blend mode's number, or 27 and 28 for heights).
+  - field 13, how the opacity slider sets its strokes' opacity: from the least to the most (two f32,
+    0..1); from 0 to 1 if it doesn't say. A brush whose engine takes the slider into its dabs itself
+    says 1 and 1.
 - `procraft_brush_begin` is handed the brush's id (field 1), the colour and the secondary colour
   (fields 2 and 3, three f32, sRGB 0..1), the size the slider asks for (field 4, canvas pixels) and
   where it starts for the brush (field 10), the opacity slider (field 5), the tool (field 6, u8: 0
@@ -2331,7 +2347,7 @@ sense. Whatever it was handed goes on as it came. A brush engine's import is the
 
 ## Building it
 
-1. Get a copy of this repository: `git clone https://github.com/artcraft-android/procraft`, or
+1. Get a copy of this repository: `git clone https://github.com/bearcraft-studios/procraft`, or
    Code > Download ZIP on its GitHub page. It stays on your computer; nothing you do in it comes
    back here.
 2. For code, install Rust (from rustup.rs). Python 3 runs the packer.

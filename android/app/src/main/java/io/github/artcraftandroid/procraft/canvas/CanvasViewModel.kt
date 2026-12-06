@@ -26,6 +26,7 @@ import io.github.artcraftandroid.procraft.ui.GradientPreset
 import io.github.artcraftandroid.procraft.core.BrushInfo
 import io.github.artcraftandroid.procraft.core.BrushSetInfo
 import io.github.artcraftandroid.procraft.core.RecentBrush
+import io.github.artcraftandroid.procraft.core.outlineEdges
 import io.github.artcraftandroid.procraft.core.CanvasSession
 import io.github.artcraftandroid.procraft.core.ColourModel
 import io.github.artcraftandroid.procraft.core.ColourPlace
@@ -446,6 +447,10 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     var cursorShape by mutableStateOf<List<List<Float>>>(emptyList())
         private set
 
+    /** Per point of [cursorShape], which way (and how far per unit) its light edge lies outside it. */
+    var cursorEdges by mutableStateOf<List<List<Float>>>(emptyList())
+        private set
+
     /**
      * How far the cursor's shape is turned on the screen past its own rotation (radians, clockwise),
      * as the stamps it stands for are (the core's): painting, as the newest stamp; hovering, as one
@@ -637,6 +642,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         cursorOutline = look.outline
         look.shape?.let {
             cursorShape = it
+            cursorEdges = outlineEdges(it)
             cursorShapeKey = look.shapeKey
         }
         look.stamp?.let {
@@ -969,7 +975,10 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     private var offeredPlugin: ByteArray? = null
 
     /** Whether [uri] is a plugin file, by its name. */
-    fun isPluginFile(uri: android.net.Uri) = fileName(uri)?.let { it.endsWith(".procraft-plugin", ignoreCase = true) || it.endsWith(".procraftplugin", ignoreCase = true) } == true
+    /** What a plugin file's name ends with: the format's every name, and ProCraft's old one. */
+    private val pluginEndings = listOf(".craft-plugin", ".procraft-plugin", ".tooncraft-plugin", ".procraftplugin")
+
+    fun isPluginFile(uri: android.net.Uri) = fileName(uri)?.let { name -> pluginEndings.any { name.endsWith(it, ignoreCase = true) } } == true
 
     /** Asks about the plugin file at [uri]: nothing in it runs, and nothing is kept until it is accepted. What can't be imported says why. */
     fun offerPlugin(uri: android.net.Uri) {
@@ -2496,6 +2505,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** The studio's drawing pad, the colour it paints in (an index into [PAD_COLORS]), and its settings popover. */
     var pad: CanvasSession? = null
         private set
+    /** Which pad view's surface the pad draws into (see [io.github.artcraftandroid.procraft.canvas.padToDetach]). */
+    var padHolder: Any? = null
     var padColor by mutableStateOf(PAD_WHITE)
         private set
     var padMenuOpen by mutableStateOf(false)
@@ -4680,6 +4691,11 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     fun setGuideLook(opacity: Float? = null, thickness: Float? = null, size: Float? = null, hue: Float? = null) {
         val g = guide ?: return
         guide = session?.setGuideLook(opacity ?: g.opacity, thickness ?: g.thickness, size ?: g.size, hue ?: g.hue)
+    }
+
+    /** The shown grid's size slider moved to [at] (0..1): the core makes it a size. */
+    fun setGuideSizeSlider(at: Float) {
+        guide = session?.setGuideSizeSlider(at)
     }
 
     /** The shown grid's size typed on its keypad: [typed] so far, in [unit]. It changes at once. */
@@ -6876,7 +6892,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         return set to index
     }
 
-    /** The picked brush becomes the current brush's second; a tool on either has the pair. Either a pair already: said so, nothing done. */
+    /** The picked brush becomes the current brush's second; a tool on either has the pair. Either a pair already, or one the app comes with: said so, nothing done. */
     fun combinePicked() {
         val s = session ?: return
         val c = currentBrush ?: return
@@ -7846,6 +7862,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         // the pad's canvas goes with the studio
         val p = pad
         pad = null
+        padHolder = null
         p?.detachWindow()
         p?.destroy()
         studioPreview = null

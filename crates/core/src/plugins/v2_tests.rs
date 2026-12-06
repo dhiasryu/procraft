@@ -135,11 +135,21 @@ fn an_update_keeps_what_a_version_2_plugin_stored_and_removing_it_takes_it_away(
     assert_eq!(plugins.install(package(&manifest(HELLO, "Hello"), &storing)), None);
     assert!(plugins.set_on(HELLO.into(), true));
     until("it stored", || kept(&dir, HELLO).storage.get("n") == Some(&json!(7)));
+    // a folder granted to it, and its notes
+    use craft_plugin_host::folders::Grants;
+    let mut grants = Grants::read(Path::new(&dir), HELLO);
+    let handle = grants.grant("/a/folder", "Folder").unwrap();
+    grants.write(&crate::plugin_api::AppStorage, Path::new(&dir), HELLO).unwrap();
+    let notes = grants.notes_path(&handle).unwrap();
+    std::fs::create_dir_all(notes.parent().unwrap()).unwrap();
+    std::fs::write(&notes, "[1]").unwrap();
     let mut newer = manifest(HELLO, "Hello");
     newer["version"] = json!("1.1.0");
     assert_eq!(plugins.install(package(&newer, &quiet())), None);
     assert_eq!(card(&plugins, HELLO).version, "1.1.0");
     assert_eq!(kept(&dir, HELLO).storage.get("n"), Some(&json!(7)), "an update keeps it");
+    assert_eq!(Grants::read(Path::new(&dir), HELLO), grants, "and the folders granted to it");
+    assert_eq!(std::fs::read_to_string(&notes).ok().as_deref(), Some("[1]"), "and their notes");
     assert!(plugins.remove(HELLO.into()).is_some());
     assert!(!PathBuf::from(&dir).join(HELLO).exists(), "removing it takes its folder");
     assert!(!runs(&plugins, HELLO));
@@ -190,6 +200,62 @@ fn restricted_mode_keeps_plugins_from_outside_the_app_from_running_and_lets_the_
     assert!(plugins.set_on(HELLO.into(), false));
     assert!(plugins.set_restricted(false));
     assert!(!runs(&plugins, HELLO) && !card(&plugins, HELLO).on);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A plugin the app comes with, kept from an earlier build's file of the same version (Brush extras
+/// 1.0.1 came with two builds, its code changed between them), is the app's own after an update:
+/// the app's file takes its place, what was set on it is kept, Restricted mode doesn't hold it, and
+/// Restricted mode turns off and on again.
+#[test]
+fn a_plugin_the_app_comes_with_kept_from_an_earlier_build_s_file_of_its_version_is_the_app_s_own() {
+    let dir = store("same-version");
+    let name = "brush-extras";
+    let (_, bytes) = crate::bundled::BUNDLED.iter().find(|(n, _)| *n == name).unwrap();
+    let package = crate::plugin_file::read_package(bytes).unwrap();
+    let id = package.manifest.id.clone();
+    // the earlier build's file: its version, other contents
+    let mut manifest: Value = serde_json::from_slice(package.manifest_text()).unwrap();
+    let said = manifest["description"].as_str().unwrap().to_owned();
+    manifest["description"] = json!(format!("{said} An earlier build."));
+    let code = package.file(crate::plugin_run::MODULE).unwrap();
+    let earlier = crate::plugin_file::tests::pack(&manifest, &[(crate::plugin_run::MODULE, code)]);
+    assert_eq!(crate::plugin_file::read_package(&earlier).unwrap().manifest.version, package.manifest.version);
+    let shipped_then: Vec<(&str, &[u8])> =
+        crate::bundled::BUNDLED.iter().map(|(n, b)| (*n, if *n == name { earlier.as_slice() } else { *b })).collect();
+    // the earlier build: Restricted mode on (decided with nothing from outside), Brush extras on,
+    // one of its features on
+    let before = Plugins::shipping(Some(PathBuf::from(&dir)), &shipped_then);
+    assert!(before.restricted());
+    assert!(before.set_on(id.clone(), true));
+    let feature = card(&before, &id).features.first().map(|f| f.control.key.clone()).expect("a feature");
+    assert!(before.set_switch(feature.clone(), true));
+    let shown = card(&before, &id);
+    assert!(shown.on && shown.problem.is_none(), "{:?}", shown.problem);
+    let lines = before.kept_lines();
+    drop(before);
+    // this build: the app's own file, under the same version
+    let after = Plugins::shipping(Some(PathBuf::from(&dir)), crate::bundled::BUNDLED);
+    for line in &lines {
+        let (key, value) = line.split_once(' ').unwrap();
+        after.read_kept(key.into(), value.into());
+    }
+    let shown = card(&after, &id);
+    assert!(shown.on && shown.problem.is_none(), "held as from outside the app: {:?}", shown.problem);
+    assert_eq!(shown.description, said, "the app's file in its place");
+    assert!(shown.features.iter().any(|f| f.control.key == feature && f.control.on), "what was set is kept");
+    assert!(!v2::community(&after.listed(), &id));
+    // (started as the app starts them, once what was kept is read back)
+    assert!(after.hooks().is_on(&id), "it runs");
+    // and Restricted mode turns off, and on again, Brush extras running throughout
+    assert!(after.restricted());
+    assert!(after.set_restricted(false));
+    assert!(!after.restricted());
+    assert!(!Plugins::with_bundled(dir.clone()).restricted(), "off is kept for the next start");
+    assert!(after.set_restricted(true));
+    assert!(after.restricted() && after.hooks().is_on(&id));
+    assert!(card(&after, &id).problem.is_none());
+    drop(after);
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -473,4 +539,69 @@ fn every_plugin_in_the_compatibility_suite_still_loads() {
         }
     }
     assert!(found >= 1, "the suite holds the example at least");
+}
+
+#[test]
+fn a_plugin_is_told_of_exports_and_subscribes_only_to_events_this_app_has() {
+    let dir = store("exports");
+    let plugins = Plugins::with_store(dir.clone());
+    assert!(plugins.set_restricted(false));
+    let id = "jane.exports";
+    let code = calling(
+        &[
+            ("events.subscribe", json!({ "events": ["export.done", "gallery.open"] })),
+            // (no frames to change here: refused, the rest kept)
+            ("events.subscribe", json!({ "events": ["frame.change"] })),
+        ],
+        &[("storage.set", json!({ "key": "told", "value": 1 }))],
+    );
+    assert_eq!(plugins.install(package(&manifest(id, "Exports"), &code)), None);
+    assert!(plugins.set_on(id.into(), true));
+    until("it subscribed", || plugins.hooks.v2_listens(crate::plugin_host::PluginEvent::ExportDone));
+    assert!(plugins.hooks.v2_listens(crate::plugin_host::PluginEvent::GalleryOpen));
+    assert!(!plugins.hooks.v2_listens(crate::plugin_host::PluginEvent::FrameChange), "no frames here");
+    assert_eq!(kept(&dir, id).storage.get("told"), None);
+    // a time-lapse exported: told, whether or not a folder takes it
+    assert!(!plugins.video_exported("cat.mp4".into(), "Cat".into()));
+    until("it was told", || kept(&dir, id).storage.get("told") == Some(&json!(1)));
+    drop(plugins);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_plugin_reaches_the_folder_its_card_was_given_and_no_other() {
+    let dir = store("granted");
+    let outside = std::env::temp_dir().join(format!("procraft-granted-folder-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&outside);
+    std::fs::create_dir_all(&outside).unwrap();
+    let plugins = Plugins::with_store(dir.clone());
+    assert!(plugins.set_restricted(false));
+    plugins.use_folder_access(Arc::new(crate::folders::PlainFolderAccess), dir.clone());
+    let id = "jane.granted";
+    let mut m = manifest(id, "Granted");
+    m["controls"] = json!([{ "key": "folder", "type": "folder", "label": "Folder" }]);
+    let code = calling(
+        &[("commands.register", json!({ "name": "save", "label": "Save" }))],
+        &[
+            ("files.write", json!({ "folder": "folder", "path": "Cat.txt", "data": "Y2F0" })),
+            ("files.write", json!({ "folder": "elsewhere", "path": "Dog.txt", "data": "ZG9n" })),
+            ("storage.set", json!({ "key": "saved", "value": 1 })),
+        ],
+    );
+    assert_eq!(plugins.install(package(&m, &code)), None);
+    assert!(plugins.set_on(id.into(), true));
+    until("it started", || plugins.commands().iter().any(|c| c.name == format!("{id}:save")));
+    // no folder given yet: nothing written anywhere
+    assert!(plugins.run_command(format!("{id}:save"), String::new()));
+    until("it ran", || kept(&dir, id).storage.get("saved") == Some(&json!(1)));
+    assert!(!outside.join("Cat.txt").exists());
+    // given on its card: written there, whole; a folder it wasn't given still refused
+    assert!(plugins.set_folder(format!("{id}.folder"), outside.to_string_lossy().into_owned(), "Outside".into()));
+    assert!(plugins.run_command(format!("{id}:save"), String::new()));
+    until("it wrote", || outside.join("Cat.txt").exists());
+    assert_eq!(std::fs::read(outside.join("Cat.txt")).unwrap(), b"cat");
+    assert_eq!(std::fs::read_dir(&outside).unwrap().count(), 1, "only the file it was asked for");
+    drop(plugins);
+    let _ = std::fs::remove_dir_all(&dir);
+    let _ = std::fs::remove_dir_all(&outside);
 }

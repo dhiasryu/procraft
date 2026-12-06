@@ -23,7 +23,7 @@ enum AppLog {
             let stack = exception.callStackSymbols.joined(separator: "\n")
             AppLog.error("crash", "uncaught \(exception.name.rawValue): \(exception.reason ?? "")\n\(stack)")
             // what led up to it: the last actions, odd strokes and the drawing's pace
-            logActionTrail(why: "as the app crashed")
+            logCrashTrail()
         }
         // how the last runs ended, as the system tells it later
         RunReports.start()
@@ -53,11 +53,17 @@ enum AppLog {
         logLine(level: .error, tag: tag, message: message)
     }
 
+    /// A nightly's whole name (<version>-nightly.<date>.<n>), which ios/build-ipa.sh puts in the
+    /// bundle as ProCraftNightly so About and the log say which build runs; nil in a release.
+    static var nightlyName: String? {
+        (Bundle.main.object(forInfoDictionaryKey: "ProCraftNightly") as? String).flatMap { $0.isEmpty ? nil : $0 }
+    }
+
     /// What the log says first: the app's version, the device, its system and its memory, and the
     /// screen.
     private static func header() -> String {
         let bundle = Bundle.main
-        let version = bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
+        let version = nightlyName ?? bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
         let build = bundle.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
         var system = utsname()
         uname(&system)

@@ -183,9 +183,10 @@ const DRY_LEAST: u64 = 16 << 20;
 /// What a render that showed the canvas laid of strokes' stamps, as work (see [`stamp_work`]): paint
 /// laid in place, and the rest (stamps in a stroke's textures, a second's, a stroke laid again);
 /// the submissions it sent the GPU; how fast the GPU was last seen to get through each kind (work a
-/// millisecond); and whether it left work for the renders after (a stroke catching up, or laid
-/// again over frames). Said beside a slow frame in the log, so that a shared log tells which work a
-/// slow frame was.
+/// millisecond); whether it left work for the renders after (a stroke catching up, or laid again
+/// over frames); and the most work the tips were given in it (see [`TIP_WORK_FIRST`]: none on a
+/// note made elsewhere). Said beside a slow frame in the log, so that a shared log tells which work
+/// a slow frame was, and as the GPU is lost, what it was last given.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct RenderNote {
     pub in_place: u64,
@@ -194,11 +195,12 @@ pub struct RenderNote {
     pub in_place_rate: Option<f64>,
     pub dry_rate: Option<f64>,
     pub left: bool,
+    pub tips: u64,
 }
 
 impl std::fmt::Display for RenderNote {
-    /// `laid 53M work in place and 1.2M in the stroke's textures in 3 submissions, more left; the GPU
-    /// seen at 12k a ms in place, 450k`.
+    /// `laid 53M work in place and 1.2M in the stroke's textures in 3 submissions, more left; the
+    /// tips given up to 24M; the GPU seen at 12k a ms in place, 450k`.
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         fn amount(work: f64) -> String {
             match work {
@@ -217,6 +219,9 @@ impl std::fmt::Display for RenderNote {
         )?;
         if self.left {
             f.write_str(", more left")?;
+        }
+        if self.tips > 0 {
+            write!(f, "; the tips given up to {}", amount(self.tips as f64))?;
         }
         let rate = |r: Option<f64>| r.map_or_else(|| "unseen".to_owned(), |r| format!("{} a ms", amount(r)));
         write!(f, "; the GPU seen at {} in place, {}", rate(self.in_place_rate), rate(self.dry_rate))
@@ -1332,10 +1337,23 @@ struct RuleBinds {
     uniforms: wgpu::Buffer,
     stamps: wgpu::Buffer,
     target: wgpu::TextureView,
-    out: wgpu::Buffer,
+    out: RulePartOut,
     /// A carried part's full floats (see [`Carried`]).
     carried: Option<wgpu::TextureView>,
 }
+
+/// Where a rule pass writes its part (see [`crate::RuleOut`]): a buffer, or a storage texture of
+/// half floats and, for a carried part, one of its full floats' bits.
+#[derive(Clone, PartialEq)]
+enum RulePartOut {
+    Buffer(wgpu::Buffer),
+    Images(wgpu::TextureView, Option<wgpu::TextureView>),
+}
+
+/// Where the rule passes write a part on a GPU they write storage textures on (see
+/// [`crate::RuleOut::Images`]): its half floats, and a carried part's full floats' bits.
+const RULE_IMAGE_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba16Float;
+const RULE_CARRIED_IMAGE_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba32Uint;
 
 /// The most lists of the rule's tiles kept between renders (see [`RuleLists`]).
 const RULE_LISTS_KEPT: usize = 8;
@@ -3170,8 +3188,9 @@ enum Op {
         keep: bool,
         before: Option<Box<Document>>,
     },
-    /// The layer being edited is redrawn from its copy through an adjustment.
-    FilterSet(Filter),
+    /// The layer being edited is redrawn from its copy through an adjustment, a motion or
+    /// perspective blur at 1/n of the canvas's size (see [`Canvas::set_filter_at`]).
+    FilterSet(Filter, u32),
     /// The liquify field made, with no offsets.
     LiquifyBegin,
     /// The adjustment's painted-on mask made, empty.
@@ -3219,6 +3238,20 @@ struct Transforming {
     /// The copy's pyramid of blurs for a Gaussian blur painted on, made the first time it is
     /// wanted (the copy stays as it is while the edit is open).
     pyramid: OnceLock<Option<wgpu::TextureView>>,
+}
+
+/// What a slow frame's line calls a filter layer composited: its filter's name (`<plugin id>.<key>`).
+fn filter_layer_said(layer: &Layer) -> String {
+    format!("filter layer {}", layer.filter.as_ref().map_or("", |f| f.filter.as_str()))
+}
+
+impl Filter {
+    /// Its kind's name, for the log (`Blur`, `Hsb`).
+    pub fn said(&self) -> String {
+        let named = format!("{self:?}");
+        let end = named.find([' ', '{', '(']).unwrap_or(named.len());
+        named.get(..end).unwrap_or_default().to_owned()
+    }
 }
 
 /// An adjustment drawn into the layer being edited (begun as a transform is), from its copy.
@@ -3694,6 +3727,8 @@ pub(crate) struct Abilities {
     pub(crate) computes: bool,
     /// The carried rule pass laid wrong, as a test asks (see [`CarryFault::Miscompiled`]).
     pub(crate) miscompiled_carry: bool,
+    /// Where the rule passes write a part (see [`crate::RuleOut`]).
+    pub(crate) rule_out: crate::RuleOut,
 }
 
 impl Abilities {
@@ -3704,6 +3739,7 @@ impl Abilities {
             liquify_format: if floats { liquify_format(gpu) } else { None },
             computes: gpu.computes(),
             miscompiled_carry: gpu.carry_fault() == CarryFault::Miscompiled,
+            rule_out: gpu.rule_out(),
         }
     }
 }
@@ -3719,6 +3755,8 @@ pub(crate) struct ComputePipelines {
     /// rule's and the part's full floats. One for each rule, as `stamp_rule`.
     stamp_rule_carried: [wgpu::ComputePipeline; 2],
     rule_carry_layout: wgpu::BindGroupLayout,
+    /// Where the rule passes write a part: a buffer, or storage textures (see [`crate::RuleOut`]).
+    rule_out: crate::RuleOut,
     smudge_layout: wgpu::BindGroupLayout,
     smudge_carry: wgpu::ComputePipeline,
     smudge_dull: wgpu::ComputePipeline,
@@ -3858,6 +3896,12 @@ pub struct Canvas {
     stroke_view: wgpu::TextureView,
     /// Where the open stroke's tip is drawn (see [`Canvas::set_tip`]), and what it covered.
     tip: Option<IRect>,
+    /// The stamps of the tip drawn there, and of its second's (see [`Canvas::tip_stays`]).
+    tip_shown: Vec<Stamp>,
+    second_tip_shown: Vec<Stamp>,
+    /// Whether a render laid that tip only in part, past the work the tips are given (see
+    /// [`Canvas::tips_within`]): it doesn't stay, the next frame's is laid anew.
+    tip_cut: bool,
     tip_backup: Option<wgpu::Texture>,
     /// The same in a dual brush's second (see [`Canvas::set_dual_tip`]); where a stroke painting
     /// in place keeps what its tip writes (see [`Canvas::set_in_place_tip`]), and where its tip's
@@ -3880,6 +3924,11 @@ pub struct Canvas {
     /// Where stamps laid by their stroke's rule go before their part of the stroke takes them
     /// (see [`Canvas::lay_by_rule`]), made when first wanted.
     rule_out: Option<wgpu::Buffer>,
+    /// Where they go in place of `rule_out` on a GPU whose rule passes write storage textures (see
+    /// [`crate::RuleOut::Images`]): their half floats, made when first wanted; and a carried
+    /// part's full floats in place of `carry_out`'s.
+    rule_image: Option<(wgpu::Texture, wgpu::TextureView)>,
+    carry_image: Option<(wgpu::Texture, wgpu::TextureView)>,
     /// A dual brush's parts laid by their rule, carried from lot to lot (see [`Carried`]): its
     /// stroke's and its second's.
     carried: [Carried; 2],
@@ -4251,6 +4300,9 @@ pub struct Canvas {
     dirty: IRect,
     /// Whether the composite is made around pictures of what isn't being worked on, and them.
     cache_composites: bool,
+    /// The ways of making the composite said in the log so far (see `tell_composite_path`): 1
+    /// from every layer, 2 around the cached pictures.
+    composite_told: u8,
     /// A layer whose settings are being dragged (see [`Canvas::settings_dragged`]).
     dragged: Option<LayerId>,
     caches: Option<Caches>,
@@ -4538,6 +4590,9 @@ impl Canvas {
             stroke: stroke_texture,
             stroke_view,
             tip: None,
+            tip_shown: Vec::new(),
+            second_tip_shown: Vec::new(),
+            tip_cut: false,
             tip_backup: None,
             second_tip: None,
             second_tip_backup: None,
@@ -4550,6 +4605,8 @@ impl Canvas {
             waited_for_gpu: false,
             tip_stamps: (0, 0),
             rule_out: None,
+            rule_image: None,
+            carry_image: None,
             carried: Default::default(),
             carry_out: None,
             carry_refused: false,
@@ -4724,6 +4781,7 @@ impl Canvas {
             stroke_step: None,
             ops: Vec::new(),
             cache_composites: false,
+            composite_told: 0,
             dragged: None,
             caches: None,
             remake: None,
@@ -4880,6 +4938,7 @@ impl Canvas {
             self.second_stroke.let_go();
             // and its parts' full floats (see `Carried`)
             self.carry_out = None;
+            self.carry_image = None;
             for carried in &mut self.carried {
                 carried.forget();
                 carried.texture = None;
@@ -4946,8 +5005,18 @@ impl Canvas {
         let outs = [self.rule_out.as_ref(), self.carry_out.as_ref()];
         let uploads: u64 =
             self.uploads.kept.lock().unwrap_or_else(PoisonError::into_inner).iter().map(|(b, _)| b.size()).sum();
+        // (or the storage textures written in their place)
+        let images: u64 = [&self.rule_image, &self.carry_image]
+            .into_iter()
+            .flatten()
+            .map(|(t, _)| {
+                let texel = t.format().block_copy_size(None).unwrap_or(8);
+                u64::from(t.width()) * u64::from(t.height()) * u64::from(texel)
+            })
+            .sum();
         self.rule_list_bytes()
             + buffers.into_iter().chain(outs.into_iter().flatten()).map(wgpu::Buffer::size).sum::<u64>()
+            + images
             + uploads
     }
 
@@ -5418,6 +5487,10 @@ impl Canvas {
 
     /// Draws more of the open stroke's second.
     pub fn add_second_stamps(&mut self, stamps: &[Stamp]) {
+        // (none: the tip stays, see `set_tip`)
+        if stamps.is_empty() {
+            return;
+        }
         self.untip();
         self.push_stamps_to(stamps, false, true);
         keep_laid(&mut self.laid_second, stamps);
@@ -5545,6 +5618,10 @@ impl Canvas {
 
     /// Draws more of the open stroke.
     pub fn add_stamps(&mut self, stamps: &[Stamp]) {
+        // (none: the tip stays, see `set_tip`)
+        if stamps.is_empty() {
+            return;
+        }
         self.untip();
         self.push_stamps(stamps, false);
         keep_laid(&mut self.laid, stamps);
@@ -5653,12 +5730,18 @@ impl Canvas {
     }
 
     /// The open stroke's tip, drawn over it until the next stamps or tip: its last stamps as
-    /// they'd be drawn were it to end now.
+    /// they'd be drawn were it to end now. The tip drawn already, with no stamps since, stays:
+    /// laid again (by rule, from what was under it) each frame the pen was held still, a glaze's
+    /// long tip kept a slow GPU as busy as a moving stroke did.
     pub fn set_tip(&mut self, stamps: &[Stamp]) {
+        if self.tip_stays(stamps, &[]) {
+            return;
+        }
         self.untip();
         if !self.shows_tip() || stamps.is_empty() {
             return;
         }
+        self.note_tip(stamps, &[]);
         let at = self.ops.len();
         // (measured, it counts where the stroke reaches, as drawn)
         let bounds = self.push_stamps(stamps, false);
@@ -5667,6 +5750,28 @@ impl Canvas {
         }
         self.ops.insert(at, Op::SaveTip(bounds));
         self.tip = Some(bounds);
+    }
+
+    /// Whether the tip drawn already (a dual brush's, or one laid in place, with its second's) is
+    /// `stamps` and `second`, with no stamps since: it stays (see [`Canvas::set_tip`]). Not one
+    /// laid in part (see [`Canvas::tips_within`]), nor while the stroke's own work is still laid
+    /// over the renders after: laid anew, it would be laid as far as that work then is.
+    fn tip_stays(&self, stamps: &[Stamp], second: &[Stamp]) -> bool {
+        (self.tip.is_some() || self.second_tip.is_some() || self.in_place_tip.is_some())
+            && !self.tip_cut
+            && !self.catching_up
+            && !self.relaying
+            && self.tip_shown == stamps
+            && self.second_tip_shown == second
+    }
+
+    /// Notes `stamps` and `second` as the tip about to be drawn (see [`Canvas::tip_stays`]).
+    fn note_tip(&mut self, stamps: &[Stamp], second: &[Stamp]) {
+        self.tip_cut = false;
+        self.tip_shown.clear();
+        self.tip_shown.extend_from_slice(stamps);
+        self.second_tip_shown.clear();
+        self.second_tip_shown.extend_from_slice(second);
     }
 
     /// Whether the open stroke can show a dual brush's tip (see [`Canvas::set_dual_tip`]): one with
@@ -5700,10 +5805,16 @@ impl Canvas {
     /// input back (motion filtering's 30%, 162 ms). Not where what it writes can't be kept (past
     /// the memory marks may take, or with a symmetry's copies): it shows as far as it is laid.
     pub fn set_in_place_tip(&mut self, stamps: &[Stamp], second: &[Stamp]) {
+        // (held still, it stays: see `set_tip`; not one whose layer couldn't be kept, which isn't laid)
+        let kept = self.active.is_some_and(|a| self.keeps_in_place_tip(a.layer));
+        if self.shows_in_place_tip() && kept && self.tip_stays(stamps, second) {
+            return;
+        }
         self.untip();
         if !self.shows_in_place_tip() {
             return;
         }
+        self.note_tip(stamps, second);
         let full = self.full();
         // where the stamps just queued may write, laid in place or put together with the paint
         let queued_writes = |ops: &[Op], at: usize| match ops.get(at..) {
@@ -5737,10 +5848,15 @@ impl Canvas {
     /// or tip. Without it the stroke showed only what its smoothing had settled, as far behind the
     /// pen as that holds the input back (motion filtering's 30%, 162 ms).
     pub fn set_dual_tip(&mut self, stamps: &[Stamp], second: &[Stamp]) {
+        // (held still, it stays: see `set_tip`)
+        if self.shows_dual_tip() && self.tip_stays(stamps, second) {
+            return;
+        }
         self.untip();
         if !self.shows_dual_tip() {
             return;
         }
+        self.note_tip(stamps, second);
         for (stamps, second) in [(stamps, false), (second, true)] {
             if stamps.is_empty() {
                 continue;
@@ -7661,7 +7777,14 @@ impl Canvas {
             return;
         }
         let mut keep = match (&self.caches, self.shown_frames(doc)) {
-            (Some(c), _) => {
+            // an animation playing around pictures of what frames it: of the frames between, the
+            // one played (the rest show nothing; those framing it are in the pictures)
+            (Some(c), Some(shown)) => {
+                let mut keep: HashSet<LayerId> = c.live_layers.intersection(&shown).copied().collect();
+                keep.extend(c.live.first().into_iter().flat_map(|first| clip_base_and_mask(doc, *first)));
+                keep
+            }
+            (Some(c), None) => {
                 let mut keep = c.live_layers.clone();
                 keep.extend(c.live.first().into_iter().flat_map(|first| clip_base_and_mask(doc, *first)));
                 keep
@@ -7901,8 +8024,15 @@ impl Canvas {
     /// Animation Assist playing: frame `frame` shows alone (none: back to drawing).
     pub fn set_play_frame(&mut self, frame: Option<usize>) {
         if self.play_frame != frame {
+            // from one played frame to the next, the caches of what frames them stay (see
+            // `played_items`): the whole picture is composited again around them
+            let playing_on = self.play_frame.is_some() && frame.is_some();
             self.play_frame = frame;
-            self.invalidate();
+            if playing_on {
+                self.dirty = self.full();
+            } else {
+                self.invalidate();
+            }
         }
     }
 
@@ -8387,7 +8517,16 @@ impl Canvas {
     /// Redraws the layer being edited (begun with [`Self::begin_transform`]) from its copy through
     /// `filter`; [`Self::end_transform`] keeps it or puts the layer back.
     pub fn set_filter(&mut self, filter: Filter) {
-        self.replace_placement(Op::FilterSet(filter));
+        self.replace_placement(Op::FilterSet(filter, 1));
+    }
+
+    /// Redraws the layer being edited through `filter` as [`Self::set_filter`] does, a motion or
+    /// perspective blur drawn at 1/`divisor` of the canvas's size (its streaks as many times
+    /// shorter there, so as many times fewer taps a pixel) and scaled back up: cheap enough to
+    /// follow a drag of its amount on a big canvas. Any other filter, or a divisor of 1, is drawn
+    /// whole. What is kept is drawn whole: set it again with [`Self::set_filter`] first.
+    pub fn set_filter_at(&mut self, filter: Filter, divisor: u32) {
+        self.replace_placement(Op::FilterSet(filter, divisor.max(1)));
     }
 
     /// Whether adjustments leave the layer's alpha as it is, as its Alpha Lock asks.
@@ -8397,7 +8536,7 @@ impl Canvas {
 
     /// Queues a redraw of the layer being transformed; only the latest needs drawing.
     fn replace_placement(&mut self, op: Op) {
-        if let Some(Op::TransformSet { .. } | Op::TransformMesh { .. } | Op::FilterSet(_) | Op::PluginFilter(_)) =
+        if let Some(Op::TransformSet { .. } | Op::TransformMesh { .. } | Op::FilterSet(..) | Op::PluginFilter(_)) =
             self.ops.last()
         {
             self.ops.pop();
@@ -8571,6 +8710,7 @@ impl Canvas {
                 in_place_rate: self.in_place_rate_set.or(self.in_place_rate),
                 dry_rate: self.dry_rate_set.or(self.dry_rate),
                 left: self.relaying || self.catching_up,
+                tips: self.tip_work,
             };
         }
     }
@@ -9124,15 +9264,8 @@ impl Canvas {
                     // so, in fragment passes (see `fragments`)
                     let in_fragments = self.pipelines.fragments.is_some();
                     let rule = by_rule(style.rendering).filter(|_| self.pipelines.compute.is_some());
-                    if rule.is_some() && count > 0 && self.rule_out.is_none() {
-                        self.rule_out = self.made_or_told(device, |device| {
-                            device.create_buffer(&wgpu::BufferDescriptor {
-                                label: Some("stamp rule"),
-                                size: u64::from(RULE_PART * RULE_PART) * 8,
-                                usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_SRC,
-                                mapped_at_creation: false,
-                            })
-                        });
+                    if rule.is_some() && count > 0 {
+                        self.rule_out_made(gpu);
                     }
                     // painting an adjustment on, the mask under them kept first, to undo the stroke
                     if pencil && !second {
@@ -9233,7 +9366,12 @@ impl Canvas {
                             // a tip's, put together as its paint's tip is laid (see `SaveInPlaceTip`)
                             Some(_) if tip => self.tip_synthesis = self.tip_synthesis.union(rect),
                             Some(_) if self.joins_synthesis => self.synthesis_due = self.synthesis_due.union(rect),
-                            Some(_) => self.synthesize(gpu, &mut encoder, &mut smudge_uniforms, rect),
+                            // (these stamps' uniforms given first: a window the putting together
+                            // lays in a submission of its own takes these stamps with it)
+                            Some(_) => {
+                                self.give_uniforms_ahead(gpu, &uniforms);
+                                self.synthesize(gpu, &mut encoder, &mut smudge_uniforms, rect);
+                            }
                             None if tip => {}
                             None => self.second_unsynthesized = self.second_unsynthesized.union(rect),
                         }
@@ -9798,11 +9936,17 @@ impl Canvas {
                         self.dirty = self.full();
                     }
                 }
-                Op::FilterSet(filter) => {
-                    self.filter(gpu, &mut encoder, &mut uniforms, filter);
+                Op::FilterSet(filter, divisor) => {
+                    crate::filter_times::timed(
+                        || format!("adjustment {}", filter.said()),
+                        || self.filter(gpu, &mut encoder, &mut uniforms, filter, divisor),
+                    );
                 }
                 Op::PluginFilter(filter) => {
-                    self.plugin_filter(gpu, &mut encoder, &mut uniforms, &filter);
+                    crate::filter_times::timed(
+                        || "a plugin's filter".to_owned(),
+                        || self.plugin_filter(gpu, &mut encoder, &mut uniforms, &filter),
+                    );
                 }
                 Op::LiquifyBegin => {
                     // in floats, or in integers holding their bits where the GPU can't draw into floats
@@ -9865,7 +10009,10 @@ impl Canvas {
                 Op::PencilUndo => self.mask_history(gpu, &mut encoder, true),
                 Op::PencilRedo => self.mask_history(gpu, &mut encoder, false),
                 Op::PencilTakeBack => self.take_back_mask(gpu, &mut encoder),
-                Op::LiquifyStamps(stamps) => self.liquify_step(gpu, &mut encoder, &mut uniforms, &stamps, 1.0),
+                Op::LiquifyStamps(stamps) => crate::filter_times::timed(
+                    || "liquify".to_owned(),
+                    || self.liquify_step(gpu, &mut encoder, &mut uniforms, &stamps, 1.0),
+                ),
                 Op::LiquifyScale(amount) => self.liquify_step(gpu, &mut encoder, &mut uniforms, &[], amount),
                 Op::LiquifyClear => {
                     if let Some(field) = &mut self.liquify {
@@ -10165,6 +10312,7 @@ impl Canvas {
         // as it was, what changed kept for after
         if self.remake.is_none() && !self.relaying {
             if !dirty.is_empty() {
+                self.tell_composite_path(gpu);
                 self.composite(gpu, doc, &mut encoder, &mut uniforms, dirty);
                 self.composites = self.composites.wrapping_add(1);
                 self.last_composited = dirty;
@@ -11702,8 +11850,17 @@ impl Canvas {
         }
     }
 
-    /// Draws the layer being edited from its copy through `filter`, kept to the selection.
-    fn filter(&mut self, gpu: &Gpu, encoder: &mut wgpu::CommandEncoder, uniforms: &mut UniformData, filter: Filter) {
+    /// Draws the layer being edited from its copy through `filter`, kept to the selection; a
+    /// motion or perspective blur at 1/`divisor` of the canvas's size (see
+    /// [`Canvas::set_filter_at`]).
+    fn filter(
+        &mut self,
+        gpu: &Gpu,
+        encoder: &mut wgpu::CommandEncoder,
+        uniforms: &mut UniformData,
+        filter: Filter,
+        divisor: u32,
+    ) {
         let Some(t) = &self.transforming else { return };
         let Some(layer) = self.layers.get(&t.layer) else { return };
         let (w, h) = (self.width as f32, self.height as f32);
@@ -11756,13 +11913,16 @@ impl Canvas {
                 FilterUniform { a: [s0, s1, s2, 0.0], b: [m0, m1, m2, 0.0], size: full, c: [h0, h1, h2, 0.0] },
             ),
         };
+        // a motion or perspective blur drawn smaller: the last pass scales it back up
+        let smaller = if divisor > 1 { self.smaller_streaks(gpu, encoder, uniforms, filter, divisor) } else { None };
+        let (pass, uniform) = if smaller.is_some() { ("fs_up", values([0.0; 4], [0.0; 4])) } else { (pass, uniform) };
         let blurred = match filter {
             Filter::Blur { sigma } | Filter::Bloom { sigma, .. } => self.blur_copy(gpu, encoder, uniforms, sigma),
             Filter::PyramidBlur { .. } => {
                 let made = t.pyramid.get_or_init(|| self.blur_pyramid(gpu, encoder, uniforms));
                 made.clone()
             }
-            _ => None,
+            _ => smaller,
         };
         // liquify in integers shows the layer through its field's bits
         let bits = self.pipelines.liquify_bits.as_ref().map(|l| &l.shown);
@@ -12095,6 +12255,51 @@ impl Canvas {
         })
     }
 
+    /// The edit's copy through a motion or perspective blur at 1/`divisor` of the canvas's size,
+    /// its streaks as many times shorter in that texture's pixels (so its taps as many times
+    /// fewer), for the last pass to scale back up to the selection and the alpha lock; none for
+    /// another filter.
+    fn smaller_streaks(
+        &self,
+        gpu: &Gpu,
+        encoder: &mut wgpu::CommandEncoder,
+        uniforms: &mut UniformData,
+        filter: Filter,
+        divisor: u32,
+    ) -> Option<wgpu::TextureView> {
+        let t = self.transforming.as_ref()?;
+        let (w, h) = (self.width, self.height);
+        let (lw, lh) = (w.div_ceil(divisor).max(1), h.div_ceil(divisor).max(1));
+        // (what the smaller texture spans is the whole canvas)
+        let (across, down) = (lw as f32 / w as f32, lh as f32 / h as f32);
+        // nothing kept out here: the last pass keeps to the selection and the alpha lock
+        let size = [lw as f32, lh as f32, 0.0, 0.0];
+        let (fs, uniform) = match filter {
+            Filter::Motion { along: [x, y] } => {
+                let (x, y) = (x * across, y * down);
+                let count = x.hypot(y).clamp(1.0, 128.0);
+                ("fs_streak", FilterUniform { a: [x, y, count, 1.0], b: [0.0; 4], size, c: [0.0; 4] })
+            }
+            Filter::Zoom { centre: [x, y], amount, toward: [tx, ty] } => (
+                "fs_zoom",
+                FilterUniform { a: [amount, 0.0, 0.0, 0.0], b: [x * across, y * down, tx, ty], size, c: [0.0; 4] },
+            ),
+            _ => return None,
+        };
+        let pipeline = self.pipelines.filters.get(fs)?;
+        let target = self.blur_texture(gpu, "adjustment dragged", lw, lh, 5);
+        let offset = uniforms.push(&uniform);
+        let mut pass =
+            render_pass(encoder, "adjustment dragged", &target, wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT));
+        pass.set_pipeline(pipeline);
+        pass.set_bind_group(0, &t.bind, &[]);
+        pass.set_bind_group(1, &self.uniform_bind, &[offset]);
+        pass.set_bind_group(2, &t.before_bind, &[]);
+        pass.draw(0..3, 0..1);
+        drop(pass);
+        Some(target)
+    }
+
     /// The edit's copy blurred by `sigma` canvas pixels, at a smaller size for wide blurs (halved
     /// until the blur is a few pixels wide where it runs); none when the blur is too small to do.
     fn blur_copy(
@@ -12246,8 +12451,8 @@ impl Canvas {
     }
 
     /// A blur's working texture `width` x `height` for `part` (0 a halving, 1 across, 2 down; a
-    /// pyramid's 3 a level halved, 4 a level blurred across), made the first time and kept until
-    /// the adjustment ends.
+    /// pyramid's 3 a level halved, 4 a level blurred across; 5 a motion or perspective blur drawn
+    /// smaller as it is dragged), made the first time and kept until the adjustment ends.
     fn blur_texture(&self, gpu: &Gpu, label: &str, width: u32, height: u32, part: u8) -> wgpu::TextureView {
         let mut kept = self.blur_textures.lock().unwrap_or_else(PoisonError::into_inner);
         kept.entry((width, height, part))
@@ -12364,6 +12569,20 @@ impl Canvas {
         self.spares.lock().unwrap_or_else(PoisonError::into_inner).pop()
     }
 
+    /// Says in the log how the composite is made on this GPU, once a canvas for each way it is
+    /// made (from every layer, or around the cached pictures), as it is first made that way.
+    fn tell_composite_path(&mut self, gpu: &Gpu) {
+        let cached = self.caches.is_some();
+        let way = if cached { 2 } else { 1 };
+        if self.composite_told & way != 0 {
+            return;
+        }
+        self.composite_told |= way;
+        let info = gpu.adapter.get_info();
+        let size = (self.width, self.height);
+        log::info!("{}", composite_note(info.backend, &info.name, gpu.copies_drawn(), cached, size));
+    }
+
     /// Composites the visible layers over the background inside `rect`, into `composite[0]`.
     /// Normal layers blend in place; other modes read what is below and write the other texture.
     fn composite(
@@ -12453,11 +12672,12 @@ impl Canvas {
     /// The top level's items composited live while caches are used (from the one holding the
     /// current layer, or while one's settings are dragged that layer, up to a run of plain items at
     /// the top: normal, the first not clipped to what is below the run), with every layer in them;
-    /// none while something else is under way (Animation Assist's frames, an adjustment, liquify, a
+    /// none while something else is under way (Animation Assist's frames, but those played between
+    /// a background and a foreground frame: see `played_items`; an adjustment, liquify, a
     /// transform, a stroke elsewhere).
     fn live_items(&self, doc: &Document) -> Option<(Vec<LayerId>, std::ops::Range<usize>)> {
-        if doc.animation.is_some() {
-            return None;
+        if let Some(a) = doc.animation.as_ref() {
+            return self.played_items(doc, a);
         }
         let tops = doc.members(None);
         // (a layer whose settings are being dragged in place of the current one: so the caches are
@@ -12500,6 +12720,37 @@ impl Canvas {
             return None;
         }
         Some((tops, start..end))
+    }
+
+    /// While an animation plays with a background or foreground frame, the frames between them
+    /// (the played one shows, the rest hidden), so the caches hold what is below (the background
+    /// and its frame) and above (the foreground frame) and are made once for the whole playback:
+    /// each frame then composites only the frame played. None otherwise (each frame composites
+    /// what shows, as when nothing frames it).
+    fn played_items(
+        &self,
+        doc: &Document,
+        a: &procraft_engine::animation::Animation,
+    ) -> Option<(Vec<LayerId>, std::ops::Range<usize>)> {
+        self.play_frame?;
+        let busy = self.active.is_some()
+            || self.smudge.is_some()
+            || self.transforming.is_some()
+            || self.liquify.is_some()
+            || self.held.is_some();
+        if busy {
+            return None;
+        }
+        let frames = animation::frames(doc);
+        let played = animation::played(Some(a), frames.len());
+        if played.is_empty() || (played.start == 0 && played.end == frames.len()) {
+            return None;
+        }
+        let tops = doc.members(None);
+        let at = |i: usize| frames.get(i).and_then(|f| tops.iter().position(|t| t == f));
+        let start = if played.start > 0 { at(played.start - 1)? + 1 } else { 0 };
+        let end = if played.end < frames.len() { at(played.end)? } else { tops.len() };
+        (start < end).then_some((tops, start..end))
     }
 
     /// Makes (or keeps) the caches the composite is made around, while they are used: what is
@@ -12586,9 +12837,17 @@ impl Canvas {
             .then_some(caches.below_items.len());
         let below_new = below_items.get(below_from.unwrap_or(0)..).unwrap_or_default().to_vec();
         // what is composited needs its layers: the items worked on (and what the first is clipped
-        // to), and what is cached when it is made again (those that show)
-        let mut needed: Vec<LayerId> =
-            tops.get(live.clone()).unwrap_or_default().iter().flat_map(|t| shown_item_layers(doc, *t)).collect();
+        // to), and what is cached when it is made again (those that show; of an animation's frames
+        // among those worked on, as it plays, the one played)
+        let frames_shown = self.shown_frames(doc);
+        let shows = |id: &LayerId| frames_shown.as_ref().is_none_or(|shown| shown.contains(id));
+        let mut needed: Vec<LayerId> = tops
+            .get(live.clone())
+            .unwrap_or_default()
+            .iter()
+            .flat_map(|t| shown_item_layers(doc, *t))
+            .filter(shows)
+            .collect();
         needed.extend(tops.get(live.start).into_iter().flat_map(|first| clip_base_and_mask(doc, *first)));
         if remake_below {
             needed.extend(below_new.iter().flat_map(|t| shown_item_layers(doc, *t)));
@@ -12609,8 +12868,13 @@ impl Canvas {
         if (remake_below || remake_above) && self.layers.len().saturating_add(missing) > most {
             // more than fit: remade a part at a time, a little each render, each part's layers let
             // go before the next comes back; the composite waits for it
-            let mut keep: HashSet<LayerId> =
-                tops.get(live.clone()).unwrap_or_default().iter().flat_map(|t| shown_item_layers(doc, *t)).collect();
+            let mut keep: HashSet<LayerId> = tops
+                .get(live.clone())
+                .unwrap_or_default()
+                .iter()
+                .flat_map(|t| shown_item_layers(doc, *t))
+                .filter(shows)
+                .collect();
             keep.extend(tops.get(live.start).into_iter().flat_map(|first| clip_base_and_mask(doc, *first)));
             keep.extend(self.active.map(|a| a.layer));
             keep.extend(self.held.as_ref().map(|h| h.layer));
@@ -12836,11 +13100,22 @@ impl Canvas {
             carried.used |= made;
             made.then_some(part)
         });
-        let out = match carry {
-            Some(_) => self.carry_out.clone(),
-            None => self.rule_out.clone(),
+        let images = compute.rule_out == crate::RuleOut::Images;
+        // (on a GPU whose rule passes write storage textures, its half floats and a carried part's
+        // full floats each in a texture of its own)
+        let out = match (carry, images) {
+            (Some(_), false) => self.carry_out.clone().map(RulePartOut::Buffer),
+            (None, false) => self.rule_out.clone().map(RulePartOut::Buffer),
+            (Some(_), true) => self
+                .rule_image
+                .as_ref()
+                .zip(self.carry_image.as_ref())
+                .map(|((_, half), (_, full))| RulePartOut::Images(half.clone(), Some(full.clone()))),
+            (None, true) => self.rule_image.as_ref().map(|(_, half)| RulePartOut::Images(half.clone(), None)),
         };
         let Some(out) = out else { return };
+        let out_textures =
+            (self.rule_image.as_ref().map(|(t, _)| t.clone()), self.carry_image.as_ref().map(|(t, _)| t.clone()));
         let carried = carry.and_then(|part| self.carried.get(part)).and_then(|c| c.texture.clone());
         let limits = gpu.device.limits();
         let room = limits.max_storage_buffer_binding_size.min(limits.max_buffer_size) / 4;
@@ -12899,10 +13174,32 @@ impl Canvas {
                     pass.dispatch_workgroups(rect.width().div_ceil(RULE_TILE), rect.height().div_ceil(RULE_TILE), 1);
                     drop(pass);
                     self.dispatched.fetch_add(1, Ordering::Relaxed);
+                    let size = extent(rect.width(), rect.height());
+                    let RulePartOut::Buffer(out) = &out else {
+                        // the part's textures copied on the GPU, its half floats and a carried
+                        // part's full floats
+                        if let (Some(half), _) = &out_textures {
+                            gpu.copy_texture_to_texture(
+                                encoder,
+                                copy_at(half, 0, 0),
+                                copy_at(texture, rect.x0, rect.y0),
+                                size,
+                            );
+                        }
+                        if let (Some((carried, _)), (_, Some(full))) = (&carried, &out_textures) {
+                            gpu.copy_texture_to_texture(
+                                encoder,
+                                copy_at(full, 0, 0),
+                                copy_at(carried, rect.x0, rect.y0),
+                                size,
+                            );
+                        }
+                        continue;
+                    };
                     gpu.copy_buffer_to_texture(
                         encoder,
                         wgpu::TexelCopyBufferInfo {
-                            buffer: &out,
+                            buffer: out,
                             layout: wgpu::TexelCopyBufferLayout {
                                 offset: 0,
                                 bytes_per_row: Some(RULE_PART * 8),
@@ -12910,13 +13207,13 @@ impl Canvas {
                             },
                         },
                         copy_at(texture, rect.x0, rect.y0),
-                        extent(rect.width(), rect.height()),
+                        size,
                     );
                     if let Some((carried, _)) = &carried {
                         gpu.copy_buffer_to_texture(
                             encoder,
                             wgpu::TexelCopyBufferInfo {
-                                buffer: &out,
+                                buffer: out,
                                 layout: wgpu::TexelCopyBufferLayout {
                                     offset: u64::from(RULE_PART * RULE_PART) * 8,
                                     bytes_per_row: Some(RULE_PART * 16),
@@ -12940,10 +13237,15 @@ impl Canvas {
         let device = &gpu.device;
         // its half floats and then its full floats, a part of the canvas at a time
         let size = u64::from(RULE_PART * RULE_PART) * 24;
-        if device.limits().max_storage_buffer_binding_size < size {
+        let images = self.rule_images();
+        if images {
+            self.rule_out_made(gpu);
+            if self.carry_image.is_none() {
+                self.carry_image = self.rule_image_made(gpu, "stamp rule carried", RULE_CARRIED_IMAGE_FORMAT);
+            }
+        } else if device.limits().max_storage_buffer_binding_size < size {
             return false;
-        }
-        if self.carry_out.is_none() {
+        } else if self.carry_out.is_none() {
             self.carry_out = self.made_or_told(device, |device| {
                 device.create_buffer(&wgpu::BufferDescriptor {
                     label: Some("stamp rule carried"),
@@ -12981,7 +13283,61 @@ impl Canvas {
                 carried.begin_lot();
             }
         }
-        self.carry_out.is_some() && self.carried.get(part).is_some_and(|c| c.texture.is_some())
+        let out = match images {
+            true => self.rule_image.is_some() && self.carry_image.is_some(),
+            false => self.carry_out.is_some(),
+        };
+        out && self.carried.get(part).is_some_and(|c| c.texture.is_some())
+    }
+
+    /// Whether the rule passes write storage textures here (see [`crate::RuleOut`]).
+    fn rule_images(&self) -> bool {
+        self.pipelines.compute.as_ref().is_some_and(|c| c.rule_out == crate::RuleOut::Images)
+    }
+
+    /// Makes where the rule passes write a part, if it isn't made (see [`Canvas::lay_by_rule`]): a
+    /// buffer, or where they write storage textures, the texture of its half floats.
+    fn rule_out_made(&mut self, gpu: &Gpu) {
+        if self.rule_images() {
+            if self.rule_image.is_none() {
+                self.rule_image = self.rule_image_made(gpu, "stamp rule", RULE_IMAGE_FORMAT);
+            }
+            return;
+        }
+        if self.rule_out.is_none() {
+            self.rule_out = self.made_or_told(&gpu.device, |device| {
+                device.create_buffer(&wgpu::BufferDescriptor {
+                    label: Some("stamp rule"),
+                    size: u64::from(RULE_PART * RULE_PART) * 8,
+                    usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_SRC,
+                    mapped_at_creation: false,
+                })
+            });
+        }
+    }
+
+    /// A storage texture of `format` a part a side, that the rule passes write and its parts are
+    /// copied from (see [`crate::RuleOut::Images`]); none if it couldn't be made, said once.
+    fn rule_image_made(
+        &mut self,
+        gpu: &Gpu,
+        label: &str,
+        format: wgpu::TextureFormat,
+    ) -> Option<(wgpu::Texture, wgpu::TextureView)> {
+        self.made_or_told(&gpu.device, |_| {
+            let texture = gpu.texture(&wgpu::TextureDescriptor {
+                label: Some(label),
+                size: extent(RULE_PART, RULE_PART),
+                mip_level_count: 1,
+                sample_count: 1,
+                dimension: wgpu::TextureDimension::D2,
+                format,
+                usage: wgpu::TextureUsages::STORAGE_BINDING | wgpu::TextureUsages::COPY_SRC,
+                view_formats: &[],
+            });
+            let view = texture.create_view(&wgpu::TextureViewDescriptor::default());
+            (texture, view)
+        })
     }
 
     /// A stroke ends (into its layer, or cancelled): no full floats are its parts' own any more. What
@@ -13001,6 +13357,7 @@ impl Canvas {
         }
         if self.carried.iter().all(|c| c.texture.is_none()) {
             self.carry_out = None;
+            self.carry_image = None;
         }
         if gone {
             self.rule_lists.unbind_carried();
@@ -13018,6 +13375,7 @@ impl Canvas {
             carried.texture = None;
         }
         self.carry_out = None;
+        self.carry_image = None;
         self.rule_lists.unbind_carried();
     }
 
@@ -13079,11 +13437,23 @@ impl Canvas {
             },
             wgpu::BindGroupEntry { binding: 2, resource: list.buffer.as_entire_binding() },
             wgpu::BindGroupEntry { binding: 3, resource: wgpu::BindingResource::TextureView(&binds.target) },
-            wgpu::BindGroupEntry { binding: 4, resource: binds.out.as_entire_binding() },
         ];
         // (a part carried: its full floats)
         if let Some(view) = &binds.carried {
             entries.push(wgpu::BindGroupEntry { binding: 5, resource: wgpu::BindingResource::TextureView(view) });
+        }
+        // where the part goes (see `RulePartOut`)
+        match &binds.out {
+            RulePartOut::Buffer(out) => {
+                entries.push(wgpu::BindGroupEntry { binding: 4, resource: out.as_entire_binding() })
+            }
+            RulePartOut::Images(half, full) => {
+                entries.push(wgpu::BindGroupEntry { binding: 6, resource: wgpu::BindingResource::TextureView(half) });
+                if let Some(full) = full {
+                    entries
+                        .push(wgpu::BindGroupEntry { binding: 7, resource: wgpu::BindingResource::TextureView(full) });
+                }
+            }
         }
         let bind = device.create_bind_group(&wgpu::BindGroupDescriptor {
             label: Some("stamp rule"),
@@ -13361,7 +13731,7 @@ impl Canvas {
                 let added = ops.iter().filter(|o| matches!(o, Op::TransformAlso(_))).count();
                 1 + self.transform_more.len() + added
             }
-            Op::FilterSet(_) | Op::PluginFilter(_) => FILTER_SLOTS,
+            Op::FilterSet(..) | Op::PluginFilter(_) => FILTER_SLOTS,
             _ => 2,
         }
     }
@@ -13422,7 +13792,7 @@ impl Canvas {
             Op::Over { layer, .. } => live.contains(layer),
             Op::TransformSet { .. }
             | Op::TransformMesh { .. }
-            | Op::FilterSet(_)
+            | Op::FilterSet(..)
             | Op::PluginFilter(_)
             | Op::LiquifyBegin
             | Op::PencilBegin
@@ -13516,8 +13886,14 @@ impl Canvas {
             match layer.kind {
                 LayerKind::Mask => {}
                 // what is below it through its filter (it is no base: it has no paint)
-                LayerKind::Paint if layer.filter.is_some() => self
-                    .composite_filter_layer(gpu, doc, encoder, uniforms, rect, layer, look, CLIP_NONE, stack, current),
+                LayerKind::Paint if layer.filter.is_some() => crate::filter_times::timed(
+                    || filter_layer_said(layer),
+                    || {
+                        self.composite_filter_layer(
+                            gpu, doc, encoder, uniforms, rect, layer, look, CLIP_NONE, stack, current,
+                        )
+                    },
+                ),
                 LayerKind::Paint => {
                     // with the layers clipped to it just above, a clipping group (a layer clipped
                     // to one not shown goes through that one's alpha on its own)
@@ -13624,7 +14000,14 @@ impl Canvas {
             }
             let Some(look) = looks(id) else { continue };
             if layer.filter.is_some() {
-                self.composite_filter_layer(gpu, doc, encoder, uniforms, rect, layer, look, CLIP_ATOP, &inner, &mut at);
+                crate::filter_times::timed(
+                    || filter_layer_said(layer),
+                    || {
+                        self.composite_filter_layer(
+                            gpu, doc, encoder, uniforms, rect, layer, look, CLIP_ATOP, &inner, &mut at,
+                        )
+                    },
+                );
                 continue;
             }
             self.composite_layer(gpu, doc, encoder, uniforms, rect, layer, look, CLIP_ATOP, &inner, &mut at);
@@ -15961,12 +16344,7 @@ impl Pipelines {
                 read_storage(1),
                 read_storage(2),
                 compute_texture(3),
-                storage(4),
             ];
-            let rule_layout = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
-                label: Some("stamp rule"),
-                entries: &rule_entries,
-            });
             // (a part carried: its full floats besides)
             let carried = wgpu::BindGroupLayoutEntry {
                 binding: 5,
@@ -15978,10 +16356,32 @@ impl Pipelines {
                 },
                 count: None,
             };
-            let rule_carry_layout = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
-                label: Some("stamp rule carried"),
-                entries: &[rule_entries.as_slice(), &[carried]].concat(),
-            });
+            // where the part goes: a buffer, or storage textures (see `crate::RuleOut`)
+            let image = |binding, format| wgpu::BindGroupLayoutEntry {
+                binding,
+                visibility: wgpu::ShaderStages::COMPUTE,
+                ty: wgpu::BindingType::StorageTexture {
+                    access: wgpu::StorageTextureAccess::WriteOnly,
+                    format,
+                    view_dimension: wgpu::TextureViewDimension::D2,
+                },
+                count: None,
+            };
+            let rule_layouts = |out| {
+                let (plain, carry) = match out {
+                    crate::RuleOut::Buffer => (vec![storage(4)], vec![storage(4), carried]),
+                    crate::RuleOut::Images => (
+                        vec![image(6, RULE_IMAGE_FORMAT)],
+                        vec![carried, image(6, RULE_IMAGE_FORMAT), image(7, RULE_CARRIED_IMAGE_FORMAT)],
+                    ),
+                };
+                [("stamp rule", plain), ("stamp rule carried", carry)].map(|(label, more)| {
+                    device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
+                        label: Some(label),
+                        entries: &[rule_entries.as_slice(), &more].concat(),
+                    })
+                })
+            };
             let rule_source = concat!(
                 include_str!("shaders/blend.wgsl"),
                 include_str!("shaders/stamp.wgsl"),
@@ -16011,15 +16411,44 @@ impl Pipelines {
                     )
                 })
             };
-            let plain_groups = layout("stamp rule", &[Some(&rule_layout), Some(&brush_layout)]);
-            let stamp_rule = rule_passes("stamp rule", &plain_groups, "cs_stamp_rule");
-            let carry_groups = layout("stamp rule carried", &[Some(&rule_carry_layout), Some(&brush_layout)]);
-            let stamp_rule_carried = rule_passes("stamp rule carried", &carry_groups, "cs_stamp_rule_carried");
+            let rule_set = |out| {
+                let [rule_layout, rule_carry_layout] = rule_layouts(out);
+                let (plain_entry, carry_entry) = match out {
+                    crate::RuleOut::Buffer => ("cs_stamp_rule", "cs_stamp_rule_carried"),
+                    crate::RuleOut::Images => ("cs_stamp_rule_image", "cs_stamp_rule_carried_image"),
+                };
+                let plain_groups = layout("stamp rule", &[Some(&rule_layout), Some(&brush_layout)]);
+                let stamp_rule = rule_passes("stamp rule", &plain_groups, plain_entry);
+                let carry_groups = layout("stamp rule carried", &[Some(&rule_carry_layout), Some(&brush_layout)]);
+                let stamp_rule_carried = rule_passes("stamp rule carried", &carry_groups, carry_entry);
+                (out, rule_layout, stamp_rule, rule_carry_layout, stamp_rule_carried)
+            };
+            // storage textures where they are wanted (OpenGL), unless their passes can't be made
+            // there: then the buffer, as elsewhere
+            let rules = match abilities.rule_out {
+                crate::RuleOut::Images => {
+                    let invalid = device.push_error_scope(wgpu::ErrorFilter::Validation);
+                    let internal = device.push_error_scope(wgpu::ErrorFilter::Internal);
+                    let made = rule_set(crate::RuleOut::Images);
+                    match pollster::block_on(internal.pop()).or(pollster::block_on(invalid.pop())) {
+                        None => made,
+                        Some(e) => {
+                            log::warn!(
+                                "the rule passes writing storage textures couldn't be made on this GPU ({e}): they                                  write a buffer, copied into strokes through the driver"
+                            );
+                            rule_set(crate::RuleOut::Buffer)
+                        }
+                    }
+                }
+                crate::RuleOut::Buffer => rule_set(crate::RuleOut::Buffer),
+            };
+            let (rule_out, rule_layout, stamp_rule, rule_carry_layout, stamp_rule_carried) = rules;
             ComputePipelines {
                 stamp_rule,
                 rule_layout,
                 stamp_rule_carried,
                 rule_carry_layout,
+                rule_out,
                 smudge_layout,
                 smudge_carry,
                 smudge_dull,
@@ -16626,6 +17055,10 @@ impl Canvas {
                 op => op,
             })
             .collect();
+        // (a tip laid in part, or one laid in place not laid, doesn't stay: see `tip_stays`)
+        if cut || !in_place_on {
+            self.tip_cut = true;
+        }
         // a tip laid in place keeps what is left of it writes: its second's stamps just before it,
         // its own just after
         for k in 0..ops.len() {
@@ -20447,5 +20880,348 @@ mod tests {
         assert!(preview.windows(2).all(|w| w[0] != w[1]));
         // the next frame's input, the next pass
         assert_ne!(wet_pass(15.0, false), wet_pass(18.0, false));
+    }
+
+    /// A dry glaze's stroke (built up gradually, 39 pixels across, as on a tablet whose frames of
+    /// it held the canvas a quarter to most of a second: `per` stamps a frame for 24 frames on a
+    /// 2048 square canvas), its rule passes writing where `out` says: the median frame's time in
+    /// its render (on OpenGL the driver's work is done in it) and with the GPU waited for, the
+    /// whole stroke's with its end, ms; and the layer after.
+    fn glaze_frames(out: crate::RuleOut, per: usize) -> Option<([f64; 3], Vec<u8>)> {
+        use procraft_engine::geom::Vec2;
+        use std::time::Instant;
+        let gpu = Gpu::headless().ok()?;
+        gpu.emulate_rule_out(Some(out));
+        let side = 2048;
+        let mut doc = procraft_engine::document::Document::new(side, side);
+        let mut canvas = Canvas::new(&gpu, &doc).ok()?;
+        assert_eq!(canvas.pipelines.compute.as_ref().map(|c| c.rule_out), Some(out));
+        let id = doc.current();
+        let style =
+            StrokeStyle { rendering: Rendering::Gradual, ..StrokeStyle::new(StrokeTool::Paint, [0.2, 0.3, 0.8], 1.0) };
+        let stamp = |k: usize| {
+            let t = k as f32 * 2.0;
+            let x = 120.0 + t % 1800.0;
+            let y = 150.0 + (t / 1800.0).floor() * 160.0 + (t * 0.01).sin() * 60.0;
+            Stamp { time_ms: k as f64, distance: t, ..Stamp::round(Vec2::new(x, y), 19.5, 0.35) }
+        };
+        let ms = |t: Instant| t.elapsed().as_secs_f64() * 1000.0;
+        let (mut render, mut whole) = (Vec::new(), Vec::new());
+        canvas.begin_stroke(id, style);
+        let begun = Instant::now();
+        for f in 0..24 {
+            let lot: Vec<Stamp> = (f * per..(f + 1) * per).map(stamp).collect();
+            let t = Instant::now();
+            canvas.add_stamps(&lot);
+            canvas.render(&gpu, &mut doc, None);
+            render.push(ms(t));
+            gpu.flush();
+            whole.push(ms(t));
+        }
+        canvas.end_stroke();
+        // (and what a render held back for the next)
+        for _ in 0..100 {
+            canvas.render(&gpu, &mut doc, None);
+            if canvas.ops.is_empty() {
+                break;
+            }
+        }
+        gpu.flush();
+        let all = ms(begun);
+        let median = |mut v: Vec<f64>| {
+            v.sort_by(f64::total_cmp);
+            v.get(v.len() / 2).copied().unwrap_or(0.0)
+        };
+        Some(([median(render), median(whole), all], canvas.read_layer(&gpu, id).ok()?))
+    }
+
+    /// On OpenGL (ES) the rule passes write a part into storage textures, copied into the stroke as
+    /// textures, not into a buffer copied into it through a pixel buffer: a Mali-G68's driver
+    /// made the CPU wait on that copy, and a glaze's frames held the canvas 0.2 to 0.8 s (2 s once)
+    /// there. Both ways lay the same pixels, on any GPU (and a dual brush's carried part as the
+    /// plain pass lays it); and on OpenGL the stroke through textures takes no longer than through
+    /// the buffer, and on an Android tablet's OpenGL ES at most 0.92 of its time. At 20 stamps a
+    /// frame (a fast stroke's): a Legion's Adreno 750 81 to 90 ms against 119 to 135, 0.12 ms a
+    /// render against 0.37 to 0.52 (Vulkan, which keeps the buffer, 46 to 48 either way); its
+    /// screen off, 98 to 127 against 122 to 153 (0.73 to 0.88 of it), the renders 0.16 to 0.93 of
+    /// theirs; an RTX 5060's OpenGL 4.6 (`WGPU_BACKEND=gl`), whose driver doesn't wait so, 35 to 40
+    /// against 44 to 47.
+    #[test]
+    fn a_glaze_s_parts_go_into_the_stroke_as_textures_on_opengl() {
+        let Ok(gpu) = Gpu::headless() else { return };
+        // (an OpenGL ES without two storage textures in a stage writes the buffer still)
+        let gl = gpu.rule_out() == crate::RuleOut::Images;
+        assert!(gpu.is_gl() || !gl, "storage textures off OpenGL");
+        drop(gpu);
+        let per = std::env::var("GLAZE_STAMPS").ok().and_then(|v| v.parse().ok()).unwrap_or(20);
+        let Some((before, buffer_layer)) = glaze_frames(crate::RuleOut::Buffer, per) else { return };
+        let Some((after, image_layer)) = glaze_frames(crate::RuleOut::Images, per) else { return };
+        println!(
+            "glaze, {per} stamps a frame, gl {gl}: through a buffer {:.2} ms a frame in its render, {:.2} with the \
+             GPU, {:.0} ms the stroke; through textures {:.2}, {:.2}, {:.0}",
+            before[0], before[1], before[2], after[0], after[1], after[2]
+        );
+        let apart = buffer_layer.iter().zip(&image_layer).filter(|(a, b)| a.abs_diff(**b) > 1).count();
+        assert_eq!((buffer_layer.len(), apart), (image_layer.len(), 0));
+        assert!(image_layer.iter().skip(3).step_by(4).any(|&a| a > 0), "the glaze laid nothing");
+        // a dual brush's part carried through textures, as the plain pass lays it
+        let Ok(gpu) = Gpu::headless() else { return };
+        gpu.emulate_rule_out(Some(crate::RuleOut::Images));
+        assert!(gpu.check_carry(), "the carried pass through textures lays otherwise than the plain one");
+        if gl {
+            assert!(after[2] <= before[2], "through textures {after:?} against a buffer {before:?}");
+        }
+        if gl && cfg!(target_os = "android") {
+            assert!(after[2] <= before[2] * 0.92, "through textures {after:?} against a buffer {before:?}");
+        }
+    }
+
+    /// A dry glaze's stroke shown with its tip as a tablet draws it (`per` stamps a frame for 24
+    /// frames, a tip of `tip` stamps ahead of them; 39 pixels across on a 2048 square canvas), then
+    /// `still` frames of the pen held still (no new stamps, the same tip): the median moving frame's
+    /// time in its render and with the GPU waited for, the median still frame's, ms; the renders'
+    /// waits for the rule's lists; and the layer after.
+    fn glaze_tip_frames(per: usize, tip: usize, still: usize) -> Option<([f64; 4], u64, Vec<u8>)> {
+        use procraft_engine::geom::Vec2;
+        use std::time::Instant;
+        let gpu = Gpu::headless().ok()?;
+        let side = 2048;
+        let mut doc = procraft_engine::document::Document::new(side, side);
+        let mut canvas = Canvas::new(&gpu, &doc).ok()?;
+        let id = doc.current();
+        let style =
+            StrokeStyle { rendering: Rendering::Gradual, ..StrokeStyle::new(StrokeTool::Paint, [0.2, 0.3, 0.8], 1.0) };
+        let stamp = |k: usize| {
+            let t = k as f32 * 2.0;
+            let x = 120.0 + t % 1800.0;
+            let y = 150.0 + (t / 1800.0).floor() * 160.0 + (t * 0.01).sin() * 60.0;
+            Stamp { time_ms: k as f64, distance: t, ..Stamp::round(Vec2::new(x, y), 19.5, 0.35) }
+        };
+        let ms = |t: Instant| t.elapsed().as_secs_f64() * 1000.0;
+        let median = |mut v: Vec<f64>| {
+            v.sort_by(f64::total_cmp);
+            v.get(v.len() / 2).copied().unwrap_or(0.0)
+        };
+        let (mut render, mut whole, mut held, mut held_whole) = (Vec::new(), Vec::new(), Vec::new(), Vec::new());
+        canvas.begin_stroke(id, style);
+        assert!(canvas.shows_tip());
+        for f in 0..24 {
+            let kept: Vec<Stamp> = (f * per..(f + 1) * per).map(stamp).collect();
+            // (tapered to its end, as were the stroke to end there)
+            let ahead: Vec<Stamp> = ((f + 1) * per..(f + 1) * per + tip)
+                .map(|k| {
+                    let left = ((f + 1) * per + tip - k) as f32 / tip.max(1) as f32;
+                    Stamp { radius: stamp(k).radius * left.min(1.0), ..stamp(k) }
+                })
+                .collect();
+            let t = Instant::now();
+            canvas.add_stamps(&kept);
+            canvas.set_tip(&ahead);
+            canvas.render(&gpu, &mut doc, None);
+            render.push(ms(t));
+            gpu.flush();
+            whole.push(ms(t));
+            if f == 23 {
+                for _ in 0..still {
+                    let t = Instant::now();
+                    canvas.add_stamps(&[]);
+                    canvas.set_tip(&ahead);
+                    canvas.render(&gpu, &mut doc, None);
+                    held.push(ms(t));
+                    gpu.flush();
+                    held_whole.push(ms(t));
+                }
+            }
+        }
+        canvas.end_stroke();
+        for _ in 0..100 {
+            canvas.render(&gpu, &mut doc, None);
+            if canvas.ops.is_empty() {
+                break;
+            }
+        }
+        gpu.flush();
+        let waits = canvas.rule_lists_held().0;
+        let times = [median(render), median(whole), median(held), median(held_whole)];
+        Some((times, waits, canvas.read_layer(&gpu, id).ok()?))
+    }
+
+    /// A glaze's tip, the pen held still (no new stamps, the same tip), isn't laid again by rule:
+    /// it is still there. On OpenGL ES each frame laid it again from what was under it, a long tip
+    /// (as smoothing holds the pen's path back) many times a frame's new stamps, so held still a
+    /// slow GPU's frames took as long as moving ones. And the rule's lists are never waited for in
+    /// such a stroke. Held still, 20 stamps a frame and a tip of 120, with the GPU: a Legion's
+    /// Adreno 750 (screen off) on OpenGL ES 1.65 to 1.69 ms against 2.61 to 2.78 moving, now 0.11,
+    /// on Vulkan 2.90 against 2.82, now 1.03 against 2.91; an RTX 5060's OpenGL 4.6 1.13 against
+    /// 1.43, now 0.20 against 1.94 (Vulkan 0.07 against 0.57). Moving, a render's own time (the
+    /// queue's writes staged in it) was a third of a frame's on the Adreno's OpenGL ES, three
+    /// quarters on the RTX's OpenGL.
+    #[test]
+    fn a_glaze_s_tip_held_still_isnt_laid_again() {
+        let (per, tip) = (20, 120);
+        let Some((moved, waits, still_layer)) = glaze_tip_frames(per, tip, 8) else { return };
+        let Some((_, _, layer)) = glaze_tip_frames(per, tip, 0) else { return };
+        println!(
+            "glaze, {per} stamps a frame with a tip of {tip}: a moving frame {:.2} ms in its render, {:.2} with the \
+             GPU; held still {:.2}, {:.2}; {waits} waits for the rule's lists",
+            moved[0], moved[1], moved[2], moved[3]
+        );
+        let apart = layer.iter().zip(&still_layer).filter(|(a, b)| a.abs_diff(**b) > 1).count();
+        assert_eq!((layer.len(), apart), (still_layer.len(), 0), "held still, the stroke ends otherwise");
+        assert!(layer.iter().skip(3).step_by(4).any(|&a| a > 0), "the glaze laid nothing");
+        assert_eq!(waits, 0, "a glaze's renders waited for the rule's lists");
+        assert!(moved[3] <= moved[1] * 0.45 + 0.1, "held still {moved:?}");
+    }
+
+    /// A dual brush's stroke (`wet`: of wet paint, its tips laid in place) shown with its tips as a
+    /// tablet draws it (8 stamps a frame for 6 frames, tips of 24 ahead), then `still` frames of the
+    /// pen held still (no new stamps, the same tips): the picture after the last moving frame and
+    /// after the still ones, and the layer once the stroke ends; and the ops the still frames
+    /// queued. None where the stroke shows no such tips.
+    fn dual_tips_held_still(wet: bool, still: usize) -> Option<([Vec<u8>; 3], usize)> {
+        use procraft_engine::geom::Vec2;
+        let gpu = Gpu::headless().ok()?;
+        let mut doc = procraft_engine::document::Document::new(512, 160);
+        let mut canvas = Canvas::new(&gpu, &doc).ok()?;
+        let id = doc.current();
+        canvas.fill_layer(id, [176, 92, 57]);
+        canvas.render_finished(&gpu, &mut doc);
+        let paint = StrokeStyle::new(StrokeTool::Paint, [0.2, 0.4, 0.8], 1.0);
+        let style = if wet { StrokeStyle { wet_pull: Some(0.75), dilution: 0.5, ..paint } } else { paint };
+        canvas.begin_dual_stroke(id, style, SecondStroke { style: paint, mode: 0, threshold: -1.0, classic: false });
+        if !(if wet { canvas.shows_in_place_tip() } else { canvas.shows_dual_tip() }) {
+            return None;
+        }
+        let stamp = |k: usize, dy: f32| {
+            let t = k as f32 * 3.0;
+            let at = Vec2::new(40.0 + t, 80.0 + dy + (t * 0.03).sin() * 30.0);
+            Stamp { time_ms: k as f64 * 8.0, distance: t, ..Stamp::round(at, 14.0, 0.6) }
+        };
+        let run = |from: usize, n: usize, dy: f32| (from..from + n).map(|k| stamp(k, dy)).collect::<Vec<_>>();
+        let set_tips = |canvas: &mut Canvas, from: usize| {
+            let (tip, second) = (run(from, 24, 0.0), run(from, 24, 4.0));
+            if wet {
+                canvas.set_in_place_tip(&tip, &second);
+            } else {
+                canvas.set_dual_tip(&tip, &second);
+            }
+        };
+        for f in 0..6 {
+            canvas.add_second_stamps(&run(f * 8, 8, 4.0));
+            canvas.add_stamps(&run(f * 8, 8, 0.0));
+            set_tips(&mut canvas, (f + 1) * 8);
+            canvas.render_finished(&gpu, &mut doc);
+        }
+        let moved = canvas.read_composite(&gpu).ok()?;
+        let mut queued = 0;
+        for _ in 0..still {
+            canvas.add_second_stamps(&[]);
+            canvas.add_stamps(&[]);
+            set_tips(&mut canvas, 48);
+            queued += canvas.ops.len();
+            canvas.render_finished(&gpu, &mut doc);
+        }
+        let held = canvas.read_composite(&gpu).ok()?;
+        canvas.end_stroke();
+        canvas.render_finished(&gpu, &mut doc);
+        Some(([moved, held, canvas.read_layer(&gpu, id).ok()?], queued))
+    }
+
+    /// A dual brush's tips (`wet`: laid in place), the pen held still, stay as drawn: nothing is
+    /// queued for them (laid again, by rule or in place, from what was under them, each frame kept
+    /// a slow GPU as busy held still as moving), the picture shown stays, and the stroke ends as it
+    /// would have.
+    fn dual_tips_held_still_stay(wet: bool) {
+        let Some(([moved, held, layer], queued)) = dual_tips_held_still(wet, 4) else {
+            println!("no such tips on this device");
+            return;
+        };
+        let Some(([_, _, unheld], _)) = dual_tips_held_still(wet, 0) else { return };
+        assert_eq!(queued, 0, "held still, the tips were laid again");
+        assert!(moved == held, "held still, the picture changed");
+        assert!(layer == unheld, "held still, the stroke ends otherwise");
+        assert!(layer.as_chunks::<4>().0.iter().any(|p| *p != [176, 92, 57, 255]), "the stroke laid nothing");
+    }
+
+    #[test]
+    fn a_dual_brush_s_tips_held_still_arent_laid_again() {
+        dual_tips_held_still_stay(false);
+    }
+
+    #[test]
+    fn a_tip_laid_in_place_held_still_isnt_laid_again() {
+        dual_tips_held_still_stay(true);
+    }
+}
+
+/// The log's line on how a canvas's composite is made (see `Canvas::tell_composite_path`): the
+/// GPU and its API, from every layer or around the cached pictures, where the background is
+/// drawn, and whether texture copies are the GPU's own or drawn. A canvas showing its background
+/// only round new strokes points at the copy of the picture below, so the line names it.
+fn composite_note(backend: wgpu::Backend, gpu: &str, copies_drawn: bool, cached: bool, size: (u32, u32)) -> String {
+    let api = match backend {
+        wgpu::Backend::Vulkan => "Vulkan",
+        wgpu::Backend::Gl if cfg!(any(target_os = "android", target_os = "ios")) => "OpenGL ES",
+        wgpu::Backend::Gl => "OpenGL",
+        wgpu::Backend::Metal => "Metal",
+        wgpu::Backend::Dx12 => "DirectX 12",
+        _ => "another API",
+    };
+    let way = if cached {
+        "around cached pictures of the layers below and above those worked on, the background drawn into the \
+         picture below and that copied in"
+    } else {
+        "from every layer, the background drawn straight into it"
+    };
+    let copies = if copies_drawn { "drawn" } else { "the GPU's own" };
+    let (w, h) = size;
+    let each = "each change within its rectangle";
+    format!("canvas {w}x{h} composited on {api} ({gpu}) {way}, {each}; texture copies {copies}")
+}
+
+#[cfg(test)]
+mod composite_note_tests {
+    use super::*;
+
+    /// The line names the API, the GPU, the way the composite is made with where the background is
+    /// drawn, and the copies.
+    #[test]
+    fn the_composite_note_names_the_api_the_way_the_background_and_the_copies() {
+        let cached = composite_note(wgpu::Backend::Gl, "PowerVR Rogue GE8320", true, true, (2048, 1536));
+        assert!(cached.starts_with("canvas 2048x1536 composited on OpenGL"), "{cached}");
+        assert!(cached.contains("(PowerVR Rogue GE8320)"), "{cached}");
+        assert!(cached.contains("cached pictures"), "{cached}");
+        assert!(cached.contains("background drawn into the picture below and that copied in"), "{cached}");
+        assert!(cached.ends_with("texture copies drawn"), "{cached}");
+        let every = composite_note(wgpu::Backend::Vulkan, "Mali-G52", false, false, (100, 80));
+        assert!(every.starts_with("canvas 100x80 composited on Vulkan (Mali-G52) from every layer"), "{every}");
+        assert!(every.contains("background drawn straight into it"), "{every}");
+        assert!(every.ends_with("texture copies the GPU's own"), "{every}");
+        assert!(!every.contains('\n') && every.len() < 240, "one short line: {every}");
+    }
+
+    /// Said once a canvas for each way it is made, as it is first made that way: not for each
+    /// render, nor for each change composited.
+    #[test]
+    fn the_composite_path_is_told_once_for_each_way() {
+        let Ok(gpu) = Gpu::headless() else { return eprintln!("skipped: no GPU") };
+        let mut doc = Document::new(64, 48);
+        let bottom = doc.current();
+        let top = doc.add_layer();
+        assert!(doc.set_current(bottom));
+        let mut canvas = Canvas::new(&gpu, &doc).unwrap();
+        assert_eq!(canvas.composite_told, 0, "nothing composited yet");
+        canvas.render(&gpu, &mut doc, None);
+        assert_eq!(canvas.composite_told, 1, "made from every layer");
+        canvas.set_resident_budget(64 << 20);
+        canvas.begin_stroke(bottom, StrokeStyle::new(StrokeTool::Paint, [0.0; 3], 1.0));
+        canvas.add_stamps(&[Stamp::round(procraft_engine::geom::Vec2::new(10.0, 10.0), 3.0, 1.0)]);
+        canvas.end_stroke();
+        canvas.render(&gpu, &mut doc, None);
+        assert!(canvas.composites_cached(), "made around the picture above ({top:?})");
+        assert_eq!(canvas.composite_told, 3, "and around its caches");
+        canvas.render(&gpu, &mut doc, None);
+        assert_eq!(canvas.composite_told, 3);
+        assert_eq!(gpu.errors(), 0);
     }
 }

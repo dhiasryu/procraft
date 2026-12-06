@@ -61,6 +61,10 @@ const COALESCE_MOST: Duration = Duration::from_secs(3);
 /// How often a frame waiting for the GPU looks at it again (a frame asked for wakes it sooner).
 const BEHIND_LOOK_EVERY: Duration = Duration::from_millis(1);
 
+/// How often the loop, resting while a stroke is open, looks for its pen input waiting for the
+/// frames (see `Shared::pen_waits_for_frames`), should an event's wake have come just as it looked.
+const PEN_LOOK_EVERY: Duration = Duration::from_millis(4);
+
 /// Frames resting this long (none wanted) are timed to the refreshes again after missing too many
 /// latches (see [`Pacer::strained`]).
 const REST: Duration = Duration::from_millis(300);
@@ -196,6 +200,10 @@ pub(crate) fn draw_loop<S: Screen>(shared: &Shared, screen: &mut S, mut presente
                                 }
                             }
                         }
+                        // (an open stroke's input waiting for the frames is looked for now and then
+                        // too: an event's wake, told without the canvas, can come just as this
+                        // looks)
+                        None if shared.pen_waits_for_frames() => _ = shared.wake.wait_for(&mut st, PEN_LOOK_EVERY),
                         None => shared.wake.wait(&mut st),
                     }
                     Counts::add(&shared.counts.wakeups);
@@ -305,6 +313,8 @@ pub(crate) fn draw_loop<S: Screen>(shared: &Shared, screen: &mut S, mut presente
         let view = screen.view(&image);
         // when the input the frame being drawn shows came (see `log_notes::ink_taken`)
         let inked;
+        // how long the frame waited for the GPU, for the stroke's lag (see `stroke_lag.rs`)
+        let gpu_waited;
         {
             let mut guard = shared.lock();
             // frames held since the image was asked for (the brush studio's pad being drawn again
@@ -349,13 +359,17 @@ pub(crate) fn draw_loop<S: Screen>(shared: &Shared, screen: &mut S, mut presente
             }
             // the input this frame shows, timed to its being shown (see `log_notes::Pace`)
             inked = crate::log_notes::ink_taken();
+            shared.stroke_lag.lock().gathered(Instant::now());
             let waited = procraft_gpu::gpu_waited_here();
             #[cfg(test)]
             let draw_began = Instant::now();
             st.draw_frame(&view, format, size, profile, started);
             #[cfg(test)]
             let draw_took = draw_began.elapsed();
+            #[cfg(test)]
+            holds::shown(st.stroke.is_some().then_some(st.drawn_at));
             let waited = procraft_gpu::gpu_waited_here().saturating_sub(waited);
+            gpu_waited = waited;
             shared.lands_on.note(st);
             shared.frame_notes.note(st);
             let now = Instant::now();
@@ -376,6 +390,10 @@ pub(crate) fn draw_loop<S: Screen>(shared: &Shared, screen: &mut S, mut presente
                 let note = shared.frame_notes.said(Instant::now());
                 log::warn!("{}{note}", slow_frame_line(took, waited));
             }
+            // among the run's worst moments, if it is one (see `worst.rs`)
+            crate::worst::offer(took, "a canvas frame", || {
+                format!("; {}{}", slow_frame_line(took, waited), shared.frame_notes.about())
+            });
             // a second display showing the canvas draws it again now
             shared.wake.notify_all();
             // whoever waited on the lock meanwhile (a touch) has it next, before this thread's
@@ -384,6 +402,7 @@ pub(crate) fn draw_loop<S: Screen>(shared: &Shared, screen: &mut S, mut presente
         }
         screen.present(image);
         crate::log_notes::frame_shown(inked);
+        shared.stroke_lag.lock().shown(Instant::now(), gpu_waited);
         // timed from when it was to begin (a wait for the canvas or a late wake counts in it); its
         // GPU work, which the compositor waits for before it takes the frame, is looked at while
         // the next frame is waited for
@@ -467,6 +486,23 @@ pub(crate) mod holds {
         h.3 += 1;
         let (in_place, dry) = laid.map_or((0, 0), |n| (n.in_place, n.dry));
         h.4 = (h.4.0.saturating_add(in_place), h.4.1.saturating_add(dry));
+    }
+
+    /// When each frame drawn with a stroke open was drawn, and the time of the newest sample of the
+    /// stroke it drew (see [`take_shown`]).
+    static SHOWN: Mutex<Vec<(std::time::Instant, f64)>> = Mutex::new(Vec::new());
+
+    /// A frame was drawn now, with the open stroke's newest sample at `newest` (its time, ms), if a
+    /// stroke is open.
+    pub(crate) fn shown(newest: Option<f64>) {
+        if let Some(newest) = newest {
+            SHOWN.lock().unwrap_or_else(std::sync::PoisonError::into_inner).push((std::time::Instant::now(), newest));
+        }
+    }
+
+    /// The frames drawn with a stroke open since last asked (see [`shown`]).
+    pub(crate) fn take_shown() -> Vec<(std::time::Instant, f64)> {
+        std::mem::take(&mut *SHOWN.lock().unwrap_or_else(std::sync::PoisonError::into_inner))
     }
 
     /// What the frames held and laid since last asked (see [`Holds`]), and what the longest spent

@@ -76,7 +76,7 @@ pub struct SafeModeOffer {
 }
 
 /// What a plugin from outside the app shows on its card while Restricted mode is on.
-pub(crate) const RESTRICTED_NOTE: &str = "Restricted mode is on, so plugins from outside the app don't run. Turn it off at the top of this page to use this one.";
+pub(crate) use craft_plugin_host::trust::RESTRICTED_NOTE;
 
 /// What turning Restricted mode off asks first.
 pub const FULL_ACCESS_WARNING: &str = "Plugins can do anything ProCraft can do, including reading and changing your artworks and using the internet. Only turn on plugins from people you trust.";
@@ -87,11 +87,6 @@ pub(crate) const FULL_ACCESS_SENTENCE: &str = "This plugin can do anything ProCr
 /// What it adds to the import screen while Restricted mode is on.
 const RESTRICTED_OFFER: &str = " Restricted mode is on: turn it off on the Plugins page to use this plugin.";
 
-/// Where Restricted mode is written down in the plugin folder (`on` or `off`).
-const RESTRICTED_FILE: &str = "restricted";
-/// Where the plugins running in the foreground are noted, an id a line.
-const LIVE_FILE: &str = "live";
-
 /// The app's platform, held for plugins.
 pub(crate) struct Platform(pub(crate) Arc<dyn PluginPlatform>);
 
@@ -101,36 +96,12 @@ impl std::fmt::Debug for Platform {
     }
 }
 
-/// Safe mode's state: the plugins held off until the app asks about them, whether the app is in
-/// the foreground, and what the note in the folder says now.
-#[derive(Debug, Default)]
-pub(crate) struct SafeMode {
-    pub offer: Option<Vec<String>>,
-    pub foreground: bool,
-    pub noted: Vec<String>,
-}
-
-/// Restricted mode as written down in `store`; none if it never was.
-pub(crate) fn read_restricted(store: &Path) -> Option<bool> {
-    let text = crate::plugin_file::read_capped(&store.join(RESTRICTED_FILE), 16)?;
-    match String::from_utf8_lossy(&text).trim() {
-        "on" => Some(true),
-        "off" => Some(false),
-        _ => None,
-    }
-}
+/// Safe mode's state, Restricted mode as written down, and the plugins noted running.
+pub(crate) use craft_plugin_host::trust::{SafeMode, read_live, read_restricted};
 
 fn write_restricted(store: &Path, on: bool) -> bool {
-    // whole, so a start never finds it half written and decides it again
-    let written = crate::plugin_api::write_whole(&store.join(RESTRICTED_FILE), if on { b"on" } else { b"off" });
+    let written = craft_plugin_host::trust::write_restricted(&crate::plugin_api::AppStorage, store, on);
     written.map_err(|e| log::warn!("Restricted mode couldn't be kept: {e}")).is_ok()
-}
-
-/// The plugins noted as running in the foreground when the app last ended, as `store` has them.
-pub(crate) fn read_live(store: &Path) -> Vec<String> {
-    let text = crate::plugin_file::read_capped(&store.join(LIVE_FILE), 64 << 10).unwrap_or_default();
-    let ids = String::from_utf8_lossy(&text).lines().map(str::trim).map(str::to_owned).collect::<Vec<_>>();
-    ids.into_iter().filter(|id| crate::plugin_file::valid_id(id)).collect()
 }
 
 /// Whether plugin `id` is from outside the app: kept from any file but the app's own file of it,
@@ -138,12 +109,21 @@ pub(crate) fn read_live(store: &Path) -> Vec<String> {
 /// its id or where it came from.
 pub(super) fn community(list: &Listed, id: &str) -> bool {
     let kept = list.shapes.get(id).map(|shape| shape.digest.as_str());
-    !apps_own(list, id, kept)
+    list.shipped.community(id, kept)
 }
 
-/// Whether a file of plugin `id` holding `digest` is the app's own file of it.
-fn apps_own(list: &Listed, id: &str, digest: Option<&str>) -> bool {
-    matches!((list.shipped.get(id), digest), (Some(own), Some(digest)) if !own.is_empty() && own == digest)
+/// A plugin whose door copies start slowly, as compiling one under load does, and how slowly: for
+/// the tests that change its settings meanwhile.
+#[cfg(test)]
+pub(crate) static SLOW_DOOR_START: std::sync::Mutex<Option<(String, std::time::Duration)>> =
+    std::sync::Mutex::new(None);
+
+#[cfg(test)]
+fn slow_door_start(id: &str) {
+    let slow = SLOW_DOOR_START.lock().unwrap_or_else(|e| e.into_inner()).clone();
+    if let Some((_, wait)) = slow.filter(|(slow, _)| slow == id) {
+        std::thread::sleep(wait);
+    }
 }
 
 impl Plugins {
@@ -206,24 +186,9 @@ impl Plugins {
     pub(crate) fn note_live(&self) {
         let Some(store) = self.store.as_deref() else { return };
         let running = self.hooks.running_ids();
-        let mut safe = self.safe();
-        if safe.offer.is_some() {
-            return;
-        }
-        let noted = if safe.foreground { running } else { Vec::new() };
-        if noted == safe.noted {
-            return;
-        }
-        let path = store.join(LIVE_FILE);
-        let written = if noted.is_empty() {
-            std::fs::remove_file(&path)
-                .or_else(|e| if e.kind() == std::io::ErrorKind::NotFound { Ok(()) } else { Err(e) })
-        } else {
-            crate::storage::write(&path, noted.join("\n"))
-        };
-        match written {
-            Ok(()) => safe.noted = noted,
-            Err(e) => log::warn!("the running plugins couldn't be noted: {e}"),
+        let noted = self.safe().note(&crate::plugin_api::AppStorage, store, running);
+        if let Err(e) = noted {
+            log::warn!("the running plugins couldn't be noted: {e}");
         }
     }
 
@@ -260,6 +225,41 @@ impl Plugins {
         }
     }
 
+    /// Something of `kind` was exported to `path`, of the artwork named `name`: each version 2
+    /// plugin subscribed told, with a copy of the file in its own folder (`exports/…`) for it to
+    /// take.
+    pub(crate) fn export_done(&self, kind: &str, path: &std::path::Path, name: &str) {
+        let event = crate::plugin_host::PluginEvent::ExportDone;
+        if !self.hooks.v2_listens(event) {
+            return;
+        }
+        static EXPORTED: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+        let n = EXPORTED.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        let ext =
+            path.extension().map(|e| e.to_string_lossy().to_lowercase()).filter(|e| crate::plugin_file::safe_path(e));
+        let ext = ext.unwrap_or_else(|| "bin".to_owned());
+        let since = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default();
+        let file = format!("{}/{}-{n}.{ext}", crate::plugin_host::EXPORTS, since.as_millis());
+        let fields = serde_json::json!({
+            "kind": kind,
+            "name": name,
+            "file_name": crate::project::export_file_name(name.to_owned(), false),
+            "extension": ext,
+        });
+        for host in self.hooks.v2_hosts().into_iter().filter(|h| h.events() & event.bit() != 0) {
+            let mut told = fields.clone();
+            let copied = self.store.as_deref().is_some_and(|store| {
+                let to = crate::plugin_api::data_folder(store, &host.id).join(&file);
+                let made = to.parent().is_some_and(|folder| std::fs::create_dir_all(folder).is_ok());
+                made && std::fs::copy(path, &to).map_err(|e| log::warn!("an export for a plugin: {e}")).is_ok()
+            });
+            if copied && let Some(told) = told.as_object_mut() {
+                told.insert("file".into(), serde_json::json!(file));
+            }
+            host.post_event(event, &told);
+        }
+    }
+
     /// The events the version 2 plugins subscribed to, gathered again.
     pub(crate) fn rehook_v2(&self) {
         self.hooks.v2_rehook();
@@ -289,6 +289,8 @@ impl Plugins {
                 .map_err(|stop| format!("its doors couldn't start: {}", stop.text()))?;
             running.own(&host.id);
             running.own_marks(&host.id);
+            #[cfg(test)]
+            slow_door_start(&host.id);
             Some(running)
         };
         host.registry().doors.clone_from(&doors);
@@ -300,10 +302,96 @@ impl Plugins {
                 features: Arc::from([]),
                 marks: host.id.clone(),
             };
-            self.hooks.put_on_copy(copy, running, &doors);
+            // a brush engine's engines and imports there as soon as its copy is
+            let (engines, copier) = if doors.contains(&crate::plugin_run::Hook::Brushes) {
+                self.brush_engines_of(host, values)
+            } else {
+                (Vec::new(), None)
+            };
+            self.hooks.put_on_copy_with(copy, running, &doors, engines, copier);
+            self.tell_doors_again(host);
         }
         self.note_live();
         Ok(())
+    }
+
+    /// Version 2 plugin `host`'s copy behind its doors, just put on, told its settings as they are
+    /// now: one changed while the copy was starting (compiling it can take a second) told only the
+    /// copy that was on then. Each is read and told under the lock its changes are told under (a
+    /// card's under the list's, its own settings' under its registry's), so the last word is the
+    /// latest value either way.
+    fn tell_doors_again(&self, host: &Arc<HostShared>) {
+        // (as `open_doors` read them: its card's controls, or the settings it gave if it has none)
+        let list = self.listed();
+        let card = list.shapes.get(&host.id).is_some_and(|shape| shape.card);
+        let plugin = list.files.iter().find(|p| p.id == host.id && card && !p.controls.is_empty());
+        if let Some(plugin) = plugin {
+            for (at, control) in plugin.controls.iter().enumerate() {
+                self.hooks.control(&host.id, at, control.number());
+            }
+            return;
+        }
+        drop(list);
+        let registry = host.registry();
+        for (at, control) in registry.settings.iter().enumerate() {
+            self.hooks.control(&host.id, at, control.number());
+        }
+    }
+
+    /// Version 2 plugin `host` opening the brush engine door: the engines its card declares, and
+    /// how their imports are made on a copy of its code of their own (as version 1's are), told its
+    /// settings `values`.
+    fn brush_engines_of(
+        &self,
+        host: &Arc<HostShared>,
+        values: Vec<f32>,
+    ) -> (Vec<crate::plugin_brushes::BrushEngine>, Option<crate::hooks::Copier>) {
+        let Some(store) = self.store.as_deref() else { return (Vec::new(), None) };
+        let engines = crate::plugin_file::read_brush_engines(store, &host.id, &host.version);
+        let copier = crate::plugin_v2::read_code(store, &host.id, &host.version).map(|bytes| {
+            let id = host.id.clone();
+            let copier: crate::hooks::Copier = Arc::new(move |memory| {
+                let mut running = crate::plugin_run::Running::start_door_within(&bytes, &values, memory)?;
+                running.own(&id);
+                Ok(running)
+            });
+            copier
+        });
+        (engines, copier)
+    }
+
+    /// The folders granted to plugin `id`: those it was given (kept with it) and its card's folder
+    /// controls with a folder chosen, by their keys (`folder` for `<id>.folder`).
+    pub(crate) fn folder_grants(&self, id: &str) -> craft_plugin_host::folders::Grants {
+        let mut grants =
+            self.store.as_deref().map(|store| craft_plugin_host::folders::Grants::read(store, id)).unwrap_or_default();
+        let list = self.listed();
+        if let Some(plugin) = list.files.iter().find(|p| p.id == id) {
+            for control in &plugin.controls {
+                if let super::PluginControl::Folder { control } = control
+                    && let Some(location) = control.location.clone()
+                {
+                    let short = control.key.strip_prefix(id).and_then(|k| k.strip_prefix('.')).unwrap_or(&control.key);
+                    let label = control.chosen.clone().unwrap_or_else(|| control.label.clone());
+                    let grant = craft_plugin_host::folders::Grant { location, label };
+                    // its notes where the app keeps what it notes of a card's folder (version 1's
+                    // too), gone when another folder is chosen
+                    match self.store.as_deref() {
+                        Some(store) => {
+                            let notes = crate::plugin_file::chosen_folder_paths(store, id, &control.key).2;
+                            grants.insert_noted(short, grant, notes);
+                        }
+                        None => grants.insert(short, grant),
+                    }
+                }
+            }
+        }
+        grants
+    }
+
+    /// The app's way into folders, if it gave one.
+    pub(crate) fn folder_access(&self) -> Option<Arc<dyn crate::folders::FolderAccess>> {
+        self.folders.access()
     }
 
     /// Version 2 plugin `id`'s doors told its setting at `at` is `value` now.
@@ -602,7 +690,7 @@ impl Plugins {
     /// What the import screen adds about Restricted mode, for a file from outside the app.
     pub(crate) fn restricted_offer(&self, manifest: &crate::plugin_file::Manifest) -> Option<&'static str> {
         let list = self.listed();
-        let own = apps_own(&list, &manifest.id, Some(&manifest.shape.digest));
+        let own = list.shipped.apps_own(&manifest.id, Some(&manifest.shape.digest));
         (self.is_restricted() && !own).then_some(RESTRICTED_OFFER)
     }
 }
@@ -720,14 +808,7 @@ impl Plugins {
             let list = self.listed();
             ids.iter().filter_map(|id| list.files.iter().find(|p| p.id == *id).map(|p| p.name.clone())).collect()
         };
-        let named = match names.split_last() {
-            Some((last, rest)) if !rest.is_empty() => format!("{} and {last}", rest.join(", ")),
-            Some((last, _)) => last.clone(),
-            None => "some plugins".to_owned(),
-        };
-        let message = format!(
-            "ProCraft closed unexpectedly while these plugins were on: {named}. Start with them turned off? You can turn each on again on the Plugins page."
-        );
+        let message = craft_plugin_host::trust::safe_mode_question(&crate::plugin_v2::app(), &names);
         Some(SafeModeOffer { ids, names, message })
     }
 
@@ -766,6 +847,7 @@ impl Plugins {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use craft_plugin_host::trust::{LIVE_FILE, RESTRICTED_FILE};
 
     #[test]
     fn only_on_and_off_are_read_as_restricted_mode() {

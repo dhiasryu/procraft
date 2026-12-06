@@ -9,56 +9,34 @@
 //! mistakes: a message runs for at most [`MOST_MESSAGE_TIME`], and its memory is capped. One that
 //! traps or runs over is switched off and says why, as version 1's are.
 //!
-//! The module exports `memory`, `procraft_alloc(len: i32) -> i32` (where the app may write `len`
-//! bytes), `procraft_start() -> i32` (once, as it's turned on: 0 for started) and
-//! `procraft_message(at: i32, len: i32) -> i32` (a message, JSON text), and may export
-//! `procraft_stop()`. It imports only from `procraft@1` ([`IMPORTS_1`]).
+//! The module is built against the first interface (`craft@1`, or `procraft@1`, the same:
+//! [`craft_plugin_host::abi`]): it exports `memory`, `craft_alloc(len: i32) -> i32` (where the app
+//! may write `len` bytes), `craft_start() -> i32` (once, as it's turned on: 0 for started) and
+//! `craft_message(at: i32, len: i32) -> i32` (a message, JSON text), and may export `craft_stop()`
+//! (or the same under `procraft_`), and imports only the interface's functions.
 
 use std::collections::VecDeque;
-use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Condvar, Mutex, MutexGuard, Weak};
 use std::time::{Duration, Instant};
 
-use serde_json::{Value, json};
-use wasmi::errors::ErrorKind;
-use wasmi::{
-    Caller, Config, EnforcedLimits, Engine, Extern, Linker, Memory, Module, Store, StoreLimits, StoreLimitsBuilder,
-    TrapCode, TypedFunc, TypedResumableCall, ValType, WasmParams, WasmResults,
+use craft_plugin_host::runtime::{
+    self, Budget, Caller, Engine, Extern, Linker, Memory, Module, Store, StoreLimitsBuilder, TypedFunc, WasmParams,
+    WasmResults,
 };
+use serde_json::{Value, json};
 
 use crate::CanvasSession;
 use crate::plugin_commands::OwnedPluginStep;
-use crate::plugin_run::Stop;
+use crate::plugin_run::{Stop, guarded};
 use crate::plugins::{PluginAction, PluginControl, Plugins};
 
-/// The first plugin interface: the module its functions are imported from.
-pub(crate) const INTERFACE_1: &str = "procraft@1";
-
-const ALLOC: &str = "procraft_alloc";
-const START: &str = "procraft_start";
-const MESSAGE: &str = "procraft_message";
-const STOP: &str = "procraft_stop";
-const MEMORY: &str = "memory";
-
-use ValType::{I32, I64};
-
-/// Each function of `procraft@1`: its name, parameters and results. Never change one: add.
-pub(crate) const IMPORTS_1: &[(&str, &[ValType], &[ValType])] = &[
-    ("call", &[I32, I32, I32, I32], &[I32]),
-    ("reply", &[I32], &[I32]),
-    ("read_pixels", &[I64, I32, I32, I32, I32, I32], &[I32]),
-    ("write_pixels", &[I64, I32, I32, I32, I32, I32], &[I32]),
-    ("read_mask", &[I32, I32, I32, I32, I32], &[I32]),
-    ("write_mask", &[I32, I32, I32, I32, I32], &[I32]),
-    ("log", &[I32, I32, I32], &[]),
-];
+const MEMORY: &str = craft_plugin_host::abi::MEMORY;
 
 /// The most memory a plugin may have.
 const MOST_MEMORY: usize = 512 << 20;
 const MOST_TABLE: usize = 100_000;
-const MOST_CALLS_DEEP: usize = 1024;
 /// What starting may spend, and a message: the interpreter's steps, in slices, for at most so long.
 const START_FUEL: u64 = 4_000_000_000;
 const MESSAGE_FUEL: u64 = 4_000_000_000;
@@ -75,108 +53,39 @@ pub(crate) const MOST_REPLY: usize = 64 << 20;
 const MOST_WAITING: usize = 1024;
 /// The most pixels one read or write moves.
 const MOST_PIXELS: u64 = 4096 * 4096;
+/// The folder in a plugin's own where the files events hand it are put (`export.done`'s), emptied
+/// as it starts.
+pub(crate) const EXPORTS: &str = "exports";
 
-/// Whether `bytes` is a module a version 2 plugin can be: valid, importing only `procraft@1`'s
-/// functions with their types, and exporting what it must. Nothing in it runs.
+/// Whether `bytes` is a module a version 2 plugin can be: valid, importing only the interface's
+/// functions with their types (under any of its names), and exporting what it must. Nothing in it
+/// runs. (The app reads plugin files through the shared host, which checks this.)
+#[cfg(test)]
 pub(crate) fn can_load(bytes: &[u8]) -> bool {
-    guarded(|| {
-        let module = Module::new(&engine(), bytes).map_err(|_| Stop::Damaged)?;
-        let imports = module.imports().all(|import| {
-            let found = (import.module() == INTERFACE_1)
-                .then(|| IMPORTS_1.iter().find(|(name, ..)| *name == import.name()))
-                .flatten();
-            found.is_some_and(|(_, params, results)| {
-                import.ty().func().is_some_and(|f| f.params() == *params && f.results() == *results)
-            })
-        });
-        let exports = |name: &str, params: &[ValType], results: &[ValType]| {
-            module.exports().any(|e| {
-                e.name() == name && e.ty().func().is_some_and(|f| f.params() == params && f.results() == results)
-            })
-        };
-        let memory = module.exports().any(|e| e.name() == MEMORY && e.ty().memory().is_some());
-        let stop_fits = module
-            .exports()
-            .filter(|e| e.name() == STOP)
-            .all(|e| e.ty().func().is_some_and(|f| f.params().is_empty() && f.results().is_empty()));
-        Ok(imports
-            && memory
-            && exports(ALLOC, &[I32], &[I32])
-            && exports(START, &[], &[I32])
-            && exports(MESSAGE, &[I32, I32], &[I32])
-            && stop_fits)
-    })
-    .unwrap_or(false)
-}
-
-/// `run`, a panic in the interpreter or in our code counting as a crash of the plugin.
-fn guarded<T>(run: impl FnOnce() -> Result<T, Stop>) -> Result<T, Stop> {
-    catch_unwind(AssertUnwindSafe(run)).unwrap_or(Err(Stop::Crashed))
+    craft_plugin_host::abi::can_load(bytes).is_some()
 }
 
 fn engine() -> Engine {
-    let mut config = Config::default();
-    config.consume_fuel(true).enforced_limits(EnforcedLimits::strict()).set_max_recursion_depth(MOST_CALLS_DEEP);
-    Engine::new(&config)
+    craft_plugin_host::abi::engine()
 }
 
-fn stop_of(error: &wasmi::Error) -> Stop {
-    match (error.as_trap_code(), error.kind()) {
-        (Some(TrapCode::OutOfFuel), _) => Stop::TooSlow,
-        (Some(TrapCode::GrowthOperationLimited), _) | (_, ErrorKind::Instantiation(_)) => Stop::Memory,
-        _ => Stop::Crashed,
-    }
-}
+/// What a plugin can be told of as it happens, if it subscribed (`events.subscribe`): the shared
+/// host's events, the same names in every app.
+pub(crate) use craft_plugin_host::events::Event as PluginEvent;
 
-/// What a plugin can be told of as it happens, if it subscribed (`events.subscribe`).
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) enum PluginEvent {
-    StrokeEnd,
-    LayerAdd,
-    LayerChange,
-    DocumentOpen,
-    DocumentSave,
-    ColourChange,
-    ToolChange,
-}
-
-impl PluginEvent {
-    const ALL: [PluginEvent; 7] = [
-        PluginEvent::StrokeEnd,
-        PluginEvent::LayerAdd,
-        PluginEvent::LayerChange,
-        PluginEvent::DocumentOpen,
-        PluginEvent::DocumentSave,
-        PluginEvent::ColourChange,
-        PluginEvent::ToolChange,
-    ];
-
-    /// Its name, as a plugin subscribes to it and is told it. Never changed.
-    pub(crate) fn name(self) -> &'static str {
-        match self {
-            PluginEvent::StrokeEnd => "stroke.end",
-            PluginEvent::LayerAdd => "layer.add",
-            PluginEvent::LayerChange => "layer.change",
-            PluginEvent::DocumentOpen => "document.open",
-            PluginEvent::DocumentSave => "document.save",
-            PluginEvent::ColourChange => "colour.change",
-            PluginEvent::ToolChange => "tool.change",
-        }
-    }
-
-    pub(crate) fn named(name: &str) -> Option<PluginEvent> {
-        PluginEvent::ALL.into_iter().find(|e| e.name() == name)
-    }
-
-    pub(crate) fn bit(self) -> u64 {
-        1 << (self as u32)
-    }
-
-    /// Whether only the latest of it matters: one waiting is replaced, not added to.
-    fn coalesces(self) -> bool {
-        matches!(self, PluginEvent::LayerChange | PluginEvent::ColourChange)
-    }
-}
+/// The events this app tells (none of frames: it has Animation Assist's, not a timeline's).
+pub(crate) const TOLD: &[PluginEvent] = &[
+    PluginEvent::StrokeEnd,
+    PluginEvent::LayerAdd,
+    PluginEvent::LayerChange,
+    PluginEvent::DocumentOpen,
+    PluginEvent::DocumentSave,
+    PluginEvent::ColourChange,
+    PluginEvent::ToolChange,
+    PluginEvent::ExportDone,
+    PluginEvent::GalleryOpen,
+    PluginEvent::DocumentClose,
+];
 
 /// A command a plugin added (`commands.register`): run by name, `<plugin id>:<name>`.
 #[derive(Clone, Debug, PartialEq)]
@@ -274,6 +183,10 @@ fn locked<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
 impl HostShared {
     pub(crate) fn new(id: String, version: String, store: Option<PathBuf>, plugins: Weak<Plugins>) -> Arc<HostShared> {
         let kept = crate::plugin_api::Kept::read(store.as_deref(), &id);
+        // what earlier runs' events handed it and it left (`export.done`'s files) goes
+        if let Some(store) = &store {
+            let _ = std::fs::remove_dir_all(crate::plugin_api::data_folder(store, &id).join(EXPORTS));
+        }
         Arc::new(HostShared {
             id,
             version,
@@ -294,11 +207,12 @@ impl HostShared {
 
     /// Whether it started, and has no message waiting or on: what it does as it starts, or for
     /// what was posted to it, is done.
-    #[cfg_attr(not(test), allow(dead_code))]
     pub(crate) fn idle(&self) -> bool {
-        self.started.load(Ordering::Acquire)
-            && !self.busy.load(Ordering::Acquire)
-            && locked(&self.queue).waiting.is_empty()
+        // what is on and what waits, read together under the queue's lock: the plugin's thread
+        // takes a message and says it is on it under that lock, so a message taken between reading
+        // one and the other can't read as neither
+        let queue = locked(&self.queue);
+        self.started.load(Ordering::Acquire) && !self.busy.load(Ordering::Acquire) && queue.waiting.is_empty()
     }
 
     pub(crate) fn registry(&self) -> MutexGuard<'_, Registry> {
@@ -369,13 +283,7 @@ impl HostShared {
         if self.events() & event.bit() == 0 {
             return;
         }
-        let mut message = json!({ "type": "event", "event": event.name() });
-        if let (Some(message), Some(fields)) = (message.as_object_mut(), fields.as_object()) {
-            for (k, v) in fields {
-                message.insert(k.clone(), v.clone());
-            }
-        }
-        self.post_as(Some(event), message);
+        self.post_as(Some(event), event.message(fields));
     }
 
     /// A timer, due in `after` and then every `every` (none: once): its number.
@@ -385,6 +293,12 @@ impl HostShared {
         queue.timers.push(Timer { id, due: Instant::now() + after, every });
         self.ready.notify_all();
         id
+    }
+
+    /// Whether a timer of its waits.
+    #[cfg(test)]
+    pub(crate) fn timers_waiting(&self) -> bool {
+        !locked(&self.queue).timers.is_empty()
     }
 
     pub(crate) fn cancel_timer(&self, id: u64) -> bool {
@@ -441,7 +355,6 @@ impl HostShared {
 
 /// What a plugin's module reaches while it runs.
 pub(crate) struct HostState {
-    limits: StoreLimits,
     pub(crate) shared: Arc<HostShared>,
     /// The reply to its last call, until it takes it.
     reply: Vec<u8>,
@@ -449,6 +362,14 @@ pub(crate) struct HostState {
     step: Option<OwnedPluginStep>,
     /// How long this message waited for a stroke being drawn to end: not counted against its time.
     waited: Duration,
+    /// What its last utility made (`craft_plugin_host::utilities`), until it reads it.
+    answer: Vec<u8>,
+}
+
+impl craft_plugin_host::utilities::UtilityData for HostState {
+    fn answer(&mut self) -> &mut Vec<u8> {
+        &mut self.answer
+    }
 }
 
 impl HostState {
@@ -466,6 +387,11 @@ impl HostState {
         self.waited += waited;
         self.step = Some(step);
         Some(session)
+    }
+
+    /// `time` the app spent on a call's own work, not counted against the message's time.
+    pub(crate) fn not_counted(&mut self, time: Duration) {
+        self.waited += time;
     }
 
     /// The artwork open, to read.
@@ -491,8 +417,8 @@ struct Running {
     calls: Calls,
 }
 
-/// `func` called with `params` on `left` steps, in slices, until `until`; cut short once the plugin
-/// is asked to stop.
+/// `func` called with `params` on `left` steps, in slices, until `until` (put off by the time it
+/// waited for the pen); cut short once the plugin is asked to stop.
 fn long_call<P: WasmParams, R: WasmResults>(
     store: &mut Store<HostState>,
     func: &TypedFunc<P, R>,
@@ -500,32 +426,14 @@ fn long_call<P: WasmParams, R: WasmResults>(
     left: &mut u64,
     until: Instant,
 ) -> Result<R, Stop> {
-    let give = (*left).min(FUEL_SLICE);
-    *left -= give;
-    store.set_fuel(give).map_err(|_| Stop::Damaged)?;
-    let mut call = func.call_resumable(&mut *store, params).map_err(|e| stop_of(&e))?;
-    loop {
-        match call {
-            TypedResumableCall::Finished(result) => {
-                *left += store.get_fuel().unwrap_or(0);
-                return Ok(result);
-            }
-            TypedResumableCall::HostTrap(_) => return Err(Stop::Crashed),
-            TypedResumableCall::OutOfFuel(paused) => {
-                if store.data().shared.stopping() {
-                    return Err(Stop::Cancelled);
-                }
-                let need = paused.required_fuel();
-                if need > *left || *left == 0 || Instant::now() >= until + store.data().waited {
-                    return Err(Stop::TooSlow);
-                }
-                let give = (*left).min(FUEL_SLICE.max(need));
-                *left -= give;
-                store.set_fuel(give).map_err(|_| Stop::Damaged)?;
-                call = paused.resume(&mut *store).map_err(|e| stop_of(&e))?;
-            }
-        }
-    }
+    let budget = Budget {
+        left,
+        slice: FUEL_SLICE,
+        until,
+        later: |state: &HostState| state.waited,
+        cancelled: |state: &HostState| state.shared.stopping(),
+    };
+    func.call_sliced(store, params, budget).map_err(|e| Stop::of(&e))
 }
 
 fn memory_of(caller: &Caller<'_, HostState>) -> Option<Memory> {
@@ -558,50 +466,40 @@ fn rect_on(size: (u32, u32), x: i32, y: i32, w: i32, h: i32) -> Option<(procraft
 /// is called on the app's own paths (a pen's sample, a stroke, a key), so it reaches nothing of the
 /// app's. A method answers the error `refused`, the pixel and mask doors nothing; it may write to
 /// the log.
-pub(crate) fn link_door(linker: &mut Linker<crate::plugin_commands::Host>) -> Result<(), wasmi::Error> {
-    type DoorCaller<'a> = Caller<'a, crate::plugin_commands::Host>;
-    linker.func_wrap(INTERFACE_1, "call", |_: DoorCaller<'_>, _: i32, _: i32, _: i32, _: i32| -> i32 { -1 })?;
-    linker.func_wrap(INTERFACE_1, "reply", |_: DoorCaller<'_>, _: i32| -> i32 { 0 })?;
-    linker.func_wrap(
-        INTERFACE_1,
-        "read_pixels",
-        |_: DoorCaller<'_>, _: i64, _: i32, _: i32, _: i32, _: i32, _: i32| -> i32 { 0 },
-    )?;
-    linker.func_wrap(
-        INTERFACE_1,
-        "write_pixels",
-        |_: DoorCaller<'_>, _: i64, _: i32, _: i32, _: i32, _: i32, _: i32| -> i32 { 0 },
-    )?;
-    linker.func_wrap(INTERFACE_1, "read_mask", |_: DoorCaller<'_>, _: i32, _: i32, _: i32, _: i32, _: i32| -> i32 {
-        0
-    })?;
-    linker.func_wrap(
-        INTERFACE_1,
-        "write_mask",
-        |_: DoorCaller<'_>, _: i32, _: i32, _: i32, _: i32, _: i32| -> i32 { 0 },
-    )?;
-    linker.func_wrap(INTERFACE_1, "log", |caller: DoorCaller<'_>, level: i32, at: i32, len: i32| {
-        let memory = caller.get_export(MEMORY).and_then(wasmi::Extern::into_memory);
-        let (Some(memory), Ok(at), Ok(len)) = (memory, usize::try_from(at), usize::try_from(len)) else { return };
-        let mut bytes = vec![0_u8; len.min(4096)];
-        if memory.read(&caller, at, &mut bytes).is_err() {
-            return;
-        }
-        let text = String::from_utf8_lossy(&bytes);
-        let id = &caller.data().owner;
-        match level {
-            2 => log::error!("plugin {id} (a door): {text}"),
-            1 => log::warn!("plugin {id} (a door): {text}"),
-            _ => log::info!("plugin {id} (a door): {text}"),
-        }
-    })?;
+pub(crate) fn link_door(linker: &mut Linker<crate::plugin_commands::Host>) -> Result<(), runtime::Error> {
+    craft_plugin_host::doors::link(linker)
+}
+
+impl craft_plugin_host::utilities::UtilityData for crate::plugin_commands::Host {
+    fn answer(&mut self) -> &mut Vec<u8> {
+        &mut self.answer
+    }
+
+    fn handed(&self, from: i32, len: i32) {
+        self.reads(from, len);
+    }
+}
+
+impl craft_plugin_host::doors::DoorData for crate::plugin_commands::Host {
+    fn owner(&self) -> &str {
+        &self.owner
+    }
+}
+
+/// The first interface's functions, put in `linker` under each of its names (`craft@1`,
+/// `procraft@1`, …): a module imports from one.
+fn link_1(linker: &mut Linker<HostState>) -> Result<(), runtime::Error> {
+    for family in craft_plugin_host::format::FAMILIES {
+        let interface = craft_plugin_host::format::interface(family, craft_plugin_host::abi::API);
+        link_1_as(linker, &interface)?;
+        craft_plugin_host::utilities::link(linker, &interface)?;
+    }
     Ok(())
 }
 
-/// `procraft@1`'s functions, put in `linker`.
-fn link_1(linker: &mut Linker<HostState>) -> Result<(), wasmi::Error> {
+fn link_1_as(linker: &mut Linker<HostState>, interface: &str) -> Result<(), runtime::Error> {
     linker.func_wrap(
-        INTERFACE_1,
+        interface,
         "call",
         |mut caller: Caller<'_, HostState>, method: i32, method_len: i32, args: i32, args_len: i32| -> i32 {
             let name = read_bytes(&caller, method, method_len, MOST_METHOD).and_then(|b| String::from_utf8(b).ok());
@@ -627,12 +525,12 @@ fn link_1(linker: &mut Linker<HostState>) -> Result<(), wasmi::Error> {
             if ok { len } else { -len - 1 }
         },
     )?;
-    linker.func_wrap(INTERFACE_1, "reply", |mut caller: Caller<'_, HostState>, to: i32| -> i32 {
+    linker.func_wrap(interface, "reply", |mut caller: Caller<'_, HostState>, to: i32| -> i32 {
         let reply = std::mem::take(&mut caller.data_mut().reply);
         i32::from(write_bytes(&mut caller, to, &reply))
     })?;
     linker.func_wrap(
-        INTERFACE_1,
+        interface,
         "read_pixels",
         |mut caller: Caller<'_, HostState>, layer: i64, x: i32, y: i32, w: i32, h: i32, to: i32| -> i32 {
             let Some(session) = caller.data().reading() else { return 0 };
@@ -644,7 +542,7 @@ fn link_1(linker: &mut Linker<HostState>) -> Result<(), wasmi::Error> {
         },
     )?;
     linker.func_wrap(
-        INTERFACE_1,
+        interface,
         "write_pixels",
         |mut caller: Caller<'_, HostState>, layer: i64, x: i32, y: i32, w: i32, h: i32, from: i32| -> i32 {
             let Some(session) = caller.data().reading() else { return 0 };
@@ -658,7 +556,7 @@ fn link_1(linker: &mut Linker<HostState>) -> Result<(), wasmi::Error> {
         },
     )?;
     linker.func_wrap(
-        INTERFACE_1,
+        interface,
         "read_mask",
         |mut caller: Caller<'_, HostState>, x: i32, y: i32, w: i32, h: i32, to: i32| -> i32 {
             let Some(session) = caller.data().reading() else { return 0 };
@@ -669,7 +567,7 @@ fn link_1(linker: &mut Linker<HostState>) -> Result<(), wasmi::Error> {
         },
     )?;
     linker.func_wrap(
-        INTERFACE_1,
+        interface,
         "write_mask",
         |mut caller: Caller<'_, HostState>, x: i32, y: i32, w: i32, h: i32, from: i32| -> i32 {
             let Some(session) = caller.data().reading() else { return 0 };
@@ -682,7 +580,7 @@ fn link_1(linker: &mut Linker<HostState>) -> Result<(), wasmi::Error> {
             i32::from(session.plugin_write_selection(rect, &part))
         },
     )?;
-    linker.func_wrap(INTERFACE_1, "log", |caller: Caller<'_, HostState>, level: i32, at: i32, len: i32| {
+    linker.func_wrap(interface, "log", |caller: Caller<'_, HostState>, level: i32, at: i32, len: i32| {
         let Some(text) = read_bytes(&caller, at, len, 4096).map(|b| String::from_utf8_lossy(&b).into_owned()) else {
             return;
         };
@@ -699,8 +597,11 @@ fn link_1(linker: &mut Linker<HostState>) -> Result<(), wasmi::Error> {
 impl Running {
     /// `bytes` started for `shared`: instantiated, then `procraft_start` called.
     fn start(bytes: &[u8], shared: Arc<HostShared>) -> Result<Running, Stop> {
-        let engine = engine();
-        let module = Module::new(&engine, bytes).map_err(|_| Stop::Damaged)?;
+        use craft_plugin_host::abi::{ALLOC, MESSAGE, START, STOP};
+        // the names its exports carry
+        let names = craft_plugin_host::abi::can_load(bytes).ok_or(Stop::Damaged)?;
+        let module = Module::new(&engine(), bytes).map_err(|_| Stop::Damaged)?;
+        let engine = module.engine();
         let limits = StoreLimitsBuilder::new()
             .memory_size(MOST_MEMORY)
             .table_elements(MOST_TABLE)
@@ -709,20 +610,23 @@ impl Running {
             .tables(1)
             .trap_on_grow_failure(true)
             .build();
-        let mut store =
-            Store::new(&engine, HostState { limits, shared, reply: Vec::new(), step: None, waited: Duration::ZERO });
-        store.limiter(|state| &mut state.limits);
+        let mut store = Store::new(
+            engine,
+            HostState { shared, reply: Vec::new(), step: None, waited: Duration::ZERO, answer: Vec::new() },
+            limits,
+        );
         store.set_fuel(START_FUEL).map_err(|_| Stop::Damaged)?;
-        let mut linker = Linker::new(&engine);
+        let mut linker = Linker::new(engine);
         link_1(&mut linker).map_err(|_| Stop::Damaged)?;
-        let instance = linker.instantiate_and_start(&mut store, &module).map_err(|e| stop_of(&e))?;
+        let instance = linker.instantiate_and_start(&mut store, &module).map_err(|e| Stop::of(&e))?;
         let calls = Calls {
-            alloc: instance.get_typed_func(&store, ALLOC).map_err(|_| Stop::Damaged)?,
-            message: instance.get_typed_func(&store, MESSAGE).map_err(|_| Stop::Damaged)?,
-            stop: instance.get_typed_func(&store, STOP).ok(),
-            memory: instance.get_memory(&store, MEMORY).ok_or(Stop::Damaged)?,
+            alloc: instance.get_typed_func(&mut store, &names.export(ALLOC)).map_err(|_| Stop::Damaged)?,
+            message: instance.get_typed_func(&mut store, &names.export(MESSAGE)).map_err(|_| Stop::Damaged)?,
+            stop: instance.get_typed_func(&mut store, &names.export(STOP)).ok(),
+            memory: instance.get_memory(&mut store, MEMORY).ok_or(Stop::Damaged)?,
         };
-        let start: TypedFunc<(), i32> = instance.get_typed_func(&store, START).map_err(|_| Stop::Damaged)?;
+        let start: TypedFunc<(), i32> =
+            instance.get_typed_func(&mut store, &names.export(START)).map_err(|_| Stop::Damaged)?;
         let mut running = Running { store, calls };
         let mut left = START_FUEL;
         let started = long_call(&mut running.store, &start, (), &mut left, Instant::now() + MOST_MESSAGE_TIME);
@@ -820,13 +724,7 @@ pub(crate) mod tests {
     /// What a plugin reaches, for calling the API with no app around it.
     pub(crate) fn state() -> HostState {
         let shared = HostShared::new("jane.test".into(), "1.0.0".into(), None, Weak::new());
-        HostState {
-            limits: StoreLimitsBuilder::new().build(),
-            shared,
-            reply: Vec::new(),
-            step: None,
-            waited: Duration::ZERO,
-        }
+        HostState { shared, reply: Vec::new(), step: None, waited: Duration::ZERO, answer: Vec::new() }
     }
 
     #[test]
@@ -865,17 +763,6 @@ pub(crate) mod tests {
     }
 
     #[test]
-    fn events_have_names_of_their_own_and_bits_of_their_own() {
-        let mut bits = 0;
-        for event in PluginEvent::ALL {
-            assert_eq!(PluginEvent::named(event.name()), Some(event));
-            assert_eq!(bits & event.bit(), 0);
-            bits |= event.bit();
-        }
-        assert_eq!(PluginEvent::named("stroke.begin"), None);
-    }
-
-    #[test]
     fn only_the_latest_of_a_coalescing_event_waits_and_the_queue_has_an_end() {
         let shared = HostShared::new("jane.test".into(), "1.0.0".into(), None, Weak::new());
         shared.set_events(PluginEvent::ColourChange.bit() | PluginEvent::StrokeEnd.bit());
@@ -896,6 +783,56 @@ pub(crate) mod tests {
         assert_eq!(first["type"], "command");
         shared.stop();
         assert!(shared.next_message().is_none());
+    }
+
+    /// Idle means what was posted is done, however the threads fall: the plugin's thread taking a
+    /// message as idle is asked (busy threads beside them, as a build's load) never reads as idle
+    /// with the message not yet done.
+    #[test]
+    fn a_plugin_is_never_idle_while_a_message_posted_to_it_is_still_to_be_done() {
+        let shared = HostShared::new("jane.test".into(), "1.0.0".into(), None, Weak::new());
+        shared.started.store(true, Ordering::Release);
+        let done = Arc::new(AtomicU64::new(0));
+        let plugin = {
+            let (shared, done) = (Arc::clone(&shared), Arc::clone(&done));
+            std::thread::spawn(move || {
+                while shared.next_message().is_some() {
+                    done.fetch_add(1, Ordering::Relaxed);
+                    shared.busy.store(false, Ordering::Release);
+                }
+            })
+        };
+        let spinning = Arc::new(AtomicBool::new(true));
+        let load: Vec<_> = (0..std::thread::available_parallelism().map_or(4, |n| n.get()))
+            .map(|_| {
+                let spinning = Arc::clone(&spinning);
+                std::thread::spawn(move || {
+                    while spinning.load(Ordering::Relaxed) {
+                        std::hint::spin_loop();
+                    }
+                })
+            })
+            .collect();
+        let mut early = 0;
+        for posted in 1..=20_000_u64 {
+            shared.post(json!({ "type": "setting", "key": "n", "value": posted }));
+            while !shared.idle() {
+                std::hint::spin_loop();
+            }
+            if done.load(Ordering::Relaxed) != posted {
+                early += 1;
+                while done.load(Ordering::Relaxed) != posted {
+                    std::hint::spin_loop();
+                }
+            }
+        }
+        spinning.store(false, Ordering::Relaxed);
+        shared.stop();
+        plugin.join().unwrap();
+        for spinner in load {
+            spinner.join().unwrap();
+        }
+        assert_eq!(early, 0, "idle with the message posted not yet done, {early} times in 20000");
     }
 
     #[test]
