@@ -24,6 +24,9 @@ The APK is at the end of the run, in the artifact `philia-kanvas-arm64-v8a`.
 Without a release key it is signed with the debug key. It installs, but it can not update a
 release made with a release key.
 
+Signing key: see [SIGNING.md](SIGNING.md). One fixed key lets each APK install over the one
+before, with no uninstall.
+
 ## Build on your own machine
 
 ```

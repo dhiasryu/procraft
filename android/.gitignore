@@ -7,3 +7,8 @@ local.properties
 captures/
 .externalNativeBuild/
 .cxx/
+
+# signing keys: never in git (see philikanvas/SIGNING.md)
+*.p12
+*.jks
+*.keystore
