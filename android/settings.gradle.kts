@@ -23,3 +23,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "ProCraft"
 include(":app")
+include(":philikanvas")
