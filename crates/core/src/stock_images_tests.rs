@@ -161,7 +161,7 @@ fn the_library_names_each_picture_its_own_way_once_per_tab() {
         .unwrap();
     assert_eq!(named.name, expected);
     let papers: Vec<_> = library(true).iter().filter(|e| e.name.starts_with("Paper ")).collect();
-    assert_eq!(papers.len(), EXTRA_GRAINS.len());
+    assert_eq!(papers.len(), 0);
     assert!(papers.iter().enumerate().all(|(i, e)| e.name == format!("Paper {}", i + 1)));
     let shapes: Vec<_> =
         library(false).iter().filter_map(|e| e.name.strip_prefix("Shape ")?.parse::<u32>().ok()).collect();

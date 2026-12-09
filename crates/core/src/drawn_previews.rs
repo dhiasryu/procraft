@@ -20,16 +20,11 @@ use procraft_engine::zip::ZipReader;
 /// beside the code is the build's it was drawn by: once the code they are drawn by changes (see
 /// `build.rs`), they are another build's, and the brushes draw their own instead.
 #[cfg(not(test))]
-static STOCK: LazyLock<Option<ZipReader<'static>>> = LazyLock::new(|| {
-    #[cfg(stock_quick_looks)]
-    let bytes: &'static [u8] = include_bytes!("../../../assets/brushes/quick-look.zip");
-    #[cfg(not(stock_quick_looks))]
-    let bytes: &'static [u8] = &[];
-    drawn_here(bytes)
-});
+static STOCK: LazyLock<Option<ZipReader<'static>>> = LazyLock::new(|| None);
 
 /// The pictures archived in `bytes`, if this build's code drew them (the archive names the key of
 /// the code that drew them, `preview-key`); none if another build's, or not an archive.
+#[allow(dead_code)]
 pub(crate) fn drawn_here(bytes: &'static [u8]) -> Option<ZipReader<'static>> {
     let archive = ZipReader::new(bytes)?;
     (archive.read("preview-key")?.as_slice() == DRAWN_BY.as_bytes()).then_some(archive)

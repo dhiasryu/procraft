@@ -107,7 +107,6 @@ const IMAGES: &[(&str, &[u8])] = &[
     ("brush-artery-leather.jpg", include_bytes!("../../../assets/stock-sources/Brush-Artery-Leather.jpg")),
     ("brush-artery-lightning.jpg", include_bytes!("../../../assets/stock-sources/Brush-Artery-Lightning.jpg")),
     ("brush-artery-lightpeaks.jpg", include_bytes!("../../../assets/stock-sources/Brush-Artery-Lightpeaks.jpg")),
-    ("brush-artery-macro-paper.jpg", include_bytes!("../../../assets/stock-sources/Brush-Artery-Macro-Paper.jpg")),
     ("brush-artery-mess.png", include_bytes!("../../../assets/stock-sources/Brush-Artery-Mess.png")),
     ("brush-artery-neblua.jpg", include_bytes!("../../../assets/stock-sources/Brush-Artery-Neblua.jpg")),
     ("brush-artery-noise.jpg", include_bytes!("../../../assets/stock-sources/Brush-Artery-Noise.jpg")),
@@ -115,7 +114,6 @@ const IMAGES: &[(&str, &[u8])] = &[
     ("brush-artery-orange-peal.jpg", include_bytes!("../../../assets/stock-sources/Brush-Artery-Orange-Peal.jpg")),
     ("brush-artery-orbs.png", include_bytes!("../../../assets/stock-sources/Brush-Artery-Orbs.png")),
     ("brush-artery-pen-glow.jpg", include_bytes!("../../../assets/stock-sources/Brush-Artery-Pen-Glow.jpg")),
-    ("brush-artery-recycled.jpg", include_bytes!("../../../assets/stock-sources/Brush-Artery-Recycled.jpg")),
     ("brush-artery-refract.png", include_bytes!("../../../assets/stock-sources/Brush-Artery-Refract.png")),
     ("brush-artery-rust-1.jpg", include_bytes!("../../../assets/stock-sources/Brush-Artery-Rust-1.jpg")),
     ("brush-artery-rust-2.jpg", include_bytes!("../../../assets/stock-sources/Brush-Artery-Rust-2.jpg")),
@@ -131,7 +129,6 @@ const IMAGES: &[(&str, &[u8])] = &[
     ("brush-artery-tendril.jpg", include_bytes!("../../../assets/stock-sources/Brush-Artery-Tendril.jpg")),
     ("brush-artery-tentacle.jpg", include_bytes!("../../../assets/stock-sources/Brush-Artery-Tentacle.jpg")),
     ("brush-artery-textured-ink.png", include_bytes!("../../../assets/stock-sources/Brush-Artery-Textured-Ink.png")),
-    ("brush-artery-tire.jpg", include_bytes!("../../../assets/stock-sources/Brush-Artery-Tire.jpg")),
     ("brush-artery-torn.jpg", include_bytes!("../../../assets/stock-sources/Brush-Artery-Torn.jpg")),
     ("brush-artery-ultra-soft.jpg", include_bytes!("../../../assets/stock-sources/Brush-Artery-Ultra-Soft.jpg")),
     ("brush-artery-water-bleed.jpg", include_bytes!("../../../assets/stock-sources/Brush-Artery-Water-Bleed.jpg")),
@@ -190,15 +187,12 @@ const IMAGES: &[(&str, &[u8])] = &[
     ("brush-preset-medium.png", include_bytes!("../../../assets/stock-sources/Brush-Preset-Medium.png")),
     ("brush-preset-membrane.jpg", include_bytes!("../../../assets/stock-sources/Brush-Preset-Membrane.jpg")),
     ("brush-preset-mess.jpg", include_bytes!("../../../assets/stock-sources/Brush-Preset-Mess.jpg")),
-    ("brush-preset-murray.jpg", include_bytes!("../../../assets/stock-sources/Brush-Preset-Murray.jpg")),
     ("brush-preset-oil-pastel.jpg", include_bytes!("../../../assets/stock-sources/Brush-Preset-Oil-Pastel.jpg")),
     ("brush-preset-oval.png", include_bytes!("../../../assets/stock-sources/Brush-Preset-Oval.png")),
     ("brush-preset-paint-dab-1.jpg", include_bytes!("../../../assets/stock-sources/Brush-Preset-Paint-Dab-1.jpg")),
-    ("brush-preset-paper-macro.png", include_bytes!("../../../assets/stock-sources/Brush-Preset-Paper-Macro.png")),
     ("brush-preset-paper-mush.jpg", include_bytes!("../../../assets/stock-sources/Brush-Preset-Paper-Mush.jpg")),
     ("brush-preset-pastel-paper.jpg", include_bytes!("../../../assets/stock-sources/Brush-Preset-Pastel-Paper.jpg")),
     ("brush-preset-reticles.jpg", include_bytes!("../../../assets/stock-sources/Brush-Preset-Reticles.jpg")),
-    ("brush-preset-roll-1.jpg", include_bytes!("../../../assets/stock-sources/Brush-Preset-Roll-1.jpg")),
     ("brush-preset-scribble.jpg", include_bytes!("../../../assets/stock-sources/Brush-Preset-Scribble.jpg")),
     ("brush-preset-shade.jpg", include_bytes!("../../../assets/stock-sources/Brush-Preset-Shade.jpg")),
     ("brush-preset-sketch-paper.jpg", include_bytes!("../../../assets/stock-sources/Brush-Preset-Sketch-Paper.jpg")),
@@ -245,7 +239,6 @@ const IMAGES: &[(&str, &[u8])] = &[
     ("garden-grass.png", include_bytes!("../../../assets/stock-sources/Garden-Grass.png")),
     ("garden-gum.png", include_bytes!("../../../assets/stock-sources/Garden-Gum.png")),
     ("garden-leaf.png", include_bytes!("../../../assets/stock-sources/Garden-Leaf.png")),
-    ("garden-pond.jpg", include_bytes!("../../../assets/stock-sources/Garden-Pond.jpg")),
     ("garden-rocks.jpg", include_bytes!("../../../assets/stock-sources/Garden-Rocks.jpg")),
     ("gl-earth-grain.png", include_bytes!("../../../assets/stock-sources/GL-Earth-Grain.png")),
     ("gl-earth-shape.png", include_bytes!("../../../assets/stock-sources/GL-Earth-Shape.png")),
@@ -261,7 +254,6 @@ const IMAGES: &[(&str, &[u8])] = &[
     ("gl-sediment-shape.png", include_bytes!("../../../assets/stock-sources/GL-Sediment-Shape.png")),
     ("gl-summer-grain.png", include_bytes!("../../../assets/stock-sources/GL-Summer-Grain.png")),
     ("gl-summer-shape.png", include_bytes!("../../../assets/stock-sources/GL-Summer-Shape.png")),
-    ("gl-volcanic-grain.png", include_bytes!("../../../assets/stock-sources/GL-Volcanic-Grain.png")),
     ("gl-volcanic-shape.png", include_bytes!("../../../assets/stock-sources/GL-Volcanic-Shape.png")),
     ("glitch-2.jpg", include_bytes!("../../../assets/stock-sources/Glitch-2.jpg")),
     ("glitch.png", include_bytes!("../../../assets/stock-sources/Glitch.png")),
@@ -314,7 +306,6 @@ const IMAGES: &[(&str, &[u8])] = &[
     ("tessellated.png", include_bytes!("../../../assets/stock-sources/Tessellated.png")),
     ("undercoat.jpg", include_bytes!("../../../assets/stock-sources/Undercoat.jpg")),
     ("warby-canvas.jpg", include_bytes!("../../../assets/stock-sources/Warby-Canvas.jpg")),
-    ("wax-crayon-paper-2.jpg", include_bytes!("../../../assets/stock-sources/Wax-Crayon-Paper-2.jpg")),
     ("wax-crayon-paper.jpg", include_bytes!("../../../assets/stock-sources/Wax-Crayon-Paper.jpg")),
     ("weary-dots.jpg", include_bytes!("../../../assets/stock-sources/Weary-Dots.jpg")),
     ("wildgrass.jpg", include_bytes!("../../../assets/stock-sources/Wildgrass.jpg")),
@@ -391,19 +382,6 @@ pub(crate) struct LibraryImage {
     pub(crate) stock: StockImage,
 }
 
-// These grains ship with the artwork but aren't assigned to a preset.
-const EXTRA_GRAINS: &[&str] = &[
-    "brush-artery-macro-paper.jpg",
-    "brush-artery-recycled.jpg",
-    "brush-artery-tire.jpg",
-    "brush-preset-murray.jpg",
-    "brush-preset-paper-macro.png",
-    "brush-preset-roll-1.jpg",
-    "garden-pond.jpg",
-    "gl-volcanic-grain.png",
-    "wax-crayon-paper-2.jpg",
-];
-
 pub(crate) fn library(grain: bool) -> &'static [LibraryImage] {
     static TABS: LazyLock<[Vec<LibraryImage>; 2]> = LazyLock::new(|| {
         // The file names are only keys, never shown: a picture takes the name of the first stock
@@ -437,7 +415,7 @@ pub(crate) fn library(grain: bool) -> &'static [LibraryImage] {
             }
             let sides = uses.remove(&stock_key(file)).unwrap_or_else(|| {
                 let side = |shown: bool| (None, if shown { BTreeSet::from([false]) } else { BTreeSet::new() });
-                let grain = EXTRA_GRAINS.contains(&file);
+                let grain = false;
                 [side(!grain), side(grain)]
             });
             for ((word, unused, taken, images), (name, variants)) in tabs.iter_mut().zip(sides) {

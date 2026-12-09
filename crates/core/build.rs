@@ -27,7 +27,6 @@ const PREVIEW_FOLDERS: [&str; 3] = ["../engine/src", "../gpu/src", "src"];
 const LOCK: &str = "../../Cargo.lock";
 /// Where the app's version is written.
 const PROPERTIES: &str = "../../android/gradle.properties";
-const QUICK_LOOKS: &str = "../../assets/brushes/quick-look.zip";
 const STOCK_ART: [&str; 2] = ["../../assets/stock", "../../assets/stock-sources"];
 
 fn main() {
@@ -48,11 +47,6 @@ fn main() {
                 .map(|f| f.path())
                 .filter(|p| p.extension().is_some_and(|ext| ext == "png" || ext == "jpg")),
         );
-    }
-    println!("cargo:rerun-if-changed={QUICK_LOOKS}");
-    println!("cargo:rustc-check-cfg=cfg(stock_quick_looks)");
-    if Path::new(QUICK_LOOKS).is_file() {
-        println!("cargo:rustc-cfg=stock_quick_looks");
     }
     println!("cargo:rerun-if-changed={LOCK}");
     previews.sort();
