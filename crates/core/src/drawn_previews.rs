@@ -78,7 +78,9 @@ pub(crate) fn has_stock_png(look: u64) -> bool {
 /// How many bytes of kept strokes are held at most (each a PNG of the sample stroke's canvas,
 /// some tens of KB; the library as it ships takes about 44 MB, the rest of it kept on disk): past
 /// it the least recently used go.
-pub(crate) const KEPT_BYTES: usize = 32 << 20;
+/// Kept strokes held in memory at most: halved on 3-4 GB phones' range (was 32 MB) to leave
+/// room for the canvas, the brushes' grains and the undo history; strokes past it are re-drawn.
+pub(crate) const KEPT_BYTES: usize = 16 << 20;
 
 /// The strokes kept, the most recently used last.
 #[derive(Default)]
