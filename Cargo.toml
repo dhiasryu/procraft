@@ -49,6 +49,5 @@ opt-level = 2
 [profile.release]
 lto = "thin"
 debug = false
-# Android ships this library inside the APK, and the symbol table is of no use there: strip it.
-# (panic messages keep their text and their source names; only the symbol names go.)
-strip = true
+# Stripping symbols breaks UniFFI's bindgen (it reads UNIFFI_META_* from .symtab), so keep them.
+# Size win from stripping (~16 MB) is small next to the asset shrink; revisit with a post-build strip.
