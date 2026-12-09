@@ -85,9 +85,6 @@ jobs:
           print(f"Wrote {len(data)} bytes to the keystore file.")
           PY
           echo "PROCRAFT_KEYSTORE=$RUNNER_TEMP/release.p12" >> "$GITHUB_ENV"
-          else
-            echo "::warning::No release key set. The APK is signed with the debug key. It installs, but it can not update a release with a release key."
-          fi
 
       - uses: gradle/actions/setup-gradle@v4
 
