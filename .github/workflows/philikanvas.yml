@@ -62,7 +62,11 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.PHILIA_KEYSTORE_BASE64 }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
-            printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.p12"
+            printf '%s' "$KEYSTORE_BASE64" \
+              | tr -d '\r\n\t ' \
+              | sed 's/^data:[^,]*,//' \
+              | base64 -d > "$RUNNER_TEMP/release.p12" \
+              || { echo "::error::PHILIA_KEYSTORE_BASE64 is not valid base64. Paste the key file as one line."; exit 1; }
             echo "PROCRAFT_KEYSTORE=$RUNNER_TEMP/release.p12" >> "$GITHUB_ENV"
           else
             echo "::warning::No release key set. The APK is signed with the debug key. It installs, but it can not update a release with a release key."
