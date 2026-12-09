@@ -69,20 +69,32 @@ jobs:
             exit 0
           fi
           python3 - "$RUNNER_TEMP/release.p12" <<'PY'
-          import base64, os, re, sys
+          import base64, hashlib, os, re, sys
+
+          # Size and hash of the real key file. The secret must give the same hash.
+          EXPECTED_B64 = 5880
+          EXPECTED_SHA256 = "5cb56549208711bd347410c534169e8709c0d17e966a7d6e563e0ff18f0b8840"
 
           path = sys.argv[1]
           raw = os.environ.get("KEYSTORE_BASE64", "")
-          body = re.sub(r"[^A-Za-z0-9+/]", "", raw)
+          body = re.sub(r"[^A-Za-z0-9+/=]", "", raw)
           body += "=" * (-len(body) % 4)
           print(f"Keystore secret: {len(raw)} characters, {len(body)} base64 characters.")
-          if len(body) < 500:
-            print("::error::PHILIA_KEYSTORE_BASE64 is too short. Paste the content of keystore.b64 again, as one line.")
-            sys.exit(1)
-          data = base64.b64decode(body)
+          if len(body) != EXPECTED_B64:
+              print(f"::error::PHILIA_KEYSTORE_BASE64 has {len(body)} base64 characters, but the key file has {EXPECTED_B64}. The secret is cut or has other text. Copy the whole content of keystore.b64 again, as one line.")
+              sys.exit(1)
+          try:
+              data = base64.b64decode(body, validate=True)
+          except Exception as exc:
+              print(f"::error::PHILIA_KEYSTORE_BASE64 is not valid base64 ({exc}). Copy the whole content of keystore.b64 again, as one line.")
+              sys.exit(1)
+          digest = hashlib.sha256(data).hexdigest()
+          print(f"Wrote {len(data)} bytes to the keystore file. SHA-256: {digest}")
+          if digest != EXPECTED_SHA256:
+              print(f"::error::The key in the secret is not the Philia Kanvas release key. Expected SHA-256 {EXPECTED_SHA256}, got {digest}. Copy the whole content of keystore.b64 again.")
+              sys.exit(1)
           with open(path, "wb") as out:
-            out.write(data)
-          print(f"Wrote {len(data)} bytes to the keystore file (starts with {data[:2].hex()}).")
+              out.write(data)
           PY
           if ! keytool -list -keystore "$RUNNER_TEMP/release.p12" -storetype PKCS12 \
                -alias "$PROCRAFT_KEY_ALIAS" -storepass "$PROCRAFT_KEYSTORE_PASSWORD" > /dev/null 2>&1; then
