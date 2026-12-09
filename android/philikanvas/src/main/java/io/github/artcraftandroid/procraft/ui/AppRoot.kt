@@ -146,6 +146,8 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                     }
                 },
         ) {
+            // hoisted once per recomposition of this scope, instead of once per call site
+            val phone = isPhoneWidth()
             // the screen's cutouts (a camera's): the canvas runs under them, edge to edge, and the bars
             // keep their buttons out of them, the top bar's under them and the side bar beside them
             // (while a plugin keeps the whole interface clear of them, there are none to keep out of)
@@ -219,7 +221,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                 val halvesMoved = vm.barMoved(io.github.artcraftandroid.procraft.core.LayoutBar.TOP_LEFT) != null || vm.barMoved(io.github.artcraftandroid.procraft.core.LayoutBar.TOP_RIGHT) != null ||
                     halfSlides.any { it > 0f }
                 val rootDensity = androidx.compose.ui.platform.LocalDensity.current.density
-                if (!isPhoneWidth()) {
+                if (!phone) {
                     PartScaled(io.github.artcraftandroid.procraft.core.InterfacePart.TOP_BAR) {
                         if (!halvesMoved) {
                         // (at the bar's size: the drop is the interface's)
@@ -294,7 +296,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                     }
                 }
                 androidx.compose.animation.AnimatedVisibility(
-                    !isPhoneWidth() && vm.showSideBar && !sideGone && !vm.transforming && !vm.selecting && !vm.guideEditing && !vm.lightingStudioOpen && vm.cropRect == null && vm.textInfo == null &&
+                    !phone && vm.showSideBar && !sideGone && !vm.transforming && !vm.selecting && !vm.guideEditing && !vm.lightingStudioOpen && vm.cropRect == null && vm.textInfo == null &&
                         vm.opacityLayer == null &&
                         (vm.adjustment == null || vm.adjustPencil),
                     if (sideMoved != null) {
@@ -649,7 +651,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             // a colour dragged out goes over everything
             DropDot(vm)
             // phone: bottom toolbar on narrow screens (adaptive layout, scaffold)
-            if (isPhoneWidth()) {
+            if (phone) {
                 PhoneBottomBar(Modifier.align(Alignment.BottomCenter)) {
                     PhoneActionButtons(vm)
                     PhoneToolButtons(vm)
