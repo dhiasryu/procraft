@@ -60,6 +60,9 @@ jobs:
       - name: Release key
         env:
           KEYSTORE_BASE64: ${{ secrets.PHILIA_KEYSTORE_BASE64 }}
+          PROCRAFT_KEYSTORE_PASSWORD: ${{ secrets.PHILIA_KEYSTORE_PASSWORD }}
+          PROCRAFT_KEY_ALIAS: ${{ secrets.PHILIA_KEY_ALIAS }}
+          PROCRAFT_KEY_PASSWORD: ${{ secrets.PHILIA_KEY_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then
             echo "::warning::No release key set. The APK is signed with the debug key."
@@ -70,20 +73,23 @@ jobs:
 
           path = sys.argv[1]
           raw = os.environ.get("KEYSTORE_BASE64", "")
-          body = re.sub(r"^data:[^,]*,?", "", raw.strip())
-          body = re.sub(r"[^A-Za-z0-9+/=]", "", body)
-          body = body.rstrip("=")
+          body = re.sub(r"[^A-Za-z0-9+/]", "", raw)
           body += "=" * (-len(body) % 4)
           print(f"Keystore secret: {len(raw)} characters, {len(body)} base64 characters.")
-          try:
-            data = base64.b64decode(body, validate=True)
-          except Exception as err:
-            print(f"::error::PHILIA_KEYSTORE_BASE64 is not valid base64 ({err}). Paste the content of keystore.b64 again, as one line.")
+          if len(body) < 500:
+            print("::error::PHILIA_KEYSTORE_BASE64 is too short. Paste the content of keystore.b64 again, as one line.")
             sys.exit(1)
+          data = base64.b64decode(body)
           with open(path, "wb") as out:
             out.write(data)
-          print(f"Wrote {len(data)} bytes to the keystore file.")
+          print(f"Wrote {len(data)} bytes to the keystore file (starts with {data[:2].hex()}).")
           PY
+          if ! keytool -list -keystore "$RUNNER_TEMP/release.p12" -storetype PKCS12 \
+               -alias "$PROCRAFT_KEY_ALIAS" -storepass "$PROCRAFT_KEYSTORE_PASSWORD" > /dev/null 2>&1; then
+            echo "::error::The key file or the key settings do not match. Check PHILIA_KEYSTORE_BASE64, PHILIA_KEY_ALIAS and the passwords."
+            exit 1
+          fi
+          echo "The release key opens with alias '$PROCRAFT_KEY_ALIAS'."
           echo "PROCRAFT_KEYSTORE=$RUNNER_TEMP/release.p12" >> "$GITHUB_ENV"
 
       - uses: gradle/actions/setup-gradle@v4
