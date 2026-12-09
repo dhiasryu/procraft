@@ -6,3 +6,5 @@
 # the JNI functions the library exports are found by these names
 -keep class io.github.artcraftandroid.procraft.canvas.NativeWindows { *; }
 -dontwarn java.awt.**
+# flatten package names for a smaller APK (no behaviour change)
+-repackageclasses ''
