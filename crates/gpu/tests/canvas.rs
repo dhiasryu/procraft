@@ -1051,6 +1051,28 @@ fn a_turned_canvas_s_sides_are_smooth_and_an_upright_one_s_stay_sharp() {
     assert_eq!(pixel(&px, 400, 149, 49)[0], 0);
 }
 
+/// A turned canvas, its edge worked out from the view as it is drawn (not by the shader's
+/// derivatives, which a PowerVR B-Series' Vulkan drew nothing of the canvas with), covers as many
+/// target pixels as its area at the zoom, at every turn: the white 100 square at 1.2, 14400
+/// pixels (170 across its diagonal, within the 200 high target); within 0.2% (a wrong pixel size along the edge, the edge smoothed over a canvas pixel
+/// in place of a target pixel, say, is 10 or more times that), and its middle all canvas.
+#[test]
+fn a_turned_canvas_covers_its_area_in_target_pixels_with_its_edge_smoothed_from_the_view() {
+    let Some(gpu) = gpu() else { return };
+    let _check = NoErrors(&gpu);
+    let area = 100.0 * 100.0 * 1.2f64 * 1.2;
+    for degrees in [0.0f32, 7.0, 30.0, 45.0, 90.0, 133.0] {
+        let view =
+            View::centred(procraft_engine::geom::Vec2::new(50.0, 50.0), 1.2, degrees.to_radians(), (400, 200)).unwrap();
+        let px = shown_on_black(&gpu, &view);
+        let covered: f64 = px.chunks(4).map(|p| f64::from(p[0]) / 255.0).sum();
+        let off = (covered / area - 1.0).abs();
+        println!("turned {degrees}°: {covered:.1} target pixels covered against {area:.1} ({:.3}% off)", off * 100.0);
+        assert!(off < 0.002, "turned {degrees}°: {covered:.1} pixels covered against {area:.1}");
+        assert_eq!(pixel(&px, 400, 200, 100)[0], 255, "turned {degrees}°: the middle");
+    }
+}
+
 /// What the glass over the bars costs a frame: the canvas shown with and without it, at the
 /// tablet's size, waiting for the GPU each time. Run with `--ignored --nocapture`.
 #[test]
@@ -2102,7 +2124,7 @@ fn every_adjustment_draws_and_changes_the_layer() {
 /// `amount`, `scale`, `octaves` and `turbulence` 0..1, added to the layer.
 fn noise_filter(kind: u32, amount: f32, scale: f32, octaves: f32, turbulence: f32) -> procraft_gpu::Filter {
     procraft_gpu::Filter::Noise {
-        amount: amount * 3.0 * 0.6,
+        amount: amount * 3.0,
         frequency: 0.0000517 + 0.4564 * (scale - 1.0).powi(4),
         octaves: (octaves * 4.0) as u32 + 1,
         turbulence: turbulence * 0.32,
@@ -3867,6 +3889,67 @@ fn smudge_windows_drawn_back_come_out_as_copied_back() {
         assert!(parts > 0, "{name}: nothing drawn back");
         assert_eq!(off, 0, "{name}: {off} pixels unlike copied back");
     }
+}
+
+/// A wet stroke's window parts copied back from offsets not placed go through a buffer the window
+/// keeps (see the gpu crate's `placed.rs`), let go with the window as the stroke ends. Kept by the
+/// device instead, the one made as a library drew its brushes' sample strokes stayed after all
+/// else they made was let go, holding on to a block of 64 MB of the GPU's memory (the core's
+/// `hundreds_of_brushes_...` test). Where the backend tells what wgpu's allocator holds (Direct3D
+/// 12): one such buffer while the stroke is open, none once it has ended, nor with the canvas gone.
+#[test]
+fn a_wet_strokes_placed_copies_go_through_a_buffer_let_go_with_the_stroke() {
+    let Some(gpu) = gpu() else { return };
+    let _check = NoErrors(&gpu);
+    let placed = |gpu: &Gpu| {
+        let report = gpu.device.generate_allocator_report()?;
+        Some(report.allocations.iter().filter(|a| a.name == "placed copy").count())
+    };
+    let Some(before) = placed(&gpu) else {
+        return eprintln!("skipped: the backend tells nothing of what its allocator holds");
+    };
+    let wet = StrokeStyle {
+        wet_pull: Some(0.6),
+        dilution: 0.4,
+        load: 0.5,
+        rendering: Rendering::Gradual,
+        wet_edges: 0.5,
+        ..StrokeStyle::new(StrokeTool::Paint, [0.1, 0.3, 0.8], 1.0)
+    };
+    let mut doc = Document::new(160, 96);
+    let mut canvas = Canvas::new(&gpu, &doc).unwrap();
+    // (parts copied back, not drawn; in windows on any GPU)
+    canvas.set_windows_drawn_back(false);
+    canvas.set_wet_textures(false);
+    let layer = doc.current();
+    canvas.fill_layer(layer, [164, 92, 72]);
+    canvas.begin_stroke(layer, wet);
+    let stamps: Vec<Stamp> = (0..36)
+        .map(|i| Stamp {
+            time_ms: f64::from(i) * 9.0,
+            distance: i as f32 * 3.0,
+            ..Stamp::round(Vec2::new(24.0 + i as f32 * 3.0, 48.0 + (i as f32 * 0.4).sin() * 14.0), 14.0, 0.7)
+        })
+        .collect();
+    for lot in stamps.chunks(5) {
+        canvas.add_stamps(lot);
+        canvas.render(&gpu, &mut doc, None);
+    }
+    let _ = gpu.wait();
+    let open = placed(&gpu).unwrap_or(0);
+    canvas.end_stroke();
+    canvas.render(&gpu, &mut doc, None);
+    let _ = gpu.wait();
+    let ended = placed(&gpu).unwrap_or(0);
+    drop(canvas);
+    let _ = gpu.wait();
+    let gone = placed(&gpu).unwrap_or(0);
+    println!(
+        "buffers placed copies go through: {before} before the stroke, {open} with it open, {ended} once it \
+         ended, {gone} with the canvas gone"
+    );
+    assert_eq!(open, before + 1, "the stroke's parts went through {} buffers", open - before.min(open));
+    assert_eq!((ended, gone), (before, before), "buffers placed copies went through kept after the stroke");
 }
 
 #[test]
@@ -8828,4 +8911,132 @@ fn a_plain_grain_is_read_as_it_is_even_sharp() {
     }
     let (_, sharp) = laid(Some((0..n * n).map(|i| if i % 2 == 0 { 255 } else { 128 }).collect()));
     assert!(sharp, "a grain with detail is still read sharp");
+}
+
+#[test]
+#[ignore = "timing comparison on the same GPU"]
+fn painting_and_transform_frame_times() {
+    use std::time::Instant;
+
+    let gpu = gpu().unwrap();
+    let _check = NoErrors(&gpu);
+    let adapter = gpu.adapter.get_info();
+    let mut doc = Document::new(4096, 4096);
+    let mut canvas = Canvas::new(&gpu, &doc).unwrap();
+    let layer = doc.current();
+    let mut draw = |canvas: &mut Canvas| {
+        canvas.render_finished(&gpu, &mut doc);
+        gpu.device.poll(wgpu::PollType::wait_indefinitely()).unwrap();
+    };
+    let report = |name, mut times: Vec<f64>| {
+        times.sort_by(f64::total_cmp);
+        eprintln!(
+            "{name}: p50 {:.3} ms, p95 {:.3} ms ({} frames)",
+            times[times.len() / 2],
+            times[times.len() * 95 / 100],
+            times.len()
+        );
+    };
+    eprintln!("{} ({:?})", adapter.name, adapter.backend);
+    canvas.begin_stroke(layer, style(StrokeTool::Paint, 1.0));
+    let mut times = Vec::new();
+    for frame in 0..112 {
+        let stamps: Vec<_> =
+            (0..24).map(|n| dot(Vec2::new(120.0 + frame as f32 * 25.0 + n as f32, 800.0), 52.0)).collect();
+        let start = Instant::now();
+        canvas.add_stamps(&stamps);
+        draw(&mut canvas);
+        if frame >= 16 {
+            times.push(start.elapsed().as_secs_f64() * 1000.0);
+        }
+    }
+    report("painting", times);
+    canvas.end_stroke();
+    draw(&mut canvas);
+
+    canvas.begin_transform(layer);
+    draw(&mut canvas);
+    let mut times = Vec::new();
+    for frame in 0..112 {
+        let start = Instant::now();
+        canvas.set_transform([1.0, 0.0, -(frame as f32), 0.0, 1.0, 0.0, 0.0, 0.0, 1.0], Resample::Bilinear);
+        draw(&mut canvas);
+        if frame >= 16 {
+            times.push(start.elapsed().as_secs_f64() * 1000.0);
+        }
+    }
+    canvas.end_transform(true);
+    draw(&mut canvas);
+    report("transform", times);
+}
+
+/// On a GPU seen to be slow, a stroke's stamps go in pieces of no more than it gets through in a
+/// short while (a desktop's built-in GPU lost its device to 640 ms pieces of a heavy wet dual
+/// brush's work): cut so, paint laid in place (dry and wet), stamps in a stroke's textures and
+/// smudges come out bit for bit as sent whole, in many more pieces. (On OpenGL they go as ever.)
+#[test]
+fn a_slow_gpus_stamps_are_cut_into_short_pieces_and_come_out_alike() {
+    let Some(gpu) = gpu() else { return };
+    if gpu.is_gl() {
+        return;
+    }
+    let _check = NoErrors(&gpu);
+    let stamps = |n: usize| -> Vec<Stamp> {
+        (0..n)
+            .map(|i| {
+                let t = i as f32;
+                Stamp {
+                    time_ms: i as f64 * 2.0,
+                    distance: t * 1.6,
+                    ..Stamp::round(Vec2::new(60.0 + t * 1.6, 120.0 + 40.0 * (t * 0.05).sin()), 120.0, 0.5)
+                }
+            })
+            .collect()
+    };
+    let wet = StrokeStyle {
+        wet_pull: Some(0.9),
+        dilution: 0.6,
+        load: 0.3,
+        ..StrokeStyle::new(StrokeTool::Paint, [0.8, 0.3, 0.1], 1.0)
+    };
+    let in_place = StrokeStyle {
+        rendering: Rendering::Gradual,
+        laid_in_place: true,
+        ..StrokeStyle::new(StrokeTool::Paint, [0.2, 0.4, 0.8], 0.6)
+    };
+    let styles = [
+        ("paint", StrokeStyle::new(StrokeTool::Paint, [0.1, 0.4, 0.9], 0.7)),
+        ("paint laid in place", in_place),
+        ("smudge", StrokeStyle::new(StrokeTool::Smudge, [0.0; 3], 1.0)),
+        ("wet paint", wet),
+    ];
+    for (name, stroke) in styles {
+        // (`rate`: the GPU taken to get through this much work a ms, of each kind)
+        let laid = |rate: Option<f64>| {
+            let mut doc = Document::new(800, 240);
+            let mut canvas = Canvas::new(&gpu, &doc).unwrap();
+            canvas.begin_stroke(doc.current(), StrokeStyle::new(StrokeTool::Paint, [0.5, 0.6, 0.2], 1.0));
+            canvas.add_stamps(
+                &(0..40).map(|i| Stamp::round(Vec2::new(i as f32 * 20.0, 120.0), 80.0, 1.0)).collect::<Vec<_>>(),
+            );
+            canvas.end_stroke();
+            canvas.render(&gpu, &mut doc, None);
+            canvas.set_in_place_rate(rate);
+            canvas.set_dry_paced(true, rate);
+            let before = canvas.pieces_sent();
+            canvas.begin_stroke(doc.current(), stroke);
+            canvas.add_stamps(&stamps(300));
+            canvas.render(&gpu, &mut doc, None);
+            canvas.replace_stamps(&stamps(420));
+            canvas.end_stroke();
+            canvas.render(&gpu, &mut doc, None);
+            (canvas.read_layer(&gpu, doc.current()).unwrap(), canvas.pieces_sent() - before)
+        };
+        let (whole, sent_whole) = laid(None);
+        // (a millionth of the work a ms: every piece the least one)
+        let (cut, sent_cut) = laid(Some(1.0));
+        assert!(sent_cut >= sent_whole + 4, "{name}: {sent_cut} pieces, {sent_whole} sent whole");
+        assert!(whole.chunks(4).filter(|p| p[3] > 0).count() > 4000, "{name}: laid");
+        assert!(whole == cut, "{name}: laid differently in short pieces");
+    }
 }
