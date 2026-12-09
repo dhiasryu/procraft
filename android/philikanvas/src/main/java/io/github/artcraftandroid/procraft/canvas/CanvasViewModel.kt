@@ -99,7 +99,7 @@ import java.io.File
 import java.nio.ByteBuffer
 
 /** Which panel is open over the canvas. */
-private const val TAG = "ProCraft"
+private const val TAG = "Philia Kanvas"
 
 /** [CanvasViewModel.shownSet] while the library shows the Recent set. */
 const val RECENT_SET = -1
@@ -975,7 +975,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     private var offeredPlugin: ByteArray? = null
 
     /** Whether [uri] is a plugin file, by its name. */
-    /** What a plugin file's name ends with: the format's every name, and ProCraft's old one. */
+    /** What a plugin file's name ends with: the format's every name, and Philia Kanvas's old one. */
     private val pluginEndings = listOf(".craft-plugin", ".procraft-plugin", ".tooncraft-plugin", ".procraftplugin")
 
     fun isPluginFile(uri: android.net.Uri) = fileName(uri)?.let { name -> pluginEndings.any { name.endsWith(it, ignoreCase = true) } } == true
@@ -3268,7 +3268,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                 CanvasSession.openModel(file, name, files, artwork, 0u)
                     .also(::loadModelTextures).also(::loadBrushes)
             }.onFailure {
-                AppLog.e("ProCraft", "opening a model", it)
+                AppLog.e("Philia Kanvas", "opening a model", it)
                 why = (it as? io.github.artcraftandroid.procraft.core.MobileException.File)?.reason?.substringAfter(": ", "")
             }.getOrNull()
         }
@@ -3570,7 +3570,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                     }
                 } ?: io.github.artcraftandroid.procraft.core.PagesOutcome.Unreadable
             } catch (e: Exception) {
-                AppLog.e("ProCraft", "importing a PDF", e)
+                AppLog.e("Philia Kanvas", "importing a PDF", e)
                 failure = e
                 io.github.artcraftandroid.procraft.core.PagesOutcome.Unreadable
             } finally {
@@ -3598,7 +3598,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                 app.contentResolver.openInputStream(uri)?.use { input -> temp.outputStream().use { input.copyTo(it) } }
                 io.github.artcraftandroid.procraft.core.importPsd(temp.path, dir.path, name?.substringBeforeLast('.')?.trim().orEmpty())
             } catch (e: Exception) {
-                AppLog.e("ProCraft", "importing a PSD", e)
+                AppLog.e("Philia Kanvas", "importing a PSD", e)
                 failure = e
                 io.github.artcraftandroid.procraft.core.PsdOutcome.Unreadable
             } finally {
@@ -3662,7 +3662,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         }.getOrElse {
             // (the device filling up meanwhile, whatever else wrote to it)
             copyNoRoom = it is java.io.IOException && it.message.orEmpty().contains("ENOSPC")
-            if (!importCancelled) AppLog.e("ProCraft", "copying a file in", it)
+            if (!importCancelled) AppLog.e("Philia Kanvas", "copying a file in", it)
             temp.delete()
             null
         }
@@ -3691,7 +3691,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             }
             true
         } catch (e: Exception) {
-            AppLog.e("ProCraft", "importing a package", e)
+            AppLog.e("Philia Kanvas", "importing a package", e)
             false
         }
     }
@@ -3719,7 +3719,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                 runCatching {
                     s.exportPackage(out.path, System.nanoTime().toULong(), lapse)
                     out
-                }.onFailure { if (!exportCancelled) AppLog.e("ProCraft", "exporting a package", it) }.getOrNull()
+                }.onFailure { if (!exportCancelled) AppLog.e("Philia Kanvas", "exporting a package", it) }.getOrNull()
             }
         }
     }
@@ -4002,7 +4002,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                     }
                     added.exceptionOrNull()?.takeIf { !exportCancelled }?.let {
                         missed?.add(a.name)
-                        AppLog.e("ProCraft", "page ${i + 1} of ${list.size} of a PDF", it)
+                        AppLog.e("Philia Kanvas", "page ${i + 1} of ${list.size} of a PDF", it)
                     }
                     written(i + 1)
                 }
@@ -4010,7 +4010,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                 book.finish()
                 listOf(out)
             }
-        }.onFailure { AppLog.e("ProCraft", "sharing a PDF", it) }.getOrDefault(emptyList())
+        }.onFailure { AppLog.e("Philia Kanvas", "sharing a PDF", it) }.getOrDefault(emptyList())
 
     /**
      * Opens artwork [a] to set up its animated export as [kind], going back to the gallery after;
@@ -5495,7 +5495,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                     added++
                 }
             } catch (e: Exception) {
-                AppLog.e("ProCraft", "a video's frames", e)
+                AppLog.e("Philia Kanvas", "a video's frames", e)
             } finally {
                 retriever.release()
             }
@@ -7282,7 +7282,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         return try {
             withContext(Dispatchers.Default) {
                 runCatching { io.github.artcraftandroid.procraft.core.readBrushesFile(file.path, name, reading) }
-                    .onFailure { AppLog.e("ProCraft", "reading a brush file", it) }
+                    .onFailure { AppLog.e("Philia Kanvas", "reading a brush file", it) }
                     .getOrNull()
             }
         } finally {
@@ -7904,7 +7904,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         try {
             draw()
         } catch (fault: io.github.artcraftandroid.procraft.core.InternalException) {
-            AppLog.e("ProCraft", "a brush's sample stroke failed in the core", fault)
+            AppLog.e("Philia Kanvas", "a brush's sample stroke failed in the core", fault)
             null
         }
 
@@ -11170,7 +11170,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
          * in them, so `.pcraft` ones from before and other apps' `.procraft` zips still open.
          */
         const val OWN_EXTENSION = "procraft"
-        const val OWN_LABEL = "ProCraft"
+        const val OWN_LABEL = "Philia Kanvas"
         private const val MODEL_REFERENCE_PIXELS = 720
         private const val SELECTION_X_RAY = "selection_x_ray"
         const val PACKAGE_EXTENSION = "procreate"

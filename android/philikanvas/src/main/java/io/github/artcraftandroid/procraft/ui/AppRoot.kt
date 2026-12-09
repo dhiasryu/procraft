@@ -57,7 +57,7 @@ fun AppRoot(vm: CanvasViewModel) {
     val keptClear = clearance(vm.plugins, vm.pluginList)
     val interfaceSize = fittedInterfaceSize(vm.plugins, vm.pluginList, keptClear)
     androidx.compose.runtime.SideEffect { vm.interfaceShownAt(interfaceSize) }
-    ProCraftTheme(interfaceSize, keptClear) {
+    PhiliaKanvasTheme(interfaceSize, keptClear) {
         // layers lifted out of the panel stay held across the gallery and into another artwork
         HoldingLayers(vm) { Screens(vm, keptClear) }
     }

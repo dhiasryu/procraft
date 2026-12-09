@@ -71,8 +71,8 @@ object MainThreadWatch {
                 val wait = waited.getAndSet(0)
                 if (wait >= WAIT_TOLD_MS) runCatching { io.github.artcraftandroid.procraft.core.logMainThreadWait(wait.toULong(), "") }
                 when (val told = stalls.look(SystemClock.uptimeMillis(), answered.get())) {
-                    is Stalls.Told.Stalled -> AppLog.w("ProCraft", "the app's thread hasn't answered for ${told.ms} ms; it is at:\n${stackOf(main)}")
-                    is Stalls.Told.Answered -> AppLog.w("ProCraft", "the app's thread answered again after ${told.ms} ms")
+                    is Stalls.Told.Stalled -> AppLog.w("Philia Kanvas", "the app's thread hasn't answered for ${told.ms} ms; it is at:\n${stackOf(main)}")
+                    is Stalls.Told.Answered -> AppLog.w("Philia Kanvas", "the app's thread answered again after ${told.ms} ms")
                     null -> Unit
                 }
             }

@@ -52,7 +52,7 @@ class SaveToDeviceActivity : ComponentActivity() {
         when {
             files.isEmpty() -> {
                 // (gone from the cache since they were shared): said, not a window that closes on nothing
-                AppLog.w("ProCraft", "none of the ${asked.size} files to save to the device is there any more (${describeAsk(intent)})")
+                AppLog.w("Philia Kanvas", "none of the ${asked.size} files to save to the device is there any more (${describeAsk(intent)})")
                 Toast.makeText(applicationContext, "Couldn't save the file", Toast.LENGTH_LONG).show()
                 finish()
             }
@@ -72,11 +72,11 @@ class SaveToDeviceActivity : ComponentActivity() {
         val missing = asked.size - paths.size
         Executors.newSingleThreadExecutor().execute {
             val saved = runCatching { work(app.contentResolver) }
-                .onFailure { AppLog.e("ProCraft", "saving ${paths.joinToString { "${it.name} (${it.length()} bytes)" }} to the device", it) }
+                .onFailure { AppLog.e("Philia Kanvas", "saving ${paths.joinToString { "${it.name} (${it.length()} bytes)" }} to the device", it) }
                 .getOrDefault(false) && missing == 0
-            if (missing > 0) AppLog.w("ProCraft", "$missing of the ${asked.size} files to save to the device weren't there any more")
+            if (missing > 0) AppLog.w("Philia Kanvas", "$missing of the ${asked.size} files to save to the device weren't there any more")
             if (!saved) {
-                AppLog.w("ProCraft", "${paths.joinToString { it.name }} ($type) wasn't saved to the device")
+                AppLog.w("Philia Kanvas", "${paths.joinToString { it.name }} ($type) wasn't saved to the device")
                 android.os.Handler(android.os.Looper.getMainLooper()).post { Toast.makeText(app, "Couldn't save the file", Toast.LENGTH_LONG).show() }
             }
         }
@@ -92,7 +92,7 @@ class SaveToDeviceActivity : ComponentActivity() {
             open = { resolver.openOutputStream(uri, "wt") },
             from = { file.inputStream() },
             remove = { DocumentsContract.deleteDocument(resolver, uri) },
-            failed = { AppLog.e("ProCraft", "writing ${file.name} (${file.length()} bytes) to the device", it) },
+            failed = { AppLog.e("Philia Kanvas", "writing ${file.name} (${file.length()} bytes) to the device", it) },
         )
 
     companion object {

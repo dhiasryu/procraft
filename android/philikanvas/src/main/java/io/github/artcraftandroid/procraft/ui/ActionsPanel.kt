@@ -334,7 +334,7 @@ fun ActionsPanel(vm: CanvasViewModel, arrowX: Dp, modifier: Modifier = Modifier)
         )
         else -> listOf(
             listOf(
-                Act("About ProCraft") { dialog = "ProCraft" to "Version ${versionName(context)}" },
+                Act("About Philia Kanvas") { dialog = "Philia Kanvas" to "Version ${versionName(context)}" },
                 Act("Licences") { dialog = "Licences" to licences(context) },
             ),
             listOf(
@@ -790,7 +790,7 @@ private fun RestrictedModeCard(vm: CanvasViewModel) {
             Switch(vm.pluginsRestricted, true)
         }
         Text(
-            if (vm.pluginsRestricted) "Only the plugins that come with ProCraft run. Turn it off to use plugins from anywhere else." else "Plugins from anywhere else can run. They can do anything ProCraft can do.",
+            if (vm.pluginsRestricted) "Only the plugins that come with Philia Kanvas run. Turn it off to use plugins from anywhere else." else "Plugins from anywhere else can run. They can do anything Philia Kanvas can do.",
             color = Pc.ActionsRow,
             fontSize = 14.sp,
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
@@ -1215,7 +1215,7 @@ fun WrongBuildAlert(vm: CanvasViewModel) {
         Unit.takeIf { vm.wrongBuildNotice },
         title = { "Use the 64-bit version" },
         message = {
-            "This is ProCraft's 32-bit version, for older tablets. This tablet runs the 64-bit one, which newer " +
+            "This is Philia Kanvas's 32-bit version, for older tablets. This tablet runs the 64-bit one, which newer " +
                 "Android expects: install the file ending in arm64.apk over this one, and your artworks stay."
         },
         action = "Releases",
@@ -1488,7 +1488,7 @@ private fun licences(context: Context): String {
  */
 internal fun offerToShare(vm: CanvasViewModel, context: Context, files: List<File>, mime: String) {
     runCatching { shareFiles(context, files, mime) }.onFailure {
-        io.github.artcraftandroid.procraft.AppLog.e("ProCraft", "offering ${files.size} exported files ($mime, ${files.sumOf { f -> f.length() }} bytes) to share", it)
+        io.github.artcraftandroid.procraft.AppLog.e("Philia Kanvas", "offering ${files.size} exported files ($mime, ${files.sumOf { f -> f.length() }} bytes) to share", it)
         vm.showNotice(SHARE_NOT_OFFERED, warning = true)
     }
 }

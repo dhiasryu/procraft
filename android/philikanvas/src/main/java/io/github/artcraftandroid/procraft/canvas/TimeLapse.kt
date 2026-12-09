@@ -152,7 +152,7 @@ class TimeLapse(artwork: File) {
         val flash = green > Yuv.UNFILLED_MOST && lastGreen < green / 4
         lastGreen = green
         if (flash) {
-            AppLog.w("ProCraft", "a time-lapse video's frame $i reads back unfilled here: the one before shows in its place")
+            AppLog.w("Philia Kanvas", "a time-lapse video's frame $i reads back unfilled here: the one before shows in its place")
             broken += clip.path
             picture.recycle()
             return null
@@ -178,14 +178,14 @@ class TimeLapse(artwork: File) {
             when (val f = frames.bitmap(at)) {
                 is VideoFrames.Frame.Shown -> Decoded(f.bitmap)
                 VideoFrames.Frame.Unfilled -> {
-                    if (broken.add(clip.path)) AppLog.w("ProCraft", "${File(clip.path).name}'s frame $at decodes unfilled here: the one before shows in its place")
+                    if (broken.add(clip.path)) AppLog.w("Philia Kanvas", "${File(clip.path).name}'s frame $at decodes unfilled here: the one before shows in its place")
                     Decoded(null)
                 }
                 VideoFrames.Frame.None -> null
             }
         } catch (e: Exception) {
             // a decoder that can't be used here: the system's reader from now on
-            AppLog.w("ProCraft", "${File(clip.path).name}'s frames can't be decoded here: the system's reader reads them", e)
+            AppLog.w("Philia Kanvas", "${File(clip.path).name}'s frames can't be decoded here: the system's reader reads them", e)
             undecodable += clip.path
             decoding?.second?.close()
             decoding = null
@@ -205,7 +205,7 @@ class TimeLapse(artwork: File) {
                 reading = clip.path to r
             }
         } catch (e: Exception) {
-            AppLog.e("ProCraft", "a time-lapse's video can't be opened here: ${File(clip.path).name}, ${File(clip.path).length()} bytes", e)
+            AppLog.e("Philia Kanvas", "a time-lapse's video can't be opened here: ${File(clip.path).name}, ${File(clip.path).length()} bytes", e)
             return null
         }
         val at = i - clip.first.toInt()
@@ -216,7 +216,7 @@ class TimeLapse(artwork: File) {
             val bytes = side(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH) * side(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT) * 4
             val together = if (bytes > 0) (RUN_BYTES / bytes).toInt().coerceIn(1, CLIP_RUN) else CLIP_RUN
             runCatching { retriever.getFramesAtIndex(at, minOf(together, clip.frames.toInt() - at)) }
-                .onFailure { AppLog.w("ProCraft", "a time-lapse video's frames by number", it) }.getOrNull().orEmpty()
+                .onFailure { AppLog.w("Philia Kanvas", "a time-lapse video's frames by number", it) }.getOrNull().orEmpty()
         }
         if (frames.isEmpty()) return alone(retriever, at, clip.frames.toInt())
         decoded?.second?.forEach { it.recycle() }
@@ -249,7 +249,7 @@ class TimeLapse(artwork: File) {
     /** Frame [at] of a video of [frames] read by itself: by its number (from Android 9), else by its time. */
     private fun alone(retriever: android.media.MediaMetadataRetriever, at: Int, frames: Int): Bitmap? =
         (if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.P) null else {
-            runCatching { retriever.getFrameAtIndex(at) }.onFailure { AppLog.w("ProCraft", "a time-lapse video's frame by number", it) }.getOrNull()
+            runCatching { retriever.getFrameAtIndex(at) }.onFailure { AppLog.w("Philia Kanvas", "a time-lapse video's frame by number", it) }.getOrNull()
         }) ?: frameAtTime(retriever, at, frames)
 
     /** The frames read together let go. */
@@ -263,7 +263,7 @@ class TimeLapse(artwork: File) {
         val length = retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()?.times(1000)
             ?: (frames * 1_000_000L / FPS)
         retriever.getFrameAtTime(at * length / frames, android.media.MediaMetadataRetriever.OPTION_CLOSEST)
-    }.onFailure { AppLog.w("ProCraft", "a time-lapse video's frame by time", it) }.getOrNull()
+    }.onFailure { AppLog.w("Philia Kanvas", "a time-lapse video's frame by time", it) }.getOrNull()
 
     /** The videos read again next time (they changed), and the one being read let go. */
     private fun forgetClips() = synchronized(clipLock) {
@@ -293,7 +293,7 @@ class TimeLapse(artwork: File) {
         val video = settings
         // what it was asked, and how it ended, in the log: a failure with the step it got to
         AppLog.i(
-            "ProCraft",
+            "Philia Kanvas",
             "exporting the time-lapse: ${picks.size} of $total frames${seconds?.let { " ($it s)" }.orEmpty()}, " +
                 "${video.side} at most, ${video.bitsPerPixel} bits a pixel, ${if (video.hevc) "HEVC" else "H.264"}",
         )
@@ -302,9 +302,9 @@ class TimeLapse(artwork: File) {
         val made = export(out, picks, total) { done -> going(done).also { if (!it) stopped = true } }
         val ms = android.os.SystemClock.elapsedRealtime() - started
         when {
-            stopped -> AppLog.i("ProCraft", "the time-lapse export stopped after $ms ms")
-            made -> AppLog.i("ProCraft", "the time-lapse exported in $ms ms: ${out.length()} bytes${unread.takeIf { it > 0 }?.let { ", $it frames unread" }.orEmpty()}")
-            else -> AppLog.w("ProCraft", "the time-lapse couldn't be exported (after $ms ms): ${failure ?: "the video wasn't made"}")
+            stopped -> AppLog.i("Philia Kanvas", "the time-lapse export stopped after $ms ms")
+            made -> AppLog.i("Philia Kanvas", "the time-lapse exported in $ms ms: ${out.length()} bytes${unread.takeIf { it > 0 }?.let { ", $it frames unread" }.orEmpty()}")
+            else -> AppLog.w("Philia Kanvas", "the time-lapse couldn't be exported (after $ms ms): ${failure ?: "the video wasn't made"}")
         }
         return made
     }
@@ -344,16 +344,16 @@ class TimeLapse(artwork: File) {
                 File(plan.path).delete()
                 return false
             }
-            if (made == null) AppLog.w("ProCraft", "the time-lapse's video of frames ${plan.frames.firstOrNull()} to ${plan.frames.lastOrNull()} wasn't made (${failure ?: "?"}): planned again")
+            if (made == null) AppLog.w("Philia Kanvas", "the time-lapse's video of frames ${plan.frames.firstOrNull()} to ${plan.frames.lastOrNull()} wasn't made (${failure ?: "?"}): planned again")
             plan = core.segmentMade(plan, (made?.first ?: 0).toUInt(), (made?.second ?: 0).toUInt(), made != null)
             if (made == null && plan == null) return null
         }
         // a video that couldn't be noted (or one gone): the frames out of them are made afresh
-        if (!core.allInVideos()) return null.also { AppLog.i("ProCraft", "the time-lapse's frames aren't all in its videos: made afresh") }
+        if (!core.allInVideos()) return null.also { AppLog.i("Philia Kanvas", "the time-lapse's frames aren't all in its videos: made afresh") }
         dropClipFrames()
         // a video a frame of which read back unfilled here (made before videos were read back as
         // they are made) isn't copied as it is: made afresh, with the frame before in its place
-        if (synchronized(clipLock) { broken.isNotEmpty() }) return null.also { AppLog.i("ProCraft", "a time-lapse video reads back unfilled here: made afresh") }
+        if (synchronized(clipLock) { broken.isNotEmpty() }) return null.also { AppLog.i("Philia Kanvas", "a time-lapse video reads back unfilled here: made afresh") }
         val kept = core.forPackage()
         val parts = kept.segments.map(::File)
         if (parts.isEmpty()) return null
@@ -366,7 +366,7 @@ class TimeLapse(artwork: File) {
         } finally {
             intro.delete()
         }
-        AppLog.w("ProCraft", "the time-lapse's ${parts.size} videos (${parts.sumOf { it.length() }} bytes) couldn't be put end to end after its intro: made afresh")
+        AppLog.w("Philia Kanvas", "the time-lapse's ${parts.size} videos (${parts.sumOf { it.length() }} bytes) couldn't be put end to end after its intro: made afresh")
         return null
     }
 
@@ -404,7 +404,7 @@ class TimeLapse(artwork: File) {
                 ?: return null.also { failure = "none of its first ${minOf(FIRST_TRIES, frames)} frames could be read (frame ${tries.first()}: ${core.frameFile(tries.first().toUInt()) != null} a picture, ${kept(tries.first())} kept)" }
             val fitted = VideoWriter.fit(first.width, first.height, video.side, mime, ALIGN)
                 ?: if (hevc && orH264) {
-                    AppLog.w("ProCraft", "no HEVC encoder here takes the time-lapse's ${first.width}x${first.height} frames: H.264 instead")
+                    AppLog.w("Philia Kanvas", "no HEVC encoder here takes the time-lapse's ${first.width}x${first.height} frames: H.264 instead")
                     mime = android.media.MediaFormat.MIMETYPE_VIDEO_AVC
                     VideoWriter.fit(first.width, first.height, video.side, mime, ALIGN)
                 } else {
@@ -446,7 +446,7 @@ class TimeLapse(artwork: File) {
                 frameBitmap.getPixels(pixels, 0, w, 0, 0, w, h)
                 true
             }
-            if (missed > 0) AppLog.w("ProCraft", "$missed of $frames time-lapse frames couldn't be read: the one before each shows in its place")
+            if (missed > 0) AppLog.w("Philia Kanvas", "$missed of $frames time-lapse frames couldn't be read: the one before each shows in its place")
             unread = missed
             val inRow = picks.isNotEmpty() && picks.last() - picks.first() == picks.size - 1
             if (made == VideoWriter.Made.CHECKED && missed == 0 && inRow && mixes.isEmpty()) synchronized(clipLock) { checked += picks.first() to picks.size }
@@ -498,16 +498,16 @@ class TimeLapse(artwork: File) {
             if (stopped) {
                 // not kept: the next export makes it again
                 File(plan.path).delete()
-                AppLog.i("ProCraft", "the time-lapse's videos for a package stopped after ${android.os.SystemClock.elapsedRealtime() - started} ms ($made made)")
+                AppLog.i("Philia Kanvas", "the time-lapse's videos for a package stopped after ${android.os.SystemClock.elapsedRealtime() - started} ms ($made made)")
                 return null
             }
-            if (video == null) AppLog.w("ProCraft", "the time-lapse's video of frames ${plan.frames.firstOrNull()} to ${plan.frames.lastOrNull()} for a package wasn't made (${failure ?: "?"})")
+            if (video == null) AppLog.w("Philia Kanvas", "the time-lapse's video of frames ${plan.frames.firstOrNull()} to ${plan.frames.lastOrNull()} for a package wasn't made (${failure ?: "?"})")
             made += todo
             plan = core.segmentMade(plan, (video?.first ?: 0).toUInt(), (video?.second ?: 0).toUInt(), video != null)
         }
         if (!going()) return null
         dropClipFrames()
-        if (made > 0) AppLog.i("ProCraft", "the time-lapse's videos for a package made in ${android.os.SystemClock.elapsedRealtime() - started} ms ($made frames)")
+        if (made > 0) AppLog.i("Philia Kanvas", "the time-lapse's videos for a package made in ${android.os.SystemClock.elapsedRealtime() - started} ms ($made frames)")
         return core.forPackage()
     }
 
@@ -524,11 +524,11 @@ class TimeLapse(artwork: File) {
         }
         forgetClips()
         if (!readable) {
-            AppLog.w("ProCraft", "the time-lapse's videos can't be read here: their pictures stay")
+            AppLog.w("Philia Kanvas", "the time-lapse's videos can't be read here: their pictures stay")
             return
         }
         val gone = core.dropClipFrames()
-        if (gone > 0u) android.util.Log.i("ProCraft", "the time-lapse's videos hold $gone frames: their pictures went")
+        if (gone > 0u) android.util.Log.i("Philia Kanvas", "the time-lapse's videos hold $gone frames: their pictures went")
     }
 
     /**
@@ -551,12 +551,12 @@ class TimeLapse(artwork: File) {
                     }
                     val picture = core.frameFile((first + k).toUInt())?.let { f -> pictureLook(f, size.first, size.second) }
                     val right = look != null && picture != null && !Yuv.apart(look, picture)
-                    if (!right) AppLog.w("ProCraft", "${File(clip.path).name}'s frame $k of ${it.count} doesn't read back as its picture here")
+                    if (!right) AppLog.w("Philia Kanvas", "${File(clip.path).name}'s frame $k of ${it.count} doesn't read back as its picture here")
                     right
                 }
             }
         } catch (e: Exception) {
-            AppLog.w("ProCraft", "reading a time-lapse video back", e)
+            AppLog.w("Philia Kanvas", "reading a time-lapse video back", e)
             false
         }
     }
@@ -617,7 +617,7 @@ class TimeLapse(artwork: File) {
                     }
                 }
             } catch (e: Exception) {
-                AppLog.e("ProCraft", "a time-lapse's video", e)
+                AppLog.e("Philia Kanvas", "a time-lapse's video", e)
                 frames = 0
             } finally {
                 retriever.release()

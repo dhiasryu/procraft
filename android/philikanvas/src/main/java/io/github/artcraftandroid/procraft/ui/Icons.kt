@@ -10,7 +10,7 @@ import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
 
 /**
- * ProCraft's interface icons, all our own: drawn on a 24-unit grid to docs/icons/STYLE_GUIDE.md by
+ * Philia Kanvas's interface icons, all our own: drawn on a 24-unit grid to docs/icons/STYLE_GUIDE.md by
  * tools/icons/draw_icons.py, each placed in the frame it is shown in at the size it is shown
  * (`ours`). [LucideIcons] keeps the same icons as Lucide draws them.
  */

@@ -53,7 +53,7 @@ private const val TRACKING = -0.045f
  * whatever the system font scale: sp equal dp inside the theme.
  */
 @Composable
-fun ProCraftTheme(interfaceSize: Float = 1f, clear: Clearance = Clearance(), content: @Composable () -> Unit) {
+fun PhiliaKanvasTheme(interfaceSize: Float = 1f, clear: Clearance = Clearance(), content: @Composable () -> Unit) {
     val assets = LocalContext.current.assets
     val text = remember(assets) {
         val family = FontFamily(

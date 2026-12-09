@@ -971,7 +971,7 @@ private fun BrushNameHeading(vm: CanvasViewModel) {
 }
 
 /**
- * A brush's About page: a card with its maker's picture, name and signature (ProCraft's own for
+ * A brush's About page: a card with its maker's picture, name and signature (Philia Kanvas's own for
  * ours), then making a new reset point and resetting to it, with when it was made.
  */
 @Composable
@@ -1014,7 +1014,7 @@ private fun AboutBrush(vm: CanvasViewModel) {
                 }
             }
             Spacer(Modifier.height(21.dp))
-            Text("Made by ${about?.author?.takeIf { it.isNotBlank() } ?: "ProCraft"}", color = AboutName, fontSize = 20.sp, maxLines = 1)
+            Text("Made by ${about?.author?.takeIf { it.isNotBlank() } ?: "Philia Kanvas"}", color = AboutName, fontSize = 20.sp, maxLines = 1)
             Spacer(Modifier.height(25.dp))
             // the signature in grey, whatever its own colour
             about?.signature?.let {
