@@ -33,8 +33,18 @@ GitHub: your repo > Settings > Secrets and variables > Actions > New repository 
 | `PHILIA_KEY_PASSWORD` | the password you typed |
 
 The workflow `.github/workflows/philikanvas.yml` reads these four secrets. With them, the APK
-of each run has the same signature. The run then says: `No release key set` is absent, and the
-APK is signed with your key.
+of each run has the same signature.
+
+Paste the value of `PHILIA_KEYSTORE_BASE64` as **one line, the whole file**: 5880 characters,
+no space at the start or the end. The step `Release key` prints the size and the SHA-256 of the
+key it rebuilds, and stops at once when the secret is cut:
+
+```
+::error::PHILIA_KEYSTORE_BASE64 has 2004 base64 characters, but the key file has 5880.
+```
+
+The SHA-256 of the decoded file must be
+`5cb56549208711bd347410c534169e8709c0d17e966a7d6e563e0ff18f0b8840`.
 
 ## 3. Build with the key on your own machine
 
