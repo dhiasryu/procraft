@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun isPhoneWidth(): Boolean {
     val widthDp = LocalConfiguration.current.screenWidthDp
-    return widthDp < 600
+    return androidx.compose.runtime.remember(widthDp) { widthDp < 600 }
 }
 
 /**
