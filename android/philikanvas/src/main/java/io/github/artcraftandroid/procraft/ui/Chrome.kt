@@ -555,7 +555,7 @@ private val SliderPanelDot get() = if (Pc.light) Color.Black else Color.White
  * paint now (soft where it is soft), its size on the screen (and at its opacity).
  */
 @Composable
-private fun SliderPanel(vm: CanvasViewModel, which: CanvasViewModel.SliderPanel, modifier: Modifier) {
+internal fun SliderPanel(vm: CanvasViewModel, which: CanvasViewModel.SliderPanel, modifier: Modifier) {
     val size = which == CanvasViewModel.SliderPanel.SIZE
     val value = if (size) vm.size else vm.opacity
     val diameter = androidx.compose.runtime.remember(vm.size) { vm.brushScreenDiameter() }

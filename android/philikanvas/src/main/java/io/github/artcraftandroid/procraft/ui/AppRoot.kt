@@ -24,6 +24,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.input.pointer.changedToDownIgnoreConsumed
 import androidx.compose.runtime.setValue
@@ -652,10 +653,15 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             DropDot(vm)
             // phone: bottom toolbar on narrow screens (adaptive layout, scaffold)
             if (phone) {
-                PhoneBottomBar(Modifier.align(Alignment.BottomCenter)) {
+                PhoneBottomBar(Modifier.align(Alignment.BottomCenter).onGloballyPositioned { vm.sideBarOnWindow = it.boundsInWindow() }) {
                     PhoneActionButtons(vm)
                     PhoneToolButtons(vm)
                     PhoneSideControls(vm)
+                }
+                // slider panel popup on phones: the side bar (where it normally hangs) is hidden,
+                // so show it above the bottom bar instead
+                vm.sliderPanel?.let { which ->
+                    SliderPanel(vm, which, Modifier.align(Alignment.BottomCenter).offset(y = -(Pc.SliderHeight + 140.dp)))
                 }
             }
             // and the panels' menus drawn in the window, as popups would be
