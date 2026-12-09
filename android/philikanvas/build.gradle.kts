@@ -120,7 +120,38 @@ abstract class CargoNdkBuild : DefaultTask() {
     }
 }
 
-/** Generates the Kotlin bindings from the library cargo built (UniFFI library mode). */
+/** Strips debug symbols from the Rust .so files after UniFFI bindgen has read them. */
+abstract class StripNativeLibs : DefaultTask() {
+    @get:Inject abstract val execOperations: ExecOperations
+    @get:InputDirectory @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val inputDir: DirectoryProperty
+    @get:Input abstract val ndkDir: Property<String>
+    @get:OutputDirectory abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun strip() {
+        val out = outputDir.get().asFile
+        out.deleteRecursively()
+        out.mkdirs()
+        val ndk = File(ndkDir.get())
+        val stripTool = listOf(
+            File(ndk, "toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip"),
+            File(ndk, "toolchains/llvm/prebuilt/linux-aarch64/bin/llvm-strip"),
+            File(ndk, "toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-strip.exe"),
+        ).firstOrNull { it.isFile } ?: File("llvm-strip")
+        inputDir.get().asFile.walk().filter { it.isFile && it.name.endsWith(".so") }.forEach { so ->
+            val rel = so.relativeTo(inputDir.get().asFile)
+            val dest = File(out, rel.path)
+            dest.parentFile.mkdirs()
+            so.copyTo(dest, overwrite = true)
+            execOperations.exec {
+                commandLine(stripTool.absolutePath, "--strip-unneeded", dest.absolutePath)
+            }
+        }
+    }
+}
+
+
 abstract class UniffiBindgen : DefaultTask() {
     @get:Inject abstract val execOperations: ExecOperations
     @get:Input abstract val cargo: Property<String>
@@ -207,6 +238,7 @@ androidComponents {
             abis.set(rustAbis)
             apiLevel.set(minApi)
             appVersion.set(appVersionName)
+            outputDir.set(layout.buildDirectory.dir("cargoNdk/$name"))
             // cargo knows what changed
             outputs.upToDateWhen { false }
         }
@@ -216,8 +248,18 @@ androidComponents {
             cargo.set(cargoExecutable)
             workspaceDir.set(cargoWorkspaceDir.absolutePath)
             library.set(cargoBuild.flatMap { it.outputDir.file("${rustAbis.first()}/libprocraft_core.so") })
+            outputDir.set(layout.buildDirectory.dir("uniffi/$name"))
         }
-        variant.sources.jniLibs?.addGeneratedSourceDirectory(cargoBuild, CargoNdkBuild::outputDir)
+        val stripLibs = tasks.register<StripNativeLibs>("stripNativeLibs$name") {
+            group = "rust"
+            description = "Strips debug symbols from libprocraft_core.so after bindgen"
+            inputDir.set(cargoBuild.flatMap { it.outputDir })
+            ndkDir.set(androidComponents.sdkComponents.ndkDirectory.map { it.asFile.absolutePath })
+            outputDir.set(layout.buildDirectory.dir("strippedJniLibs/$name"))
+            outputs.upToDateWhen { false }
+        }
+        stripLibs.configure { dependsOn(bindgen) }
+        variant.sources.jniLibs?.addGeneratedSourceDirectory(stripLibs, StripNativeLibs::outputDir)
         variant.sources.java?.addGeneratedSourceDirectory(bindgen, UniffiBindgen::outputDir)
     }
 }

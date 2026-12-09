@@ -1,0 +1,123 @@
+name: Philia Kanvas APK
+
+# Builds the Philia Kanvas phone app (android/philikanvas) and uploads the APK.
+# Runs on the app's main branch (philia-kanvas), on the test branch
+# (freebuff/ujicoba), on work branches under it (philia-kanvas/<name>),
+# and by hand (Actions > Philia Kanvas APK > Run workflow).
+on:
+  push:
+    branches:
+      - philia-kanvas
+      - 'philia-kanvas/**'
+      - freebuff/ujicoba
+  pull_request:
+    branches:
+      - philia-kanvas
+      - freebuff/ujicoba
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: philikanvas-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NDK_VERSION: '29.0.14206865'
+  RUST_VERSION: '1.99.0'
+
+jobs:
+  build:
+    name: Release APK (arm64-v8a)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+          targets: aarch64-linux-android
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: philikanvas-arm64-v8a
+
+      - name: cargo-ndk
+        run: cargo install cargo-ndk --version "^4" --locked
+
+      - name: NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+
+      - name: Release key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.PHILIA_KEYSTORE_BASE64 }}
+          PROCRAFT_KEYSTORE_PASSWORD: ${{ secrets.PHILIA_KEYSTORE_PASSWORD }}
+          PROCRAFT_KEY_ALIAS: ${{ secrets.PHILIA_KEY_ALIAS }}
+          PROCRAFT_KEY_PASSWORD: ${{ secrets.PHILIA_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::No release key set. The APK is signed with the debug key."
+            exit 0
+          fi
+          python3 - "$RUNNER_TEMP/release.p12" <<'PY'
+          import base64, hashlib, os, re, sys
+
+          # Size and hash of the real key file. The secret must give the same hash.
+          EXPECTED_B64 = 5880
+          EXPECTED_SHA256 = "5cb56549208711bd347410c534169e8709c0d17e966a7d6e563e0ff18f0b8840"
+
+          path = sys.argv[1]
+          raw = os.environ.get("KEYSTORE_BASE64", "")
+          body = re.sub(r"[^A-Za-z0-9+/=]", "", raw)
+          body += "=" * (-len(body) % 4)
+          print(f"Keystore secret: {len(raw)} characters, {len(body)} base64 characters.")
+          if len(body) != EXPECTED_B64:
+              print(f"::error::PHILIA_KEYSTORE_BASE64 has {len(body)} base64 characters, but the key file has {EXPECTED_B64}. The secret is cut or has other text. Copy the whole content of keystore.b64 again, as one line.")
+              sys.exit(1)
+          try:
+              data = base64.b64decode(body, validate=True)
+          except Exception as exc:
+              print(f"::error::PHILIA_KEYSTORE_BASE64 is not valid base64 ({exc}). Copy the whole content of keystore.b64 again, as one line.")
+              sys.exit(1)
+          digest = hashlib.sha256(data).hexdigest()
+          print(f"Wrote {len(data)} bytes to the keystore file. SHA-256: {digest}")
+          if digest != EXPECTED_SHA256:
+              print(f"::error::The key in the secret is not the Philia Kanvas release key. Expected SHA-256 {EXPECTED_SHA256}, got {digest}. Copy the whole content of keystore.b64 again.")
+              sys.exit(1)
+          with open(path, "wb") as out:
+              out.write(data)
+          PY
+          if ! keytool -list -keystore "$RUNNER_TEMP/release.p12" -storetype PKCS12 \
+               -alias "$PROCRAFT_KEY_ALIAS" -storepass "$PROCRAFT_KEYSTORE_PASSWORD" > /dev/null 2>&1; then
+            echo "::error::The key file or the key settings do not match. Check PHILIA_KEYSTORE_BASE64, PHILIA_KEY_ALIAS and the passwords."
+            exit 1
+          fi
+          echo "The release key opens with alias '$PROCRAFT_KEY_ALIAS'."
+          echo "PROCRAFT_KEYSTORE=$RUNNER_TEMP/release.p12" >> "$GITHUB_ENV"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build APK
+        working-directory: android
+        env:
+          PROCRAFT_KEYSTORE_PASSWORD: ${{ secrets.PHILIA_KEYSTORE_PASSWORD }}
+          PROCRAFT_KEY_ALIAS: ${{ secrets.PHILIA_KEY_ALIAS }}
+          PROCRAFT_KEY_PASSWORD: ${{ secrets.PHILIA_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :philikanvas:assembleRelease -Pprocraft.abis=arm64-v8a
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: philia-kanvas-arm64-v8a
+          path: android/philikanvas/build/outputs/apk/release/*.apk
+          if-no-files-found: error
