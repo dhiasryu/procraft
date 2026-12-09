@@ -85,7 +85,7 @@ class PadSurfaceView(context: Context, private val vm: CanvasViewModel) : Surfac
             uncoverWhenDrawn(pad)
         } catch (e: MobileException) {
             NativeWindows.release(id)
-            AppLog.e("ProCraft", "attaching the pad", e)
+            AppLog.e("Philia Kanvas", "attaching the pad", e)
         }
     }
 
@@ -113,7 +113,7 @@ class PadSurfaceView(context: Context, private val vm: CanvasViewModel) : Surfac
             pad.detachWindow()
             vm.padHolder = null
         } else if (attachedTo != null && attachedTo === vm.pad) {
-            AppLog.i("ProCraft", "pad surface gone after another view took the pad: its window kept")
+            AppLog.i("Philia Kanvas", "pad surface gone after another view took the pad: its window kept")
         }
         attachedTo = null
     }

@@ -24,6 +24,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.input.pointer.changedToDownIgnoreConsumed
 import androidx.compose.runtime.setValue
@@ -57,7 +58,7 @@ fun AppRoot(vm: CanvasViewModel) {
     val keptClear = clearance(vm.plugins, vm.pluginList)
     val interfaceSize = fittedInterfaceSize(vm.plugins, vm.pluginList, keptClear)
     androidx.compose.runtime.SideEffect { vm.interfaceShownAt(interfaceSize) }
-    ProCraftTheme(interfaceSize, keptClear) {
+    PhiliaKanvasTheme(interfaceSize, keptClear) {
         // layers lifted out of the panel stay held across the gallery and into another artwork
         HoldingLayers(vm) { Screens(vm, keptClear) }
     }
@@ -430,19 +431,23 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                     }
                     vm.barLayout.hang(half, (along * bar).value, (width * k).value, Pc.ArrowShift.value, Pc.PopoverGap.value, (Pc.ArrowHeight * k).value)
                 }
-                val hangSide = when (hang?.side) {
+                val density = androidx.compose.ui.platform.LocalDensity.current
+                val bottomBarHeight = if (phone) {
+                    val h = vm.sideBarOnWindow.height
+                    if (h > 0f) with(density) { h.toDp() } else 56.dp
+                } else 0.dp
+                val hangSide = if (phone) ArrowSide.BOTTOM else when (hang?.side) {
                     null, io.github.artcraftandroid.procraft.core.HangSide.BELOW -> ArrowSide.TOP
                     io.github.artcraftandroid.procraft.core.HangSide.ABOVE -> ArrowSide.BOTTOM
                     io.github.artcraftandroid.procraft.core.HangSide.RIGHT -> ArrowSide.LEFT
                     io.github.artcraftandroid.procraft.core.HangSide.LEFT -> ArrowSide.RIGHT
                 }
-                val panelLeft = hang?.x?.dp ?: place.left
+                val panelLeft = if (phone) (maxWidth - width * k) / 2 else (hang?.x?.dp ?: place.left)
                 // its top; hanging over the bar, its bottom
-                val panelTop = hang?.y?.dp ?: Pc.barShown
+                val panelTop = if (phone) (maxHeight - bottomBarHeight) else (hang?.y?.dp ?: Pc.barShown)
                 // the arrow's tip along its edge, as it shows
-                val arrowShown = hang?.arrow?.dp ?: place.arrowX
+                val arrowShown = if (phone) (width * k) / 2 else (hang?.arrow?.dp ?: place.arrowX)
                 val sideways = hangSide == ArrowSide.LEFT || hangSide == ArrowSide.RIGHT
-                val density = androidx.compose.ui.platform.LocalDensity.current
                 val pivot = with(density) {
                     val at = if (sideways) {
                         androidx.compose.ui.geometry.Offset((panelLeft + if (hangSide == ArrowSide.RIGHT) width * k else 0.dp).toPx(), (panelTop + arrowShown).toPx())
@@ -490,7 +495,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                 // the screen as a panel at its size measures it: the room under the top bar
                 // as it shows, in the panel's own dp (the panels take the bar's height off it)
                 // (hanging from a moved button, the room the core leaves it)
-                val room = (hang?.room?.dp ?: (maxHeight - Pc.barShown)) / k + Pc.BarHeight
+                val room = if (phone) (maxHeight - bottomBarHeight) / k + Pc.BarHeight else (hang?.room?.dp ?: (maxHeight - Pc.barShown)) / k + Pc.BarHeight
                 val arrowX = arrowShown / k
                 PartScaled(io.github.artcraftandroid.procraft.core.InterfacePart.PANELS) {
                 androidx.compose.runtime.CompositionLocalProvider(LocalHang provides hang?.let { Hang(hangSide, arrowX) }) {
@@ -652,10 +657,15 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             DropDot(vm)
             // phone: bottom toolbar on narrow screens (adaptive layout, scaffold)
             if (phone) {
-                PhoneBottomBar(Modifier.align(Alignment.BottomCenter)) {
+                PhoneBottomBar(Modifier.align(Alignment.BottomCenter).onGloballyPositioned { vm.sideBarOnWindow = it.boundsInWindow() }) {
                     PhoneActionButtons(vm)
                     PhoneToolButtons(vm)
                     PhoneSideControls(vm)
+                }
+                // slider panel popup on phones: the side bar (where it normally hangs) is hidden,
+                // so show it above the bottom bar instead
+                vm.sliderPanel?.let { which ->
+                    SliderPanel(vm, which, Modifier.align(Alignment.BottomCenter).offset(y = -(Pc.SliderHeight + 140.dp)))
                 }
             }
             // and the panels' menus drawn in the window, as popups would be

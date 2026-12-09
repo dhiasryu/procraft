@@ -19,7 +19,7 @@ import java.util.concurrent.Executors
 
 /**
  * The share sheet's "Save to Gallery": exported pictures and videos written into the device's
- * shared Pictures/ProCraft and Movies/ProCraft, where gallery apps show them, with no storage
+ * shared Pictures/Philia Kanvas and Movies/Philia Kanvas, where gallery apps show them, with no storage
  * permission from Android 10 (through the media store) and leave to write there before. Shows
  * nothing of its own but a short note of how it went, and stays only to ask that leave: the files
  * are written behind it with the app going on (it took every touch, unseen, while a long video
@@ -46,7 +46,7 @@ class SaveToGalleryActivity : ComponentActivity() {
         when {
             files.isEmpty() -> {
                 // (gone from the cache since they were shared): said, not a window that closes on nothing
-                AppLog.w("ProCraft", "none of the ${asked.size} files to save to the gallery is there any more (${describeAsk(intent)})")
+                AppLog.w("Philia Kanvas", "none of the ${asked.size} files to save to the gallery is there any more (${describeAsk(intent)})")
                 Toast.makeText(applicationContext, gallerySavedNote(0, asked.size.coerceAtLeast(1)), Toast.LENGTH_LONG).show()
                 finish()
             }
@@ -63,16 +63,16 @@ class SaveToGalleryActivity : ComponentActivity() {
         // (read here: the activity is gone by the time they are written)
         val (paths, type) = files to mime
         val of = asked.size.coerceAtLeast(paths.size)
-        if (of > paths.size) AppLog.w("ProCraft", "${of - paths.size} of the $of files to save to the gallery weren't there any more")
+        if (of > paths.size) AppLog.w("Philia Kanvas", "${of - paths.size} of the $of files to save to the gallery weren't there any more")
         val video = type.startsWith("video/")
         Executors.newSingleThreadExecutor().execute {
             val saved = paths.count { f ->
                 val put = { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) insert(app, f, type, video) else copyShared(app, f, type, video) }
                 // a file that can't go is said in the log, with why
                 runCatching(put)
-                    .onFailure { AppLog.e("ProCraft", "saving ${f.name} (${f.length()} bytes, $type) to the gallery", it) }
+                    .onFailure { AppLog.e("Philia Kanvas", "saving ${f.name} (${f.length()} bytes, $type) to the gallery", it) }
                     .getOrDefault(false)
-                    .also { if (!it) AppLog.w("ProCraft", "${f.name} (${f.length()} bytes, $type) wasn't saved to the gallery") }
+                    .also { if (!it) AppLog.w("Philia Kanvas", "${f.name} (${f.length()} bytes, $type) wasn't saved to the gallery") }
             }
             android.os.Handler(android.os.Looper.getMainLooper()).post {
                 Toast.makeText(app, gallerySavedNote(saved, of), if (saved == of) Toast.LENGTH_SHORT else Toast.LENGTH_LONG).show()
@@ -82,7 +82,7 @@ class SaveToGalleryActivity : ComponentActivity() {
     }
 
     /**
-     * [file] put in the shared Pictures/ProCraft (Movies/ProCraft if a [video]): kept pending, so no
+     * [file] put in the shared Pictures/Philia Kanvas (Movies/Philia Kanvas if a [video]): kept pending, so no
      * gallery shows it part written, until it is whole; taken out again if it can't be.
      */
     @androidx.annotation.RequiresApi(Build.VERSION_CODES.Q)
@@ -105,7 +105,7 @@ class SaveToGalleryActivity : ComponentActivity() {
         }
         // one that can't be shown stays pending, hidden: taken out rather than left half there
         val shown = runCatching { contentResolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null) > 0 }
-            .onFailure { AppLog.e("ProCraft", "showing ${file.name} in the gallery", it) }
+            .onFailure { AppLog.e("Philia Kanvas", "showing ${file.name} in the gallery", it) }
             .getOrDefault(false)
         if (!shown) runCatching { contentResolver.delete(uri, null, null) }
         return shown
@@ -141,7 +141,7 @@ class SaveToGalleryActivity : ComponentActivity() {
     companion object {
         private const val EXTRA_PATHS = "paths"
         private const val EXTRA_MIME = "mime"
-        private const val FOLDER = "ProCraft"
+        private const val FOLDER = "Philia Kanvas"
 
         @Suppress("DEPRECATION")
         private fun sharedFolder(video: Boolean) = if (video) Environment.DIRECTORY_MOVIES else Environment.DIRECTORY_PICTURES
