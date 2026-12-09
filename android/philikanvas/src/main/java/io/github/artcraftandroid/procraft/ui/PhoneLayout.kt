@@ -13,7 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
 
-/** Whether the current window is phone-like (narrow). */
+/** Whether the current window is phone-like (narrow). Call it from a composable. */
+@Composable
 fun isPhoneWidth(): Boolean {
     val widthDp = LocalConfiguration.current.screenWidthDp
     return widthDp < 600
