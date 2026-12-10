@@ -6586,7 +6586,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         // a text layer below takes it in: all of it is shown, the words just added chosen
         val shown = s.layerText(layer) ?: info
         val from = (shown.text.length - info.text.length).coerceAtLeast(0)
-        startText(shown, select = if (shown.text != info.text) TextRange(from, shown.text.length) else null)
+        startText(shown, keyboard = false, select = if (shown.text != info.text) TextRange(from, shown.text.length) else null)
     }
 
     /** Edits a text layer's text again. */
@@ -6595,7 +6595,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         val info = s.layerText(l.id) ?: return
         closePanels()
         s.textBegin(l.id, info) ?: return
-        startText(info)
+        startText(info, keyboard = false)
     }
 
     /** Text layer [id] back in its box, selected but with the keyboard away (undo and redo of it). */

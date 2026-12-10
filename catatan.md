@@ -4,3 +4,9 @@
 Branch: `freebuff/ujicoba`
 - Kembalikan fitur teks ke perilaku semula: satu objek teks per layer, batalkan dukungan multi-objek teks dalam satu layer (revert commit multi-text).
 - Pertahankan perubahan unggahan `icon.png` dari commit `46edcf10`.
+
+## 2026-12-10 11:31 UTC
+Branch: `freebuff/ujicoba`
+- Pulihkan perilaku keyboard teks: tidak muncul saat masuk edit, muncul hanya saat teks ditekan lagi; geser teks tidak membuka keyboard.
+- Pulihkan zoom dua jari di mode edit teks (di dalam dan di luar kotak teks).
+- Tambah lingkaran warna kecil di kartu Attributes yang membuka color wheel; perubahan warna core sudah ada lewat `session.setColor`/`TextStyleChange.Colour`.

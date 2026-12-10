@@ -178,8 +178,43 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                 var lastAt = down.uptimeMillis
                 // where each finger came down
                 val from = mutableMapOf(down.id to down.position)
+                var prevCentroid: androidx.compose.ui.geometry.Offset? = null
+                var prevDistance = 0f
                 while (true) {
                     val e = awaitPointerEvent()
+                    val pressed = e.changes.filter { it.pressed }
+                    if (pressed.size > 1) {
+                        moved = true
+                        val centroid = androidx.compose.ui.geometry.Offset(
+                            pressed.map { it.position.x }.average().toFloat(),
+                            pressed.map { it.position.y }.average().toFloat(),
+                        )
+                        val distance = if (pressed.size >= 2) {
+                            val a = pressed[0].position
+                            val b = pressed[1].position
+                            (a - b).getDistance()
+                        } else 0f
+                        val pc = prevCentroid
+                        if (pc != null && prevDistance > 0f && distance > 0f) {
+                            val scale = distance / prevDistance
+                            val pan = centroid - pc
+                            vm.session?.viewGesture(pc.x, pc.y, pan.x, pan.y, scale, 0f)
+                            vm.refreshView()
+                        }
+                        prevCentroid = centroid
+                        prevDistance = distance
+                        pressed.forEach { it.consume() }
+                        most = maxOf(most, pressed.size)
+                        lastAt = maxOf(lastAt, pressed.maxOfOrNull { it.uptimeMillis } ?: lastAt)
+                        if (pressed.isEmpty()) {
+                            prevCentroid = null
+                            prevDistance = 0f
+                            break
+                        }
+                        continue
+                    }
+                    prevCentroid = null
+                    prevDistance = 0f
                     most = maxOf(most, e.changes.count { it.pressed })
                     for (c in e.changes) {
                         val at = from.getOrPut(c.id) { c.position }
@@ -196,18 +231,57 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                 }
                 return@awaitEachGesture
             }
-            touchedText()
             // dragged past the slop, the text follows; let go before that, a tap chooses letters
             var last = down.position
             var moving = false
+            var zooming = false
+            var prevCentroid: androidx.compose.ui.geometry.Offset? = null
+            var prevDistance = 0f
             while (true) {
-                val c = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
+                val event = awaitPointerEvent()
+                val pressed = event.changes.filter { it.pressed }
+                if (pressed.size > 1) {
+                    // two fingers zoom and pan the canvas, without moving the text
+                    zooming = true
+                    moving = false
+                    val centroid = androidx.compose.ui.geometry.Offset(
+                        pressed.map { it.position.x }.average().toFloat(),
+                        pressed.map { it.position.y }.average().toFloat(),
+                    )
+                    val distance = if (pressed.size >= 2) {
+                        val a = pressed[0].position
+                        val b = pressed[1].position
+                        (a - b).getDistance()
+                    } else 0f
+                    val pc = prevCentroid
+                    if (pc != null && prevDistance > 0f && distance > 0f) {
+                        val scale = distance / prevDistance
+                        val pan = centroid - pc
+                        vm.session?.viewGesture(pc.x, pc.y, pan.x, pan.y, scale, 0f)
+                        vm.refreshView()
+                    }
+                    prevCentroid = centroid
+                    prevDistance = distance
+                    pressed.forEach { it.consume() }
+                    if (pressed.isEmpty()) {
+                        prevCentroid = null
+                        prevDistance = 0f
+                        break
+                    }
+                    continue
+                }
+                prevCentroid = null
+                prevDistance = 0f
+                val c = event.changes.firstOrNull { it.id == down.id } ?: break
                 if (!c.pressed) {
-                    if (!moving) tapped(c.uptimeMillis)
+                    if (!moving && !zooming) {
+                        touchedText()
+                        tapped(c.uptimeMillis)
+                    }
                     break
                 }
                 moving = moving || (c.position - down.position).getDistance() > viewConfiguration.touchSlop
-                if (moving) {
+                if (moving && !zooming) {
                     vm.moveText(last, c.position)
                     last = c.position
                 }
@@ -611,6 +685,15 @@ private fun AttributesCard(vm: CanvasViewModel, info: TextInfo, modifier: Modifi
                 Text("TT", color = SheetInk, fontSize = 26.5.sp, fontFamily = FontFamily.Serif, letterSpacing = (-0.5).sp, modifier = Modifier.padding(start = 10.dp).width(50.5.dp))
                 if (wide) Spacer(Modifier.weight(1f))
                 Switch(info.allCaps, enabled = true)
+            }
+            Spacer(Modifier.height(8.dp))
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Colour", color = SheetInk, fontSize = 13.sp)
+                Box(
+                    Modifier.size(24.dp).clip(CircleShape)
+                        .background(Color(0xFF000000L or vm.colorRgb().toLong()))
+                        .clickable { vm.toggle(io.github.artcraftandroid.procraft.canvas.Panel.COLOR) },
+                )
             }
         }
     }
