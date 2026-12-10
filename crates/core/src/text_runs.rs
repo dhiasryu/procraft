@@ -21,6 +21,7 @@ pub enum TextStyleChange {
     Opacity { value: f32 },
     Underline { on: bool },
     Outline { on: bool },
+    OutlineColour { r: f32, g: f32, b: f32 },
     Colour { r: f32, g: f32, b: f32 },
 }
 
@@ -36,6 +37,7 @@ impl TextStyleChange {
             TextStyleChange::Opacity { value } => run.opacity = *value,
             TextStyleChange::Underline { on } => run.underline = *on,
             TextStyleChange::Outline { on } => run.outline = *on,
+            TextStyleChange::OutlineColour { r, g, b } => run.outline_color = Some([*r, *g, *b]),
             TextStyleChange::Colour { r, g, b } => run.color = [*r, *g, *b],
         }
     }

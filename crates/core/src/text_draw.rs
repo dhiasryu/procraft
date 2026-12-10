@@ -450,6 +450,7 @@ struct Laid {
 /// run's (which raises the whole box).
 struct RunLook {
     colour: [f32; 3],
+    stroke_colour: [f32; 3],
     opacity: f32,
     size: f32,
     stroke: Option<f32>,
@@ -488,6 +489,7 @@ fn lay_out(f: &mut Fonts, t: &TextInfo) -> Laid {
             .iter()
             .map(|r| RunLook {
                 colour: r.color,
+                stroke_colour: r.outline_color.unwrap_or(r.color),
                 opacity: r.opacity,
                 size: r.size.max(1.0),
                 stroke: None,
@@ -516,6 +518,7 @@ fn lay_out(f: &mut Fonts, t: &TextInfo) -> Laid {
             let (ascent, descent, underline) = font_metrics(f, family, *weight, *italic, size);
             RunLook {
                 colour: r.color.map(|c| c.clamp(0.0, 1.0)),
+                stroke_colour: r.outline_color.unwrap_or(r.color).map(|c| c.clamp(0.0, 1.0)),
                 opacity: r.opacity.clamp(0.0, 1.0),
                 size,
                 stroke: r.outline.then(|| (size * OUTLINE).max(1.0)),
@@ -803,9 +806,10 @@ fn letters(f: &mut Fonts, laid: &Laid, out: &mut Picture, at: (f32, f32), inside
         for glyph in &line.glyphs {
             let Some(look) = laid.looks.get(glyph.metadata) else { continue };
             let Some((image, x0, y0)) = glyph_image(f, glyph, at.0, y - look.raise, look.stroke) else { continue };
+            let colour = if look.stroke.is_some() { look.stroke_colour } else { look.colour };
             each_pixel(&image, x0, y0, |x, y, c| {
                 if inside(x, y) {
-                    out.over(x, y, look.colour, c * look.opacity);
+                    out.over(x, y, colour, c * look.opacity);
                 }
             });
         }
@@ -1174,6 +1178,7 @@ mod tests {
             align: TextAlignment::Left,
             underline: false,
             outline: false,
+            outline_color: None,
             vertical: false,
             all_caps: false,
             r: 0.0,

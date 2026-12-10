@@ -85,6 +85,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
     // back closes an open panel first, then leaves the artwork for the gallery
     BackHandler {
         when {
+            vm.textInfo != null -> vm.endText(true)
             vm.guideEditing -> vm.closeGuideEditor(keep = false)
             vm.cropRect != null -> vm.endCrop(false)
             vm.lightingStudioOpen -> vm.closeLightingStudio(keep = false)
@@ -95,7 +96,16 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             vm.adjustment != null -> vm.endAdjustment(true)
             vm.transforming -> vm.endTransform(true)
             vm.panel != Panel.NONE -> vm.closePanels()
-            else -> vm.closeArtwork()
+            else -> {
+                val now = System.currentTimeMillis()
+                if (now - vm.backExitAt < 2000L) {
+                    vm.backExitAt = 0L
+                    vm.closeArtwork()
+                } else {
+                    vm.backExitAt = now
+                    vm.showNotice("Press back again to exit")
+                }
+            }
         }
     }
     // panels over the canvas are frosted (where it is on the screen: the corner of the window's

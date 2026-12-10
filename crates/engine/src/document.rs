@@ -200,6 +200,7 @@ pub struct LayerText {
     pub align: TextAlign,
     pub underline: bool,
     pub outline: bool,
+    pub outline_color: Option<[f32; 3]>,
     pub vertical: bool,
     pub all_caps: bool,
     /// 0..1 in the document's profile.
@@ -230,6 +231,7 @@ pub struct TextRun {
     pub opacity: f32,
     pub underline: bool,
     pub outline: bool,
+    pub outline_color: Option<[f32; 3]>,
     pub color: [f32; 3],
 }
 
@@ -249,6 +251,9 @@ impl TextRun {
         self.baseline = unit(self.baseline);
         self.opacity = if self.opacity.is_finite() { self.opacity.clamp(0.0, 1.0) } else { 1.0 };
         self.color = self.color.map(|c| if c.is_finite() { c.clamp(0.0, 1.0) } else { 0.0 });
+        if let Some(c) = self.outline_color.as_mut() {
+            *c = c.map(|v| if v.is_finite() { v.clamp(0.0, 1.0) } else { 0.0 });
+        }
         self
     }
 
@@ -273,6 +278,7 @@ impl Default for LayerText {
             align: TextAlign::Left,
             underline: false,
             outline: false,
+            outline_color: None,
             vertical: false,
             all_caps: false,
             color: [0.0; 3],
@@ -297,6 +303,7 @@ impl LayerText {
             opacity: self.opacity,
             underline: self.underline,
             outline: self.outline,
+            outline_color: self.outline_color,
             color: self.color,
         }
     }
@@ -363,6 +370,9 @@ impl LayerText {
         self.baseline = unit(self.baseline);
         self.opacity = if self.opacity.is_finite() { self.opacity.clamp(0.0, 1.0) } else { 1.0 };
         self.color = self.color.map(|c| if c.is_finite() { c.clamp(0.0, 1.0) } else { 0.0 });
+        if let Some(c) = self.outline_color.as_mut() {
+            *c = c.map(|v| if v.is_finite() { v.clamp(0.0, 1.0) } else { 0.0 });
+        }
         self.origin = self.origin.map(|c| if c.is_finite() { c.clamp(-1.0e6, 1.0e6) } else { 0.0 });
         self.width = if self.width.is_finite() { self.width.clamp(0.0, 1.0e6) } else { 0.0 };
         self.text = self.text.chars().take(100_000).collect();

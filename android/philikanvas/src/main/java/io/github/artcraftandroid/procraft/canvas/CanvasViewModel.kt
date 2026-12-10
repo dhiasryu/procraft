@@ -6458,12 +6458,18 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     var textInfo by mutableStateOf<TextInfo?>(null)
         private set
 
+    /** When the back button was last pressed to leave the artwork, for the double press to exit. */
+    var backExitAt by mutableStateOf(0L)
+
     /** What the hidden text field holds: the text with its caret and selection. */
     var textField by mutableStateOf(TextFieldValue(""))
         private set
 
     /** The style sheet (fonts, styles, design, attributes) is open over the keyboard. */
     var textStyleOpen by mutableStateOf(false)
+
+    /** Which colour the colour wheel sets while editing text: 0 the fill, 1 the outline. */
+    var textColorTarget by mutableStateOf(0)
 
     /**
      * The look the style sheet shows for the letters chosen (the first one's; underline and outline
@@ -6573,7 +6579,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             text = "Text", font = "sans-serif", style = TextRenderer.medium.name,
             size = 0f,
             kerning = 0f, tracking = 0f, leading = 0f, baseline = 0f, opacity = 1f,
-            align = TextAlignment.CENTER, underline = false, outline = false, vertical = false, allCaps = false,
+            align = TextAlignment.CENTER, underline = false, outline = false, outlineColor = null, vertical = false, allCaps = false,
             r = ((rgb shr 16) and 255) / 255f, g = ((rgb shr 8) and 255) / 255f, b = (rgb and 255) / 255f,
             x = 0f, y = 0f, width = 0f, runs = emptyList(),
         )
@@ -8679,11 +8685,17 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         val (r, g, b) = Triple(((c shr 16) and 0xFF) / 255f, ((c shr 8) and 0xFF) / 255f, (c and 0xFF) / 255f)
         session?.setColor(r, g, b)
         // editing text, the letters chosen take it (and what is typed next): drawn again
-        if (textInfo != null) session?.let { s ->
-            s.editingText()?.let(s::layerText)?.let { now ->
-                if (now != textInfo) {
-                    textInfo = now
-                    renderText()
+        if (textInfo != null) {
+            if (textColorTarget == 1) {
+                restyleText(TextStyleChange.OutlineColour(r, g, b))
+            } else {
+                session?.let { s ->
+                    s.editingText()?.let(s::layerText)?.let { now ->
+                        if (now != textInfo) {
+                            textInfo = now
+                            renderText()
+                        }
+                    }
                 }
             }
         }

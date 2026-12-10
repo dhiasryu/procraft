@@ -584,9 +584,9 @@ private fun TextStyleSheet(vm: CanvasViewModel, info: TextInfo) {
                     Spacer(Modifier.width(2.dp))
                     StyleCard(vm, info, Modifier.weight(297.5f))
                 } else {
-                    DesignCard(vm, info, Modifier.weight(584f))
+                    DesignCard(vm, info, Modifier.weight(300f))
                     Spacer(Modifier.width(5.dp))
-                    AttributesCard(vm, info, Modifier.weight(135f), wide = false)
+                    AttributesCard(vm, info, Modifier.weight(420f), wide = false)
                 }
             }
         }
@@ -617,6 +617,7 @@ private val WIDE_SHEET = 900.dp
 private fun shownLook(vm: CanvasViewModel, info: TextInfo): TextRunInfo = vm.textLook ?: TextRunInfo(
     len = 0u, font = info.font, style = info.style, size = info.size, kerning = info.kerning, tracking = info.tracking,
     baseline = info.baseline, opacity = info.opacity, underline = info.underline, outline = info.outline,
+    outlineColor = info.outlineColor,
     r = info.r, g = info.g, b = info.b,
 )
 
@@ -719,8 +720,18 @@ private fun AttributesCard(vm: CanvasViewModel, info: TextInfo, modifier: Modifi
                 Box(
                     Modifier.size(24.dp).clip(CircleShape)
                         .background(Color(0xFF000000L or vm.colorRgb().toLong()))
-                        .clickable { vm.toggle(io.github.artcraftandroid.procraft.canvas.Panel.COLOR) },
+                        .clickable { vm.textColorTarget = 0; vm.toggle(io.github.artcraftandroid.procraft.canvas.Panel.COLOR) },
                 )
+                if (look.outline) {
+                    Text("Outline", color = SheetInk, fontSize = 13.sp)
+                    val oc = look.outlineColor
+                    val outlineColor = if (oc != null && oc.size >= 3) Color(oc[0], oc[1], oc[2]) else Color.Gray
+                    Box(
+                        Modifier.size(24.dp).clip(CircleShape)
+                            .background(outlineColor)
+                            .clickable { vm.textColorTarget = 1; vm.toggle(io.github.artcraftandroid.procraft.canvas.Panel.COLOR) },
+                    )
+                }
             }
         }
     }

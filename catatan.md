@@ -38,3 +38,9 @@ Branch: `freebuff/ujicoba`
 ## 2026-12-10 12:50 UTC
 Branch: `freebuff/ujicoba`
 - Hapus `Iconapp.png`; pakai `icon.png` asli yang sudah diganti pengguna.
+
+## 2026-12-10 13:00 UTC
+Branch: `freebuff/ujicoba`
+- Perlebar kartu Attributes di mode portrait style sheet (Design 300, Attributes 420) agar tidak terhimpit.
+- Back di mode edit teks kini keluar dari edit saja; keluar artwork butuh tekan back dua kali.
+- Tambah warna outline terpisah (OutlineColour) pada core dan swatch warna outline di Attributes.
