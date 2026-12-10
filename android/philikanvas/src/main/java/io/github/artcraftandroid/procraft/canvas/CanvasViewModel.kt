@@ -6578,7 +6578,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             x = 0f, y = 0f, width = 0f, runs = emptyList(),
         )
         info = s.newTextPlaced(info, windowSize.x, windowSize.y, screenDensity)
-        val layer = s.textBegin(null, info)
+        val layer = s.textBegin(null as ULong?, info)
         if (layer == null) {
             message = noRoom()
             return
