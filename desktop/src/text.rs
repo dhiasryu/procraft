@@ -312,10 +312,11 @@ impl TextEditor {
         let density = ppp / ctx.zoom_factor();
         let info = session.new_text_placed(info, screen.width() * ppp, screen.height() * ppp, density);
         let Some(id) = session.text_begin_joined(info.clone()) else { return false };
-        // a text layer below takes it in: all of it is shown, the words just added chosen
-        let shown = session.layer_text(id).unwrap_or_else(|| info.clone());
-        let from = shown.text.chars().count().saturating_sub(info.text.chars().count());
+        // a text layer below takes it in: the new object is edited on its own
+        let idx = session.layer_text_count(id).saturating_sub(1);
+        let shown = session.layer_text_at(id, idx).unwrap_or_else(|| info.clone());
         self.start(session, shown);
+        let from = 0;
         if from > 0 {
             self.chosen = (from, self.typed.chars().count());
             self.told = self.chosen;

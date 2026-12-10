@@ -6583,10 +6583,10 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             message = noRoom()
             return
         }
-        // a text layer below takes it in: all of it is shown, the words just added chosen
-        val shown = s.layerText(layer) ?: info
-        val from = (shown.text.length - info.text.length).coerceAtLeast(0)
-        startText(shown, select = if (shown.text != info.text) TextRange(from, shown.text.length) else null)
+        // the new text is its own object in that layer, all of it selected for typing over
+        val idx = s.editingTextIndex() ?: 0u
+        val shown = s.layerTextAt(layer, idx) ?: info
+        startText(shown, keyboard = false, select = TextRange(0, shown.text.length))
     }
 
     /** Edits a text layer's text again. */
@@ -6595,14 +6595,14 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         val info = s.layerText(l.id) ?: return
         closePanels()
         s.textBegin(l.id, info) ?: return
-        startText(info)
+        startText(info, keyboard = false)
     }
 
     /** Text layer [id] back in its box, selected but with the keyboard away (undo and redo of it). */
-    private fun resumeText(id: ULong): Boolean {
+    private fun resumeText(id: ULong, index: UInt = 0u): Boolean {
         val s = session ?: return false
-        val info = s.layerText(id) ?: return false
-        s.textBegin(id, info) ?: return false
+        val info = s.layerTextAt(id, index) ?: s.layerText(id) ?: return false
+        s.textBeginAt(id, index, info) ?: return false
         startText(info, keyboard = false)
         return true
     }
@@ -6715,7 +6715,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     private fun stepTextBox(undo: Boolean): Boolean {
         val s = session ?: return false
         val name = (if (undo) s.textBoxUndo() else s.textBoxRedo()) ?: return false
-        s.editingText()?.let(s::layerText)?.let { textInfo = it }
+        s.editingText()?.let { id -> s.layerTextAt(id, s.editingTextIndex() ?: 0u) }?.let { textInfo = it }
         renderText()
         s.stepNotice(undo, name)?.let { showNotice(it) }
         refresh()
@@ -8680,7 +8680,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         session?.setColor(r, g, b)
         // editing text, the letters chosen take it (and what is typed next): drawn again
         if (textInfo != null) session?.let { s ->
-            s.editingText()?.let(s::layerText)?.let { now ->
+            s.editingText()?.let { id -> s.layerTextAt(id, s.editingTextIndex() ?: 0u) }?.let { now ->
                 if (now != textInfo) {
                     textInfo = now
                     renderText()
@@ -8813,7 +8813,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         if (drops.pending > 0) return drops.afterFills { undo() }
         feedback()
         // a finished text's step goes back to editing that text first, as a step of its own
-        if (textInfo == null && !transforming) session?.textUndoLayer()?.let { if (resumeText(it)) return }
+        if (textInfo == null && !transforming) session?.textUndoLayer()?.let { layer -> val idx = session?.textUndoIndex() ?: 0u; if (resumeText(layer, idx)) return }
         // editing text, a change to its box's width goes back a step at a time, still editing
         if (textInfo != null && stepTextBox(undo = true)) return
         // undoing while editing text otherwise undoes the whole edit
@@ -8903,7 +8903,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         textStyleOpen = false
         val could = canRedo
         // a text edit redone is edited again
-        val text = if (!editing) session?.textRedoLayer() else null
+        val textLayer = if (!editing) session?.textRedoLayer() else null
+        val textIndex = if (!editing) session?.textRedoIndex() else null
         // recoloring, the core steps the open fill aside and makes it again over what comes back
         val name = session?.let { s -> if (recoloring) pourNow { s.redo() } else s.redo() }
         if (could) session?.stepNotice(false, name)?.let { showNotice(it) }
@@ -8915,7 +8916,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         if (layersShown) refreshThumbnails()
         refreshModelThumbnails()
         followAdjustmentStep()
-        text?.let { resumeText(it) }
+        textLayer?.let { resumeText(it, textIndex ?: 0u) }
     }
 
     // ---- adjustments: the shared core keeps the one open and its values (crates/core adjusting.rs); these show them ----

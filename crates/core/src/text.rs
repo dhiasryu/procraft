@@ -199,6 +199,7 @@ const NARROWEST: f32 = 1.0;
 /// once it ends), a side being dragged, and what is typed (where, in which look).
 pub(crate) struct TextEdit {
     layer: LayerId,
+    text_index: usize,
     before: Document,
     steps: Vec<WidthStep>,
     undone: Vec<WidthStep>,
@@ -241,41 +242,22 @@ fn on_canvas(st: &State, x: f32, y: f32) -> Option<Vec2> {
 
 /// The text being edited, and its layer.
 fn edited(st: &State) -> Option<(LayerId, TextInfo)> {
-    let layer = st.text_edit.as_ref()?.layer;
-    st.doc.layer(layer)?.text.as_ref().map(|t| (layer, TextInfo::from(t)))
+    let edit = st.text_edit.as_ref()?;
+    let layer = edit.layer;
+    st.doc.text_at(layer, edit.text_index).map(|t| (layer, TextInfo::from(t)))
 }
 
 /// Ends a side's drag: what it changed becomes a step inside the edit.
 fn end_side(st: &mut State) {
     let Some(edit) = st.text_edit.as_mut() else { return };
     let Some(drag) = edit.side.take() else { return };
-    let Some(now) = st.doc.layer(edit.layer).and_then(|l| l.text.as_ref()) else { return };
+            let Some(now) = st.doc.text_at(edit.layer, edit.text_index) else { return };
     if now.origin[0] != drag.x || now.width != drag.kept {
         edit.steps.push(WidthStep { before: (drag.x, drag.kept), after: (now.origin[0], now.width) });
         let over = edit.steps.len().saturating_sub(TEXT_STEPS_KEPT);
         edit.steps.drain(..over);
         edit.undone.clear();
     }
-}
-
-/// `base`'s words with `add`'s after them as another paragraph, in `base`'s box, each in its look.
-/// A base with no words takes `add`'s words and box.
-fn join_text(base: LayerText, add: LayerText) -> LayerText {
-    if base.text.trim().is_empty() {
-        return add;
-    }
-    if add.text.is_empty() {
-        return base;
-    }
-    let mut text = base;
-    let mut runs = text.runs();
-    // (a newline lays no ink: it takes the look the text is in)
-    runs.push(text.run(1));
-    runs.extend(add.runs());
-    text.text.push('\n');
-    text.text.push_str(&add.text);
-    text.set_runs(runs);
-    text
 }
 
 /// New text as it looks on screen whatever the zoom (as measured): letters this many points
@@ -322,18 +304,23 @@ impl CanvasSession {
     /// Starts editing text: a new text layer above the current one with `info` (`id` none), or
     /// text layer `id`. Returns the layer being edited, or none if `id` isn't a text layer.
     pub fn text_begin(&self, id: Option<u64>, info: TextInfo) -> Option<u64> {
-        self.text_begin_with(id, info, false)
+        self.text_begin_at(id, 0, info)
+    }
+
+    pub fn text_begin_at(&self, id: Option<u64>, index: u32, info: TextInfo) -> Option<u64> {
+        self.text_begin_with(id, index, info, false)
     }
 
     /// Starts editing new text `info`: when the layer just below it is a text layer that can be
-    /// edited, the new text joins it as another paragraph (one layer, still edited), and its words
-    /// are chosen; otherwise a new text layer is made above, as [`CanvasSession::text_begin`] does.
+    /// edited, the new text is added to it as another text object (one layer, still edited), and
+    /// its words are chosen; otherwise a new text layer is made above, as [`CanvasSession::text_begin`] does.
     pub fn text_begin_joined(&self, info: TextInfo) -> Option<u64> {
-        self.text_begin_with(None, info, true)
+        self.text_begin_with(None, 0, info, true)
     }
 
     /// [`CanvasSession::text_begin`], joining the text layer below when `join` is so.
-    fn text_begin_with(&self, id: Option<u64>, info: TextInfo, join: bool) -> Option<u64> {
+    fn text_begin_with(&self, id: Option<u64>, index: u32, info: TextInfo, join: bool) -> Option<u64> {
+        let index = index as usize;
         self.text_end(true);
         let mut guard = self.shared.lock();
         let st = &mut *guard;
@@ -342,28 +329,30 @@ impl CanvasSession {
         let before = st.doc.clone();
         let added = info.text.chars().count();
         let mut joined = false;
+        let mut index = index;
         let layer = match id {
             Some(id) => {
                 let id = LayerId(id);
-                st.doc.layer(id).filter(|l| l.text.is_some() && !st.doc.is_locked(id))?;
+                let count = st.doc.text_count(id);
+                if index >= count { return None; }
+                st.doc.layer(id).filter(|l| l.has_text() && !st.doc.is_locked(id))?;
                 st.doc.set_current(id);
                 id
             }
             None if st.doc.has_room(1) => {
                 // the layer a new text goes above: a text layer there takes it in
                 let below = st.doc.current();
-                let base = join
-                    .then(|| st.doc.layer(below).filter(|l| l.text.is_some() && !st.doc.is_locked(below)))
-                    .flatten()
-                    .and_then(|l| l.text.clone());
-                match base {
-                    Some(base) => {
-                        st.doc.set_text(below, join_text(base, info.into()));
+                if join && st.doc.layer(below).filter(|l| l.has_text() && !st.doc.is_locked(below)).is_some() {
+                    if let Some(new_index) = st.doc.add_text_to_layer(below, info.clone().into()) {
                         st.doc.set_current(below);
                         joined = true;
+                        index = new_index;
                         below
+                    } else {
+                        st.doc.add_text_layer(info.into())
                     }
-                    None => st.doc.add_text_layer(info.into()),
+                } else {
+                    st.doc.add_text_layer(info.into())
                 }
             }
             None => return None,
@@ -373,10 +362,10 @@ impl CanvasSession {
         }
         // all of it chosen as it begins (a joined text: the words just added); what is typed takes
         // the colour chosen now
-        let count = st.doc.layer(layer).and_then(|l| l.text.as_ref()).map_or(0, |t| t.text.chars().count());
+        let count = st.doc.text_at(layer, index).map_or(0, |t| t.text.chars().count());
         let chosen = if joined { (count.saturating_sub(added), count) } else { (0, count) };
         let typing = Typing { chosen, picked: None, colour: Some(st.color) };
-        st.text_edit = Some(TextEdit { layer, before, steps: Vec::new(), undone: Vec::new(), side: None, typing });
+        st.text_edit = Some(TextEdit { layer, text_index: index, before, steps: Vec::new(), undone: Vec::new(), side: None, typing });
         // a new layer is clear: its first drawing needn't wipe the rest of it
         st.text_drawn = id.is_none().then_some(IRect::EMPTY);
         st.revision += 1;
@@ -394,7 +383,8 @@ impl CanvasSession {
         let st = &mut *guard;
         let edit = st.text_edit.as_mut()?;
         let layer = edit.layer;
-        let mut before = st.doc.layer(layer)?.text.clone()?;
+        let idx = edit.text_index;
+        let mut before = st.doc.text_at(layer, idx)?.clone();
         let mut now = LayerText::from(info);
         if now.text != before.text {
             // text of one look given another with its words: what it had takes that look too
@@ -408,7 +398,7 @@ impl CanvasSession {
             let runs = now.runs();
             now.set_runs(runs);
         }
-        if st.doc.set_text(layer, now) {
+        if st.doc.set_text_at(layer, idx, now) {
             st.revision += 1;
         }
         edited(st).map(|(_, now)| now)
@@ -432,7 +422,7 @@ impl CanvasSession {
         let mut guard = self.shared.lock();
         let st = &mut *guard;
         let edit = st.text_edit.as_mut()?;
-        let info = TextInfo::from(st.doc.layer(edit.layer)?.text.as_ref()?);
+        let info = TextInfo::from(st.doc.text_at(edit.layer, edit.text_index)?);
         let at = crate::text_draw::index_at(&info, x, y)?;
         let (start, end) = match taps {
             0 | 1 => (at, at),
@@ -452,7 +442,8 @@ impl CanvasSession {
         let st = &mut *guard;
         let edit = st.text_edit.as_mut()?;
         let layer = edit.layer;
-        let mut text = st.doc.layer(layer)?.text.clone()?;
+        let idx = edit.text_index;
+        let mut text = st.doc.text_at(layer, idx)?.clone();
         let count = text.text.chars().count();
         let (start, end) = ((start.min(end) as usize).min(count), (start.max(end) as usize).min(count));
         if start < end {
@@ -471,7 +462,7 @@ impl CanvasSession {
             edit.typing.chosen = (start, start);
             edit.typing.picked = Some(look);
         }
-        if st.doc.set_text(layer, text) {
+        if st.doc.set_text_at(layer, idx, text) {
             st.revision += 1;
         }
         edited(st).map(|(_, now)| now)
@@ -519,10 +510,12 @@ impl CanvasSession {
         let mut guard = self.shared.lock();
         let st = &mut *guard;
         // the width changes made inside it are all part of its one step
-        let Some(TextEdit { layer, before, .. }) = st.text_edit.take() else { return };
-        let new = before.layer(layer).is_none();
-        let empty = st.doc.layer(layer).and_then(|l| l.text.as_ref()).is_none_or(|t| t.text.trim().is_empty());
-        let unchanged = !new && before.layer(layer).map(|l| &l.text) == st.doc.layer(layer).map(|l| &l.text);
+        let Some(TextEdit { layer, text_index, before, .. }) = st.text_edit.take() else { return };
+        let new_object = before.text_count(layer) <= text_index;
+        let new_layer = before.layer(layer).is_none();
+        let new = new_layer || new_object;
+        let empty = st.doc.text_at(layer, text_index).is_none_or(|t| t.text.trim().is_empty());
+        let unchanged = !new && before.text_at(layer, text_index) == st.doc.text_at(layer, text_index);
         let keep = keep && !(new && empty) && !unchanged;
         if let Some(canvas) = st.canvas.as_mut() {
             if keep {
@@ -536,11 +529,11 @@ impl CanvasSession {
         }
         if keep {
             // new text starts with this look
-            st.doc.text_style = st.doc.layer(layer).and_then(|l| l.text.as_ref()).map(LayerText::look);
+            st.doc.text_style = st.doc.text_at(layer, text_index).map(LayerText::look);
             // the step made, so undo and redo of it can go back to editing this text
             st.flush();
             if let Some(step) = st.canvas.as_deref().and_then(procraft_gpu::Canvas::undo_step) {
-                st.text_steps.push((step, layer));
+                st.text_steps.push((step, layer, text_index));
                 let over = st.text_steps.len().saturating_sub(TEXT_STEPS_KEPT);
                 st.text_steps.drain(..over);
             }
@@ -557,8 +550,20 @@ impl CanvasSession {
             return None;
         }
         let step = st.canvas.as_ref()?.undo_step()?;
-        let layer = st.text_steps.iter().rev().find(|(s, _)| *s == step)?.1;
-        st.doc.layer(layer).filter(|l| l.text.is_some() && !st.doc.is_locked(layer)).map(|_| layer.0)
+        let (_, layer, _) = st.text_steps.iter().rev().find(|(s, _, _)| *s == step)?;
+        let layer = *layer;
+        st.doc.layer(layer).filter(|l| l.has_text() && !st.doc.is_locked(layer)).map(|_| layer.0)
+    }
+
+    /// The text object index undo would take back to editing first.
+    pub fn text_undo_index(&self) -> Option<u32> {
+        let st = self.shared.lock();
+        if st.text_edit.is_some() {
+            return None;
+        }
+        let step = st.canvas.as_ref()?.undo_step()?;
+        let (_, _, index) = st.text_steps.iter().rev().find(|(s, _, _)| *s == step)?;
+        Some(*index as u32)
     }
 
     /// The text layer the next redo brings back, when that step is a finished text edit: after
@@ -566,12 +571,40 @@ impl CanvasSession {
     pub fn text_redo_layer(&self) -> Option<u64> {
         let st = self.shared.lock();
         let step = st.canvas.as_ref()?.redo_step()?;
-        st.text_steps.iter().rev().find(|(s, _)| *s == step).map(|(_, l)| l.0)
+        st.text_steps.iter().rev().find(|(s, _, _)| *s == step).map(|(_, l, _)| l.0)
+    }
+
+    /// The text object index the next redo brings back.
+    pub fn text_redo_index(&self) -> Option<u32> {
+        let st = self.shared.lock();
+        let step = st.canvas.as_ref()?.redo_step()?;
+        st.text_steps.iter().rev().find(|(s, _, _)| *s == step).map(|(_, _, i)| *i as u32)
     }
 
     /// The text layer being edited, if any.
     pub fn editing_text(&self) -> Option<u64> {
         self.shared.lock().text_edit.as_ref().map(|e| e.layer.0)
+    }
+
+    /// The index of the text object being edited in its layer.
+    pub fn editing_text_index(&self) -> Option<u32> {
+        self.shared.lock().text_edit.as_ref().map(|e| e.text_index as u32)
+    }
+
+    /// The text object of layer `id` whose box contains canvas point (`x`, `y`), or the first.
+    pub fn text_object_at(&self, id: u64, x: f32, y: f32) -> Option<u32> {
+        let st = self.shared.lock();
+        let layer = LayerId(id);
+        let l = st.doc.layer(layer)?;
+        if !l.has_text() { return None; }
+        for (i, t) in l.text_objects().iter().enumerate() {
+            let info = TextInfo::from(*t);
+            let b = crate::text_box(info);
+            if x >= b[0] && x <= b[0] + b[2] && y >= b[1] && y <= b[1] + b[3] {
+                return Some(i as u32);
+            }
+        }
+        Some(0)
     }
 
     /// The side of the text box being edited whose dot is within `reach` window pixels of window
@@ -624,7 +657,7 @@ impl CanvasSession {
                 (info.x, info.width) = (x, right - x);
             }
         }
-        if st.doc.set_text(layer, info.into()) {
+        if st.doc.set_text_at(layer, st.text_edit.as_ref()?.text_index, info.into()) {
             st.revision += 1;
         }
         edited(st).map(|(_, now)| now)
@@ -649,8 +682,19 @@ impl CanvasSession {
 
     /// A text layer's text, or none for another layer.
     pub fn layer_text(&self, id: u64) -> Option<TextInfo> {
+        self.layer_text_at(id, 0)
+    }
+
+    /// How many text objects the layer holds.
+    pub fn layer_text_count(&self, id: u64) -> u32 {
         let st = self.shared.lock();
-        st.doc.layer(LayerId(id))?.text.as_ref().map(TextInfo::from)
+        st.doc.text_count(LayerId(id)) as u32
+    }
+
+    /// Text object `index` of a text layer.
+    pub fn layer_text_at(&self, id: u64, index: u32) -> Option<TextInfo> {
+        let st = self.shared.lock();
+        st.doc.text_at(LayerId(id), index as usize).map(TextInfo::from)
     }
 
     /// Makes text layer `id` an ordinary layer, its pixels kept, as one undo step.
@@ -670,7 +714,7 @@ impl CanvasSession {
             let Some(edit) = st.text_edit.as_mut() else { return false };
             edit.typing.colour = Some(colour);
             let (start, end) = edit.typing.chosen;
-            let empty = st.doc.layer(edit.layer).and_then(|l| l.text.as_ref()).is_none_or(|t| t.text.is_empty());
+            let empty = st.doc.text_at(edit.layer, edit.text_index).is_none_or(|t| t.text.is_empty());
             (start, end, empty)
         };
         if start == end && !empty {
@@ -689,10 +733,10 @@ impl CanvasSession {
         let edit = st.text_edit.as_mut()?;
         let step = if undo { edit.steps.pop() } else { edit.undone.pop() }?;
         let (was, now) = if undo { (step.after, step.before) } else { (step.before, step.after) };
-        if let Some(mut text) = st.doc.layer(edit.layer).and_then(|l| l.text.clone()) {
+        if let Some(mut text) = st.doc.text_at(edit.layer, edit.text_index).cloned() {
             text.origin[0] += now.0 - was.0;
             text.width = now.1;
-            st.doc.set_text(edit.layer, text);
+            st.doc.set_text_at(edit.layer, edit.text_index, text);
         }
         if undo { &mut edit.undone } else { &mut edit.steps }.push(step);
         st.revision += 1;
@@ -1109,13 +1153,14 @@ mod tests {
         s.text_end(true);
         let id = s.text_begin_joined(text("World")).unwrap();
         assert_eq!(id, first, "the new text made another layer");
-        let joined = s.layer_text(id).unwrap();
-        assert_eq!(joined.text, "Hello\nWorld");
-        assert_eq!(joined.each_run().iter().map(|r| r.len).sum::<u32>(), 11);
+        // the new text is its own object in the same layer
+        assert_eq!(s.layer_text_count(id), 2);
+        let joined = s.layer_text_at(id, 1).unwrap();
+        assert_eq!(joined.text, "World");
         // the words just added are chosen: what is typed replaces them, the rest stays
-        let typed = TextInfo { text: "Hello\nThere".to_owned(), ..joined.clone() };
+        let typed = TextInfo { text: "There".to_owned(), ..joined.clone() };
         assert!(s.set_text(typed).is_some());
-        assert_eq!(s.layer_text(id).unwrap().text, "Hello\nThere");
+        assert_eq!(s.layer_text_at(id, 1).unwrap().text, "There");
         s.text_end(true);
         // a new text on a paint layer, or on a locked text layer, makes a layer of its own
         s.add_layer();
