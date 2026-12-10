@@ -9367,6 +9367,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             refresh()
             if (layersShown) refreshThumbnails()
         }
+        // the core lets the tool go too, so undo goes on to the artwork's own steps
+        s?.setTouchSelecting(null)
         selecting = false
         selectionPopup = SelectionPopup.NONE
         showSelectionLook()
@@ -10046,6 +10048,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     fun endTransform(commit: Boolean) {
         if (!transforming) return
         session?.transformEnd(commit)
+        // the core lets the box go too, so undo goes on to the artwork's own steps
+        session?.setTouchTransforming(null)
         transforming = false
         transformBox = null
         transformPopup = TransformPopup.NONE
