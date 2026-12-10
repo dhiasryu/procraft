@@ -20,3 +20,7 @@ Branch: `freebuff/ujicoba`
 ## 2026-12-10 11:50 UTC
 Branch: `freebuff/ujicoba`
 - Perbaiki cast `null` untuk binding `textBegin` agar kompilasi Kotlin aman.
+
+## 2026-12-10 12:05 UTC
+Branch: `freebuff/ujicoba`
+- Hapus perilaku undo/redo yang otomatis membuka kembali mode edit teks, agar undo/redo bisa berlanjut ke kanvas.

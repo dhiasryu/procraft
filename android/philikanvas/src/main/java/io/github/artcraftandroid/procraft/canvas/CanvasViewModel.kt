@@ -8812,8 +8812,6 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         // a dropped colour's fill still being made is undone once it is (the main thread not held)
         if (drops.pending > 0) return drops.afterFills { undo() }
         feedback()
-        // a finished text's step goes back to editing that text first, as a step of its own
-        if (textInfo == null && !transforming) session?.textUndoLayer()?.let { if (resumeText(it)) return }
         // editing text, a change to its box's width goes back a step at a time, still editing
         if (textInfo != null && stepTextBox(undo = true)) return
         // undoing while editing text otherwise undoes the whole edit
@@ -8902,8 +8900,6 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         textInfo = null
         textStyleOpen = false
         val could = canRedo
-        // a text edit redone is edited again
-        val text = if (!editing) session?.textRedoLayer() else null
         // recoloring, the core steps the open fill aside and makes it again over what comes back
         val name = session?.let { s -> if (recoloring) pourNow { s.redo() } else s.redo() }
         if (could) session?.stepNotice(false, name)?.let { showNotice(it) }
@@ -8915,7 +8911,6 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         if (layersShown) refreshThumbnails()
         refreshModelThumbnails()
         followAdjustmentStep()
-        text?.let { resumeText(it) }
     }
 
     // ---- adjustments: the shared core keeps the one open and its values (crates/core adjusting.rs); these show them ----
