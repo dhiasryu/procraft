@@ -171,10 +171,14 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                 return@awaitEachGesture
             }
                             if (!box.contains(down.position)) {
-                // a tap on an open panel (e.g. the colour wheel) stays in the edit
-                if (vm.panel != io.github.artcraftandroid.procraft.canvas.Panel.NONE) return@awaitEachGesture
-                // a tap on the style sheet (or the colour wheel it opens) stays in the edit
+                // a tap on the style sheet stays in the edit
                 if (vm.textStyleOpen && vm.windowSize.y > 0f && down.position.y > vm.windowSize.y - 561f * vm.screenDensity) return@awaitEachGesture
+                // a tap on an open panel (e.g. the colour wheel) stays in the edit; a tap anywhere
+                // else closes the panel, and the edit goes on
+                if (vm.panel != io.github.artcraftandroid.procraft.canvas.Panel.NONE) {
+                    if (!vm.overPanel(down.position)) vm.tapOutsidePanel()
+                    return@awaitEachGesture
+                }
 
                 // one finger there ends the edit, keeping it; two tapped undo and three redo
                 // inside it (a width changed goes back a step at a time), as on the canvas
@@ -613,11 +617,14 @@ private fun TextStyleSheet(vm: CanvasViewModel, info: TextInfo) {
 /** Below this width the sheet shows its cards in two pages. */
 private val WIDE_SHEET = 900.dp
 
+/** The widest the outline's slider makes it, as a fraction of the text's size. */
+private const val OutlineMost = 0.3f
+
 /** The look the style sheet shows: the letters chosen's, else the text's own. */
 private fun shownLook(vm: CanvasViewModel, info: TextInfo): TextRunInfo = vm.textLook ?: TextRunInfo(
     len = 0u, font = info.font, style = info.style, size = info.size, kerning = info.kerning, tracking = info.tracking,
     baseline = info.baseline, opacity = info.opacity, underline = info.underline, outline = info.outline,
-    outlineColor = info.outlineColor,
+    outlineColor = info.outlineColor, outlineWidth = info.outlineWidth,
     r = info.r, g = info.g, b = info.b,
 )
 
@@ -668,6 +675,12 @@ private fun DesignCard(vm: CanvasViewModel, info: TextInfo, modifier: Modifier) 
             DesignRow("Leading", info.leading / 2f + 0.5f, "${wholePoints(pt(info.leading * info.size))}pt") { v -> vm.changeText { it.copy(leading = v * 2f - 1f) } }
             DesignRow("Baseline", look.baseline / 2f + 0.5f, "${wholePoints(pt(look.baseline * look.size))}pt") { v -> vm.restyleText(TextStyleChange.Baseline(v * 2f - 1f)) }
             DesignRow("Opacity", look.opacity, "%.1f%%".format(look.opacity * 100f), fromMiddle = false) { v -> vm.restyleText(TextStyleChange.Opacity(v)) }
+            // the outline's width, as far as it reaches outside the letters (shown while it is on)
+            if (look.outline) {
+                DesignRow("Outline", (look.outlineWidth / OutlineMost).coerceIn(0f, 1f), "${wholePoints(pt(look.outlineWidth * look.size))}pt", fromMiddle = false) { v ->
+                    vm.restyleText(TextStyleChange.OutlineWidth(v * OutlineMost))
+                }
+            }
         }
     }
 }

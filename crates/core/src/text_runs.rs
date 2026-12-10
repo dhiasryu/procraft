@@ -22,6 +22,8 @@ pub enum TextStyleChange {
     Underline { on: bool },
     Outline { on: bool },
     OutlineColour { r: f32, g: f32, b: f32 },
+    /// How wide the outline is, as a fraction of the size (0..0.5).
+    OutlineWidth { value: f32 },
     Colour { r: f32, g: f32, b: f32 },
 }
 
@@ -38,6 +40,7 @@ impl TextStyleChange {
             TextStyleChange::Underline { on } => run.underline = *on,
             TextStyleChange::Outline { on } => run.outline = *on,
             TextStyleChange::OutlineColour { r, g, b } => run.outline_color = Some([*r, *g, *b]),
+            TextStyleChange::OutlineWidth { value } => run.outline_width = *value,
             TextStyleChange::Colour { r, g, b } => run.color = [*r, *g, *b],
         }
     }

@@ -178,6 +178,9 @@ pub enum TextAlign {
     Justify,
 }
 
+/// How wide an outline is, as a fraction of the size, unless the text or a run says otherwise.
+pub const OUTLINE_WIDTH: f32 = 0.04;
+
 /// Text a layer holds, still editable: the app draws it into the layer's pixels whenever it
 /// changes.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -201,6 +204,8 @@ pub struct LayerText {
     pub underline: bool,
     pub outline: bool,
     pub outline_color: Option<[f32; 3]>,
+    /// How wide an outline is, as a fraction of the size (0.04 when it wasn't set).
+    pub outline_width: f32,
     pub vertical: bool,
     pub all_caps: bool,
     /// 0..1 in the document's profile.
@@ -232,6 +237,7 @@ pub struct TextRun {
     pub underline: bool,
     pub outline: bool,
     pub outline_color: Option<[f32; 3]>,
+    pub outline_width: f32,
     pub color: [f32; 3],
 }
 
@@ -250,6 +256,7 @@ impl TextRun {
         self.tracking = unit(self.tracking);
         self.baseline = unit(self.baseline);
         self.opacity = if self.opacity.is_finite() { self.opacity.clamp(0.0, 1.0) } else { 1.0 };
+        self.outline_width = if self.outline_width.is_finite() { self.outline_width.clamp(0.0, 0.5) } else { OUTLINE_WIDTH };
         self.color = self.color.map(|c| if c.is_finite() { c.clamp(0.0, 1.0) } else { 0.0 });
         if let Some(c) = self.outline_color.as_mut() {
             *c = c.map(|v| if v.is_finite() { v.clamp(0.0, 1.0) } else { 0.0 });
@@ -279,6 +286,7 @@ impl Default for LayerText {
             underline: false,
             outline: false,
             outline_color: None,
+            outline_width: OUTLINE_WIDTH,
             vertical: false,
             all_caps: false,
             color: [0.0; 3],
@@ -304,6 +312,7 @@ impl LayerText {
             underline: self.underline,
             outline: self.outline,
             outline_color: self.outline_color,
+            outline_width: self.outline_width,
             color: self.color,
         }
     }
@@ -357,6 +366,7 @@ impl LayerText {
         self.opacity = look.opacity;
         self.underline = look.underline;
         self.outline = look.outline;
+        self.outline_width = look.outline_width;
         self.color = look.color;
     }
 
@@ -369,6 +379,7 @@ impl LayerText {
         self.leading = unit(self.leading);
         self.baseline = unit(self.baseline);
         self.opacity = if self.opacity.is_finite() { self.opacity.clamp(0.0, 1.0) } else { 1.0 };
+        self.outline_width = if self.outline_width.is_finite() { self.outline_width.clamp(0.0, 0.5) } else { OUTLINE_WIDTH };
         self.color = self.color.map(|c| if c.is_finite() { c.clamp(0.0, 1.0) } else { 0.0 });
         if let Some(c) = self.outline_color.as_mut() {
             *c = c.map(|v| if v.is_finite() { v.clamp(0.0, 1.0) } else { 0.0 });

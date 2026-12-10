@@ -36,6 +36,8 @@ pub struct TextInfo {
     pub underline: bool,
     pub outline: bool,
     pub outline_color: Option<Vec<f32>>,
+    /// How wide the outline is, as a fraction of the size.
+    pub outline_width: f32,
     pub vertical: bool,
     pub all_caps: bool,
     /// sRGB 0..1.
@@ -67,6 +69,8 @@ pub struct TextRunInfo {
     pub underline: bool,
     pub outline: bool,
     pub outline_color: Option<Vec<f32>>,
+    /// How wide the outline is, as a fraction of the size.
+    pub outline_width: f32,
     pub r: f32,
     pub g: f32,
     pub b: f32,
@@ -86,6 +90,7 @@ impl From<&TextRun> for TextRunInfo {
             underline: r.underline,
             outline: r.outline,
             outline_color: r.outline_color.map(|c| c.to_vec()),
+            outline_width: r.outline_width,
             r: r.color[0],
             g: r.color[1],
             b: r.color[2],
@@ -107,6 +112,7 @@ impl From<TextRunInfo> for TextRun {
             underline: r.underline,
             outline: r.outline,
             outline_color: r.outline_color.and_then(|v| if v.len() == 3 { Some([v[0], v[1], v[2]]) } else { None }),
+            outline_width: r.outline_width,
             color: [r.r, r.g, r.b],
         }
     }
@@ -140,6 +146,7 @@ impl From<&LayerText> for TextInfo {
             underline: t.underline,
             outline: t.outline,
             outline_color: t.outline_color.map(|c| c.to_vec()),
+            outline_width: t.outline_width,
             vertical: t.vertical,
             all_caps: t.all_caps,
             r: t.color[0],
@@ -174,6 +181,7 @@ impl From<TextInfo> for LayerText {
             underline: t.underline,
             outline: t.outline,
             outline_color: t.outline_color.and_then(|v| if v.len() == 3 { Some([v[0], v[1], v[2]]) } else { None }),
+            outline_width: t.outline_width,
             vertical: t.vertical,
             all_caps: t.all_caps,
             color: [t.r, t.g, t.b],
@@ -810,7 +818,7 @@ mod tests {
                         underline: false,
             outline: false,
             outline_color: None,
-
+            outline_width: 0.04,
             vertical: false,
             all_caps: false,
             r: 0.0,

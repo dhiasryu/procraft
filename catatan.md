@@ -44,3 +44,9 @@ Branch: `freebuff/ujicoba`
 - Perlebar kartu Attributes di mode portrait style sheet (Design 300, Attributes 420) agar tidak terhimpit.
 - Back di mode edit teks kini keluar dari edit saja; keluar artwork butuh tekan back dua kali.
 - Tambah warna outline terpisah (OutlineColour) pada core dan swatch warna outline di Attributes.
+
+## 2026-12-10 20:45 UTC
+Branch: `freebuff/ujicoba`
+- Outline kini menggambar garis luar: tepi huruf distroke selebar dua kali, lalu isi huruf digambar di atasnya, jadi garis menyelimuti luar teks (bukan teks bolong).
+- Tambah setelan ketebalan outline: `outline_width` pada core/engine, `TextStyleChange.OutlineWidth`, dan slider "Outline" di kartu Design (0-30% ukuran teks).
+- Panel color wheel di mode edit teks sekarang tertutup saat tap di luar panel (memakai batas panel), bukan hanya lewat swatch warna.

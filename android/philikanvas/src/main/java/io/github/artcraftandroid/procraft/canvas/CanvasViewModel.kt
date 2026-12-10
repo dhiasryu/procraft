@@ -6579,7 +6579,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             text = "Text", font = "sans-serif", style = TextRenderer.medium.name,
             size = 0f,
             kerning = 0f, tracking = 0f, leading = 0f, baseline = 0f, opacity = 1f,
-            align = TextAlignment.CENTER, underline = false, outline = false, outlineColor = null, vertical = false, allCaps = false,
+            align = TextAlignment.CENTER, underline = false, outline = false, outlineColor = null, outlineWidth = 0.04f, vertical = false, allCaps = false,
             r = ((rgb shr 16) and 255) / 255f, g = ((rgb shr 8) and 255) / 255f, b = (rgb and 255) / 255f,
             x = 0f, y = 0f, width = 0f, runs = emptyList(),
         )
@@ -9515,6 +9515,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     fun covers(key: Any, bounds: androidx.compose.ui.geometry.Rect?) {
         if (bounds == null) covering.remove(key) else covering[key] = bounds
     }
+
+    /** Whether window point [p] is over a panel open over the canvas. */
+    fun overPanel(p: Offset): Boolean = covering.values.any { it.contains(p) }
 
     /** Whether window point [p] is over the bars or a panel open over the canvas. */
     fun overInterface(p: Offset): Boolean = io.github.artcraftandroid.procraft.ui.overInterface(
