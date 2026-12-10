@@ -1633,6 +1633,11 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             androidx.compose.runtime.snapshotFlow { panel == Panel.COLOR || floatingColorsAt != null }
                 .collect { shown -> colourHistory.panelShown(shown, colorRgb().toUInt(), onMask) }
         }
+        // the colour wheel closed: the painting colour it put aside for the text's outline comes back
+        viewModelScope.launch {
+            androidx.compose.runtime.snapshotFlow { panel }
+                .collect { now -> if (now != Panel.COLOR) restorePaintColour() }
+        }
     }
 
     /** The colour panel's grabber is being dragged out: the panel stays, unseen, until let go. */
@@ -6470,6 +6475,58 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Which colour the colour wheel sets while editing text: 0 the fill, 1 the outline. */
     var textColorTarget by mutableStateOf(0)
+        private set
+
+    /** The painting colour (hue, saturation, brightness) put aside while the wheel sets the text's outline. */
+    private var paintColour: FloatArray? = null
+
+    /**
+     * Opens the colour wheel for the text being edited: it sets the letters' colour ([target] 0) or
+     * their outline's (1), starting at that colour. Setting the outline leaves the painting colour
+     * alone; it comes back when the wheel closes.
+     */
+    fun openTextColour(target: Int) {
+        val info = textInfo ?: return
+        textColorTarget = if (target == 1) 1 else 0
+        paintColour = if (textColorTarget == 1) floatArrayOf(hue, saturation, brightness) else null
+        showColour(textColourRgb(textColorTarget, info))
+        toggle(Panel.COLOR)
+    }
+
+    /** The colour the wheel shows for the text being edited: its letters' ([target] 0) or its outline's (1), 0xRRGGBB. */
+    private fun textColourRgb(target: Int, info: TextInfo): Int {
+        val look = textLook
+        val c = if (target == 1) {
+            (look?.outlineColor ?: info.outlineColor)?.takeIf { it.size >= 3 } ?: return 0x000000
+        } else {
+            look?.let { listOf(it.r, it.g, it.b) } ?: listOf(info.r, info.g, info.b)
+        }
+        return (channelOf(c[0]) shl 16) or (channelOf(c[1]) shl 8) or channelOf(c[2])
+    }
+
+    /** Shows [rgb] in the wheel without setting anything. */
+    private fun showColour(rgb: Int) {
+        val hsv = FloatArray(3)
+        android.graphics.Color.RGBToHSV((rgb shr 16) and 0xFF, (rgb shr 8) and 0xFF, rgb and 0xFF, hsv)
+        // a grey keeps the hue it had, so the hue slider does not jump
+        if (hsv[1] > 0f) hue = hsv[0] / 360f
+        saturation = hsv[1]
+        brightness = hsv[2]
+    }
+
+    /** The colour wheel closed: the painting colour, put aside to set the text's outline, comes back. */
+    private fun restorePaintColour() {
+        val c = paintColour ?: return
+        paintColour = null
+        textColorTarget = 0
+        hue = c[0]
+        saturation = c[1]
+        brightness = c[2]
+        // the canvas paints with it again; the text being edited keeps its colours
+        session?.setColor(c[0], c[1], c[2])
+    }
+
+    private fun channelOf(v: Float): Int = (v * 255f).toInt().coerceIn(0, 255)
 
     /**
      * The look the style sheet shows for the letters chosen (the first one's; underline and outline
@@ -8683,10 +8740,12 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     private fun applyColor() {
         val c = colorRgb()
         val (r, g, b) = Triple(((c shr 16) and 0xFF) / 255f, ((c shr 8) and 0xFF) / 255f, (c and 0xFF) / 255f)
-        session?.setColor(r, g, b)
+        // setting the text's outline colour leaves the painting colour as it is
+        val outline = textInfo != null && textColorTarget == 1
+        if (!outline) session?.setColor(r, g, b)
         // editing text, the letters chosen take it (and what is typed next): drawn again
         if (textInfo != null) {
-            if (textColorTarget == 1) {
+            if (outline) {
                 restyleText(TextStyleChange.OutlineColour(r, g, b))
             } else {
                 session?.let { s ->
@@ -8699,6 +8758,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                 }
             }
         }
+        if (outline) return
         if (colorNames) nameColorSoon()
         // recoloring, the area under the reticle takes the new colour
         val s = session

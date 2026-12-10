@@ -28,6 +28,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Text
@@ -545,8 +547,13 @@ private fun TextStyleSheet(vm: CanvasViewModel, info: TextInfo) {
     // wide, the cards end 33 above the bottom
     Column(
         Modifier.fillMaxWidth().height(if (sheetWide) 521.dp else 561.dp).background(SheetFill)
-            // a touch on the sheet between its controls stays in it: it doesn't end the editing
-            .pointerInput(Unit) { awaitEachGesture { awaitFirstDown().consume() } },
+            // a touch on the sheet between its controls stays in it: it doesn't end the editing;
+            // with a panel open (the colour wheel), it closes the panel instead
+            .pointerInput(Unit) { awaitEachGesture {
+                val down = awaitFirstDown(requireUnconsumed = false)
+                if (!down.isConsumed && vm.panel != io.github.artcraftandroid.procraft.canvas.Panel.NONE) vm.tapOutsidePanel()
+                down.consume()
+            } },
     ) {
         Row(Modifier.fillMaxWidth().height(62.dp).background(SheetBar).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             SheetIcon(PcIcons.Keyboard, "Keyboard", Modifier.size(44.dp).clip(CircleShape).background(KeyboardDisc), 40.dp) { vm.textStyleOpen = false }
@@ -668,26 +675,21 @@ private fun DesignCard(vm: CanvasViewModel, info: TextInfo, modifier: Modifier) 
     // the letters chosen's, but the leading the whole text's
     val look = shownLook(vm, info)
     Card("Design", modifier) {
-        Column(Modifier.padding(horizontal = 4.dp)) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 4.dp)) {
             DesignRow("Size", sizeToSlider(look.size), "%.1fpt".format(pt(look.size)), fromMiddle = false) { v -> vm.restyleText(TextStyleChange.Size(sliderToSize(v))) }
             DesignRow("Kerning", look.kerning / 2f + 0.5f, "%.1f%%".format(look.kerning * 100f)) { v -> vm.restyleText(TextStyleChange.Kerning(v * 2f - 1f)) }
             DesignRow("Tracking", look.tracking / 2f + 0.5f, "%.1f%%".format(look.tracking * 100f)) { v -> vm.restyleText(TextStyleChange.Tracking(v * 2f - 1f)) }
             DesignRow("Leading", info.leading / 2f + 0.5f, "${wholePoints(pt(info.leading * info.size))}pt") { v -> vm.changeText { it.copy(leading = v * 2f - 1f) } }
             DesignRow("Baseline", look.baseline / 2f + 0.5f, "${wholePoints(pt(look.baseline * look.size))}pt") { v -> vm.restyleText(TextStyleChange.Baseline(v * 2f - 1f)) }
             DesignRow("Opacity", look.opacity, "%.1f%%".format(look.opacity * 100f), fromMiddle = false) { v -> vm.restyleText(TextStyleChange.Opacity(v)) }
-            // the outline's width, as far as it reaches outside the letters (shown while it is on)
-            if (look.outline) {
-                DesignRow("Outline", (look.outlineWidth / OutlineMost).coerceIn(0f, 1f), "${wholePoints(pt(look.outlineWidth * look.size))}pt", fromMiddle = false) { v ->
-                    vm.restyleText(TextStyleChange.OutlineWidth(v * OutlineMost))
-                }
-            }
         }
     }
 }
 
 /**
- * Alignment, underline, outline, vertical and all caps: wide, the four alignments in a row and the
- * other three in a row under them; narrow, the alignments two by two and the others one a row.
+ * Alignment, underline, outline, vertical and all caps, then the colours and the outline's width.
+ * The three switches keep to their icons' width, so what is under them fits beside them; the card
+ * scrolls, so nothing is cut off on a narrow screen.
  */
 @Composable
 private fun AttributesCard(vm: CanvasViewModel, info: TextInfo, modifier: Modifier, wide: Boolean) {
@@ -695,60 +697,61 @@ private fun AttributesCard(vm: CanvasViewModel, info: TextInfo, modifier: Modifi
         TextAlignment.LEFT to PcIcons.AlignLeft, TextAlignment.CENTER to PcIcons.AlignCenter,
         TextAlignment.RIGHT to PcIcons.AlignRight, TextAlignment.JUSTIFY to PcIcons.AlignJustify,
     )
-    // the buttons 36 tall, but the alignments 35 when two by two
-    val gridTall = if (wide) 36.dp else 35.dp
     // underline and outline the letters chosen's (on for all of them unless all have it already)
     val look = shownLook(vm, info)
+    val dpi = vm.canvasDpi()
+    val pt = { px: Float -> px * 72f / dpi }
     Card("Attributes", modifier) {
         Column(
-            Modifier.padding(start = if (wide) 10.dp else 6.5.dp, end = if (wide) 10.dp else 6.5.dp, top = if (wide) 6.dp else 7.dp),
-            verticalArrangement = Arrangement.spacedBy(if (wide) 20.dp else 4.dp),
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
+                .padding(start = if (wide) 10.dp else 8.dp, end = if (wide) 10.dp else 8.dp, top = 2.dp, bottom = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            for (row in aligns.chunked(if (wide) 4 else 2)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    for ((a, icon) in row) Attribute(icon, a.name, info.align == a, Modifier.weight(1f), 32.dp, gridTall) { vm.changeText { it.copy(align = a) } }
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                for ((a, icon) in aligns) Attribute(icon, a.name, info.align == a, Modifier.weight(1f), 30.dp, 36.dp) { vm.changeText { it.copy(align = a) } }
+            }
+            // the three switches trimmed to their icons, with all caps beside them
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Attribute(PcIcons.TextUnderline, "Underline", look.underline, Modifier.size(44.dp, 36.dp), 28.dp, 36.dp) { vm.restyleText(TextStyleChange.Underline(!look.underline)) }
+                Attribute(PcIcons.TextOutline, "Outline", look.outline, Modifier.size(44.dp, 36.dp), 28.dp, 36.dp) { vm.restyleText(TextStyleChange.Outline(!look.outline)) }
+                Attribute(PcIcons.TextVertical, "Vertical", info.vertical, Modifier.size(44.dp, 36.dp), 28.dp, 36.dp) { vm.changeText { it.copy(vertical = !it.vertical) } }
+                Spacer(Modifier.weight(1f))
+                Row(Modifier.clickable { vm.changeText { it.copy(allCaps = !it.allCaps) } }, verticalAlignment = Alignment.CenterVertically) {
+                    // two serif capitals all but touching
+                    Text("TT", color = SheetInk, fontSize = 21.sp, fontFamily = FontFamily.Serif, letterSpacing = (-0.5).sp, modifier = Modifier.padding(end = 2.dp))
+                    Switch(info.allCaps, enabled = true)
                 }
             }
-            if (!wide) Spacer(Modifier.height(13.dp))
-            val looks: @Composable (Modifier, Modifier, Modifier) -> Unit = { u, o, v ->
-                Attribute(PcIcons.TextUnderline, "Underline", look.underline, u, 38.dp, 36.dp) { vm.restyleText(TextStyleChange.Underline(!look.underline)) }
-                Attribute(PcIcons.TextOutline, "Outline", look.outline, o, 38.dp, 36.dp) { vm.restyleText(TextStyleChange.Outline(!look.outline)) }
-                Attribute(PcIcons.TextVertical, "Vertical", info.vertical, v, 41.dp, 36.dp) { vm.changeText { it.copy(vertical = !it.vertical) } }
-            }
-            if (wide) {
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { looks(Modifier.weight(94f), Modifier.weight(94f), Modifier.weight(111f)) }
-            } else {
-                looks(Modifier.fillMaxWidth(), Modifier.fillMaxWidth(), Modifier.fillMaxWidth())
-                Spacer(Modifier.height(16.dp))
-            }
-            Row(Modifier.padding(top = if (wide) 4.dp else 0.dp).clickable { vm.changeText { it.copy(allCaps = !it.allCaps) } }, verticalAlignment = Alignment.CenterVertically) {
-                // two serif capitals all but touching
-                Text("TT", color = SheetInk, fontSize = 26.5.sp, fontFamily = FontFamily.Serif, letterSpacing = (-0.5).sp, modifier = Modifier.padding(start = 10.dp).width(50.5.dp))
-                if (wide) Spacer(Modifier.weight(1f))
-                Switch(info.allCaps, enabled = true)
-            }
-            Spacer(Modifier.height(8.dp))
+            // each colour opens the wheel, setting itself alone
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Colour", color = SheetInk, fontSize = 13.sp)
-                Box(
-                    Modifier.size(24.dp).clip(CircleShape)
-                        .background(Color(0xFF000000L or vm.colorRgb().toLong()))
-                        .clickable { vm.textColorTarget = 0; vm.toggle(io.github.artcraftandroid.procraft.canvas.Panel.COLOR) },
-                )
+                Text("Text", color = SheetInk, fontSize = 13.sp, modifier = Modifier.padding(start = 4.dp))
+                ColourDot(Color(0xFF000000L or rgbOf(look.r, look.g, look.b).toLong())) { vm.openTextColour(0) }
                 if (look.outline) {
                     Text("Outline", color = SheetInk, fontSize = 13.sp)
                     val oc = look.outlineColor
-                    val outlineColor = if (oc != null && oc.size >= 3) Color(oc[0], oc[1], oc[2]) else Color.Gray
-                    Box(
-                        Modifier.size(24.dp).clip(CircleShape)
-                            .background(outlineColor)
-                            .clickable { vm.textColorTarget = 1; vm.toggle(io.github.artcraftandroid.procraft.canvas.Panel.COLOR) },
-                    )
+                    ColourDot(if (oc != null && oc.size >= 3) Color(oc[0], oc[1], oc[2]) else Color.Black) { vm.openTextColour(1) }
+                }
+            }
+            // the outline's width, as far as it reaches around the letters (shown while it is on)
+            if (look.outline) {
+                DesignRow("Outline width", (look.outlineWidth / OutlineMost).coerceIn(0f, 1f), "${wholePoints(pt(look.outlineWidth * look.size))}pt", fromMiddle = false) { v ->
+                    vm.restyleText(TextStyleChange.OutlineWidth(v * OutlineMost))
                 }
             }
         }
     }
 }
+
+/** A round colour swatch: tapped, it opens the wheel that sets it. */
+@Composable
+private fun ColourDot(colour: Color, onClick: () -> Unit) {
+    Box(Modifier.size(26.dp).clip(CircleShape).background(colour).clickable(onClick = onClick))
+}
+
+/** A colour as 0xRRGGBB from its channels (0..1). */
+private fun rgbOf(r: Float, g: Float, b: Float): Int = (channel(r) shl 16) or (channel(g) shl 8) or channel(b)
+
+private fun channel(v: Float): Int = (v * 255f).toInt().coerceIn(0, 255)
 
 @Composable
 private fun SheetIcon(icon: ImageVector, label: String, modifier: Modifier, iconSize: Dp, onClick: () -> Unit) {
@@ -806,9 +809,14 @@ private fun DesignRow(label: String, value: Float, shown: String, fromMiddle: Bo
                     val down = awaitFirstDown()
                     down.consume()
                     change((down.position.x / size.width).coerceIn(0f, 1f))
+                    var sliding = false
                     while (true) {
                         val c = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
                         if (!c.pressed) break
+                        val d = c.position - down.position
+                        // a drag up or down scrolls the card; only a sideways one slides the bar
+                        if (!sliding && kotlin.math.abs(d.y) > viewConfiguration.touchSlop && kotlin.math.abs(d.y) > kotlin.math.abs(d.x)) break
+                        sliding = true
                         change((c.position.x / size.width).coerceIn(0f, 1f))
                         c.consume()
                     }

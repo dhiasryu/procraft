@@ -50,3 +50,12 @@ Branch: `freebuff/ujicoba`
 - Outline kini menggambar garis luar: tepi huruf distroke selebar dua kali, lalu isi huruf digambar di atasnya, jadi garis menyelimuti luar teks (bukan teks bolong).
 - Tambah setelan ketebalan outline: `outline_width` pada core/engine, `TextStyleChange.OutlineWidth`, dan slider "Outline" di kartu Design (0-30% ukuran teks).
 - Panel color wheel di mode edit teks sekarang tertutup saat tap di luar panel (memakai batas panel), bukan hanya lewat swatch warna.
+
+## 2026-12-10 22:01 UTC
+Branch: `freebuff/ujicoba`
+- Kartu Attributes dirapikan: 4 tombol perataan dalam satu baris, 3 tombol (underline, outline, vertical) dibuat ringkas selebar ikonnya, dan tombol TT (all caps) dipindah ke sampingnya.
+- Setelan outline (slider "Outline width") dipindah dari kartu Design ke bawah tombol-tombol di kartu Attributes, jadi tidak terpotong di mode portrait.
+- Kartu Design dan Attributes kini bisa di-scroll; slider Design tidak lagi menahan geseran vertikal, jadi kartu tetap bisa digulir.
+- Warna teks dan warna outline masing-masing membuka color wheel yang sama dengan color wheel menggambar (`openTextColour`), wheel mulai dari warna yang akan diubah.
+- Mengatur warna outline tidak lagi mengubah warna menggambar: warna menggambar disimpan sementara dan dikembalikan saat panel ditutup.
+- Tap di area style sheet (menu edit teks) saat color wheel terbuka kini menutup color wheel.
