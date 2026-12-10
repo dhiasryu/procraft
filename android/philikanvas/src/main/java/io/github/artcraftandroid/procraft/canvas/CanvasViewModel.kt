@@ -6578,11 +6578,15 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             x = 0f, y = 0f, width = 0f, runs = emptyList(),
         )
         info = s.newTextPlaced(info, windowSize.x, windowSize.y, screenDensity)
-        if (s.textBegin(null, info) == null) {
+        val layer = s.textBeginJoined(info)
+        if (layer == null) {
             message = noRoom()
             return
         }
-        startText(info)
+        // a text layer below takes it in: all of it is shown, the words just added chosen
+        val shown = s.layerText(layer) ?: info
+        val from = (shown.text.length - info.text.length).coerceAtLeast(0)
+        startText(shown, select = if (shown.text != info.text) TextRange(from, shown.text.length) else null)
     }
 
     /** Edits a text layer's text again. */
@@ -6606,10 +6610,10 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** Whether the keyboard is wanted for the text being edited (a touch on the text asks for it). */
     var textKeyboard by mutableStateOf(true)
 
-    private fun startText(info: TextInfo, keyboard: Boolean = true) {
+    private fun startText(info: TextInfo, keyboard: Boolean = true, select: TextRange? = null) {
         textKeyboard = keyboard
         textInfo = info
-        textField = TextFieldValue(info.text, TextRange(0, info.text.length))
+        textField = TextFieldValue(info.text, select ?: TextRange(0, info.text.length))
         textStyleOpen = false
         refreshTextLook()
         renderText()

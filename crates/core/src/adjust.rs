@@ -332,18 +332,16 @@ impl State {
         if self.heed_filter_run() {
             return;
         }
-        // Liquify: its last step closed, and set aside to come back as it ends (kept, or undone
-        // past its first step), with how many canvas steps there were before
+        // Liquify: its last step closed, and set aside to come back only when an undo closed it
+        // past its first step; kept whole, its work is one canvas step undo and redo take. With how
+        // many canvas steps there were before.
         let liquifying = self.liquify_open();
-        let set_aside = liquifying && (commit || self.liquify_set_aside);
-        let made = if liquifying {
+        let set_aside = liquifying && !commit && self.liquify_set_aside;
+        if liquifying {
             self.liquify.halt();
             self.close_liquify_step();
             self.flush();
-            self.canvas.as_deref().map_or(0, Canvas::steps_made)
-        } else {
-            0
-        };
+        }
         self.pencil = false;
         self.cloning = false;
         self.clone_source = None;
@@ -378,7 +376,7 @@ impl State {
             }
         }
         if liquifying {
-            self.liquify_ended(commit, set_aside, made);
+            self.liquify_ended(commit, set_aside);
         }
     }
 
