@@ -591,7 +591,7 @@ impl CanvasSession {
         self.shared.lock().text_edit.as_ref().map(|e| e.text_index as u32)
     }
 
-    /// The text object of layer `id` whose box contains canvas point (`x`, `y`), or none.
+    /// The text object of layer `id` whose box contains canvas point (`x`, `y`), or the first.
     pub fn text_object_at(&self, id: u64, x: f32, y: f32) -> Option<u32> {
         let st = self.shared.lock();
         let layer = LayerId(id);
@@ -604,7 +604,7 @@ impl CanvasSession {
                 return Some(i as u32);
             }
         }
-        None
+        Some(0)
     }
 
     /// The side of the text box being edited whose dot is within `reach` window pixels of window

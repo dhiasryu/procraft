@@ -200,39 +200,12 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
             var last = down.position
             var moving = false
             var zooming = false
-            var prevCentroid: androidx.compose.ui.geometry.Offset? = null
-            var prevDistance = 0f
             while (true) {
                 val event = awaitPointerEvent()
-                val pressed = event.changes.filter { it.pressed }
-                if (pressed.size > 1) {
-                    // two fingers zoom and pan the canvas, without moving the text
+                if (event.changes.count { it.pressed } > 1) {
                     zooming = true
-                    moving = false
-                    val centroid = androidx.compose.ui.geometry.Offset(
-                        pressed.map { it.position.x }.average().toFloat(),
-                        pressed.map { it.position.y }.average().toFloat(),
-                    )
-                    val distance = if (pressed.size >= 2) {
-                        val a = pressed[0].position
-                        val b = pressed[1].position
-                        (a - b).getDistance()
-                    } else 0f
-                    val pc = prevCentroid
-                    if (pc != null && prevDistance > 0f && distance > 0f) {
-                        val scale = distance / prevDistance
-                        val pan = centroid - pc
-                        vm.session?.viewGesture(pc.x, pc.y, pan.x, pan.y, scale, 0f)
-                        vm.refreshView()
-                    }
-                    prevCentroid = centroid
-                    prevDistance = distance
-                    pressed.forEach { it.consume() }
-                    if (pressed.isEmpty()) break
-                    continue
+                    break
                 }
-                prevCentroid = null
-                prevDistance = 0f
                 val c = event.changes.firstOrNull { it.id == down.id } ?: break
                 if (!c.pressed) {
                     if (!moving && !zooming) {
