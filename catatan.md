@@ -59,3 +59,9 @@ Branch: `freebuff/ujicoba`
 - Warna teks dan warna outline masing-masing membuka color wheel yang sama dengan color wheel menggambar (`openTextColour`), wheel mulai dari warna yang akan diubah.
 - Mengatur warna outline tidak lagi mengubah warna menggambar: warna menggambar disimpan sementara dan dikembalikan saat panel ditutup.
 - Tap di area style sheet (menu edit teks) saat color wheel terbuka kini menutup color wheel.
+
+## 2026-12-10 22:46 UTC
+Branch: `freebuff/ujicoba`
+- Perbarui logo aplikasi dari `icon.png` baru: launcher adaptif sekarang memakai potret karakter (persegi, tanpa tulisan KANVAS) dengan latar putih, dan `procraft_mark.png` untuk layar About ikut diperbarui.
+- Hapus lapisan monochrome (tidak cocok untuk gambar potret) dan ubah `ic_launcher_background` menjadi putih.
+- Tambah `tools/app-icon/philikanvas-icon.py` untuk membuat ulang semua ukuran ikon dari `icon.png`; tanda tangan kecil di samping kepala dihapus dari potongan ikon.

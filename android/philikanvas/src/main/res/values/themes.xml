@@ -2,7 +2,8 @@
 <resources>
     <!-- dark, so nothing flashes before the first frame -->
     <color name="window_background">#FF000000</color>
-    <color name="ic_launcher_background">#FF0B0B0C</color>
+    <!-- the app icon's field: white, as icon.png's field is -->
+    <color name="ic_launcher_background">#FFFFFFFF</color>
 
     <style name="Base.Theme.PhiliaKanvas" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/window_background</item>
