@@ -16,3 +16,7 @@ Branch: `freebuff/ujicoba`
 - Perbaiki undo/redo dua/tiga jari di menu edit teks agar tidak dianggap gerakan (tap tetap memicu undo/redo).
 - Tambah penjaga agar tap pada style sheet/color wheel tidak keluar dari mode edit teks.
 - Kembalikan pembuatan teks baru ke layer baru (tidak otomatis bergabung dengan layer teks di bawahnya).
+
+## 2026-12-10 11:50 UTC
+Branch: `freebuff/ujicoba`
+- Perbaiki cast `null` untuk binding `textBegin` agar kompilasi Kotlin aman.
