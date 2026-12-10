@@ -6625,7 +6625,26 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
      * one puts the caret at the place nearest it, two choose the word there, three all of it. The
      * field's too, so what is typed goes there.
      */
+    /** Switches to another text object in the same layer when [at] lands on its box. */
+    fun switchTextObjectAt(at: Offset): Boolean {
+        val s = session ?: return false
+        val layerId = s.editingText() ?: return false
+        val p = windowToCanvas(at) ?: return false
+        val idx = s.textObjectAt(layerId, p.x, p.y) ?: return false
+        val current = s.editingTextIndex() ?: 0u
+        if (idx == current) return false
+        textJob?.let { /* keep going; textEnd commits the current object */ }
+        s.textEnd(true)
+        val info = s.layerTextAt(layerId, idx) ?: return false
+        s.textBeginAt(layerId, idx, info) ?: return false
+        startText(info, keyboard = false)
+        renderText()
+        refresh()
+        return true
+    }
+
     fun tapText(at: Offset, taps: Int) {
+        switchTextObjectAt(at)
         val p = windowToCanvas(at) ?: return
         val chosen = session?.textTap(p.x, p.y, taps.coerceAtLeast(1).toUInt()) ?: return
         val text = textField.text
