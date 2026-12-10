@@ -34,3 +34,7 @@ Branch: `freebuff/ujicoba`
 ## 2026-12-10 12:45 UTC
 Branch: `freebuff/ujicoba`
 - Perbarui `icon.png` dengan logo terbaru (`Iconapp.png`).
+
+## 2026-12-10 12:50 UTC
+Branch: `freebuff/ujicoba`
+- Hapus `Iconapp.png`; pakai `icon.png` asli yang sudah diganti pengguna.
