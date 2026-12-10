@@ -3076,7 +3076,7 @@ impl CanvasSession {
             strokes: 0,
             preview: None,
             preview_pictures: Vec::new(),
-            drawn_previews: Default::default(),
+            drawn_previews: drawn_previews::DrawnPreviews::with_limit(drawn_previews::adaptive_kept_bytes()),
             library_scroll: None,
             color: [0.0, 0.0, 0.0],
             secondary: [1.0, 1.0, 1.0],
