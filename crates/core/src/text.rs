@@ -790,7 +790,8 @@ impl CanvasSession {
         let TextDrawn { job, pixels, painted } = drawn;
         let mut guard = self.shared.lock();
         let st = &mut *guard;
-        let now = st.doc.layer(job.layer).and_then(|l| l.text.as_ref()).map(TextInfo::from);
+        let idx = st.text_edit.as_ref().map(|e| e.text_index).unwrap_or(0);
+        let now = st.doc.text_at(job.layer, idx).map(TextInfo::from);
         if st.text_edit.as_ref().map(|e| e.layer) != Some(job.layer) || now.as_ref() != Some(&job.info) {
             return false;
         }

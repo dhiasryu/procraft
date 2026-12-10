@@ -178,8 +178,43 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                 var lastAt = down.uptimeMillis
                 // where each finger came down
                 val from = mutableMapOf(down.id to down.position)
+                var prevCentroid: androidx.compose.ui.geometry.Offset? = null
+                var prevDistance = 0f
                 while (true) {
                     val e = awaitPointerEvent()
+                    val pressed = e.changes.filter { it.pressed }
+                    if (pressed.size > 1) {
+                        moved = true
+                        val centroid = androidx.compose.ui.geometry.Offset(
+                            pressed.map { it.position.x }.average().toFloat(),
+                            pressed.map { it.position.y }.average().toFloat(),
+                        )
+                        val distance = if (pressed.size >= 2) {
+                            val a = pressed[0].position
+                            val b = pressed[1].position
+                            (a - b).getDistance()
+                        } else 0f
+                        val pc = prevCentroid
+                        if (pc != null && prevDistance > 0f && distance > 0f) {
+                            val scale = distance / prevDistance
+                            val pan = centroid - pc
+                            vm.session?.viewGesture(pc.x, pc.y, pan.x, pan.y, scale, 0f)
+                            vm.refreshView()
+                        }
+                        prevCentroid = centroid
+                        prevDistance = distance
+                        pressed.forEach { it.consume() }
+                        most = maxOf(most, pressed.size)
+                        lastAt = maxOf(lastAt, pressed.maxOfOrNull { it.uptimeMillis } ?: lastAt)
+                        if (pressed.isEmpty()) {
+                            prevCentroid = null
+                            prevDistance = 0f
+                            break
+                        }
+                        continue
+                    }
+                    prevCentroid = null
+                    prevDistance = 0f
                     most = maxOf(most, e.changes.count { it.pressed })
                     for (c in e.changes) {
                         val at = from.getOrPut(c.id) { c.position }
@@ -228,7 +263,11 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                     prevCentroid = centroid
                     prevDistance = distance
                     pressed.forEach { it.consume() }
-                    if (pressed.isEmpty()) break
+                    if (pressed.isEmpty()) {
+                        prevCentroid = null
+                        prevDistance = 0f
+                        break
+                    }
                     continue
                 }
                 prevCentroid = null
