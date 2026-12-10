@@ -1307,6 +1307,7 @@ fn paint_layer(id: LayerId, name: String, parent: Option<LayerId>) -> Layer {
         parent,
         collapsed: false,
         text: None,
+        more_texts: Vec::new(),
         private: false,
         assisted: false,
         plugin: None,
@@ -1375,6 +1376,7 @@ fn plan(records: &[Record], f: &Format, background: bool) -> Plan {
             locked: r.locked(),
             alpha_lock: r.alpha_locked(),
             text: r.text.clone(),
+            more_texts: Vec::new(),
             ..paint_layer(id, name, open.last().copied())
         });
         if on_canvas {

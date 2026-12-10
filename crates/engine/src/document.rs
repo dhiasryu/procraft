@@ -421,6 +421,9 @@ pub struct Layer {
     /// A text layer's text, until its pixels are changed some other way.
     #[serde(default)]
     pub text: Option<LayerText>,
+    /// More text objects in the same text layer, each edited on its own.
+    #[serde(default)]
+    pub more_texts: Vec<LayerText>,
     /// Left out of the gallery's thumbnail, the file's preview and the time-lapse's frames (put
     /// in by a private insert or paste).
     #[serde(default)]
@@ -552,12 +555,30 @@ impl Layer {
             parent,
             collapsed: false,
             text: None,
+            more_texts: Vec::new(),
             private: false,
             assisted: false,
             plugin: None,
             filter: None,
             marks: BTreeMap::new(),
         }
+    }
+
+    /// Every text object in this layer, the primary one first.
+    pub fn text_objects(&self) -> Vec<&LayerText> {
+        let mut out = Vec::new();
+        if let Some(t) = &self.text {
+            out.push(t);
+        }
+        for t in &self.more_texts {
+            out.push(t);
+        }
+        out
+    }
+
+    /// Whether this layer holds any text object.
+    pub fn has_text(&self) -> bool {
+        self.text.is_some() || !self.more_texts.is_empty()
     }
 
     /// The number plugin `owner` keeps with it: 0 for none.
@@ -1600,15 +1621,80 @@ impl Document {
         id
     }
 
+    /// Adds a text object to an existing text layer (or makes it one); returns its index.
+    pub fn add_text_to_layer(&mut self, id: LayerId, text: LayerText) -> Option<usize> {
+        let l = self.layer_mut(id)?;
+        let text = text.sanitized();
+        if l.text.is_none() {
+            if let Some(name) = text.name() {
+                l.name = name;
+            }
+            l.text = Some(text);
+            Some(0)
+        } else {
+            if let Some(name) = text.name() {
+                l.name = name;
+            }
+            l.more_texts.push(text);
+            Some(l.more_texts.len()) // index among all objects: more_texts.len() (primary is 0)
+        }
+    }
+
     /// Changes a text layer's text (renaming it after the text); false if it isn't one.
     pub fn set_text(&mut self, id: LayerId, text: LayerText) -> bool {
-        let Some(l) = self.layer_mut(id).filter(|l| l.text.is_some()) else { return false };
+        self.set_text_at(id, 0, text)
+    }
+
+    /// Changes text object `index` of a text layer.
+    pub fn set_text_at(&mut self, id: LayerId, index: usize, text: LayerText) -> bool {
+        let Some(l) = self.layer_mut(id) else { return false };
         let text = text.sanitized();
-        if let Some(name) = text.name() {
-            l.name = name;
+        if index == 0 {
+            if l.text.is_none() { return false; }
+            if let Some(name) = text.name() {
+                l.name = name;
+            }
+            l.text = Some(text);
+            true
+        } else {
+            let i = index - 1;
+            if i >= l.more_texts.len() { return false; }
+            if let Some(name) = text.name() {
+                l.name = name;
+            }
+            l.more_texts[i] = text;
+            true
         }
-        l.text = Some(text);
-        true
+    }
+
+    /// Removes text object `index` from a text layer; promotes another if the primary goes.
+    pub fn remove_text_at(&mut self, id: LayerId, index: usize) -> bool {
+        let Some(l) = self.layer_mut(id) else { return false };
+        if index == 0 {
+            if l.text.is_none() { return false; }
+            if l.more_texts.is_empty() {
+                l.text = None;
+            } else {
+                l.text = Some(l.more_texts.remove(0));
+            }
+            true
+        } else {
+            let i = index - 1;
+            if i >= l.more_texts.len() { return false; }
+            l.more_texts.remove(i);
+            true
+        }
+    }
+
+    /// Text object `index` of a text layer.
+    /// How many text objects the layer holds.
+    pub fn text_count(&self, id: LayerId) -> usize {
+        self.layer(id).map_or(0, |l| l.text_objects().len())
+    }
+
+    pub fn text_at(&self, id: LayerId, index: usize) -> Option<&LayerText> {
+        let l = self.layer(id)?;
+        if index == 0 { l.text.as_ref() } else { l.more_texts.get(index - 1) }
     }
 
     /// Makes a text layer, or a layer of a plugin's kind, an ordinary one, its pixels kept; false
