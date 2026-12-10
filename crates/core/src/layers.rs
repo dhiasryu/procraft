@@ -576,7 +576,7 @@ impl CanvasSession {
                     _ => st.doc.group_of(l.id).map(|g| g.0),
                 },
                 collapsed: l.collapsed,
-                text: l.has_text(),
+                text: l.text.is_some(),
                 plugin_kind: l.plugin.as_ref().map(|p| p.kind.clone()),
                 // a filter layer's shows it is one
                 plugin_badge: l

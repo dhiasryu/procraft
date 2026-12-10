@@ -196,22 +196,14 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                 }
                 return@awaitEachGesture
             }
+            touchedText()
             // dragged past the slop, the text follows; let go before that, a tap chooses letters
             var last = down.position
             var moving = false
-            var zooming = false
             while (true) {
-                val event = awaitPointerEvent()
-                if (event.changes.count { it.pressed } > 1) {
-                    zooming = true
-                    break
-                }
-                val c = event.changes.firstOrNull { it.id == down.id } ?: break
+                val c = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
                 if (!c.pressed) {
-                    if (!moving && !zooming) {
-                        touchedText()
-                        tapped(c.uptimeMillis)
-                    }
+                    if (!moving) tapped(c.uptimeMillis)
                     break
                 }
                 moving = moving || (c.position - down.position).getDistance() > viewConfiguration.touchSlop

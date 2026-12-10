@@ -3402,7 +3402,6 @@ pub fn import_pages(
             parent: None,
             collapsed: false,
             text: None,
-            more_texts: Vec::new(),
             private: false,
             assisted: false,
             plugin: None,

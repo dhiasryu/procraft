@@ -773,7 +773,7 @@ pub(crate) struct State {
     text_drawn: Option<procraft_engine::geom::IRect>,
     /// The steps finished text edits made (by [`Canvas::undo_step`]'s numbering) and their layers:
     /// undo and redo of one go back to editing that text.
-    pub(crate) text_steps: Vec<(u64, procraft_engine::document::LayerId, usize)>,
+    pub(crate) text_steps: Vec<(u64, procraft_engine::document::LayerId)>,
     /// The stroke being drawn on a plugin's layer, recorded as it goes.
     pub(crate) recording: Option<plugin_layers::Recording>,
     /// The changes strokes made to plugins' layers' data, by the step each made, for undo and redo;
@@ -3517,7 +3517,7 @@ impl CanvasSession {
             || st.plugin_layer_off(current)
             || st.doc.unseen(current).is_some()
             || st.doc.layer(current).is_none_or(|l| {
-                l.kind == procraft_engine::document::LayerKind::Group || l.has_text() || l.filter.is_some()
+                l.kind == procraft_engine::document::LayerKind::Group || l.text.is_some() || l.filter.is_some()
             })
         {
             return;

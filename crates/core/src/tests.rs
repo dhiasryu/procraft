@@ -17531,12 +17531,10 @@ fn a_text_a_new_text_joins_with_undoes_as_one_edit() {
     assert_eq!(id, first, "the new text made another layer");
     s.text_end(true);
     let _ = pixel(&s, 0, 0);
-    assert_eq!(s.layer_text_count(id), 2, "a joined text adds an object");
-    assert_eq!(s.layer_text_at(id, 1).unwrap().text, "World");
+    assert_eq!(s.layer_text(id).unwrap().text, "Hello\nWorld");
     assert!(s.undo().is_some());
     let _ = pixel(&s, 0, 0);
-    assert_eq!(s.layer_text_count(id), 1, "a joined text is one step");
-    assert_eq!(s.layer_text(id).unwrap().text, "Hello");
+    assert_eq!(s.layer_text(id).unwrap().text, "Hello", "a joined text is one step");
 }
 
 #[test]
