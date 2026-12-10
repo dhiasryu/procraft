@@ -24,3 +24,9 @@ Branch: `freebuff/ujicoba`
 ## 2026-12-10 12:05 UTC
 Branch: `freebuff/ujicoba`
 - Hapus perilaku undo/redo yang otomatis membuka kembali mode edit teks, agar undo/redo bisa berlanjut ke kanvas.
+
+## 2026-12-10 12:30 UTC
+Branch: `freebuff/ujicoba`
+- Tambah rotasi dua jari di mode edit teks (dalam dan luar kotak).
+- Pindahkan TextEditor di bawah panel agar panel warna bisa ditekan.
+- Tambah guard agar tap pada panel terbuka tidak keluar dari mode edit teks.

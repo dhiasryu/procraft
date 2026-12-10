@@ -170,9 +170,12 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                 }
                 return@awaitEachGesture
             }
-            if (!box.contains(down.position)) {
+                            if (!box.contains(down.position)) {
+                // a tap on an open panel (e.g. the colour wheel) stays in the edit
+                if (vm.panel != io.github.artcraftandroid.procraft.canvas.Panel.NONE) return@awaitEachGesture
                 // a tap on the style sheet (or the colour wheel it opens) stays in the edit
                 if (vm.textStyleOpen && vm.windowSize.y > 0f && down.position.y > vm.windowSize.y - 561f * vm.screenDensity) return@awaitEachGesture
+
                 // one finger there ends the edit, keeping it; two tapped undo and three redo
                 // inside it (a width changed goes back a step at a time), as on the canvas
                 var most = 1
@@ -182,6 +185,7 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                 val from = mutableMapOf(down.id to down.position)
                 var prevCentroid: androidx.compose.ui.geometry.Offset? = null
                 var prevDistance = 0f
+                var prevAngle = 0f
                 while (true) {
                     val e = awaitPointerEvent()
                     val pressed = e.changes.filter { it.pressed }
@@ -195,19 +199,26 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                             val b = pressed[1].position
                             (a - b).getDistance()
                         } else 0f
+                        val angle = if (pressed.size >= 2) {
+                            val a = pressed[0].position
+                            val b = pressed[1].position
+                            kotlin.math.atan2(b.y - a.y, b.x - a.x)
+                        } else 0f
                         val pc = prevCentroid
                         if (pc != null && prevDistance > 0f && distance > 0f) {
                             val scale = distance / prevDistance
                             val pan = centroid - pc
+                            val rotation = angle - prevAngle
                             // a stationary tap (undo/redo) is not a move
-                            if (pan.getDistance() > viewConfiguration.touchSlop || kotlin.math.abs(scale - 1f) > 0.01f) {
+                            if (pan.getDistance() > viewConfiguration.touchSlop || kotlin.math.abs(scale - 1f) > 0.01f || kotlin.math.abs(rotation) > 0.01f) {
                                 moved = true
-                                vm.session?.viewGesture(pc.x, pc.y, pan.x, pan.y, scale, 0f)
+                                vm.session?.viewGesture(pc.x, pc.y, pan.x, pan.y, scale, rotation)
                                 vm.refreshView()
                             }
                         }
                         prevCentroid = centroid
                         prevDistance = distance
+                        prevAngle = angle
                         pressed.forEach { it.consume() }
                         most = maxOf(most, pressed.size)
                         lastAt = maxOf(lastAt, pressed.maxOfOrNull { it.uptimeMillis } ?: lastAt)
@@ -218,9 +229,10 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                         }
                         continue
                     }
-                    prevCentroid = null
+                                        prevCentroid = null
                     prevDistance = 0f
-                    most = maxOf(most, e.changes.count { it.pressed })
+                    prevAngle = 0f
+                        most = maxOf(most, e.changes.count { it.pressed })
                     for (c in e.changes) {
                         val at = from.getOrPut(c.id) { c.position }
                         moved = moved || (c.position - at).getDistance() > viewConfiguration.touchSlop
@@ -242,6 +254,7 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
             var zooming = false
             var prevCentroid: androidx.compose.ui.geometry.Offset? = null
             var prevDistance = 0f
+            var prevAngle = 0f
             while (true) {
                 val event = awaitPointerEvent()
                 val pressed = event.changes.filter { it.pressed }
@@ -258,25 +271,34 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                         val b = pressed[1].position
                         (a - b).getDistance()
                     } else 0f
+                    val angle = if (pressed.size >= 2) {
+                        val a = pressed[0].position
+                        val b = pressed[1].position
+                        kotlin.math.atan2(b.y - a.y, b.x - a.x)
+                    } else 0f
                     val pc = prevCentroid
                     if (pc != null && prevDistance > 0f && distance > 0f) {
                         val scale = distance / prevDistance
                         val pan = centroid - pc
-                        vm.session?.viewGesture(pc.x, pc.y, pan.x, pan.y, scale, 0f)
+                        val rotation = angle - prevAngle
+                        vm.session?.viewGesture(pc.x, pc.y, pan.x, pan.y, scale, rotation)
                         vm.refreshView()
                     }
                     prevCentroid = centroid
                     prevDistance = distance
+                    prevAngle = angle
                     pressed.forEach { it.consume() }
                     if (pressed.isEmpty()) {
                         prevCentroid = null
                         prevDistance = 0f
+                        prevAngle = 0f
                         break
                     }
                     continue
                 }
                 prevCentroid = null
                 prevDistance = 0f
+                prevAngle = 0f
                 val c = event.changes.firstOrNull { it.id == down.id } ?: break
                 if (!c.pressed) {
                     if (!moving && !zooming) {

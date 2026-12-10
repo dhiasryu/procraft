@@ -388,6 +388,8 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             if (!vm.barsHidden) CollapseControls(vm)
             // Edit layout: a handle on each bar, Reset and Done
             if (vm.editingLayout && !vm.barsHidden) EditLayoutHandles(vm)
+            // text editor stays below panels/top bars, so panel touches are not swallowed by it
+            if (vm.textInfo != null) TextEditor(vm)
             // each panel hangs from its button: colour, layers, then the tool that opened the library;
             // it grows out of its arrow as it opens and fades as it closes
             PanelPresence(vm.panel, Panel.NONE, fading = vm.panelFading, onFaded = { vm.panelFading = false }) { shown, alpha, scale, origin ->
@@ -536,7 +538,6 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             }
             TouchCompanion(vm)
             CropOverlay(vm)
-            if (vm.textInfo != null) TextEditor(vm)
             RasterizePrompt(vm)
             vm.animatedExport?.let { AnimatedExport(vm, it) }
             vm.modelAnimatedExport?.let { ModelAnimatedExport(vm, it) }
