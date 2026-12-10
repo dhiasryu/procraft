@@ -65,3 +65,8 @@ Branch: `freebuff/ujicoba`
 - Perbarui logo aplikasi dari `icon.png` baru: launcher adaptif sekarang memakai potret karakter (persegi, tanpa tulisan KANVAS) dengan latar putih, dan `procraft_mark.png` untuk layar About ikut diperbarui.
 - Hapus lapisan monochrome (tidak cocok untuk gambar potret) dan ubah `ic_launcher_background` menjadi putih.
 - Tambah `tools/app-icon/philikanvas-icon.py` untuk membuat ulang semua ukuran ikon dari `icon.png`; tanda tangan kecil di samping kepala dihapus dari potongan ikon.
+
+## 2026-12-10 23:52 UTC
+Branch: `freebuff/ujicoba`
+- Perbaiki warna outline teks: `LayerText::set_look` di engine tidak menyalin `outline_color`, jadi warna outline hilang setiap kali seluruh teks kembali menjadi satu gaya (setelah ganti warna, lebar outline, atau warna huruf) dan outline memakai warna huruf. Sekarang `outline_color` ikut disalin; tes `an_outline_colour_and_the_letters_colour_stay_as_each_other_is_restyled` menjaganya.
+- Perbaiki warna huruf yang berubah sendiri: saat color wheel untuk outline ditutup, warna menggambar yang dikembalikan lewat `setColor` ikut mewarnai huruf yang sedang diedit. Sekarang warna menggambar hanya dikembalikan ke core setelah edit teks selesai (`endText`), jadi huruf tidak berubah.

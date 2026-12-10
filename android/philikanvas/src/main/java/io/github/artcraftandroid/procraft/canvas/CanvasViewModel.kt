@@ -6480,6 +6480,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** The painting colour (hue, saturation, brightness) put aside while the wheel sets the text's outline. */
     private var paintColour: FloatArray? = null
 
+    /** The painting colour put aside for the text's outline is to go to the core once the edit ends. */
+    private var paintColourWaiting = false
+
     /**
      * Opens the colour wheel for the text being edited: it sets the letters' colour ([target] 0) or
      * their outline's (1), starting at that colour. Setting the outline leaves the painting colour
@@ -6522,8 +6525,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         hue = c[0]
         saturation = c[1]
         brightness = c[2]
-        // the canvas paints with it again; the text being edited keeps its colours
-        session?.setColor(c[0], c[1], c[2])
+        // the canvas paints with it again; the text being edited keeps its colours, so the core
+        // hears it once the edit ends (a colour set now would recolour the letters chosen)
+        if (textInfo == null) session?.setColor(c[0], c[1], c[2]) else paintColourWaiting = true
     }
 
     private fun channelOf(v: Float): Int = (v * 255f).toInt().coerceIn(0, 255)
@@ -6740,6 +6744,11 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             // the last drawing lands first
             job?.join()
             s.textEnd(keep)
+            // the painting colour put aside for the text's outline, now that the text keeps its own
+            if (paintColourWaiting) {
+                paintColourWaiting = false
+                s.setColor(hue, saturation, brightness)
+            }
             refresh()
             if (layersShown) refreshThumbnails()
         }

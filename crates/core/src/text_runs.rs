@@ -265,4 +265,21 @@ mod tests {
         assert_eq!(look_at(&t, 3, 3).size, 30.0);
         assert_eq!(look_at(&t, 0, 0).size, 64.0);
     }
+
+    #[test]
+    fn an_outline_colour_and_the_letters_colour_stay_as_each_other_is_restyled() {
+        let mut t = text("abc", &[]);
+        let outline = TextStyleChange::OutlineColour { r: 1.0, g: 0.0, b: 0.0 };
+        t.set_runs(restyled(&t.runs(), 0, 3, &outline));
+        // one look throughout: the outline's colour is kept in the look above
+        assert_eq!(t.run(3).outline_color, Some([1.0, 0.0, 0.0]));
+        // the outline widened: the outline's colour stays
+        let width = TextStyleChange::OutlineWidth { value: 0.1 };
+        t.set_runs(restyled(&t.runs(), 0, 3, &width));
+        assert_eq!(t.run(3).outline_color, Some([1.0, 0.0, 0.0]));
+        // the letters recoloured: the outline's colour stays, and so does theirs
+        let colour = TextStyleChange::Colour { r: 0.0, g: 0.0, b: 1.0 };
+        t.set_runs(restyled(&t.runs(), 0, 3, &colour));
+        assert_eq!((t.run(3).outline_color, t.run(3).color), (Some([1.0, 0.0, 0.0]), [0.0, 0.0, 1.0]));
+    }
 }

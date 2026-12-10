@@ -366,6 +366,7 @@ impl LayerText {
         self.opacity = look.opacity;
         self.underline = look.underline;
         self.outline = look.outline;
+        self.outline_color = look.outline_color;
         self.outline_width = look.outline_width;
         self.color = look.color;
     }
