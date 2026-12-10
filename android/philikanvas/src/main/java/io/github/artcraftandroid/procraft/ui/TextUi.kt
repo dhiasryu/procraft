@@ -171,6 +171,8 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                 return@awaitEachGesture
             }
             if (!box.contains(down.position)) {
+                // a tap on the style sheet (or the colour wheel it opens) stays in the edit
+                if (vm.textStyleOpen && vm.windowSize.y > 0f && down.position.y > vm.windowSize.y - 561f * vm.screenDensity) return@awaitEachGesture
                 // one finger there ends the edit, keeping it; two tapped undo and three redo
                 // inside it (a width changed goes back a step at a time), as on the canvas
                 var most = 1
@@ -184,7 +186,6 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                     val e = awaitPointerEvent()
                     val pressed = e.changes.filter { it.pressed }
                     if (pressed.size > 1) {
-                        moved = true
                         val centroid = androidx.compose.ui.geometry.Offset(
                             pressed.map { it.position.x }.average().toFloat(),
                             pressed.map { it.position.y }.average().toFloat(),
@@ -198,8 +199,12 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                         if (pc != null && prevDistance > 0f && distance > 0f) {
                             val scale = distance / prevDistance
                             val pan = centroid - pc
-                            vm.session?.viewGesture(pc.x, pc.y, pan.x, pan.y, scale, 0f)
-                            vm.refreshView()
+                            // a stationary tap (undo/redo) is not a move
+                            if (pan.getDistance() > viewConfiguration.touchSlop || kotlin.math.abs(scale - 1f) > 0.01f) {
+                                moved = true
+                                vm.session?.viewGesture(pc.x, pc.y, pan.x, pan.y, scale, 0f)
+                                vm.refreshView()
+                            }
                         }
                         prevCentroid = centroid
                         prevDistance = distance

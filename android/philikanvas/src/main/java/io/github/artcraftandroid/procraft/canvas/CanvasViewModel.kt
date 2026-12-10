@@ -6578,12 +6578,12 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             x = 0f, y = 0f, width = 0f, runs = emptyList(),
         )
         info = s.newTextPlaced(info, windowSize.x, windowSize.y, screenDensity)
-        val layer = s.textBeginJoined(info)
+        val layer = s.textBegin(null, info)
         if (layer == null) {
             message = noRoom()
             return
         }
-        // a text layer below takes it in: all of it is shown, the words just added chosen
+        // a new text layer holds it, all of it chosen
         val shown = s.layerText(layer) ?: info
         val from = (shown.text.length - info.text.length).coerceAtLeast(0)
         startText(shown, keyboard = false, select = if (shown.text != info.text) TextRange(from, shown.text.length) else null)

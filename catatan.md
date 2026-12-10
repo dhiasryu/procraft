@@ -10,3 +10,9 @@ Branch: `freebuff/ujicoba`
 - Pulihkan perilaku keyboard teks: tidak muncul saat masuk edit, muncul hanya saat teks ditekan lagi; geser teks tidak membuka keyboard.
 - Pulihkan zoom dua jari di mode edit teks (di dalam dan di luar kotak teks).
 - Tambah lingkaran warna kecil di kartu Attributes yang membuka color wheel; perubahan warna core sudah ada lewat `session.setColor`/`TextStyleChange.Colour`.
+
+## 2026-12-10 11:47 UTC
+Branch: `freebuff/ujicoba`
+- Perbaiki undo/redo dua/tiga jari di menu edit teks agar tidak dianggap gerakan (tap tetap memicu undo/redo).
+- Tambah penjaga agar tap pada style sheet/color wheel tidak keluar dari mode edit teks.
+- Kembalikan pembuatan teks baru ke layer baru (tidak otomatis bergabung dengan layer teks di bawahnya).
