@@ -108,3 +108,8 @@ Branch: `freebuff/ujicoba`
 Branch: `freebuff/ujicoba`
 - Jendela referensi mode gambar kini bisa memuat hingga 5 gambar sekaligus (container PNG), disusun berkelompok tanpa mengubah rasio.
 - Tambah dialog import untuk menambah/menghapus gambar; zoom out minimal diturunkan ke 0.1x.
+
+## 2026-12-11 10:50 UTC
+Branch: `freebuff/ujicoba`
+- Perbaiki kompilasi Kotlin `ReferenceUi.kt`: tambah import `mutableStateOf`, `getValue`, dan `setValue` untuk delegate `showImport`.
+- Pulihkan workflow `.github/workflows/philikanvas.yml` ke bentuk semula setelah build APK lulus.
