@@ -4643,7 +4643,24 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     // the drawing guide
 
     fun setGuideOn(on: Boolean) {
-        guide = session?.setGuideOn(on)
+        val s = session ?: return
+        // the ruler is its own thing: turning the drawing guide on must not turn it on
+        if (on && guide?.kind == GuideType.RULER) {
+            guide = s.setGuideKind(GuideType.GRID)
+        }
+        guide = s.setGuideOn(on)
+    }
+
+    /** The ruler on or off, on its own, apart from the drawing guide. */
+    fun setRulerOn(on: Boolean) {
+        val s = session ?: return
+        if (on) {
+            guide = s.setGuideKind(GuideType.RULER)
+            guide = s.setGuideOn(true)
+            setGuideAssisted(true)
+        } else {
+            guide = s.setGuideOn(false)
+        }
     }
 
     /** The straight ruler on: strokes keep to its direction, and its line shows over the picture. */

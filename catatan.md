@@ -83,3 +83,9 @@ Branch: `freebuff/ujicoba2`
 Branch: `freebuff/ujicoba2`
 - Titik penggaris kini tampil saat penggaris aktif: titik biru di tengah, titik hijau 44 dp di sampingnya, warna dan ukuran sama dengan di Edit ruler. Titik bisa diseret langsung saat menggambar: biru menggeser penggaris, hijau memutar arahnya (`GuideOverlay`, `rulerPoint` di `CanvasSurfaceView`, `moveGuideHandle` di `CanvasViewModel`).
 - Ikon launcher diubah jadi bulat: hanya wajah (tanpa tulisan KANVAS), di dalam cakram putih bergaris tepi gelap, ukuran 66 dari 108 dp agar tidak terpotong mask bulat.
+
+## 2026-12-11 03:45 UTC
+Branch: `freebuff/ujicoba2`
+- Rule dilepas dari Drawing Guide: menyalakan Drawing Guide tidak lagi menyalakan rule; switch "Drawing Guide" tidak lagi tampak aktif saat rule aktif.
+- Menu Rulers kini punya switch "Rule" sendiri di atas; pilihan Straight/Symmetry dan warna di bawahnya hanya aktif saat Rule on. Tombol "Edit ruler" diubah jadi "Edit rules".
+- Ikon dibuat dari `iconapp.png` apa adanya: potongan tengah persegi tanpa cakram/ring tambahan, dipakai untuk launcher dan About.

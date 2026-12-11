@@ -260,7 +260,7 @@ fun ActionsPanel(vm: CanvasViewModel, arrowX: Dp, modifier: Modifier = Modifier)
             listOf(
                 Toggle("Animation Assist", vm.animation?.pages == false) { vm.changeAnimationAssist(it) },
                 Toggle("Page Assist", vm.animation?.pages == true) { vm.changePageAssist(it) },
-                Toggle("Drawing Guide", vm.guide?.on == true) { vm.setGuideOn(it) },
+                Toggle("Drawing Guide", vm.guide?.on == true && vm.guide?.kind != GuideType.RULER) { vm.setGuideOn(it) },
                 // only with the guide on
                 Act("Edit Drawing Guide", onClick = if (vm.guide?.on == true) ({ vm.openGuideEditor() }) else null),
             ),
@@ -1330,8 +1330,11 @@ private fun RulerPage(vm: CanvasViewModel, onBack: () -> Unit) {
         Text("Rulers", color = Pc.PanelTitle, fontSize = 22.sp, fontWeight = FontWeight.Bold, maxLines = 1)
     }
     Column(Modifier.heightIn(max = 760.dp).kineticVerticalScroll(rememberScrollState()).padding(start = 12.dp, end = 12.dp, top = 20.dp, bottom = 13.dp)) {
+        Toggle("Rule", rulerOn) { if (it) vm.setRulerOn(true) else vm.setRulerOn(false) }
+        Spacer(Modifier.height(14.dp))
         SectionLabel("Ruler")
-        ChoiceStrip(listOf("Off", "Straight"), if (rulerOn) 1 else 0) { i ->
+        ChoiceStrip(listOf("Off", "Straight"), if (rulerOn) 1 else 0, enabled = rulerOn) { i ->
+            if (!rulerOn) return@ChoiceStrip
             if (i == 0) vm.turnOffRuler() else vm.turnOnRuler()
         }
         Spacer(Modifier.height(20.dp))
@@ -1348,7 +1351,7 @@ private fun RulerPage(vm: CanvasViewModel, onBack: () -> Unit) {
         SectionLabel("Symmetry colour")
         ColourSlider(g?.symmetryHue ?: 0f) { vm.setRulerColour(GuideType.SYMMETRY, it) }
         Spacer(Modifier.height(24.dp))
-        Group(listOf(Act("Edit ruler", onClick = if (g?.on == true) ({ vm.openGuideEditor() }) else null)))
+        Group(listOf(Act("Edit rules", onClick = if (g?.on == true) ({ vm.openGuideEditor() }) else null)))
     }
 }
 
@@ -1360,13 +1363,14 @@ private fun SectionLabel(label: String) {
 
 /** Choices side by side in one strip, the chosen one blue: "Off" and a tool, or the symmetry's kinds. */
 @Composable
-private fun ChoiceStrip(labels: List<String>, chosen: Int, onPick: (Int) -> Unit) {
+private fun ChoiceStrip(labels: List<String>, chosen: Int, enabled: Boolean = true, onPick: (Int) -> Unit) {
     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Pc.ActionsGroup)) {
         labels.forEachIndexed { i, label ->
             val lit = i == chosen
             Box(
                 Modifier.weight(1f).height(46.dp).padding(3.dp).clip(RoundedCornerShape(11.dp))
-                    .background(if (lit) Pc.Accent else Color.Transparent).clickable { onPick(i) },
+                    .background(if (lit) Pc.Accent else Color.Transparent).alpha(if (enabled) 1f else 0.4f)
+                    .clickable(enabled = enabled) { onPick(i) },
                 contentAlignment = Alignment.Center,
             ) {
                 Text(label, color = if (lit) Color.White else Pc.Text, fontSize = 14.sp, maxLines = 1)
