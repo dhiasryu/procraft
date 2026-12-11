@@ -1964,6 +1964,10 @@ impl CanvasSession {
         if how.is_none() {
             t.take_freehand();
             t.select_hover = None;
+            // (closed, the path last closed into a selection isn't opened again by undo: undo
+            // goes on to the artwork's own steps instead of back into the tool)
+            t.freehand_closed = None;
+            t.freehand_reopened = None;
         }
         drop(t);
         // the tool closed: the shapes' paths go (a selection it opens with has none)
@@ -2958,7 +2962,7 @@ impl CanvasSession {
         if t.assisted {
             self.set_stroke_assist(true);
         }
-        if self.current_is_text() {
+        if self.text_at(at) {
             out.push(TouchCommand::TextLayer);
         }
         self.stroke_begin(kind, samples.to_vec());
@@ -3511,7 +3515,7 @@ impl CanvasSession {
                     GestureAction::Smudge => self.touches().tool_before = Some(self.swap_tool(ToolKind::Smudge)),
                     _ => self.set_stroke_assist(true),
                 }
-                if self.current_is_text() {
+                if self.text_at(at) {
                     out.push(TouchCommand::TextLayer);
                 }
                 self.stroke_begin(kind, samples.to_vec());
@@ -3716,10 +3720,15 @@ impl CanvasSession {
         }
     }
 
-    /// Whether the current layer is a text layer (it takes no paint until rasterized).
-    fn current_is_text(&self) -> bool {
+    /// Whether the current layer's text reaches window point `at`, in its box (it takes no paint
+    /// until rasterized): a touch on the layer's empty space isn't taken for one on its text.
+    fn text_at(&self, at: (f32, f32)) -> bool {
         let st = self.shared.lock();
-        st.doc.layer(st.doc.current()).is_some_and(|l| l.text.is_some())
+        let Some(text) = st.doc.layer(st.doc.current()).and_then(|l| l.text.as_ref()) else { return false };
+        let Some(p) = st.window_to_canvas(at.0, at.1) else { return false };
+        let info = crate::TextInfo::from(text);
+        let Ok([left, top, width, height]) = <[f32; 4]>::try_from(crate::text_box(info)) else { return false };
+        p.x >= left && p.y >= top && p.x <= left + width && p.y <= top + height
     }
 
     /// Touch `id` opens the QuickMenu at `at` (or closes it, if open), and goes on aiming at its

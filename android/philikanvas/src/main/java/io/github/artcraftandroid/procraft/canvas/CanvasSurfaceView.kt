@@ -18,6 +18,7 @@ import io.github.artcraftandroid.procraft.core.PointerKind
 import io.github.artcraftandroid.procraft.core.TouchCommand
 import io.github.artcraftandroid.procraft.core.TouchMove
 import io.github.artcraftandroid.procraft.core.TransformHandle
+import io.github.artcraftandroid.procraft.core.GuideType
 import kotlin.math.atan2
 import io.github.artcraftandroid.procraft.core.Adjustment
 
@@ -366,6 +367,8 @@ class CanvasSurfaceView(context: Context, private val vm: CanvasViewModel) : Sur
         // Edit Layout moves the bars: the canvas takes no touch (no colour picked, nothing painted)
         if (vm.editingLayout) return true
         if (penButton(e)) return true
+        // the ruler's blue centre or green turn point held: the ruler moves or turns with it
+        if (rulerPoint(e)) return true
         predictor.record(e)
         if (e.actionMasked == MotionEvent.ACTION_DOWN) {
             // the strokes' sound, resting while none was drawn, wakes for this one
@@ -713,8 +716,46 @@ class CanvasSurfaceView(context: Context, private val vm: CanvasViewModel) : Sur
         return out
     }
 
+    /** The ruler point held, while it is: its turn point, or its centre. */
+    private var rulerHeld: Boolean? = null
+
+    /**
+     * A touch on the ruler's turn point or centre, while the ruler is on and nothing else works
+     * the canvas: the point goes with the finger, the ruler with it. Whether it took the touch.
+     */
+    private fun rulerPoint(e: MotionEvent): Boolean {
+        if (e.actionMasked == MotionEvent.ACTION_DOWN) {
+            rulerHeld = null
+            val g = vm.guide ?: return false
+            if (g.kind != GuideType.RULER || !g.on || vm.guideEditing || vm.transforming || vm.selecting || vm.cropRect != null) return false
+            if (e.pointerCount != 1) return false
+            val density = resources.displayMetrics.density
+            val reach = RULER_REACH_DP * density
+            val at = Offset(e.x, e.y)
+            rulerHeld = when {
+                (at - rulerTurnPoint(g, density)).getDistance() <= reach -> true
+                (at - Offset(g.centre[0], g.centre[1])).getDistance() <= reach -> false
+                else -> null
+            }
+            return rulerHeld != null
+        }
+        val turn = rulerHeld ?: return false
+        when (e.actionMasked) {
+            MotionEvent.ACTION_MOVE ->
+                if (e.pointerCount == 1) vm.moveGuideHandle(turn, Offset(e.x, e.y)) else rulerHeld = null
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                if (e.actionMasked == MotionEvent.ACTION_UP) vm.moveGuideHandle(turn, Offset(e.x, e.y))
+                rulerHeld = null
+            }
+        }
+        return true
+    }
+
     private companion object {
         const val TAG = "Philia Kanvas"
+
+        /** How near the ruler's points a touch takes one (dp). */
+        const val RULER_REACH_DP = 30f
 
         /** How long a prediction stands with no input after it, milliseconds: a few input intervals. */
         const val PREDICTION_LASTS_MS = 40L

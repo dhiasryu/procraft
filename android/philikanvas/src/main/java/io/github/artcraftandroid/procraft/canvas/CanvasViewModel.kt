@@ -1633,6 +1633,11 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             androidx.compose.runtime.snapshotFlow { panel == Panel.COLOR || floatingColorsAt != null }
                 .collect { shown -> colourHistory.panelShown(shown, colorRgb().toUInt(), onMask) }
         }
+        // the colour wheel closed: the painting colour it put aside for the text's outline comes back
+        viewModelScope.launch {
+            androidx.compose.runtime.snapshotFlow { panel }
+                .collect { now -> if (now != Panel.COLOR) restorePaintColour() }
+        }
     }
 
     /** The colour panel's grabber is being dragged out: the panel stays, unseen, until let go. */
@@ -4638,7 +4643,60 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     // the drawing guide
 
     fun setGuideOn(on: Boolean) {
-        guide = session?.setGuideOn(on)
+        val s = session ?: return
+        // the ruler is its own thing: turning the drawing guide on must not turn it on
+        if (on && (guide?.kind == GuideType.RULER || guide?.kind == GuideType.SYMMETRY)) {
+            guide = s.setGuideKind(GuideType.GRID)
+        }
+        guide = s.setGuideOn(on)
+    }
+
+    /** The ruler on or off, on its own, apart from the drawing guide. */
+    fun setRulerOn(on: Boolean) {
+        val s = session ?: return
+        if (on) {
+            guide = s.setGuideKind(GuideType.RULER)
+            guide = s.setGuideOn(true)
+            setGuideAssisted(true)
+        } else {
+            guide = s.setGuideOn(false)
+        }
+    }
+
+    /** The straight ruler on: strokes keep to its direction, and its line shows over the picture. */
+    fun turnOnRuler() {
+        val s = session ?: return
+        guide = s.setGuideKind(GuideType.RULER)
+        guide = s.setGuideOn(true)
+        setGuideAssisted(true)
+    }
+
+    /** The symmetry ruler on, making [kind]'s copies of each stroke. */
+    fun turnOnSymmetryRuler(kind: SymmetryType) {
+        val s = session ?: return
+        guide = s.setGuideKind(GuideType.SYMMETRY)
+        guide = s.setGuideSymmetry(kind, false)
+        guide = s.setGuideOn(true)
+        setGuideAssisted(true)
+    }
+
+    /** Every ruler off. */
+    fun turnOffRuler() {
+        guide = session?.setGuideOn(false)
+    }
+
+    /** The ruler's colour, or the symmetry ruler's, along the guide colour bar (0..1). */
+    fun setRulerColour(kind: GuideType, hue: Float) {
+        guide = session?.setGuideColour(kind, hue)
+    }
+
+    /**
+     * The ruler's blue centre or its green turn point dragged to [at] (window pixels): the centre
+     * moves the line, the turn point turns it about the centre.
+     */
+    fun moveGuideHandle(turn: Boolean, at: Offset) {
+        val s = session ?: return
+        guide = if (turn) s.turnGuide(at.x, at.y) else s.moveGuideCentre(at.x, at.y)
     }
 
     /**
@@ -4726,6 +4784,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // copy and paste, flipping, pictures
+
 
     /** Copies the current layer within the selection, to paste. */
     fun copyLayer() {
@@ -6458,12 +6517,74 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     var textInfo by mutableStateOf<TextInfo?>(null)
         private set
 
+    /** When the back button was last pressed to leave the artwork, for the double press to exit. */
+    var backExitAt by mutableStateOf(0L)
+
     /** What the hidden text field holds: the text with its caret and selection. */
     var textField by mutableStateOf(TextFieldValue(""))
         private set
 
     /** The style sheet (fonts, styles, design, attributes) is open over the keyboard. */
     var textStyleOpen by mutableStateOf(false)
+
+    /** Which colour the colour wheel sets while editing text: 0 the fill, 1 the outline. */
+    var textColorTarget by mutableStateOf(0)
+        private set
+
+    /** The painting colour (hue, saturation, brightness) put aside while the wheel sets the text's outline. */
+    private var paintColour: FloatArray? = null
+
+    /** The painting colour put aside for the text's outline is to go to the core once the edit ends. */
+    private var paintColourWaiting = false
+
+    /**
+     * Opens the colour wheel for the text being edited: it sets the letters' colour ([target] 0) or
+     * their outline's (1), starting at that colour. Setting the outline leaves the painting colour
+     * alone; it comes back when the wheel closes.
+     */
+    fun openTextColour(target: Int) {
+        val info = textInfo ?: return
+        textColorTarget = if (target == 1) 1 else 0
+        paintColour = if (textColorTarget == 1) floatArrayOf(hue, saturation, brightness) else null
+        showColour(textColourRgb(textColorTarget, info))
+        toggle(Panel.COLOR)
+    }
+
+    /** The colour the wheel shows for the text being edited: its letters' ([target] 0) or its outline's (1), 0xRRGGBB. */
+    private fun textColourRgb(target: Int, info: TextInfo): Int {
+        val look = textLook
+        val c = if (target == 1) {
+            (look?.outlineColor ?: info.outlineColor)?.takeIf { it.size >= 3 } ?: return 0x000000
+        } else {
+            look?.let { listOf(it.r, it.g, it.b) } ?: listOf(info.r, info.g, info.b)
+        }
+        return (channelOf(c[0]) shl 16) or (channelOf(c[1]) shl 8) or channelOf(c[2])
+    }
+
+    /** Shows [rgb] in the wheel without setting anything. */
+    private fun showColour(rgb: Int) {
+        val hsv = FloatArray(3)
+        android.graphics.Color.RGBToHSV((rgb shr 16) and 0xFF, (rgb shr 8) and 0xFF, rgb and 0xFF, hsv)
+        // a grey keeps the hue it had, so the hue slider does not jump
+        if (hsv[1] > 0f) hue = hsv[0] / 360f
+        saturation = hsv[1]
+        brightness = hsv[2]
+    }
+
+    /** The colour wheel closed: the painting colour, put aside to set the text's outline, comes back. */
+    private fun restorePaintColour() {
+        val c = paintColour ?: return
+        paintColour = null
+        textColorTarget = 0
+        hue = c[0]
+        saturation = c[1]
+        brightness = c[2]
+        // the canvas paints with it again; the text being edited keeps its colours, so the core
+        // hears it once the edit ends (a colour set now would recolour the letters chosen)
+        if (textInfo == null) session?.setColor(c[0], c[1], c[2]) else paintColourWaiting = true
+    }
+
+    private fun channelOf(v: Float): Int = (v * 255f).toInt().coerceIn(0, 255)
 
     /**
      * The look the style sheet shows for the letters chosen (the first one's; underline and outline
@@ -6573,16 +6694,20 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             text = "Text", font = "sans-serif", style = TextRenderer.medium.name,
             size = 0f,
             kerning = 0f, tracking = 0f, leading = 0f, baseline = 0f, opacity = 1f,
-            align = TextAlignment.CENTER, underline = false, outline = false, vertical = false, allCaps = false,
+            align = TextAlignment.CENTER, underline = false, outline = false, outlineColor = null, outlineWidth = 0.04f, vertical = false, allCaps = false,
             r = ((rgb shr 16) and 255) / 255f, g = ((rgb shr 8) and 255) / 255f, b = (rgb and 255) / 255f,
             x = 0f, y = 0f, width = 0f, runs = emptyList(),
         )
         info = s.newTextPlaced(info, windowSize.x, windowSize.y, screenDensity)
-        if (s.textBegin(null, info) == null) {
+        val layer = s.textBegin(null as ULong?, info)
+        if (layer == null) {
             message = noRoom()
             return
         }
-        startText(info)
+        // a new text layer holds it, all of it chosen
+        val shown = s.layerText(layer) ?: info
+        val from = (shown.text.length - info.text.length).coerceAtLeast(0)
+        startText(shown, keyboard = false, select = if (shown.text != info.text) TextRange(from, shown.text.length) else null)
     }
 
     /** Edits a text layer's text again. */
@@ -6591,7 +6716,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         val info = s.layerText(l.id) ?: return
         closePanels()
         s.textBegin(l.id, info) ?: return
-        startText(info)
+        startText(info, keyboard = false)
     }
 
     /** Text layer [id] back in its box, selected but with the keyboard away (undo and redo of it). */
@@ -6606,10 +6731,10 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** Whether the keyboard is wanted for the text being edited (a touch on the text asks for it). */
     var textKeyboard by mutableStateOf(true)
 
-    private fun startText(info: TextInfo, keyboard: Boolean = true) {
+    private fun startText(info: TextInfo, keyboard: Boolean = true, select: TextRange? = null) {
         textKeyboard = keyboard
         textInfo = info
-        textField = TextFieldValue(info.text, TextRange(0, info.text.length))
+        textField = TextFieldValue(info.text, select ?: TextRange(0, info.text.length))
         textStyleOpen = false
         refreshTextLook()
         renderText()
@@ -6673,6 +6798,11 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             // the last drawing lands first
             job?.join()
             s.textEnd(keep)
+            // the painting colour put aside for the text's outline, now that the text keeps its own
+            if (paintColourWaiting) {
+                paintColourWaiting = false
+                s.setColor(hue, saturation, brightness)
+            }
             refresh()
             if (layersShown) refreshThumbnails()
         }
@@ -8673,16 +8803,25 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     private fun applyColor() {
         val c = colorRgb()
         val (r, g, b) = Triple(((c shr 16) and 0xFF) / 255f, ((c shr 8) and 0xFF) / 255f, (c and 0xFF) / 255f)
-        session?.setColor(r, g, b)
+        // setting the text's outline colour leaves the painting colour as it is
+        val outline = textInfo != null && textColorTarget == 1
+        if (!outline) session?.setColor(r, g, b)
         // editing text, the letters chosen take it (and what is typed next): drawn again
-        if (textInfo != null) session?.let { s ->
-            s.editingText()?.let(s::layerText)?.let { now ->
-                if (now != textInfo) {
-                    textInfo = now
-                    renderText()
+        if (textInfo != null) {
+            if (outline) {
+                restyleText(TextStyleChange.OutlineColour(r, g, b))
+            } else {
+                session?.let { s ->
+                    s.editingText()?.let(s::layerText)?.let { now ->
+                        if (now != textInfo) {
+                            textInfo = now
+                            renderText()
+                        }
+                    }
                 }
             }
         }
+        if (outline) return
         if (colorNames) nameColorSoon()
         // recoloring, the area under the reticle takes the new colour
         val s = session
@@ -8808,8 +8947,6 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         // a dropped colour's fill still being made is undone once it is (the main thread not held)
         if (drops.pending > 0) return drops.afterFills { undo() }
         feedback()
-        // a finished text's step goes back to editing that text first, as a step of its own
-        if (textInfo == null && !transforming) session?.textUndoLayer()?.let { if (resumeText(it)) return }
         // editing text, a change to its box's width goes back a step at a time, still editing
         if (textInfo != null && stepTextBox(undo = true)) return
         // undoing while editing text otherwise undoes the whole edit
@@ -8898,8 +9035,6 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         textInfo = null
         textStyleOpen = false
         val could = canRedo
-        // a text edit redone is edited again
-        val text = if (!editing) session?.textRedoLayer() else null
         // recoloring, the core steps the open fill aside and makes it again over what comes back
         val name = session?.let { s -> if (recoloring) pourNow { s.redo() } else s.redo() }
         if (could) session?.stepNotice(false, name)?.let { showNotice(it) }
@@ -8911,7 +9046,6 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         if (layersShown) refreshThumbnails()
         refreshModelThumbnails()
         followAdjustmentStep()
-        text?.let { resumeText(it) }
     }
 
     // ---- adjustments: the shared core keeps the one open and its values (crates/core adjusting.rs); these show them ----
@@ -9367,6 +9501,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             refresh()
             if (layersShown) refreshThumbnails()
         }
+        // the core lets the tool go too, so undo goes on to the artwork's own steps
+        s?.setTouchSelecting(null)
         selecting = false
         selectionPopup = SelectionPopup.NONE
         showSelectionLook()
@@ -9502,6 +9638,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     fun covers(key: Any, bounds: androidx.compose.ui.geometry.Rect?) {
         if (bounds == null) covering.remove(key) else covering[key] = bounds
     }
+
+    /** Whether window point [p] is over a panel open over the canvas. */
+    fun overPanel(p: Offset): Boolean = covering.values.any { it.contains(p) }
 
     /** Whether window point [p] is over the bars or a panel open over the canvas. */
     fun overInterface(p: Offset): Boolean = io.github.artcraftandroid.procraft.ui.overInterface(
@@ -10046,6 +10185,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     fun endTransform(commit: Boolean) {
         if (!transforming) return
         session?.transformEnd(commit)
+        // the core lets the box go too, so undo goes on to the artwork's own steps
+        session?.setTouchTransforming(null)
         transforming = false
         transformBox = null
         transformPopup = TransformPopup.NONE
@@ -11310,4 +11451,24 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 }
+
+/**
+ * The ruler's green turn point: [RULER_TURN_DP] away from its blue centre, the way the guide's turn
+ * handle lies, so the two points sit side by side and are easy to take hold of.
+ */
+internal fun rulerTurnPoint(g: GuideInfo, density: Float): Offset {
+    val dx = g.handle[0] - g.centre[0]
+    val dy = g.handle[1] - g.centre[1]
+    val length = kotlin.math.hypot(dx, dy)
+    val reach = RULER_TURN_DP * density
+    return if (length > 0.5f) {
+        Offset(g.centre[0] + dx / length * reach, g.centre[1] + dy / length * reach)
+    } else {
+        Offset(g.centre[0], g.centre[1] - reach)
+    }
+}
+
+/** How far the ruler's green turn point sits from its blue centre (dp). */
+private const val RULER_TURN_DP = 44f
+
 

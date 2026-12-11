@@ -1,0 +1,105 @@
+# Catatan Perubahan
+
+## 2026-12-10 10:28 UTC
+Branch: `freebuff/ujicoba`
+- Kembalikan fitur teks ke perilaku semula: satu objek teks per layer, batalkan dukungan multi-objek teks dalam satu layer (revert commit multi-text).
+- Pertahankan perubahan unggahan `icon.png` dari commit `46edcf10`.
+
+## 2026-12-10 11:31 UTC
+Branch: `freebuff/ujicoba`
+- Pulihkan perilaku keyboard teks: tidak muncul saat masuk edit, muncul hanya saat teks ditekan lagi; geser teks tidak membuka keyboard.
+- Pulihkan zoom dua jari di mode edit teks (di dalam dan di luar kotak teks).
+- Tambah lingkaran warna kecil di kartu Attributes yang membuka color wheel; perubahan warna core sudah ada lewat `session.setColor`/`TextStyleChange.Colour`.
+
+## 2026-12-10 11:47 UTC
+Branch: `freebuff/ujicoba`
+- Perbaiki undo/redo dua/tiga jari di menu edit teks agar tidak dianggap gerakan (tap tetap memicu undo/redo).
+- Tambah penjaga agar tap pada style sheet/color wheel tidak keluar dari mode edit teks.
+- Kembalikan pembuatan teks baru ke layer baru (tidak otomatis bergabung dengan layer teks di bawahnya).
+
+## 2026-12-10 11:50 UTC
+Branch: `freebuff/ujicoba`
+- Perbaiki cast `null` untuk binding `textBegin` agar kompilasi Kotlin aman.
+
+## 2026-12-10 12:05 UTC
+Branch: `freebuff/ujicoba`
+- Hapus perilaku undo/redo yang otomatis membuka kembali mode edit teks, agar undo/redo bisa berlanjut ke kanvas.
+
+## 2026-12-10 12:30 UTC
+Branch: `freebuff/ujicoba`
+- Tambah rotasi dua jari di mode edit teks (dalam dan luar kotak).
+- Pindahkan TextEditor di bawah panel agar panel warna bisa ditekan.
+- Tambah guard agar tap pada panel terbuka tidak keluar dari mode edit teks.
+
+## 2026-12-10 12:45 UTC
+Branch: `freebuff/ujicoba`
+- Perbarui `icon.png` dengan logo terbaru (`Iconapp.png`).
+
+## 2026-12-10 12:50 UTC
+Branch: `freebuff/ujicoba`
+- Hapus `Iconapp.png`; pakai `icon.png` asli yang sudah diganti pengguna.
+
+## 2026-12-10 13:00 UTC
+Branch: `freebuff/ujicoba`
+- Perlebar kartu Attributes di mode portrait style sheet (Design 300, Attributes 420) agar tidak terhimpit.
+- Back di mode edit teks kini keluar dari edit saja; keluar artwork butuh tekan back dua kali.
+- Tambah warna outline terpisah (OutlineColour) pada core dan swatch warna outline di Attributes.
+
+## 2026-12-10 20:45 UTC
+Branch: `freebuff/ujicoba`
+- Outline kini menggambar garis luar: tepi huruf distroke selebar dua kali, lalu isi huruf digambar di atasnya, jadi garis menyelimuti luar teks (bukan teks bolong).
+- Tambah setelan ketebalan outline: `outline_width` pada core/engine, `TextStyleChange.OutlineWidth`, dan slider "Outline" di kartu Design (0-30% ukuran teks).
+- Panel color wheel di mode edit teks sekarang tertutup saat tap di luar panel (memakai batas panel), bukan hanya lewat swatch warna.
+
+## 2026-12-10 22:01 UTC
+Branch: `freebuff/ujicoba`
+- Kartu Attributes dirapikan: 4 tombol perataan dalam satu baris, 3 tombol (underline, outline, vertical) dibuat ringkas selebar ikonnya, dan tombol TT (all caps) dipindah ke sampingnya.
+- Setelan outline (slider "Outline width") dipindah dari kartu Design ke bawah tombol-tombol di kartu Attributes, jadi tidak terpotong di mode portrait.
+- Kartu Design dan Attributes kini bisa di-scroll; slider Design tidak lagi menahan geseran vertikal, jadi kartu tetap bisa digulir.
+- Warna teks dan warna outline masing-masing membuka color wheel yang sama dengan color wheel menggambar (`openTextColour`), wheel mulai dari warna yang akan diubah.
+- Mengatur warna outline tidak lagi mengubah warna menggambar: warna menggambar disimpan sementara dan dikembalikan saat panel ditutup.
+- Tap di area style sheet (menu edit teks) saat color wheel terbuka kini menutup color wheel.
+
+## 2026-12-10 22:46 UTC
+Branch: `freebuff/ujicoba`
+- Perbarui logo aplikasi dari `icon.png` baru: launcher adaptif sekarang memakai potret karakter (persegi, tanpa tulisan KANVAS) dengan latar putih, dan `procraft_mark.png` untuk layar About ikut diperbarui.
+- Hapus lapisan monochrome (tidak cocok untuk gambar potret) dan ubah `ic_launcher_background` menjadi putih.
+- Tambah `tools/app-icon/philikanvas-icon.py` untuk membuat ulang semua ukuran ikon dari `icon.png`; tanda tangan kecil di samping kepala dihapus dari potongan ikon.
+
+## 2026-12-10 23:52 UTC
+Branch: `freebuff/ujicoba`
+- Perbaiki warna outline teks: `LayerText::set_look` di engine tidak menyalin `outline_color`, jadi warna outline hilang setiap kali seluruh teks kembali menjadi satu gaya (setelah ganti warna, lebar outline, atau warna huruf) dan outline memakai warna huruf. Sekarang `outline_color` ikut disalin; tes `an_outline_colour_and_the_letters_colour_stay_as_each_other_is_restyled` menjaganya.
+- Perbaiki warna huruf yang berubah sendiri: saat color wheel untuk outline ditutup, warna menggambar yang dikembalikan lewat `setColor` ikut mewarnai huruf yang sedang diedit. Sekarang warna menggambar hanya dikembalikan ke core setelah edit teks selesai (`endText`), jadi huruf tidak berubah.
+
+## 2026-12-11 00:55 UTC
+Branch: `freebuff/ujicoba2`
+- Tambah penggaris lurus di mesin: jenis guide baru `Ruler` (`GuideKind::Ruler`) dengan garis lurus lewat titik tengah sesuai sudutnya. Saat Drawing Assist aktif, tiap goresan ditarik lurus mengikuti arah penggaris (mesin: `assist_direction`/`assist_along`).
+- Penggaris punya warna sendiri (`Guide.ruler`, `RULER_START` = merah tipis), terpisah dari warna penggaris simetri; ditambah `set_guide_colour(kind, hue)` dan `ruler_color`/`symmetry_color`/`ruler_hue`/`symmetry_hue` pada `GuideInfo`.
+- Menu baru di Actions > Canvas > "Rulers": pilihan Off/Straight untuk penggaris, Off/Vertical/Horizontal/Quadrant/Radial untuk penggaris simetri, dua bar warna (penggaris dan simetri), dan tombol "Edit ruler" yang membuka editor guide (geser, putar, ketebalan, opacity, warna).
+- Ikon launcher kini memakai seluruh gambar `icon.png` (wajah dan tulisan KANVAS) di dalam area lingkaran, dengan latar putih.
+- Tes baru `a_ruler_keeps_strokes_to_its_direction_and_draws_one_long_line` lulus (goresan lurus sesuai arah penggaris, satu garis digambar, warna terpisah).
+
+## 2026-12-11 02:01 UTC
+Branch: `freebuff/ujicoba2`
+- Titik penggaris kini tampil saat penggaris aktif: titik biru di tengah, titik hijau 44 dp di sampingnya, warna dan ukuran sama dengan di Edit ruler. Titik bisa diseret langsung saat menggambar: biru menggeser penggaris, hijau memutar arahnya (`GuideOverlay`, `rulerPoint` di `CanvasSurfaceView`, `moveGuideHandle` di `CanvasViewModel`).
+- Ikon launcher diubah jadi bulat: hanya wajah (tanpa tulisan KANVAS), di dalam cakram putih bergaris tepi gelap, ukuran 66 dari 108 dp agar tidak terpotong mask bulat.
+
+## 2026-12-11 03:45 UTC
+Branch: `freebuff/ujicoba2`
+- Rule dilepas dari Drawing Guide: menyalakan Drawing Guide tidak lagi menyalakan rule; switch "Drawing Guide" tidak lagi tampak aktif saat rule aktif.
+- Menu Rulers kini punya switch "Rule" sendiri di atas; pilihan Straight/Symmetry dan warna di bawahnya hanya aktif saat Rule on. Tombol "Edit ruler" diubah jadi "Edit rules".
+- Ikon dibuat dari `iconapp.png` apa adanya: potongan tengah persegi tanpa cakram/ring tambahan, dipakai untuk launcher dan About.
+
+## 2026-12-11 04:30 UTC
+Branch: `freebuff/ujicoba2`
+- Pastikan switch "Rule" muncul di tab Canvas (di atas menu "Rulers") dan bisa diaktifkan; tombol "Rulers" hanya aktif saat Rule on.
+- Tombol edit di halaman Rulers diubah namanya menjadi "Edit rulers" dan dinonaktifkan (abu-abu) sampai switch Rule diaktifkan.
+- Drawing Guide tidak tampak aktif saat ruler (straight/symmetry) aktif.
+
+## 2026-12-11 05:00 UTC
+Branch: `freebuff/ujicoba`
+- Menggabungkan branch `freebuff/ujicoba2` ke `freebuff/ujicoba` (fast-forward) dan menghapus branch `freebuff/ujicoba2`.
+
+## 2026-12-11 05:30 UTC
+Branch: `freebuff/ujicoba`
+- Menghapus trigger `freebuff/ujicoba2` dari workflow karena branch sudah digabung dan dihapus.

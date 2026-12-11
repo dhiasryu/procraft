@@ -16,6 +16,8 @@ pub enum GuideType {
     Isometric,
     Perspective,
     Symmetry,
+    /// A straight edge: strokes keep to its direction.
+    Ruler,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
@@ -68,6 +70,12 @@ pub struct GuideInfo {
     /// Where the colour sits on the colour bar (0..1), and the colour.
     pub hue: f32,
     pub color: Vec<f32>,
+    /// The ruler's colour and the symmetry's, each its own whatever kind is shown (sRGB 0..1), and
+    /// where each sits on the colour bar (0..1).
+    pub ruler_color: Vec<f32>,
+    pub symmetry_color: Vec<f32>,
+    pub ruler_hue: f32,
+    pub symmetry_hue: f32,
     pub symmetry: SymmetryType,
     pub rotational: bool,
     pub assisted: bool,
@@ -83,6 +91,7 @@ fn kind_of(t: GuideType) -> GuideKind {
         GuideType::Isometric => GuideKind::Isometric,
         GuideType::Perspective => GuideKind::Perspective,
         GuideType::Symmetry => GuideKind::Symmetry,
+        GuideType::Ruler => GuideKind::Ruler,
     }
 }
 
@@ -92,6 +101,7 @@ fn type_of(k: GuideKind) -> GuideType {
         GuideKind::Isometric => GuideType::Isometric,
         GuideKind::Perspective => GuideType::Perspective,
         GuideKind::Symmetry => GuideType::Symmetry,
+        GuideKind::Ruler => GuideType::Ruler,
     }
 }
 
@@ -287,6 +297,10 @@ impl State {
             size_slider: size_slider(look.size, self.size_span()),
             hue: look.color,
             color: bar_color(look.color).to_vec(),
+            ruler_color: bar_color(g.ruler.color).to_vec(),
+            symmetry_color: bar_color(g.looks[GuideKind::Symmetry as usize].color).to_vec(),
+            ruler_hue: g.ruler.color,
+            symmetry_hue: g.looks[GuideKind::Symmetry as usize].color,
             symmetry: match g.symmetry {
                 SymmetryKind::Vertical => SymmetryType::Vertical,
                 SymmetryKind::Horizontal => SymmetryType::Horizontal,
@@ -328,20 +342,35 @@ impl CanvasSession {
         self.change_guide(|g| g.kind = kind_of(kind))
     }
 
+    /// The guide's colour for [kind] (0..1 along the colour bar): the ruler's and the symmetry's
+    /// are each their own, so each keeps the colour picked for it.
+    pub fn set_guide_colour(&self, kind: GuideType, hue: f32) -> GuideInfo {
+        if !hue.is_finite() {
+            return self.shared.lock().guide_info();
+        }
+        let k = kind_of(kind);
+        self.change_guide(|g| {
+            let hue = hue.clamp(0.0, 1.0);
+            if k == GuideKind::Ruler {
+                g.ruler.color = hue;
+            } else if let Some(look) = g.looks.get_mut(k as usize) {
+                look.color = hue;
+            }
+        })
+    }
+
     /// The shown kind's opacity and thickness (0..1), grid size (canvas pixels) and colour (0..1
     /// along the colour bar).
     pub fn set_guide_look(&self, opacity: f32, thickness: f32, size: f32, hue: f32) -> GuideInfo {
         let span = self.shared.lock().size_span();
         self.change_guide(|g| {
-            let k = g.kind as usize;
-            if let Some(look) = g.looks.get_mut(k) {
-                let unit = |v: f32, old: f32| if v.is_finite() { v.clamp(0.0, 1.0) } else { old };
-                look.opacity = unit(opacity, look.opacity);
-                look.thickness = unit(thickness, look.thickness);
-                look.color = unit(hue, look.color);
-                if size.is_finite() {
-                    look.size = kept_size(size, span);
-                }
+            let look = g.look_mut();
+            let unit = |v: f32, old: f32| if v.is_finite() { v.clamp(0.0, 1.0) } else { old };
+            look.opacity = unit(opacity, look.opacity);
+            look.thickness = unit(thickness, look.thickness);
+            look.color = unit(hue, look.color);
+            if size.is_finite() {
+                look.size = kept_size(size, span);
             }
         })
     }
@@ -357,12 +386,10 @@ impl CanvasSession {
         let unit = length_unit(unit);
         let px = typed.trim().parse::<f32>().ok().filter(|v| v.is_finite() && *v > 0.0).map(|v| unit.to_pixels(v, dpi));
         self.change_guide(|g| {
-            let k = g.kind as usize;
-            if let Some(look) = g.looks.get_mut(k) {
-                look.unit = unit;
-                if let Some(px) = px.filter(|px| px.is_finite()) {
-                    look.size = kept_size(px, span);
-                }
+            let look = g.look_mut();
+            look.unit = unit;
+            if let Some(px) = px.filter(|px| px.is_finite()) {
+                look.size = kept_size(px, span);
             }
         })
     }
@@ -376,10 +403,7 @@ impl CanvasSession {
         }
         let at = at.clamp(0.0, 1.0);
         self.change_guide(|g| {
-            let k = g.kind as usize;
-            if let Some(look) = g.looks.get_mut(k) {
-                look.size = kept_size(at.powi(3) * span, span);
-            }
+            g.look_mut().size = kept_size(at.powi(3) * span, span);
         })
     }
 

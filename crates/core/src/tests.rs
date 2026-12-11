@@ -11119,6 +11119,8 @@ fn text_is_edited_as_one_step_and_rasterized() {
         align: TextAlignment::Left,
         underline: false,
         outline: false,
+        outline_color: None,
+        outline_width: 0.04,
         vertical: false,
         all_caps: false,
         r: 1.0,
@@ -17438,6 +17440,8 @@ fn text_info(text: &str) -> crate::TextInfo {
         align: crate::TextAlignment::Left,
         underline: false,
         outline: false,
+        outline_color: None,
+        outline_width: 0.04,
         vertical: false,
         all_caps: false,
         r: 0.0,
@@ -17518,6 +17522,23 @@ fn text_drawn_into_its_layer_a_part_at_a_time_is_as_drawn_whole() {
     assert!(s.draw_text_into_layer());
     assert!(layer_now(&s, id) == crate::draw_text(moved, 300, 300));
     s.text_end(true);
+}
+
+/// A text a new text joined undoes as one step, the layer text back as it was.
+#[test]
+fn a_text_a_new_text_joins_with_undoes_as_one_edit() {
+    crate::add_text_font(include_bytes!("../../../android/app/src/main/assets/fonts/Inter-Regular.ttf").to_vec());
+    let Some(s) = session(400, 400) else { return };
+    let first = s.text_begin(None, text_info("Hello")).unwrap();
+    s.text_end(true);
+    let id = s.text_begin_joined(text_info("World")).unwrap();
+    assert_eq!(id, first, "the new text made another layer");
+    s.text_end(true);
+    let _ = pixel(&s, 0, 0);
+    assert_eq!(s.layer_text(id).unwrap().text, "Hello\nWorld");
+    assert!(s.undo().is_some());
+    let _ = pixel(&s, 0, 0);
+    assert_eq!(s.layer_text(id).unwrap().text, "Hello", "a joined text is one step");
 }
 
 #[test]
@@ -21272,56 +21293,43 @@ fn liquify_undo_and_redo_go_a_stroke_at_a_time() {
     assert!(line_row(&s) == two, "the same push again looks the same");
 }
 
-/// Closed, Liquify's work is one undo step: undone, the layer goes back and Liquify opens again
-/// with its strokes, each to undo; redone past its last, the work is kept again and it closes.
+/// Closed, Liquify's work is one step of the canvas's: undone, the layer goes back to what it was
+/// and the tool stays closed; redone, the work comes back, still closed.
 #[test]
-fn liquify_closed_is_one_step_that_undone_opens_it_again() {
+fn liquify_closed_is_one_step_that_undo_and_redo_take_without_opening_it_again() {
     use crate::Adjustment;
     let Some(s) = liquify_on_a_line() else { return };
     let open = |s: &CanvasSession| s.adjustment_shown().adjustment == Some(Adjustment::Liquify);
     let line = line_row(&s);
     push_down(&s, 25.0);
-    let one = line_row(&s);
     push_down(&s, 70.0);
     let two = line_row(&s);
     assert!(s.adjustment_end(true));
     assert!(line_row(&s) == two);
-    // the layer as it was before, shown through Liquify open again
+    // undone: the layer as it was before, and Liquify stays closed
     assert_eq!(s.undo().as_deref(), Some("Liquify"));
-    assert!(open(&s), "undoing the kept work didn't open Liquify again");
-    assert!(line_row(&s) == two);
-    assert_eq!(s.undo().as_deref(), Some("Push"));
-    assert!(line_row(&s) == one);
-    // redone to its last stroke, and past it: kept again, closed
-    assert_eq!(s.redo().as_deref(), Some("Push"));
+    assert!(!open(&s), "undoing kept work opened Liquify again");
+    assert!(line_row(&s) == line);
+    // redone: the work back, still closed
     assert!(s.info().can_redo);
     assert_eq!(s.redo().as_deref(), Some("Liquify"));
     assert!(!open(&s));
     assert!(line_row(&s) == two);
-    assert!(!s.info().can_redo);
-    // and again: undone it opens, and its strokes still undo one by one, then it closes
     assert_eq!(s.undo().as_deref(), Some("Liquify"));
-    assert!(open(&s));
-    s.undo();
-    s.undo();
     assert!(line_row(&s) == line);
-    assert_eq!(s.undo().as_deref(), Some("Liquify"));
-    assert!(!open(&s) && line_row(&s) == line);
     // the stroke that drew the line is next
     assert_ne!(s.undo().as_deref(), Some("Liquify"));
     assert!(line_row(&s) != line);
-    // a stroke made after it closed, undone: the kept work undoes as any step, Liquify opening again
+    // back, and a stroke made after it closed: undone, the kept work undoes as any step, still closed
     s.redo();
     s.redo();
-    s.redo();
-    s.redo();
-    assert!(line_row(&s) == two && open(&s));
-    assert!(s.adjustment_end(true));
+    assert!(line_row(&s) == two);
     s.stroke_begin(PointerKind::Finger, vec![sample(90.0, 10.0, 0.0)]);
     s.stroke_end(vec![]);
     s.undo();
+    assert_eq!(line_row(&s), two, "the stroke made after it closed stayed");
     assert_eq!(s.undo().as_deref(), Some("Liquify"));
-    assert!(open(&s) && line_row(&s) == two);
+    assert!(!open(&s) && line_row(&s) == line);
 }
 
 /// Where Liquify has moved nothing, the layer shows exactly as it is, every pixel of it: as it
@@ -22036,12 +22044,13 @@ fn liquify_pushes_every_layer_chosen_and_the_others_take_one() {
     let after = column(&s);
     assert_ne!(before[25..45], after[25..45], "the line in the layer below moved");
     assert_ne!(before[65..85], after[65..85], "the line in the layer above moved");
-    // one step puts both back, shown through Liquify open again on both
+    // one step puts both back, and the tool stays closed; redo puts them back as one
     s.undo();
-    assert_eq!(s.adjustment_shown().adjustment, Some(Adjustment::Liquify));
-    assert_eq!(column(&s), after);
-    assert!(s.adjustment_end(false));
+    assert_eq!(s.adjustment_shown().adjustment, None);
     assert_eq!(column(&s), before);
+    s.redo();
+    assert_eq!(s.adjustment_shown().adjustment, None);
+    assert_eq!(column(&s), after);
     // a layer alone takes them all again
     assert!(s.select_layer(above));
     assert_eq!(s.why_not_adjusted(Adjustment::GaussianBlur), None);

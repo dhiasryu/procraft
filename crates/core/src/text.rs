@@ -35,6 +35,9 @@ pub struct TextInfo {
     pub align: TextAlignment,
     pub underline: bool,
     pub outline: bool,
+    pub outline_color: Option<Vec<f32>>,
+    /// How wide the outline is, as a fraction of the size.
+    pub outline_width: f32,
     pub vertical: bool,
     pub all_caps: bool,
     /// sRGB 0..1.
@@ -65,6 +68,9 @@ pub struct TextRunInfo {
     pub opacity: f32,
     pub underline: bool,
     pub outline: bool,
+    pub outline_color: Option<Vec<f32>>,
+    /// How wide the outline is, as a fraction of the size.
+    pub outline_width: f32,
     pub r: f32,
     pub g: f32,
     pub b: f32,
@@ -83,6 +89,8 @@ impl From<&TextRun> for TextRunInfo {
             opacity: r.opacity,
             underline: r.underline,
             outline: r.outline,
+            outline_color: r.outline_color.map(|c| c.to_vec()),
+            outline_width: r.outline_width,
             r: r.color[0],
             g: r.color[1],
             b: r.color[2],
@@ -103,6 +111,8 @@ impl From<TextRunInfo> for TextRun {
             opacity: r.opacity,
             underline: r.underline,
             outline: r.outline,
+            outline_color: r.outline_color.and_then(|v| if v.len() == 3 { Some([v[0], v[1], v[2]]) } else { None }),
+            outline_width: r.outline_width,
             color: [r.r, r.g, r.b],
         }
     }
@@ -135,6 +145,8 @@ impl From<&LayerText> for TextInfo {
             },
             underline: t.underline,
             outline: t.outline,
+            outline_color: t.outline_color.map(|c| c.to_vec()),
+            outline_width: t.outline_width,
             vertical: t.vertical,
             all_caps: t.all_caps,
             r: t.color[0],
@@ -168,6 +180,8 @@ impl From<TextInfo> for LayerText {
             },
             underline: t.underline,
             outline: t.outline,
+            outline_color: t.outline_color.and_then(|v| if v.len() == 3 { Some([v[0], v[1], v[2]]) } else { None }),
+            outline_width: t.outline_width,
             vertical: t.vertical,
             all_caps: t.all_caps,
             color: [t.r, t.g, t.b],
@@ -258,6 +272,26 @@ fn end_side(st: &mut State) {
     }
 }
 
+/// `base`'s words with `add`'s after them as another paragraph, in `base`'s box, each in its look.
+/// A base with no words takes `add`'s words and box.
+fn join_text(base: LayerText, add: LayerText) -> LayerText {
+    if base.text.trim().is_empty() {
+        return add;
+    }
+    if add.text.is_empty() {
+        return base;
+    }
+    let mut text = base;
+    let mut runs = text.runs();
+    // (a newline lays no ink: it takes the look the text is in)
+    runs.push(text.run(1));
+    runs.extend(add.runs());
+    text.text.push('\n');
+    text.text.push_str(&add.text);
+    text.set_runs(runs);
+    text
+}
+
 /// New text as it looks on screen whatever the zoom (as measured): letters this many points
 /// tall, its box this many points wide, centred across the window this far down it.
 const NEW_TEXT_POINTS: f32 = 64.0;
@@ -302,12 +336,26 @@ impl CanvasSession {
     /// Starts editing text: a new text layer above the current one with `info` (`id` none), or
     /// text layer `id`. Returns the layer being edited, or none if `id` isn't a text layer.
     pub fn text_begin(&self, id: Option<u64>, info: TextInfo) -> Option<u64> {
+        self.text_begin_with(id, info, false)
+    }
+
+    /// Starts editing new text `info`: when the layer just below it is a text layer that can be
+    /// edited, the new text joins it as another paragraph (one layer, still edited), and its words
+    /// are chosen; otherwise a new text layer is made above, as [`CanvasSession::text_begin`] does.
+    pub fn text_begin_joined(&self, info: TextInfo) -> Option<u64> {
+        self.text_begin_with(None, info, true)
+    }
+
+    /// [`CanvasSession::text_begin`], joining the text layer below when `join` is so.
+    fn text_begin_with(&self, id: Option<u64>, info: TextInfo, join: bool) -> Option<u64> {
         self.text_end(true);
         let mut guard = self.shared.lock();
         let st = &mut *guard;
         st.finish_stroke();
         st.settle();
         let before = st.doc.clone();
+        let added = info.text.chars().count();
+        let mut joined = false;
         let layer = match id {
             Some(id) => {
                 let id = LayerId(id);
@@ -315,15 +363,33 @@ impl CanvasSession {
                 st.doc.set_current(id);
                 id
             }
-            None if st.doc.has_room(1) => st.doc.add_text_layer(info.into()),
+            None if st.doc.has_room(1) => {
+                // the layer a new text goes above: a text layer there takes it in
+                let below = st.doc.current();
+                let base = join
+                    .then(|| st.doc.layer(below).filter(|l| l.text.is_some() && !st.doc.is_locked(below)))
+                    .flatten()
+                    .and_then(|l| l.text.clone());
+                match base {
+                    Some(base) => {
+                        st.doc.set_text(below, join_text(base, info.into()));
+                        st.doc.set_current(below);
+                        joined = true;
+                        below
+                    }
+                    None => st.doc.add_text_layer(info.into()),
+                }
+            }
             None => return None,
         };
         if let Some(canvas) = st.canvas.as_mut() {
             canvas.hold_layer(layer);
         }
-        // all of it chosen as it begins; what is typed takes the colour chosen now
+        // all of it chosen as it begins (a joined text: the words just added); what is typed takes
+        // the colour chosen now
         let count = st.doc.layer(layer).and_then(|l| l.text.as_ref()).map_or(0, |t| t.text.chars().count());
-        let typing = Typing { chosen: (0, count), picked: None, colour: Some(st.color) };
+        let chosen = if joined { (count.saturating_sub(added), count) } else { (0, count) };
+        let typing = Typing { chosen, picked: None, colour: Some(st.color) };
         st.text_edit = Some(TextEdit { layer, before, steps: Vec::new(), undone: Vec::new(), side: None, typing });
         // a new layer is clear: its first drawing needn't wipe the rest of it
         st.text_drawn = id.is_none().then_some(IRect::EMPTY);
@@ -749,8 +815,10 @@ mod tests {
             baseline: 0.0,
             opacity: 1.0,
             align: TextAlignment::Left,
-            underline: false,
+                        underline: false,
             outline: false,
+            outline_color: None,
+            outline_width: 0.04,
             vertical: false,
             all_caps: false,
             r: 0.0,
@@ -1047,6 +1115,34 @@ mod tests {
             assert!(look.len == 11 && took(&look), "{change:?}");
             s.text_end(true);
         }
+    }
+
+    #[test]
+    fn new_text_above_a_text_layer_joins_it_as_another_paragraph() {
+        crate::add_text_font(include_bytes!("../../../android/app/src/main/assets/fonts/Inter-Regular.ttf").to_vec());
+        let s = CanvasSession::new(400, 400);
+        let first = s.text_begin(None, text("Hello")).unwrap();
+        s.text_end(true);
+        let id = s.text_begin_joined(text("World")).unwrap();
+        assert_eq!(id, first, "the new text made another layer");
+        let joined = s.layer_text(id).unwrap();
+        assert_eq!(joined.text, "Hello\nWorld");
+        assert_eq!(joined.each_run().iter().map(|r| r.len).sum::<u32>(), 11);
+        // the words just added are chosen: what is typed replaces them, the rest stays
+        let typed = TextInfo { text: "Hello\nThere".to_owned(), ..joined.clone() };
+        assert!(s.set_text(typed).is_some());
+        assert_eq!(s.layer_text(id).unwrap().text, "Hello\nThere");
+        s.text_end(true);
+        // a new text on a paint layer, or on a locked text layer, makes a layer of its own
+        s.add_layer();
+        let above = s.text_begin_joined(text("Elsewhere")).unwrap();
+        assert_ne!(above, first);
+        s.text_end(true);
+        assert!(s.select_layer(first));
+        assert!(s.set_layer_locked(first, true));
+        let locked = s.text_begin_joined(text("Again")).unwrap();
+        assert_ne!(locked, first);
+        s.text_end(true);
     }
 
     #[test]

@@ -113,13 +113,18 @@ fun GuideOverlay(vm: CanvasViewModel) {
         for (i in 0 until l.size / 4) {
             drawLine(color, Offset(l[i * 4], l[i * 4 + 1]), Offset(l[i * 4 + 2], l[i * 4 + 3]), width)
         }
-        if (vm.guideEditing) {
+        // the editor shows its handles; the ruler shows its two points as it is drawn with, so
+        // that its direction can be set without opening the editor
+        if (vm.guideEditing || (g.kind == GuideType.RULER && g.on)) {
             fun node(at: Offset, fill: Color) {
-                drawCircle(Color.White, 7.dp.toPx(), at)
-                drawCircle(fill, 5.dp.toPx(), at)
+                drawCircle(Color.White, 8.dp.toPx(), at)
+                drawCircle(fill, 6.dp.toPx(), at)
             }
             if (g.kind == GuideType.PERSPECTIVE) {
                 for (i in 0 until g.vanishing.size / 2) node(Offset(g.vanishing[i * 2], g.vanishing[i * 2 + 1]), GuideNodeCentre)
+            } else if (g.kind == GuideType.RULER) {
+                node(io.github.artcraftandroid.procraft.canvas.rulerTurnPoint(g, density), GuideNodeTurn)
+                node(Offset(g.centre[0], g.centre[1]), GuideNodeCentre)
             } else {
                 node(Offset(g.handle[0], g.handle[1]), GuideNodeTurn)
                 node(Offset(g.centre[0], g.centre[1]), GuideNodeCentre)
@@ -318,6 +323,7 @@ private fun GuideType.icon() = when (this) {
     GuideType.ISOMETRIC -> PcIcons.GuideIsometric
     GuideType.PERSPECTIVE -> PcIcons.ChromaPerspective
     GuideType.SYMMETRY -> PcIcons.GuideSymmetry
+    GuideType.RULER -> PcIcons.ShapeLine
 }
 
 /**
@@ -347,7 +353,7 @@ private fun GuideToolbar(vm: CanvasViewModel, modifier: Modifier, onChip: () -> 
                     ) {
                         Text("Options", color = GuideLabel, fontSize = 15.sp, maxLines = 1)
                     }
-                    GuideType.PERSPECTIVE -> Unit
+                    GuideType.PERSPECTIVE, GuideType.RULER -> Unit
                 }
                 Spacer(Modifier.weight(1f))
                 Text("Assisted Drawing", color = GuideLabel, fontSize = 15.sp, maxLines = 1)
@@ -372,7 +378,7 @@ private fun GuideToolbar(vm: CanvasViewModel, modifier: Modifier, onChip: () -> 
                     OptionSlider("Grid size", g.sizeSlider, g.sizeLabel, 300.dp, chip = true, onChip = onChip) { vm.setGuideSizeSlider(it) }
                     AssistedSwitch(vm, g.assisted)
                 }
-                GuideType.PERSPECTIVE -> AssistedSwitch(vm, g.assisted)
+                GuideType.PERSPECTIVE, GuideType.RULER -> AssistedSwitch(vm, g.assisted)
                 GuideType.SYMMETRY -> Box(
                     Modifier.size(300.dp, 40.dp).clip(RoundedCornerShape(20.dp)).background(Color(0xFF303030)).tap { vm.symmetryOptionsOpen = !vm.symmetryOptionsOpen },
                     contentAlignment = Alignment.Center,

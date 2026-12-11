@@ -68,6 +68,7 @@ import androidx.core.content.FileProvider
 import androidx.lifecycle.viewModelScope
 import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
 import io.github.artcraftandroid.procraft.canvas.label
+import io.github.artcraftandroid.procraft.core.GuideType
 import io.github.artcraftandroid.procraft.core.QuickAction
 import io.github.artcraftandroid.procraft.core.PluginControl
 import io.github.artcraftandroid.procraft.core.PluginFile
@@ -84,6 +85,7 @@ import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import java.io.File
 import io.github.artcraftandroid.procraft.core.PanelRow
+import io.github.artcraftandroid.procraft.core.SymmetryType
 
 private val ActionsWidth = 390.dp
 
@@ -108,7 +110,7 @@ private class Heading(val label: String) : ActionRow
 private class Slide(val label: String, val value: String, val fraction: Float, val tall: Dp = 63.dp, val onDone: () -> Unit = {}, val onChange: (Float) -> Unit) : ActionRow
 
 /** The pages the panel shows: its tabs, or a page of settings reached from one of them. */
-private enum class ActionsPage { TABS, PRESSURE, CURSOR, PLUGINS, PEN_BUTTONS }
+private enum class ActionsPage { TABS, PRESSURE, CURSOR, PLUGINS, PEN_BUTTONS, RULERS }
 
 private val CurveFill get() = if (Pc.light) Color(0xFFE7E7E9) else Color(0xFF262626)
 
@@ -258,10 +260,14 @@ fun ActionsPanel(vm: CanvasViewModel, arrowX: Dp, modifier: Modifier = Modifier)
             listOf(
                 Toggle("Animation Assist", vm.animation?.pages == false) { vm.changeAnimationAssist(it) },
                 Toggle("Page Assist", vm.animation?.pages == true) { vm.changePageAssist(it) },
-                Toggle("Drawing Guide", vm.guide?.on == true) { vm.setGuideOn(it) },
+                Toggle("Drawing Guide", vm.guide?.on == true && vm.guide?.kind != GuideType.RULER && vm.guide?.kind != GuideType.SYMMETRY) { vm.setGuideOn(it) },
                 // only with the guide on
-                Act("Edit Drawing Guide", onClick = if (vm.guide?.on == true) ({ vm.openGuideEditor() }) else null),
+                Act("Edit Drawing Guide", onClick = if (vm.guide?.on == true && vm.guide?.kind != GuideType.RULER && vm.guide?.kind != GuideType.SYMMETRY) ({ vm.openGuideEditor() }) else null),
             ),
+            listOf(
+                Toggle("Rule", vm.guide?.on == true && (vm.guide?.kind == GuideType.RULER || vm.guide?.kind == GuideType.SYMMETRY)) { vm.setRulerOn(it) },
+            ),
+            listOf(Act("Rulers", onClick = if (vm.guide?.on == true && (vm.guide?.kind == GuideType.RULER || vm.guide?.kind == GuideType.SYMMETRY)) ({ page = ActionsPage.RULERS }) else null)),
             listOf(Toggle("Reference", vm.referenceOn) { vm.changeReferenceOn(it) }),
             listOf(Act("Flip horizontal") { vm.flipCanvas(horizontal = true) }, Act("Flip vertical") { vm.flipCanvas(horizontal = false) }),
             listOf(Act("Canvas information") { vm.canvasInfoOpen = true }),
@@ -376,6 +382,10 @@ fun ActionsPanel(vm: CanvasViewModel, arrowX: Dp, modifier: Modifier = Modifier)
                 }
                 if (shown == ActionsPage.PEN_BUTTONS) {
                     PenButtonsPage(vm) { page = ActionsPage.TABS }
+                    return@Column
+                }
+                if (shown == ActionsPage.RULERS) {
+                    RulerPage(vm) { page = ActionsPage.TABS }
                     return@Column
                 }
                 Text(
@@ -1297,6 +1307,109 @@ private fun PressurePage(vm: CanvasViewModel, onBack: () -> Unit) {
         Spacer(Modifier.height(27.dp))
         Group(listOf(Act("Reset all") { vm.resetInput() }))
     }
+}
+
+/** The guide colour bar's stops, as the engine's (dark through blue, green, orange, red, pink, white). */
+private val RulerColours = listOf(
+    0xFF05040A, 0xFF010C2C, 0xFF001857, 0xFF083984, 0xFF128BB6, 0xFF19C6CB, 0xFF1BD0B8, 0xFF2FD083, 0xFF67C064, 0xFFBC9B4C, 0xFFCE9049,
+    0xFFD97644, 0xFFDA574A, 0xFFDC414D, 0xFFE53D71, 0xFFEC36AB, 0xFFF534DE, 0xFFF55CF9, 0xFFFB92FD, 0xFFFCCAFF, 0xFFE8E1E9,
+).map { Color(it) }
+
+/**
+ * The rulers, a page of the panel reached from the Canvas tab: the straight ruler (strokes keep to
+ * its direction), the symmetry ruler (strokes copied by its symmetry), and each one's colour. Edit
+ * ruler opens the guide editor over the canvas, to move, turn and size the line.
+ */
+@Composable
+private fun RulerPage(vm: CanvasViewModel, onBack: () -> Unit) {
+    BackHandler(onBack = onBack)
+    val g = vm.guide
+    val rulerOn = g?.on == true && (g.kind == GuideType.RULER || g.kind == GuideType.SYMMETRY)
+    val straightOn = g?.on == true && g.kind == GuideType.RULER
+    val symmetryOn = g?.on == true && g.kind == GuideType.SYMMETRY
+    Row(Modifier.padding(start = 8.dp, top = 12.dp).height(44.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(44.dp, 34.dp).clickable(onClick = onBack), contentAlignment = Alignment.Center) {
+            Icon(PcIcons.ChevronLeft, contentDescription = "Back", tint = Pc.PanelTitle, modifier = Modifier.size(22.dp))
+        }
+        Text("Rulers", color = Pc.PanelTitle, fontSize = 22.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+    }
+    Column(Modifier.heightIn(max = 760.dp).kineticVerticalScroll(rememberScrollState()).padding(start = 12.dp, end = 12.dp, top = 20.dp, bottom = 13.dp)) {
+        Toggle("Rule", rulerOn) { if (it) vm.setRulerOn(true) else vm.setRulerOn(false) }
+        Spacer(Modifier.height(14.dp))
+        SectionLabel("Ruler")
+        ChoiceStrip(listOf("Off", "Straight"), if (straightOn) 1 else 0, enabled = rulerOn) { i ->
+            if (i == 0) vm.turnOffRuler() else vm.turnOnRuler()
+        }
+        Spacer(Modifier.height(20.dp))
+        SectionLabel("Symmetry ruler")
+        val kinds = listOf(SymmetryType.VERTICAL, SymmetryType.HORIZONTAL, SymmetryType.QUADRANT, SymmetryType.RADIAL)
+        val chosen = if (symmetryOn) kinds.indexOfFirst { it == g?.symmetry } + 1 else 0
+        ChoiceStrip(listOf("Off", "Vertical", "Horizontal", "Quadrant", "Radial"), chosen.coerceAtLeast(0), enabled = rulerOn) { i ->
+            if (i == 0) vm.turnOffRuler() else vm.turnOnSymmetryRuler(kinds[i - 1])
+        }
+        Spacer(Modifier.height(20.dp))
+        SectionLabel("Ruler colour")
+        ColourSlider(g?.rulerHue ?: 0.62f) { vm.setRulerColour(GuideType.RULER, it) }
+        Spacer(Modifier.height(14.dp))
+        SectionLabel("Symmetry colour")
+        ColourSlider(g?.symmetryHue ?: 0f) { vm.setRulerColour(GuideType.SYMMETRY, it) }
+        Spacer(Modifier.height(24.dp))
+        Group(listOf(Act("Edit rulers", onClick = if (rulerOn) ({ vm.openGuideEditor() }) else null)))
+    }
+}
+
+/** A section's name above its row. */
+@Composable
+private fun SectionLabel(label: String) {
+    Text(label, color = Pc.SlideLabel, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 13.dp, bottom = 7.dp))
+}
+
+/** Choices side by side in one strip, the chosen one blue: "Off" and a tool, or the symmetry's kinds. */
+@Composable
+private fun ChoiceStrip(labels: List<String>, chosen: Int, enabled: Boolean = true, onPick: (Int) -> Unit) {
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Pc.ActionsGroup)) {
+        labels.forEachIndexed { i, label ->
+            val lit = i == chosen
+            Box(
+                Modifier.weight(1f).height(46.dp).padding(3.dp).clip(RoundedCornerShape(11.dp))
+                    .background(if (lit) Pc.Accent else Color.Transparent).alpha(if (enabled) 1f else 0.4f)
+                    .clickable(enabled = enabled) { onPick(i) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(label, color = if (lit) Color.White else Pc.Text, fontSize = 14.sp, maxLines = 1)
+            }
+        }
+    }
+}
+
+/** A guide colour along the colour bar: tapped or dragged, the colour under the finger. */
+@Composable
+private fun ColourSlider(hue: Float, onChange: (Float) -> Unit) {
+    val change by rememberUpdatedState(onChange)
+    Box(
+        Modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(14.dp)).background(Pc.ActionsGroup)
+            .pointerInput(Unit) { detectTapGestures { at -> change((at.x / size.width).coerceIn(0f, 1f)) } }
+            .pointerInput(Unit) {
+                detectHorizontalDragGestures { c, _ ->
+                    c.consume()
+                    change((c.position.x / size.width).coerceIn(0f, 1f))
+                }
+            }
+            .drawBehind {
+                val inset = 12.dp.toPx()
+                val bar = 14.dp.toPx()
+                val top = (size.height - bar) / 2f
+                val width = size.width - inset * 2f
+                drawRoundRect(
+                    androidx.compose.ui.graphics.Brush.horizontalGradient(RulerColours),
+                    Offset(inset, top), Size(width, bar), CornerRadius(bar / 2f),
+                )
+                val x = inset + width * hue.coerceIn(0f, 1f)
+                val at = (hue.coerceIn(0f, 1f) * (RulerColours.size - 1)).roundToInt().coerceIn(0, RulerColours.size - 1)
+                drawCircle(Color.White, 9.dp.toPx(), Offset(x, size.height / 2f))
+                drawCircle(RulerColours[at], 7.dp.toPx(), Offset(x, size.height / 2f))
+            },
+    )
 }
 
 /** A slider row: the name and value on top, the bar under them; drag or tap along it. */

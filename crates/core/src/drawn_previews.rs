@@ -77,11 +77,32 @@ pub(crate) fn has_stock_png(look: u64) -> bool {
 /// room for the canvas, the brushes' grains and the undo history; strokes past it are re-drawn.
 pub(crate) const KEPT_BYTES: usize = 16 << 20;
 
+/// The most kept strokes a device holds in memory: fewer where little memory is free, leaving it
+/// to the canvas, the brushes' grains and the undo history (read when a session is made).
+pub(crate) fn adaptive_kept_bytes() -> usize {
+    #[cfg(target_os = "android")]
+    if let Some(free) = std::fs::read_to_string("/proc/meminfo")
+        .ok()
+        .and_then(|info| crate::device::available_in(&info))
+    {
+        const MB: usize = 1 << 20;
+        return if free < 512 << 20 {
+            4 * MB
+        } else if free < 1 << 30 {
+            8 * MB
+        } else {
+            KEPT_BYTES
+        };
+    }
+    KEPT_BYTES
+}
+
 /// The strokes kept, the most recently used last.
-#[derive(Default)]
 pub(crate) struct DrawnPreviews {
     kept: VecDeque<(u64, Arc<[u8]>)>,
     bytes: usize,
+    /// How many bytes of kept strokes it holds at most (see [`adaptive_kept_bytes`]).
+    limit: usize,
     /// How many asks found their stroke kept here, how many drew it, and how many found it kept on
     /// disk instead (see [`kept_on_disk`]): for the tests and the log.
     pub(crate) found: u64,
@@ -89,7 +110,19 @@ pub(crate) struct DrawnPreviews {
     pub(crate) from_disk: u64,
 }
 
+impl Default for DrawnPreviews {
+    /// Holding [`KEPT_BYTES`]: the same however little memory the machine has, for the tests.
+    fn default() -> Self {
+        Self::with_limit(KEPT_BYTES)
+    }
+}
+
 impl DrawnPreviews {
+    /// None kept, holding at most `limit` bytes of them.
+    pub(crate) fn with_limit(limit: usize) -> Self {
+        DrawnPreviews { kept: VecDeque::new(), bytes: 0, limit, found: 0, missed: 0, from_disk: 0 }
+    }
+
     /// The kept stroke drawn from a brush looking as `key` says (see [`look_key`]), as
     /// [`packed`] packs it; none if none is kept.
     pub(crate) fn find(&mut self, key: u64) -> Option<Arc<[u8]>> {
@@ -102,9 +135,9 @@ impl DrawnPreviews {
     }
 
     /// Keeps `png`, the stroke drawn from a brush looking as `key` says, the least recently used
-    /// let go past [`KEPT_BYTES`].
+    /// let go past its limit.
     pub(crate) fn keep(&mut self, key: u64, png: Arc<[u8]>) {
-        if png.len() > KEPT_BYTES {
+        if png.len() > self.limit {
             return;
         }
         if let Some(at) = self.kept.iter().position(|(k, _)| *k == key)
@@ -114,7 +147,7 @@ impl DrawnPreviews {
         }
         self.bytes += png.len();
         self.kept.push_back((key, png));
-        while self.bytes > KEPT_BYTES {
+        while self.bytes > self.limit {
             let Some((_, old)) = self.kept.pop_front() else { break };
             self.bytes -= old.len();
         }

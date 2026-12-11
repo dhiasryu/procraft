@@ -3,8 +3,8 @@
 //! system's, the user's own), so both apps draw text alike. Laid out as the Android app's
 //! TextRenderer did with the platform's own layout: the box's top at the text's origin less its
 //! baseline, each line as tall as the font's ascent and descent plus the leading, the letters
-//! spaced by the tracking and kerning (in sizes), an outline as a stroke a twenty-fifth of the
-//! size wide.
+//! spaced by the tracking and kerning (in sizes), an outline as a band round the letters' edges
+//! that is as wide as the text sets (a twenty-fifth of the size unless it says otherwise).
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
@@ -23,8 +23,8 @@ const INTER: &str = "inter";
 /// An imported font's name in a text layer: this, then its file's path; a family of a collection
 /// other than its first, then `#` and where in the file its faces start.
 const FILE: &str = "file:";
-/// An outline's width, as a fraction of the size.
-const OUTLINE: f32 = 0.04;
+/// The widest an outline can be, as a fraction of the size.
+const OUTLINE_MOST: f32 = 0.5;
 
 /// The fonts text is drawn with, the glyphs drawn so far, the names standing for families (the
 /// generic ones a platform maps to its own), and the files read in (path to the name of each of
@@ -444,12 +444,13 @@ struct Laid {
     looks: Vec<RunLook>,
 }
 
-/// A run of text as drawn: its colour and opacity, its size, a stroke round its letters this wide
-/// (outlined), its font's ascent and descent, its underline (offset below the baseline and
+/// A run of text as drawn: its colour and opacity, its size, how far an outline reaches outside
+/// its letters, its font's ascent and descent, its underline (offset below the baseline and
 /// thickness) when underlined, and how far up its letters are raised (pixels) beside the first
 /// run's (which raises the whole box).
 struct RunLook {
     colour: [f32; 3],
+    stroke_colour: [f32; 3],
     opacity: f32,
     size: f32,
     stroke: Option<f32>,
@@ -488,6 +489,7 @@ fn lay_out(f: &mut Fonts, t: &TextInfo) -> Laid {
             .iter()
             .map(|r| RunLook {
                 colour: r.color,
+                stroke_colour: r.outline_color.unwrap_or(r.color),
                 opacity: r.opacity,
                 size: r.size.max(1.0),
                 stroke: None,
@@ -516,9 +518,10 @@ fn lay_out(f: &mut Fonts, t: &TextInfo) -> Laid {
             let (ascent, descent, underline) = font_metrics(f, family, *weight, *italic, size);
             RunLook {
                 colour: r.color.map(|c| c.clamp(0.0, 1.0)),
+                stroke_colour: r.outline_color.unwrap_or(r.color).map(|c| c.clamp(0.0, 1.0)),
                 opacity: r.opacity.clamp(0.0, 1.0),
                 size,
-                stroke: r.outline.then(|| (size * OUTLINE).max(1.0)),
+                stroke: r.outline.then(|| (size * r.outline_width.clamp(0.0, OUTLINE_MOST)).max(0.5)),
                 ascent,
                 descent,
                 underline: r.underline.then_some(underline),
@@ -802,7 +805,18 @@ fn letters(f: &mut Fonts, laid: &Laid, out: &mut Picture, at: (f32, f32), inside
         let y = at.1 + line.baseline;
         for glyph in &line.glyphs {
             let Some(look) = laid.looks.get(glyph.metadata) else { continue };
-            let Some((image, x0, y0)) = glyph_image(f, glyph, at.0, y - look.raise, look.stroke) else { continue };
+            // an outline: the letters' edges stroked wide, half of it kept outside their fill
+            // (which is drawn over the inner half, so the band surrounds the letters)
+            if let Some(width) = look.stroke {
+                if let Some((image, x0, y0)) = glyph_image(f, glyph, at.0, y - look.raise, Some(width * 2.0)) {
+                    each_pixel(&image, x0, y0, |x, y, c| {
+                        if inside(x, y) {
+                            out.over(x, y, look.stroke_colour, c * look.opacity);
+                        }
+                    });
+                }
+            }
+            let Some((image, x0, y0)) = glyph_image(f, glyph, at.0, y - look.raise, None) else { continue };
             each_pixel(&image, x0, y0, |x, y, c| {
                 if inside(x, y) {
                     out.over(x, y, look.colour, c * look.opacity);
@@ -1174,6 +1188,8 @@ mod tests {
             align: TextAlignment::Left,
             underline: false,
             outline: false,
+            outline_color: None,
+            outline_width: 0.04,
             vertical: false,
             all_caps: false,
             r: 0.0,

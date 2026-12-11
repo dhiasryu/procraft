@@ -311,10 +311,17 @@ impl TextEditor {
         // what lands on the canvas isn't sized by the interface's size
         let density = ppp / ctx.zoom_factor();
         let info = session.new_text_placed(info, screen.width() * ppp, screen.height() * ppp, density);
-        if session.text_begin(None, info.clone()).is_none() {
-            return false;
+        let Some(id) = session.text_begin_joined(info.clone()) else { return false };
+        // a text layer below takes it in: all of it is shown, the words just added chosen
+        let shown = session.layer_text(id).unwrap_or_else(|| info.clone());
+        let from = shown.text.chars().count().saturating_sub(info.text.chars().count());
+        self.start(session, shown);
+        if from > 0 {
+            self.chosen = (from, self.typed.chars().count());
+            self.told = self.chosen;
+            self.choose_all = false;
+            session.text_select(from as u32, self.typed.chars().count() as u32);
         }
-        self.start(session, info);
         true
     }
 

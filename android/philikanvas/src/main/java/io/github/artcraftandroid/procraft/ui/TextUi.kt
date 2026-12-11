@@ -28,6 +28,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Text
@@ -170,7 +172,16 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                 }
                 return@awaitEachGesture
             }
-            if (!box.contains(down.position)) {
+                            if (!box.contains(down.position)) {
+                // a tap on the style sheet stays in the edit
+                if (vm.textStyleOpen && vm.windowSize.y > 0f && down.position.y > vm.windowSize.y - 561f * vm.screenDensity) return@awaitEachGesture
+                // a tap on an open panel (e.g. the colour wheel) stays in the edit; a tap anywhere
+                // else closes the panel, and the edit goes on
+                if (vm.panel != io.github.artcraftandroid.procraft.canvas.Panel.NONE) {
+                    if (!vm.overPanel(down.position)) vm.tapOutsidePanel()
+                    return@awaitEachGesture
+                }
+
                 // one finger there ends the edit, keeping it; two tapped undo and three redo
                 // inside it (a width changed goes back a step at a time), as on the canvas
                 var most = 1
@@ -178,9 +189,56 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                 var lastAt = down.uptimeMillis
                 // where each finger came down
                 val from = mutableMapOf(down.id to down.position)
+                var prevCentroid: androidx.compose.ui.geometry.Offset? = null
+                var prevDistance = 0f
+                var prevAngle = 0f
                 while (true) {
                     val e = awaitPointerEvent()
-                    most = maxOf(most, e.changes.count { it.pressed })
+                    val pressed = e.changes.filter { it.pressed }
+                    if (pressed.size > 1) {
+                        val centroid = androidx.compose.ui.geometry.Offset(
+                            pressed.map { it.position.x }.average().toFloat(),
+                            pressed.map { it.position.y }.average().toFloat(),
+                        )
+                        val distance = if (pressed.size >= 2) {
+                            val a = pressed[0].position
+                            val b = pressed[1].position
+                            (a - b).getDistance()
+                        } else 0f
+                        val angle = if (pressed.size >= 2) {
+                            val a = pressed[0].position
+                            val b = pressed[1].position
+                            kotlin.math.atan2(b.y - a.y, b.x - a.x)
+                        } else 0f
+                        val pc = prevCentroid
+                        if (pc != null && prevDistance > 0f && distance > 0f) {
+                            val scale = distance / prevDistance
+                            val pan = centroid - pc
+                            val rotation = angle - prevAngle
+                            // a stationary tap (undo/redo) is not a move
+                            if (pan.getDistance() > viewConfiguration.touchSlop || kotlin.math.abs(scale - 1f) > 0.01f || kotlin.math.abs(rotation) > 0.01f) {
+                                moved = true
+                                vm.session?.viewGesture(pc.x, pc.y, pan.x, pan.y, scale, rotation)
+                                vm.refreshView()
+                            }
+                        }
+                        prevCentroid = centroid
+                        prevDistance = distance
+                        prevAngle = angle
+                        pressed.forEach { it.consume() }
+                        most = maxOf(most, pressed.size)
+                        lastAt = maxOf(lastAt, pressed.maxOfOrNull { it.uptimeMillis } ?: lastAt)
+                        if (pressed.isEmpty()) {
+                            prevCentroid = null
+                            prevDistance = 0f
+                            break
+                        }
+                        continue
+                    }
+                                        prevCentroid = null
+                    prevDistance = 0f
+                    prevAngle = 0f
+                        most = maxOf(most, e.changes.count { it.pressed })
                     for (c in e.changes) {
                         val at = from.getOrPut(c.id) { c.position }
                         moved = moved || (c.position - at).getDistance() > viewConfiguration.touchSlop
@@ -196,18 +254,67 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                 }
                 return@awaitEachGesture
             }
-            touchedText()
             // dragged past the slop, the text follows; let go before that, a tap chooses letters
             var last = down.position
             var moving = false
+            var zooming = false
+            var prevCentroid: androidx.compose.ui.geometry.Offset? = null
+            var prevDistance = 0f
+            var prevAngle = 0f
             while (true) {
-                val c = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
+                val event = awaitPointerEvent()
+                val pressed = event.changes.filter { it.pressed }
+                if (pressed.size > 1) {
+                    // two fingers zoom and pan the canvas, without moving the text
+                    zooming = true
+                    moving = false
+                    val centroid = androidx.compose.ui.geometry.Offset(
+                        pressed.map { it.position.x }.average().toFloat(),
+                        pressed.map { it.position.y }.average().toFloat(),
+                    )
+                    val distance = if (pressed.size >= 2) {
+                        val a = pressed[0].position
+                        val b = pressed[1].position
+                        (a - b).getDistance()
+                    } else 0f
+                    val angle = if (pressed.size >= 2) {
+                        val a = pressed[0].position
+                        val b = pressed[1].position
+                        kotlin.math.atan2(b.y - a.y, b.x - a.x)
+                    } else 0f
+                    val pc = prevCentroid
+                    if (pc != null && prevDistance > 0f && distance > 0f) {
+                        val scale = distance / prevDistance
+                        val pan = centroid - pc
+                        val rotation = angle - prevAngle
+                        vm.session?.viewGesture(pc.x, pc.y, pan.x, pan.y, scale, rotation)
+                        vm.refreshView()
+                    }
+                    prevCentroid = centroid
+                    prevDistance = distance
+                    prevAngle = angle
+                    pressed.forEach { it.consume() }
+                    if (pressed.isEmpty()) {
+                        prevCentroid = null
+                        prevDistance = 0f
+                        prevAngle = 0f
+                        break
+                    }
+                    continue
+                }
+                prevCentroid = null
+                prevDistance = 0f
+                prevAngle = 0f
+                val c = event.changes.firstOrNull { it.id == down.id } ?: break
                 if (!c.pressed) {
-                    if (!moving) tapped(c.uptimeMillis)
+                    if (!moving && !zooming) {
+                        touchedText()
+                        tapped(c.uptimeMillis)
+                    }
                     break
                 }
                 moving = moving || (c.position - down.position).getDistance() > viewConfiguration.touchSlop
-                if (moving) {
+                if (moving && !zooming) {
                     vm.moveText(last, c.position)
                     last = c.position
                 }
@@ -440,8 +547,13 @@ private fun TextStyleSheet(vm: CanvasViewModel, info: TextInfo) {
     // wide, the cards end 33 above the bottom
     Column(
         Modifier.fillMaxWidth().height(if (sheetWide) 521.dp else 561.dp).background(SheetFill)
-            // a touch on the sheet between its controls stays in it: it doesn't end the editing
-            .pointerInput(Unit) { awaitEachGesture { awaitFirstDown().consume() } },
+            // a touch on the sheet between its controls stays in it: it doesn't end the editing;
+            // with a panel open (the colour wheel), it closes the panel instead
+            .pointerInput(Unit) { awaitEachGesture {
+                val down = awaitFirstDown(requireUnconsumed = false)
+                if (!down.isConsumed && vm.panel != io.github.artcraftandroid.procraft.canvas.Panel.NONE) vm.tapOutsidePanel()
+                down.consume()
+            } },
     ) {
         Row(Modifier.fillMaxWidth().height(62.dp).background(SheetBar).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             SheetIcon(PcIcons.Keyboard, "Keyboard", Modifier.size(44.dp).clip(CircleShape).background(KeyboardDisc), 40.dp) { vm.textStyleOpen = false }
@@ -483,9 +595,9 @@ private fun TextStyleSheet(vm: CanvasViewModel, info: TextInfo) {
                     Spacer(Modifier.width(2.dp))
                     StyleCard(vm, info, Modifier.weight(297.5f))
                 } else {
-                    DesignCard(vm, info, Modifier.weight(584f))
+                    DesignCard(vm, info, Modifier.weight(300f))
                     Spacer(Modifier.width(5.dp))
-                    AttributesCard(vm, info, Modifier.weight(135f), wide = false)
+                    AttributesCard(vm, info, Modifier.weight(420f), wide = false)
                 }
             }
         }
@@ -512,10 +624,14 @@ private fun TextStyleSheet(vm: CanvasViewModel, info: TextInfo) {
 /** Below this width the sheet shows its cards in two pages. */
 private val WIDE_SHEET = 900.dp
 
+/** The widest the outline's slider makes it, as a fraction of the text's size. */
+private const val OutlineMost = 0.3f
+
 /** The look the style sheet shows: the letters chosen's, else the text's own. */
 private fun shownLook(vm: CanvasViewModel, info: TextInfo): TextRunInfo = vm.textLook ?: TextRunInfo(
     len = 0u, font = info.font, style = info.style, size = info.size, kerning = info.kerning, tracking = info.tracking,
     baseline = info.baseline, opacity = info.opacity, underline = info.underline, outline = info.outline,
+    outlineColor = info.outlineColor, outlineWidth = info.outlineWidth,
     r = info.r, g = info.g, b = info.b,
 )
 
@@ -559,7 +675,7 @@ private fun DesignCard(vm: CanvasViewModel, info: TextInfo, modifier: Modifier) 
     // the letters chosen's, but the leading the whole text's
     val look = shownLook(vm, info)
     Card("Design", modifier) {
-        Column(Modifier.padding(horizontal = 4.dp)) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 4.dp)) {
             DesignRow("Size", sizeToSlider(look.size), "%.1fpt".format(pt(look.size)), fromMiddle = false) { v -> vm.restyleText(TextStyleChange.Size(sliderToSize(v))) }
             DesignRow("Kerning", look.kerning / 2f + 0.5f, "%.1f%%".format(look.kerning * 100f)) { v -> vm.restyleText(TextStyleChange.Kerning(v * 2f - 1f)) }
             DesignRow("Tracking", look.tracking / 2f + 0.5f, "%.1f%%".format(look.tracking * 100f)) { v -> vm.restyleText(TextStyleChange.Tracking(v * 2f - 1f)) }
@@ -571,8 +687,9 @@ private fun DesignCard(vm: CanvasViewModel, info: TextInfo, modifier: Modifier) 
 }
 
 /**
- * Alignment, underline, outline, vertical and all caps: wide, the four alignments in a row and the
- * other three in a row under them; narrow, the alignments two by two and the others one a row.
+ * Alignment, underline, outline, vertical and all caps, then the colours and the outline's width.
+ * The three switches keep to their icons' width, so what is under them fits beside them; the card
+ * scrolls, so nothing is cut off on a narrow screen.
  */
 @Composable
 private fun AttributesCard(vm: CanvasViewModel, info: TextInfo, modifier: Modifier, wide: Boolean) {
@@ -580,41 +697,61 @@ private fun AttributesCard(vm: CanvasViewModel, info: TextInfo, modifier: Modifi
         TextAlignment.LEFT to PcIcons.AlignLeft, TextAlignment.CENTER to PcIcons.AlignCenter,
         TextAlignment.RIGHT to PcIcons.AlignRight, TextAlignment.JUSTIFY to PcIcons.AlignJustify,
     )
-    // the buttons 36 tall, but the alignments 35 when two by two
-    val gridTall = if (wide) 36.dp else 35.dp
     // underline and outline the letters chosen's (on for all of them unless all have it already)
     val look = shownLook(vm, info)
+    val dpi = vm.canvasDpi()
+    val pt = { px: Float -> px * 72f / dpi }
     Card("Attributes", modifier) {
         Column(
-            Modifier.padding(start = if (wide) 10.dp else 6.5.dp, end = if (wide) 10.dp else 6.5.dp, top = if (wide) 6.dp else 7.dp),
-            verticalArrangement = Arrangement.spacedBy(if (wide) 20.dp else 4.dp),
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
+                .padding(start = if (wide) 10.dp else 8.dp, end = if (wide) 10.dp else 8.dp, top = 2.dp, bottom = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            for (row in aligns.chunked(if (wide) 4 else 2)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    for ((a, icon) in row) Attribute(icon, a.name, info.align == a, Modifier.weight(1f), 32.dp, gridTall) { vm.changeText { it.copy(align = a) } }
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                for ((a, icon) in aligns) Attribute(icon, a.name, info.align == a, Modifier.weight(1f), 30.dp, 36.dp) { vm.changeText { it.copy(align = a) } }
+            }
+            // the three switches trimmed to their icons, with all caps beside them
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Attribute(PcIcons.TextUnderline, "Underline", look.underline, Modifier.size(44.dp, 36.dp), 28.dp, 36.dp) { vm.restyleText(TextStyleChange.Underline(!look.underline)) }
+                Attribute(PcIcons.TextOutline, "Outline", look.outline, Modifier.size(44.dp, 36.dp), 28.dp, 36.dp) { vm.restyleText(TextStyleChange.Outline(!look.outline)) }
+                Attribute(PcIcons.TextVertical, "Vertical", info.vertical, Modifier.size(44.dp, 36.dp), 28.dp, 36.dp) { vm.changeText { it.copy(vertical = !it.vertical) } }
+                Spacer(Modifier.weight(1f))
+                Row(Modifier.clickable { vm.changeText { it.copy(allCaps = !it.allCaps) } }, verticalAlignment = Alignment.CenterVertically) {
+                    // two serif capitals all but touching
+                    Text("TT", color = SheetInk, fontSize = 21.sp, fontFamily = FontFamily.Serif, letterSpacing = (-0.5).sp, modifier = Modifier.padding(end = 2.dp))
+                    Switch(info.allCaps, enabled = true)
                 }
             }
-            if (!wide) Spacer(Modifier.height(13.dp))
-            val looks: @Composable (Modifier, Modifier, Modifier) -> Unit = { u, o, v ->
-                Attribute(PcIcons.TextUnderline, "Underline", look.underline, u, 38.dp, 36.dp) { vm.restyleText(TextStyleChange.Underline(!look.underline)) }
-                Attribute(PcIcons.TextOutline, "Outline", look.outline, o, 38.dp, 36.dp) { vm.restyleText(TextStyleChange.Outline(!look.outline)) }
-                Attribute(PcIcons.TextVertical, "Vertical", info.vertical, v, 41.dp, 36.dp) { vm.changeText { it.copy(vertical = !it.vertical) } }
+            // each colour opens the wheel, setting itself alone
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Text", color = SheetInk, fontSize = 13.sp, modifier = Modifier.padding(start = 4.dp))
+                ColourDot(Color(0xFF000000L or rgbOf(look.r, look.g, look.b).toLong())) { vm.openTextColour(0) }
+                if (look.outline) {
+                    Text("Outline", color = SheetInk, fontSize = 13.sp)
+                    val oc = look.outlineColor
+                    ColourDot(if (oc != null && oc.size >= 3) Color(oc[0], oc[1], oc[2]) else Color.Black) { vm.openTextColour(1) }
+                }
             }
-            if (wide) {
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { looks(Modifier.weight(94f), Modifier.weight(94f), Modifier.weight(111f)) }
-            } else {
-                looks(Modifier.fillMaxWidth(), Modifier.fillMaxWidth(), Modifier.fillMaxWidth())
-                Spacer(Modifier.height(16.dp))
-            }
-            Row(Modifier.padding(top = if (wide) 4.dp else 0.dp).clickable { vm.changeText { it.copy(allCaps = !it.allCaps) } }, verticalAlignment = Alignment.CenterVertically) {
-                // two serif capitals all but touching
-                Text("TT", color = SheetInk, fontSize = 26.5.sp, fontFamily = FontFamily.Serif, letterSpacing = (-0.5).sp, modifier = Modifier.padding(start = 10.dp).width(50.5.dp))
-                if (wide) Spacer(Modifier.weight(1f))
-                Switch(info.allCaps, enabled = true)
+            // the outline's width, as far as it reaches around the letters (shown while it is on)
+            if (look.outline) {
+                DesignRow("Outline width", (look.outlineWidth / OutlineMost).coerceIn(0f, 1f), "${wholePoints(pt(look.outlineWidth * look.size))}pt", fromMiddle = false) { v ->
+                    vm.restyleText(TextStyleChange.OutlineWidth(v * OutlineMost))
+                }
             }
         }
     }
 }
+
+/** A round colour swatch: tapped, it opens the wheel that sets it. */
+@Composable
+private fun ColourDot(colour: Color, onClick: () -> Unit) {
+    Box(Modifier.size(26.dp).clip(CircleShape).background(colour).clickable(onClick = onClick))
+}
+
+/** A colour as 0xRRGGBB from its channels (0..1). */
+private fun rgbOf(r: Float, g: Float, b: Float): Int = (channel(r) shl 16) or (channel(g) shl 8) or channel(b)
+
+private fun channel(v: Float): Int = (v * 255f).toInt().coerceIn(0, 255)
 
 @Composable
 private fun SheetIcon(icon: ImageVector, label: String, modifier: Modifier, iconSize: Dp, onClick: () -> Unit) {
@@ -672,9 +809,14 @@ private fun DesignRow(label: String, value: Float, shown: String, fromMiddle: Bo
                     val down = awaitFirstDown()
                     down.consume()
                     change((down.position.x / size.width).coerceIn(0f, 1f))
+                    var sliding = false
                     while (true) {
                         val c = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
                         if (!c.pressed) break
+                        val d = c.position - down.position
+                        // a drag up or down scrolls the card; only a sideways one slides the bar
+                        if (!sliding && kotlin.math.abs(d.y) > viewConfiguration.touchSlop && kotlin.math.abs(d.y) > kotlin.math.abs(d.x)) break
+                        sliding = true
                         change((c.position.x / size.width).coerceIn(0f, 1f))
                         c.consume()
                     }
