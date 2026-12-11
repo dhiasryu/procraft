@@ -4674,6 +4674,15 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
+     * The ruler's blue centre or its green turn point dragged to [at] (window pixels): the centre
+     * moves the line, the turn point turns it about the centre.
+     */
+    fun moveGuideHandle(turn: Boolean, at: Offset) {
+        val s = session ?: return
+        guide = if (turn) s.turnGuide(at.x, at.y) else s.moveGuideCentre(at.x, at.y)
+    }
+
+    /**
      * Opens the guide editor (turning the guide on), the canvas moving into the middle of the
      * screen; the canvas's touches work the guide (and move the view) until it closes.
      */
@@ -4758,6 +4767,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // copy and paste, flipping, pictures
+
 
     /** Copies the current layer within the selection, to paste. */
     fun copyLayer() {
@@ -11424,4 +11434,24 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 }
+
+/**
+ * The ruler's green turn point: [RULER_TURN_DP] away from its blue centre, the way the guide's turn
+ * handle lies, so the two points sit side by side and are easy to take hold of.
+ */
+internal fun rulerTurnPoint(g: GuideInfo, density: Float): Offset {
+    val dx = g.handle[0] - g.centre[0]
+    val dy = g.handle[1] - g.centre[1]
+    val length = kotlin.math.hypot(dx, dy)
+    val reach = RULER_TURN_DP * density
+    return if (length > 0.5f) {
+        Offset(g.centre[0] + dx / length * reach, g.centre[1] + dy / length * reach)
+    } else {
+        Offset(g.centre[0], g.centre[1] - reach)
+    }
+}
+
+/** How far the ruler's green turn point sits from its blue centre (dp). */
+private const val RULER_TURN_DP = 44f
+
 

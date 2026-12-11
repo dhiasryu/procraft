@@ -78,3 +78,8 @@ Branch: `freebuff/ujicoba2`
 - Menu baru di Actions > Canvas > "Rulers": pilihan Off/Straight untuk penggaris, Off/Vertical/Horizontal/Quadrant/Radial untuk penggaris simetri, dua bar warna (penggaris dan simetri), dan tombol "Edit ruler" yang membuka editor guide (geser, putar, ketebalan, opacity, warna).
 - Ikon launcher kini memakai seluruh gambar `icon.png` (wajah dan tulisan KANVAS) di dalam area lingkaran, dengan latar putih.
 - Tes baru `a_ruler_keeps_strokes_to_its_direction_and_draws_one_long_line` lulus (goresan lurus sesuai arah penggaris, satu garis digambar, warna terpisah).
+
+## 2026-12-11 02:01 UTC
+Branch: `freebuff/ujicoba2`
+- Titik penggaris kini tampil saat penggaris aktif: titik biru di tengah, titik hijau 44 dp di sampingnya, warna dan ukuran sama dengan di Edit ruler. Titik bisa diseret langsung saat menggambar: biru menggeser penggaris, hijau memutar arahnya (`GuideOverlay`, `rulerPoint` di `CanvasSurfaceView`, `moveGuideHandle` di `CanvasViewModel`).
+- Ikon launcher diubah jadi bulat: hanya wajah (tanpa tulisan KANVAS), di dalam cakram putih bergaris tepi gelap, ukuran 66 dari 108 dp agar tidak terpotong mask bulat.
