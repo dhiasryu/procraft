@@ -113,3 +113,9 @@ Branch: `freebuff/ujicoba`
 Branch: `freebuff/ujicoba`
 - Perbaiki kompilasi Kotlin `ReferenceUi.kt`: tambah import `mutableStateOf`, `getValue`, dan `setValue` untuk delegate `showImport`.
 - Pulihkan workflow `.github/workflows/philikanvas.yml` ke bentuk semula setelah build APK lulus.
+
+## 2026-12-11 11:30 UTC
+Branch: `freebuff/ujicoba`
+- Eyedropper pada jendela referensi multi-gambar kini memilih gambar yang tepat berdasarkan layout gabungan.
+- Import gambar diubah ke pemilih multi (hingga 5 sekaligus), menggantikan dialog import; hapus semua lewat "Clear".
+- Perbaiki penataan gambar referensi agar lebih rapat dan tidak tumpang tindih.
