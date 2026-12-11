@@ -124,8 +124,7 @@ private fun glassOf(picture: ImageBitmap): ImageBitmap {
 private fun ReferenceWindowContent(vm: CanvasViewModel, w: CanvasViewModel.ReferenceWindow) {
     val density = LocalDensity.current
     val config = LocalConfiguration.current
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> uri?.let(w::importPicture) }
-    var showImport by remember { mutableStateOf(false) }
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(5)) { uris -> if (uris.isNotEmpty()) w.importPictures(uris) }
     val picture = w.shown
     val tall = TopBarHeight + picture.height + BottomBarHeight
     // the first time in the middle near the bottom of the screen; then kept on it, and no bigger
@@ -206,7 +205,7 @@ private fun ReferenceWindowContent(vm: CanvasViewModel, w: CanvasViewModel.Refer
                                     .clickable { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Text("Import Image", color = Muted, fontSize = 16.sp)
+                                Text("Import Images", color = Muted, fontSize = 16.sp)
                             }
                         }
                     }
@@ -231,7 +230,7 @@ private fun ReferenceWindowContent(vm: CanvasViewModel, w: CanvasViewModel.Refer
                 Row(Modifier.align(Alignment.CenterEnd).padding(end = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (w.mode == CanvasViewModel.ReferenceMode.IMAGE && w.images.isNotEmpty()) {
                         Text("Clear", color = Pc.Accent, fontSize = 15.sp, modifier = Modifier.clickable { w.clear() }.padding(6.dp))
-                        Text("Import", color = Pc.Accent, fontSize = 15.sp, modifier = Modifier.clickable { showImport = true }.padding(6.dp))
+                        Text("Import", color = Pc.Accent, fontSize = 15.sp, modifier = Modifier.clickable { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }.padding(6.dp))
                     }
                     // another window, while a plugin lets more be open
                     if (vm.referenceWindows.size < vm.referenceWindowsAllowed) {
@@ -311,28 +310,6 @@ private fun ReferenceWindowContent(vm: CanvasViewModel, w: CanvasViewModel.Refer
             )
         }
     }
-    if (showImport) {
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { showImport = false },
-            title = { Text("Import pictures") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    w.images.forEachIndexed { i, img ->
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            androidx.compose.foundation.Image(img, contentDescription = null, modifier = Modifier.size(48.dp))
-                            Text("Remove", color = Pc.Accent, modifier = Modifier.clickable { w.removeImageAt(i) })
-                        }
-                    }
-                    if (w.images.size < 5) {
-                        Text("Add picture", color = Pc.Accent, modifier = Modifier.clickable { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) })
-                    } else {
-                        Text("Maximum 5 pictures", color = Muted)
-                    }
-                }
-            },
-            confirmButton = { androidx.compose.material3.TextButton(onClick = { showImport = false }) { Text("Done") } },
-        )
-    }
 }
 
 /** The window's picture area ([width] × [height] pixels) and [picture]'s size, for the core's view of it. */
@@ -349,8 +326,13 @@ private suspend fun PointerInputScope.pictureGestures(vm: CanvasViewModel, w: Ca
     awaitEachGesture {
         val first = awaitFirstDown(requireUnconsumed = false)
         first.consume()
-        val sizes = picture?.let { pictureSizes(size.width.toFloat(), size.height.toFloat(), it) }
-        val hold = if (picture == null) Long.MAX_VALUE else (vm.gestures.delay(io.github.artcraftandroid.procraft.core.GesturePurpose.EYEDROPPER) * 1000f).toLong().coerceAtLeast(1L)
+        val isImageMulti = w.mode == CanvasViewModel.ReferenceMode.IMAGE && w.images.isNotEmpty()
+        val layoutSize = if (isImageMulti) layoutImages(w.images) else null
+        val sizes = if (isImageMulti && layoutSize != null) {
+            io.github.artcraftandroid.procraft.core.ReferenceSizes(size.width.toFloat(), size.height.toFloat(), layoutSize.width, layoutSize.height)
+        } else picture?.let { pictureSizes(size.width.toFloat(), size.height.toFloat(), it) }
+        val hasPicture = picture != null || isImageMulti
+        val hold = if (!hasPicture) Long.MAX_VALUE else (vm.gestures.delay(io.github.artcraftandroid.procraft.core.GesturePurpose.EYEDROPPER) * 1000f).toLong().coerceAtLeast(1L)
         val slop = viewConfiguration.touchSlop
         var fingers = 1
         var moved = false
@@ -366,11 +348,25 @@ private suspend fun PointerInputScope.pictureGestures(vm: CanvasViewModel, w: Ca
             }
             true
         }
-        if (ended == null && picture != null && sizes != null) {
+        if (ended == null && sizes != null && hasPicture) {
             fun pickAt(p: Offset) {
                 val view = if (w.mode == CanvasViewModel.ReferenceMode.IMAGE) w.imageView else w.canvasView
-                val at = io.github.artcraftandroid.procraft.core.referencePicturePoint(view, sizes, p.x, p.y) ?: return
-                vm.pickReference(picture, at[0], at[1], at[2], toScreen(p), pen = first.type == androidx.compose.ui.input.pointer.PointerType.Stylus)
+                if (isImageMulti) {
+                    val layout = layoutImages(w.images)
+                    val lSizes = io.github.artcraftandroid.procraft.core.ReferenceSizes(size.width.toFloat(), size.height.toFloat(), layout.width, layout.height)
+                    val at = io.github.artcraftandroid.procraft.core.referencePicturePoint(view, lSizes, p.x, p.y) ?: return
+                    val idx = layout.rects.indexOfFirst { r -> at[0] >= r.x && at[0] <= r.x + r.w && at[1] >= r.y && at[1] <= r.y + r.h }
+                    if (idx < 0) return
+                    val rect = layout.rects[idx]
+                    val img = w.images[idx]
+                    val localX = (at[0] - rect.x) * (img.width.toFloat() / rect.w.coerceAtLeast(0.001f))
+                    val localY = (at[1] - rect.y) * (img.height.toFloat() / rect.h.coerceAtLeast(0.001f))
+                    val per = (img.width.toFloat() / rect.w.coerceAtLeast(0.001f)) * at[2]
+                    vm.pickReference(img, localX, localY, per, toScreen(p), pen = first.type == androidx.compose.ui.input.pointer.PointerType.Stylus)
+                } else if (picture != null) {
+                    val at = io.github.artcraftandroid.procraft.core.referencePicturePoint(view, sizes, p.x, p.y) ?: return
+                    vm.pickReference(picture, at[0], at[1], at[2], toScreen(p), pen = first.type == androidx.compose.ui.input.pointer.PointerType.Stylus)
+                }
             }
             pickAt(first.position)
             while (true) {
@@ -419,8 +415,8 @@ private fun layoutImages(images: List<ImageBitmap>): ClusterLayout {
     }
     val rects = arrayOfNulls<ClusterRect>(images.size)
     val placed = mutableListOf<ClusterRect>()
-    val order = images.indices.shuffled(kotlin.random.Random(12345))
-    val gap = 0.05f
+    val order = images.indices.sortedByDescending { i -> images[i].width * images[i].height }
+    val gap = 0.04f
     for (idx in order) {
         val (w, h) = norms[idx]
         if (placed.isEmpty()) {
@@ -432,12 +428,9 @@ private fun layoutImages(images: List<ImageBitmap>): ClusterLayout {
         var best: ClusterRect? = null
         var bestScore = Float.MAX_VALUE
         for (anchor in placed) {
-            val candidates = listOf(
-                ClusterRect(anchor.x + anchor.w + gap, anchor.y, w, h),
-                ClusterRect(anchor.x - w - gap, anchor.y, w, h),
-                ClusterRect(anchor.x, anchor.y + anchor.h + gap, w, h),
-                ClusterRect(anchor.x, anchor.y - h - gap, w, h),
-            )
+            val xs = listOf(anchor.x, anchor.x + anchor.w + gap, anchor.x - w - gap)
+            val ys = listOf(anchor.y, anchor.y + anchor.h + gap, anchor.y - h - gap)
+            val candidates = xs.flatMap { x -> ys.map { y -> ClusterRect(x, y, w, h) } }
             for (c in candidates) {
                 if (!overlapsCluster(c, placed, gap)) {
                     val minX = minOf(placed.minOf { it.x }, c.x)
@@ -453,8 +446,7 @@ private fun layoutImages(images: List<ImageBitmap>): ClusterLayout {
             }
         }
         if (best == null) {
-            val last = placed.last()
-            best = ClusterRect(last.x + last.w + gap, last.y, w, h)
+            best = ClusterRect(placed.maxOf { it.x + it.w } + gap, placed.minOf { it.y }, w, h)
         }
         rects[idx] = best
         placed.add(best!!)

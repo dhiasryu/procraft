@@ -6311,33 +6311,32 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             sharpen()
         }
 
-        fun importPicture(uri: android.net.Uri) {
+        fun importPicture(uri: android.net.Uri) = importPictures(listOf(uri))
+
+        /** Import up to 5 pictures at once, replacing the ones already in this window. */
+        fun importPictures(uris: List<android.net.Uri>) {
+            if (uris.isEmpty()) return
             val s = session
             viewModelScope.launch {
-                val image = withContext(Dispatchers.IO) {
-                    runCatching {
-                        val resolver = getApplication<Application>().contentResolver
-                        // no bigger than the core keeps it
-                        windowPicture { o -> resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, o) } }
-                    }.getOrNull()
+                val bitmaps = withContext(Dispatchers.IO) {
+                    uris.take(5).mapNotNull { uri ->
+                        runCatching {
+                            val resolver = getApplication<Application>().contentResolver
+                            windowPicture { o -> resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, o) } }?.asImageBitmap()
+                        }.getOrNull()
+                    }
                 }
-                if (image == null) {
-                    message = "This picture can't be opened."
-                } else if (s != null && session === s) {
-                    if (images.size >= 5) {
-                        message = "A reference window holds at most 5 pictures."
-                        return@launch
-                    }
-                    stopReading()
-                    val bitmap = image.asImageBitmap()
-                    val next = images + bitmap
-                    images = next
-                    imageView = io.github.artcraftandroid.procraft.core.ReferenceView(1f, 0f, 0f)
-                    keep()
-                    // kept with the artwork as a container of PNGs, whatever kind of file they came from
-                    withContext(Dispatchers.IO) {
-                        s.setReferencePictureAt(index.toUInt(), encodeStoredImages(next))
-                    }
+                if (bitmaps.isEmpty()) {
+                    message = "These pictures can't be opened."
+                    return@launch
+                }
+                if (s == null || session !== s) return@launch
+                stopReading()
+                images = bitmaps
+                imageView = io.github.artcraftandroid.procraft.core.ReferenceView(1f, 0f, 0f)
+                keep()
+                withContext(Dispatchers.IO) {
+                    s.setReferencePictureAt(index.toUInt(), encodeStoredImages(bitmaps))
                 }
             }
         }
