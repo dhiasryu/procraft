@@ -260,11 +260,14 @@ fun ActionsPanel(vm: CanvasViewModel, arrowX: Dp, modifier: Modifier = Modifier)
             listOf(
                 Toggle("Animation Assist", vm.animation?.pages == false) { vm.changeAnimationAssist(it) },
                 Toggle("Page Assist", vm.animation?.pages == true) { vm.changePageAssist(it) },
-                Toggle("Drawing Guide", vm.guide?.on == true && vm.guide?.kind != GuideType.RULER) { vm.setGuideOn(it) },
+                Toggle("Drawing Guide", vm.guide?.on == true && vm.guide?.kind != GuideType.RULER && vm.guide?.kind != GuideType.SYMMETRY) { vm.setGuideOn(it) },
                 // only with the guide on
-                Act("Edit Drawing Guide", onClick = if (vm.guide?.on == true) ({ vm.openGuideEditor() }) else null),
+                Act("Edit Drawing Guide", onClick = if (vm.guide?.on == true && vm.guide?.kind != GuideType.RULER && vm.guide?.kind != GuideType.SYMMETRY) ({ vm.openGuideEditor() }) else null),
             ),
-            listOf(Act("Rulers") { page = ActionsPage.RULERS }),
+            listOf(
+                Toggle("Rule", vm.guide?.on == true && (vm.guide?.kind == GuideType.RULER || vm.guide?.kind == GuideType.SYMMETRY)) { vm.setRulerOn(it) },
+            ),
+            listOf(Act("Rulers", onClick = if (vm.guide?.on == true && (vm.guide?.kind == GuideType.RULER || vm.guide?.kind == GuideType.SYMMETRY)) ({ page = ActionsPage.RULERS }) else null)),
             listOf(Toggle("Reference", vm.referenceOn) { vm.changeReferenceOn(it) }),
             listOf(Act("Flip horizontal") { vm.flipCanvas(horizontal = true) }, Act("Flip vertical") { vm.flipCanvas(horizontal = false) }),
             listOf(Act("Canvas information") { vm.canvasInfoOpen = true }),
@@ -1321,7 +1324,8 @@ private val RulerColours = listOf(
 private fun RulerPage(vm: CanvasViewModel, onBack: () -> Unit) {
     BackHandler(onBack = onBack)
     val g = vm.guide
-    val rulerOn = g?.on == true && g.kind == GuideType.RULER
+    val rulerOn = g?.on == true && (g.kind == GuideType.RULER || g.kind == GuideType.SYMMETRY)
+    val straightOn = g?.on == true && g.kind == GuideType.RULER
     val symmetryOn = g?.on == true && g.kind == GuideType.SYMMETRY
     Row(Modifier.padding(start = 8.dp, top = 12.dp).height(44.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(44.dp, 34.dp).clickable(onClick = onBack), contentAlignment = Alignment.Center) {
@@ -1333,15 +1337,14 @@ private fun RulerPage(vm: CanvasViewModel, onBack: () -> Unit) {
         Toggle("Rule", rulerOn) { if (it) vm.setRulerOn(true) else vm.setRulerOn(false) }
         Spacer(Modifier.height(14.dp))
         SectionLabel("Ruler")
-        ChoiceStrip(listOf("Off", "Straight"), if (rulerOn) 1 else 0, enabled = rulerOn) { i ->
-            if (!rulerOn) return@ChoiceStrip
+        ChoiceStrip(listOf("Off", "Straight"), if (straightOn) 1 else 0, enabled = rulerOn) { i ->
             if (i == 0) vm.turnOffRuler() else vm.turnOnRuler()
         }
         Spacer(Modifier.height(20.dp))
         SectionLabel("Symmetry ruler")
         val kinds = listOf(SymmetryType.VERTICAL, SymmetryType.HORIZONTAL, SymmetryType.QUADRANT, SymmetryType.RADIAL)
         val chosen = if (symmetryOn) kinds.indexOfFirst { it == g?.symmetry } + 1 else 0
-        ChoiceStrip(listOf("Off", "Vertical", "Horizontal", "Quadrant", "Radial"), chosen.coerceAtLeast(0)) { i ->
+        ChoiceStrip(listOf("Off", "Vertical", "Horizontal", "Quadrant", "Radial"), chosen.coerceAtLeast(0), enabled = rulerOn) { i ->
             if (i == 0) vm.turnOffRuler() else vm.turnOnSymmetryRuler(kinds[i - 1])
         }
         Spacer(Modifier.height(20.dp))
@@ -1351,7 +1354,7 @@ private fun RulerPage(vm: CanvasViewModel, onBack: () -> Unit) {
         SectionLabel("Symmetry colour")
         ColourSlider(g?.symmetryHue ?: 0f) { vm.setRulerColour(GuideType.SYMMETRY, it) }
         Spacer(Modifier.height(24.dp))
-        Group(listOf(Act("Edit rules", onClick = if (g?.on == true) ({ vm.openGuideEditor() }) else null)))
+        Group(listOf(Act("Edit rulers", onClick = if (rulerOn) ({ vm.openGuideEditor() }) else null)))
     }
 }
 

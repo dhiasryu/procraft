@@ -4645,7 +4645,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     fun setGuideOn(on: Boolean) {
         val s = session ?: return
         // the ruler is its own thing: turning the drawing guide on must not turn it on
-        if (on && guide?.kind == GuideType.RULER) {
+        if (on && (guide?.kind == GuideType.RULER || guide?.kind == GuideType.SYMMETRY)) {
             guide = s.setGuideKind(GuideType.GRID)
         }
         guide = s.setGuideOn(on)

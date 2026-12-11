@@ -89,3 +89,9 @@ Branch: `freebuff/ujicoba2`
 - Rule dilepas dari Drawing Guide: menyalakan Drawing Guide tidak lagi menyalakan rule; switch "Drawing Guide" tidak lagi tampak aktif saat rule aktif.
 - Menu Rulers kini punya switch "Rule" sendiri di atas; pilihan Straight/Symmetry dan warna di bawahnya hanya aktif saat Rule on. Tombol "Edit ruler" diubah jadi "Edit rules".
 - Ikon dibuat dari `iconapp.png` apa adanya: potongan tengah persegi tanpa cakram/ring tambahan, dipakai untuk launcher dan About.
+
+## 2026-12-11 04:30 UTC
+Branch: `freebuff/ujicoba2`
+- Pastikan switch "Rule" muncul di tab Canvas (di atas menu "Rulers") dan bisa diaktifkan; tombol "Rulers" hanya aktif saat Rule on.
+- Tombol edit di halaman Rulers diubah namanya menjadi "Edit rulers" dan dinonaktifkan (abu-abu) sampai switch Rule diaktifkan.
+- Drawing Guide tidak tampak aktif saat ruler (straight/symmetry) aktif.
