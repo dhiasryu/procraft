@@ -127,3 +127,7 @@ Branch: `freebuff/ujicoba`
 ## 2026-12-11 11:52 UTC
 Branch: `freebuff/ujicoba`
 - Menambah rencana fitur 3D ringan (primitif, anatomi, impor model, integrasi opsional) di `rencana-3d.md`.
+
+## 2026-12-11 12:15 UTC
+Branch: `freebuff/ujicoba`
+- Perbaiki batas pilih gambar referensi: tambahkan `maxItems = 20` pada `PickVisualMediaRequest` agar pemilih tidak dibatasi default 5.
