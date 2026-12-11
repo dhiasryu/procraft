@@ -95,3 +95,7 @@ Branch: `freebuff/ujicoba2`
 - Pastikan switch "Rule" muncul di tab Canvas (di atas menu "Rulers") dan bisa diaktifkan; tombol "Rulers" hanya aktif saat Rule on.
 - Tombol edit di halaman Rulers diubah namanya menjadi "Edit rulers" dan dinonaktifkan (abu-abu) sampai switch Rule diaktifkan.
 - Drawing Guide tidak tampak aktif saat ruler (straight/symmetry) aktif.
+
+## 2026-12-11 05:00 UTC
+Branch: `freebuff/ujicoba`
+- Menggabungkan branch `freebuff/ujicoba2` ke `freebuff/ujicoba` (fast-forward) dan menghapus branch `freebuff/ujicoba2`.
