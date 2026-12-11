@@ -6083,7 +6083,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         var canvasWhole by mutableStateOf(false)
             private set
         /** The picture imported into it, held while the window shows: a hidden window holds none. */
-        var image by mutableStateOf<ImageBitmap?>(null)
+        var images by mutableStateOf<List<ImageBitmap>>(emptyList())
             private set
 
         /** The picture imported is being read from the artwork, to show. */
@@ -6165,15 +6165,13 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
 
         /** The picture imported into it read from the artwork [s], while the window shows and has none yet. */
         private fun readPicture(s: CanvasSession) {
-            if (!on || image != null || pictureJob?.isActive == true) return
+            if (!on || images.isNotEmpty() || pictureJob?.isActive == true) return
             readingPicture = true
             pictureJob = viewModelScope.launch {
-                val picture = withContext(Dispatchers.IO) {
-                    runCatching {
-                        s.referencePictureAt(index.toUInt())?.let { png -> windowPicture { o -> BitmapFactory.decodeByteArray(png, 0, png.size, o) } }
-                    }.getOrNull()
+                val list = withContext(Dispatchers.IO) {
+                    runCatching { s.referencePictureAt(index.toUInt())?.let { decodeStoredImages(it) } }.getOrNull()
                 }
-                if (picture != null && session === s && on) image = picture.asImageBitmap()
+                if (list != null && session === s && on) images = list
                 readingPicture = false
             }
         }
@@ -6188,7 +6186,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         fun gone() {
             if (on) return
             stopReading()
-            image = null
+            images = emptyList()
         }
 
         /** No artwork is open: the window belongs to the canvas, so nothing of it stays for the gallery or the next artwork. */
@@ -6200,7 +6198,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             mode = ReferenceMode.CANVAS
             canvas = null
             canvasWhole = false
-            image = null
+            images = emptyList()
             canvasView = io.github.artcraftandroid.procraft.core.ReferenceView(1f, 0f, 0f)
             imageView = io.github.artcraftandroid.procraft.core.ReferenceView(1f, 0f, 0f)
             offset = Offset.Unspecified
@@ -6326,17 +6324,39 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                 if (image == null) {
                     message = "This picture can't be opened."
                 } else if (s != null && session === s) {
+                    if (images.size >= 5) {
+                        message = "A reference window holds at most 5 pictures."
+                        return@launch
+                    }
                     stopReading()
-                    this@ReferenceWindow.image = image.asImageBitmap()
+                    val bitmap = image.asImageBitmap()
+                    val next = images + bitmap
+                    images = next
                     imageView = io.github.artcraftandroid.procraft.core.ReferenceView(1f, 0f, 0f)
                     keep()
-                    // kept with the artwork as a PNG, whatever kind of file it came from
+                    // kept with the artwork as a container of PNGs, whatever kind of file they came from
                     withContext(Dispatchers.IO) {
-                        val png = java.io.ByteArrayOutputStream()
-                        if (image.compress(Bitmap.CompressFormat.PNG, 100, png)) s.setReferencePictureAt(index.toUInt(), png.toByteArray())
+                        s.setReferencePictureAt(index.toUInt(), encodeStoredImages(next))
                     }
                 }
             }
+        }
+
+        /** Remove one imported picture from this window and save the rest. */
+        fun removeImageAt(i: Int) {
+            val s = session
+            if (i !in images.indices) return
+            stopReading()
+            val next = images.toMutableList().apply { removeAt(i) }
+            images = next
+            if (next.isEmpty()) {
+                imageView = io.github.artcraftandroid.procraft.core.ReferenceView(1f, 0f, 0f)
+                s?.clearReferencePictureAt(index.toUInt())
+            } else {
+                imageView = io.github.artcraftandroid.procraft.core.ReferenceView(1f, 0f, 0f)
+                if (s != null) viewModelScope.launch(Dispatchers.IO) { s.setReferencePictureAt(index.toUInt(), encodeStoredImages(next)) }
+            }
+            keep()
         }
 
         /** A tap on the window's picture: its bars slide away, or back. */
@@ -6354,10 +6374,47 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
 
         fun clear() {
             stopReading()
-            image = null
+            images = emptyList()
             imageView = io.github.artcraftandroid.procraft.core.ReferenceView(1f, 0f, 0f)
             session?.clearReferencePictureAt(index.toUInt())
             keep()
+        }
+
+        /** Encode several imported pictures into one stored blob. */
+        private fun encodeStoredImages(images: List<ImageBitmap>): ByteArray {
+            val out = java.io.ByteArrayOutputStream()
+            java.io.DataOutputStream(out).use { dos ->
+                dos.writeInt(images.size)
+                for (img in images) {
+                    val png = java.io.ByteArrayOutputStream()
+                    if (img.asAndroidBitmap().compress(android.graphics.Bitmap.CompressFormat.PNG, 100, png)) {
+                        val bytes = png.toByteArray()
+                        dos.writeInt(bytes.size)
+                        dos.write(bytes)
+                    }
+                }
+            }
+            return out.toByteArray()
+        }
+
+        /** Decode a stored blob into pictures; an old single PNG still reads as one picture. */
+        private fun decodeStoredImages(bytes: ByteArray): List<ImageBitmap> {
+            return try {
+                val input = java.io.DataInputStream(java.io.ByteArrayInputStream(bytes))
+                val count = input.readInt()
+                val list = mutableListOf<ImageBitmap>()
+                repeat(count) {
+                    val len = input.readInt()
+                    val buf = ByteArray(len)
+                    input.readFully(buf)
+                    val bmp = android.graphics.BitmapFactory.decodeByteArray(buf, 0, buf.size)
+                    if (bmp != null) list.add(bmp.asImageBitmap())
+                }
+                list
+            } catch (e: Exception) {
+                val bmp = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                if (bmp != null) listOf(bmp.asImageBitmap()) else emptyList()
+            }
         }
 
         /**

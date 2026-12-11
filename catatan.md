@@ -103,3 +103,8 @@ Branch: `freebuff/ujicoba`
 ## 2026-12-11 05:30 UTC
 Branch: `freebuff/ujicoba`
 - Menghapus trigger `freebuff/ujicoba2` dari workflow karena branch sudah digabung dan dihapus.
+
+## 2026-12-11 09:52 UTC
+Branch: `freebuff/ujicoba`
+- Jendela referensi mode gambar kini bisa memuat hingga 5 gambar sekaligus (container PNG), disusun berkelompok tanpa mengubah rasio.
+- Tambah dialog import untuk menambah/menghapus gambar; zoom out minimal diturunkan ke 0.1x.

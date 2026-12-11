@@ -52,7 +52,7 @@ pub fn reference_view_pinched(
     spread: f32,
 ) -> ReferenceView {
     let spread = if spread.is_finite() && spread > 0.0 { spread } else { 1.0 };
-    let zoom = (view.zoom * spread).clamp(1.0, MOST_ZOOM);
+    let zoom = (view.zoom * spread).clamp(0.1, MOST_ZOOM);
     let (before, after) = (sizes.scale(view.zoom), sizes.scale(zoom));
     if before <= 0.0 {
         return ReferenceView::default();
@@ -99,7 +99,7 @@ pub fn reference_canvas_side(
         picture_width: canvas_width.max(1) as f32,
         picture_height: canvas_height.max(1) as f32,
     };
-    let zoom = if zoom.is_finite() { zoom.clamp(1.0, MOST_ZOOM) } else { 1.0 };
+    let zoom = if zoom.is_finite() { zoom.clamp(0.1, MOST_ZOOM) } else { 1.0 };
     // screen pixels a canvas pixel covers
     let scale = sizes.scale(zoom);
     if !(scale.is_finite() && scale > 0.0) {
@@ -169,8 +169,8 @@ mod tests {
 
     #[test]
     fn it_zooms_no_less_than_fitting_and_no_more_than_the_most() {
-        let out = reference_view_pinched(ReferenceView::default(), SIZES, 200.0, 200.0, 200.0, 200.0, 0.3);
-        assert_eq!(out.zoom, 1.0);
+        let out = reference_view_pinched(ReferenceView::default(), SIZES, 200.0, 200.0, 200.0, 200.0, 0.01);
+        assert_eq!(out.zoom, 0.1);
         let mut view = ReferenceView::default();
         for _ in 0..10 {
             view = reference_view_pinched(view, SIZES, 200.0, 200.0, 200.0, 200.0, 3.0);
