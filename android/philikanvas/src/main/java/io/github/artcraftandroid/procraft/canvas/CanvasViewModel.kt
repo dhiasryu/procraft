@@ -6313,13 +6313,13 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
 
         fun importPicture(uri: android.net.Uri) = importPictures(listOf(uri))
 
-        /** Import up to 5 pictures at once, replacing the ones already in this window. */
+        /** Import up to 20 pictures at once, replacing the ones already in this window. */
         fun importPictures(uris: List<android.net.Uri>) {
             if (uris.isEmpty()) return
             val s = session
             viewModelScope.launch {
                 val bitmaps = withContext(Dispatchers.IO) {
-                    uris.take(5).mapNotNull { uri ->
+                    uris.take(20).mapNotNull { uri ->
                         runCatching {
                             val resolver = getApplication<Application>().contentResolver
                             windowPicture { o -> resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, o) } }?.asImageBitmap()

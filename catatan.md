@@ -119,3 +119,11 @@ Branch: `freebuff/ujicoba`
 - Eyedropper pada jendela referensi multi-gambar kini memilih gambar yang tepat berdasarkan layout gabungan.
 - Import gambar diubah ke pemilih multi (hingga 5 sekaligus), menggantikan dialog import; hapus semua lewat "Clear".
 - Perbaiki penataan gambar referensi agar lebih rapat dan tidak tumpang tindih.
+
+## 2026-12-11 11:48 UTC
+Branch: `freebuff/ujicoba`
+- Batas gambar referensi dinaikkan dari 5 menjadi 20 gambar maksimal (pemilih multi dan import).
+
+## 2026-12-11 11:52 UTC
+Branch: `freebuff/ujicoba`
+- Menambah rencana fitur 3D ringan (primitif, anatomi, impor model, integrasi opsional) di `rencana-3d.md`.
