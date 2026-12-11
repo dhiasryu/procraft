@@ -318,6 +318,7 @@ private fun GuideType.icon() = when (this) {
     GuideType.ISOMETRIC -> PcIcons.GuideIsometric
     GuideType.PERSPECTIVE -> PcIcons.ChromaPerspective
     GuideType.SYMMETRY -> PcIcons.GuideSymmetry
+    GuideType.RULER -> PcIcons.ShapeLine
 }
 
 /**
@@ -347,7 +348,7 @@ private fun GuideToolbar(vm: CanvasViewModel, modifier: Modifier, onChip: () -> 
                     ) {
                         Text("Options", color = GuideLabel, fontSize = 15.sp, maxLines = 1)
                     }
-                    GuideType.PERSPECTIVE -> Unit
+                    GuideType.PERSPECTIVE, GuideType.RULER -> Unit
                 }
                 Spacer(Modifier.weight(1f))
                 Text("Assisted Drawing", color = GuideLabel, fontSize = 15.sp, maxLines = 1)
@@ -372,7 +373,7 @@ private fun GuideToolbar(vm: CanvasViewModel, modifier: Modifier, onChip: () -> 
                     OptionSlider("Grid size", g.sizeSlider, g.sizeLabel, 300.dp, chip = true, onChip = onChip) { vm.setGuideSizeSlider(it) }
                     AssistedSwitch(vm, g.assisted)
                 }
-                GuideType.PERSPECTIVE -> AssistedSwitch(vm, g.assisted)
+                GuideType.PERSPECTIVE, GuideType.RULER -> AssistedSwitch(vm, g.assisted)
                 GuideType.SYMMETRY -> Box(
                     Modifier.size(300.dp, 40.dp).clip(RoundedCornerShape(20.dp)).background(Color(0xFF303030)).tap { vm.symmetryOptionsOpen = !vm.symmetryOptionsOpen },
                     contentAlignment = Alignment.Center,

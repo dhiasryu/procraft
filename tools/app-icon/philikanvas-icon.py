@@ -3,10 +3,11 @@
     python3 tools/app-icon/philikanvas-icon.py
 
 icon.png is a portrait drawing: the character on a white field, with a dark KANVAS bar under it.
-The icon uses only the character's head: a square crop that leaves the bar out. It writes:
+The icon shows the whole drawing, the bar and its name too, fitted in a square on the white field,
+so that the launcher's round mask holds all of it. It writes:
 
-- android/philikanvas/src/main/res/drawable-<density>/ic_launcher_foreground.png: the crop in the
-  middle 76 of the adaptive icon's 108 dp (the mask trims the rest).
+- android/philikanvas/src/main/res/drawable-<density>/ic_launcher_foreground.png: the picture in
+  the middle 70 of the adaptive icon's 108 dp, inside the round mask's reach.
 - android/philikanvas/src/main/res/drawable-nodpi/procraft_mark.png: the same picture at 1350 px
   for the About screen, which draws it at the adaptive icon's full 108 dp.
 
@@ -22,20 +23,22 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SRC = os.path.join(ROOT, 'icon.png')
 RES = os.path.join(ROOT, 'android', 'philikanvas', 'src', 'main', 'res')
 
-# the square drawn from icon.png: the head and the ribbon, the bar under them left out
-CROP = (430, 40, 430 + 1560, 40 + 1560)
 # the artist's signature, on the white field beside the head: left out (it sits at 186,1371-494,1436)
 SIGNATURE = (160, 1350, 520, 1460)
-# the picture's side in the adaptive icon's 108 dp layer
-PICTURE_DP = 76
+# the picture's side in the adaptive icon's 108 dp layer, within the round mask's reach
+PICTURE_DP = 70
 LAYER_DP = 108
 
 
 def picture() -> Image.Image:
-    """The head, square, with its own white field and without the signature."""
+    """The whole drawing, fitted in a square on its white field, without the signature."""
     out = Image.open(SRC).convert('RGBA')
     ImageDraw.Draw(out).rectangle(SIGNATURE, fill=(255, 255, 255, 255))
-    return out.crop(CROP)
+    width, height = out.size
+    side = max(width, height)
+    square = Image.new('RGBA', (side, side), (255, 255, 255, 255))
+    square.paste(out, ((side - width) // 2, (side - height) // 2))
+    return square
 
 
 def layer(pic: Image.Image, size: int) -> Image.Image:

@@ -70,3 +70,11 @@ Branch: `freebuff/ujicoba`
 Branch: `freebuff/ujicoba`
 - Perbaiki warna outline teks: `LayerText::set_look` di engine tidak menyalin `outline_color`, jadi warna outline hilang setiap kali seluruh teks kembali menjadi satu gaya (setelah ganti warna, lebar outline, atau warna huruf) dan outline memakai warna huruf. Sekarang `outline_color` ikut disalin; tes `an_outline_colour_and_the_letters_colour_stay_as_each_other_is_restyled` menjaganya.
 - Perbaiki warna huruf yang berubah sendiri: saat color wheel untuk outline ditutup, warna menggambar yang dikembalikan lewat `setColor` ikut mewarnai huruf yang sedang diedit. Sekarang warna menggambar hanya dikembalikan ke core setelah edit teks selesai (`endText`), jadi huruf tidak berubah.
+
+## 2026-12-11 00:55 UTC
+Branch: `freebuff/ujicoba2`
+- Tambah penggaris lurus di mesin: jenis guide baru `Ruler` (`GuideKind::Ruler`) dengan garis lurus lewat titik tengah sesuai sudutnya. Saat Drawing Assist aktif, tiap goresan ditarik lurus mengikuti arah penggaris (mesin: `assist_direction`/`assist_along`).
+- Penggaris punya warna sendiri (`Guide.ruler`, `RULER_START` = merah tipis), terpisah dari warna penggaris simetri; ditambah `set_guide_colour(kind, hue)` dan `ruler_color`/`symmetry_color`/`ruler_hue`/`symmetry_hue` pada `GuideInfo`.
+- Menu baru di Actions > Canvas > "Rulers": pilihan Off/Straight untuk penggaris, Off/Vertical/Horizontal/Quadrant/Radial untuk penggaris simetri, dua bar warna (penggaris dan simetri), dan tombol "Edit ruler" yang membuka editor guide (geser, putar, ketebalan, opacity, warna).
+- Ikon launcher kini memakai seluruh gambar `icon.png` (wajah dan tulisan KANVAS) di dalam area lingkaran, dengan latar putih.
+- Tes baru `a_ruler_keeps_strokes_to_its_direction_and_draws_one_long_line` lulus (goresan lurus sesuai arah penggaris, satu garis digambar, warna terpisah).

@@ -4646,6 +4646,33 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         guide = session?.setGuideOn(on)
     }
 
+    /** The straight ruler on: strokes keep to its direction, and its line shows over the picture. */
+    fun turnOnRuler() {
+        val s = session ?: return
+        guide = s.setGuideKind(GuideType.RULER)
+        guide = s.setGuideOn(true)
+        setGuideAssisted(true)
+    }
+
+    /** The symmetry ruler on, making [kind]'s copies of each stroke. */
+    fun turnOnSymmetryRuler(kind: SymmetryType) {
+        val s = session ?: return
+        guide = s.setGuideKind(GuideType.SYMMETRY)
+        guide = s.setGuideSymmetry(kind, false)
+        guide = s.setGuideOn(true)
+        setGuideAssisted(true)
+    }
+
+    /** Every ruler off. */
+    fun turnOffRuler() {
+        guide = session?.setGuideOn(false)
+    }
+
+    /** The ruler's colour, or the symmetry ruler's, along the guide colour bar (0..1). */
+    fun setRulerColour(kind: GuideType, hue: Float) {
+        guide = session?.setGuideColour(kind, hue)
+    }
+
     /**
      * Opens the guide editor (turning the guide on), the canvas moving into the middle of the
      * screen; the canvas's touches work the guide (and move the view) until it closes.

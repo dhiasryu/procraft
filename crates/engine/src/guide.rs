@@ -1,6 +1,6 @@
-//! Drawing guides over the canvas: a 2D grid, an isometric grid, perspective, or symmetry, drawn as
-//! lines to follow. With assisted drawing on, strokes keep to them: along the grid's directions,
-//! towards the vanishing points, or mirrored about the symmetry.
+//! Drawing guides over the canvas: a 2D grid, an isometric grid, perspective, symmetry, or a ruler,
+//! drawn as lines to follow. With assisted drawing on, strokes keep to them: along the grid's
+//! directions, towards the vanishing points, along the ruler's edge, or mirrored about the symmetry.
 
 use std::f32::consts::{FRAC_PI_6, PI, TAU};
 
@@ -13,6 +13,8 @@ pub enum GuideKind {
     Isometric,
     Perspective,
     Symmetry,
+    /// A straight edge: strokes keep to its direction.
+    Ruler,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -69,6 +71,12 @@ pub struct GuideLook {
     pub unit: LengthUnit,
 }
 
+impl Default for GuideLook {
+    fn default() -> GuideLook {
+        RULER_START
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct Guide {
     pub on: bool,
@@ -92,6 +100,10 @@ pub struct Guide {
     /// plugin): held only while the app runs, never written to the artwork.
     #[serde(skip)]
     pub radial: Option<u32>,
+    /// The ruler's look (its own, so that its colour is the ruler's, apart from the symmetry's):
+    /// kept here rather than in `looks`, where documents saved before the ruler have no place for it.
+    #[serde(default)]
+    pub ruler: GuideLook,
 }
 
 /// The kinds' looks as a new guide starts.
@@ -101,6 +113,9 @@ pub const STARTS: [GuideLook; 4] = [
     GuideLook { opacity: 1.0, thickness: 0.70, size: 71.0, color: 0.33, unit: LengthUnit::Pixels },
     GuideLook { opacity: 0.41, thickness: 0.60, size: 71.0, color: 0.0, unit: LengthUnit::Pixels },
 ];
+
+/// The ruler's look as a new guide starts: a thin line over the picture, red on the colour bar.
+pub const RULER_START: GuideLook = GuideLook { opacity: 0.55, thickness: 0.28, size: 71.0, color: 0.62, unit: LengthUnit::Pixels };
 
 /// The guide colour bar: dark through blue, green, orange, red and pink to white, as stops.
 const BAR: [[u8; 3]; 21] = [
@@ -231,6 +246,7 @@ impl Guide {
             vanishing: Vec::new(),
             set_up: false,
             radial: None,
+            ruler: RULER_START,
         }
     }
 
@@ -247,7 +263,19 @@ impl Guide {
     }
 
     pub fn look(&self) -> GuideLook {
+        if self.kind == GuideKind::Ruler {
+            return self.ruler;
+        }
         self.looks.get(self.kind as usize).copied().unwrap_or(STARTS[0])
+    }
+
+    /// The look of the kind shown, to change.
+    pub fn look_mut(&mut self) -> &mut GuideLook {
+        if self.kind == GuideKind::Ruler {
+            return &mut self.ruler;
+        }
+        let i = (self.kind as usize).min(self.looks.len() - 1);
+        &mut self.looks[i]
     }
 
     /// The guide as it goes with a `w` × `h` canvas mirrored left to right (`horizontal`) or top
@@ -291,7 +319,7 @@ impl Guide {
             self.angle = (way.x.atan2(-way.y) + PI).rem_euclid(TAU) - PI;
         }
         let scale = to_new.scale_factor();
-        for look in &mut self.looks {
+        for look in self.looks.iter_mut().chain(std::iter::once(&mut self.ruler)) {
             let size = look.size * scale;
             if size.is_finite() && size > 0.0 {
                 look.size = size;
@@ -367,6 +395,11 @@ impl Guide {
                     [] => {}
                 }
                 out
+            }
+            GuideKind::Ruler => {
+                // one straight edge through the centre, long enough to cross the canvas
+                let along = Vec2::new(self.angle.cos(), self.angle.sin());
+                vec![(c - along * reach, c + along * reach)]
             }
             GuideKind::Symmetry => {
                 let axes: Vec<f32> = match self.symmetry {
@@ -482,6 +515,7 @@ impl Guide {
                 }
                 along(&dirs)
             }
+            GuideKind::Ruler => self.angle,
             GuideKind::Symmetry => return None,
         })
     }
@@ -499,6 +533,29 @@ mod tests {
 
     fn on(kind: GuideKind) -> Guide {
         Guide { on: true, kind, assisted: true, ..Guide::new(200, 100) }
+    }
+
+    #[test]
+    fn a_ruler_keeps_strokes_to_its_direction_and_draws_one_long_line() {
+        let g = Guide { angle: 0.5, ..on(GuideKind::Ruler) };
+        let (start, p) = (Vec2::new(20.0, 30.0), Vec2::new(130.0, 40.0));
+        // a stroke is brought onto the line through where it began, at the ruler's angle
+        assert!((g.assist(start, p) - assist_along(start, p, 0.5)).length() < 1e-4);
+        // one line over the canvas, through the centre along that angle
+        let lines = g.lines(200, 100);
+        assert_eq!(lines.len(), 1);
+        let (a, b) = lines[0];
+        let c = g.centre();
+        let cross = |q: Vec2| (q.x - c.x) * 0.5f32.sin() - (q.y - c.y) * 0.5f32.cos();
+        assert!(cross(a).abs() < 1e-2 && cross(b).abs() < 1e-2, "{a:?} {b:?}");
+        // off or not assisted, it keeps nothing
+        assert!(Guide { on: false, ..g.clone() }.assist_direction(start, p).is_none());
+        assert!(Guide { assisted: false, ..g.clone() }.assist_direction(start, p).is_none());
+        // its colour is its own, apart from the symmetry's
+        let mut red = Guide { kind: GuideKind::Ruler, ..Guide::new(200, 100) };
+        red.ruler.color = 0.9;
+        assert_eq!(red.look().color, 0.9);
+        assert_ne!(red.looks[GuideKind::Symmetry as usize].color, 0.9);
     }
 
     #[test]
