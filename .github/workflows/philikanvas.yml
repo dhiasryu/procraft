@@ -10,6 +10,7 @@ on:
       - philia-kanvas
       - 'philia-kanvas/**'
       - freebuff/ujicoba
+      - freebuff/ujicoba2
   pull_request:
     branches:
       - philia-kanvas
