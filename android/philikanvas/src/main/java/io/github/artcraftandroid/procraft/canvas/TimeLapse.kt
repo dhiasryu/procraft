@@ -336,7 +336,7 @@ class TimeLapse(artwork: File) {
             val before = total - todo
             var stopped = false
             val size = if (plan.width > 0u && plan.height > 0u) plan.width.toInt() to plan.height.toInt() else null
-            val made = encode(File(plan.path), plan.frames.map { it.toInt() }, size, plan.hevc) { done ->
+            val made = encode(File(plan.path), plan.frames.map { it.toInt() }, size, plan.hevc, lean = true) { done ->
                 going((before + done * todo) / total).also { stopped = !it }
             }
             if (stopped) {
@@ -388,6 +388,7 @@ class TimeLapse(artwork: File) {
         hevc: Boolean = settings.hevc,
         orH264: Boolean = false,
         intro: Boolean = false,
+        lean: Boolean = false,
         going: (Float) -> Boolean = { true },
     ): Pair<Int, Int>? {
         unread = 0
@@ -429,7 +430,10 @@ class TimeLapse(artwork: File) {
         }
         var missed = 0
         try {
-            val made = VideoWriter.make(out, w, h, FPS.toFloat(), frames, mime, video.bitsPerPixel, check = true) { n, pixels ->
+            // a video kept in the artwork takes half the bits a pixel (never under one; Lossless
+            // stays as it is): a time-lapse barely moves from frame to frame, so it reads as well
+            val bits = if (lean && video.bitsPerPixel < LOSSLESS_BITS) (video.bitsPerPixel / 2).coerceAtLeast(1) else video.bitsPerPixel
+            val made = VideoWriter.make(out, w, h, FPS.toFloat(), frames, mime, bits, check = true) { n, pixels ->
                 if (!going(n / frames.toFloat())) return@make false
                 val mix = mixes.getOrNull(n)
                 if (mix != null) {
@@ -491,7 +495,7 @@ class TimeLapse(artwork: File) {
             val before = (total - todo).coerceAtLeast(0)
             var stopped = false
             val size = if (plan.width > 0u && plan.height > 0u) plan.width.toInt() to plan.height.toInt() else null
-            val video = encode(File(plan.path), plan.frames.map { it.toInt() }, size, plan.hevc) { done ->
+            val video = encode(File(plan.path), plan.frames.map { it.toInt() }, size, plan.hevc, lean = true) { done ->
                 progress(((before + done * todo) / total).coerceIn(0f, 1f))
                 going().also { if (!it) stopped = true }
             }
@@ -663,6 +667,9 @@ class TimeLapse(artwork: File) {
 
         /** A video's sides are made whole blocks of this, as every codec lays them out (none padded or cropped). */
         private const val ALIGN = 16
+
+        /** The bits a pixel of the Lossless setting, which a video kept in the artwork doesn't halve. */
+        private const val LOSSLESS_BITS = 16
 
         /** Points across a frame the system's reader gives, looked at for the green of one left unfilled. */
         private const val GREEN_GRID = 48
