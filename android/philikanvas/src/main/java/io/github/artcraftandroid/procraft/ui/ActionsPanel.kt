@@ -310,6 +310,8 @@ fun ActionsPanel(vm: CanvasViewModel, arrowX: Dp, modifier: Modifier = Modifier)
                     }.takeIf { vm.timeLapseRecorded },
                 ),
                 Toggle("Time-lapse Recording", vm.timeLapseRecording) { vm.changeTimeLapseRecording(it) },
+                Toggle("Stroke log (test)", vm.strokeLogOn) { vm.changeStrokeLog(it) },
+                Act("Stroke log size", value = vm.strokeLogSizeText()),
             ),
             listOf(Act("Export time-lapse video", onClick = { exportingVideo = true }.takeIf { vm.timeLapseRecorded })),
         )

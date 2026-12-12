@@ -4560,6 +4560,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             timeLapseRecording = it.recording
             timeLapseRecorded = it.count > 0
         }
+        // the stroke log (a test): kept again when it was on for this artwork
+        strokeLogOn = File(dir, "timelapse/strokes-on").exists()
+        s.setStrokeLog(if (strokeLogOn) File(dir, "timelapse/strokes.log").path else null)
         if (!brushesLoaded) loadBrushes(s)
         s.useColourHistory(colourHistory)
         session = s
@@ -5740,6 +5743,36 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     private var timeLapse: TimeLapse? = null
     var timeLapseRecording by mutableStateOf(true)
         private set
+
+    /** The stroke log (a test): each stroke kept as a log beside the time-lapse, to see how small it is. */
+    var strokeLogOn by mutableStateOf(false)
+        private set
+
+    fun changeStrokeLog(on: Boolean) {
+        val dir = artworkDir ?: return
+        val s = session ?: return
+        val folder = File(dir, "timelapse").also { it.mkdirs() }
+        val flag = File(folder, "strokes-on")
+        if (on) {
+            runCatching { flag.createNewFile() }
+            s.setStrokeLog(File(folder, "strokes.log").path)
+        } else {
+            flag.delete()
+            s.setStrokeLog(null)
+        }
+        strokeLogOn = on
+    }
+
+    /** The stroke log's size as the menu shows it. */
+    fun strokeLogSizeText(): String {
+        val dir = artworkDir ?: return "-"
+        val bytes = File(dir, "timelapse/strokes.log").length()
+        return when {
+            bytes < 1024L -> "$bytes B"
+            bytes < 1024L * 1024L -> String.format(java.util.Locale.US, "%.1f KB", bytes / 1024.0)
+            else -> String.format(java.util.Locale.US, "%.2f MB", bytes / 1048576.0)
+        }
+    }
 
     /** The replay shows over everything. */
     var timeLapseReplaying by mutableStateOf(false)
