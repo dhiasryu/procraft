@@ -1571,15 +1571,13 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         // artworks being opened, noted until they show: one the app ended while opening is asked
         // about when next picked, not opened at once into the same end
         io.github.artcraftandroid.procraft.core.setOpenMarksFile(File(app.filesDir, "opening.txt").path)
-        // layers may take half the device's memory, their textures an eighth: past that, those not
-        // worked on are kept compressed off the GPU until needed, and the undo history takes a
-        // quarter of that (set before Custom Canvas asks). An eighth, not a quarter: a phone drawing
-        // held 500 MB and more; this keeps the GPU's share and the history well under 300 MB.
+        // layers may take half the device's memory, their textures a quarter: past that, those not
+        // worked on are kept compressed off the GPU until needed (set before Custom Canvas asks)
         val memory = android.app.ActivityManager.MemoryInfo()
         app.getSystemService(android.app.ActivityManager::class.java)?.getMemoryInfo(memory)
         if (memory.totalMem > 0) {
             io.github.artcraftandroid.procraft.core.setLayerBudget((memory.totalMem / 2).toULong())
-            io.github.artcraftandroid.procraft.core.setResidentBudget((memory.totalMem / 8).toULong())
+            io.github.artcraftandroid.procraft.core.setResidentBudget((memory.totalMem / 4).toULong())
         }
     }
 
@@ -6321,13 +6319,10 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             val s = session
             viewModelScope.launch {
                 val bitmaps = withContext(Dispatchers.IO) {
-                    val chosen = uris.take(20)
-                    // many pictures are each kept smaller, so all together take a fixed 32 MB
-                    val most = pictureLongSideMost(chosen.size)
-                    chosen.mapNotNull { uri ->
+                    uris.take(20).mapNotNull { uri ->
                         runCatching {
                             val resolver = getApplication<Application>().contentResolver
-                            windowPicture({ o -> resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, o) } }, most = most)?.asImageBitmap()
+                            windowPicture { o -> resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, o) } }?.asImageBitmap()
                         }.getOrNull()
                     }
                 }

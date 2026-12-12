@@ -49,17 +49,6 @@ class ReferencePictureTest {
     }
 
     @Test
-    fun manyPicturesImportedAtOnceAreEachKeptSmaller() {
-        // one keeps the window's most; twenty share 8 megapixels, 32 MB together rather than 320
-        assertEquals(2048, pictureLongSideMost(1))
-        assertEquals(1414, pictureLongSideMost(4))
-        assertEquals(632, pictureLongSideMost(20))
-        assertEquals(2048, pictureLongSideMost(0))
-        val side = pictureLongSideMost(20)
-        assertTrue("20 at $side: ${20 * side * side * 4 / (1 shl 20)} MiB", 20L * side * side * 4 <= 34L shl 20)
-    }
-
-    @Test
     fun aSmallPictureOrNoneIsReadWhole() {
         assertEquals(1, pictureSample(300, 200, 300))
         assertEquals(1, pictureSample(2048, 2048, most))

@@ -372,19 +372,18 @@ const PACED_WORK: u64 = WORK_AT_ONCE / 16;
 const PACED_WAIT_MOST: std::time::Duration = std::time::Duration::from_secs(5);
 
 /// Undo steps kept, and the most memory they may hold (their pixels and the selections they put
-/// back): no more than a quarter of the layers' textures' budget, where there is one (a device of
-/// little memory), so the history never leaves the layers worked on too little room to stay on
-/// the GPU; but never less than the least (a budget that small isn't a device's). Kept small on
-/// purpose: a phone drawing held 500 MB and more, most of it the history.
+/// back): no more than half the layers' textures' budget, where there is one (a device of little
+/// memory), so the history never leaves the layers worked on too little room to stay on the GPU;
+/// but never less than the least (a budget that small isn't a device's).
 const MAX_UNDO: usize = 100;
-const MAX_UNDO_BYTES: u64 = 384 << 20;
+const MAX_UNDO_BYTES: u64 = 768 << 20;
 /// The mask of an adjustment painted on is kept, to undo a stroke painting it, where the stroke
 /// reaches as it goes: in a rectangle grown to a grid of this many pixels, so a stroke going on
 /// keeps a strip of it now and then rather than every time it is drawn.
 const MASK_GRID: i32 = 64;
 /// The least time between two lines telling undo steps let go for memory.
 const HISTORY_TRIM_TOLD_EVERY: std::time::Duration = std::time::Duration::from_secs(60);
-const LEAST_UNDO_BYTES: u64 = 96 << 20;
+const LEAST_UNDO_BYTES: u64 = 256 << 20;
 
 /// A device of little memory (3 or 4 GB): its layers' textures given at most this much (a
 /// quarter of its memory). There the composite's caches have no second textures of their own (see
@@ -6931,7 +6930,7 @@ impl Canvas {
         if self.resident_budget == 0 {
             MAX_UNDO_BYTES
         } else {
-            (self.resident_budget / 4).clamp(LEAST_UNDO_BYTES, MAX_UNDO_BYTES)
+            (self.resident_budget / 2).clamp(LEAST_UNDO_BYTES, MAX_UNDO_BYTES)
         }
     }
 
@@ -19561,18 +19560,18 @@ mod tests {
     }
 
     #[test]
-    fn with_little_memory_the_history_keeps_to_a_quarter_of_the_room_for_layers() {
+    fn with_little_memory_the_history_keeps_to_half_the_room_for_layers() {
         use procraft_engine::document::Document;
         let Ok(gpu) = Gpu::headless() else { return };
         let doc = Document::new(64, 64);
         let mut canvas = Canvas::new(&gpu, &doc).unwrap();
         // no budget: the history's own bound
         assert_eq!(canvas.history_most(), MAX_UNDO_BYTES);
-        // a phone of 4 GB (an eighth of it for the layers' textures): a quarter of that
-        canvas.set_resident_budget(512 << 20);
-        assert_eq!(canvas.history_most(), 128 << 20);
-        canvas.set_resident_budget(768 << 20);
-        assert_eq!(canvas.history_most(), 192 << 20);
+        // a tablet of 4 GB (a quarter of it for the layers' textures): half that; of 3 GB likewise
+        canvas.set_resident_budget(1 << 30);
+        assert_eq!(canvas.history_most(), 512 << 20);
+        canvas.set_resident_budget(750 << 20);
+        assert_eq!(canvas.history_most(), 375 << 20);
         // a device of plenty keeps the history's own bound, and none goes below the least
         canvas.set_resident_budget(3 << 30);
         assert_eq!(canvas.history_most(), MAX_UNDO_BYTES);
