@@ -1125,6 +1125,9 @@ pub(crate) struct State {
     /// The open stroke as it began, and the last stroke kept, for QuickShape afterwards.
     began: Option<Box<quickshape::LastStroke>>,
     last_stroke: Option<Box<quickshape::LastStroke>>,
+    /// Where each stroke kept is also logged (an experiment: the strokes as a log, small beside
+    /// the time-lapse's pictures), when it is on.
+    stroke_log: Option<crate::stroke_log::Log>,
     /// The last shape kept, which undo gives back the stroke it was made of; and the shape whose
     /// stroke that gave back, which redo makes a shape again.
     kept_shape: Option<Box<quickshape::KeptShape>>,
@@ -3196,6 +3199,7 @@ impl CanvasSession {
             shape: None,
             began: None,
             last_stroke: None,
+            stroke_log: None,
             kept_shape: None,
             unkept_shape: None,
             force_assist: false,
@@ -4024,6 +4028,16 @@ impl CanvasSession {
     /// fill then shows at once instead of spreading in.
     pub fn set_reduce_motion(&self, reduce: bool) {
         self.shared.lock().reduce_motion = reduce;
+    }
+
+    /// Logs each stroke kept to the file at `path` (it is added to), or stops logging with none.
+    pub fn set_stroke_log(&self, path: Option<String>) {
+        self.shared.lock().stroke_log = path.map(|p| crate::stroke_log::Log::new(std::path::Path::new(&p)));
+    }
+
+    /// The stroke log's size, bytes: 0 when it is off or nothing is in it.
+    pub fn stroke_log_bytes(&self) -> u64 {
+        self.shared.lock().stroke_log.as_ref().map_or(0, |log| log.bytes())
     }
 
     /// How many frames a second the screen shows at most (its fastest refresh): frames are drawn

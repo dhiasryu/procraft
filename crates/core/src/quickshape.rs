@@ -459,6 +459,36 @@ pub(crate) struct LastStroke {
 }
 
 impl LastStroke {
+    /// The stroke as the stroke log keeps it: its input, and in `meta` what its brush was seeded
+    /// with, its size, opacity and colour.
+    fn logged(&self) -> crate::stroke_log::Record {
+        let mut meta = Vec::with_capacity(24);
+        meta.extend_from_slice(&self.seed.to_le_bytes());
+        let [red, green, blue] = self.style.color;
+        for value in [self.diameter, self.style.opacity, red, green, blue] {
+            meta.extend_from_slice(&value.to_le_bytes());
+        }
+        crate::stroke_log::Record {
+            number: u32::try_from(self.stroke).unwrap_or(u32::MAX),
+            layer: u32::try_from(self.layer.0).unwrap_or(u32::MAX),
+            pointer: self.pointer as u8,
+            meta,
+            samples: self
+                .samples
+                .iter()
+                .map(|s| crate::stroke_log::Sample {
+                    x: s.pos.x,
+                    y: s.pos.y,
+                    pressure: s.pressure,
+                    tilt: s.tilt,
+                    azimuth: s.azimuth,
+                    roll: s.roll,
+                    time_ms: s.time_ms,
+                })
+                .collect(),
+        }
+    }
+
     /// The line a shape is fitted to, from the stroke's input `samples`: smoothed as the stroke
     /// smoothed it, but for streamline and the tapers (see [`StrokeBuilder::shape_line`]); the
     /// points `drawn` if that leaves too little.
@@ -979,6 +1009,11 @@ impl State {
         last.pace = self.pace();
         last.stroke = canvas.strokes_ended();
         last.samples = std::mem::take(&mut self.drawn_samples);
+        if let Some(log) = &self.stroke_log
+            && let Err(e) = log.append(&last.logged())
+        {
+            log::warn!("logging a stroke: {e}");
+        }
         self.last_stroke = Some(last);
     }
 
