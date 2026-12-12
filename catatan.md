@@ -131,3 +131,11 @@ Branch: `freebuff/ujicoba`
 ## 2026-12-11 12:15 UTC
 Branch: `freebuff/ujicoba`
 - Perbaiki batas pilih gambar referensi: tambahkan `maxItems = 20` pada `PickVisualMediaRequest` agar pemilih tidak dibatasi default 5.
+
+## 2026-12-11 16:15 UTC
+Branch: `freebuff/ujicoba`
+- Tambah plugin baru `plugins/gap-closing` (fill_mask gap tolerance) + file siap import `gap-closing.procraft-plugin`.
+
+## 2026-12-12 02:42 UTC
+Branch: `freebuff/ujicoba`
+- Optimasi RAM: batas undo history turun (maks 384 MB, min 96 MB, seperempat budget tekstur), budget tekstur GPU jadi 1/8 RAM perangkat, cache pratinjau kuas maks 128 (1/128 RAM), dan 20 gambar referensi kini dibatasi total 8 megapiksel (±32 MB, bukan ±320 MB).
