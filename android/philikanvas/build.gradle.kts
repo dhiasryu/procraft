@@ -55,6 +55,9 @@ val appVersionCode: Int = run {
 // but it can't update a published release; or, with -Pprocraft.unsigned=true, not signed at all.
 val releaseKeystore: String? = providers.environmentVariable("PROCRAFT_KEYSTORE").orNull
 val unsignedRelease: Boolean = providers.gradleProperty("procraft.unsigned").orNull == "true"
+// With -Pprocraft.sidebyside=true the release build installs next to the app already on the phone
+// (its own id, com.iasryu.app.test, its own name and its own data) instead of updating it: for trying a branch.
+val sideBySide: Boolean = providers.gradleProperty("procraft.sidebyside").orNull == "true"
 
 /** rustup's `cargo` (Android Studio may not see rustup's PATH), else `cargo` from PATH; `CARGO` overrides. */
 val cargoExecutable: String = run {
@@ -181,6 +184,7 @@ android {
 
     defaultConfig {
         applicationId = "com.iasryu.app"
+        manifestPlaceholders["appLabel"] = "@string/app_name"
         minSdk = minApi
         targetSdk = 36
         versionCode = appVersionCode
@@ -204,6 +208,10 @@ android {
             applicationIdSuffix = ".debug"
         }
         release {
+            if (sideBySide) {
+                applicationIdSuffix = ".test"
+                manifestPlaceholders["appLabel"] = "Philia Kanvas Test"
+            }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

@@ -15,6 +15,11 @@ on:
       - philia-kanvas
       - freebuff/ujicoba
   workflow_dispatch:
+    inputs:
+      side_by_side:
+        description: 'Install next to the app already on the phone (own id, name and data) instead of updating it'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -114,10 +119,10 @@ jobs:
           PROCRAFT_KEY_PASSWORD: ${{ secrets.PHILIA_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon :philikanvas:assembleRelease -Pprocraft.abis=arm64-v8a
+          ./gradlew --no-daemon :philikanvas:assembleRelease -Pprocraft.abis=arm64-v8a -Pprocraft.sidebyside=${{ inputs.side_by_side || false }}
 
       - uses: actions/upload-artifact@v4
         with:
-          name: philia-kanvas-arm64-v8a
+          name: philia-kanvas-arm64-v8a${{ inputs.side_by_side && '-test' || '' }}
           path: android/philikanvas/build/outputs/apk/release/*.apk
           if-no-files-found: error
