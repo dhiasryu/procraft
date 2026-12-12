@@ -6327,7 +6327,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                     chosen.mapNotNull { uri ->
                         runCatching {
                             val resolver = getApplication<Application>().contentResolver
-                            windowPicture(most = most) { o -> resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, o) } }?.asImageBitmap()
+                            windowPicture({ o -> resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, o) } }, most = most)?.asImageBitmap()
                         }.getOrNull()
                     }
                 }
