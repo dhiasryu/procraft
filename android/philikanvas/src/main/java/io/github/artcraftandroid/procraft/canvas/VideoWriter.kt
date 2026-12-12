@@ -144,7 +144,7 @@ object VideoWriter {
             setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 2)
             // bits where the picture changes, not an even share each frame (where the encoder offers it)
             val vbr = MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_VBR
-            if (runCatching { info.getCapabilitiesForType(mime).encoderCapabilities.isBitrateModeSupported(vbr) }.getOrDefault(false)) {
+            if (runCatching { info.getCapabilitiesForType(mime).encoderCapabilities?.isBitrateModeSupported(vbr) == true }.getOrDefault(false)) {
                 setInteger(MediaFormat.KEY_BITRATE_MODE, vbr)
             }
         }
