@@ -143,3 +143,8 @@ Branch: `timelapse-hemat`
 - Video timelapse yang disimpan di artwork (segmen untuk package, dibuat saat artwork ditutup atau dibagikan) kini memakai setengah bit per piksel (`lean = true` di `TimeLapse.encode`, philikanvas): Low 1, Good 2, Studio 4; Lossless tetap 16. Ekspor dengan potongan durasi tidak berubah. Ekspor penuh memakai ulang segmen tersimpan, jadi ikut kualitas itu.
 - Angka bitrate di core Rust tidak diubah (tes memeriksa angka persis); hanya sisi Kotlin.
 - Belum diuji build/tes.
+
+## 2026-12-12 09:20 UTC
+Branch: `timelapse-hemat`
+- Video timelapse tampak pecah (blok kotak) di detik tertentu: keyframe tiap 1 detik makan sebagian besar bitrate (satu keyframe 258 KB, frame biasa 2-60 KB) dan frame di antaranya kekurangan bit. `VideoWriter.writeWith` (philikanvas): jarak keyframe 1 -> 2 detik, dan mode bitrate VBR diminta bila encoder mendukung (dicek lewat `isBitrateModeSupported`).
+- Hanya video baru yang terkena; video lama tetap. Belum diuji build/tes.

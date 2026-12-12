@@ -139,7 +139,14 @@ object VideoWriter {
             // the encoder's guide to its bits a frame, whole (encoders may refuse a rate under one);
             // the frames' times say how long each shows
             setInteger(MediaFormat.KEY_FRAME_RATE, fps.roundToInt().coerceAtLeast(1))
-            setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1)
+            // a whole picture every 2 seconds: a time-lapse barely changes between frames, and a whole
+            // picture each second took most of the bits, leaving the frames between starved (blocky)
+            setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 2)
+            // bits where the picture changes, not an even share each frame (where the encoder offers it)
+            val vbr = MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_VBR
+            if (runCatching { info.getCapabilitiesForType(mime).encoderCapabilities.isBitrateModeSupported(vbr) }.getOrDefault(false)) {
+                setInteger(MediaFormat.KEY_BITRATE_MODE, vbr)
+            }
         }
         // each way it can fail said in the log, with the encoder, the size and the step it got to
         val what = "${info.name}'s ${width}x$height $mime video"
