@@ -193,6 +193,7 @@ mod stock_images;
 mod stock_library;
 mod storage;
 mod stroke_lag;
+mod stroke_log;
 mod stroke_sound;
 mod studio;
 mod surround;
