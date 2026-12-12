@@ -35,7 +35,9 @@ pub(crate) const KEEP_MOST: std::time::Duration = std::time::Duration::from_secs
 /// The most frames taken that wait to be kept (see [`FrameKeeper::keep`]): far more than strokes
 /// one after another leave waiting, each at most a picture of [`FRAME_SIDE`] square on its way back.
 pub(crate) const WAITING_MOST: usize = 16;
-const JPEG_QUALITY: u8 = 85;
+/// A frame's JPEG quality: a time-lapse frame is only a step to a video made at a lower rate, so a
+/// lighter file costs it nothing that shows (85 kept files about a third bigger).
+const JPEG_QUALITY: u8 = 72;
 /// A package's videos are made again as one rather than be more than this (while every frame is
 /// still a picture to make them of).
 const MOST_SEGMENTS: usize = 32;

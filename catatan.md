@@ -131,3 +131,9 @@ Branch: `freebuff/ujicoba`
 ## 2026-12-11 12:15 UTC
 Branch: `freebuff/ujicoba`
 - Perbaiki batas pilih gambar referensi: tambahkan `maxItems = 20` pada `PickVisualMediaRequest` agar pemilih tidak dibatasi default 5.
+
+## 2026-12-12 08:30 UTC
+Branch: `timelapse-hemat` (dari `freebuff/ujicoba`)
+- Timelapse lebih hemat: kualitas JPEG frame timelapse 85 -> 72 (`JPEG_QUALITY` di `crates/core/src/timelapse.rs`), file frame sekitar sepertiga lebih kecil.
+- Kurangi beban saat menggambar: `recordFrame()` di `CanvasViewModel.kt` (philikanvas) kini minta frame paling sering tiap 1,2 detik (`frameGapMs`). Perubahan di dalam jeda direkam saat jeda habis, jadi perubahan terakhir tetap punya frame. Saat keluar artwork, frame terakhir diminta langsung (`recordFrame(now = true)`).
+- Belum diuji build/tes; uji lewat CI atau build di perangkat.

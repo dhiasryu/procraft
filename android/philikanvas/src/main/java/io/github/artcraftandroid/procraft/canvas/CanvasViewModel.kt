@@ -4144,6 +4144,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         val s = session ?: return
         noteTime()
         keepChoices(s)
+        // the last change's frame, not left waiting out the gap between frames
+        recordFrame(now = true)
         val dir = artworkDir ?: return leave(s, null, saved = false, then)
         leaving = true
         closingSaves.incrementAndGet()
@@ -5775,10 +5777,37 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     private var frameJob: Job? = null
     private var frameStale = false
 
-    /** Records the canvas as a time-lapse frame, one at a time while changes come. */
-    private fun recordFrame() {
+    /** The least time between two time-lapse frames asked for while drawing, milliseconds. */
+    private val frameGapMs = 1_200L
+
+    /** When a frame was last asked for, and the one waiting out [frameGapMs] (the last change always gets its frame). */
+    private var frameAskedAt = 0L
+    private var frameLater: Job? = null
+
+    /**
+     * Records the canvas as a time-lapse frame, one at a time while changes come, and no more often
+     * than every [frameGapMs]: a change inside that gap is recorded when it ends, so the last one is
+     * never left out. [now] records at once (leaving the artwork).
+     */
+    private fun recordFrame(now: Boolean = false) {
         val t = timeLapse ?: return
         if (!t.recording) return
+        if (!now) {
+            val wait = frameGapMs - (android.os.SystemClock.elapsedRealtime() - frameAskedAt)
+            if (wait > 0) {
+                if (frameLater?.isActive != true) {
+                    frameLater = viewModelScope.launch {
+                        kotlinx.coroutines.delay(wait)
+                        frameLater = null
+                        recordFrame()
+                    }
+                }
+                return
+            }
+        }
+        frameLater?.cancel()
+        frameLater = null
+        frameAskedAt = android.os.SystemClock.elapsedRealtime()
         if (frameJob?.isActive == true) {
             frameStale = true
             return
