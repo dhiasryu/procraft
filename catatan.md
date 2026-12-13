@@ -183,3 +183,13 @@ Branch: `timelapse-stroke`
 - Perbaikan (12-13, temuan pengujian): goresan yang sepenuhnya di luar kanvas (lebih jauh dari lebar kuasnya)
   tidak lagi dicatat, karena tidak membuat langkah undo dan membuat hitungan meleset. Goresan yang menyentuh
   tepi kanvas tetap dicatat.
+
+## 2026-12-13 — Langkah 4, bagian 1: replay dari log terbukti (tes otomatis di GPU perangkat lunak)
+- `stroke_replay.rs`: membaca log, membuat dokumen dasar, memasang kuas (dari file di log), lalu memutar tiap
+  langkah (goresan & perubahan dokumen) lewat jalur menggambar yang sama. Hasil tes (workflow "Stroke replay
+  test", lavapipe): 6 dari 6 langkah, selisih piksel maksimal 2/255 di setiap langkah.
+- Temuan: file kuas membaca kuas bulat 1,2259x lebih besar (unit ukuran), jadi log menyimpan bentuk bulat dan
+  ukuran min/max di konteks (v2). Posisi dibulatkan 1/64 px tidak berpengaruh. Setelah ganti dokumen, kanvas
+  harus diberi tahu (`settings_dragged`).
+- Belum: video dari replay (frame ke `TimeLapse`), menu Time-lapse, operasi non-goresan, pixel dasar
+  kanvas lama, kurva tekanan, whole-pixel, klip seleksi.
