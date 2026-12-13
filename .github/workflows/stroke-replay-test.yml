@@ -1,0 +1,28 @@
+name: Stroke replay test
+
+# Runs the stroke log's replay test on a software Vulkan GPU, by hand (Actions > Stroke replay test).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_VERSION: "1.99.0"
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+      - uses: Swatinem/rust-cache@v2
+      - name: Software Vulkan
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends mesa-vulkan-drivers libvulkan1
+      - name: Stroke log and replay tests
+        env:
+          WGPU_BACKEND: vulkan
+        run: cargo test -p procraft-core --lib -- stroke_log stroke_replay --nocapture

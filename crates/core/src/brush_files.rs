@@ -197,6 +197,11 @@ fn library_brushes(file: brushlibrary::LibraryFile<Brush>, name: String) -> Read
     ReadBrushes::Library { name, sets, tools: [paint, erase, smudge].map(|t| t.unwrap_or((0, 0))) }
 }
 
+/// The brush in a brush file of ours (`bytes`), as the stroke log keeps one.
+pub(crate) fn brush_of_file(bytes: &[u8]) -> Option<Brush> {
+    Some(brush_from(&brushfile::read(bytes)?))
+}
+
 /// Our brush file's or set file's brushes in `bytes`.
 fn read_ours(bytes: &[u8]) -> Option<ReadBrushes> {
     if let Some((name, files)) = brushfile::read_set(bytes) {

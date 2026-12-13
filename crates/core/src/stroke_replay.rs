@@ -1,0 +1,401 @@
+//! A stroke log played again (see `stroke_log.rs`): its steps laid on a blank canvas the size of
+//! the one it was kept from, as they were laid, through the same ways strokes and layer settings
+//! are made as when the artwork was drawn on. After each step the caller is told, to take a
+//! picture of the canvas for a time-lapse.
+//!
+//! What a stroke needs besides its input is in the log's lines (see `State::log_context`): its
+//! brush (kept whole, once), its sliders, colours, how the view was and the input's settings. Its
+//! input is as it was laid, after the view turned it into the canvas's own pixels and the guides
+//! shaped it: so a replay session's view maps pixels to themselves, and shapes nothing again.
+//! What isn't kept yet (the pressure curve's, whole-pixel reading, the selection a stroke was cut
+//! to, fills and the like) is laid as the session has it, or not at all.
+
+#![allow(dead_code)]
+
+use std::collections::HashMap;
+
+use procraft_engine::brush::Brush;
+use procraft_engine::document::{Document, LayerId};
+use serde_json::Value;
+
+use crate::stroke_log::{Event, Record};
+use crate::{CanvasSession, PenSample, PointerKind, ToolKind};
+
+/// How the view was while a stroke was made: what its brush's size was scaled by, how far it was
+/// turned and zoomed.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) struct ReplayLook {
+    pub(crate) scale: f32,
+    pub(crate) rotation: f32,
+    pub(crate) zoom: f32,
+}
+
+/// What a replay did.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) struct Replayed {
+    /// Steps laid.
+    pub(crate) laid: usize,
+    /// Steps that couldn't be (a stroke whose line lacks what it needs, a change that doesn't fit).
+    pub(crate) left: usize,
+}
+
+/// What a stroke's line says of how it was made.
+#[derive(Clone, Debug, PartialEq)]
+struct Made {
+    seed: u32,
+    tool: ToolKind,
+    brush: u32,
+    sliders: [f32; 2],
+    colour: [f32; 3],
+    secondary: [f32; 3],
+    look: ReplayLook,
+    display_scale: f32,
+    /// Stabilization, motion filtering, motion expression, pressure smoothing, speed distance,
+    /// pressure scale.
+    input: [f32; 6],
+    tip_attached: bool,
+    tilt_known: bool,
+}
+
+/// The numbers of a line's bytes, in order.
+struct Bytes<'a>(&'a [u8]);
+
+impl Bytes<'_> {
+    fn take<const N: usize>(&mut self) -> Option<[u8; N]> {
+        let (head, rest) = self.0.split_first_chunk::<N>()?;
+        self.0 = rest;
+        Some(*head)
+    }
+
+    fn f32(&mut self) -> Option<f32> {
+        Some(f32::from_le_bytes(self.take()?))
+    }
+
+    fn u32(&mut self) -> Option<u32> {
+        Some(u32::from_le_bytes(self.take()?))
+    }
+
+    fn u8(&mut self) -> Option<u8> {
+        Some(u8::from_le_bytes(self.take()?))
+    }
+
+    fn floats<const N: usize>(&mut self) -> Option<[f32; N]> {
+        let mut out = [0.0; N];
+        for slot in &mut out {
+            *slot = self.f32()?;
+        }
+        Some(out)
+    }
+}
+
+/// How the stroke whose line is `meta` was made; none if the line has no more than the stroke's
+/// seed, size and colour (a log from before the rest was kept).
+fn made_of(meta: &[u8]) -> Option<Made> {
+    let mut bytes = Bytes(meta);
+    let seed = bytes.u32()?;
+    // (its size, opacity and colour as laid, which the context has as the sliders and colours)
+    let _laid = bytes.floats::<5>()?;
+    if bytes.u8()? != 1 {
+        return None;
+    }
+    let tool = match bytes.u8()? {
+        0 => ToolKind::Paint,
+        1 => ToolKind::Erase,
+        2 => ToolKind::Smudge,
+        _ => return None,
+    };
+    let brush = bytes.u32()?;
+    let _place = bytes.floats::<2>()?;
+    let sliders = bytes.floats::<2>()?;
+    let colour = bytes.floats::<3>()?;
+    let secondary = bytes.floats::<3>()?;
+    let [scale, rotation, zoom, display_scale] = bytes.floats::<4>()?;
+    let input = bytes.floats::<6>()?;
+    let _lock_and_turns = bytes.take::<2>()?;
+    let tip_attached = bytes.u8()? != 0;
+    let tilt_known = bytes.u8()? != 0;
+    Some(Made {
+        seed,
+        tool,
+        brush,
+        sliders,
+        colour,
+        secondary,
+        look: ReplayLook { scale, rotation, zoom },
+        display_scale,
+        input,
+        tip_attached,
+        tilt_known,
+    })
+}
+
+/// What the stroke seeded by `seed` was the count of: a stroke's seed is its count times a constant
+/// that is odd, so the count can be had back.
+fn count_of(seed: u32) -> u32 {
+    const GOLDEN: u32 = 0x9e37_79b9;
+    let mut inverse = GOLDEN;
+    for _ in 0..5 {
+        inverse = inverse.wrapping_mul(2u32.wrapping_sub(GOLDEN.wrapping_mul(inverse)));
+    }
+    seed.wrapping_mul(inverse)
+}
+
+fn pointer_of(code: u8) -> Option<PointerKind> {
+    Some(match code {
+        0 => PointerKind::Finger,
+        1 => PointerKind::Stylus,
+        2 => PointerKind::StylusEraser,
+        3 => PointerKind::Mouse,
+        _ => return None,
+    })
+}
+
+/// The size of the canvas the log was kept from, if it has the document.
+pub(crate) fn canvas_size(events: &[Event]) -> Option<(u32, u32)> {
+    events.iter().find_map(|event| match event {
+        Event::Doc(json) => {
+            let doc: Document = serde_json::from_slice(json).ok()?;
+            Some((doc.width(), doc.height()))
+        }
+        _ => None,
+    })
+}
+
+impl CanvasSession {
+    /// Lays the steps of the log `events` on this session, which is to be blank, as big as the log's
+    /// canvas (see [`canvas_size`]), with a view showing its pixels as they are; `after` is told
+    /// which step (counting from 0) was laid, after each.
+    pub(crate) fn replay_log(&self, events: &[Event], mut after: impl FnMut(&CanvasSession, usize)) -> Replayed {
+        let mut bank: HashMap<u32, Brush> = HashMap::new();
+        for event in events {
+            match event {
+                Event::Brush { id, file } => {
+                    if let Some(brush) = crate::brush_files::brush_of_file(file) {
+                        bank.insert(*id, brush);
+                    }
+                }
+                Event::BrushSame { id, of } => {
+                    if let Some(brush) = bank.get(of).cloned() {
+                        bank.insert(*id, brush);
+                    }
+                }
+                _ => {}
+            }
+        }
+        let mut doc: Option<Value> = events.iter().find_map(|event| match event {
+            Event::Doc(json) => serde_json::from_slice(json).ok(),
+            _ => None,
+        });
+        if let Some(base) = &doc {
+            self.replay_document(base);
+        }
+        self.replay_slot();
+        let mut made = Replayed::default();
+        let mut shown: Option<u32> = None;
+        for (n, step) in crate::stroke_log::steps(events).into_iter().enumerate() {
+            let laid = match step {
+                Event::Change { patch, .. } => {
+                    let changed = serde_json::from_slice::<Value>(patch)
+                        .ok()
+                        .and_then(|patch| crate::stroke_log_doc::apply(doc.as_ref()?, &patch));
+                    match changed {
+                        Some(next) => {
+                            let laid = self.replay_document(&next);
+                            doc = Some(next);
+                            laid
+                        }
+                        None => false,
+                    }
+                }
+                Event::Stroke(record) => self.replay_stroke(record, &bank, &mut shown),
+                _ => continue,
+            };
+            if laid {
+                made.laid += 1;
+                after(self, n);
+            } else {
+                made.left += 1;
+            }
+        }
+        self.shared.lock().replay = None;
+        made
+    }
+
+    /// The document `value` made the session's.
+    fn replay_document(&self, value: &Value) -> bool {
+        let Ok(doc) = serde_json::from_value::<Document>(value.clone()) else { return false };
+        let mut st = self.shared.lock();
+        st.doc = doc.repaired();
+        st.revision += 1;
+        true
+    }
+
+    /// A set of its own at the top of the library with a place for the brush of the stroke being
+    /// laid, chosen for each tool.
+    fn replay_slot(&self) {
+        let mut st = self.shared.lock();
+        let set = crate::brush_library::LibrarySet {
+            name: "Replay".to_owned(),
+            brushes: vec![st.fallback.clone()],
+            origins: vec![None],
+            icon: crate::brush_library::IMPORTED_ICON,
+            plugin: None,
+        };
+        st.library.insert(0, set);
+        st.move_brush_refs(|(set, index)| Some((set + 1, index)));
+        st.paint_brush = (0, 0);
+        st.erase_brush = (0, 0);
+        st.smudge_brush = (0, 0);
+    }
+
+    /// Lays one stroke; whether it could be.
+    fn replay_stroke(&self, record: &Record, bank: &HashMap<u32, Brush>, shown: &mut Option<u32>) -> bool {
+        let (Some(made), Some(pointer)) = (made_of(&record.meta), pointer_of(record.pointer)) else { return false };
+        let Some(brush) = bank.get(&made.brush) else { return false };
+        let samples: Vec<PenSample> = record
+            .samples
+            .iter()
+            .map(|s| PenSample {
+                x: s.x,
+                y: s.y,
+                pressure: s.pressure,
+                tilt: s.tilt,
+                orientation: s.azimuth,
+                time_ms: s.time_ms,
+                roll: s.roll,
+            })
+            .collect();
+        let Some((first, rest)) = samples.split_first() else { return false };
+        let new_brush = *shown != Some(made.brush);
+        {
+            let mut st = self.shared.lock();
+            if new_brush && let Some(slot) = st.library.get_mut(0).and_then(|set| set.brushes.get_mut(0)) {
+                *slot = brush.clone();
+                // (what the stroke's sliders were kept against is this place's)
+                st.sliders.clear();
+            }
+            if !st.doc.set_current(LayerId(u64::from(record.layer))) {
+                return false;
+            }
+            st.color = made.colour;
+            st.secondary = made.secondary;
+            st.display_scale = made.display_scale;
+            st.input.stabilization = made.input[0];
+            st.input.motion_filtering = made.input[1];
+            st.input.motion_expression = made.input[2];
+            st.input.pressure_smoothing = made.input[3];
+            st.input.speed_distance = made.input[4];
+            st.input.pressure_scale = made.input[5];
+            st.input.tip_attached = made.tip_attached;
+            st.input.tilt_known = made.tilt_known;
+            // (the count its seed comes from, which the stroke takes one more than)
+            st.strokes = count_of(made.seed).wrapping_sub(1);
+            st.replay = Some(made.look);
+        }
+        self.set_tool(made.tool);
+        if new_brush {
+            self.select_brush(0, 0);
+            *shown = Some(made.brush);
+        }
+        self.set_brush_size(made.sliders[0]);
+        self.set_brush_opacity(made.sliders[1]);
+        self.stroke_begin(pointer, vec![*first]);
+        if !rest.is_empty() {
+            self.stroke_add(rest.to_vec());
+        }
+        self.stroke_end(Vec::new());
+        true
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::stroke_log::Log;
+    use crate::tests::{sample, session};
+
+    #[test]
+    fn a_seed_gives_back_the_count_it_came_from() {
+        for count in [1u32, 2, 3, 171, 2878, 70_000, u32::MAX, 0x1234_5678] {
+            assert_eq!(count_of(count.wrapping_mul(0x9e37_79b9)), count);
+        }
+    }
+
+    #[test]
+    fn a_line_without_a_context_isnt_one_to_lay() {
+        assert_eq!(made_of(&[0; 24]), None);
+        assert_eq!(made_of(&[]), None);
+    }
+
+    /// How much two pictures (RGBA, the same size) differ: how many pixels by more than `by` in a
+    /// channel, and the most any channel does.
+    fn differ(a: &[u8], b: &[u8], by: u8) -> (usize, u8) {
+        let mut count = 0;
+        let mut most = 0;
+        for (x, y) in a.chunks(4).zip(b.chunks(4)) {
+            let d = x.iter().zip(y).map(|(p, q)| p.abs_diff(*q)).max().unwrap_or(0);
+            most = most.max(d);
+            if d > by {
+                count += 1;
+            }
+        }
+        (count, most)
+    }
+
+    /// A stroke through `points` by a stylus, a sample each 8 ms apart.
+    fn draw(s: &CanvasSession, points: &[(f32, f32)]) {
+        let at = |i: usize, p: &(f32, f32)| sample(p.0, p.1, i as f64 * 8.0);
+        let Some(first) = points.first() else { return };
+        s.stroke_begin(PointerKind::Stylus, vec![at(0, first)]);
+        for (i, p) in points.iter().enumerate().skip(1) {
+            s.stroke_add(vec![at(i, p)]);
+        }
+        s.stroke_end(Vec::new());
+    }
+
+    fn curve(x0: f32, y0: f32, turns: f32) -> Vec<(f32, f32)> {
+        (0..60)
+            .map(|i| {
+                let t = i as f32 / 59.0;
+                (x0 + 60.0 * t, y0 + 25.0 * (t * turns * std::f32::consts::TAU).sin())
+            })
+            .collect()
+    }
+
+    /// What a drawing and its replay come to. Skipped without a GPU.
+    #[test]
+    fn a_log_plays_again_to_the_picture_it_was_drawn_as() {
+        let Some(drawn) = session(256, 256) else { return };
+        let dir = std::env::temp_dir().join(format!("stroke-replay-test-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("strokes.log");
+        drawn.set_stroke_log(Some(path.to_string_lossy().into_owned()));
+        drawn.set_color(0.9, 0.2, 0.1);
+        draw(&drawn, &curve(20.0, 60.0, 1.0));
+        draw(&drawn, &curve(30.0, 90.0, 2.0));
+        let top = drawn.add_layer();
+        drawn.set_color(0.1, 0.3, 0.9);
+        draw(&drawn, &curve(40.0, 130.0, 1.5));
+        drawn.set_layer_opacity(top, 0.5, true);
+        draw(&drawn, &curve(50.0, 170.0, 3.0));
+        let shown = drawn.canvas_thumbnail(256).expect("the drawing's picture");
+        let events = Log::new(&path).read();
+        assert_eq!(canvas_size(&events), Some((256, 256)));
+
+        let Some(again) = session(256, 256) else { return };
+        let made = again.replay_log(&events, |_, _| {});
+        let replayed = again.canvas_thumbnail(256).expect("the replay's picture");
+        let (count, most) = differ(&shown.rgba, &replayed.rgba, 8);
+        eprintln!("replayed {made:?}: {count} pixels differ by more than 8, the most by {most}");
+        // (the drawing isn't blank: many pixels are not the background's)
+        let background = shown.rgba.get(..4).unwrap_or_default().to_vec();
+        let painted = shown.rgba.chunks(4).filter(|p| *p != background.as_slice()).count();
+        eprintln!("{painted} pixels of the drawing are not the background's");
+        assert!(painted > 500, "the drawing is blank");
+        assert_eq!(made, Replayed { laid: 6, left: 0 });
+        // (a stroke's positions are kept to a sixty-fourth of a pixel)
+        assert!(count * 200 < shown.rgba.len() / 4, "{count} pixels differ");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}

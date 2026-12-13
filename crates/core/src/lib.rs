@@ -195,6 +195,7 @@ mod storage;
 mod stroke_lag;
 mod stroke_log;
 mod stroke_log_doc;
+mod stroke_replay;
 mod stroke_sound;
 mod studio;
 mod surround;
@@ -1140,6 +1141,8 @@ pub(crate) struct State {
     log_brushes_due: Vec<(u32, usize, usize)>,
     /// The names of the document changes the log has, which undo and redo of them are marked by.
     log_steps: std::collections::HashSet<String>,
+    /// While a stroke log is replayed: how the view was (see `stroke_replay.rs`).
+    replay: Option<stroke_replay::ReplayLook>,
     /// The last shape kept, which undo gives back the stroke it was made of; and the shape whose
     /// stroke that gave back, which redo makes a shape again.
     kept_shape: Option<Box<quickshape::KeptShape>>,
@@ -1463,12 +1466,25 @@ impl State {
     /// Never on the brush studio's pad, which is the canvas's own size. (The brush engine holds
     /// the size it scales to what the brush's spacing allows: see `StrokeBuilder::scaled`.)
     fn brush_scale(&self) -> f32 {
+        if let Some(look) = &self.replay {
+            return look.scale;
+        }
         if !self.brush_on_screen || self.pad_strokes.is_some() {
             return 1.0;
         }
         let Some(zoom) = self.view.map(|v| v.zoom()) else { return 1.0 };
         let per_point = self.display_scale / zoom;
         if per_point.is_finite() && per_point > 0.0 { per_point.clamp(1e-3, 1e3) } else { 1.0 }
+    }
+
+    /// How far the view is turned, as strokes are made at it (as it was, while a log is replayed).
+    fn stroke_view_rotation(&self) -> f32 {
+        self.replay.as_ref().map_or_else(|| self.view.map_or(0.0, |v| v.rotation()), |look| look.rotation)
+    }
+
+    /// How far the view is zoomed, as strokes are made at it (as it was, while a log is replayed).
+    fn stroke_view_zoom(&self) -> f32 {
+        self.replay.as_ref().map_or_else(|| self.view.map_or(1.0, |v| v.zoom()), |look| look.zoom)
     }
 
     fn brush(&self, tool: ToolKind) -> &Brush {
@@ -3279,6 +3295,7 @@ impl CanvasSession {
             log_brush_next: 0,
             log_brush_files: Vec::new(),
             log_steps: std::collections::HashSet::new(),
+            replay: None,
             log_brushes_due: Vec::new(),
             kept_shape: None,
             unkept_shape: None,
@@ -3655,9 +3672,9 @@ impl CanvasSession {
             let builder = StrokeBuilder::with_seed(brush, diameter, pointer.into(), seed)
                 .scaled(st.brush_scale())
                 .with_input(input)
-                .on_view_turned(st.view.map_or(0.0, |v| v.rotation()))
+                .on_view_turned(st.stroke_view_rotation())
                 .on_canvas_made_turned(st.doc.made_turns)
-                .seen_at(st.view.map_or(1.0, |v| v.zoom()) / st.display_scale);
+                .seen_at(st.stroke_view_zoom() / st.display_scale);
             let mut builder = st.pressing.applied(builder, st.canvas_per_point());
             if let Some(zoom) = whole_pixels {
                 builder = builder.read_in_whole_pixels(zoom);

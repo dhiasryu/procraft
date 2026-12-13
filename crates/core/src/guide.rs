@@ -230,6 +230,10 @@ impl State {
     /// the stroke heads in once it has gone [`ASSIST_SETTLE`] window pixels, kept to its end,
     /// so a wavering hand doesn't switch it (before then, held where it began).
     pub(crate) fn assisted(&mut self, mut samples: Vec<Sample>) -> Vec<Sample> {
+        // (a log's strokes were assisted as they were drawn)
+        if self.replay.is_some() {
+            return samples;
+        }
         if let Some(start) = self.assist_from {
             let forced = self.force_assist.then(|| {
                 let mut g = self.doc.guide.clone();
