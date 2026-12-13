@@ -148,3 +148,7 @@ Branch: `timelapse-hemat`
 Branch: `timelapse-hemat`
 - Video timelapse tampak pecah (blok kotak) di detik tertentu: keyframe tiap 1 detik makan sebagian besar bitrate (satu keyframe 258 KB, frame biasa 2-60 KB) dan frame di antaranya kekurangan bit. `VideoWriter.writeWith` (philikanvas): jarak keyframe 1 -> 2 detik, dan mode bitrate VBR diminta bila encoder mendukung (dicek lewat `isBitrateModeSupported`).
 - Hanya video baru yang terkena; video lama tetap. Belum diuji build/tes.
+
+## 2026-12-13 01:40 UTC
+Branch: `timelapse-stroke`
+- Menambah `rencana-timelapse-stroke.md`: tujuan, yang sudah ada, urutan kerja, perbaikan tertunda, dan hal yang dibahas nanti.
