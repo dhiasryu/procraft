@@ -3936,6 +3936,19 @@ impl Shared {
     }
 }
 
+/// A stroke taken back (`undo`) or brought back is marked in the stroke log, when it is on: `name`
+/// is what the step was called, and only a stroke's is a mark (the other steps aren't logged yet).
+fn log_stroke_step(session: &CanvasSession, undo: bool, name: Option<&str>) {
+    if !matches!(name, Some("Paint stroke" | "Erase stroke" | "Smudge stroke")) {
+        return;
+    }
+    if let Some(log) = &session.shared.lock().stroke_log
+        && let Err(e) = log.mark(undo)
+    {
+        log::warn!("logging an undo or redo: {e}");
+    }
+}
+
 #[uniffi::export]
 impl CanvasSession {
     /// The stroke ends (the pen or finger lifted) after `samples`.
@@ -4502,21 +4515,8 @@ impl CanvasSession {
         let before = self.steps_ahead();
         let name = self.undo_now();
         self.note_step(trail::Act::Undo, before, name.as_deref());
-        self.log_stroke_step(true, name.as_deref());
+        log_stroke_step(self, true, name.as_deref());
         name
-    }
-
-    /// A stroke taken back (`undo`) or brought back is marked in the stroke log, when it is on: `name`
-    /// is what the step was called, and only a stroke's is a mark (the other steps aren't logged yet).
-    fn log_stroke_step(&self, undo: bool, name: Option<&str>) {
-        if !matches!(name, Some("Paint stroke" | "Erase stroke" | "Smudge stroke")) {
-            return;
-        }
-        if let Some(log) = &self.shared.lock().stroke_log
-            && let Err(e) = log.mark(undo)
-        {
-            log::warn!("logging an undo or redo: {e}");
-        }
     }
 
     /// [`CanvasSession::undo`], before the trail notes it.
@@ -4603,7 +4603,7 @@ impl CanvasSession {
         let before = self.steps_ahead();
         let name = self.redo_now();
         self.note_step(trail::Act::Redo, before, name.as_deref());
-        self.log_stroke_step(false, name.as_deref());
+        log_stroke_step(self, false, name.as_deref());
         name
     }
 
