@@ -179,3 +179,6 @@ Branch: `timelapse-stroke`
 - Perubahan yang hanya memilih layer (current/picked) tidak dicatat.
 - Efek piksel (duplikat layer, gabung/merge, hapus) belum bisa diputar ulang dari log: patch hanya mencatat
   struktur dokumen. Itu dibahas di langkah 4 (replay).
+- Perbaikan (12-13, temuan pengujian): goresan yang sepenuhnya di luar kanvas (lebih jauh dari lebar kuasnya)
+  tidak lagi dicatat, karena tidak membuat langkah undo dan membuat hitungan meleset. Goresan yang menyentuh
+  tepi kanvas tetap dicatat.
