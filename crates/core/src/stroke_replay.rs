@@ -410,4 +410,49 @@ mod tests {
         assert!(worst * 200 < shown.len() / 4, "{worst} pixels differ");
         let _ = std::fs::remove_dir_all(&dir);
     }
+
+    /// The first stroke drawn again three ways, each against the first drawing, to find what a replay
+    /// changes: the same again, its positions kept to a sixty-fourth of a pixel, and its brush
+    /// through a brush file.
+    #[test]
+    fn what_a_replay_changes_of_the_first_stroke() {
+        let Some(first) = session(256, 256) else { return };
+        let dir = std::env::temp_dir().join(format!("stroke-replay-diag-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("strokes.log");
+        first.set_stroke_log(Some(path.to_string_lossy().into_owned()));
+        first.set_color(0.9, 0.2, 0.1);
+        let points = curve(20.0, 60.0, 1.0);
+        draw(&first, &points);
+        let want = first.canvas_thumbnail(256).expect("a picture").rgba;
+
+        let Some(again) = session(256, 256) else { return };
+        again.set_color(0.9, 0.2, 0.1);
+        draw(&again, &points);
+        let (count, most) = differ(&want, &again.canvas_thumbnail(256).expect("a picture").rgba, 8);
+        eprintln!("drawn again: {count} pixels differ, the most by {most}");
+
+        let Some(kept) = session(256, 256) else { return };
+        kept.set_color(0.9, 0.2, 0.1);
+        let rounded: Vec<(f32, f32)> =
+            points.iter().map(|(x, y)| ((x * 64.0).round() / 64.0, (y * 64.0).round() / 64.0)).collect();
+        draw(&kept, &rounded);
+        let (count, most) = differ(&want, &kept.canvas_thumbnail(256).expect("a picture").rgba, 8);
+        eprintln!("positions to a sixty-fourth: {count} pixels differ, the most by {most}");
+
+        let events = Log::new(&path).read();
+        let file =
+            events.iter().find_map(|e| if let Event::Brush { file, .. } = e { Some(file.clone()) } else { None });
+        let from_file = crate::brush_files::brush_of_file(&file.expect("a brush file")).expect("a brush");
+        let original = first.shared.lock().brush(ToolKind::Paint).clone();
+        eprintln!("the brush through its file is the same: {}", from_file == original);
+        if from_file != original {
+            let (a, b) = (format!("{original:?}"), format!("{from_file:?}"));
+            let at = a.bytes().zip(b.bytes()).position(|(x, y)| x != y).unwrap_or(0);
+            let around = |t: &str| t.get(at.saturating_sub(120)..(at + 120).min(t.len())).unwrap_or("").to_owned();
+            eprintln!("first difference at {at}:\n original: {}\n from file: {}", around(&a), around(&b));
+        }
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }
