@@ -193,3 +193,10 @@ Branch: `timelapse-stroke`
   harus diberi tahu (`settings_dragged`).
 - Belum: video dari replay (frame ke `TimeLapse`), menu Time-lapse, operasi non-goresan, pixel dasar
   kanvas lama, kurva tekanan, whole-pixel, klip seleksi.
+
+## 2026-12-13 — Langkah 4, bagian 2: video dari log + menu durasi
+- Core: `Replayer` (replay selangkah demi selangkah) dan objek `StrokeReplay` (uniffi): `CanvasSession.open_stroke_replay(path)`
+  membuat kanvas sendiri di GPU yang sama; `advance(upto)`, `picture(max_side)`, `steps()`, `left_out()`.
+- Android: `StrokeVideo.make` (frame ke `VideoWriter`, jumlah langkah per frame mengikuti durasi, 1 dtk terakhir
+  menahan gambar akhir) dan menu Actions → Time-lapse → "Export video from stroke log" dengan pilihan durasi
+  6/10/30/60/120/180/300 detik. Tanpa intro; kualitas/resolusi mengikuti setelan time-lapse yang ada.

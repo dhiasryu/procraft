@@ -5763,6 +5763,65 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         strokeLogOn = on
     }
 
+    /** Whether the stroke log has strokes a video can be made of. */
+    fun strokeLogReady(): Boolean = (session?.strokeLogStrokes()?.toInt() ?: 0) > 0
+
+    /**
+     * A time-lapse video [seconds] long made by replaying the stroke log (see [StrokeVideo]); null
+     * if it wasn't, or was cancelled (a failure is told).
+     */
+    suspend fun exportStrokeVideo(seconds: Int): File? {
+        val s = session ?: return null
+        val dir = artworkDir ?: return null
+        if (timeLapseExporting || exportShown != null || exports.busy) return null
+        timeLapseExporting = true
+        exportCancelled = false
+        exportStage = ""
+        exportShown = ExportShown(0f)
+        try {
+            var done = 0f
+            val ended = exports.run(
+                "stroke video",
+                progress = { done },
+                stage = { exportStage },
+                shown = { exportShown = ExportShown(it) },
+                stop = { exportCancelled = true },
+                discard = { it.delete() },
+            ) {
+                withContext(Dispatchers.IO) {
+                    val folder = File(getApplication<Application>().cacheDir, "exports").apply { mkdirs() }
+                    val base = io.github.artcraftandroid.procraft.core.exportFileName(s.name(), false)
+                    val out = File(folder, "$base.mp4")
+                    out.delete()
+                    val ok = runCatching {
+                        StrokeVideo.make(s, File(dir, "timelapse/strokes.log"), out, seconds, timeLapseSettings()) { now ->
+                            done = (now * 100).toInt() / 100f
+                            exportStage = "replaying the strokes (${(now * 100).toInt()}%)"
+                            !exportCancelled
+                        }
+                    }.onFailure { AppLog.e(TAG, "making the stroke video", it) }.getOrDefault(false)
+                    if (!ok || exportCancelled) out.delete()
+                    out.takeIf { ok && !exportCancelled }
+                }
+            } ?: return null
+            when (ended) {
+                is ExportRunner.Ended.Cancelled, is ExportRunner.Ended.Stuck -> return null
+                else -> {}
+            }
+            val made = (ended as? ExportRunner.Ended.Made)?.value
+            if (made == null || exportCancelled) {
+                if (!exportCancelled) showNotice("The video couldn't be made from the stroke log.", warning = true)
+                return null
+            }
+            exportShown = ExportShown(1f, done = true)
+            kotlinx.coroutines.delay(EXPORT_DONE_MS)
+            return made
+        } finally {
+            exportShown = null
+            timeLapseExporting = false
+        }
+    }
+
     /** The stroke log's size as the menu shows it. */
     fun strokeLogSizeText(): String {
         val dir = artworkDir ?: return "-"

@@ -19,7 +19,7 @@ use procraft_engine::document::{Document, LayerId};
 use serde_json::Value;
 
 use crate::stroke_log::{Event, Record};
-use crate::{CanvasSession, PenSample, PointerKind, ToolKind};
+use crate::{CanvasSession, PenSample, PointerKind, ThumbnailImage, ToolKind};
 
 /// How the view was while a stroke was made: what its brush's size was scaled by, how far it was
 /// turned and zoomed.
@@ -180,11 +180,19 @@ pub(crate) fn canvas_size(events: &[Event]) -> Option<(u32, u32)> {
     })
 }
 
-impl CanvasSession {
-    /// Lays the steps of the log `events` on this session, which is to be blank, as big as the log's
-    /// canvas (see [`canvas_size`]), with a view showing its pixels as they are; `after` is told
-    /// which step (counting from 0) was laid, after each.
-    pub(crate) fn replay_log(&self, events: &[Event], mut after: impl FnMut(&CanvasSession, usize)) -> Replayed {
+/// A log's steps being laid on a session, one at a time.
+pub(crate) struct Replayer {
+    bank: HashMap<u32, Brush>,
+    doc: Option<Value>,
+    steps: Vec<Event>,
+    next: usize,
+    shown: Option<u32>,
+    made: Replayed,
+}
+
+impl Replayer {
+    /// `events`' brushes and document taken in, `session` given the place for brushes.
+    pub(crate) fn new(session: &CanvasSession, events: &[Event]) -> Replayer {
         let mut bank: HashMap<u32, Brush> = HashMap::new();
         for event in events {
             match event {
@@ -201,43 +209,76 @@ impl CanvasSession {
                 _ => {}
             }
         }
-        let mut doc: Option<Value> = events.iter().find_map(|event| match event {
+        let doc: Option<Value> = events.iter().find_map(|event| match event {
             Event::Doc(json) => serde_json::from_slice(json).ok(),
             _ => None,
         });
         if let Some(base) = &doc {
-            self.replay_document(base);
+            session.replay_document(base);
         }
-        self.replay_slot();
-        let mut made = Replayed::default();
-        let mut shown: Option<u32> = None;
-        for (n, step) in crate::stroke_log::steps(events).into_iter().enumerate() {
-            let laid = match step {
-                Event::Change { patch, .. } => {
-                    let changed = serde_json::from_slice::<Value>(patch)
-                        .ok()
-                        .and_then(|patch| crate::stroke_log_doc::apply(doc.as_ref()?, &patch));
-                    match changed {
-                        Some(next) => {
-                            let laid = self.replay_document(&next);
-                            doc = Some(next);
-                            laid
-                        }
-                        None => false,
+        session.replay_slot();
+        let steps = crate::stroke_log::steps(events).into_iter().cloned().collect();
+        Replayer { bank, doc, steps, next: 0, shown: None, made: Replayed::default() }
+    }
+
+    /// How many steps there are to lay.
+    pub(crate) fn total(&self) -> usize {
+        self.steps.len()
+    }
+
+    /// How many have been gone through.
+    pub(crate) fn gone_through(&self) -> usize {
+        self.next
+    }
+
+    /// What has been done so far.
+    pub(crate) fn made(&self) -> Replayed {
+        self.made
+    }
+
+    /// Lays the next step; none when there are no more, else whether it could be.
+    pub(crate) fn lay_next(&mut self, session: &CanvasSession) -> Option<bool> {
+        let step = self.steps.get(self.next)?;
+        self.next += 1;
+        let laid = match step {
+            Event::Change { patch, .. } => {
+                let changed = serde_json::from_slice::<Value>(patch)
+                    .ok()
+                    .and_then(|patch| crate::stroke_log_doc::apply(self.doc.as_ref()?, &patch));
+                match changed {
+                    Some(next) => {
+                        let laid = session.replay_document(&next);
+                        self.doc = Some(next);
+                        laid
                     }
+                    None => false,
                 }
-                Event::Stroke(record) => self.replay_stroke(record, &bank, &mut shown),
-                _ => continue,
-            };
+            }
+            Event::Stroke(record) => session.replay_stroke(record, &self.bank, &mut self.shown),
+            _ => false,
+        };
+        if laid {
+            self.made.laid += 1;
+        } else {
+            self.made.left += 1;
+        }
+        Some(laid)
+    }
+}
+
+impl CanvasSession {
+    /// Lays the steps of the log `events` on this session, which is to be blank, as big as the log's
+    /// canvas (see [`canvas_size`]), with a view showing its pixels as they are; `after` is told
+    /// which step (counting from 0) was laid, after each.
+    pub(crate) fn replay_log(&self, events: &[Event], mut after: impl FnMut(&CanvasSession, usize)) -> Replayed {
+        let mut replayer = Replayer::new(self, events);
+        while let Some(laid) = replayer.lay_next(self) {
             if laid {
-                made.laid += 1;
-                after(self, n);
-            } else {
-                made.left += 1;
+                after(self, replayer.gone_through() - 1);
             }
         }
         self.shared.lock().replay = None;
-        made
+        replayer.made()
     }
 
     /// The document `value` made the session's.
@@ -328,6 +369,90 @@ impl CanvasSession {
         }
         self.stroke_end(Vec::new());
         true
+    }
+}
+
+/// A stroke log being replayed for a video, a canvas of its own (on the artwork's GPU) taking its
+/// steps as they are asked for, and giving a picture of itself between them.
+#[derive(uniffi::Object)]
+pub struct StrokeReplay {
+    session: std::sync::Arc<CanvasSession>,
+    replayer: std::sync::Mutex<Replayer>,
+    size: (u32, u32),
+}
+
+#[uniffi::export]
+impl CanvasSession {
+    /// Opens the stroke log kept at `path` to be replayed on a canvas of its own, which shares this
+    /// one's GPU; none if the log has no document, its canvas can't be made, or there is no GPU.
+    pub fn open_stroke_replay(&self, path: String) -> Option<std::sync::Arc<StrokeReplay>> {
+        let events = crate::stroke_log::Log::new(std::path::Path::new(&path)).read();
+        let size = canvas_size(&events)?;
+        let gpu = self.shared.lock().gpu.clone()?;
+        let session = CanvasSession::new(size.0, size.1);
+        {
+            let mut st = session.shared.lock();
+            st.window_size = size;
+            st.view = Some(procraft_engine::view::View::fit(size, size));
+            st.gpu = Some(gpu);
+            st.ensure_canvas();
+            st.canvas.as_ref()?;
+        }
+        let replayer = std::sync::Mutex::new(Replayer::new(&session, &events));
+        Some(std::sync::Arc::new(StrokeReplay { session, replayer, size }))
+    }
+}
+
+#[uniffi::export]
+impl StrokeReplay {
+    /// How many steps (strokes and changes to the layers) the replay has.
+    pub fn steps(&self) -> u32 {
+        u32::try_from(self.replayer().total()).unwrap_or(u32::MAX)
+    }
+
+    /// The canvas's size.
+    pub fn width(&self) -> u32 {
+        self.size.0
+    }
+
+    pub fn height(&self) -> u32 {
+        self.size.1
+    }
+
+    /// How many steps couldn't be laid (and are left out of the picture).
+    pub fn left_out(&self) -> u32 {
+        u32::try_from(self.replayer().made().left).unwrap_or(u32::MAX)
+    }
+
+    /// Lays steps until `upto` of them have been gone through (as many as there are, at most);
+    /// returns how many have been.
+    pub fn advance(&self, upto: u32) -> u32 {
+        let mut replayer = self.replayer();
+        let upto = usize::try_from(upto).unwrap_or(usize::MAX);
+        while replayer.gone_through() < upto && replayer.lay_next(&self.session).is_some() {}
+        u32::try_from(replayer.gone_through()).unwrap_or(u32::MAX)
+    }
+
+    /// The canvas as it is, no larger than `max_side` a side, without its private layers (premultiplied
+    /// RGBA, rows top to bottom).
+    pub fn picture(&self, max_side: u32) -> Option<ThumbnailImage> {
+        let pending = {
+            let mut guard = self.session.shared.lock();
+            let st = &mut *guard;
+            let (Some(canvas), Some(gpu)) = (st.canvas.as_mut(), st.gpu.as_ref().filter(|g| !g.is_lost())) else {
+                return None;
+            };
+            let private = st.doc.private_layers();
+            canvas.start_composite_thumbnail_without(gpu, &mut st.doc, max_side, &private)
+        };
+        let t = pending.pixels().ok()?;
+        Some(ThumbnailImage { width: t.width, height: t.height, rgba: t.rgba })
+    }
+}
+
+impl StrokeReplay {
+    fn replayer(&self) -> std::sync::MutexGuard<'_, Replayer> {
+        self.replayer.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
     }
 }
 

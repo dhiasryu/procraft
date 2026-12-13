@@ -67,6 +67,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.viewModelScope
 import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
+import io.github.artcraftandroid.procraft.canvas.StrokeVideo
 import io.github.artcraftandroid.procraft.canvas.label
 import io.github.artcraftandroid.procraft.core.GuideType
 import io.github.artcraftandroid.procraft.core.QuickAction
@@ -158,6 +159,15 @@ fun ActionsPanel(vm: CanvasViewModel, arrowX: Dp, modifier: Modifier = Modifier)
         // (cancelled or failed, there is nothing to share; a failure is told)
         vm.viewModelScope.launch {
             vm.exportTimeLapse(seconds)?.let { video -> offerToShare(vm, context, listOf(video), "video/mp4") }
+        }
+    }
+    // the length of a video made by replaying the stroke log, asked
+    var strokeVideoAsking by remember { mutableStateOf(false) }
+    fun shareStrokeVideo(seconds: Int) {
+        strokeVideoAsking = false
+        if (vm.timeLapseExporting) return
+        vm.viewModelScope.launch {
+            vm.exportStrokeVideo(seconds)?.let { video -> offerToShare(vm, context, listOf(video), "video/mp4") }
         }
     }
     var page by remember { mutableStateOf(ActionsPage.TABS) }
@@ -313,7 +323,10 @@ fun ActionsPanel(vm: CanvasViewModel, arrowX: Dp, modifier: Modifier = Modifier)
                 Toggle("Stroke log (test)", vm.strokeLogOn) { vm.changeStrokeLog(it) },
                 Act("Stroke log size", value = vm.strokeLogSizeText()),
             ),
-            listOf(Act("Export time-lapse video", onClick = { exportingVideo = true }.takeIf { vm.timeLapseRecorded })),
+            listOf(
+                Act("Export time-lapse video", onClick = { exportingVideo = true }.takeIf { vm.timeLapseRecorded }),
+                Act("Export video from stroke log", onClick = { strokeVideoAsking = true }.takeIf { vm.strokeLogReady() }),
+            ),
         )
         4 -> listOf(
             listOf(
@@ -457,6 +470,24 @@ fun ActionsPanel(vm: CanvasViewModel, arrowX: Dp, modifier: Modifier = Modifier)
                 }
             }
         }
+    }
+    // how long the video made from the stroke log is to be
+    if (strokeVideoAsking) {
+        AlertDialog(
+            onDismissRequest = { strokeVideoAsking = false },
+            title = { Text("Video duration") },
+            text = {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    StrokeVideo.LENGTHS.forEach { seconds ->
+                        TextButton(onClick = { shareStrokeVideo(seconds) }, modifier = Modifier.fillMaxWidth()) {
+                            Text("$seconds seconds", modifier = Modifier.fillMaxWidth())
+                        }
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = { TextButton(onClick = { strokeVideoAsking = false }) { Text("Cancel") } },
+        )
     }
     // the time-lapse in full or cut to 30 seconds (a tap outside: neither)
     Alert(
