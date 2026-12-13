@@ -246,6 +246,10 @@ impl CanvasSession {
         let mut st = self.shared.lock();
         st.doc = doc.repaired();
         st.revision += 1;
+        // (the canvas told that layers' settings changed, which it builds its picture from)
+        if let Some(canvas) = st.canvas.as_mut() {
+            canvas.settings_dragged(None);
+        }
         true
     }
 
