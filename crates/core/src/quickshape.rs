@@ -456,18 +456,22 @@ pub(crate) struct LastStroke {
     pub(crate) line: StrokeBuilder,
     /// What its randomness was seeded with.
     pub(crate) seed: u32,
+    /// How it was made besides its input, as the stroke log keeps it (see `State::log_context`);
+    /// empty when the log is off.
+    pub(crate) context: Vec<u8>,
 }
 
 impl LastStroke {
     /// The stroke as the stroke log keeps it: its input, and in `meta` what its brush was seeded
     /// with, its size, opacity and colour.
     fn logged(&self) -> crate::stroke_log::Record {
-        let mut meta = Vec::with_capacity(24);
+        let mut meta = Vec::with_capacity(24 + self.context.len());
         meta.extend_from_slice(&self.seed.to_le_bytes());
         let [red, green, blue] = self.style.color;
         for value in [self.diameter, self.style.opacity, red, green, blue] {
             meta.extend_from_slice(&value.to_le_bytes());
         }
+        meta.extend_from_slice(&self.context);
         crate::stroke_log::Record {
             number: u32::try_from(self.stroke).unwrap_or(u32::MAX),
             layer: u32::try_from(self.layer.0).unwrap_or(u32::MAX),

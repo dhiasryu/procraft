@@ -1128,6 +1128,13 @@ pub(crate) struct State {
     /// Where each stroke kept is also logged (an experiment: the strokes as a log, small beside
     /// the time-lapse's pictures), when it is on.
     stroke_log: Option<crate::stroke_log::Log>,
+    /// The brushes the log has been given as brush files (the library's brush as it was, and the
+    /// number the log's strokes name it by), the number the next takes, and those to be written
+    /// once the stroke has begun (their library place): a brush file is written with the state
+    /// unlocked.
+    log_brushes: Vec<(Brush, u32)>,
+    log_brush_next: u32,
+    log_brushes_due: Vec<(u32, usize, usize)>,
     /// The last shape kept, which undo gives back the stroke it was made of; and the shape whose
     /// stroke that gave back, which redo makes a shape again.
     kept_shape: Option<Box<quickshape::KeptShape>>,
@@ -1379,6 +1386,68 @@ impl State {
             ToolKind::Erase => self.erase_brush,
             ToolKind::Smudge => self.smudge_brush,
         }
+    }
+
+    /// What the stroke log keeps of how a stroke of `tool` on `layer` is made besides its input (its
+    /// brush as a number the log's brush files go by, its sliders, colours, the view and the input
+    /// settings), as bytes: a version, then each in order, little-endian. `scale` is the brush
+    /// scale the stroke takes. A brush the log hasn't had is queued to be written to it.
+    fn log_context(&mut self, tool: ToolKind, layer: procraft_engine::document::LayerId, scale: f32) -> Vec<u8> {
+        const VERSION: u8 = 1;
+        const MOST_KEPT: usize = 32;
+        let (set, index) = self.brush_ref(tool);
+        let brush = self.brush(tool).clone();
+        let id = match self.log_brushes.iter().find(|(kept, _)| *kept == brush) {
+            Some((_, id)) => *id,
+            None => {
+                let id = self.log_brush_next;
+                self.log_brush_next = id.saturating_add(1);
+                if self.log_brushes.len() >= MOST_KEPT {
+                    self.log_brushes.remove(0);
+                }
+                self.log_brushes.push((brush, id));
+                self.log_brushes_due.push((id, set, index));
+                id
+            }
+        };
+        let sliders = self.sliders(tool);
+        let alpha_lock = self.doc.layer(layer).is_some_and(|l| l.alpha_lock);
+        let (rotation, zoom) = self.view.map_or((0.0, 1.0), |v| (v.rotation(), v.zoom()));
+        let mut out = vec![VERSION, tool as u8];
+        for number in [id, u32::try_from(set).unwrap_or(u32::MAX), u32::try_from(index).unwrap_or(u32::MAX)] {
+            out.extend_from_slice(&number.to_le_bytes());
+        }
+        let input = &self.input;
+        let floats = [
+            sliders.size,
+            sliders.opacity,
+            self.color[0],
+            self.color[1],
+            self.color[2],
+            self.secondary[0],
+            self.secondary[1],
+            self.secondary[2],
+            scale,
+            rotation,
+            zoom,
+            self.display_scale,
+            input.stabilization,
+            input.motion_filtering,
+            input.motion_expression,
+            input.pressure_smoothing,
+            input.speed_distance,
+            input.pressure_scale,
+        ];
+        for value in floats {
+            out.extend_from_slice(&value.to_le_bytes());
+        }
+        out.extend_from_slice(&[
+            u8::from(alpha_lock),
+            self.doc.made_turns,
+            u8::from(input.tip_attached),
+            u8::from(input.tilt_known),
+        ]);
+        out
     }
 
     /// What brush sizes are multiplied by: 1 relative to the canvas (the default); relative to the
@@ -3200,6 +3269,9 @@ impl CanvasSession {
             began: None,
             last_stroke: None,
             stroke_log: None,
+            log_brushes: Vec::new(),
+            log_brush_next: 0,
+            log_brushes_due: Vec::new(),
             kept_shape: None,
             unkept_shape: None,
             force_assist: false,
@@ -3382,6 +3454,11 @@ impl CanvasSession {
         let n = samples.len();
         self.stroke_begin_held(&mut guard, pointer, samples);
         self.shared.watch_lag(&guard, n, arrived);
+        let brushes_due = !guard.log_brushes_due.is_empty();
+        drop(guard);
+        if brushes_due {
+            log_brushes_due(self);
+        }
     }
 
     /// More input for the stroke (including the samples batched in between). While the session's
@@ -3639,7 +3716,13 @@ impl CanvasSession {
             }
             _ => None,
         };
-        st.began = (matches!(tool.stroke_tool(), StrokeTool::Paint | StrokeTool::Erase) && fill.is_none()).then(|| {
+        let laid_again = matches!(tool.stroke_tool(), StrokeTool::Paint | StrokeTool::Erase) && fill.is_none();
+        let context = if laid_again && st.stroke_log.is_some() {
+            st.log_context(tool, current, st.brush_scale())
+        } else {
+            Vec::new()
+        };
+        st.began = laid_again.then(|| {
             Box::new(quickshape::LastStroke {
                 layer: current,
                 // as it was laid: a brush engine's, its tips
@@ -3655,6 +3738,7 @@ impl CanvasSession {
                 samples: Vec::new(),
                 line: builder.clone(),
                 seed,
+                context,
             })
         });
         // a fill's path goes on with the stroke's
@@ -3936,10 +4020,25 @@ impl Shared {
     }
 }
 
+/// The brushes the stroke log is to be given are written to it, as brush files (with the state
+/// unlocked, which writing one needs).
+fn log_brushes_due(session: &CanvasSession) {
+    let due = std::mem::take(&mut session.shared.lock().log_brushes_due);
+    for (id, set, index) in due {
+        let (Ok(set), Ok(index)) = (u32::try_from(set), u32::try_from(index)) else { continue };
+        let Some(file) = session.brush_file_bytes(set, index) else { continue };
+        if let Some(log) = &session.shared.lock().stroke_log
+            && let Err(e) = log.add_brush(id, &file)
+        {
+            log::warn!("logging a brush: {e}");
+        }
+    }
+}
+
 /// A stroke taken back (`undo`) or brought back is marked in the stroke log, when it is on: `name`
 /// is what the step was called, and only a stroke's is a mark (the other steps aren't logged yet).
 fn log_stroke_step(session: &CanvasSession, undo: bool, name: Option<&str>) {
-    if !matches!(name, Some("Paint stroke" | "Erase stroke" | "Smudge stroke")) {
+    if !matches!(name, Some("Paint stroke" | "Erase stroke")) {
         return;
     }
     if let Some(log) = &session.shared.lock().stroke_log
@@ -4045,7 +4144,12 @@ impl CanvasSession {
 
     /// Logs each stroke kept to the file at `path` (it is added to), or stops logging with none.
     pub fn set_stroke_log(&self, path: Option<String>) {
-        self.shared.lock().stroke_log = path.map(|p| crate::stroke_log::Log::new(std::path::Path::new(&p)));
+        let mut st = self.shared.lock();
+        st.stroke_log = path.map(|p| crate::stroke_log::Log::new(std::path::Path::new(&p)));
+        // brushes already in the file are known by their numbers there, not by what this session has seen
+        st.log_brushes.clear();
+        st.log_brushes_due.clear();
+        st.log_brush_next = st.stroke_log.as_ref().map_or(0, |log| log.next_brush());
     }
 
     /// How many strokes the stroke log says are on the canvas (an undone one isn't counted, a redone

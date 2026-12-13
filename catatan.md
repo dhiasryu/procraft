@@ -152,3 +152,14 @@ Branch: `timelapse-hemat`
 ## 2026-12-13 01:40 UTC
 Branch: `timelapse-stroke`
 - Menambah `rencana-timelapse-stroke.md`: tujuan, yang sudah ada, urutan kerja, perbaikan tertunda, dan hal yang dibahas nanti.
+
+## 2026-12-13 — Catatan keadaan kuas, opsi B (percobaan)
+- Log kini punya event `Brush { id, file }`: file kuas utuh (`brushfile`), ditulis sekali per kuas yang
+  berbeda (dibandingkan dengan kuas pustaka mentah, tanpa slider), lalu dirujuk lewat nomor oleh goresan.
+- `meta` goresan = seed + diameter + opacity + warna (lama), disusul konteks v1: versi, alat, nomor kuas,
+  set, indeks, slider (ukuran, opacity), warna utama & kedua, alpha lock, skala kuas, rotasi & zoom
+  tampilan, display scale, made_turns, setelan input (stabilisasi, filter gerak, ekspresi, haluskan tekanan,
+  jarak kecepatan, skala tekanan, tip_attached, tilt_known).
+- Belum dicatat: kurva tekanan input, simetri/penggaris, klip seleksi.
+- Tanda undo/redo untuk "Smudge stroke" dihentikan (goresan smudge memang belum dicatat).
+- Tujuan percobaan: ukur ukuran log per goresan dengan kuas tertanam. Jika terlalu besar → opsi A.

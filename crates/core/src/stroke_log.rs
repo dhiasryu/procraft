@@ -9,9 +9,10 @@
 //!
 //! A log is events one after another, each `[length: u32 LE][payload][checksum: u32 LE]`, only
 //! ever appended to: a write cut short (the app stopped, the disk full) leaves a last event that
-//! doesn't read, and [`read_all`] gives the events before it. An event is a stroke, or a one-byte
-//! mark that a stroke was undone or redone (a stroke's payload is never one byte long); [`visible`]
-//! says which strokes are on the canvas once the marks are applied.
+//! doesn't read, and [`read_all`] gives the events before it. An event is a stroke; or a one-byte
+//! mark that a stroke was undone or redone (a stroke's payload is never one byte long); or a brush
+//! file the strokes name by number (its length has its top bit set, and its payload begins with
+//! its kind). [`visible`] says which strokes are on the canvas once the marks are applied.
 
 // Not used by the app yet: the recorder and the replay come in later steps.
 #![allow(dead_code)]
@@ -63,7 +64,16 @@ pub(crate) enum Event {
     Stroke(Record),
     Undo,
     Redo,
+    /// A brush as a brush file, which strokes name by its `id` (the first kept is 0).
+    Brush {
+        id: u32,
+        file: Vec<u8>,
+    },
 }
+
+/// A length with this bit set says the payload begins with its kind, and isn't a stroke or a mark.
+const TYPED: u32 = 1 << 31;
+const BRUSH_KIND: u8 = 1;
 
 /// The payloads of the marks.
 const UNDO_MARK: u8 = 1;
@@ -231,6 +241,30 @@ pub(crate) fn frame_event(event: &Event) -> Vec<u8> {
         Event::Stroke(record) => frame(record),
         Event::Undo => framed(&[UNDO_MARK]),
         Event::Redo => framed(&[REDO_MARK]),
+        Event::Brush { id, file } => {
+            let mut payload = Vec::with_capacity(file.len() + 5);
+            payload.push(BRUSH_KIND);
+            payload.extend_from_slice(&id.to_le_bytes());
+            payload.extend_from_slice(file);
+            let mut out = framed(&payload);
+            // the length, with the top bit set
+            if let Some(len) = out.get_mut(..4).and_then(|b| <&mut [u8; 4]>::try_from(b).ok()) {
+                *len = (u32::from_le_bytes(*len) | TYPED).to_le_bytes();
+            }
+            out
+        }
+    }
+}
+
+/// The event a typed payload holds, or none if it isn't one.
+fn decode_typed(payload: &[u8]) -> Option<Event> {
+    let (&kind, rest) = payload.split_first()?;
+    match kind {
+        BRUSH_KIND => {
+            let id = u32::from_le_bytes(<[u8; 4]>::try_from(rest.get(..4)?).ok()?);
+            Some(Event::Brush { id, file: rest.get(4..)?.to_vec() })
+        }
+        _ => None,
     }
 }
 
@@ -261,14 +295,16 @@ fn word(bytes: &[u8], at: usize) -> Option<u32> {
 /// The event that starts at `at` in a log's bytes, and where the next starts; none if it isn't
 /// there whole.
 fn next_event(bytes: &[u8], at: usize) -> Option<(Event, usize)> {
-    let len = usize::try_from(word(bytes, at)?).ok().filter(|&len| len <= MOST_PAYLOAD)?;
+    let raw = word(bytes, at)?;
+    let len = usize::try_from(raw & !TYPED).ok().filter(|&len| len <= MOST_PAYLOAD)?;
     let start = at.checked_add(4)?;
     let after = start.checked_add(len)?;
     let payload = bytes.get(start..after)?;
     if word(bytes, after)? != checksum(payload) {
         return None;
     }
-    Some((decode_event(payload)?, after.checked_add(4)?))
+    let event = if raw & TYPED != 0 { decode_typed(payload)? } else { decode_event(payload)? };
+    Some((event, after.checked_add(4)?))
 }
 
 /// The events a log's bytes hold, up to the first that doesn't read whole (and the bytes they took).
@@ -304,6 +340,7 @@ pub(crate) fn visible(events: &[Event]) -> Vec<&Record> {
                     done.push(record);
                 }
             }
+            Event::Brush { .. } => {}
         }
     }
     done
@@ -327,6 +364,23 @@ impl Log {
     /// Adds that the last stroke on the canvas was undone (`undo`), or the last one undone came back.
     pub(crate) fn mark(&self, undo: bool) -> std::io::Result<()> {
         self.write(&frame_event(&if undo { Event::Undo } else { Event::Redo }))
+    }
+
+    /// Adds brush `id` as a brush file.
+    pub(crate) fn add_brush(&self, id: u32, file: &[u8]) -> std::io::Result<()> {
+        self.write(&frame_event(&Event::Brush { id, file: file.to_vec() }))
+    }
+
+    /// The number the next brush added takes: after the highest the file has.
+    pub(crate) fn next_brush(&self) -> u32 {
+        let highest =
+            self.read().iter().filter_map(|e| if let Event::Brush { id, .. } = e { Some(*id) } else { None }).max();
+        highest.map_or(0, |id| id.saturating_add(1))
+    }
+
+    /// The file the log is in.
+    pub(crate) fn path(&self) -> &Path {
+        &self.path
     }
 
     fn write(&self, bytes: &[u8]) -> std::io::Result<()> {
@@ -547,6 +601,48 @@ mod tests {
         let events = log.read();
         assert_eq!(events.len(), 3);
         assert_eq!(visible(&events).len(), 1);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+    #[test]
+    fn a_brush_file_is_kept_between_strokes_and_read_back() {
+        let file: Vec<u8> = (0..=255u8).cycle().take(5000).collect();
+        let mut bytes = Vec::new();
+        bytes.extend(frame_event(&Event::Brush { id: 0, file: file.clone() }));
+        bytes.extend(frame(&stroke(1, 6)));
+        bytes.extend(frame_event(&Event::Undo));
+        bytes.extend(frame_event(&Event::Brush { id: 1, file: vec![9; 3] }));
+        let (events, used) = read_all(&bytes);
+        assert_eq!(used, bytes.len());
+        assert_eq!(events.len(), 4);
+        assert_eq!(events.first(), Some(&Event::Brush { id: 0, file }));
+        assert_eq!(events.get(3), Some(&Event::Brush { id: 1, file: vec![9; 3] }));
+        // the brushes don't count among the strokes on the canvas
+        assert!(visible(&events).is_empty());
+    }
+
+    #[test]
+    fn a_brush_cut_short_or_damaged_ends_the_log_there() {
+        let mut bytes = frame(&stroke(0, 6));
+        let first = bytes.len();
+        bytes.extend(frame_event(&Event::Brush { id: 0, file: vec![7; 100] }));
+        assert_eq!(read_all(&bytes[..bytes.len() - 3]).0.len(), 1);
+        let mut damaged = bytes.clone();
+        damaged[first + 20] ^= 0xff;
+        assert_eq!(read_all(&damaged).0.len(), 1);
+    }
+
+    #[test]
+    fn a_log_file_numbers_its_next_brush() {
+        let dir = std::env::temp_dir().join(format!("stroke-log-brush-test-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&dir);
+        let path = dir.join("strokes.log");
+        let _ = std::fs::remove_file(&path);
+        let log = Log::new(&path);
+        assert_eq!(log.next_brush(), 0);
+        log.add_brush(0, &[1, 2, 3]).unwrap();
+        log.append(&stroke(0, 3)).unwrap();
+        log.add_brush(1, &[4]).unwrap();
+        assert_eq!(log.next_brush(), 2);
         let _ = std::fs::remove_dir_all(&dir);
     }
 }
