@@ -41,7 +41,7 @@ pub(crate) struct Replayed {
 
 /// What a stroke's line says of how it was made.
 #[derive(Clone, Debug, PartialEq)]
-struct Made {
+pub(crate) struct Made {
     seed: u32,
     tool: ToolKind,
     brush: u32,
@@ -55,6 +55,9 @@ struct Made {
     input: [f32; 6],
     tip_attached: bool,
     tilt_known: bool,
+    /// What the brush was before its file: whether it drew the round tip, its sizes.
+    round: bool,
+    sizes: [f32; 2],
 }
 
 /// The numbers of a line's bytes, in order.
@@ -95,7 +98,7 @@ fn made_of(meta: &[u8]) -> Option<Made> {
     let seed = bytes.u32()?;
     // (its size, opacity and colour as laid, which the context has as the sliders and colours)
     let _laid = bytes.floats::<5>()?;
-    if bytes.u8()? != 1 {
+    if bytes.u8()? != 2 {
         return None;
     }
     let tool = match bytes.u8()? {
@@ -114,6 +117,8 @@ fn made_of(meta: &[u8]) -> Option<Made> {
     let _lock_and_turns = bytes.take::<2>()?;
     let tip_attached = bytes.u8()? != 0;
     let tilt_known = bytes.u8()? != 0;
+    let round = bytes.u8()? != 0;
+    let sizes = bytes.floats::<2>()?;
     Some(Made {
         seed,
         tool,
@@ -126,7 +131,21 @@ fn made_of(meta: &[u8]) -> Option<Made> {
         input,
         tip_attached,
         tilt_known,
+        round,
+        sizes,
     })
+}
+
+/// `brush` read from its file as it was drawn with: a round tip a file gives back as an image of
+/// one, and its sizes in other units, are as they were.
+pub(crate) fn as_laid(mut brush: Brush, made: &Made) -> Brush {
+    if made.round {
+        brush.shape.image = None;
+        brush.shape.source = None;
+    }
+    brush.max_size = made.sizes[0];
+    brush.min_size = made.sizes[1];
+    brush
 }
 
 /// What the stroke seeded by `seed` was the count of: a stroke's seed is its count times a constant
@@ -270,7 +289,7 @@ impl CanvasSession {
         {
             let mut st = self.shared.lock();
             if new_brush && let Some(slot) = st.library.get_mut(0).and_then(|set| set.brushes.get_mut(0)) {
-                *slot = brush.clone();
+                *slot = as_laid(brush.clone(), &made);
                 // (what the stroke's sliders were kept against is this place's)
                 st.sliders.clear();
             }
@@ -446,12 +465,19 @@ mod tests {
             events.iter().find_map(|e| if let Event::Brush { file, .. } = e { Some(file.clone()) } else { None });
         let from_file = crate::brush_files::brush_of_file(&file.expect("a brush file")).expect("a brush");
         let original = first.shared.lock().brush(ToolKind::Paint).clone();
-        eprintln!("the brush through its file is the same: {}", from_file == original);
-        if from_file != original {
-            let (a, b) = (format!("{original:?}"), format!("{from_file:?}"));
-            let at = a.bytes().zip(b.bytes()).position(|(x, y)| x != y).unwrap_or(0);
-            let around = |t: &str| t.get(at.saturating_sub(120)..(at + 120).min(t.len())).unwrap_or("").to_owned();
-            eprintln!("first difference at {at}:\n original: {}\n from file: {}", around(&a), around(&b));
+        let meta = events.iter().find_map(|e| if let Event::Stroke(r) = e { Some(r.meta.clone()) } else { None });
+        let made = made_of(&meta.expect("a stroke")).expect("a context");
+        let laid = as_laid(from_file, &made);
+        eprintln!("the brush through its file is the same: {}", laid == original);
+        if laid != original {
+            let (a, b) = (format!("{original:?}"), format!("{laid:?}"));
+            let (a, b): (Vec<&str>, Vec<&str>) = (a.split(", ").collect(), b.split(", ").collect());
+            eprintln!("{} and {} fields", a.len(), b.len());
+            for (x, y) in a.iter().zip(&b) {
+                if x != y {
+                    eprintln!("  original {x} | from file {y}");
+                }
+            }
         }
         let _ = std::fs::remove_dir_all(&dir);
     }

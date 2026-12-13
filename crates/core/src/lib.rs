@@ -1402,10 +1402,12 @@ impl State {
     /// settings), as bytes: a version, then each in order, little-endian. `scale` is the brush
     /// scale the stroke takes. A brush the log hasn't had is queued to be written to it.
     fn log_context(&mut self, tool: ToolKind, layer: procraft_engine::document::LayerId, scale: f32) -> Vec<u8> {
-        const VERSION: u8 = 1;
+        const VERSION: u8 = 2;
         const MOST_KEPT: usize = 32;
         let (set, index) = self.brush_ref(tool);
         let brush = self.brush(tool).clone();
+        // (what a brush file doesn't give back as it was: the tip of a round brush, and its sizes)
+        let (round, most, least) = (u8::from(brush.round_tip()), brush.max_size, brush.min_size);
         let id = match self.log_brushes.iter().find(|(kept, _)| *kept == brush) {
             Some((_, id)) => *id,
             None => {
@@ -1455,7 +1457,10 @@ impl State {
             self.doc.made_turns,
             u8::from(input.tip_attached),
             u8::from(input.tilt_known),
+            round,
         ]);
+        out.extend_from_slice(&most.to_le_bytes());
+        out.extend_from_slice(&least.to_le_bytes());
         out
     }
 
