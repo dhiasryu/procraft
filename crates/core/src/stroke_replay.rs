@@ -371,31 +371,43 @@ mod tests {
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("strokes.log");
         drawn.set_stroke_log(Some(path.to_string_lossy().into_owned()));
+        let mut stages: Vec<Vec<u8>> = Vec::new();
+        let mut keep = |s: &CanvasSession| stages.push(s.canvas_thumbnail(256).expect("a picture").rgba);
         drawn.set_color(0.9, 0.2, 0.1);
         draw(&drawn, &curve(20.0, 60.0, 1.0));
+        keep(&drawn);
         draw(&drawn, &curve(30.0, 90.0, 2.0));
+        keep(&drawn);
         let top = drawn.add_layer();
+        keep(&drawn);
         drawn.set_color(0.1, 0.3, 0.9);
         draw(&drawn, &curve(40.0, 130.0, 1.5));
+        keep(&drawn);
         drawn.set_layer_opacity(top, 0.5, true);
+        keep(&drawn);
         draw(&drawn, &curve(50.0, 170.0, 3.0));
-        let shown = drawn.canvas_thumbnail(256).expect("the drawing's picture");
+        keep(&drawn);
         let events = Log::new(&path).read();
         assert_eq!(canvas_size(&events), Some((256, 256)));
 
         let Some(again) = session(256, 256) else { return };
-        let made = again.replay_log(&events, |_, _| {});
-        let replayed = again.canvas_thumbnail(256).expect("the replay's picture");
-        let (count, most) = differ(&shown.rgba, &replayed.rgba, 8);
-        eprintln!("replayed {made:?}: {count} pixels differ by more than 8, the most by {most}");
+        let mut worst = 0;
+        let made = again.replay_log(&events, |s, n| {
+            let picture = s.canvas_thumbnail(256).expect("a picture").rgba;
+            let want = stages.get(n).expect("a stage");
+            let (count, most) = differ(want, &picture, 8);
+            eprintln!("step {n}: {count} pixels differ by more than 8, the most by {most}");
+            worst = worst.max(count);
+        });
+        let shown = stages.last().expect("a picture");
         // (the drawing isn't blank: many pixels are not the background's)
-        let background = shown.rgba.get(..4).unwrap_or_default().to_vec();
-        let painted = shown.rgba.chunks(4).filter(|p| *p != background.as_slice()).count();
-        eprintln!("{painted} pixels of the drawing are not the background's");
+        let background = shown.get(..4).unwrap_or_default().to_vec();
+        let painted = shown.chunks(4).filter(|p| *p != background.as_slice()).count();
+        eprintln!("replayed {made:?}; {painted} pixels of the drawing are not the background's");
         assert!(painted > 500, "the drawing is blank");
         assert_eq!(made, Replayed { laid: 6, left: 0 });
         // (a stroke's positions are kept to a sixty-fourth of a pixel)
-        assert!(count * 200 < shown.rgba.len() / 4, "{count} pixels differ");
+        assert!(worst * 200 < shown.len() / 4, "{worst} pixels differ");
         let _ = std::fs::remove_dir_all(&dir);
     }
 }
