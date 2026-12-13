@@ -1,8 +1,14 @@
 name: Stroke replay test
 
-# Runs the stroke log's replay test on a software Vulkan GPU, by hand (Actions > Stroke replay test).
+# Runs the stroke log's replay test on a software Vulkan GPU, when the stroke log's code changes on its
+# branch (and by hand, once the workflow is on the default branch).
 on:
   workflow_dispatch:
+  push:
+    branches: [timelapse-stroke]
+    paths:
+      - ".github/workflows/stroke-replay-test.yml"
+      - "crates/core/src/stroke_*.rs"
 
 permissions:
   contents: read
