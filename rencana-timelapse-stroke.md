@@ -14,6 +14,15 @@ Branch kerja: `timelapse-stroke` (dari `timelapse-hemat`). Tujuan: timelapse dib
 3. Operasi layer dan non-goresan, bertahap: tambah/hapus layer, urutan, opacity, mode blend, visibilitas, fill, transform, QuickShape.
 4. Replay jadi video saat ekspor, dan ubah menu Time-lapse di Actions (Ias mengizinkan mengubah isi menu ini).
 
+## Temuan untuk langkah 2 (keadaan kuas), 2026-12-13
+- API goresan tidak membawa kuas, layer, atau gaya: semuanya dibaca dari keadaan sesi saat goresan dimulai (`stroke_begin_held`, `State::stroke_brush`): `Brush` (tidak punya serde), `Sliders` (ukuran, opacity), warna utama dan kedua, kunci alfa layer, `InputSettings` (stabilisasi, filter gerak, kurva tekanan), simetri dan penuntun (`guide::mirrored`, `st.assisted`), dan kliping seleksi (diterapkan di GPU saat commit).
+- Titik sampel yang dicatat sudah dalam koordinat kanvas dan sudah melewati penuntun (`drawn_samples`); penghalusan dan stabilisasi dijalankan ulang oleh `StrokeBuilder` dari titik itu, dengan seed yang sama.
+- Dua cara mencatat kuas (keputusan Ias, belum diambil):
+  - A (kecil): identitas kuas di perpustakaan (set, indeks, nama) + kunci tampilan + slider + warna. Kecil sekali, tapi replay hanya benar bila kuas itu tidak diubah setelahnya.
+  - B (setia): simpan berkas kuas lengkap (`brushfile::write`) sekali per keadaan kuas yang berbeda (dedup dengan hash). Replay tidak bergantung pada perpustakaan, tapi ukurannya bisa jauh lebih besar bila kuas membawa gambar grain atau bentuk.
+  - Saran: mulai dari B sebagai percobaan terukur di menu uji, ambil A bila ukurannya terlalu besar.
+- Belum tercatat (masuk keadaan kuas): simetri, penuntun/penggaris, kliping seleksi, kunci alfa.
+
 ## Perbaikan kecil yang tertunda
 - Layer plugin: jangan catat penanda undo/redo kalau layer aktifnya layer plugin (sekarang hitungan bisa meleset). Goresan layer plugin sendiri belum terekam.
 
