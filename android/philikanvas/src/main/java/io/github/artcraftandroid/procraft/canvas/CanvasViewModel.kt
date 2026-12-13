@@ -5858,6 +5858,12 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     fun changeTimeLapseRecording(on: Boolean) {
         timeLapse?.recording = on
         timeLapseRecording = on
+        // off: no frame waits to be taken, none is asked for again
+        if (!on) {
+            frameLater?.cancel()
+            frameLater = null
+            frameStale = false
+        }
         // the switch goes off at once; then what was recorded may be deleted
         if (!on && timeLapseFrames() > 0) purgeAsking = true
     }

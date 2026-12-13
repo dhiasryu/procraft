@@ -309,7 +309,9 @@ fun ActionsPanel(vm: CanvasViewModel, arrowX: Dp, modifier: Modifier = Modifier)
             ),
         )
         3 -> listOf(
+            // the time-lapse of frames kept while drawing (off, nothing is recorded: no frames, no extra file size)
             listOf(
+                Toggle("Time-lapse Recording", vm.timeLapseRecording) { vm.changeTimeLapseRecording(it) },
                 // Replay and Export wait for something recorded
                 Act(
                     "Time-lapse Replay",
@@ -319,13 +321,13 @@ fun ActionsPanel(vm: CanvasViewModel, arrowX: Dp, modifier: Modifier = Modifier)
                         vm.timeLapseReplaying = true
                     }.takeIf { vm.timeLapseRecorded },
                 ),
-                Toggle("Time-lapse Recording", vm.timeLapseRecording) { vm.changeTimeLapseRecording(it) },
-                Toggle("Stroke log (test)", vm.strokeLogOn) { vm.changeStrokeLog(it) },
-                Act("Stroke log size", value = vm.strokeLogSizeText()),
-            ),
-            listOf(
                 Act("Export time-lapse video", onClick = { exportingVideo = true }.takeIf { vm.timeLapseRecorded }),
-                Act("Export video from stroke log", onClick = { strokeVideoAsking = true }.takeIf { vm.strokeLogReady() }),
+            ),
+            // the stroke log: the strokes kept (a few KB each), and the video made from them when asked for
+            listOf(
+                Toggle("Stroke log recording", vm.strokeLogOn) { vm.changeStrokeLog(it) },
+                Act("Stroke log size", value = vm.strokeLogSizeText()),
+                Act("Export stroke log video", onClick = { strokeVideoAsking = true }.takeIf { vm.strokeLogReady() }),
             ),
         )
         4 -> listOf(
@@ -471,23 +473,29 @@ fun ActionsPanel(vm: CanvasViewModel, arrowX: Dp, modifier: Modifier = Modifier)
             }
         }
     }
-    // how long the video made from the stroke log is to be
+    // how long the video made from the stroke log is to be (the app's own menu colours)
     if (strokeVideoAsking) {
-        AlertDialog(
-            onDismissRequest = { strokeVideoAsking = false },
-            title = { Text("Video duration") },
-            text = {
-                Column(modifier = Modifier.fillMaxWidth()) {
-                    StrokeVideo.LENGTHS.forEach { seconds ->
-                        TextButton(onClick = { shareStrokeVideo(seconds) }, modifier = Modifier.fillMaxWidth()) {
-                            Text("$seconds seconds", modifier = Modifier.fillMaxWidth())
-                        }
+        androidx.compose.ui.window.Dialog(onDismissRequest = { strokeVideoAsking = false }) {
+            val shape = RoundedCornerShape(26.dp)
+            Column(Modifier.width(300.dp).clip(shape).background(Pc.MenuFill).border(1.dp, ChoiceMenuRim, shape).padding(vertical = 10.dp)) {
+                Text(
+                    "Video duration",
+                    color = Pc.Text,
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 6.dp, bottom = 10.dp),
+                )
+                StrokeVideo.LENGTHS.forEach { seconds ->
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(ChoiceMenuRim))
+                    Row(
+                        Modifier.fillMaxWidth().height(48.dp).clickable { shareStrokeVideo(seconds) }.padding(horizontal = 20.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text("$seconds seconds", color = Pc.Text, fontSize = 17.sp, maxLines = 1)
                     }
                 }
-            },
-            confirmButton = {},
-            dismissButton = { TextButton(onClick = { strokeVideoAsking = false }) { Text("Cancel") } },
-        )
+            }
+        }
     }
     // the time-lapse in full or cut to 30 seconds (a tap outside: neither)
     Alert(
