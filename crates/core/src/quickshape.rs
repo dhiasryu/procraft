@@ -1017,9 +1017,10 @@ impl State {
         // undo step: the log leaves it out, as undo and redo would never take it off)
         let (width, height) = (self.doc.width() as f32, self.doc.height() as f32);
         let reach = last.diameter.max(0.0);
-        let on_canvas = last.samples.iter().any(|s| {
-            s.pos.x >= -reach && s.pos.x <= width + reach && s.pos.y >= -reach && s.pos.y <= height + reach
-        });
+        let on_canvas = last
+            .samples
+            .iter()
+            .any(|s| s.pos.x >= -reach && s.pos.x <= width + reach && s.pos.y >= -reach && s.pos.y <= height + reach);
         if on_canvas
             && let Some(log) = &self.stroke_log
             && let Err(e) = log.append(&last.logged())
