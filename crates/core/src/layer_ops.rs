@@ -222,8 +222,10 @@ impl CanvasSession {
         if !st.doc.set_reference(LayerId(id), on) {
             return false;
         }
+        let name = if on { "reference layer on" } else { "reference layer off" };
+        crate::stroke_log_doc::log_change(&st.stroke_log, &mut st.log_steps, name, &before, &st.doc);
         if let Some(canvas) = st.canvas.as_mut() {
-            canvas.name_next_step(if on { "reference layer on" } else { "reference layer off" });
+            canvas.name_next_step(name);
             canvas.record_document(before);
         }
         st.revision += 1;

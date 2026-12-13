@@ -75,12 +75,22 @@ pub(crate) enum Event {
         id: u32,
         of: u32,
     },
+    /// A change to the document (its layers and their settings), called `name` by undo and redo, as
+    /// a patch from the document before it (see `stroke_log_doc`).
+    Change {
+        name: String,
+        patch: Vec<u8>,
+    },
+    /// The document as it was when the log began, whole (see `stroke_log_doc`).
+    Doc(Vec<u8>),
 }
 
 /// A length with this bit set says the payload begins with its kind, and isn't a stroke or a mark.
 const TYPED: u32 = 1 << 31;
 const BRUSH_KIND: u8 = 1;
 const SAME_KIND: u8 = 2;
+const CHANGE_KIND: u8 = 3;
+const DOC_KIND: u8 = 4;
 
 /// The payloads of the marks.
 const UNDO_MARK: u8 = 1;
@@ -248,6 +258,19 @@ pub(crate) fn frame_event(event: &Event) -> Vec<u8> {
         Event::Stroke(record) => frame(record),
         Event::Undo => framed(&[UNDO_MARK]),
         Event::Redo => framed(&[REDO_MARK]),
+        Event::Change { name, patch } => {
+            let name = name.as_bytes().get(..name.len().min(usize::from(u16::MAX))).unwrap_or_default();
+            let mut payload = vec![CHANGE_KIND];
+            payload.extend_from_slice(&u16::try_from(name.len()).unwrap_or(u16::MAX).to_le_bytes());
+            payload.extend_from_slice(name);
+            payload.extend_from_slice(patch);
+            typed(framed(&payload))
+        }
+        Event::Doc(json) => {
+            let mut payload = vec![DOC_KIND];
+            payload.extend_from_slice(json);
+            typed(framed(&payload))
+        }
         Event::BrushSame { id, of } => {
             let mut payload = vec![SAME_KIND];
             payload.extend_from_slice(&id.to_le_bytes());
@@ -285,6 +308,12 @@ fn decode_typed(payload: &[u8]) -> Option<Event> {
             let id = u32::from_le_bytes(<[u8; 4]>::try_from(rest.get(..4)?).ok()?);
             Some(Event::Brush { id, file: rest.get(4..)?.to_vec() })
         }
+        CHANGE_KIND => {
+            let len = usize::from(u16::from_le_bytes(<[u8; 2]>::try_from(rest.get(..2)?).ok()?));
+            let name = String::from_utf8(rest.get(2..2usize.checked_add(len)?)?.to_vec()).ok()?;
+            Some(Event::Change { name, patch: rest.get(2usize.checked_add(len)?..)?.to_vec() })
+        }
+        DOC_KIND => Some(Event::Doc(rest.to_vec())),
         SAME_KIND => {
             let id = u32::from_le_bytes(<[u8; 4]>::try_from(rest.get(..4)?).ok()?);
             let of = u32::from_le_bytes(<[u8; 4]>::try_from(rest.get(4..8)?).ok()?);
@@ -344,32 +373,41 @@ pub(crate) fn read_all(bytes: &[u8]) -> (Vec<Event>, usize) {
     (events, at)
 }
 
-/// The strokes on the canvas once the events are applied as the app applies them: an undo takes the
-/// last stroke off, a redo puts the last one taken off back, and a new stroke leaves nothing to redo.
-/// An undo or redo with nothing to act on (the log began after the stroke it acts on) does nothing.
-pub(crate) fn visible(events: &[Event]) -> Vec<&Record> {
-    let mut done: Vec<&Record> = Vec::new();
-    let mut undone: Vec<&Record> = Vec::new();
+/// The steps on the canvas once the events are applied as the app applies them (a stroke, or a
+/// change to the document): an undo takes the last step off, a redo puts the last one taken off
+/// back, and a new step leaves nothing to redo. An undo or redo with nothing to act on (the log
+/// began after the step it acts on) does nothing.
+pub(crate) fn steps(events: &[Event]) -> Vec<&Event> {
+    let mut done: Vec<&Event> = Vec::new();
+    let mut undone: Vec<&Event> = Vec::new();
     for event in events {
         match event {
-            Event::Stroke(record) => {
-                done.push(record);
+            Event::Stroke(_) | Event::Change { .. } => {
+                done.push(event);
                 undone.clear();
             }
             Event::Undo => {
-                if let Some(record) = done.pop() {
-                    undone.push(record);
+                if let Some(step) = done.pop() {
+                    undone.push(step);
                 }
             }
             Event::Redo => {
-                if let Some(record) = undone.pop() {
-                    done.push(record);
+                if let Some(step) = undone.pop() {
+                    done.push(step);
                 }
             }
-            Event::Brush { .. } | Event::BrushSame { .. } => {}
+            Event::Brush { .. } | Event::BrushSame { .. } | Event::Doc(_) => {}
         }
     }
     done
+}
+
+/// The strokes on the canvas once the events are applied (see [`steps`]).
+pub(crate) fn visible(events: &[Event]) -> Vec<&Record> {
+    steps(events)
+        .into_iter()
+        .filter_map(|event| if let Event::Stroke(record) = event { Some(record) } else { None })
+        .collect()
 }
 
 /// A log in a file, only ever added to.
@@ -395,6 +433,16 @@ impl Log {
     /// Adds brush `id` as a brush file.
     pub(crate) fn add_brush(&self, id: u32, file: &[u8]) -> std::io::Result<()> {
         self.write(&frame_event(&Event::Brush { id, file: file.to_vec() }))
+    }
+
+    /// A change to the document called `name`, as `patch`.
+    pub(crate) fn add_change(&self, name: &str, patch: &[u8]) -> std::io::Result<()> {
+        self.write(&frame_event(&Event::Change { name: name.to_owned(), patch: patch.to_vec() }))
+    }
+
+    /// The document as it is, whole.
+    pub(crate) fn add_doc(&self, json: &[u8]) -> std::io::Result<()> {
+        self.write(&frame_event(&Event::Doc(json.to_vec())))
     }
 
     /// Brush `id` is brush `of`.
@@ -710,5 +758,43 @@ mod tests {
         assert_ne!(fingerprint(&[1, 2, 3]), fingerprint(&[3, 2, 1]));
         assert!(matches!(log.read().get(2), Some(Event::BrushSame { id: 2, of: 0 })));
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn document_changes_are_steps_that_undo_and_redo_take_with_the_strokes() {
+        let change = |name: &str| Event::Change { name: name.to_owned(), patch: vec![1, 2] };
+        let events = vec![
+            Event::Doc(b"{}".to_vec()),
+            Event::Stroke(stroke(0, 3)),
+            change("new layer"),
+            Event::Stroke(stroke(1, 3)),
+            Event::Undo,
+            Event::Undo,
+            Event::Redo,
+        ];
+        // the stroke 1 and the change were taken off; the change came back
+        let kept = steps(&events);
+        assert_eq!(kept.len(), 2);
+        assert!(matches!(kept.get(1), Some(Event::Change { name, .. }) if name == "new layer"));
+        assert_eq!(visible(&events).len(), 1);
+        // a new step leaves nothing to redo
+        let mut more = events.clone();
+        more.push(Event::Undo);
+        more.push(change("layer opacity"));
+        more.push(Event::Redo);
+        assert_eq!(steps(&more).len(), 2);
+    }
+
+    #[test]
+    fn changes_and_documents_are_kept_and_read_back() {
+        let mut bytes = Vec::new();
+        bytes.extend(frame_event(&Event::Doc(vec![7; 300])));
+        bytes.extend(frame_event(&Event::Change { name: "Toggle visibility".to_owned(), patch: vec![9; 40] }));
+        bytes.extend(frame(&stroke(0, 3)));
+        let (events, used) = read_all(&bytes);
+        assert_eq!(used, bytes.len());
+        assert_eq!(events.first(), Some(&Event::Doc(vec![7; 300])));
+        assert_eq!(events.get(1), Some(&Event::Change { name: "Toggle visibility".to_owned(), patch: vec![9; 40] }));
+        assert_eq!(events.len(), 3);
     }
 }

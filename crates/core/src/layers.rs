@@ -1623,10 +1623,14 @@ impl CanvasSession {
         let before = st.doc.clone();
         let out = f(&mut st.doc)?;
         note_change(name, moved, &before, &st.doc);
+        let chosen_only = only_chosen(&before, &st.doc);
+        if !chosen_only {
+            crate::stroke_log_doc::log_change(&st.stroke_log, &mut st.log_steps, name, &before, &st.doc);
+        }
         if let Some(canvas) = st.canvas.as_mut() {
             canvas.name_next_step(name);
             // (another layer chosen, nothing else: the composite's caches kept, #484)
-            if only_chosen(&before, &st.doc) {
+            if chosen_only {
                 canvas.record_chosen(before);
             } else {
                 canvas.record_document(before);

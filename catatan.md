@@ -166,3 +166,16 @@ Branch: `timelapse-stroke`
 - Perbaikan (12-13): uji di HP menunjukkan kuas yang sama disimpan ulang setelah aplikasi dibuka lagi
   (715 KB → ±1 MB). Kini file kuas ditulis tanpa slider (byte sama untuk kuas yang sama), diberi sidik jari,
   dan saat log dinyalakan log dibaca dulu; kuas yang sudah ada hanya dicatat dengan event `BrushSame {id, of}`.
+
+## 2026-12-13 — Langkah 3, bagian 1: perubahan dokumen/layer masuk log
+- Semua perubahan lewat `change_noted` (layers.rs), `settle` (lib.rs, perubahan kontinu seperti drag opacity),
+  `set_layer_reference`, Drawing Assist (guide.rs), dan setelan filter layer dicatat sebagai event `Change`:
+  nama langkah + selisih JSON dokumen (`stroke_log_doc.rs`: field dokumen yang berbeda, urutan layer bila
+  berubah, dan layer yang baru/berubah utuh). Tidak per-operasi, jadi tambah/hapus/urut/duplikat/visibilitas/
+  opacity/blend/kunci/nama/clipping ikut tercatat sekaligus.
+- Saat log pertama kali dinyalakan (file kosong), dokumen utuh disimpan sebagai event `Doc` sebagai dasar.
+- Undo/redo dari langkah yang dicatat kini ditandai juga (nama langkah dicocokkan dengan daftar `log_steps`);
+  langkah yang belum dicatat (fill, transform, filter, liquify, teks) tidak memengaruhi tumpukan log.
+- Perubahan yang hanya memilih layer (current/picked) tidak dicatat.
+- Efek piksel (duplikat layer, gabung/merge, hapus) belum bisa diputar ulang dari log: patch hanya mencatat
+  struktur dokumen. Itu dibahas di langkah 4 (replay).

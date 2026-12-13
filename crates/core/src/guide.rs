@@ -440,8 +440,10 @@ impl CanvasSession {
             st.settle();
             let before = st.doc.clone();
             st.doc.set_assisted(owner, assisted);
+            let name = if assisted { "Drawing Assist on" } else { "Drawing Assist off" };
+            crate::stroke_log_doc::log_change(&st.stroke_log, &mut st.log_steps, name, &before, &st.doc);
             if let Some(canvas) = st.canvas.as_mut() {
-                canvas.name_next_step(if assisted { "Drawing Assist on" } else { "Drawing Assist off" });
+                canvas.name_next_step(name);
                 canvas.record_document(before);
             }
         }

@@ -194,6 +194,7 @@ mod stock_library;
 mod storage;
 mod stroke_lag;
 mod stroke_log;
+mod stroke_log_doc;
 mod stroke_sound;
 mod studio;
 mod surround;
@@ -1137,6 +1138,8 @@ pub(crate) struct State {
     /// The brush files the log has, by number and fingerprint (see `stroke_log::fingerprint`).
     log_brush_files: Vec<(u32, u64)>,
     log_brushes_due: Vec<(u32, usize, usize)>,
+    /// The names of the document changes the log has, which undo and redo of them are marked by.
+    log_steps: std::collections::HashSet<String>,
     /// The last shape kept, which undo gives back the stroke it was made of; and the shape whose
     /// stroke that gave back, which redo makes a shape again.
     kept_shape: Option<Box<quickshape::KeptShape>>,
@@ -1366,6 +1369,7 @@ impl State {
             }
             if let Some(name) = name {
                 canvas.name_next_step(&name);
+                stroke_log_doc::log_change(&self.stroke_log, &mut self.log_steps, &name, &before, &self.doc);
             }
             canvas.record_document(before);
         }
@@ -3274,6 +3278,7 @@ impl CanvasSession {
             log_brushes: Vec::new(),
             log_brush_next: 0,
             log_brush_files: Vec::new(),
+            log_steps: std::collections::HashSet::new(),
             log_brushes_due: Vec::new(),
             kept_shape: None,
             unkept_shape: None,
@@ -4047,13 +4052,15 @@ fn log_brushes_due(session: &CanvasSession) {
     }
 }
 
-/// A stroke taken back (`undo`) or brought back is marked in the stroke log, when it is on: `name`
+/// A stroke or document change taken back (`undo`) or brought back is marked in the stroke log, when it is on: `name`
 /// is what the step was called, and only a stroke's is a mark (the other steps aren't logged yet).
 fn log_stroke_step(session: &CanvasSession, undo: bool, name: Option<&str>) {
-    if !matches!(name, Some("Paint stroke" | "Erase stroke")) {
+    let Some(name) = name else { return };
+    let st = session.shared.lock();
+    if !(matches!(name, "Paint stroke" | "Erase stroke") || st.log_steps.contains(name)) {
         return;
     }
-    if let Some(log) = &session.shared.lock().stroke_log
+    if let Some(log) = &st.stroke_log
         && let Err(e) = log.mark(undo)
     {
         log::warn!("logging an undo or redo: {e}");
@@ -4161,9 +4168,18 @@ impl CanvasSession {
         // brushes already in the file are known by their numbers there, not by what this session has seen
         st.log_brushes.clear();
         st.log_brushes_due.clear();
+        st.log_steps.clear();
         let (files, next) = st.stroke_log.as_ref().map_or((Vec::new(), 0), |log| log.brushes());
         st.log_brush_files = files;
         st.log_brush_next = next;
+        // a log that begins here has the document as it is, whole, for the changes to go on from
+        if let Some(log) = &st.stroke_log
+            && log.bytes() == 0
+            && let Some(json) = stroke_log_doc::snapshot(&st.doc)
+            && let Err(e) = log.add_doc(&json)
+        {
+            log::warn!("logging the document: {e}");
+        }
     }
 
     /// How many strokes the stroke log says are on the canvas (an undone one isn't counted, a redone

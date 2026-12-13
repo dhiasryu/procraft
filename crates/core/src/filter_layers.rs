@@ -357,6 +357,13 @@ impl State {
         let was = edit.before.layer(edit.layer).and_then(|l| l.filter.clone());
         let now = self.doc.layer(edit.layer).and_then(|l| l.filter.clone());
         if commit && was != now {
+            crate::stroke_log_doc::log_change(
+                &self.stroke_log,
+                &mut self.log_steps,
+                SETTINGS_STEP,
+                &edit.before,
+                &self.doc,
+            );
             if let Some(canvas) = self.canvas.as_mut() {
                 canvas.name_next_step(SETTINGS_STEP);
                 canvas.record_document(edit.before.clone());
