@@ -163,3 +163,6 @@ Branch: `timelapse-stroke`
 - Belum dicatat: kurva tekanan input, simetri/penggaris, klip seleksi.
 - Tanda undo/redo untuk "Smudge stroke" dihentikan (goresan smudge memang belum dicatat).
 - Tujuan percobaan: ukur ukuran log per goresan dengan kuas tertanam. Jika terlalu besar → opsi A.
+- Perbaikan (12-13): uji di HP menunjukkan kuas yang sama disimpan ulang setelah aplikasi dibuka lagi
+  (715 KB → ±1 MB). Kini file kuas ditulis tanpa slider (byte sama untuk kuas yang sama), diberi sidik jari,
+  dan saat log dinyalakan log dibaca dulu; kuas yang sudah ada hanya dicatat dengan event `BrushSame {id, of}`.

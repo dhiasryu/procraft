@@ -1134,6 +1134,8 @@ pub(crate) struct State {
     /// unlocked.
     log_brushes: Vec<(Brush, u32)>,
     log_brush_next: u32,
+    /// The brush files the log has, by number and fingerprint (see `stroke_log::fingerprint`).
+    log_brush_files: Vec<(u32, u64)>,
     log_brushes_due: Vec<(u32, usize, usize)>,
     /// The last shape kept, which undo gives back the stroke it was made of; and the shape whose
     /// stroke that gave back, which redo makes a shape again.
@@ -3271,6 +3273,7 @@ impl CanvasSession {
             stroke_log: None,
             log_brushes: Vec::new(),
             log_brush_next: 0,
+            log_brush_files: Vec::new(),
             log_brushes_due: Vec::new(),
             kept_shape: None,
             unkept_shape: None,
@@ -4027,10 +4030,19 @@ fn log_brushes_due(session: &CanvasSession) {
     for (id, set, index) in due {
         let (Ok(set), Ok(index)) = (u32::try_from(set), u32::try_from(index)) else { continue };
         let Some(file) = session.brush_file_bytes(set, index) else { continue };
-        if let Some(log) = &session.shared.lock().stroke_log
-            && let Err(e) = log.add_brush(id, &file)
-        {
-            log::warn!("logging a brush: {e}");
+        let print = crate::stroke_log::fingerprint(&file);
+        let mut st = session.shared.lock();
+        // a brush the log has the file of already (from an earlier time the app was open) is only named
+        let same = st.log_brush_files.iter().find(|(_, kept)| *kept == print).map(|(of, _)| *of);
+        let Some(log) = &st.stroke_log else { continue };
+        let written = match same {
+            Some(of) => log.add_brush_same(id, of),
+            None => log.add_brush(id, &file),
+        };
+        match written {
+            Ok(()) if same.is_none() => st.log_brush_files.push((id, print)),
+            Ok(()) => {}
+            Err(e) => log::warn!("logging a brush: {e}"),
         }
     }
 }
@@ -4149,7 +4161,9 @@ impl CanvasSession {
         // brushes already in the file are known by their numbers there, not by what this session has seen
         st.log_brushes.clear();
         st.log_brushes_due.clear();
-        st.log_brush_next = st.stroke_log.as_ref().map_or(0, |log| log.next_brush());
+        let (files, next) = st.stroke_log.as_ref().map_or((Vec::new(), 0), |log| log.brushes());
+        st.log_brush_files = files;
+        st.log_brush_next = next;
     }
 
     /// How many strokes the stroke log says are on the canvas (an undone one isn't counted, a redone

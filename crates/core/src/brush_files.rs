@@ -883,9 +883,13 @@ impl CanvasSession {
         Some(brushfile::write_to(out, &brush, author_name(&brush), &made.pictures()))
     }
 
-    /// Brush `index` of set `set` as a brush file, with the sliders where they stand now.
+    /// Brush `index` of set `set` as a brush file.
     pub(crate) fn brush_file_bytes(&self, set: u32, index: u32) -> Option<Vec<u8>> {
-        self.write_brush_into(Vec::new(), set, index)?.ok()
+        // (without the sliders folded in: the same brush is the same bytes, whatever its sliders say)
+        let brush = self.shared.lock().library.get(set as usize)?.brushes.get(index as usize)?.clone();
+        let made = self.brush_pictures(&brush, set, index);
+        let brush = self.as_written(brush);
+        brushfile::write_to(Vec::new(), &brush, author_name(&brush), &made.pictures()).ok()
     }
 
     /// Brushes `range` of set `set` as a set file called `name`, their folders named from `seed`.

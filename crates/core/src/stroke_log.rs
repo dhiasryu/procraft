@@ -69,11 +69,18 @@ pub(crate) enum Event {
         id: u32,
         file: Vec<u8>,
     },
+    /// Brush `id` is brush `of`, whose file is in the log already (a brush used again after the app
+    /// was opened again).
+    BrushSame {
+        id: u32,
+        of: u32,
+    },
 }
 
 /// A length with this bit set says the payload begins with its kind, and isn't a stroke or a mark.
 const TYPED: u32 = 1 << 31;
 const BRUSH_KIND: u8 = 1;
+const SAME_KIND: u8 = 2;
 
 /// The payloads of the marks.
 const UNDO_MARK: u8 = 1;
@@ -241,19 +248,33 @@ pub(crate) fn frame_event(event: &Event) -> Vec<u8> {
         Event::Stroke(record) => frame(record),
         Event::Undo => framed(&[UNDO_MARK]),
         Event::Redo => framed(&[REDO_MARK]),
+        Event::BrushSame { id, of } => {
+            let mut payload = vec![SAME_KIND];
+            payload.extend_from_slice(&id.to_le_bytes());
+            payload.extend_from_slice(&of.to_le_bytes());
+            typed(framed(&payload))
+        }
         Event::Brush { id, file } => {
             let mut payload = Vec::with_capacity(file.len() + 5);
             payload.push(BRUSH_KIND);
             payload.extend_from_slice(&id.to_le_bytes());
             payload.extend_from_slice(file);
-            let mut out = framed(&payload);
-            // the length, with the top bit set
-            if let Some(len) = out.get_mut(..4).and_then(|b| <&mut [u8; 4]>::try_from(b).ok()) {
-                *len = (u32::from_le_bytes(*len) | TYPED).to_le_bytes();
-            }
-            out
+            typed(framed(&payload))
         }
     }
+}
+
+/// A framed event with its length's top bit set, as a typed event's is.
+fn typed(mut framed: Vec<u8>) -> Vec<u8> {
+    if let Some(len) = framed.get_mut(..4).and_then(|b| <&mut [u8; 4]>::try_from(b).ok()) {
+        *len = (u32::from_le_bytes(*len) | TYPED).to_le_bytes();
+    }
+    framed
+}
+
+/// What tells one brush file from another (FNV-1a, 64 bits).
+pub(crate) fn fingerprint(bytes: &[u8]) -> u64 {
+    bytes.iter().fold(0xcbf2_9ce4_8422_2325, |hash, &b| (hash ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3))
 }
 
 /// The event a typed payload holds, or none if it isn't one.
@@ -263,6 +284,11 @@ fn decode_typed(payload: &[u8]) -> Option<Event> {
         BRUSH_KIND => {
             let id = u32::from_le_bytes(<[u8; 4]>::try_from(rest.get(..4)?).ok()?);
             Some(Event::Brush { id, file: rest.get(4..)?.to_vec() })
+        }
+        SAME_KIND => {
+            let id = u32::from_le_bytes(<[u8; 4]>::try_from(rest.get(..4)?).ok()?);
+            let of = u32::from_le_bytes(<[u8; 4]>::try_from(rest.get(4..8)?).ok()?);
+            Some(Event::BrushSame { id, of })
         }
         _ => None,
     }
@@ -340,7 +366,7 @@ pub(crate) fn visible(events: &[Event]) -> Vec<&Record> {
                     done.push(record);
                 }
             }
-            Event::Brush { .. } => {}
+            Event::Brush { .. } | Event::BrushSame { .. } => {}
         }
     }
     done
@@ -369,6 +395,28 @@ impl Log {
     /// Adds brush `id` as a brush file.
     pub(crate) fn add_brush(&self, id: u32, file: &[u8]) -> std::io::Result<()> {
         self.write(&frame_event(&Event::Brush { id, file: file.to_vec() }))
+    }
+
+    /// Brush `id` is brush `of`.
+    pub(crate) fn add_brush_same(&self, id: u32, of: u32) -> std::io::Result<()> {
+        self.write(&frame_event(&Event::BrushSame { id, of }))
+    }
+
+    /// The brushes the file has, by number and fingerprint, and the number the next takes.
+    pub(crate) fn brushes(&self) -> (Vec<(u32, u64)>, u32) {
+        let mut known = Vec::new();
+        let mut next = 0u32;
+        for event in self.read() {
+            match event {
+                Event::Brush { id, file } => {
+                    known.push((id, fingerprint(&file)));
+                    next = next.max(id.saturating_add(1));
+                }
+                Event::BrushSame { id, .. } => next = next.max(id.saturating_add(1)),
+                _ => {}
+            }
+        }
+        (known, next)
     }
 
     /// The number the next brush added takes: after the highest the file has.
@@ -643,6 +691,24 @@ mod tests {
         log.append(&stroke(0, 3)).unwrap();
         log.add_brush(1, &[4]).unwrap();
         assert_eq!(log.next_brush(), 2);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_brush_used_again_is_named_and_the_log_knows_the_brushes_it_has() {
+        let dir = std::env::temp_dir().join(format!("stroke-log-same-test-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&dir);
+        let path = dir.join("strokes.log");
+        let _ = std::fs::remove_file(&path);
+        let log = Log::new(&path);
+        log.add_brush(0, &[1, 2, 3]).unwrap();
+        log.add_brush(1, &[4, 5]).unwrap();
+        log.add_brush_same(2, 0).unwrap();
+        let (known, next) = log.brushes();
+        assert_eq!(known, vec![(0, fingerprint(&[1, 2, 3])), (1, fingerprint(&[4, 5]))]);
+        assert_eq!(next, 3);
+        assert_ne!(fingerprint(&[1, 2, 3]), fingerprint(&[3, 2, 1]));
+        assert!(matches!(log.read().get(2), Some(Event::BrushSame { id: 2, of: 0 })));
         let _ = std::fs::remove_dir_all(&dir);
     }
 }
