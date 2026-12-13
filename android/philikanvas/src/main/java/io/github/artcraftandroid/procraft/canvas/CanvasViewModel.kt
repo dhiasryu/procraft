@@ -5767,11 +5767,14 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     fun strokeLogSizeText(): String {
         val dir = artworkDir ?: return "-"
         val bytes = File(dir, "timelapse/strokes.log").length()
-        return when {
+        val size = when {
             bytes < 1024L -> "$bytes B"
             bytes < 1024L * 1024L -> String.format(java.util.Locale.US, "%.1f KB", bytes / 1024.0)
             else -> String.format(java.util.Locale.US, "%.2f MB", bytes / 1048576.0)
         }
+        // the strokes on the canvas by the log: undone ones not counted
+        val strokes = session?.strokeLogStrokes()?.toInt() ?: 0
+        return "$size, $strokes strokes"
     }
 
     /** The replay shows over everything. */

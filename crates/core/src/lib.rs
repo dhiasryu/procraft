@@ -4035,6 +4035,16 @@ impl CanvasSession {
         self.shared.lock().stroke_log = path.map(|p| crate::stroke_log::Log::new(std::path::Path::new(&p)));
     }
 
+    /// How many strokes the stroke log says are on the canvas (an undone one isn't counted, a redone
+    /// one is): 0 when it is off or nothing is in it.
+    pub fn stroke_log_strokes(&self) -> u32 {
+        let guard = self.shared.lock();
+        guard.stroke_log.as_ref().map_or(0, |log| {
+            let events = log.read();
+            u32::try_from(crate::stroke_log::visible(&events).len()).unwrap_or(u32::MAX)
+        })
+    }
+
     /// The stroke log's size, bytes: 0 when it is off or nothing is in it.
     pub fn stroke_log_bytes(&self) -> u64 {
         self.shared.lock().stroke_log.as_ref().map_or(0, |log| log.bytes())
@@ -4492,7 +4502,21 @@ impl CanvasSession {
         let before = self.steps_ahead();
         let name = self.undo_now();
         self.note_step(trail::Act::Undo, before, name.as_deref());
+        self.log_stroke_step(true, name.as_deref());
         name
+    }
+
+    /// A stroke taken back (`undo`) or brought back is marked in the stroke log, when it is on: `name`
+    /// is what the step was called, and only a stroke's is a mark (the other steps aren't logged yet).
+    fn log_stroke_step(&self, undo: bool, name: Option<&str>) {
+        if !matches!(name, Some("Paint stroke" | "Erase stroke" | "Smudge stroke")) {
+            return;
+        }
+        if let Some(log) = &self.shared.lock().stroke_log
+            && let Err(e) = log.mark(undo)
+        {
+            log::warn!("logging an undo or redo: {e}");
+        }
     }
 
     /// [`CanvasSession::undo`], before the trail notes it.
@@ -4579,6 +4603,7 @@ impl CanvasSession {
         let before = self.steps_ahead();
         let name = self.redo_now();
         self.note_step(trail::Act::Redo, before, name.as_deref());
+        self.log_stroke_step(false, name.as_deref());
         name
     }
 

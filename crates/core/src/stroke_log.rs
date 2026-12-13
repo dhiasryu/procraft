@@ -7,9 +7,11 @@
 //! from the one before it and its values kept to a fine step (a 64th of a pixel, a 1024th of the
 //! pressure), which is far under what shows and takes a few bytes a sample.
 //!
-//! A log is records one after another, each `[length: u32 LE][payload][checksum: u32 LE]`, only
-//! ever appended to: a write cut short (the app stopped, the disk full) leaves a last record that
-//! doesn't read, and [`read_all`] gives the records before it.
+//! A log is events one after another, each `[length: u32 LE][payload][checksum: u32 LE]`, only
+//! ever appended to: a write cut short (the app stopped, the disk full) leaves a last event that
+//! doesn't read, and [`read_all`] gives the events before it. An event is a stroke, or a one-byte
+//! mark that a stroke was undone or redone (a stroke's payload is never one byte long); [`visible`]
+//! says which strokes are on the canvas once the marks are applied.
 
 // Not used by the app yet: the recorder and the replay come in later steps.
 #![allow(dead_code)]
@@ -53,6 +55,19 @@ pub(crate) struct Record {
     pub meta: Vec<u8>,
     pub samples: Vec<Sample>,
 }
+
+/// What a log holds: a stroke, or that the last stroke still on the canvas was undone, or the last
+/// one undone came back.
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) enum Event {
+    Stroke(Record),
+    Undo,
+    Redo,
+}
+
+/// The payloads of the marks.
+const UNDO_MARK: u8 = 1;
+const REDO_MARK: u8 = 2;
 
 fn put(out: &mut Vec<u8>, mut value: u64) {
     loop {
@@ -207,11 +222,33 @@ fn checksum(bytes: &[u8]) -> u32 {
 
 /// `record` as it is written to a log: its length, its payload and its checksum.
 pub(crate) fn frame(record: &Record) -> Vec<u8> {
-    let payload = encode(record);
+    framed(&encode(record))
+}
+
+/// `event` as it is written to a log.
+pub(crate) fn frame_event(event: &Event) -> Vec<u8> {
+    match event {
+        Event::Stroke(record) => frame(record),
+        Event::Undo => framed(&[UNDO_MARK]),
+        Event::Redo => framed(&[REDO_MARK]),
+    }
+}
+
+/// The event a payload holds, or none if it isn't one.
+fn decode_event(payload: &[u8]) -> Option<Event> {
+    match payload {
+        [UNDO_MARK] => Some(Event::Undo),
+        [REDO_MARK] => Some(Event::Redo),
+        _ => decode(payload).map(Event::Stroke),
+    }
+}
+
+/// `payload` with its length before it and its checksum after.
+fn framed(payload: &[u8]) -> Vec<u8> {
     let mut out = Vec::with_capacity(payload.len() + 8);
     out.extend_from_slice(&u32::try_from(payload.len()).unwrap_or(u32::MAX).to_le_bytes());
-    out.extend_from_slice(&payload);
-    out.extend_from_slice(&checksum(&payload).to_le_bytes());
+    out.extend_from_slice(payload);
+    out.extend_from_slice(&checksum(payload).to_le_bytes());
     out
 }
 
@@ -221,9 +258,9 @@ fn word(bytes: &[u8], at: usize) -> Option<u32> {
     bytes.get(at..end).and_then(|b| <[u8; 4]>::try_from(b).ok()).map(u32::from_le_bytes)
 }
 
-/// The record that starts at `at` in a log's bytes, and where the next starts; none if it isn't
+/// The event that starts at `at` in a log's bytes, and where the next starts; none if it isn't
 /// there whole.
-fn next_record(bytes: &[u8], at: usize) -> Option<(Record, usize)> {
+fn next_event(bytes: &[u8], at: usize) -> Option<(Event, usize)> {
     let len = usize::try_from(word(bytes, at)?).ok().filter(|&len| len <= MOST_PAYLOAD)?;
     let start = at.checked_add(4)?;
     let after = start.checked_add(len)?;
@@ -231,18 +268,45 @@ fn next_record(bytes: &[u8], at: usize) -> Option<(Record, usize)> {
     if word(bytes, after)? != checksum(payload) {
         return None;
     }
-    Some((decode(payload)?, after.checked_add(4)?))
+    Some((decode_event(payload)?, after.checked_add(4)?))
 }
 
-/// The records a log's bytes hold, up to the first that doesn't read whole (and the bytes they took).
-pub(crate) fn read_all(bytes: &[u8]) -> (Vec<Record>, usize) {
-    let mut records = Vec::new();
+/// The events a log's bytes hold, up to the first that doesn't read whole (and the bytes they took).
+pub(crate) fn read_all(bytes: &[u8]) -> (Vec<Event>, usize) {
+    let mut events = Vec::new();
     let mut at = 0usize;
-    while let Some((record, next)) = next_record(bytes, at) {
-        records.push(record);
+    while let Some((event, next)) = next_event(bytes, at) {
+        events.push(event);
         at = next;
     }
-    (records, at)
+    (events, at)
+}
+
+/// The strokes on the canvas once the events are applied as the app applies them: an undo takes the
+/// last stroke off, a redo puts the last one taken off back, and a new stroke leaves nothing to redo.
+/// An undo or redo with nothing to act on (the log began after the stroke it acts on) does nothing.
+pub(crate) fn visible(events: &[Event]) -> Vec<&Record> {
+    let mut done: Vec<&Record> = Vec::new();
+    let mut undone: Vec<&Record> = Vec::new();
+    for event in events {
+        match event {
+            Event::Stroke(record) => {
+                done.push(record);
+                undone.clear();
+            }
+            Event::Undo => {
+                if let Some(record) = done.pop() {
+                    undone.push(record);
+                }
+            }
+            Event::Redo => {
+                if let Some(record) = undone.pop() {
+                    done.push(record);
+                }
+            }
+        }
+    }
+    done
 }
 
 /// A log in a file, only ever added to.
@@ -257,12 +321,21 @@ impl Log {
 
     /// Adds `record` to the end of the log.
     pub(crate) fn append(&self, record: &Record) -> std::io::Result<()> {
-        let mut file = OpenOptions::new().create(true).append(true).open(&self.path)?;
-        file.write_all(&frame(record))
+        self.write(&frame(record))
     }
 
-    /// The records the file holds (none if it can't be read).
-    pub(crate) fn read(&self) -> Vec<Record> {
+    /// Adds that the last stroke on the canvas was undone (`undo`), or the last one undone came back.
+    pub(crate) fn mark(&self, undo: bool) -> std::io::Result<()> {
+        self.write(&frame_event(&if undo { Event::Undo } else { Event::Redo }))
+    }
+
+    fn write(&self, bytes: &[u8]) -> std::io::Result<()> {
+        let mut file = OpenOptions::new().create(true).append(true).open(&self.path)?;
+        file.write_all(bytes)
+    }
+
+    /// The events the file holds (none if it can't be read).
+    pub(crate) fn read(&self) -> Vec<Event> {
         std::fs::read(&self.path).map(|bytes| read_all(&bytes).0).unwrap_or_default()
     }
 
@@ -292,6 +365,17 @@ mod tests {
             })
             .collect();
         Record { number, layer: 3, pointer: 1, meta: vec![9, 8, 7], samples }
+    }
+
+    /// The numbers of the strokes among `events`.
+    fn numbers(events: &[Event]) -> Vec<u32> {
+        events
+            .iter()
+            .filter_map(|e| match e {
+                Event::Stroke(r) => Some(r.number),
+                _ => None,
+            })
+            .collect()
     }
 
     fn close(a: &Record, b: &Record) {
@@ -345,9 +429,9 @@ mod tests {
         for n in 0..5 {
             bytes.extend(frame(&stroke(n, 10 + n as usize)));
         }
-        let (records, used) = read_all(&bytes);
+        let (events, used) = read_all(&bytes);
         assert_eq!(used, bytes.len());
-        assert_eq!(records.iter().map(|r| r.number).collect::<Vec<_>>(), [0, 1, 2, 3, 4]);
+        assert_eq!(numbers(&events), [0, 1, 2, 3, 4]);
     }
 
     #[test]
@@ -404,7 +488,65 @@ mod tests {
         }
         let records = log.read();
         assert_eq!(records.len(), 4);
-        assert_eq!(log.bytes(), records.iter().map(|r| frame(r).len() as u64).sum::<u64>());
+        assert_eq!(log.bytes(), records.iter().map(|e| frame_event(e).len() as u64).sum::<u64>());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+    #[test]
+    fn marks_are_one_byte_and_read_back_between_strokes() {
+        let mut bytes = Vec::new();
+        bytes.extend(frame(&stroke(0, 10)));
+        bytes.extend(frame_event(&Event::Undo));
+        bytes.extend(frame_event(&Event::Redo));
+        bytes.extend(frame(&stroke(1, 10)));
+        let (events, used) = read_all(&bytes);
+        assert_eq!(used, bytes.len());
+        assert_eq!(events.len(), 4);
+        assert_eq!(events.get(1), Some(&Event::Undo));
+        assert_eq!(events.get(2), Some(&Event::Redo));
+        // a mark is its length, its one byte and its checksum
+        assert_eq!(frame_event(&Event::Undo).len(), 9);
+    }
+
+    #[test]
+    fn a_log_made_before_marks_still_reads() {
+        let mut bytes = Vec::new();
+        for n in 0..3 {
+            bytes.extend(frame(&stroke(n, 5)));
+        }
+        let (events, _) = read_all(&bytes);
+        assert_eq!(numbers(&events), [0, 1, 2]);
+    }
+
+    #[test]
+    fn visible_strokes_follow_undo_and_redo_as_the_app_does() {
+        let s = |n| Event::Stroke(stroke(n, 2));
+        let shown = |events: &[Event]| visible(events).iter().map(|r| r.number).collect::<Vec<_>>();
+        // drawn, drawn, undone
+        assert_eq!(shown(&[s(1), s(2), Event::Undo]), [1]);
+        // ... and redone
+        assert_eq!(shown(&[s(1), s(2), Event::Undo, Event::Redo]), [1, 2]);
+        // a stroke after an undo leaves nothing to redo
+        assert_eq!(shown(&[s(1), s(2), Event::Undo, s(3), Event::Redo]), [1, 3]);
+        // two undone, one redone: the earlier comes back first
+        assert_eq!(shown(&[s(1), s(2), s(3), Event::Undo, Event::Undo, Event::Redo]), [1, 2]);
+        // marks with nothing to act on do nothing
+        assert_eq!(shown(&[Event::Undo, Event::Redo, s(1)]), [1]);
+        assert!(shown(&[]).is_empty());
+    }
+
+    #[test]
+    fn a_mark_is_added_to_a_log_file() {
+        let dir = std::env::temp_dir().join(format!("stroke-log-mark-test-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&dir);
+        let path = dir.join("strokes.log");
+        let _ = std::fs::remove_file(&path);
+        let log = Log::new(&path);
+        log.append(&stroke(0, 4)).unwrap();
+        log.mark(true).unwrap();
+        log.mark(false).unwrap();
+        let events = log.read();
+        assert_eq!(events.len(), 3);
+        assert_eq!(visible(&events).len(), 1);
         let _ = std::fs::remove_dir_all(&dir);
     }
 }
