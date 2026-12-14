@@ -208,3 +208,11 @@ Branch: `timelapse-stroke`
 - Replay menaruh tambalan lewat `put_layer_region`. Tes GPU baru (`what_no_stroke_made_plays_again_...`): flip + fill + goresan + undo, gambar akhir identik (0 piksel beda).
 - Harga: ukuran log naik sebanding area yang berubah (filter/transform layar penuh bisa beberapa MB per langkah). Belum ada batas atau kebijakan hemat.
 - Belum tercakup: perubahan piksel tanpa langkah undo (teks yang sedang diketik, lapisan plugin), kanvas lama tanpa dasar piksel.
+
+## 2026-12-14 — Langkah 3b: hemat ukuran, salinan, dan dasar piksel
+
+- Tambalan dipotong ke kotak perbedaan (piksel sesudah vs snapshot "sebelum" dari riwayat undo kanvas); langkah yang tidak mengubah apa pun tidak dicatat. Disimpan sebagai PNG atau LZ4, mana yang lebih kecil.
+- `Event::Copy{from,to,ride}`: duplikat layer dicatat sebagai referensi, replay menyalin piksel layer sumber (tanpa piksel di log).
+- `Event::Base`: log yang baru dimulai pada artwork berisi menyimpan isi tiap layer (dipotong ke area terisi) sebelum langkah pertama; replay dimulai dari situ. Ukuran log ikut sebesar isi artwork saat log dinyalakan.
+- Tes GPU baru: dasar piksel (0 piksel beda), duplikat lewat Copy, potongan area (unit test tanpa GPU).
+- Belum: lapisan plugin tanpa langkah undo, gerakan goresan liquify.
