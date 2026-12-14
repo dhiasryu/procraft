@@ -218,9 +218,11 @@ impl Replayer {
             session.replay_document(base);
         }
         // what the layers held when the log began is there before the first step
+        // (each drawn at once, not queued with the rest: seventy layers' pixels queued together take gigabytes)
         for event in events {
             if matches!(event, Event::Base { .. }) {
                 session.replay_patch(event);
+                session.shared.lock().flush();
             }
         }
         session.replay_slot();
@@ -491,6 +493,12 @@ impl CanvasSession {
             st.view = Some(procraft_engine::view::View::fit(size, size));
             st.gpu = Some(gpu);
             st.ensure_canvas();
+            // (beside the artwork's own canvas on the same GPU: a share of the room the layers may take, the
+            // rest parked compressed)
+            if let Some(canvas) = st.canvas.as_mut() {
+                let layer = u64::from(size.0) * u64::from(size.1) * 4;
+                canvas.set_resident_budget((canvas.resident_budget() / 3).max(layer * 4));
+            }
             st.canvas.as_ref()?;
         }
         let replayer = std::sync::Mutex::new(Replayer::new(&session, &events));
@@ -778,6 +786,12 @@ mod tests {
         let path = dir.join("strokes.log");
         drawn.set_color(0.9, 0.2, 0.1);
         draw(&drawn, &curve(20.0, 60.0, 1.0));
+        // (many layers, as an imported artwork has)
+        for k in 0..12u8 {
+            drawn.add_layer();
+            drawn.set_color(0.2, 0.1 + f32::from(k) * 0.05, 0.5);
+            draw(&drawn, &curve(15.0 + f32::from(k) * 9.0, 40.0, 0.5));
+        }
         drawn.canvas_thumbnail(256);
         // (the log begins now)
         drawn.set_stroke_log(Some(path.to_string_lossy().into_owned()));
@@ -787,7 +801,7 @@ mod tests {
         let events = Log::new(&path).read();
         let bases = events.iter().filter(|e| matches!(e, Event::Base { .. })).count();
         eprintln!("{} events, {bases} of them bases", events.len());
-        assert!(bases >= 1, "what was drawn before the log isn't in it");
+        assert!(bases >= 12, "what was drawn before the log isn't in it: {bases} layers");
 
         let Some(again) = session(256, 256) else { return };
         let mut last = Vec::new();
