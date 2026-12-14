@@ -180,6 +180,9 @@ pub(crate) fn canvas_size(events: &[Event]) -> Option<(u32, u32)> {
     })
 }
 
+/// How many times the room a replay canvas has its layers' base may be (the rest is parked compressed).
+const HEAVY_BASE_TIMES: u64 = 6;
+
 /// A log's steps being laid on a session, one at a time.
 pub(crate) struct Replayer {
     bank: HashMap<u32, Brush>,
@@ -508,6 +511,25 @@ impl CanvasSession {
                 canvas.set_resident_budget((canvas.resident_budget() / 3).max(layer * 4));
             }
             st.canvas.as_ref()?;
+            // a base too heavy for this device to hold beside the artwork's own canvas would have the system
+            // end the app for memory while the first picture is made: say no here, and the app can say why
+            let layer = u64::from(size.0) * u64::from(size.1) * 4;
+            let based = events
+                .iter()
+                .filter_map(|event| match event {
+                    Event::Base { layer, .. } => Some(*layer),
+                    _ => None,
+                })
+                .collect::<std::collections::HashSet<_>>()
+                .len();
+            let based = u64::try_from(based).unwrap_or(u64::MAX);
+            let room = st.canvas.as_ref().map_or(0, |canvas| canvas.resident_budget());
+            if based * layer > room.saturating_mul(HEAVY_BASE_TIMES).max(layer * 8) {
+                log::warn!(
+                    "stroke replay: refused, {based} painted layers of {layer} bytes against room for {room} bytes"
+                );
+                return None;
+            }
         }
         log::info!("stroke replay: a canvas of {}x{} made", size.0, size.1);
         let replayer = std::sync::Mutex::new(Replayer::new(&session, &events));
