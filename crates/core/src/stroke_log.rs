@@ -83,6 +83,16 @@ pub(crate) enum Event {
     },
     /// The document as it was when the log began, whole (see `stroke_log_doc`).
     Doc(Vec<u8>),
+    /// What a step that no stroke made (a fill, a transform, a filter, liquify, text) left in the
+    /// rectangle `rect` (x, y, width, height) of `layer`: its pixels, premultiplied RGBA8, compressed.
+    /// With `ride` it is part of the step before it (one that changed the document too), else a step
+    /// of its own.
+    Patch {
+        layer: u64,
+        rect: [u32; 4],
+        ride: bool,
+        packed: Vec<u8>,
+    },
 }
 
 /// A length with this bit set says the payload begins with its kind, and isn't a stroke or a mark.
@@ -91,6 +101,7 @@ const BRUSH_KIND: u8 = 1;
 const SAME_KIND: u8 = 2;
 const CHANGE_KIND: u8 = 3;
 const DOC_KIND: u8 = 4;
+const PATCH_KIND: u8 = 5;
 
 /// The payloads of the marks.
 const UNDO_MARK: u8 = 1;
@@ -266,6 +277,17 @@ pub(crate) fn frame_event(event: &Event) -> Vec<u8> {
             payload.extend_from_slice(patch);
             typed(framed(&payload))
         }
+        Event::Patch { layer, rect, ride, packed } => {
+            let mut payload = Vec::with_capacity(packed.len() + 26);
+            payload.push(PATCH_KIND);
+            payload.extend_from_slice(&layer.to_le_bytes());
+            for side in rect {
+                payload.extend_from_slice(&side.to_le_bytes());
+            }
+            payload.push(u8::from(*ride));
+            payload.extend_from_slice(packed);
+            typed(framed(&payload))
+        }
         Event::Doc(json) => {
             let mut payload = vec![DOC_KIND];
             payload.extend_from_slice(json);
@@ -314,6 +336,16 @@ fn decode_typed(payload: &[u8]) -> Option<Event> {
             Some(Event::Change { name, patch: rest.get(2usize.checked_add(len)?..)?.to_vec() })
         }
         DOC_KIND => Some(Event::Doc(rest.to_vec())),
+        PATCH_KIND => {
+            let layer = u64::from_le_bytes(<[u8; 8]>::try_from(rest.get(..8)?).ok()?);
+            let mut rect = [0u32; 4];
+            for (i, side) in rect.iter_mut().enumerate() {
+                let at = 8 + i * 4;
+                *side = u32::from_le_bytes(<[u8; 4]>::try_from(rest.get(at..at + 4)?).ok()?);
+            }
+            let ride = *rest.get(24)? != 0;
+            Some(Event::Patch { layer, rect, ride, packed: rest.get(25..)?.to_vec() })
+        }
         SAME_KIND => {
             let id = u32::from_le_bytes(<[u8; 4]>::try_from(rest.get(..4)?).ok()?);
             let of = u32::from_le_bytes(<[u8; 4]>::try_from(rest.get(4..8)?).ok()?);
@@ -378,13 +410,32 @@ pub(crate) fn read_all(bytes: &[u8]) -> (Vec<Event>, usize) {
 /// back, and a new step leaves nothing to redo. An undo or redo with nothing to act on (the log
 /// began after the step it acts on) does nothing.
 pub(crate) fn steps(events: &[Event]) -> Vec<&Event> {
-    let mut done: Vec<&Event> = Vec::new();
-    let mut undone: Vec<&Event> = Vec::new();
+    step_groups(events).into_iter().map(|(step, _)| step).collect()
+}
+
+/// [`steps`], each with the patches that ride on it (what it left in the layers' pixels besides).
+pub(crate) fn step_groups(events: &[Event]) -> Vec<(&Event, Vec<&Event>)> {
+    // every step made, with what rides on it; the steps on the canvas and those undone go by number
+    let mut made: Vec<(&Event, Vec<&Event>)> = Vec::new();
+    let mut done: Vec<usize> = Vec::new();
+    let mut undone: Vec<usize> = Vec::new();
     for event in events {
         match event {
-            Event::Stroke(_) | Event::Change { .. } => {
-                done.push(event);
+            Event::Stroke(_) | Event::Change { .. } | Event::Patch { ride: false, .. } => {
+                made.push((event, Vec::new()));
+                done.push(made.len() - 1);
                 undone.clear();
+            }
+            Event::Patch { ride: true, .. } => {
+                // (one with no step before it, the log having begun after it, is a step of its own)
+                match made.last_mut() {
+                    Some((_, riders)) => riders.push(event),
+                    None => {
+                        made.push((event, Vec::new()));
+                        done.push(made.len() - 1);
+                        undone.clear();
+                    }
+                }
             }
             Event::Undo => {
                 if let Some(step) = done.pop() {
@@ -399,7 +450,7 @@ pub(crate) fn steps(events: &[Event]) -> Vec<&Event> {
             Event::Brush { .. } | Event::BrushSame { .. } | Event::Doc(_) => {}
         }
     }
-    done
+    done.into_iter().filter_map(|i| made.get(i).cloned()).collect()
 }
 
 /// The strokes on the canvas once the events are applied (see [`steps`]).
@@ -438,6 +489,11 @@ impl Log {
     /// A change to the document called `name`, as `patch`.
     pub(crate) fn add_change(&self, name: &str, patch: &[u8]) -> std::io::Result<()> {
         self.write(&frame_event(&Event::Change { name: name.to_owned(), patch: patch.to_vec() }))
+    }
+
+    /// What a step left in a rectangle of a layer (see [`Event::Patch`]).
+    pub(crate) fn add_patch(&self, layer: u64, rect: [u32; 4], ride: bool, packed: &[u8]) -> std::io::Result<()> {
+        self.write(&frame_event(&Event::Patch { layer, rect, ride, packed: packed.to_vec() }))
     }
 
     /// The document as it is, whole.
@@ -796,5 +852,48 @@ mod tests {
         assert_eq!(events.first(), Some(&Event::Doc(vec![7; 300])));
         assert_eq!(events.get(1), Some(&Event::Change { name: "Toggle visibility".to_owned(), patch: vec![9; 40] }));
         assert_eq!(events.len(), 3);
+    }
+
+    fn patch(layer: u64, ride: bool) -> Event {
+        Event::Patch { layer, rect: [1, 2, 3, 4], ride, packed: vec![layer as u8; 10] }
+    }
+
+    #[test]
+    fn patches_are_kept_and_read_back() {
+        let mut bytes = Vec::new();
+        bytes.extend(frame_event(&patch(7, false)));
+        bytes.extend(frame_event(&patch(8, true)));
+        bytes.extend(frame(&stroke(0, 3)));
+        let (events, used) = read_all(&bytes);
+        assert_eq!(used, bytes.len());
+        assert_eq!(events.first(), Some(&patch(7, false)));
+        assert_eq!(events.get(1), Some(&patch(8, true)));
+        assert_eq!(events.len(), 3);
+    }
+
+    #[test]
+    fn a_patch_is_a_step_of_its_own_or_rides_on_the_one_before() {
+        let change = Event::Change { name: "Merge".to_owned(), patch: vec![1] };
+        let events = vec![
+            Event::Stroke(stroke(0, 3)),
+            change.clone(),
+            patch(1, true),
+            patch(2, true),
+            patch(3, false),
+            patch(4, true),
+        ];
+        let groups = step_groups(&events);
+        assert_eq!(groups.len(), 3);
+        assert_eq!(groups.get(1).map(|g| g.1.len()), Some(2));
+        assert_eq!(groups.get(2).map(|g| (g.0, g.1.len())), Some((&patch(3, false), 1)));
+        // one undo takes a step with what rides on it
+        let mut with_undo = events.clone();
+        with_undo.push(Event::Undo);
+        with_undo.push(Event::Undo);
+        let left = step_groups(&with_undo);
+        assert_eq!(left.len(), 1);
+        assert!(matches!(left.first(), Some((Event::Stroke(_), _))));
+        with_undo.push(Event::Redo);
+        assert_eq!(step_groups(&with_undo).len(), 2);
     }
 }

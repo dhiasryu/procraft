@@ -1021,6 +1021,8 @@ impl State {
             .samples
             .iter()
             .any(|s| s.pos.x >= -reach && s.pos.x <= width + reach && s.pos.y >= -reach && s.pos.y <= height + reach);
+        // (what steps before it left in the pixels is in the log before it)
+        self.log_patches();
         if on_canvas
             && let Some(log) = &self.stroke_log
             && let Err(e) = log.append(&last.logged())

@@ -1141,6 +1141,11 @@ pub(crate) struct State {
     log_brushes_due: Vec<(u32, usize, usize)>,
     /// The names of the document changes the log has, which undo and redo of them are marked by.
     log_steps: std::collections::HashSet<String>,
+    /// The undo steps (numbered as the canvas made them) whose pixels the stroke log holds as patches:
+    /// undoing or redoing one is marked in it.
+    log_made: std::collections::HashSet<u64>,
+    /// The step the last patch the log was given was of.
+    log_last_made: u64,
     /// While a stroke log is replayed: how the view was (see `stroke_replay.rs`).
     replay: Option<stroke_replay::ReplayLook>,
     /// The last shape kept, which undo gives back the stroke it was made of; and the shape whose
@@ -1385,6 +1390,41 @@ impl State {
         self.give_layer_filters();
         if let (Some(canvas), Some(gpu)) = (self.canvas.as_mut(), self.gpu.as_ref()) {
             canvas.render(gpu, &mut self.doc, None);
+        }
+    }
+
+    /// Has the canvas keep what steps that no stroke made change, while there is a stroke log to hold it.
+    fn note_canvas_steps(&mut self) {
+        let on = self.stroke_log.is_some();
+        self.log_made.clear();
+        self.log_last_made = 0;
+        if let Some(canvas) = self.canvas.as_mut() {
+            canvas.note_steps(on);
+        }
+    }
+
+    /// Logs what steps that no stroke made (a fill, a transform, a filter, liquify, text) left in the
+    /// layers' pixels, in the order they were made, as the canvas has kept it (see `Canvas::note_steps`).
+    fn log_patches(&mut self) {
+        let patches = match self.canvas.as_mut() {
+            Some(canvas) if self.stroke_log.is_some() => canvas.take_step_patches(),
+            _ => return,
+        };
+        let Some(log) = &self.stroke_log else { return };
+        for patch in patches {
+            // a step that changed the document too is one with its change, logged before it
+            let ride = self.log_last_made == patch.made
+                || (patch.structural && patch.name.as_deref().is_some_and(|name| self.log_steps.contains(name)));
+            let side = |v: i32| u32::try_from(v).unwrap_or(0);
+            let (x, y) = (side(patch.rect.x0), side(patch.rect.y0));
+            let rect = [x, y, side(patch.rect.x1).saturating_sub(x), side(patch.rect.y1).saturating_sub(y)];
+            match log.add_patch(patch.layer.0, rect, ride, &patch.packed) {
+                Ok(()) => {
+                    self.log_made.insert(patch.made);
+                    self.log_last_made = patch.made;
+                }
+                Err(e) => log::warn!("logging what a step changed: {e}"),
+            }
         }
     }
 
@@ -1764,6 +1804,7 @@ impl State {
             Ok((c, hashes, unread)) => {
                 self.layers_unread(unread);
                 self.canvas = Some(c);
+                self.note_canvas_steps();
                 self.put_opened_stores(&hashes);
                 // what its filter layers run, as the plugins on offer them
                 self.give_layer_filters();
@@ -2788,6 +2829,8 @@ impl Shared {
     }
 
     fn frame(&self, st: &mut State) {
+        // (what the steps drawn so far left in the pixels goes to the stroke log, if there is one)
+        st.log_patches();
         // version 2 plugins told the layers changed, if any listens (never of a plugin's own change)
         if st.revision != st.v2_told_revision && st.plugin_stepping == 0 {
             let event = plugin_host::PluginEvent::LayerChange;
@@ -2853,6 +2896,7 @@ impl Shared {
                 st.layers_unread(unread);
                 st.pending_pixels.clear();
                 st.canvas = Some(c);
+                st.note_canvas_steps();
                 st.put_opened_stores(&hashes);
             }
             Ok((stale, _, unread)) => {
@@ -3300,6 +3344,8 @@ impl CanvasSession {
             log_brush_next: 0,
             log_brush_files: Vec::new(),
             log_steps: std::collections::HashSet::new(),
+            log_made: std::collections::HashSet::new(),
+            log_last_made: 0,
             replay: None,
             log_brushes_due: Vec::new(),
             kept_shape: None,
@@ -4076,10 +4122,17 @@ fn log_brushes_due(session: &CanvasSession) {
 
 /// A stroke or document change taken back (`undo`) or brought back is marked in the stroke log, when it is on: `name`
 /// is what the step was called, and only a stroke's is a mark (the other steps aren't logged yet).
-fn log_stroke_step(session: &CanvasSession, undo: bool, name: Option<&str>) {
-    let Some(name) = name else { return };
-    let st = session.shared.lock();
-    if !(matches!(name, "Paint stroke" | "Erase stroke") || st.log_steps.contains(name)) {
+fn log_stroke_step(session: &CanvasSession, undo: bool, name: Option<&str>, before: (usize, usize)) {
+    let mut guard = session.shared.lock();
+    // (what the step left in the pixels comes before the mark that takes it off)
+    guard.log_patches();
+    let st = &*guard;
+    let named = name.is_some_and(|name| matches!(name, "Paint stroke" | "Erase stroke") || st.log_steps.contains(name));
+    let patched = st.canvas.as_deref().is_some_and(|canvas| {
+        let step = if undo { canvas.redo_step() } else { canvas.undo_step() };
+        canvas.steps_ahead() != before && step.is_some_and(|made| st.log_made.contains(&made))
+    });
+    if !(named || patched) {
         return;
     }
     if let Some(log) = &st.stroke_log
@@ -4186,7 +4239,9 @@ impl CanvasSession {
     /// Logs each stroke kept to the file at `path` (it is added to), or stops logging with none.
     pub fn set_stroke_log(&self, path: Option<String>) {
         let mut st = self.shared.lock();
+        st.log_patches();
         st.stroke_log = path.map(|p| crate::stroke_log::Log::new(std::path::Path::new(&p)));
+        st.note_canvas_steps();
         // brushes already in the file are known by their numbers there, not by what this session has seen
         st.log_brushes.clear();
         st.log_brushes_due.clear();
@@ -4207,7 +4262,8 @@ impl CanvasSession {
     /// How many strokes the stroke log says are on the canvas (an undone one isn't counted, a redone
     /// one is): 0 when it is off or nothing is in it.
     pub fn stroke_log_strokes(&self) -> u32 {
-        let guard = self.shared.lock();
+        let mut guard = self.shared.lock();
+        guard.log_patches();
         guard.stroke_log.as_ref().map_or(0, |log| {
             let events = log.read();
             u32::try_from(crate::stroke_log::visible(&events).len()).unwrap_or(u32::MAX)
@@ -4216,7 +4272,9 @@ impl CanvasSession {
 
     /// The stroke log's size, bytes: 0 when it is off or nothing is in it.
     pub fn stroke_log_bytes(&self) -> u64 {
-        self.shared.lock().stroke_log.as_ref().map_or(0, |log| log.bytes())
+        let mut guard = self.shared.lock();
+        guard.log_patches();
+        guard.stroke_log.as_ref().map_or(0, |log| log.bytes())
     }
 
     /// How many frames a second the screen shows at most (its fastest refresh): frames are drawn
@@ -4671,7 +4729,7 @@ impl CanvasSession {
         let before = self.steps_ahead();
         let name = self.undo_now();
         self.note_step(trail::Act::Undo, before, name.as_deref());
-        log_stroke_step(self, true, name.as_deref());
+        log_stroke_step(self, true, name.as_deref(), before);
         name
     }
 
@@ -4759,7 +4817,7 @@ impl CanvasSession {
         let before = self.steps_ahead();
         let name = self.redo_now();
         self.note_step(trail::Act::Redo, before, name.as_deref());
-        log_stroke_step(self, false, name.as_deref());
+        log_stroke_step(self, false, name.as_deref(), before);
         name
     }
 

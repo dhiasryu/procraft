@@ -184,7 +184,8 @@ pub(crate) fn canvas_size(events: &[Event]) -> Option<(u32, u32)> {
 pub(crate) struct Replayer {
     bank: HashMap<u32, Brush>,
     doc: Option<Value>,
-    steps: Vec<Event>,
+    /// The steps to lay, each with the patches that ride on it.
+    steps: Vec<(Event, Vec<Event>)>,
     next: usize,
     shown: Option<u32>,
     made: Replayed,
@@ -217,7 +218,10 @@ impl Replayer {
             session.replay_document(base);
         }
         session.replay_slot();
-        let steps = crate::stroke_log::steps(events).into_iter().cloned().collect();
+        let steps = crate::stroke_log::step_groups(events)
+            .into_iter()
+            .map(|(step, riders)| (step.clone(), riders.into_iter().cloned().collect()))
+            .collect();
         Replayer { bank, doc, steps, next: 0, shown: None, made: Replayed::default() }
     }
 
@@ -238,7 +242,7 @@ impl Replayer {
 
     /// Lays the next step; none when there are no more, else whether it could be.
     pub(crate) fn lay_next(&mut self, session: &CanvasSession) -> Option<bool> {
-        let step = self.steps.get(self.next)?;
+        let (step, riders) = self.steps.get(self.next)?;
         self.next += 1;
         let laid = match step {
             Event::Change { patch, .. } => {
@@ -255,8 +259,10 @@ impl Replayer {
                 }
             }
             Event::Stroke(record) => session.replay_stroke(record, &self.bank, &mut self.shown),
+            Event::Patch { .. } => session.replay_patch(step),
             _ => false,
         };
+        let laid = riders.iter().fold(laid, |laid, rider| session.replay_patch(rider) || laid);
         if laid {
             self.made.laid += 1;
         } else {
@@ -279,6 +285,21 @@ impl CanvasSession {
         }
         self.shared.lock().replay = None;
         replayer.made()
+    }
+
+    /// What a step left in a rectangle of a layer, put there as it was (`event` a [`Event::Patch`]).
+    fn replay_patch(&self, event: &Event) -> bool {
+        let Event::Patch { layer, rect: [x, y, width, height], packed, .. } = event else { return false };
+        let Some(len) = (*width as usize).checked_mul(*height as usize).and_then(|n| n.checked_mul(4)) else {
+            return false;
+        };
+        let Some(pixels) = procraft_engine::applz4::decode(packed, len).filter(|p| p.len() == len) else {
+            return false;
+        };
+        let mut st = self.shared.lock();
+        let Some(canvas) = st.canvas.as_mut() else { return false };
+        canvas.put_layer_region(LayerId(*layer), *x, *y, *width, *height, pixels);
+        true
     }
 
     /// The document `value` made the session's.
@@ -556,6 +577,59 @@ mod tests {
         assert_eq!(made, Replayed { laid: 6, left: 0 });
         // (a stroke's positions are kept to a sixty-fourth of a pixel)
         assert!(worst * 200 < shown.len() / 4, "{worst} pixels differ");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// What no stroke made (a flip, a fill, a clear), kept in the log as the pixels it left, comes back in
+    /// the replay. Skipped without a GPU.
+    #[test]
+    fn what_no_stroke_made_plays_again_from_the_pixels_it_left() {
+        let Some(drawn) = session(256, 256) else { return };
+        let dir = std::env::temp_dir().join(format!("stroke-replay-patch-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("strokes.log");
+        drawn.set_stroke_log(Some(path.to_string_lossy().into_owned()));
+        let mut stages: Vec<Vec<u8>> = Vec::new();
+        let mut keep = |s: &CanvasSession| stages.push(s.canvas_thumbnail(256).expect("a picture").rgba);
+        drawn.set_color(0.9, 0.2, 0.1);
+        draw(&drawn, &curve(20.0, 60.0, 1.0));
+        keep(&drawn);
+        drawn.flip_canvas(true);
+        // (the log is told what a step left once the canvas has drawn it)
+        drawn.canvas_thumbnail(256);
+        keep(&drawn);
+        let top = drawn.add_layer();
+        drawn.set_color(0.1, 0.6, 0.3);
+        assert!(drawn.fill_layer(top));
+        drawn.canvas_thumbnail(256);
+        keep(&drawn);
+        draw(&drawn, &curve(50.0, 170.0, 3.0));
+        keep(&drawn);
+        drawn.undo();
+        keep(&drawn);
+        drawn.canvas_thumbnail(256);
+        let events = Log::new(&path).read();
+        let patches = events.iter().filter(|e| matches!(e, Event::Patch { .. })).count();
+        eprintln!(
+            "{} events, {patches} of them patches, {} steps",
+            events.len(),
+            crate::stroke_log::steps(&events).len()
+        );
+        assert!(patches >= 2, "what the flip and the fill left isn't in the log");
+
+        let Some(again) = session(256, 256) else { return };
+        let mut last = Vec::new();
+        let made = again.replay_log(&events, |s, n| {
+            last = s.canvas_thumbnail(256).expect("a picture").rgba;
+            eprintln!("step {n}: {} pixels differ by more than 8", differ(stages.get(n).expect("a stage"), &last, 8).0);
+        });
+        eprintln!("replayed {made:?}");
+        let want = stages.last().expect("a picture");
+        let (count, most) = differ(want, &last, 8);
+        eprintln!("the last picture: {count} pixels differ by more than 8, the most by {most}");
+        assert_eq!(made.left, 0);
+        assert!(count * 200 < want.len() / 4, "{count} pixels differ");
         let _ = std::fs::remove_dir_all(&dir);
     }
 

@@ -3681,6 +3681,29 @@ struct Packing {
     done: mpsc::Receiver<Vec<Option<Vec<u8>>>>,
 }
 
+/// The pixels one undo step changed on a layer, as they were once it was drawn (premultiplied RGBA8, row
+/// by row, compressed with [`procraft_engine::applz4`]): see [`Canvas::note_steps`].
+pub struct StepPatch {
+    /// The step ([`Canvas::steps_made`] once it was made).
+    pub made: u64,
+    /// What the step was called, if it was named.
+    pub name: Option<String>,
+    /// Whether it changed the document (its layers) too.
+    pub structural: bool,
+    pub layer: LayerId,
+    pub rect: IRect,
+    pub packed: Vec<u8>,
+}
+
+/// A step's change to a layer's pixels, to be read once drawn (see [`Canvas::note_steps`]).
+struct StepNote {
+    made: u64,
+    layer: LayerId,
+    rect: IRect,
+    structural: bool,
+    name: Option<String>,
+}
+
 /// One undoable step: the document as it was (for structural changes) and the pixels it changed.
 struct Step {
     /// Which step it was ([`Canvas::steps_made`] once it was made); kept through undo and redo.
@@ -4235,6 +4258,13 @@ pub struct Canvas {
     selection_edge: bool,
     /// Counts the undo steps ever made, so that a change since some moment shows.
     steps_made: u64,
+    /// Whether the pixels each step changes (other than a stroke's) are kept to be taken (see
+    /// [`Canvas::note_steps`]).
+    noting_steps: bool,
+    /// What steps changed that is still to be read once drawn: the step, its layer and the rectangle.
+    step_notes: Vec<StepNote>,
+    /// What those were read as, kept until taken.
+    step_patches: Vec<StepPatch>,
     /// The steps made when [`Canvas::mark_steps`] was last done.
     mark: Option<u64>,
     /// The name the next step made takes.
@@ -4751,6 +4781,9 @@ impl Canvas {
             fill_preview: None,
             selection_edge: false,
             steps_made: 0,
+            noting_steps: false,
+            step_notes: Vec::new(),
+            step_patches: Vec::new(),
             mark: None,
             next_name: None,
             within: None,
@@ -8702,6 +8735,7 @@ impl Canvas {
         while more {
             more = self.render_piece(gpu, doc, None);
         }
+        self.read_step_notes(gpu);
         if shown {
             self.last_render = RenderNote {
                 in_place: self.render_laid.0,
@@ -8712,6 +8746,49 @@ impl Canvas {
                 left: self.relaying || self.catching_up,
                 tips: self.tip_work,
             };
+        }
+    }
+
+    /// Keeps (or stops keeping) what each undo step changes besides a stroke's: from now on, once a
+    /// step is drawn, the pixels of the rectangle it changed are read and kept, compressed, to be
+    /// taken with [`Canvas::take_step_patches`]. The stroke log's way of having what no stroke
+    /// made (a fill, a transform, a filter, liquify, text).
+    pub fn note_steps(&mut self, on: bool) {
+        self.noting_steps = on;
+        if !on {
+            self.step_notes.clear();
+            self.step_patches.clear();
+        }
+    }
+
+    /// The pixels steps changed since last taken, in the order the steps were made.
+    pub fn take_step_patches(&mut self) -> Vec<StepPatch> {
+        std::mem::take(&mut self.step_patches)
+    }
+
+    /// Reads what the steps noted changed (as the canvas is drawn now), each rectangle once for a step.
+    fn read_step_notes(&mut self, gpu: &Gpu) {
+        if self.step_notes.is_empty() {
+            return;
+        }
+        let mut seen: Vec<(u64, LayerId, IRect)> = Vec::new();
+        for StepNote { made, layer, rect, structural, name } in std::mem::take(&mut self.step_notes) {
+            if seen.contains(&(made, layer, rect)) {
+                continue;
+            }
+            seen.push((made, layer, rect));
+            let rect = rect.intersect(self.full());
+            if rect.is_empty() {
+                continue;
+            }
+            match self.read_layer_part(gpu, layer, rect) {
+                Ok(pixels) if !pixels.is_empty() => {
+                    let packed = procraft_engine::applz4::encode(&pixels);
+                    self.step_patches.push(StepPatch { made, name, structural, layer, rect, packed });
+                }
+                Ok(_) => {}
+                Err(e) => log::warn!("keeping what a step changed: {e}"),
+            }
         }
     }
 
@@ -12481,6 +12558,15 @@ impl Canvas {
         step.made = self.steps_made;
         if step.name.is_none() {
             step.name = self.next_name.take();
+        }
+        if self.noting_steps && !matches!(step.name.as_deref(), Some("Paint stroke" | "Erase stroke")) {
+            let (made, structural, name) = (step.made, step.doc.is_some(), step.name.clone());
+            let full = self.full();
+            let note = |layer, rect| StepNote { made, layer, rect, structural, name: name.clone() };
+            self.step_notes.extend(step.pixels.iter().map(|s| note(s.layer, s.rect)));
+            if let Some((layers, _)) = &step.flip {
+                self.step_notes.extend(layers.iter().map(|id| note(*id, full)));
+            }
         }
         for dropped in std::mem::take(&mut self.redo) {
             self.keep_spare_snapshot(dropped);
