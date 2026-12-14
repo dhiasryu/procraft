@@ -272,6 +272,33 @@ impl Replayer {
     }
 }
 
+/// The signature a PNG begins with (a patch kept as one, see [`patch_kept`]).
+const PNG_SIGNATURE: [u8; 8] = [0x89, b'P', b'N', b'G', 0x0d, 0x0a, 0x1a, 0x0a];
+
+/// A patch's pixels (`packed` as the canvas keeps them, `width` x `height`) as the log keeps them: a PNG
+/// (its rows filtered, then deflated) where that is less than they take packed, else as they are.
+pub(crate) fn patch_kept(packed: Vec<u8>, width: u32, height: u32) -> Vec<u8> {
+    let len = (width as usize).saturating_mul(height as usize).saturating_mul(4);
+    let Some(pixels) = procraft_engine::applz4::decode(&packed, len).filter(|p| p.len() == len) else {
+        return packed;
+    };
+    match crate::project::png_of(width, height, &pixels) {
+        Ok(png) if png.len() < packed.len() => png,
+        _ => packed,
+    }
+}
+
+/// The pixels of a patch as the log keeps it (see [`patch_kept`]): premultiplied RGBA8, `width` x `height`.
+pub(crate) fn patch_pixels(packed: &[u8], width: u32, height: u32) -> Option<Vec<u8>> {
+    let len = (width as usize).checked_mul(height as usize)?.checked_mul(4)?;
+    let pixels = if packed.starts_with(&PNG_SIGNATURE) {
+        crate::project::png_pixels(packed, width, height).ok()?
+    } else {
+        procraft_engine::applz4::decode(packed, len)?
+    };
+    (pixels.len() == len).then_some(pixels)
+}
+
 impl CanvasSession {
     /// Lays the steps of the log `events` on this session, which is to be blank, as big as the log's
     /// canvas (see [`canvas_size`]), with a view showing its pixels as they are; `after` is told
@@ -293,9 +320,7 @@ impl CanvasSession {
         let Some(len) = (*width as usize).checked_mul(*height as usize).and_then(|n| n.checked_mul(4)) else {
             return false;
         };
-        let Some(pixels) = procraft_engine::applz4::decode(packed, len).filter(|p| p.len() == len) else {
-            return false;
-        };
+        let Some(pixels) = patch_pixels(packed, *width, *height) else { return false };
         let mut st = self.shared.lock();
         let Some(canvas) = st.canvas.as_mut() else { return false };
         canvas.put_layer_region(LayerId(*layer), *x, *y, *width, *height, pixels);
@@ -578,6 +603,27 @@ mod tests {
         // (a stroke's positions are kept to a sixty-fourth of a pixel)
         assert!(worst * 200 < shown.len() / 4, "{worst} pixels differ");
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// A patch kept as a PNG gives back its pixels, and takes less than the canvas's packing of a soft picture.
+    #[test]
+    fn a_patch_kept_smaller_gives_back_its_pixels() {
+        let (w, h) = (96u32, 64u32);
+        // (a soft ramp, as a blur leaves)
+        let pixels: Vec<u8> = (0..w * h)
+            .flat_map(|i| {
+                let (x, y) = (i % w, i / w);
+                let v = ((x * 2 + y) % 256) as u8;
+                [v, v / 2, 255 - v, 255]
+            })
+            .collect();
+        let packed = procraft_engine::applz4::encode(&pixels);
+        let kept = patch_kept(packed.clone(), w, h);
+        eprintln!("{} bytes packed, {} kept", packed.len(), kept.len());
+        assert!(kept.len() <= packed.len());
+        assert_eq!(patch_pixels(&kept, w, h), Some(pixels.clone()));
+        assert_eq!(patch_pixels(&packed, w, h), Some(pixels));
+        assert_eq!(patch_pixels(&kept, w + 1, h), None);
     }
 
     /// What no stroke made (a flip, a fill, a clear), kept in the log as the pixels it left, comes back in

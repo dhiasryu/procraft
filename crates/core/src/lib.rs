@@ -1427,7 +1427,8 @@ impl State {
             let side = |v: i32| u32::try_from(v).unwrap_or(0);
             let (x, y) = (side(patch.rect.x0), side(patch.rect.y0));
             let rect = [x, y, side(patch.rect.x1).saturating_sub(x), side(patch.rect.y1).saturating_sub(y)];
-            match log.add_patch(patch.layer.0, rect, ride, &patch.packed) {
+            let packed = stroke_replay::patch_kept(patch.packed, rect[2], rect[3]);
+            match log.add_patch(patch.layer.0, rect, ride, &packed) {
                 Ok(()) => {
                     self.log_made.insert(patch.made);
                     self.log_last_made = patch.made;
