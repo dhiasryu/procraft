@@ -200,3 +200,11 @@ Branch: `timelapse-stroke`
 - Android: `StrokeVideo.make` (frame ke `VideoWriter`, jumlah langkah per frame mengikuti durasi, 1 dtk terakhir
   menahan gambar akhir) dan menu Actions → Time-lapse → "Export video from stroke log" dengan pilihan durasi
   6/10/30/60/120/180/300 detik. Tanpa intro; kualitas/resolusi mengikuti setelan time-lapse yang ada.
+
+## 2026-12-14 — Langkah 3: operasi non-goresan dicatat sebagai piksel hasilnya
+
+- Semua langkah undo yang bukan goresan (fill, flip, transform, filter, liquify, teks, hapus/gabung layer, dll.) lewat satu titik: `Canvas::push_step`. Setelah digambar, `Canvas::render` membaca area piksel yang berubah (`StepPatch`, dikompres applz4).
+- Log punya event baru `Patch{layer, rect, ride, packed}`. `ride` = menempel pada langkah sebelumnya (langkah yang juga mengubah dokumen); selain itu ia langkah sendiri. Undo/redo langkah bertambalan ditandai lewat nomor langkah kanvas (`log_made`).
+- Replay menaruh tambalan lewat `put_layer_region`. Tes GPU baru (`what_no_stroke_made_plays_again_...`): flip + fill + goresan + undo, gambar akhir identik (0 piksel beda).
+- Harga: ukuran log naik sebanding area yang berubah (filter/transform layar penuh bisa beberapa MB per langkah). Belum ada batas atau kebijakan hemat.
+- Belum tercakup: perubahan piksel tanpa langkah undo (teks yang sedang diketik, lapisan plugin), kanvas lama tanpa dasar piksel.
