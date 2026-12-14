@@ -49,7 +49,8 @@ object StrokeVideo {
         try {
             val made = VideoWriter.make(out, w, h, fps.toFloat(), frames, mime, settings.bitsPerPixel, check = false) { n, pixels ->
                 if (!going(n / frames.toFloat())) return@make false
-                val target = if (n >= moving) steps.toLong() else ((n + 1).toLong() * steps + moving - 1) / moving
+                // (the first frame is the blank canvas, before any step)
+                val target = if (n >= moving) steps.toLong() else (n.toLong() * steps + moving - 1) / moving
                 val gone = replay.advance(target.toUInt()).toInt()
                 // (a picture is taken only where steps were laid since the last)
                 if (gone != shown) {

@@ -4268,14 +4268,14 @@ impl CanvasSession {
         }
     }
 
-    /// How many strokes the stroke log says are on the canvas (an undone one isn't counted, a redone
+    /// How many steps (strokes and changes) the stroke log says are on the canvas (an undone one isn't counted, a redone
     /// one is): 0 when it is off or nothing is in it.
     pub fn stroke_log_strokes(&self) -> u32 {
         let mut guard = self.shared.lock();
         guard.log_patches();
         guard.stroke_log.as_ref().map_or(0, |log| {
             let events = log.read();
-            u32::try_from(crate::stroke_log::visible(&events).len()).unwrap_or(u32::MAX)
+            u32::try_from(crate::stroke_log::steps(&events).len()).unwrap_or(u32::MAX)
         })
     }
 
