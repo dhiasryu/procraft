@@ -93,6 +93,13 @@ pub(crate) enum Event {
         ride: bool,
         packed: Vec<u8>,
     },
+    /// What a layer held when the log began on an artwork that had something on it, in the rectangle `rect`
+    /// (x, y, width, height), as a patch keeps it: not a step, the replay begins with it.
+    Base {
+        layer: u64,
+        rect: [u32; 4],
+        packed: Vec<u8>,
+    },
     /// Layer `to` is a copy, whole, of layer `from` as it is then (a duplicate): a step, or part of the one
     /// before it as a patch is (`ride`).
     Copy {
@@ -110,6 +117,7 @@ const CHANGE_KIND: u8 = 3;
 const DOC_KIND: u8 = 4;
 const PATCH_KIND: u8 = 5;
 const COPY_KIND: u8 = 6;
+const BASE_KIND: u8 = 7;
 
 /// The payloads of the marks.
 const UNDO_MARK: u8 = 1;
@@ -285,6 +293,16 @@ pub(crate) fn frame_event(event: &Event) -> Vec<u8> {
             payload.extend_from_slice(patch);
             typed(framed(&payload))
         }
+        Event::Base { layer, rect, packed } => {
+            let mut payload = Vec::with_capacity(packed.len() + 25);
+            payload.push(BASE_KIND);
+            payload.extend_from_slice(&layer.to_le_bytes());
+            for side in rect {
+                payload.extend_from_slice(&side.to_le_bytes());
+            }
+            payload.extend_from_slice(packed);
+            typed(framed(&payload))
+        }
         Event::Copy { from, to, ride } => {
             let mut payload = vec![COPY_KIND];
             payload.extend_from_slice(&from.to_le_bytes());
@@ -351,6 +369,15 @@ fn decode_typed(payload: &[u8]) -> Option<Event> {
             Some(Event::Change { name, patch: rest.get(2usize.checked_add(len)?..)?.to_vec() })
         }
         DOC_KIND => Some(Event::Doc(rest.to_vec())),
+        BASE_KIND => {
+            let layer = u64::from_le_bytes(<[u8; 8]>::try_from(rest.get(..8)?).ok()?);
+            let mut rect = [0u32; 4];
+            for (i, side) in rect.iter_mut().enumerate() {
+                let at = 8 + i * 4;
+                *side = u32::from_le_bytes(<[u8; 4]>::try_from(rest.get(at..at + 4)?).ok()?);
+            }
+            Some(Event::Base { layer, rect, packed: rest.get(24..)?.to_vec() })
+        }
         COPY_KIND => {
             let from = u64::from_le_bytes(<[u8; 8]>::try_from(rest.get(..8)?).ok()?);
             let to = u64::from_le_bytes(<[u8; 8]>::try_from(rest.get(8..16)?).ok()?);
@@ -470,7 +497,7 @@ pub(crate) fn step_groups(events: &[Event]) -> Vec<(&Event, Vec<&Event>)> {
                     done.push(step);
                 }
             }
-            Event::Brush { .. } | Event::BrushSame { .. } | Event::Doc(_) => {}
+            Event::Brush { .. } | Event::BrushSame { .. } | Event::Doc(_) | Event::Base { .. } => {}
         }
     }
     done.into_iter().filter_map(|i| made.get(i).cloned()).collect()
@@ -512,6 +539,11 @@ impl Log {
     /// A change to the document called `name`, as `patch`.
     pub(crate) fn add_change(&self, name: &str, patch: &[u8]) -> std::io::Result<()> {
         self.write(&frame_event(&Event::Change { name: name.to_owned(), patch: patch.to_vec() }))
+    }
+
+    /// What a layer held when the log began (see [`Event::Base`]).
+    pub(crate) fn add_base(&self, layer: u64, rect: [u32; 4], packed: &[u8]) -> std::io::Result<()> {
+        self.write(&frame_event(&Event::Base { layer, rect, packed: packed.to_vec() }))
     }
 
     /// Layer `to` is a copy of layer `from` (see [`Event::Copy`]).
@@ -937,5 +969,16 @@ mod tests {
         let groups = step_groups(&events);
         assert_eq!(groups.len(), 1);
         assert_eq!(groups.first().map(|g| g.1.len()), Some(1));
+    }
+
+    #[test]
+    fn a_base_is_kept_and_is_no_step() {
+        let base = Event::Base { layer: 4, rect: [1, 2, 3, 4], packed: vec![5; 20] };
+        let mut bytes = frame_event(&base);
+        bytes.extend(frame(&stroke(0, 3)));
+        let (events, used) = read_all(&bytes);
+        assert_eq!(used, bytes.len());
+        assert_eq!(events.first(), Some(&base));
+        assert_eq!(step_groups(&events).len(), 1);
     }
 }

@@ -217,6 +217,12 @@ impl Replayer {
         if let Some(base) = &doc {
             session.replay_document(base);
         }
+        // what the layers held when the log began is there before the first step
+        for event in events {
+            if matches!(event, Event::Base { .. }) {
+                session.replay_patch(event);
+            }
+        }
         session.replay_slot();
         let steps = crate::stroke_log::step_groups(events)
             .into_iter()
@@ -358,8 +364,9 @@ impl CanvasSession {
             canvas.put_layer(LayerId(*to), pixels);
             return true;
         }
-        let Event::Patch { layer, rect: [x, y, width, height], packed, .. } = event else { return false };
-        let Some(len) = (*width as usize).checked_mul(*height as usize).and_then(|n| n.checked_mul(4)) else {
+        let (Event::Patch { layer, rect: [x, y, width, height], packed, .. }
+        | Event::Base { layer, rect: [x, y, width, height], packed }) = event
+        else {
             return false;
         };
         let Some(pixels) = patch_pixels(packed, *width, *height) else { return false };
@@ -758,6 +765,39 @@ mod tests {
         eprintln!("the last picture: {count} pixels differ by more than 8, the most by {most}");
         assert_eq!(made.left, 0);
         assert!(count * 200 < want.len() / 4, "{count} pixels differ");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// A log begun on an artwork that has something on it starts its replay from that. Skipped without a GPU.
+    #[test]
+    fn a_log_begun_on_a_drawn_artwork_replays_from_what_was_drawn() {
+        let Some(drawn) = session(256, 256) else { return };
+        let dir = std::env::temp_dir().join(format!("stroke-replay-base-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("strokes.log");
+        drawn.set_color(0.9, 0.2, 0.1);
+        draw(&drawn, &curve(20.0, 60.0, 1.0));
+        drawn.canvas_thumbnail(256);
+        // (the log begins now)
+        drawn.set_stroke_log(Some(path.to_string_lossy().into_owned()));
+        drawn.set_color(0.1, 0.3, 0.9);
+        draw(&drawn, &curve(50.0, 170.0, 3.0));
+        let want = drawn.canvas_thumbnail(256).expect("a picture").rgba;
+        let events = Log::new(&path).read();
+        let bases = events.iter().filter(|e| matches!(e, Event::Base { .. })).count();
+        eprintln!("{} events, {bases} of them bases", events.len());
+        assert!(bases >= 1, "what was drawn before the log isn't in it");
+
+        let Some(again) = session(256, 256) else { return };
+        let mut last = Vec::new();
+        let made = again.replay_log(&events, |s, _| last = s.canvas_thumbnail(256).expect("a picture").rgba);
+        let (count, most) = differ(&want, &last, 8);
+        eprintln!("replayed {made:?}: {count} pixels differ by more than 8, the most by {most}");
+        assert!(count * 200 < want.len() / 4, "{count} pixels differ");
+        // (the first stroke, from before the log, is in it: the picture isn't what the second stroke alone makes)
+        let background = want.get(..4).unwrap_or_default().to_vec();
+        assert!(last.chunks(4).filter(|p| *p != background.as_slice()).count() > 1000);
         let _ = std::fs::remove_dir_all(&dir);
     }
 

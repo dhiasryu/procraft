@@ -1146,6 +1146,9 @@ pub(crate) struct State {
     log_made: std::collections::HashSet<u64>,
     /// The step the last patch the log was given was of.
     log_last_made: u64,
+    /// The log began on an artwork that may have something on it, which it doesn't have yet (see
+    /// `State::log_base`).
+    log_base_due: bool,
     /// While a stroke log is replayed: how the view was (see `stroke_replay.rs`).
     replay: Option<stroke_replay::ReplayLook>,
     /// The last shape kept, which undo gives back the stroke it was made of; and the shape whose
@@ -1412,9 +1415,41 @@ impl State {
         }
     }
 
+    /// Keeps what the layers hold now in a log that has just begun (see `Event::Base`), once the canvas has
+    /// them and no stroke is open: the replay begins with it, where the artwork wasn't blank.
+    fn log_base(&mut self) {
+        if !self.log_base_due || self.stroke.is_some() || self.pixels_waiting() {
+            return;
+        }
+        if self.stroke_log.is_none() || self.canvas.is_none() || self.gpu.is_none() {
+            return;
+        }
+        self.log_base_due = false;
+        self.flush();
+        let ids: Vec<procraft_engine::document::LayerId> = self.doc.pixel_layer_ids().collect();
+        let (width, height) = (self.doc.width(), self.doc.height());
+        let (Some(canvas), Some(gpu), Some(log)) = (self.canvas.as_mut(), self.gpu.as_ref(), self.stroke_log.as_ref())
+        else {
+            return;
+        };
+        for id in ids {
+            let Ok(pixels) = canvas.read_layer(gpu, id) else { continue };
+            let blank = vec![0u8; pixels.len()];
+            // (a layer with nothing on it adds nothing)
+            let Some((rect, part)) = stroke_replay::changed_part([0, 0, width, height], Some(&blank), pixels) else {
+                continue;
+            };
+            let packed = stroke_replay::patch_kept(part, rect[2], rect[3]);
+            if let Err(e) = log.add_base(id.0, rect, &packed) {
+                log::warn!("logging what a layer held: {e}");
+            }
+        }
+    }
+
     /// Logs what steps that no stroke made (a fill, a transform, a filter, liquify, text) left in the
     /// layers' pixels, in the order they were made, as the canvas has kept it (see `Canvas::note_steps`).
     fn log_patches(&mut self) {
+        self.log_base();
         let patches = match self.canvas.as_mut() {
             Some(canvas) if self.stroke_log.is_some() => canvas.take_step_patches(),
             _ => return,
@@ -3367,6 +3402,7 @@ impl CanvasSession {
             log_steps: std::collections::HashSet::new(),
             log_made: std::collections::HashSet::new(),
             log_last_made: 0,
+            log_base_due: false,
             replay: None,
             log_brushes_due: Vec::new(),
             kept_shape: None,
@@ -4271,13 +4307,17 @@ impl CanvasSession {
         st.log_brush_files = files;
         st.log_brush_next = next;
         // a log that begins here has the document as it is, whole, for the changes to go on from
-        if let Some(log) = &st.stroke_log
-            && log.bytes() == 0
+        let fresh = st.stroke_log.as_ref().is_some_and(|log| log.bytes() == 0);
+        if fresh
+            && let Some(log) = &st.stroke_log
             && let Some(json) = stroke_log_doc::snapshot(&st.doc)
             && let Err(e) = log.add_doc(&json)
         {
             log::warn!("logging the document: {e}");
         }
+        // and what the layers hold, before its first step
+        st.log_base_due = fresh;
+        st.log_base();
     }
 
     /// How many steps (strokes and changes) the stroke log says are on the canvas (an undone one isn't counted, a redone
