@@ -4261,6 +4261,8 @@ pub struct Canvas {
     /// Whether the pixels each step changes (other than a stroke's) are kept to be taken (see
     /// [`Canvas::note_steps`]).
     noting_steps: bool,
+    /// The next stroke step made is noted too (a stroke that snapped to a shape has no pen samples to log).
+    note_stroke: bool,
     /// What steps changed that is still to be read once drawn: the step, its layer and the rectangle.
     step_notes: Vec<StepNote>,
     /// What those were read as, kept until taken.
@@ -4782,6 +4784,7 @@ impl Canvas {
             selection_edge: false,
             steps_made: 0,
             noting_steps: false,
+            note_stroke: false,
             step_notes: Vec::new(),
             step_patches: Vec::new(),
             mark: None,
@@ -8761,6 +8764,28 @@ impl Canvas {
         }
     }
 
+    /// Has the next stroke step made noted as the others are (see [`Canvas::note_steps`]): for a stroke that
+    /// became a shape, which the log has no pen samples of.
+    pub fn note_next_stroke_step(&mut self) {
+        self.note_stroke = self.noting_steps;
+    }
+
+    /// Notes that the step just made changed all of the layers `ids` (copies made, say).
+    fn note_made_layers(&mut self, ids: impl Iterator<Item = LayerId>) {
+        if !self.noting_steps {
+            return;
+        }
+        let full = self.full();
+        let (made, name) = (self.steps_made, self.undo.last().and_then(|s| s.name.clone()));
+        self.step_notes.extend(ids.map(|layer| StepNote {
+            made,
+            layer,
+            rect: full,
+            structural: true,
+            name: name.clone(),
+        }));
+    }
+
     /// The pixels steps changed since last taken, in the order the steps were made.
     pub fn take_step_patches(&mut self) -> Vec<StepPatch> {
         std::mem::take(&mut self.step_patches)
@@ -10227,6 +10252,7 @@ impl Canvas {
                     history_changed = true;
                 }
                 Op::Duplicate { pairs, before } => {
+                    let copies: Vec<LayerId> = pairs.iter().map(|(_, to)| *to).collect();
                     for (from, to) in pairs {
                         if let (Some(src), Some(dst)) = (self.layers.get(&from), self.layers.get(&to)) {
                             gpu.copy_texture_to_texture(
@@ -10246,6 +10272,7 @@ impl Canvas {
                         flip: None,
                         stores: Vec::new(),
                     });
+                    self.note_made_layers(copies.into_iter());
                     self.dirty = self.full();
                     history_changed = true;
                 }
@@ -12559,7 +12586,8 @@ impl Canvas {
         if step.name.is_none() {
             step.name = self.next_name.take();
         }
-        if self.noting_steps && !matches!(step.name.as_deref(), Some("Paint stroke" | "Erase stroke")) {
+        let is_stroke = matches!(step.name.as_deref(), Some("Paint stroke" | "Erase stroke"));
+        if self.noting_steps && (!is_stroke || std::mem::take(&mut self.note_stroke)) {
             let (made, structural, name) = (step.made, step.doc.is_some(), step.name.clone());
             let full = self.full();
             let note = |layer, rect| StepNote { made, layer, rect, structural, name: name.clone() };

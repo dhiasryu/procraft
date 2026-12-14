@@ -1360,6 +1360,10 @@ impl State {
         }
         if let (Some(open), Some(canvas)) = (self.stroke.take(), self.canvas.as_mut()) {
             close_stroke(canvas, *open, self.second.take().map(|b| *b), &self.doc.stroke_guide());
+            // (a stroke that snapped to a shape was never logged: its pixels are, once laid)
+            if shape.is_some() {
+                canvas.note_next_stroke_step();
+            }
             self.bake_painted_on();
         }
         self.note_kept_shape(shape);

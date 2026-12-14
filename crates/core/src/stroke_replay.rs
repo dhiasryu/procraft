@@ -604,6 +604,14 @@ mod tests {
         assert!(drawn.fill_layer(top));
         drawn.canvas_thumbnail(256);
         keep(&drawn);
+        // (a copy of a layer, and a transform of it, come from the pixels they left too)
+        let copy = drawn.duplicate_layer(top).expect("a copy");
+        drawn.canvas_thumbnail(256);
+        keep(&drawn);
+        drawn.set_layer_visible(top, false);
+        drawn.canvas_thumbnail(256);
+        keep(&drawn);
+        let _ = copy;
         draw(&drawn, &curve(50.0, 170.0, 3.0));
         keep(&drawn);
         drawn.undo();
