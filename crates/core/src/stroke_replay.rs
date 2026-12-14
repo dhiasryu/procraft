@@ -260,6 +260,7 @@ impl Replayer {
             }
             Event::Stroke(record) => session.replay_stroke(record, &self.bank, &mut self.shown),
             Event::Patch { .. } => session.replay_patch(step),
+            Event::Copy { .. } => session.replay_patch(step),
             _ => false,
         };
         let laid = riders.iter().fold(laid, |laid, rider| session.replay_patch(rider) || laid);
@@ -275,17 +276,51 @@ impl Replayer {
 /// The signature a PNG begins with (a patch kept as one, see [`patch_kept`]).
 const PNG_SIGNATURE: [u8; 8] = [0x89, b'P', b'N', b'G', 0x0d, 0x0a, 0x1a, 0x0a];
 
-/// A patch's pixels (`packed` as the canvas keeps them, `width` x `height`) as the log keeps them: a PNG
-/// (its rows filtered, then deflated) where that is less than they take packed, else as they are.
-pub(crate) fn patch_kept(packed: Vec<u8>, width: u32, height: u32) -> Vec<u8> {
-    let len = (width as usize).saturating_mul(height as usize).saturating_mul(4);
-    let Some(pixels) = procraft_engine::applz4::decode(&packed, len).filter(|p| p.len() == len) else {
-        return packed;
-    };
+/// A patch's `pixels` (`width` x `height`) as the log keeps them: a PNG (its rows filtered, then deflated)
+/// or packed as the canvas packs its history, whichever takes less.
+pub(crate) fn patch_kept(pixels: Vec<u8>, width: u32, height: u32) -> Vec<u8> {
+    let packed = procraft_engine::applz4::encode(&pixels);
     match crate::project::png_of(width, height, &pixels) {
         Ok(png) if png.len() < packed.len() => png,
         _ => packed,
     }
+}
+
+/// What of the rectangle `rect` (x, y, width, height) of a layer a step changed: that part of `after` (its
+/// pixels now, RGBA8) with where it is, cut to the smallest rectangle holding every pixel that isn't as it
+/// was in `before`; none if none changed. All of it where `before` isn't known.
+pub(crate) fn changed_part(rect: [u32; 4], before: Option<&[u8]>, after: Vec<u8>) -> Option<([u32; 4], Vec<u8>)> {
+    let [x, y, width, height] = rect;
+    let (w, h) = (width as usize, height as usize);
+    let Some(before) = before.filter(|b| b.len() == after.len() && after.len() == w * h * 4 && w > 0) else {
+        return Some((rect, after));
+    };
+    let row = w * 4;
+    let (mut top, mut bottom, mut left, mut right) = (usize::MAX, 0, usize::MAX, 0);
+    for (n, (a, b)) in after.chunks(row).zip(before.chunks(row)).enumerate() {
+        if a == b {
+            continue;
+        }
+        top = top.min(n);
+        bottom = n;
+        let from = a.chunks(4).zip(b.chunks(4)).position(|(p, q)| p != q).unwrap_or(0);
+        let to = a.chunks(4).zip(b.chunks(4)).rposition(|(p, q)| p != q).unwrap_or(0);
+        left = left.min(from);
+        right = right.max(to);
+    }
+    if top == usize::MAX {
+        return None;
+    }
+    let (cut_w, cut_h) = (right - left + 1, bottom - top + 1);
+    if (cut_w, cut_h) == (w, h) {
+        return Some((rect, after));
+    }
+    let mut out = Vec::with_capacity(cut_w * cut_h * 4);
+    for line in after.chunks(row).skip(top).take(cut_h) {
+        out.extend_from_slice(line.get(left * 4..(right + 1) * 4)?);
+    }
+    let cut = [x.checked_add(u32::try_from(left).ok()?)?, y.checked_add(u32::try_from(top).ok()?)?];
+    Some(([cut[0], cut[1], u32::try_from(cut_w).ok()?, u32::try_from(cut_h).ok()?], out))
 }
 
 /// The pixels of a patch as the log keeps it (see [`patch_kept`]): premultiplied RGBA8, `width` x `height`.
@@ -316,6 +351,13 @@ impl CanvasSession {
 
     /// What a step left in a rectangle of a layer, put there as it was (`event` a [`Event::Patch`]).
     fn replay_patch(&self, event: &Event) -> bool {
+        if let Event::Copy { from, to, .. } = event {
+            let mut st = self.shared.lock();
+            let Some(pixels) = st.layer_pixels(LayerId(*from)) else { return false };
+            let Some(canvas) = st.canvas.as_mut() else { return false };
+            canvas.put_layer(LayerId(*to), pixels);
+            return true;
+        }
         let Event::Patch { layer, rect: [x, y, width, height], packed, .. } = event else { return false };
         let Some(len) = (*width as usize).checked_mul(*height as usize).and_then(|n| n.checked_mul(4)) else {
             return false;
@@ -623,13 +665,39 @@ mod tests {
             .collect();
         let packed = procraft_engine::applz4::encode(&pixels);
         let png = crate::project::png_of(w, h, &pixels).unwrap();
-        let kept = patch_kept(packed.clone(), w, h);
+        let kept = patch_kept(pixels.clone(), w, h);
         eprintln!("{} bytes packed, {} as a PNG, {} kept", packed.len(), png.len(), kept.len());
-        assert!(kept.len() <= packed.len());
+        assert!(kept.len() <= packed.len().min(png.len()));
         assert_eq!(patch_pixels(&png, w, h), Some(pixels.clone()));
         assert_eq!(patch_pixels(&kept, w, h), Some(pixels.clone()));
         assert_eq!(patch_pixels(&packed, w, h), Some(pixels));
         assert_eq!(patch_pixels(&png, w + 1, h), None);
+    }
+
+    #[test]
+    fn a_patch_is_cut_to_what_changed() {
+        let (w, h) = (6u32, 5u32);
+        let before = vec![7u8; (w * h * 4) as usize];
+        let at = |x: u32, y: u32| ((y * w + x) * 4) as usize;
+        let mut after = before.clone();
+        // two pixels changed: (2, 1) and (4, 3)
+        after[at(2, 1)] = 9;
+        after[at(4, 3) + 3] = 1;
+        let (rect, cut) = changed_part([10, 20, w, h], Some(&before), after.clone()).unwrap();
+        assert_eq!(rect, [12, 21, 3, 3]);
+        assert_eq!(cut.len(), 3 * 3 * 4);
+        // (the pixel at its top left, and the one at its bottom right)
+        assert_eq!(cut.first(), Some(&9));
+        assert_eq!(cut.get(cut.len() - 1), Some(&1));
+        // nothing changed: nothing; unknown before: all of it
+        assert_eq!(changed_part([0, 0, w, h], Some(&before), before.clone()), None);
+        assert_eq!(changed_part([0, 0, w, h], None, after.clone()), Some(([0, 0, w, h], after.clone())));
+        // a change at the corners is all of it
+        let mut corners = before.clone();
+        corners[0] = 1;
+        let last = corners.len() - 1;
+        corners[last] = 1;
+        assert_eq!(changed_part([0, 0, w, h], Some(&before), corners.clone()), Some(([0, 0, w, h], corners)));
     }
 
     /// What no stroke made (a flip, a fill, a clear), kept in the log as the pixels it left, comes back in

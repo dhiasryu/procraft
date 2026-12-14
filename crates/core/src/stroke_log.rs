@@ -93,6 +93,13 @@ pub(crate) enum Event {
         ride: bool,
         packed: Vec<u8>,
     },
+    /// Layer `to` is a copy, whole, of layer `from` as it is then (a duplicate): a step, or part of the one
+    /// before it as a patch is (`ride`).
+    Copy {
+        from: u64,
+        to: u64,
+        ride: bool,
+    },
 }
 
 /// A length with this bit set says the payload begins with its kind, and isn't a stroke or a mark.
@@ -102,6 +109,7 @@ const SAME_KIND: u8 = 2;
 const CHANGE_KIND: u8 = 3;
 const DOC_KIND: u8 = 4;
 const PATCH_KIND: u8 = 5;
+const COPY_KIND: u8 = 6;
 
 /// The payloads of the marks.
 const UNDO_MARK: u8 = 1;
@@ -277,6 +285,13 @@ pub(crate) fn frame_event(event: &Event) -> Vec<u8> {
             payload.extend_from_slice(patch);
             typed(framed(&payload))
         }
+        Event::Copy { from, to, ride } => {
+            let mut payload = vec![COPY_KIND];
+            payload.extend_from_slice(&from.to_le_bytes());
+            payload.extend_from_slice(&to.to_le_bytes());
+            payload.push(u8::from(*ride));
+            typed(framed(&payload))
+        }
         Event::Patch { layer, rect, ride, packed } => {
             let mut payload = Vec::with_capacity(packed.len() + 26);
             payload.push(PATCH_KIND);
@@ -336,6 +351,11 @@ fn decode_typed(payload: &[u8]) -> Option<Event> {
             Some(Event::Change { name, patch: rest.get(2usize.checked_add(len)?..)?.to_vec() })
         }
         DOC_KIND => Some(Event::Doc(rest.to_vec())),
+        COPY_KIND => {
+            let from = u64::from_le_bytes(<[u8; 8]>::try_from(rest.get(..8)?).ok()?);
+            let to = u64::from_le_bytes(<[u8; 8]>::try_from(rest.get(8..16)?).ok()?);
+            Some(Event::Copy { from, to, ride: *rest.get(16)? != 0 })
+        }
         PATCH_KIND => {
             let layer = u64::from_le_bytes(<[u8; 8]>::try_from(rest.get(..8)?).ok()?);
             let mut rect = [0u32; 4];
@@ -421,12 +441,15 @@ pub(crate) fn step_groups(events: &[Event]) -> Vec<(&Event, Vec<&Event>)> {
     let mut undone: Vec<usize> = Vec::new();
     for event in events {
         match event {
-            Event::Stroke(_) | Event::Change { .. } | Event::Patch { ride: false, .. } => {
+            Event::Stroke(_)
+            | Event::Change { .. }
+            | Event::Patch { ride: false, .. }
+            | Event::Copy { ride: false, .. } => {
                 made.push((event, Vec::new()));
                 done.push(made.len() - 1);
                 undone.clear();
             }
-            Event::Patch { ride: true, .. } => {
+            Event::Patch { ride: true, .. } | Event::Copy { ride: true, .. } => {
                 // (one with no step before it, the log having begun after it, is a step of its own)
                 match made.last_mut() {
                     Some((_, riders)) => riders.push(event),
@@ -489,6 +512,11 @@ impl Log {
     /// A change to the document called `name`, as `patch`.
     pub(crate) fn add_change(&self, name: &str, patch: &[u8]) -> std::io::Result<()> {
         self.write(&frame_event(&Event::Change { name: name.to_owned(), patch: patch.to_vec() }))
+    }
+
+    /// Layer `to` is a copy of layer `from` (see [`Event::Copy`]).
+    pub(crate) fn add_copy(&self, from: u64, to: u64, ride: bool) -> std::io::Result<()> {
+        self.write(&frame_event(&Event::Copy { from, to, ride }))
     }
 
     /// What a step left in a rectangle of a layer (see [`Event::Patch`]).
@@ -895,5 +923,19 @@ mod tests {
         assert!(matches!(left.first(), Some((Event::Stroke(_), _))));
         with_undo.push(Event::Redo);
         assert_eq!(step_groups(&with_undo).len(), 2);
+    }
+
+    #[test]
+    fn a_copy_is_kept_and_is_a_step_or_rides_as_a_patch_does() {
+        let copy = |ride| Event::Copy { from: 3, to: 9, ride };
+        let mut bytes = Vec::new();
+        bytes.extend(frame_event(&copy(false)));
+        bytes.extend(frame_event(&copy(true)));
+        let (events, used) = read_all(&bytes);
+        assert_eq!(used, bytes.len());
+        assert_eq!(events, vec![copy(false), copy(true)]);
+        let groups = step_groups(&events);
+        assert_eq!(groups.len(), 1);
+        assert_eq!(groups.first().map(|g| g.1.len()), Some(1));
     }
 }

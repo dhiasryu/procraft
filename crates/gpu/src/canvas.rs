@@ -3681,8 +3681,9 @@ struct Packing {
     done: mpsc::Receiver<Vec<Option<Vec<u8>>>>,
 }
 
-/// The pixels one undo step changed on a layer, as they were once it was drawn (premultiplied RGBA8, row
-/// by row, compressed with [`procraft_engine::applz4`]): see [`Canvas::note_steps`].
+/// What one undo step did to a layer's pixels, as it was once drawn (see [`Canvas::note_steps`]): the pixels
+/// of a rectangle (premultiplied RGBA8, row by row) with the same as they were before it where those were
+/// at hand, or that the layer is a copy of another.
 pub struct StepPatch {
     /// The step ([`Canvas::steps_made`] once it was made).
     pub made: u64,
@@ -3692,7 +3693,12 @@ pub struct StepPatch {
     pub structural: bool,
     pub layer: LayerId,
     pub rect: IRect,
-    pub packed: Vec<u8>,
+    /// The rectangle's pixels now (none for a copy).
+    pub pixels: Vec<u8>,
+    /// The rectangle's pixels before the step, when the history still had them.
+    pub before: Option<Vec<u8>>,
+    /// The layer it is a copy of, when it was made by copying a layer whole.
+    pub copy_of: Option<LayerId>,
 }
 
 /// A step's change to a layer's pixels, to be read once drawn (see [`Canvas::note_steps`]).
@@ -3702,6 +3708,7 @@ struct StepNote {
     rect: IRect,
     structural: bool,
     name: Option<String>,
+    copy_of: Option<LayerId>,
 }
 
 /// One undoable step: the document as it was (for structural changes) and the pixels it changed.
@@ -8770,19 +8777,20 @@ impl Canvas {
         self.note_stroke = self.noting_steps;
     }
 
-    /// Notes that the step just made changed all of the layers `ids` (copies made, say).
-    fn note_made_layers(&mut self, ids: impl Iterator<Item = LayerId>) {
+    /// Notes that the step just made copied layers whole, each `(from, to)`.
+    fn note_copies(&mut self, pairs: &[(LayerId, LayerId)]) {
         if !self.noting_steps {
             return;
         }
         let full = self.full();
         let (made, name) = (self.steps_made, self.undo.last().and_then(|s| s.name.clone()));
-        self.step_notes.extend(ids.map(|layer| StepNote {
+        self.step_notes.extend(pairs.iter().map(|&(from, to)| StepNote {
             made,
-            layer,
+            layer: to,
             rect: full,
             structural: true,
             name: name.clone(),
+            copy_of: Some(from),
         }));
     }
 
@@ -8791,30 +8799,62 @@ impl Canvas {
         std::mem::take(&mut self.step_patches)
     }
 
-    /// Reads what the steps noted changed (as the canvas is drawn now), each rectangle once for a step.
+    /// Reads what the steps noted changed (as the canvas is drawn now), each rectangle once for a step, with
+    /// what was there before where the history still has it.
     fn read_step_notes(&mut self, gpu: &Gpu) {
         if self.step_notes.is_empty() {
             return;
         }
         let mut seen: Vec<(u64, LayerId, IRect)> = Vec::new();
-        for StepNote { made, layer, rect, structural, name } in std::mem::take(&mut self.step_notes) {
+        for StepNote { made, layer, rect, structural, name, copy_of } in std::mem::take(&mut self.step_notes) {
             if seen.contains(&(made, layer, rect)) {
                 continue;
             }
             seen.push((made, layer, rect));
-            let rect = rect.intersect(self.full());
-            if rect.is_empty() {
+            if copy_of.is_some() {
+                let (pixels, before) = (Vec::new(), None);
+                self.step_patches.push(StepPatch { made, name, structural, layer, rect, pixels, before, copy_of });
                 continue;
             }
-            match self.read_layer_part(gpu, layer, rect) {
+            let on = rect.intersect(self.full());
+            if on.is_empty() {
+                continue;
+            }
+            match self.read_layer_part(gpu, layer, on) {
                 Ok(pixels) if !pixels.is_empty() => {
-                    let packed = procraft_engine::applz4::encode(&pixels);
-                    self.step_patches.push(StepPatch { made, name, structural, layer, rect, packed });
+                    let before = if on == rect { self.step_before(gpu, made, layer, rect) } else { None };
+                    self.step_patches.push(StepPatch {
+                        made,
+                        name,
+                        structural,
+                        layer,
+                        rect: on,
+                        pixels,
+                        before,
+                        copy_of,
+                    });
                 }
                 Ok(_) => {}
                 Err(e) => log::warn!("keeping what a step changed: {e}"),
             }
         }
+    }
+
+    /// The pixels of `rect` of `layer` before step `made`, from what the history kept for undoing it.
+    fn step_before(&self, gpu: &Gpu, made: u64, layer: LayerId, rect: IRect) -> Option<Vec<u8>> {
+        let step = self.undo.iter().chain(&self.redo).find(|s| s.made == made)?;
+        let kept = step.pixels.iter().find(|s| s.layer == layer && s.rect == rect)?;
+        let (w, h) = (rect.width(), rect.height());
+        let size = (w as usize).checked_mul(h as usize)?.checked_mul(4)?;
+        let pixels = match &kept.pixels {
+            // (a whole layer's is a texture the canvas's size, else the region's)
+            Held::Texture(texture) => {
+                let (tw, th) = if rect == self.full() { (self.width, self.height) } else { (w, h) };
+                read_texture(gpu, texture, tw, th).ok()?
+            }
+            Held::Packed(bytes) => procraft_engine::applz4::decode(bytes, size)?,
+        };
+        (pixels.len() == size).then_some(pixels)
     }
 
     /// What the last render that showed the canvas laid and sent, and how fast the GPU was last
@@ -10252,7 +10292,7 @@ impl Canvas {
                     history_changed = true;
                 }
                 Op::Duplicate { pairs, before } => {
-                    let copies: Vec<LayerId> = pairs.iter().map(|(_, to)| *to).collect();
+                    let copied = pairs.clone();
                     for (from, to) in pairs {
                         if let (Some(src), Some(dst)) = (self.layers.get(&from), self.layers.get(&to)) {
                             gpu.copy_texture_to_texture(
@@ -10272,7 +10312,7 @@ impl Canvas {
                         flip: None,
                         stores: Vec::new(),
                     });
-                    self.note_made_layers(copies.into_iter());
+                    self.note_copies(&copied);
                     self.dirty = self.full();
                     history_changed = true;
                 }
@@ -12590,7 +12630,7 @@ impl Canvas {
         if self.noting_steps && (!is_stroke || std::mem::take(&mut self.note_stroke)) {
             let (made, structural, name) = (step.made, step.doc.is_some(), step.name.clone());
             let full = self.full();
-            let note = |layer, rect| StepNote { made, layer, rect, structural, name: name.clone() };
+            let note = |layer, rect| StepNote { made, layer, rect, structural, name: name.clone(), copy_of: None };
             self.step_notes.extend(step.pixels.iter().map(|s| note(s.layer, s.rect)));
             if let Some((layers, _)) = &step.flip {
                 self.step_notes.extend(layers.iter().map(|id| note(*id, full)));
