@@ -1397,6 +1397,11 @@ impl State {
         }
     }
 
+    /// Logs the change from `before` to the document as it is now, called `name` as the step that made it is.
+    pub(crate) fn log_doc_change(&mut self, name: &str, before: &Document) {
+        stroke_log_doc::log_change(&self.stroke_log, &mut self.log_steps, name, before, &self.doc);
+    }
+
     /// Has the canvas keep what steps that no stroke made change, while there is a stroke log to hold it.
     fn note_canvas_steps(&mut self) {
         let on = self.stroke_log.is_some();

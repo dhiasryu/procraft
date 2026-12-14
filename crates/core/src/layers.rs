@@ -711,6 +711,7 @@ impl CanvasSession {
         }
         st.doc = trial;
         note_layers("duplicate layers", before.layers().len(), &st.doc);
+        st.log_doc_change("duplicate layers", &before);
         if let Some(canvas) = st.canvas.as_mut() {
             canvas.name_next_step("duplicate layers");
             canvas.duplicate_layers(pairs, before);
@@ -818,7 +819,9 @@ impl CanvasSession {
         }
         let before = st.doc.clone();
         let layer = st.doc.flatten(LayerId(id))?;
+        st.log_doc_change("flatten group", &before);
         if let Some(canvas) = st.canvas.as_mut() {
+            canvas.name_next_step("flatten group");
             canvas.flatten_group(LayerId(id), layer, before);
         }
         // the version last saved kept by the next save (see `previous.rs`)
@@ -1055,6 +1058,7 @@ impl CanvasSession {
         // a layer changes the one below only where it is painted: only that much is kept for undo
         // (none at all for an empty one), not a copy of the whole of it; a filter layer, painted
         // nowhere, changes it wherever it is, all of it kept
+        let log_before = st.stroke_log.is_some().then(|| before.clone());
         let filter = st.doc.layer(upper).is_some_and(|l| l.filter.is_some());
         let within = (!filter).then(|| st.painted_box(upper).unwrap_or(procraft_engine::geom::IRect::new(0, 0, 0, 0)));
         if let Some(canvas) = st.canvas.as_mut() {
@@ -1068,6 +1072,9 @@ impl CanvasSession {
         let had = st.doc.layers().len();
         st.doc.finish_merge_down(id);
         note_layers("merge down", had, &st.doc);
+        if let Some(log_before) = &log_before {
+            st.log_doc_change("merge down", log_before);
+        }
         st.revision += 1;
         self.shared.frame(st);
         true
@@ -1470,6 +1477,7 @@ impl CanvasSession {
         }
         let (copy, pairs) = st.doc.duplicate(LayerId(id))?;
         then(&mut st.doc, copy);
+        st.log_doc_change(name, &before);
         if let Some(canvas) = st.canvas.as_mut() {
             canvas.name_next_step(name);
             canvas.duplicate_layers(pairs, before);
@@ -1508,6 +1516,7 @@ impl CanvasSession {
                     return false;
                 }
                 let before = st.doc.clone();
+                let log_before = before.clone();
                 if let Some(canvas) = st.canvas.as_mut() {
                     canvas.name_next_step("merge mask");
                     canvas.apply_mask(layer, mask, before);
@@ -1515,6 +1524,7 @@ impl CanvasSession {
                 st.doc.delete_layer(mask);
                 st.doc.set_current(layer);
                 st.doc.rasterize(layer);
+                st.log_doc_change("merge mask", &log_before);
                 st.revision += 1;
                 self.shared.frame(st);
                 return true;
@@ -1546,6 +1556,7 @@ impl CanvasSession {
             }
             if uppers.is_empty() {
                 st.doc.clear_picks();
+                st.log_doc_change("merge layers", &before);
                 if let Some(canvas) = st.canvas.as_mut() {
                     canvas.collapse_steps();
                 }
@@ -1581,6 +1592,7 @@ impl CanvasSession {
                 }),
             _ => None,
         };
+        let log_before = before.clone();
         // each layer's mask applied to it first, as one step
         let masks = std::iter::once(lower)
             .chain(uppers.iter().copied())
@@ -1597,6 +1609,7 @@ impl CanvasSession {
         let had = st.doc.layers().len();
         st.doc.finish_merge_chosen(lower, &uppers);
         note_layers("merge layers", had, &st.doc);
+        st.log_doc_change("merge layers", &log_before);
         st.revision += 1;
         self.shared.frame(st);
         true

@@ -529,6 +529,7 @@ impl CanvasSession {
         st.doc.set_visible(id, true);
         st.doc.set_opacity(id, 1.0);
         crate::layers::note_layers(step, before.layers().len(), &st.doc);
+        st.log_doc_change(step, &before);
         let canvas = st.canvas.as_mut()?;
         canvas.name_next_step(step);
         canvas.write_layer_parts_and_document(part.into_iter().collect(), before);

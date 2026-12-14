@@ -278,6 +278,7 @@ impl CanvasSession {
                 Some((*copy, rect, rgba))
             })
             .collect();
+        st.log_doc_change("Imported Image", &before);
         if let Some(canvas) = st.canvas.as_mut() {
             canvas.name_next_step("Imported Image");
             canvas.write_layer_parts_and_document(parts, before);
