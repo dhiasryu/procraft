@@ -605,25 +605,31 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
-    /// A patch kept as a PNG gives back its pixels, and takes less than the canvas's packing of a soft picture.
+    /// A patch kept as a PNG gives back its pixels; what each way of keeping a soft picture (a blur's
+    /// edge, a little noise in it) takes is told.
     #[test]
     fn a_patch_kept_smaller_gives_back_its_pixels() {
-        let (w, h) = (96u32, 64u32);
-        // (a soft ramp, as a blur leaves)
+        let (w, h) = (200u32, 160u32);
+        let mut noise = 12345u32;
         let pixels: Vec<u8> = (0..w * h)
             .flat_map(|i| {
-                let (x, y) = (i % w, i / w);
-                let v = ((x * 2 + y) % 256) as u8;
-                [v, v / 2, 255 - v, 255]
+                let (x, y) = ((i % w) as f32 - 100.0, (i / w) as f32 - 80.0);
+                let edge = (1.0 - ((x * x + y * y).sqrt() - 50.0) / 30.0).clamp(0.0, 1.0);
+                noise = noise.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+                let a = (edge * 255.0 + f32::from((noise >> 28) as u8 & 1)).clamp(0.0, 255.0);
+                let c = |v: f32| (v * a / 255.0) as u8;
+                [c(70.0), c(95.0), c(75.0), a as u8]
             })
             .collect();
         let packed = procraft_engine::applz4::encode(&pixels);
+        let png = crate::project::png_of(w, h, &pixels).unwrap();
         let kept = patch_kept(packed.clone(), w, h);
-        eprintln!("{} bytes packed, {} kept", packed.len(), kept.len());
+        eprintln!("{} bytes packed, {} as a PNG, {} kept", packed.len(), png.len(), kept.len());
         assert!(kept.len() <= packed.len());
+        assert_eq!(patch_pixels(&png, w, h), Some(pixels.clone()));
         assert_eq!(patch_pixels(&kept, w, h), Some(pixels.clone()));
         assert_eq!(patch_pixels(&packed, w, h), Some(pixels));
-        assert_eq!(patch_pixels(&kept, w + 1, h), None);
+        assert_eq!(patch_pixels(&png, w + 1, h), None);
     }
 
     /// What no stroke made (a flip, a fill, a clear), kept in the log as the pixels it left, comes back in
