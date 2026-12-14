@@ -13836,6 +13836,18 @@ impl Canvas {
         self.layers.len() < self.most_resident()
     }
 
+    /// Parks each of `ids` that the canvas holds no layer for, blank and so without a texture: for a document
+    /// with many layers put on a canvas at once, which would else make a texture for every one before any
+    /// could be let go. A layer is brought back (a texture made) when it is drawn on or read.
+    pub fn park_blank_layers(&mut self, ids: &[LayerId]) {
+        let blank = vec![0u8; self.width as usize * self.height as usize * 4];
+        for &id in ids {
+            if !self.layers.contains_key(&id) && !self.parked.contains_key(&id) {
+                self.park_ready(id, ReadyToPark::of(&blank, self.width, self.height));
+            }
+        }
+    }
+
     /// Keeps layer `id`'s pixels (premultiplied RGBA, the canvas's size) compressed, without a
     /// texture, as a layer parked: for an artwork opening with more layers than fit.
     pub fn park_pixels(&mut self, id: LayerId, rgba: &[u8]) -> Result<(), GpuError> {

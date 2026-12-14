@@ -217,6 +217,7 @@ impl Replayer {
         if let Some(base) = &doc {
             session.replay_document(base);
         }
+        log::info!("stroke replay: the document laid, {} layers", session.shared.lock().doc.layers().len());
         // what the layers held when the log began is there before the first step
         // (each drawn at once, not queued with the rest: seventy layers' pixels queued together take gigabytes)
         for event in events {
@@ -384,8 +385,14 @@ impl CanvasSession {
         let mut st = self.shared.lock();
         st.doc = doc.repaired();
         st.revision += 1;
-        // (the canvas told that layers' settings changed, which it builds its picture from)
+        // (a document with many layers: those the canvas has none of yet are kept blank without a texture, else
+        // each would get one at the next render, gigabytes at once)
+        let ids: Vec<LayerId> = st.doc.pixel_layer_ids().collect();
         if let Some(canvas) = st.canvas.as_mut() {
+            if ids.len() > 8 {
+                canvas.park_blank_layers(&ids);
+            }
+            // (the canvas told that layers' settings changed, which it builds its picture from)
             canvas.settings_dragged(None);
         }
         true
@@ -484,6 +491,7 @@ impl CanvasSession {
     /// one's GPU; none if the log has no document, its canvas can't be made, or there is no GPU.
     pub fn open_stroke_replay(&self, path: String) -> Option<std::sync::Arc<StrokeReplay>> {
         let events = crate::stroke_log::Log::new(std::path::Path::new(&path)).read();
+        log::info!("stroke replay: {} events read from the log", events.len());
         let size = canvas_size(&events)?;
         let gpu = self.shared.lock().gpu.clone()?;
         let session = CanvasSession::new(size.0, size.1);
@@ -501,7 +509,9 @@ impl CanvasSession {
             }
             st.canvas.as_ref()?;
         }
+        log::info!("stroke replay: a canvas of {}x{} made", size.0, size.1);
         let replayer = std::sync::Mutex::new(Replayer::new(&session, &events));
+        log::info!("stroke replay: ready, {} steps", replayer.lock().map_or(0, |r| r.total()));
         Some(std::sync::Arc::new(StrokeReplay { session, replayer, size }))
     }
 }
