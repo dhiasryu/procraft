@@ -70,6 +70,7 @@ internal class ExportRunner(
         shown: (Float) -> Unit,
         stop: () -> Unit,
         discard: (T) -> Unit,
+        stuckAfter: Long = stuckMs,
         work: suspend () -> T?,
     ): Ended<T>? {
         if (busy) return null
@@ -103,7 +104,7 @@ internal class ExportRunner(
                 if (p != last.first || at != last.second) {
                     last = p to at
                     since = now()
-                } else if (now() - since >= stuckMs) {
+                } else if (now() - since >= stuckAfter) {
                     log("the export ($what) made no progress for ${now() - since} ms at ${at.ifEmpty { "its start" }}: given up on")
                     return letGo(what, job, stop, discard, started).let { Ended.Stuck(at, it) }
                 }

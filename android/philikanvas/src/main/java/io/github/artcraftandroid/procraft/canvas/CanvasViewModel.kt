@@ -5811,8 +5811,11 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                 shown = { exportShown = ExportShown(it) },
                 stop = { exportCancelled = true },
                 discard = { it.delete() },
+                // (opening a replay of many layers makes no progress to show for minutes on a small device)
+                stuckAfter = STROKE_VIDEO_STUCK_MS,
             ) {
                 withContext(Dispatchers.IO) {
+                    exportStage = "opening the stroke log"
                     val folder = File(getApplication<Application>().cacheDir, "exports").apply { mkdirs() }
                     val base = io.github.artcraftandroid.procraft.core.exportFileName(name, false)
                     val out = File(folder, "$base.mp4")
@@ -5829,7 +5832,11 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                 }
             } ?: return null
             when (ended) {
-                is ExportRunner.Ended.Cancelled, is ExportRunner.Ended.Stuck -> return null
+                is ExportRunner.Ended.Cancelled -> return null
+                is ExportRunner.Ended.Stuck -> {
+                    showNotice("The video stopped: the stroke log took too long to replay on this device.", warning = true)
+                    return null
+                }
                 else -> {}
             }
             val made = (ended as? ExportRunner.Ended.Made)?.value
@@ -11544,6 +11551,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         const val STROKE_VIDEO_LABEL = "Time-lapse Video"
 
         /** How often, and for how long at most, opening waits for the canvas's first frame, milliseconds. */
+        /** How long a stroke log video may show no progress before it is given up on (its replay opens slowly). */
+        const val STROKE_VIDEO_STUCK_MS = 15 * 60_000L
+
         const val CANVAS_POLL_MS = 32L
         const val CANVAS_DRAWN_LIMIT_MS = 15_000L
 
