@@ -109,6 +109,7 @@ private val Groups: List<Pair<String, List<Setting>>> = listOf(
     ),
     "" to listOf(
         Toggle(CanvasViewModel.NO_TIME_LAPSE, "Disable Time-lapse", "New artworks don't record their time-lapse.", false),
+        Toggle(CanvasViewModel.NO_STROKE_LOG, "Disable Stroke Log", "New artworks don't record a stroke log, the video made from it needs one.", false),
         Toggle(CanvasViewModel.SIMPLIFIED_UNDOS, "Simplified Undos", "Strokes made in an adjustment undo together once it is left.", true),
     ),
     "Maximum Speed Distance" to listOf(

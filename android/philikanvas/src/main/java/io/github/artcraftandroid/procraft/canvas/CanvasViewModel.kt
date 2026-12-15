@@ -2763,7 +2763,15 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                 message = "The plugin couldn't make this artwork."
                 return@launch
             }
-            start(s, store.newFolder(galleryDir), brushesLoaded = true)
+            val folder = store.newFolder(galleryDir)
+            // the stroke log is on from the start (as the video made from it is then whole), unless turned off in the settings
+            if (!interfacePrefs.getBoolean(NO_STROKE_LOG, false)) {
+                runCatching {
+                    val kept = File(folder, "timelapse").apply { mkdirs() }
+                    File(kept, "strokes-on").createNewFile()
+                }
+            }
+            start(s, folder, brushesLoaded = true)
             startedNew()
         }
     }
@@ -11507,6 +11515,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         const val ORIENTATION_MEMORY = "orientation_memory"
         const val FIT_INSIDE = "fit_inside"
         const val NO_TIME_LAPSE = "no_time_lapse"
+
+        /** New artworks don't begin with the stroke log on. */
+        const val NO_STROKE_LOG = "no_stroke_log"
         const val SIMPLIFIED_UNDOS = "simplified_undos"
 
         /** The picture of the canvas the gallery zooms out of, at most this many pixels on a side. */
