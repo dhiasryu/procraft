@@ -12933,7 +12933,7 @@ impl Canvas {
             // every layer
             let needed: Vec<LayerId> = match self.shown_frames(doc) {
                 Some(shown) => shown.into_iter().collect(),
-                None => doc.pixel_layer_ids().collect(),
+                None => layers_shown(doc),
             };
             self.restore_all(gpu, needed, false);
             return;
@@ -18042,6 +18042,14 @@ fn shown_item_layers(doc: &Document, item: LayerId) -> Vec<LayerId> {
         }
     }
     layers
+}
+
+/// The layers a composite of the whole document reads (see [`shown_item_layers`]): a hidden layer's
+/// pixels are not read, so bringing it back to the GPU for a composite only used memory. On a device
+/// of little memory an artwork of 88 layers, 15 of them shown, brought all 88 (1070 MB) at once and
+/// was ended by the system.
+fn layers_shown(doc: &Document) -> Vec<LayerId> {
+    doc.members(None).iter().flat_map(|item| shown_item_layers(doc, *item)).collect()
 }
 
 /// What a top-level item composites from: itself and its mask, or a group and all it holds.
