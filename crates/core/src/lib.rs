@@ -1432,18 +1432,28 @@ impl State {
         else {
             return;
         };
+        let (mut kept, mut empty, mut failed) = (0u32, 0u32, 0u32);
         for id in ids {
-            let Ok(pixels) = canvas.read_layer(gpu, id) else { continue };
+            let Ok(pixels) = canvas.read_layer(gpu, id) else {
+                failed += 1;
+                continue;
+            };
             let blank = vec![0u8; pixels.len()];
             // (a layer with nothing on it adds nothing)
             let Some((rect, part)) = stroke_replay::changed_part([0, 0, width, height], Some(&blank), pixels) else {
+                empty += 1;
                 continue;
             };
             let packed = stroke_replay::patch_kept(part, rect[2], rect[3]);
-            if let Err(e) = log.add_base(id.0, rect, &packed) {
-                log::warn!("logging what a layer held: {e}");
+            match log.add_base(id.0, rect, &packed) {
+                Ok(()) => kept += 1,
+                Err(e) => {
+                    failed += 1;
+                    log::warn!("logging what a layer held: {e}");
+                }
             }
         }
+        log::info!("stroke log: what the layers held when it began: {kept} kept, {empty} blank, {failed} not read");
     }
 
     /// Logs what steps that no stroke made (a fill, a transform, a filter, liquify, text) left in the
