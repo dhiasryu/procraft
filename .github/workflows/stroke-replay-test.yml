@@ -32,3 +32,7 @@ jobs:
         env:
           WGPU_BACKEND: vulkan
         run: cargo test -p procraft-core --lib -- stroke_log stroke_replay --nocapture
+      - name: Memory ceiling and driver record tests
+        env:
+          WGPU_BACKEND: vulkan
+        run: cargo test -p procraft-core --lib -- memory_ceiling driver_crashes

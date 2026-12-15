@@ -177,10 +177,33 @@ fn percent(share: u32) -> u32 {
     (share * 100 + WHOLE / 2) / WHOLE
 }
 
+/// The version of what lowers the ceiling: a fix of what made runs end for their memory makes what
+/// was learnt before it a wrong lesson, so the record is let go once when this is above what
+/// `dir` last held. (2: a composite of the whole picture no longer brings back the layers that
+/// are hidden, which ended runs at 1 GB on a phone of 3 GB and took the ceiling down to a quarter.)
+const EPOCH: u32 = 2;
+
+/// The marker in the GPU record's folder of the version the record was made under.
+const EPOCH_MARK: &str = "memory-ceiling-epoch.txt";
+
+/// Lets go of the record `path` in `dir` once, if it was made under an older version (see [`EPOCH`]).
+fn forget_before_epoch(dir: &Path, path: &Path) {
+    let held = std::fs::read_to_string(dir.join(EPOCH_MARK)).ok().and_then(|text| text.trim().parse::<u32>().ok());
+    if held.is_some_and(|held| held >= EPOCH) {
+        return;
+    }
+    if path.exists() {
+        log::info!("the memory ceiling learnt under an older version is let go: it starts again from the whole budget");
+        let _ = std::fs::remove_file(path);
+    }
+    let _ = std::fs::write(dir.join(EPOCH_MARK), EPOCH.to_string());
+}
+
 /// The ceiling in `dir` (the GPU record's folder) after `runs`, how the app's last runs ended:
 /// written back if it changes, and kept for this run.
 pub(crate) fn update_in(dir: &Path, runs: &[EndedRun]) {
     let path = dir.join(RECORD);
+    forget_before_epoch(dir, &path);
     let kept = std::fs::read_to_string(&path).ok().and_then(|text| Ceiling::parse(&text));
     let ceiling = match after_runs(kept, runs) {
         Some((ceiling, said)) => {
@@ -372,6 +395,23 @@ mod tests {
         assert_eq!(capped(1536 << 20), 1152 << 20);
         assert_eq!(capped(0), 0);
         TEST_SHARE.with(|s| s.set(None));
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    /// A record made under an older version is let go once (and the marker kept), a newer one kept.
+    #[test]
+    fn a_record_of_an_older_version_is_let_go_once() {
+        let dir = std::env::temp_dir().join(format!("procraft-memory-epoch-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join(RECORD);
+        std::fs::write(&path, "share 256 of 1024, clean 0, lowered 8, seen 3").unwrap();
+        forget_before_epoch(&dir, &path);
+        assert!(!path.exists(), "the old lesson is let go");
+        assert_eq!(std::fs::read_to_string(dir.join(EPOCH_MARK)).unwrap(), EPOCH.to_string());
+        std::fs::write(&path, "share 256 of 1024, clean 0, lowered 1, seen 9").unwrap();
+        forget_before_epoch(&dir, &path);
+        assert!(path.exists(), "a lesson learnt under this version stays");
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
