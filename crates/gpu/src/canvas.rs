@@ -12862,18 +12862,44 @@ impl Canvas {
         let live: HashSet<LayerId> = tops.get(start..end)?.iter().flat_map(|t| item_layers(doc, *t)).collect();
         // what is being worked on (a stroke, a smudge, a transform or adjustment, a held edit)
         // must be among them
-        let worked = self
+        let worked: Vec<LayerId> = self
             .active
             .map(|a| a.layer)
             .into_iter()
             .chain(self.smudge.as_ref().map(|s| s.layer))
             .chain(self.transforming.iter().chain(&self.transform_more).map(|t| t.layer))
             .chain(self.held.as_ref().map(|h| h.layer))
-            .chain(self.fill_preview.filter(|_| self.selection.is_some()).map(|f| f.layer));
-        if worked.into_iter().any(|id| !live.contains(&id)) {
+            .chain(self.fill_preview.filter(|_| self.selection.is_some()).map(|f| f.layer))
+            .collect();
+        if worked.iter().any(|id| !live.contains(id)) {
             return None;
         }
+        // nothing is being worked on, so another layer chosen changes nothing in the picture: the
+        // range the caches were made around stays, and is made again around the layer only once it
+        // is worked on (a chosen layer far down the stack remade both pictures, bringing back and
+        // compositing every layer between, seconds on a phone, to show the same picture)
+        if worked.is_empty() && self.dragged.is_none() {
+            if let Some(kept) = self.kept_live(doc, &tops) {
+                return Some((tops, kept));
+            }
+        }
         Some((tops, start..end))
+    }
+
+    /// The range of items the caches were made around, if it is still one to composite live: the
+    /// same items in a row, the first not clipped to what is below, the items above plain and the
+    /// first of them not clipped to the range (what the picture above is made over transparency of).
+    fn kept_live(&self, doc: &Document, tops: &[LayerId]) -> Option<std::ops::Range<usize>> {
+        let caches = self.caches.as_ref()?;
+        let first = *caches.live.first()?;
+        let start = tops.iter().position(|t| *t == first)?;
+        let end = start.checked_add(caches.live.len())?;
+        if tops.get(start..end)? != caches.live.as_slice() {
+            return None;
+        }
+        let clipped = |i: usize| tops.get(i).and_then(|t| doc.layer(*t)).is_some_and(|l| l.clipped);
+        let above = tops.get(end..).unwrap_or_default();
+        (!clipped(start) && !clipped(end) && above.iter().all(|t| plain(doc, *t))).then_some(start..end)
     }
 
     /// While an animation plays with a background or foreground frame, the frames between them

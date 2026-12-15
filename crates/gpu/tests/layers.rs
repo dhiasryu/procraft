@@ -1196,6 +1196,52 @@ fn choosing_layers_keeps_the_caches_and_brings_back_only_what_shows() {
     assert_eq!(resident_hidden(&t.canvases[0]), 0, "undone: hidden layers brought back");
 }
 
+/// Choosing far-apart layers while nothing is worked on remakes no cache (the live range stays as
+/// it was); working on a layer outside it then recentres, and the picture stays the twin's.
+#[test]
+fn choosing_far_layers_idle_remakes_nothing_until_work_starts() {
+    let Some((gpu, _, _)) = setup() else { return };
+    let docs = [Document::new(W, W), Document::new(W, W)];
+    let canvases = [Canvas::new(&gpu, &docs[0]).unwrap(), Canvas::new(&gpu, &docs[1]).unwrap()];
+    let mut t = Twins { docs, canvases };
+    t.canvases[0].set_resident_budget(4 * u64::from(W * W * 4));
+    t.each(|doc, canvas| {
+        let base = doc.current();
+        fill(canvas, doc, base, [160, 160, 160]);
+        for i in 0..9u8 {
+            let id = doc.add_layer();
+            let at = Vec2::new(f32::from(i % 4) * 3.5 + 2.0, f32::from(i / 4) * 5.0 + 2.0);
+            paint(canvas, doc, id, [i * 25, 200 - i * 20, 90], at, 2.5, StrokeTool::Paint);
+        }
+    });
+    let ids: Vec<LayerId> = t.docs[0].pixel_layer_ids().collect();
+    let choose = |t: &mut Twins, id: LayerId| {
+        t.each(|doc, canvas| {
+            let before = doc.clone();
+            doc.clear_picks();
+            doc.set_current(id);
+            canvas.record_chosen(before);
+        });
+    };
+    choose(&mut t, ids[ids.len() - 1]);
+    t.same(&gpu, 2, "the top layer chosen");
+    let remade = t.canvases[0].last_remake();
+    for &i in &[1usize, 8, 2, 6, 0, 7] {
+        choose(&mut t, ids[i]);
+        t.same(&gpu, 2, &format!("layer {i} chosen, idle"));
+        assert_eq!(t.canvases[0].last_remake(), remade, "layer {i}: caches remade for a choice alone");
+    }
+    // work starts on a far layer: the picture is still the twin's
+    let far = ids[1];
+    t.each(|doc, canvas| {
+        doc.set_current(far);
+        paint(canvas, doc, far, [250, 0, 0], Vec2::new(8.0, 8.0), 3.0, StrokeTool::Paint);
+    });
+    t.same(&gpu, 2, "painted on a far layer");
+    choose(&mut t, ids[5]);
+    t.same(&gpu, 2, "another chosen after the work");
+}
+
 #[test]
 fn parked_layers_come_back_as_they_were() {
     let Some((gpu, _, _)) = setup() else { return };
