@@ -473,30 +473,8 @@ fun ActionsPanel(vm: CanvasViewModel, arrowX: Dp, modifier: Modifier = Modifier)
             }
         }
     }
-    // how long the video made from the stroke log is to be (the app's own menu colours)
-    if (strokeVideoAsking) {
-        androidx.compose.ui.window.Dialog(onDismissRequest = { strokeVideoAsking = false }) {
-            val shape = RoundedCornerShape(26.dp)
-            Column(Modifier.width(300.dp).clip(shape).background(Pc.MenuFill).border(1.dp, ChoiceMenuRim, shape).padding(vertical = 10.dp)) {
-                Text(
-                    "Video duration",
-                    color = Pc.Text,
-                    fontSize = 19.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 6.dp, bottom = 10.dp),
-                )
-                StrokeVideo.LENGTHS.forEach { seconds ->
-                    Box(Modifier.fillMaxWidth().height(1.dp).background(ChoiceMenuRim))
-                    Row(
-                        Modifier.fillMaxWidth().height(48.dp).clickable { shareStrokeVideo(seconds) }.padding(horizontal = 20.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text("$seconds seconds", color = Pc.Text, fontSize = 17.sp, maxLines = 1)
-                    }
-                }
-            }
-        }
-    }
+    // how long the video made from the stroke log is to be
+    if (strokeVideoAsking) StrokeVideoLength(onDismiss = { strokeVideoAsking = false }, onPick = { shareStrokeVideo(it) })
     // the time-lapse in full or cut to 30 seconds (a tap outside: neither)
     Alert(
         if (exportingVideo) Unit else null,
@@ -1692,4 +1670,30 @@ private fun shareSheet(context: Context, send: Intent, files: List<File>, mime: 
     val save = ours(io.github.artcraftandroid.procraft.SaveToDeviceActivity.intent(context, files, mime), "Save to device")
     val choices = listOfNotNull(gallery, save).toTypedArray<android.os.Parcelable>()
     return Intent.createChooser(send, null).putExtra(Intent.EXTRA_INITIAL_INTENTS, choices)
+}
+
+/** How long the video made from a stroke log is to be, asked (the app's own menu colours). */
+@Composable
+internal fun StrokeVideoLength(onDismiss: () -> Unit, onPick: (Int) -> Unit) {
+    androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
+        val shape = RoundedCornerShape(26.dp)
+        Column(Modifier.width(300.dp).clip(shape).background(Pc.MenuFill).border(1.dp, ChoiceMenuRim, shape).padding(vertical = 10.dp)) {
+            Text(
+                "Video duration",
+                color = Pc.Text,
+                fontSize = 19.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 6.dp, bottom = 10.dp),
+            )
+            StrokeVideo.LENGTHS.forEach { seconds ->
+                Box(Modifier.fillMaxWidth().height(1.dp).background(ChoiceMenuRim))
+                Row(
+                    Modifier.fillMaxWidth().height(48.dp).clickable { onPick(seconds) }.padding(horizontal = 20.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("$seconds seconds", color = Pc.Text, fontSize = 17.sp, maxLines = 1)
+                }
+            }
+        }
+    }
 }

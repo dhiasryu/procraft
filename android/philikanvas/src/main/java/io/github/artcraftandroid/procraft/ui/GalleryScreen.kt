@@ -160,6 +160,7 @@ fun GalleryScreen(vm: CanvasViewModel) {
     var sharing by remember { mutableStateOf<GalleryShare?>(null) }
     // artworks waiting for their PDF's quality (several go into one, named as the share says)
     var pdfFor by remember { mutableStateOf<GalleryShare?>(null) }
+    var strokeVideoFor by remember { mutableStateOf<io.github.artcraftandroid.procraft.gallery.Artwork?>(null) }
     // a stack swiped to, asked about deleting
     var deletingStack by remember { mutableStateOf<io.github.artcraftandroid.procraft.gallery.Stack?>(null) }
     // what Select's Delete is asking about
@@ -693,6 +694,9 @@ fun GalleryScreen(vm: CanvasViewModel) {
                     if (animated != null) {
                         share.artworks.firstOrNull()?.let { vm.openForAnimatedExport(it, animated) }
                         if (selecting) endSelecting()
+                    } else if (format == CanvasViewModel.STROKE_VIDEO_LABEL) {
+                        strokeVideoFor = share.artworks.firstOrNull()
+                        if (selecting) endSelecting()
                     } else if (format == "PDF") {
                         pdfFor = share
                     } else {
@@ -701,6 +705,15 @@ fun GalleryScreen(vm: CanvasViewModel) {
                             vm.shareFromGallery(share.artworks, format)?.let { (files, mime) -> offerToShare(vm, context, files, mime) }
                         }
                     }
+                }
+            }
+        }
+        // the length of the video made from one artwork's stroke log, asked; made with no canvas open
+        strokeVideoFor?.let { artwork ->
+            StrokeVideoLength(onDismiss = { strokeVideoFor = null }) { seconds ->
+                strokeVideoFor = null
+                vm.viewModelScope.launch {
+                    vm.exportStrokeVideoOf(artwork, seconds)?.let { video -> offerToShare(vm, context, listOf(video), "video/mp4") }
                 }
             }
         }

@@ -496,7 +496,12 @@ impl CanvasSession {
         let events = crate::stroke_log::Log::new(std::path::Path::new(&path)).read();
         log::info!("stroke replay: {} events read from the log", events.len());
         let size = canvas_size(&events)?;
-        let gpu = self.shared.lock().gpu.clone()?;
+        // (a session of no artwork, made by the gallery to export a log, has none: the app's own device serves)
+        let own = self.shared.lock().gpu.clone();
+        let gpu = own.or_else(|| {
+            crate::device::warm_gpu();
+            crate::device::kept().clone().filter(|g| !g.is_lost())
+        })?;
         let session = CanvasSession::new(size.0, size.1);
         {
             let mut st = session.shared.lock();

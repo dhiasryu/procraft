@@ -5773,6 +5773,30 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     suspend fun exportStrokeVideo(seconds: Int): File? {
         val s = session ?: return null
         val dir = artworkDir ?: return null
+        return makeStrokeVideo(s, dir, s.name(), seconds, timeLapseSettings())
+    }
+
+    /**
+     * The video of an artwork's stroke log from the gallery, [seconds] long, with no canvas open: the replay
+     * has the memory the artwork's own canvas would hold. Null if it wasn't made, or was cancelled.
+     */
+    suspend fun exportStrokeVideoOf(artwork: Artwork, seconds: Int): File? {
+        if (session != null) return null
+        val log = File(artwork.dir, "timelapse/strokes.log")
+        if (!log.isFile || log.length() == 0L) {
+            showNotice("This artwork has no stroke log to make a video from.", warning = true)
+            return null
+        }
+        // (a session of no artwork: it only gives the replay the app's device)
+        val s = CanvasSession(1u, 1u)
+        try {
+            return makeStrokeVideo(s, artwork.dir, artwork.name, seconds, TimeLapseSettings())
+        } finally {
+            runCatching { s.destroy() }
+        }
+    }
+
+    private suspend fun makeStrokeVideo(s: CanvasSession, dir: File, name: String, seconds: Int, settings: TimeLapseSettings): File? {
         if (timeLapseExporting || exportShown != null || exports.busy) return null
         timeLapseExporting = true
         exportCancelled = false
@@ -5790,11 +5814,11 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             ) {
                 withContext(Dispatchers.IO) {
                     val folder = File(getApplication<Application>().cacheDir, "exports").apply { mkdirs() }
-                    val base = io.github.artcraftandroid.procraft.core.exportFileName(s.name(), false)
+                    val base = io.github.artcraftandroid.procraft.core.exportFileName(name, false)
                     val out = File(folder, "$base.mp4")
                     out.delete()
                     val ok = runCatching {
-                        StrokeVideo.make(s, File(dir, "timelapse/strokes.log"), out, seconds, timeLapseSettings()) { now ->
+                        StrokeVideo.make(s, File(dir, "timelapse/strokes.log"), out, seconds, settings) { now ->
                             done = (now * 100).toInt() / 100f
                             exportStage = "replaying the strokes (${(now * 100).toInt()}%)"
                             !exportCancelled
@@ -11514,7 +11538,10 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         const val GROUP_NAME = "Artworks"
 
         /** What the gallery's Share offers, in order: still pictures, then animations. */
-        val SHARE_FORMATS = listOf(OWN_LABEL, PACKAGE_LABEL, "PSD", "PDF", "JPEG", "PNG", "TIFF") + Animated.entries.map { it.title }
+        val SHARE_FORMATS = listOf(OWN_LABEL, PACKAGE_LABEL, "PSD", "PDF", "JPEG", "PNG", "TIFF") + Animated.entries.map { it.title } + STROKE_VIDEO_LABEL
+
+        /** The gallery's Share row for the video made from an artwork's stroke log. */
+        const val STROKE_VIDEO_LABEL = "Time-lapse Video"
 
         /** How often, and for how long at most, opening waits for the canvas's first frame, milliseconds. */
         const val CANVAS_POLL_MS = 32L
