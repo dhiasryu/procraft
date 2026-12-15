@@ -497,7 +497,11 @@ impl CanvasSession {
         log::info!("stroke replay: {} events read from the log", events.len());
         let size = canvas_size(&events)?;
         // (a session of no artwork, made by the gallery to export a log, has none: the app's own device serves)
-        let own = self.shared.lock().gpu.clone();
+        // (a session with no canvas of its own, the gallery's, has the device's memory to itself)
+        let (own, alone) = {
+            let st = self.shared.lock();
+            (st.gpu.clone(), st.canvas.is_none())
+        };
         let gpu = own.or_else(|| {
             crate::device::warm_gpu();
             crate::device::kept().clone().filter(|g| !g.is_lost())
@@ -511,7 +515,7 @@ impl CanvasSession {
             st.ensure_canvas();
             // (beside the artwork's own canvas on the same GPU: a share of the room the layers may take, the
             // rest parked compressed)
-            if let Some(canvas) = st.canvas.as_mut() {
+            if let Some(canvas) = st.canvas.as_mut().filter(|_| !alone) {
                 let layer = u64::from(size.0) * u64::from(size.1) * 4;
                 canvas.set_resident_budget((canvas.resident_budget() / 3).max(layer * 4));
             }
@@ -529,7 +533,7 @@ impl CanvasSession {
                 .len();
             let based = u64::try_from(based).unwrap_or(u64::MAX);
             let room = st.canvas.as_ref().map_or(0, |canvas| canvas.resident_budget());
-            if based * layer > room.saturating_mul(HEAVY_BASE_TIMES).max(layer * 8) {
+            if !alone && based * layer > room.saturating_mul(HEAVY_BASE_TIMES).max(layer * 8) {
                 log::warn!(
                     "stroke replay: refused, {based} painted layers of {layer} bytes against room for {room} bytes"
                 );
