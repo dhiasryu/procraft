@@ -35,6 +35,11 @@ const RAISED_BY: u32 = 128;
 /// How many runs ending well in a row raise the ceiling (see [`RAISED_BY`]).
 pub(crate) const CLEAN_TO_RAISE: u32 = 5;
 
+/// How much a run held (resident, bytes) for its end to say the ceiling is safe: a run that held
+/// less (a small drawing, a gallery visit) says nothing of what a big artwork takes, so it never
+/// raises the ceiling (a PSD of 88 layers peaked at 1 GB after 5 such runs had raised it to 88%).
+const HEAVY_RUN: u64 = 600 << 20;
+
 /// Android's reasons for a run's end that are its memory's (`ApplicationExitInfo`): the system
 /// short of memory (`REASON_LOW_MEMORY`), and using too much (`REASON_EXCESSIVE_RESOURCE_USAGE`).
 const SHORT_OF_MEMORY: i32 = 3;
@@ -158,7 +163,7 @@ fn after_runs(kept: Option<Ceiling>, runs: &[EndedRun]) -> Option<(Ceiling, Vec<
                 percent(ceiling.share),
                 percent(before)
             ));
-        } else {
+        } else if run.resident >= HEAVY_RUN {
             ceiling.ended_well();
             if ceiling.share != before {
                 said.push(format!(
@@ -309,7 +314,7 @@ mod tests {
 
     /// Ended well: the person ended it, the app updated, or the system ended it in the background.
     fn well(ended: i64) -> EndedRun {
-        run(ended, [10, 16, 3][usize::try_from(ended).unwrap_or(0) % 3], 400, 300)
+        run(ended, [10, 16, 3][usize::try_from(ended).unwrap_or(0) % 3], 400, 900)
     }
 
     /// Runs ended in front for their memory lower the ceiling a quarter each, to an eighth at the
@@ -365,6 +370,19 @@ mod tests {
         assert_eq!(Ceiling::parse("share 9999 of 1024, clean 1, lowered 2, seen 3").unwrap().share, WHOLE);
         assert_eq!(Ceiling::parse("share x"), None);
         assert_eq!(Ceiling::parse(""), None);
+    }
+
+    /// Runs that held little say nothing of what a big artwork takes: they never raise the ceiling.
+    #[test]
+    fn light_runs_never_raise_the_ceiling() {
+        let mut c = after_runs(None, &[killed(1)]).unwrap().0;
+        let lowered = c.share;
+        for at in 2..40 {
+            let light = run(at, 10, 400, 300);
+            c = after_runs(Some(c), &[light]).map_or(c, |r| r.0);
+        }
+        assert_eq!((c.share, c.clean), (lowered, 0));
+        assert_eq!(c.seen, 39, "the runs are still counted as seen");
     }
 
     /// The record follows the runs, and the share is this run's; the GPU refusing memory lowers it
