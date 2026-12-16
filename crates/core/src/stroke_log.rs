@@ -514,11 +514,14 @@ pub(crate) fn visible(events: &[Event]) -> Vec<&Record> {
 /// A log in a file, only ever added to.
 pub(crate) struct Log {
     path: PathBuf,
+    /// A write failed (the disk full, say): nothing more is added, so what the file holds stays
+    /// whole up to there (a record cut short is the last), and the failure is told once.
+    stopped: std::sync::atomic::AtomicBool,
 }
 
 impl Log {
     pub(crate) fn new(path: &Path) -> Log {
-        Log { path: path.to_path_buf() }
+        Log { path: path.to_path_buf(), stopped: std::sync::atomic::AtomicBool::new(false) }
     }
 
     /// Adds `record` to the end of the log.
@@ -596,8 +599,17 @@ impl Log {
     }
 
     fn write(&self, bytes: &[u8]) -> std::io::Result<()> {
-        let mut file = OpenOptions::new().create(true).append(true).open(&self.path)?;
-        file.write_all(bytes)
+        use std::sync::atomic::Ordering::Relaxed;
+        if self.stopped.load(Relaxed) {
+            return Ok(());
+        }
+        let wrote =
+            OpenOptions::new().create(true).append(true).open(&self.path).and_then(|mut file| file.write_all(bytes));
+        if let Err(e) = &wrote {
+            self.stopped.store(true, Relaxed);
+            log::warn!("the stroke log stopped, what it holds so far stays: {e}");
+        }
+        wrote
     }
 
     /// The events the file holds (none if it can't be read).
@@ -980,5 +992,18 @@ mod tests {
         assert_eq!(used, bytes.len());
         assert_eq!(events.first(), Some(&base));
         assert_eq!(step_groups(&events).len(), 1);
+    }
+    #[test]
+    fn a_failed_write_stops_the_log_whole() {
+        let dir = std::env::temp_dir().join(format!("stroke-log-stop-{}", std::process::id()));
+        let path = dir.join("missing").join("strokes.log");
+        let log = Log::new(&path);
+        // the folder is not there: the first write fails and tells it
+        assert!(log.mark(true).is_err());
+        // the folder comes to be: the log stays stopped, so nothing is added past the gap
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        assert!(log.mark(false).is_ok());
+        assert_eq!(log.bytes(), 0);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }
