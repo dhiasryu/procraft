@@ -13779,6 +13779,36 @@ impl Canvas {
                 if !part.is_empty() && (late || full_part) {
                     break;
                 }
+                // the first item of a part, a folder of many layers say, is brought back a few layers
+                // a render, the rest in the renders after (the whole folder at once held the canvas
+                // for seconds, the app's thread and its touches waiting behind it)
+                if part.is_empty() && more.len() > 1 {
+                    let missing: Vec<LayerId> = more
+                        .iter()
+                        .copied()
+                        .filter(|id| !self.layers.contains_key(id) && self.parked.contains_key(id))
+                        .collect();
+                    let started = std::time::Instant::now();
+                    let mut brought = 0;
+                    for id in &missing {
+                        if brought > 0 && std::time::Instant::now() >= deadline {
+                            break;
+                        }
+                        self.restore_all(gpu, [*id], false);
+                        brought += 1;
+                    }
+                    restored += brought;
+                    restoring += started.elapsed();
+                    if brought < missing.len() {
+                        gpu.queue.submit(std::iter::empty());
+                        r.slices += 1;
+                        r.restored += restored;
+                        r.restoring += restoring;
+                        r.largest_part = r.largest_part.max(largest);
+                        self.remake = Some(r);
+                        return;
+                    }
+                }
                 at += n;
                 // a filter layer (or a group holding one) changes what is below it wherever that
                 // is, though it has no paint
