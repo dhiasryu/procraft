@@ -283,6 +283,13 @@ impl FrameNotes {
             let held = canvas.map_or(0, |c| c.texture_bytes().saturating_add(c.work_buffer_bytes()) >> 20);
             CANVAS_HELD_MB.store(held, Ordering::Relaxed);
             HISTORY_MB.store(canvas.map_or(0, |c| c.history_bytes() >> 20), Ordering::Relaxed);
+            // the undo history's pixels kept compressed in memory, a line each step it grows
+            let packed = canvas.map_or(0, |c| c.history_packed_bytes() >> 20);
+            if packed >= HISTORY_PACKED_PEAK_MB.load(Ordering::Relaxed).saturating_add(HISTORY_PACKED_STEP_MB) {
+                HISTORY_PACKED_PEAK_MB.store(packed, Ordering::Relaxed);
+                let on_gpu = canvas.map_or(0, |c| c.history_bytes() >> 20);
+                log::info!("the undo history keeps {packed} MB compressed in memory and {on_gpu} MB on the GPU");
+            }
             // a new peak of what the canvas holds on the GPU, a step at a time
             let peak = GPU_PEAK_MB.load(Ordering::Relaxed);
             if held >= peak.saturating_add(GPU_PEAK_STEP_MB) {
@@ -396,12 +403,18 @@ pub(crate) fn gpu_held_said() -> String {
     )
 }
 
+/// The most the undo history's compressed pixels have taken in memory since the canvas was made
+/// (MB), and the growth that is told.
+static HISTORY_PACKED_PEAK_MB: AtomicU64 = AtomicU64::new(0);
+const HISTORY_PACKED_STEP_MB: u64 = 16;
+
 /// A canvas made: what it holds on the GPU, and its budget (see [`gpu_budget_line`]); the peak
 /// counts from it.
 pub(crate) fn canvas_on_gpu(canvas: &procraft_gpu::Canvas) {
     let (textures, budget) = (canvas.texture_bytes() >> 20, canvas.resident_budget() >> 20);
     GPU_BUDGET_MB.store(budget, Ordering::Relaxed);
     GPU_PEAK_MB.store(textures, Ordering::Relaxed);
+    HISTORY_PACKED_PEAK_MB.store(0, Ordering::Relaxed);
     log::info!("{}", gpu_budget_line(textures, budget, canvas.history_most() >> 20));
 }
 
@@ -417,6 +430,7 @@ pub(crate) fn sparse_note(canvas: &procraft_gpu::Canvas) {
             whole * 4 >> 20,
             painted * 100 / whole
         );
+        log::info!("{} of those layers are empty", canvas.parked_empty_layers());
         let (with_paint, in_rects) = procraft_gpu::parked_tile_counts();
         if in_rects > 0 {
             let tile = u64::from(procraft_gpu::SPARSE_TILE_SIDE);

@@ -7706,6 +7706,11 @@ impl Canvas {
         })
     }
 
+    /// How many of the parked layers hold nothing at all (they need no texture to be shown).
+    pub fn parked_empty_layers(&self) -> usize {
+        self.parked.iter().filter(|(id, p)| !self.layers.contains_key(*id) && p.rect.is_none()).count()
+    }
+
     /// How many layers are parked (kept compressed, without a texture).
     pub fn parked_layers(&self) -> usize {
         self.parked.keys().filter(|id| !self.layers.contains_key(*id)).count()
