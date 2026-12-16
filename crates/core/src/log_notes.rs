@@ -417,6 +417,16 @@ pub(crate) fn sparse_note(canvas: &procraft_gpu::Canvas) {
             whole * 4 >> 20,
             painted * 100 / whole
         );
+        let (with_paint, in_rects) = procraft_gpu::parked_tile_counts();
+        if in_rects > 0 {
+            let tile = u64::from(procraft_gpu::SPARSE_TILE_SIDE);
+            log::info!(
+                "of the tiles of {tile}×{tile} in those rectangles {with_paint} of {in_rects} hold paint ({}%): \
+                 {} MB as tiles",
+                with_paint * 100 / in_rects,
+                with_paint * tile * tile * 4 >> 20
+            );
+        }
     }
 }
 

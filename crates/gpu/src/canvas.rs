@@ -17643,6 +17643,45 @@ impl ReadyToPark {
     }
 }
 
+/// Side of the tiles a sparse layer would be kept in, pixels.
+pub const SPARSE_TILE_SIDE: u32 = 64;
+
+/// Tiles of [`SPARSE_TILE_SIDE`] holding any paint, and tiles in the rectangles painted, among the
+/// layers parked so far this run (what tiles would keep of a layer, beside its rectangle).
+static TILES_PAINTED: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+static TILES_IN_RECTS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+/// Counts the tiles within `rect` of a layer (`width` wide) that hold any paint.
+fn tiles_painted(rgba: &[u8], width: u32, rect: IRect) {
+    use std::sync::atomic::Ordering::Relaxed;
+    let (mut painted, mut all) = (0u64, 0u64);
+    let mut y = rect.y0;
+    while y < rect.y1 {
+        let y_end = (y + SPARSE_TILE_SIDE).min(rect.y1);
+        let mut x = rect.x0;
+        while x < rect.x1 {
+            let x_end = (x + SPARSE_TILE_SIDE).min(rect.x1);
+            all += 1;
+            let any = (y..y_end).any(|row| {
+                let start = (row as usize * width as usize + x as usize) * 4;
+                let end = (row as usize * width as usize + x_end as usize) * 4;
+                rgba.get(start..end).is_some_and(|px| px.iter().any(|b| *b != 0))
+            });
+            painted += u64::from(any);
+            x = x_end;
+        }
+        y = y_end;
+    }
+    TILES_PAINTED.fetch_add(painted, Relaxed);
+    TILES_IN_RECTS.fetch_add(all, Relaxed);
+}
+
+/// The tiles counted by [`tiles_painted`]: those with paint, and those in the painted rectangles.
+pub fn parked_tile_counts() -> (u64, u64) {
+    use std::sync::atomic::Ordering::Relaxed;
+    (TILES_PAINTED.load(Relaxed), TILES_IN_RECTS.load(Relaxed))
+}
+
 /// A parked layer's pixels: the rectangle painted (none if nothing), its rows compressed, so a
 /// layer drawn on in one place costs little to keep and to bring back. The rows are shared, so a
 /// read of the layer takes them as they are and decodes them once whatever guards the canvas is
@@ -17665,6 +17704,9 @@ impl Parked {
                 let start = (y as usize * width as usize + r.x0 as usize) * 4;
                 rows.extend_from_slice(rgba.get(start..start + row).unwrap_or_default());
             }
+        }
+        if let Some(r) = rect {
+            tiles_painted(rgba, width, r);
         }
         Parked { rect, lz4: Arc::from(procraft_engine::applz4::encode(&rows)) }
     }

@@ -44,7 +44,10 @@ pub use canvas::{
     StrokeStyle, StrokeTool, SurroundGrid, Target, Thumbnail, TipKind, VEIL_GRID, VeilCell, VeilCells, grey_levels,
     most_resident, read_texture, start_reading, textures_bytes,
 };
-pub use canvas::{CanvasPaper, CarryFault, GREY_LOOK, PYRAMID_LEVELS, STROKES_AT_ONCE, ViewLook, pyramid_levels};
+pub use canvas::{
+    CanvasPaper, CarryFault, GREY_LOOK, PYRAMID_LEVELS, SPARSE_TILE_SIDE, STROKES_AT_ONCE, ViewLook,
+    parked_tile_counts, pyramid_levels,
+};
 pub use choice::{
     GpuMemory, best_gpu, choose_gpu, gpu_memory, gpus_to_choose, know_gpu_memory, passed_over, prefer_gpu,
     preferred_gpu,
