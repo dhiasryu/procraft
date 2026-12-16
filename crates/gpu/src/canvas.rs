@@ -17655,12 +17655,13 @@ static TILES_IN_RECTS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU
 fn tiles_painted(rgba: &[u8], width: u32, rect: IRect) {
     use std::sync::atomic::Ordering::Relaxed;
     let (mut painted, mut all) = (0u64, 0u64);
+    let side = i32::try_from(SPARSE_TILE_SIDE).unwrap_or(64);
     let mut y = rect.y0;
     while y < rect.y1 {
-        let y_end = (y + SPARSE_TILE_SIDE).min(rect.y1);
+        let y_end = (y + side).min(rect.y1);
         let mut x = rect.x0;
         while x < rect.x1 {
-            let x_end = (x + SPARSE_TILE_SIDE).min(rect.x1);
+            let x_end = (x + side).min(rect.x1);
             all += 1;
             let any = (y..y_end).any(|row| {
                 let start = (row as usize * width as usize + x as usize) * 4;
