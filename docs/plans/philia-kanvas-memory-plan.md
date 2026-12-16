@@ -22,7 +22,7 @@ Branch kerja: `timelapse-stroke` (belum digabung). Tiap langkah dibangun kecil d
 | # | Langkah | Ide dari referensi | Risiko |
 |---|---------|--------------------|--------|
 | 1 | Log ukur isi PSD: jumlah layer kosong, RAM riwayat undo | verifikasi dulu | rendah |
-| 2 | Riwayat undo ke file cache dengan anggaran disk (sisa ruang - 100 MiB, tutup 1 GiB), pemadatan otomatis | undo di disk | sedang |
+| 2 | Riwayat undo ke file cache dengan anggaran disk (sisa ruang - 100 MiB, tutup 1 GiB), pemadatan otomatis. **Tetap direncanakan** (permintaan pemilik): menggambar banyak berarti banyak undo, dan undo kini hilang saat keluar dari kanvas atau aplikasi. Riwayat di file juga harus bertahan setelah keluar dan dibuka lagi. Dikerjakan setelah log langkah 1 memberi angka pemakaian nyata. | undo di disk | sedang |
 | 3 | Layer kosong tanpa tekstur dan tanpa file; pemulihan layer paralel di beberapa inti | swap hanya area terisi, layer kosong gratis | sedang |
 | 4 | Tekstur layer seukuran kotak gambar untuk layer yang tidak dikerjakan (penuh saat dikerjakan); perbaikan cache atas/bawah agar tidak dibuat ulang dari nol | swap/komposit per kotak | tinggi |
 | 5 | Thread utama tidak menunggu kanvas (penyebab ANR) | thread terpisah untuk edit/IO/render | tinggi |
@@ -36,6 +36,10 @@ Branch kerja: `timelapse-stroke` (belum digabung). Tiap langkah dibangun kecil d
 - Perlu dicek: rekaman log belum punya cek sisa ruang sebelum menulis dan batas antrean tulis (tidak ditemukan di `stroke_log.rs`). Tambahkan cek ruang (sisa ruang untuk edit + margin 100 MiB; berhenti merekam, jangan crash) dan tulis di thread terpisah.
 - Opsional: irama video mengikuti gerak kuas (waktu titik), bukan langkah rata.
 - Tidak perlu: pemadatan jeda diam (replay kita per langkah), frame dilewati saat encoder sibuk (ekspor offline), kecepatan tetap 79x (hanya untuk unggah).
+
+## Catatan khusus riwayat undo
+- Tujuan ganda: (a) RAM tidak membengkak saat sesi menggambar panjang, (b) riwayat tidak reset saat keluar kanvas/aplikasi.
+- Perlu dirancang: format file riwayat per karya, kaitan dengan versi karya (riwayat dibuang bila file karya berubah di luar aplikasi), batas ruang disk, dan pemadatan.
 
 ## Ditunda atau tidak dikerjakan
 - Penyimpanan layer per petak (hanya sekitar 70% hemat vs 55% untuk kotak; jauh lebih rumit).
