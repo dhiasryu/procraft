@@ -615,15 +615,6 @@ Slot frame hanya satu:
 
 ---
 
-## Rencana penerapan di Philia Kanvas (ringkas)
+## Rencana penerapan di Philia Kanvas
 
-Konteks: PSD 85 layer, kanvas 2072x1440, perangkat 2,9 GB RAM (PowerVR GE8320). Pengukuran log: area tergambar 45% dari tekstur penuh; 67% petak 64x64 di dalam kotak itu berisi cat.
-
-1. Ukur isi PSD (layer kosong, RAM riwayat undo) lewat log.
-2. Riwayat undo ke file (anggaran disk), bukan di RAM.
-3. Layer kosong dilewati (tanpa tekstur); pemulihan layer paralel.
-4. Tekstur layer seukuran kotak gambar untuk layer yang tidak dikerjakan; perbaikan cache atas/bawah agar tidak dibuat ulang dari nol.
-5. Peringatan "terlalu banyak swap" dan pengaturan anggaran memori manual.
-6. Batas antrean input.
-
-Target realistis: nyaman dipakai di PSD berat, bukan identik dengan Ibis.
+Rencana lengkap dan terbaru: `docs/plans/philia-kanvas-memory-plan.md`.
