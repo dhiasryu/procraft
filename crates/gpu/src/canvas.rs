@@ -7695,6 +7695,17 @@ impl Canvas {
         self.changed.extend(ids);
     }
 
+    /// What the parked layers paint: how many pixels their painted rectangles cover together, and how
+    /// many they would take as whole layers (the saving of keeping a layer's texture to its
+    /// painted rectangle).
+    pub fn parked_painted_pixels(&self) -> (u64, u64) {
+        let whole = u64::from(self.width) * u64::from(self.height);
+        self.parked.iter().filter(|(id, _)| !self.layers.contains_key(*id)).fold((0, 0), |(painted, all), (_, p)| {
+            let area = p.rect.map_or(0, |r| u64::from(r.width()) * u64::from(r.height()));
+            (painted + area, all + whole)
+        })
+    }
+
     /// How many layers are parked (kept compressed, without a texture).
     pub fn parked_layers(&self) -> usize {
         self.parked.keys().filter(|id| !self.layers.contains_key(*id)).count()

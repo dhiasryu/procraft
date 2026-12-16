@@ -3136,6 +3136,7 @@ fn canvas_of_opened(
         device::canvas_made();
         log_notes::canvas_made(Some(((w, h), ids.len())));
         log_notes::canvas_on_gpu(&c);
+        log_notes::sparse_note(&c);
         trail::note(trail::Act::CanvasMade, [i64::from(w), i64::from(h), ids.len() as i64]);
         Ok((c, hashes, unread))
     });

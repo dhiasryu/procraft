@@ -405,6 +405,21 @@ pub(crate) fn canvas_on_gpu(canvas: &procraft_gpu::Canvas) {
     log::info!("{}", gpu_budget_line(textures, budget, canvas.history_most() >> 20));
 }
 
+/// How much of the parked layers is painted (see `Canvas::parked_painted_pixels`): what whole
+/// textures hold of it, as they are now, and what textures cut to the painted rectangles would.
+pub(crate) fn sparse_note(canvas: &procraft_gpu::Canvas) {
+    let (painted, whole) = canvas.parked_painted_pixels();
+    if whole > 0 {
+        log::info!(
+            "the {} layers kept compressed paint {} MB of the {} MB their whole textures would take ({}%)",
+            canvas.parked_layers(),
+            painted * 4 >> 20,
+            whole * 4 >> 20,
+            painted * 100 / whole
+        );
+    }
+}
+
 /// A canvas `size` with `layers` was made (`None`: the artwork was left).
 pub(crate) fn canvas_made(made: Option<((u32, u32), usize)>) {
     *CANVAS_MADE.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = made.map(|((w, h), l)| (w, h, l));
