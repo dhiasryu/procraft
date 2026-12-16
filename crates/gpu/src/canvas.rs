@@ -57,7 +57,7 @@ const STROKE_LUMINANCE: u32 = 0x100;
 const STROKE_MIXES: u32 = 0x200;
 
 /// The largest uniform block a shader reads.
-const UNIFORM_SIZE: u64 = 176;
+const UNIFORM_SIZE: u64 = 240;
 const _: () = assert!(
     size_of::<LayerUniform>() as u64 <= UNIFORM_SIZE
         && size_of::<StampUniform>() as u64 <= UNIFORM_SIZE
@@ -1771,6 +1771,12 @@ struct LayerUniform {
     paper: [f32; 4],
     /// Where the grain fixed to the canvas starts, in tiles (x, y; the rest unused).
     grain_start: [f32; 4],
+    /// Where a texture lies that is only as large as what its layer paints (x, y, width, height;
+    /// width 0: it is the canvas's size): the layer, its mask, its clip base and that one's mask.
+    layer_rect: [i32; 4],
+    mask_rect: [i32; 4],
+    clip_rect: [i32; 4],
+    clip_mask_rect: [i32; 4],
 }
 
 impl Default for LayerUniform {
@@ -1805,6 +1811,10 @@ impl Default for LayerUniform {
             scaled: [1.0, 0.0, 0.0, 0.0],
             paper: [0.0, 1.0, 0.0, 0.0],
             grain_start: [0.0; 4],
+            layer_rect: [0; 4],
+            mask_rect: [0; 4],
+            clip_rect: [0; 4],
+            clip_mask_rect: [0; 4],
         }
     }
 }
@@ -3535,6 +3545,15 @@ struct Snapshot {
     pixels: Held,
 }
 
+/// A layer's texture that is only as large as what the layer paints, `rect` of the canvas (see
+/// [`LayerUniform::layer_rect`]).
+struct Cropped {
+    /// Kept alive with its view.
+    _texture: wgpu::Texture,
+    view: wgpu::TextureView,
+    rect: IRect,
+}
+
 enum Held {
     Texture(wgpu::Texture),
     /// See [`procraft_engine::applz4`].
@@ -4354,6 +4373,10 @@ pub struct Canvas {
     /// Layers' pixels kept compressed off the GPU: those parked (no texture), and copies of
     /// resident ones unchanged since, so that letting them go again costs nothing.
     parked: HashMap<LayerId, Parked>,
+    /// Textures only as large as what a parked layer paints, made for the caches being remade to
+    /// composite from (so the layer needn't have a texture of the canvas's size); let go as
+    /// each part is composited, or the remake ends.
+    transient: HashMap<LayerId, Cropped>,
     /// Small pictures of the parked layers, so their thumbnails need no texture.
     pictures: HashMap<LayerId, Pictures>,
     /// Layers whose pixels changed since [`Canvas::take_changed`] took them, so a save reads only
@@ -4830,6 +4853,7 @@ impl Canvas {
             remake: None,
             spare_caches: None,
             parked: HashMap::new(),
+            transient: HashMap::new(),
             pictures: HashMap::new(),
             changed: HashSet::new(),
             versions: HashMap::new(),
@@ -7746,6 +7770,58 @@ impl Canvas {
         })
     }
 
+    /// What a layer is composited from: its view and, as [`LayerUniform::layer_rect`] (zero for a
+    /// texture of the canvas's size), where on the canvas the view's pixels are.
+    fn shown(&self, id: LayerId) -> Option<(&wgpu::TextureView, [i32; 4])> {
+        if let Some(l) = self.layers.get(&id) {
+            return Some((&l.view, [0; 4]));
+        }
+        let c = self.transient.get(&id)?;
+        let side = |n: u32| i32::try_from(n).unwrap_or(i32::MAX);
+        Some((&c.view, [c.rect.x0, c.rect.y0, side(c.rect.width()), side(c.rect.height())]))
+    }
+
+    /// Layer `id` ready to composite from, without a texture of the canvas's size if it is parked
+    /// and paints a small part of it: one as large as that part, held only until the caches' part is
+    /// done. (Close to the whole canvas, or not parked, it comes back whole as usual.) Whether it
+    /// can be shown.
+    fn stage(&mut self, gpu: &Gpu, id: LayerId) -> bool {
+        if self.layers.contains_key(&id) || self.transient.contains_key(&id) {
+            return true;
+        }
+        let Some((painted, rows)) = self.parked.get(&id).and_then(|p| Some((p.rect, p.rows()?))) else {
+            return false;
+        };
+        let full = i64::from(self.width) * i64::from(self.height);
+        let (rect, rows) = match painted {
+            Some(b) if i64::from(b.width()) * i64::from(b.height()) * 100 > full * 85 => {
+                return self.restore(gpu, id);
+            }
+            Some(b) => (b, rows),
+            // nothing painted: one clear pixel, as everywhere outside the rectangle
+            None => (IRect { x0: 0, y0: 0, x1: 1, y1: 1 }, Vec::new()),
+        };
+        let (w, h) = (rect.width(), rect.height());
+        let tex = texture(gpu, "layer part", w, h, LAYER_FORMAT);
+        if painted.is_some() {
+            self.upload_now(gpu, &tex, IRect::from_size(w, h), &rows, 0, w as usize * 4);
+        }
+        let view = tex.create_view(&wgpu::TextureViewDescriptor::default());
+        self.transient.insert(id, Cropped { _texture: tex, view, rect });
+        true
+    }
+
+    /// [`Canvas::stage`] for each of `ids`, sent on now and then so the staged pixels don't pile up.
+    fn stage_all(&mut self, gpu: &Gpu, ids: impl IntoIterator<Item = LayerId>) {
+        for (n, id) in ids.into_iter().enumerate() {
+            let staged = !self.layers.contains_key(&id) && !self.transient.contains_key(&id) && self.stage(gpu, id);
+            self.needed_at.insert(id, self.renders);
+            if staged && n % 8 == 7 {
+                gpu.queue.submit(std::iter::empty());
+            }
+        }
+    }
+
     /// Every layer in `ids` given its texture again; those about to be written lose their
     /// compressed copies.
     fn restore_all(&mut self, gpu: &Gpu, ids: impl IntoIterator<Item = LayerId>, written: bool) {
@@ -7753,6 +7829,7 @@ impl Canvas {
             let restored = !self.layers.contains_key(&id) && self.restore(gpu, id);
             if written {
                 self.parked.remove(&id);
+                self.transient.remove(&id);
                 self.pictures.remove(&id);
                 self.touched(id);
             }
@@ -7874,6 +7951,7 @@ impl Canvas {
                 let Ok(pixels) = self.read_layer(gpu, id) else { continue };
                 let pictures = Pictures::of(&pixels, self.width, self.height);
                 self.parked.insert(id, Parked::of(&pixels, self.width, pictures.bounds));
+                self.transient.remove(&id);
                 self.pictures.insert(id, pictures);
             }
             self.layers.remove(&id);
@@ -8744,6 +8822,7 @@ impl Canvas {
             }
         }
         self.parked.retain(|id, _| keep.contains(id));
+        self.transient.retain(|id, _| keep.contains(id));
         self.pictures.retain(|id, _| keep.contains(id));
         self.needed_at.retain(|id, _| keep.contains(id));
     }
@@ -13743,7 +13822,10 @@ impl Canvas {
     /// back, composited, sent, then let go before the next part's come back); once both are done,
     /// they are the caches and the whole composite is made again.
     fn go_on_remaking(&mut self, gpu: &Gpu, doc: &Document) {
-        let Some(mut r) = self.remake.take() else { return };
+        let Some(mut r) = self.remake.take() else {
+            self.transient.clear();
+            return;
+        };
         let device = &gpu.device;
         let full = self.full();
         let deadline = std::time::Instant::now() + REMAKE_SLICE;
@@ -13782,11 +13864,19 @@ impl Canvas {
                 // the first item of a part, a folder of many layers say, is brought back a few layers
                 // a render, the rest in the renders after (the whole folder at once held the canvas
                 // for seconds, the app's thread and its touches waiting behind it)
+                // a filter layer (or a group holding one) changes what is below it wherever that
+                // is, though it has no paint; its texture, and its masks', have to be whole
+                let item_filters =
+                    item_layers(doc, item).iter().any(|id| doc.layer(*id).is_some_and(|l| l.filter.is_some()));
                 if part.is_empty() && more.len() > 1 {
                     let missing: Vec<LayerId> = more
                         .iter()
                         .copied()
-                        .filter(|id| !self.layers.contains_key(id) && self.parked.contains_key(id))
+                        .filter(|id| {
+                            !self.layers.contains_key(id)
+                                && !self.transient.contains_key(id)
+                                && self.parked.contains_key(id)
+                        })
                         .collect();
                     let started = std::time::Instant::now();
                     let mut brought = 0;
@@ -13794,7 +13884,11 @@ impl Canvas {
                         if brought > 0 && std::time::Instant::now() >= deadline {
                             break;
                         }
-                        self.restore_all(gpu, [*id], false);
+                        if item_filters {
+                            self.restore_all(gpu, [*id], false);
+                        } else {
+                            self.stage_all(gpu, [*id]);
+                        }
                         brought += 1;
                     }
                     restored += brought;
@@ -13812,8 +13906,7 @@ impl Canvas {
                 at += n;
                 // a filter layer (or a group holding one) changes what is below it wherever that
                 // is, though it has no paint
-                let filters =
-                    item_layers(doc, item).iter().any(|id| doc.layer(*id).is_some_and(|l| l.filter.is_some()));
+                let filters = item_filters;
                 let painted = if filters { full } else { self.painted(&more).intersect(full) };
                 if painted.is_empty() {
                     continue;
@@ -13826,7 +13919,11 @@ impl Canvas {
                 // on now and then so they don't pile up
                 staged += more.len();
                 let restore_started = std::time::Instant::now();
-                self.restore_all(gpu, more.iter().copied(), false);
+                if filters {
+                    self.restore_all(gpu, more.iter().copied(), false);
+                } else {
+                    self.stage_all(gpu, more.iter().copied());
+                }
                 restoring += restore_started.elapsed();
                 restored += more.len();
                 if staged >= 8 {
@@ -13864,6 +13961,8 @@ impl Canvas {
             self.write_uniforms(gpu, &uniforms);
             gpu.queue.submit([encoder.finish()]);
             self.let_go_clean(&r.keep);
+            // the small textures were only for this part
+            self.transient.clear();
             gpu.flush();
             let next = (!done).then_some((at, current));
             if below {
@@ -13944,6 +14043,7 @@ impl Canvas {
     ) -> Result<(), GpuError> {
         self.upload_layer_painted(gpu, id, rgba, painted)?;
         self.parked.insert(id, ready.parked);
+        self.transient.remove(&id);
         self.pictures.insert(id, ready.pictures);
         Ok(())
     }
@@ -13953,6 +14053,7 @@ impl Canvas {
     pub fn park_ready(&mut self, id: LayerId, ready: ReadyToPark) {
         self.layers.remove(&id);
         self.parked.insert(id, ready.parked);
+        self.transient.remove(&id);
         self.pictures.insert(id, ready.pictures);
         // new pixels, as an upload's: saved next (a canvas made from its files forgets this)
         self.touched(id);
@@ -14221,7 +14322,7 @@ impl Canvas {
         if !base.visible || opacity <= 0.0 {
             return;
         }
-        if !self.layers.contains_key(&base.id) {
+        if self.shown(base.id).is_none() {
             self.left_out(base.id);
             return;
         }
@@ -14293,19 +14394,21 @@ impl Canvas {
         if !layer.visible || !clip_visible || opacity <= 0.0 {
             return;
         }
-        let Some(gpu_layer) = self.layers.get(&layer.id) else {
+        let Some((layer_view, layer_rect)) = self.shown(layer.id) else {
             self.left_out(layer.id);
             return;
         };
-        let clip_view = clip.and_then(|id| self.layers.get(&id)).map_or(&self.stroke_view, |c| &c.view);
+        let clip_shown = clip.and_then(|id| self.shown(id));
+        let clip_view = clip_shown.map_or(&self.stroke_view, |c| c.0);
         // clipping follows the base as its mask shows it
-        let clip_mask_view = clip
+        let clip_mask_shown = clip
             .and_then(|b| doc.mask_of(b))
             .filter(|m| doc.layer(*m).is_some_and(|l| l.visible))
-            .and_then(|m| self.layers.get(&m))
-            .map(|m| &m.view);
+            .and_then(|m| self.shown(m));
+        let clip_mask_view = clip_mask_shown.map(|c| c.0);
         let mask = doc.mask_of(layer.id).filter(|m| doc.layer(*m).is_some_and(|l| l.visible));
-        let mask_view = mask.and_then(|m| self.layers.get(&m)).map(|m| &m.view);
+        let mask_shown = mask.and_then(|m| self.shown(m));
+        let mask_view = mask_shown.map(|m| m.0);
         // the stroke being drawn shows on its layer, or through the mask it is painting
         let stroke = self.active.filter(|s| (s.layer == layer.id || Some(s.layer) == mask) && !s.pencil);
         // else a fill shown over what is selected, on the layer or its mask
@@ -14332,6 +14435,10 @@ impl Canvas {
             clip_masked: if clip_mask_view.is_some() { 1.0 } else { 0.0 },
             masked: if mask_view.is_some() { 1.0 } else { 0.0 },
             stroke_on_mask: if stroke.is_some_and(|s| Some(s.layer) == mask) { 1.0 } else { 0.0 },
+            layer_rect,
+            mask_rect: mask_shown.map_or([0; 4], |m| m.1),
+            clip_rect: clip_shown.map_or([0; 4], |c| c.1),
+            clip_mask_rect: clip_mask_shown.map_or([0; 4], |c| c.1),
             ..Default::default()
         }
         .with_grain(stroke.as_ref().map(|s| &s.style))
@@ -14344,7 +14451,7 @@ impl Canvas {
             encoder,
             uniforms,
             rect,
-            &gpu_layer.view,
+            layer_view,
             Some((clip_view, clip_mask_view.unwrap_or(&self.stroke_view))),
             mask_view,
             uniform,
@@ -15461,6 +15568,7 @@ impl Canvas {
         self.touched(id);
         self.let_go_caches(false);
         self.parked.remove(&id);
+        self.transient.remove(&id);
         self.pictures.remove(&id);
         let Some(layer) = self.layers.get(&id) else { return false };
         // the part of this canvas that falls on `from`
@@ -15499,6 +15607,7 @@ impl Canvas {
         self.touched(id);
         self.let_go_caches(false);
         self.parked.remove(&id);
+        self.transient.remove(&id);
         self.pictures.remove(&id);
         let Some(layer) = self.layers.get(&id) else { return false };
         let [a, b, c, d, e, f] = to_old;
@@ -15579,6 +15688,7 @@ impl Canvas {
         self.let_go_caches(false);
         // its compressed copy no longer what it holds
         self.parked.remove(&id);
+        self.transient.remove(&id);
         self.pictures.remove(&id);
         self.invalidate();
         let (Some(layer), Some(rect)) = (self.layers.get(&id), rect) else { return };
