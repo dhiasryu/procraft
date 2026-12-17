@@ -7599,6 +7599,8 @@ impl Canvas {
             if !self.busy() {
                 break;
             }
+            // (the part sent is waited for here: nothing else waits on the canvas)
+            let _ = gpu.wait();
             self.render(gpu, doc, None);
         }
     }
@@ -13193,6 +13195,7 @@ impl Canvas {
                 largest_part: 0,
                 restored: 0,
                 restoring: std::time::Duration::ZERO,
+                sent: None,
             });
             self.go_on_remaking(gpu, doc);
             return;
@@ -13831,6 +13834,12 @@ impl Canvas {
         let deadline = std::time::Instant::now() + REMAKE_SLICE;
         let (mut restored, mut restoring, mut largest) = (0, std::time::Duration::ZERO, 0);
         loop {
+            // a part is sent without waiting for the GPU (a weak one took 1 to 2 s over each, the
+            // canvas held and the touches behind it); the next waits for it to be done, the render
+            // meanwhile showing the picture as it is
+            if r.sent.as_ref().is_some_and(|s| !gpu.finished(s)) {
+                break;
+            }
             let (below, items, progress) = match (r.below, r.above) {
                 (Some(p), _) => (true, &r.below_items, p),
                 (None, Some(p)) => (false, &r.above_items, p),
@@ -13965,7 +13974,7 @@ impl Canvas {
             self.let_go_clean(&r.keep);
             // the small textures were only for this part
             self.transient.clear();
-            gpu.flush();
+            r.sent = Some(gpu.sent());
             let next = (!done).then_some((at, current));
             if below {
                 r.below = next;
@@ -18228,6 +18237,8 @@ struct Remake {
     largest_part: usize,
     restored: usize,
     restoring: std::time::Duration,
+    /// The last part sent: the next waits until it is done, the canvas not held meanwhile.
+    sent: Option<crate::Sent>,
 }
 
 /// How many levels of group textures compositing `doc` takes: down to the deepest group
