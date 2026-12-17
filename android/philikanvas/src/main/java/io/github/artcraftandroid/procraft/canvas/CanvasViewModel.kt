@@ -9193,7 +9193,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         }
         // recoloring, the core takes the fill under the reticle back first (after the fills queued)
         val could = canUndo
+        val began = System.nanoTime()
         val name = session?.let { s -> if (recoloring) pourNow { s.undo() } else s.undo() }
+        val coreTook = System.nanoTime() - began
         if (could || name != null) session?.stepNotice(true, name)?.let { showNotice(it) }
         // a freehand selection being drawn: the core took its last stretch or point back; a kept
         // selection deleted comes back
@@ -9212,6 +9214,23 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         // the thumbnails of the layers it put back (only those) read again
         if (layersShown) refreshThumbnails()
         refreshModelThumbnails()
+        reportSlowStep("undo", could, name != null, coreTook, System.nanoTime() - began)
+    }
+
+    /**
+     * Says in the log an undo or redo that held the main thread (its touches) for long: how long the
+     * core's step took (waiting for the canvas among it) and the app's reading after it, which of
+     * them it is, and whether the app took the step for one there was (what [could] says).
+     */
+    private fun reportSlowStep(what: String, could: Boolean, did: Boolean, coreNs: Long, totalNs: Long) {
+        val total = totalNs / 1_000_000
+        if (total < 150) return
+        AppLog.w(
+            TAG,
+            "$what held the main thread $total ms: ${coreNs / 1_000_000} ms the core's step, the rest reading " +
+                "the canvas after it; the app took it for ${if (could) "a step there was" else "none"}, " +
+                "the core ${if (did) "stepped" else "had nothing"}"
+        )
     }
 
     /** After an undo or redo: the adjustment open as the core has it (Liquify may open or close). */
@@ -9276,8 +9295,10 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         val could = canRedo
+        val began = System.nanoTime()
         // recoloring, the core steps the open fill aside and makes it again over what comes back
         val name = session?.let { s -> if (recoloring) pourNow { s.redo() } else s.redo() }
+        val coreTook = System.nanoTime() - began
         if (could) session?.stepNotice(false, name)?.let { showNotice(it) }
         if (selecting) freehandChanged()
         followSavedSelections()
@@ -9287,6 +9308,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         if (layersShown) refreshThumbnails()
         refreshModelThumbnails()
         followAdjustmentStep()
+        reportSlowStep("redo", could, name != null, coreTook, System.nanoTime() - began)
     }
 
     // ---- adjustments: the shared core keeps the one open and its values (crates/core adjusting.rs); these show them ----
