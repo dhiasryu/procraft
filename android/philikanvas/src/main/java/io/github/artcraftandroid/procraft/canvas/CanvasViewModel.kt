@@ -4570,7 +4570,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         }
         // the stroke log (a test): kept again when it was on for this artwork
         strokeLogOn = File(dir, "timelapse/strokes-on").exists()
-        s.setStrokeLog(if (strokeLogOn) File(dir, "timelapse/strokes.log").path else null)
+        // (a session just made has none: with it off the core isn't asked, which takes the canvas that the
+        // artwork's opening holds, the app's thread waiting 848 ms for it in one log)
+        if (strokeLogOn) s.setStrokeLog(File(dir, "timelapse/strokes.log").path)
         if (!brushesLoaded) loadBrushes(s)
         s.useColourHistory(colourHistory)
         session = s
