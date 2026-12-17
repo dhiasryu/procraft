@@ -53,11 +53,17 @@ object MainThreadWatch {
         val asked = AtomicBoolean(false)
         // how long the last ask waited for its answer, ms (0: told already)
         val waited = AtomicLong(0)
+        // when the ask now waiting was made, and where the thread was while it waited (the first look a
+        // while into the wait, and the latest): said with the wait once it answers
+        val askedAt = AtomicLong(0)
+        var firstLook: String? = null
+        var lastLook: String? = null
         try {
             while (watcher === Thread.currentThread()) {
                 // asked again only once it has answered, so a stalled thread's queue doesn't fill with asks
                 if (asked.compareAndSet(false, true)) {
                     val at = SystemClock.uptimeMillis()
+                    askedAt.set(at)
                     handler.post {
                         val now = SystemClock.uptimeMillis()
                         answered.set(now)
@@ -69,7 +75,19 @@ object MainThreadWatch {
                 // a wait of a quarter second or more, in the log (the core says how many and the longest, at most once a
                 // minute, with the last action taken)
                 val wait = waited.getAndSet(0)
-                if (wait >= WAIT_TOLD_MS) runCatching { io.github.artcraftandroid.procraft.core.logMainThreadWait(wait.toULong(), "") }
+                if (wait >= WAIT_TOLD_MS) {
+                    val where = listOfNotNull(firstLook, lastLook?.takeIf { it != firstLook }).joinToString(" | later ")
+                    runCatching { io.github.artcraftandroid.procraft.core.logMainThreadWait(wait.toULong(), where) }
+                    firstLook = null
+                    lastLook = null
+                } else if (wait > 0) {
+                    firstLook = null
+                    lastLook = null
+                } else if (asked.get() && SystemClock.uptimeMillis() - askedAt.get() >= LOOK_INTO_MS) {
+                    val look = placeOf(main)
+                    if (firstLook == null) firstLook = look
+                    lastLook = look
+                }
                 when (val told = stalls.look(SystemClock.uptimeMillis(), answered.get())) {
                     is Stalls.Told.Stalled -> AppLog.w("Philia Kanvas", "the app's thread hasn't answered for ${told.ms} ms; it is at:\n${stackOf(main)}")
                     is Stalls.Told.Answered -> AppLog.w("Philia Kanvas", "the app's thread answered again after ${told.ms} ms")
@@ -80,6 +98,16 @@ object MainThreadWatch {
             // stopped
         }
     }
+
+    /** A look this far into a wait (ms) says where the thread is. */
+    private const val LOOK_INTO_MS = 200L
+
+    /** How many frames of the stack a look at a wait tells. */
+    private const val FRAMES_LOOKED = 10
+
+    /** Where [thread] is, in one line: the top frames, the innermost first. */
+    private fun placeOf(thread: Thread): String =
+        thread.stackTrace.take(FRAMES_LOOKED).joinToString(" < ") { "${it.className.substringAfterLast('.')}.${it.methodName}" }
 
     private fun stackOf(thread: Thread): String =
         thread.stackTrace.take(FRAMES_TOLD).joinToString("\n") { "    at $it" }.ifEmpty { "    (no frames)" }
