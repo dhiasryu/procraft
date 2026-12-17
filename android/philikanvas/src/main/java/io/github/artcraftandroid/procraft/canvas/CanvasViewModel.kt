@@ -9267,6 +9267,14 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         val editing = textInfo != null
         textInfo = null
         textStyleOpen = false
+        // nothing to redo and nothing open that redo would step: the core isn't asked (its canvas lock
+        // can be held for seconds by the frames of a heavy artwork, the main thread waiting at each
+        // of the several times redo takes it: 28 s in one log, for three-finger taps with nothing to redo)
+        if (!canRedo && !recoloring && !selecting && !modelOpen && adjustment == null && quickShape == null &&
+            liquifyRingAt == null
+        ) {
+            return
+        }
         val could = canRedo
         // recoloring, the core steps the open fill aside and makes it again over what comes back
         val name = session?.let { s -> if (recoloring) pourNow { s.redo() } else s.redo() }
