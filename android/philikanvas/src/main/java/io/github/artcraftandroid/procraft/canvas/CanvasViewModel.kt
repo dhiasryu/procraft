@@ -9183,6 +9183,14 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             transformBox = session?.transformApply(TransformAction.UNDO) ?: transformBox
             return
         }
+        // nothing to undo and nothing open that undo would step back: the core isn't asked (it takes
+        // the canvas for that, held for a second or more by the frames of a heavy artwork, the main
+        // thread and its touches waiting behind it; a quick double tap made it wait each time)
+        if (!canUndo && !recoloring && !selecting && !modelOpen && adjustment == null && quickShape == null &&
+            liquifyRingAt == null
+        ) {
+            return
+        }
         // recoloring, the core takes the fill under the reticle back first (after the fills queued)
         val could = canUndo
         val name = session?.let { s -> if (recoloring) pourNow { s.undo() } else s.undo() }
