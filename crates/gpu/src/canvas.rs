@@ -13857,7 +13857,9 @@ impl Canvas {
                 // the time counts bringing layers back, not the compositing after: the count
                 // keeps a part whose layers come back quickly from compositing too long
                 let late = std::time::Instant::now() >= deadline;
-                let full_part = part.len() >= MOST_PART_ITEMS || layers.len() + more.len() > room;
+                let full_part = part.len() >= MOST_PART_ITEMS
+                    || layers.len() + more.len() > room
+                    || layers.len() + more.len() > MOST_PART_LAYERS;
                 if !part.is_empty() && (late || full_part) {
                     break;
                 }
@@ -18196,6 +18198,9 @@ const LET_GO_ROOM: usize = 2 * MOST_PART_ITEMS;
 
 /// The most items a part of a remake composites before it is sent (and the time looked at).
 const MOST_PART_ITEMS: usize = 8;
+/// The most layers a part of a cache remake takes up once it holds an item (a weak GPU took 1 to 2.5 s
+/// over parts of 20 or more, the canvas held all that time and the touches waiting for it).
+const MOST_PART_LAYERS: usize = 8;
 
 /// The most uniform slots a filter takes: a wide blur's halvings (at most five), its two passes
 /// and the filter's own.
