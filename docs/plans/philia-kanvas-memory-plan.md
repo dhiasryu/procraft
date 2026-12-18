@@ -2,7 +2,7 @@
 
 Dasar: log perangkat (Samsung SM-A042F, 2,9 GB RAM, PowerVR GE8320) dan analisis referensi
 `docs/references/ibis-paint-x-analysis.md` (hanya ide; implementasi ditulis sendiri).
-Branch kerja: `timelapse-stroke` (belum digabung). Tiap langkah dibangun kecil dan diuji lewat log.
+Branch kerja: `philia-kanvas-v2` (belum digabung). Tiap langkah dibangun kecil dan diuji lewat log.
 
 ## Sudah selesai
 - Stroke log dan video time-lapse dari log (gallery dan kanvas); log aktif otomatis untuk karya baru.
