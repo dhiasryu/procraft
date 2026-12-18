@@ -79,6 +79,11 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
         val drawerState = androidx.compose.material3.rememberDrawerState(androidx.compose.material3.DrawerValue.Closed)
         val scope = androidx.compose.runtime.rememberCoroutineScope()
         var selectedTab by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
+        var showProfile by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+        var showBackup by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+        var showAbout by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+        val profilePrefs = androidx.compose.ui.platform.LocalContext.current.getSharedPreferences("profile", android.content.Context.MODE_PRIVATE)
+        var profileName by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(profilePrefs.getString("name", "") ?: "") }
         androidx.compose.material3.ModalNavigationDrawer(
             drawerState = drawerState,
             drawerContent = {
@@ -98,9 +103,28 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                             },
                         )
                         androidx.compose.material3.NavigationDrawerItem(
+                            label = { Text("Profil") },
+                            selected = false,
+                            onClick = {
+                                scope.launch { drawerState.close() }
+                                showProfile = true
+                            },
+                        )
+                        androidx.compose.material3.NavigationDrawerItem(
+                            label = { Text("Backup") },
+                            selected = false,
+                            onClick = {
+                                scope.launch { drawerState.close() }
+                                showBackup = true
+                            },
+                        )
+                        androidx.compose.material3.NavigationDrawerItem(
                             label = { Text("Tentang") },
                             selected = false,
-                            onClick = { scope.launch { drawerState.close() } },
+                            onClick = {
+                                scope.launch { drawerState.close() }
+                                showAbout = true
+                            },
                         )
                     }
                 }
@@ -133,12 +157,89 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                 Box(Modifier.fillMaxSize().padding(padding)) {
                     when (selectedTab) {
                         0, 1 -> ZoomingGallery(vm, overlay = false, openNewCanvas = selectedTab == 1, onNewCanvasChange = { if (!it) selectedTab = 0 })
-                        2 -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text("Temukan", color = Pc.GalleryText) }
+                        2 -> {
+                            val presets = vm.canvasPresets + io.github.artcraftandroid.procraft.gallery.StandardPresets
+                            androidx.compose.foundation.lazy.LazyColumn(Modifier.fillMaxSize().padding(16.dp)) {
+                                item { Text("Temukan", color = Pc.GalleryText, fontSize = 24.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold) }
+                                items(presets.size) { i ->
+                                    val p = presets[i]
+                                    PcCard(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+                                        Text(p.name, color = Pc.Text)
+                                        Text("${p.width} x ${p.height} px", color = Pc.TextDim, fontSize = 12.sp)
+                                        PcButton("Buat", onClick = { vm.newPresetArtwork(p) }, modifier = Modifier.padding(top = 8.dp))
+                                    }
+                                }
+                                item {
+                                    PcButton("Kanvas kustom", onClick = { selectedTab = 0; vm.openCustomCanvas() }, modifier = Modifier.padding(top = 8.dp))
+                                }
+                            }
+                        }
                     }
                     androidx.compose.material3.IconButton(
                         onClick = { scope.launch { drawerState.open() } },
                         modifier = Modifier.align(Alignment.TopStart).padding(8.dp),
                     ) { Text("≡") }
+                    val context = androidx.compose.ui.platform.LocalContext.current
+                    if (showProfile) {
+                        androidx.compose.material3.AlertDialog(
+                            onDismissRequest = { showProfile = false },
+                            title = { Text("Profil", color = Pc.Text) },
+                            text = {
+                                androidx.compose.material3.TextField(
+                                    value = profileName,
+                                    onValueChange = { profileName = it },
+                                    label = { Text("Nama") },
+                                )
+                            },
+                            confirmButton = {
+                                androidx.compose.material3.TextButton(onClick = {
+                                    profilePrefs.edit().putString("name", profileName).apply()
+                                    showProfile = false
+                                }) { Text("Simpan", color = Pc.Accent) }
+                            },
+                            dismissButton = {
+                                androidx.compose.material3.TextButton(onClick = { showProfile = false }) { Text("Batal", color = Pc.TextDim) }
+                            },
+                        )
+                    }
+                    if (showBackup) {
+                        androidx.compose.material3.AlertDialog(
+                            onDismissRequest = { showBackup = false },
+                            title = { Text("Backup", color = Pc.Text) },
+                            text = { Text("Ekspor semua karya ke perangkat.", color = Pc.TextDim) },
+                            confirmButton = {
+                                androidx.compose.material3.TextButton(onClick = {
+                                    showBackup = false
+                                    scope.launch {
+                                        if (vm.artworks.isNotEmpty()) {
+                                            vm.shareFromGallery(vm.artworks, "PNG")?.let { (files, mime) ->
+                                                offerToShare(vm, context, files, mime)
+                                            }
+                                        }
+                                    }
+                                }) { Text("Ekspor", color = Pc.Accent) }
+                            },
+                            dismissButton = {
+                                androidx.compose.material3.TextButton(onClick = { showBackup = false }) { Text("Batal", color = Pc.TextDim) }
+                            },
+                        )
+                    }
+                    if (showAbout) {
+                        val version = androidx.compose.runtime.remember {
+                            runCatching {
+                                val info = context.packageManager.getPackageInfo(context.packageName, 0)
+                                "Versi ${info.versionName}"
+                            }.getOrDefault("")
+                        }
+                        androidx.compose.material3.AlertDialog(
+                            onDismissRequest = { showAbout = false },
+                            title = { Text("Philia Kanvas", color = Pc.Text) },
+                            text = { Text(version, color = Pc.TextDim) },
+                            confirmButton = {
+                                androidx.compose.material3.TextButton(onClick = { showAbout = false }) { Text("OK", color = Pc.Accent) }
+                            },
+                        )
+                    }
                     // a share from the gallery shows its card there, and a file brought in its own
                     ExportProgress(vm.exportShown, vm::cancelExport)
                     ImportProgress(vm.importShown, vm::cancelImport)
