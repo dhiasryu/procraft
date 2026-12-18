@@ -121,13 +121,7 @@ jobs:
           PROCRAFT_KEY_PASSWORD: ${{ secrets.PHILIA_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          set +e
-          ./gradlew --no-daemon :philikanvas:assembleRelease -Pprocraft.abis=arm64-v8a -Pprocraft.sidebyside=${{ inputs.side_by_side }} 2>&1 | tee build.log
-          status=${PIPESTATUS[0]}
-          echo "--- compiler errors ---"
-          grep -nE "e: |error:|Unresolved" build.log | head -40 || true
-          grep -nE "e: |error:|Unresolved" build.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
-          exit $status
+          ./gradlew --no-daemon :philikanvas:assembleRelease -Pprocraft.abis=arm64-v8a -Pprocraft.sidebyside=${{ inputs.side_by_side }}
 
       - uses: actions/upload-artifact@v4
         with:
