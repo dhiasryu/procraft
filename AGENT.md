@@ -35,3 +35,6 @@
 
 ## Fokus Pengembangan
 - Pengembangan aplikasi fokus ke Android.
+
+## 14. Tampilan dan Fitur Aplikasi
+- Tampilan dan fitur aplikasi Philia Kanvas dibuat semirip mungkin dengan `apk-artwork`.
