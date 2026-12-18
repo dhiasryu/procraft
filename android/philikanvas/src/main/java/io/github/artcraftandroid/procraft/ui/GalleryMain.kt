@@ -59,13 +59,13 @@ fun GalleryMain(vm: CanvasViewModel) {
     androidx.compose.material3.ModalNavigationDrawer(
         drawerState = drawerState,
         drawerContent = {
-            androidx.compose.material3.ModalDrawerSheet {
+            androidx.compose.material3.ModalDrawerSheet(Modifier.width(260.dp)) {
                 val context = androidx.compose.ui.platform.LocalContext.current
                 Column(
-                    Modifier.width(260.dp).fillMaxSize().padding(start = 24.dp, top = 30.dp, end = 24.dp, bottom = 0.dp),
+                    Modifier.fillMaxSize().padding(start = 24.dp, top = 30.dp, end = 24.dp, bottom = 0.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.SpaceBetween) {
                         Image(
                             painter = painterResource(R.mipmap.default_head_image),
                             contentDescription = null,
@@ -132,7 +132,7 @@ fun GalleryMain(vm: CanvasViewModel) {
                                 painter = painterResource(R.drawable.bg_main_tab_draw),
                                 contentDescription = null,
                             )
-                            Text("Draft", color = if (selectedTab == 0) Pc.Accent else Pc.GalleryText)
+                            Text("Draft", fontSize = 9.sp, color = if (selectedTab == 0) Pc.Accent else Pc.GalleryText)
                         }
                         Box(
                             Modifier.size(38.dp).background(Pc.Accent).clickable { openNewCanvas = true },
@@ -153,7 +153,7 @@ fun GalleryMain(vm: CanvasViewModel) {
                                 painter = painterResource(R.drawable.bg_main_tab_found),
                                 contentDescription = null,
                             )
-                            Text("Temukan", color = if (selectedTab == 1) Pc.Accent else Pc.GalleryText)
+                            Text("Temukan", fontSize = 9.sp, color = if (selectedTab == 1) Pc.Accent else Pc.GalleryText)
                         }
                     }
                 }
