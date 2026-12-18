@@ -11,6 +11,8 @@ on:
       - 'philia-kanvas/**'
       - freebuff/ujicoba
       - Philia-kanvas-New-UI
+    paths-ignore:
+      - '**.md'
   pull_request:
     branches:
       - philia-kanvas
@@ -32,7 +34,6 @@ concurrency:
 
 env:
   NDK_VERSION: '29.0.14206865'
-  RUST_VERSION: '1.99.0'
 
 jobs:
   build:
@@ -47,17 +48,16 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: dtolnay/rust-toolchain@master
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: ${{ env.RUST_VERSION }}
           targets: aarch64-linux-android
 
       - uses: Swatinem/rust-cache@v2
         with:
+          workspaces: '.'
           key: philikanvas-arm64-v8a
 
-      - name: cargo-ndk
-        run: cargo install cargo-ndk --version "^4" --locked
+      - uses: taiki-e/install-action@cargo-ndk
 
       - name: NDK
         run: |
@@ -111,7 +111,7 @@ jobs:
           echo "The release key opens with alias '$PROCRAFT_KEY_ALIAS'."
           echo "PROCRAFT_KEYSTORE=$RUNNER_TEMP/release.p12" >> "$GITHUB_ENV"
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Build APK
         working-directory: android
@@ -121,10 +121,14 @@ jobs:
           PROCRAFT_KEY_PASSWORD: ${{ secrets.PHILIA_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon :philikanvas:assembleRelease -Pprocraft.abis=arm64-v8a -Pprocraft.sidebyside=${{ inputs.side_by_side }}
+          ./gradlew --no-daemon --build-cache :philikanvas:assembleRelease \
+            -Pandroid.injected.build.abi=arm64-v8a \
+            -Pprocraft.abis=arm64-v8a \
+            -Pprocraft.sidebyside=${{ inputs.side_by_side }}
 
       - uses: actions/upload-artifact@v4
         with:
           name: philia-kanvas-arm64-v8a${{ (inputs.side_by_side != false) && '-test' || '' }}
           path: android/philikanvas/build/outputs/apk/release/*.apk
           if-no-files-found: error
+          compression-level: 0
