@@ -129,7 +129,7 @@ fun GalleryMain(vm: CanvasViewModel) {
                             verticalArrangement = Arrangement.spacedBy(2.dp),
                         ) {
                             Image(
-                                painter = painterResource(R.drawable.bg_main_tab_draw),
+                                painter = painterResource(if (selectedTab == 0) R.mipmap.ic_main_draw_select else R.mipmap.ic_main_draw),
                                 contentDescription = null,
                             )
                             Text("Draft", fontSize = 9.sp, color = if (selectedTab == 0) Pc.Accent else Pc.GalleryText)
@@ -150,7 +150,7 @@ fun GalleryMain(vm: CanvasViewModel) {
                             verticalArrangement = Arrangement.spacedBy(2.dp),
                         ) {
                             Image(
-                                painter = painterResource(R.drawable.bg_main_tab_found),
+                                painter = painterResource(if (selectedTab == 1) R.mipmap.ic_main_found_select else R.mipmap.ic_main_found),
                                 contentDescription = null,
                             )
                             Text("Temukan", fontSize = 9.sp, color = if (selectedTab == 1) Pc.Accent else Pc.GalleryText)
