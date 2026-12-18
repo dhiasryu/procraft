@@ -21,7 +21,7 @@ on:
       side_by_side:
         description: 'Install next to the app already on the phone (own id, name and data) instead of updating it'
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: read
@@ -121,10 +121,10 @@ jobs:
           PROCRAFT_KEY_PASSWORD: ${{ secrets.PHILIA_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon :philikanvas:assembleRelease -Pprocraft.abis=arm64-v8a -Pprocraft.sidebyside=${{ inputs.side_by_side || false }}
+          ./gradlew --no-daemon :philikanvas:assembleRelease -Pprocraft.abis=arm64-v8a -Pprocraft.sidebyside=${{ inputs.side_by_side }}
 
       - uses: actions/upload-artifact@v4
         with:
-          name: philia-kanvas-arm64-v8a${{ inputs.side_by_side && '-test' || '' }}
+          name: philia-kanvas-arm64-v8a${{ (inputs.side_by_side != false) && '-test' || '' }}
           path: android/philikanvas/build/outputs/apk/release/*.apk
           if-no-files-found: error

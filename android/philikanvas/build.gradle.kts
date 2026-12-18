@@ -57,7 +57,7 @@ val releaseKeystore: String? = providers.environmentVariable("PROCRAFT_KEYSTORE"
 val unsignedRelease: Boolean = providers.gradleProperty("procraft.unsigned").orNull == "true"
 // With -Pprocraft.sidebyside=true the release build installs next to the app already on the phone
 // (its own id, com.iasryu.app.test, its own name and its own data) instead of updating it: for trying a branch.
-val sideBySide: Boolean = providers.gradleProperty("procraft.sidebyside").orNull == "true"
+val sideBySide: Boolean = providers.gradleProperty("procraft.sidebyside").orNull?.trim()?.let { it.isEmpty() || it == "true" } ?: true
 
 /** rustup's `cargo` (Android Studio may not see rustup's PATH), else `cargo` from PATH; `CARGO` overrides. */
 val cargoExecutable: String = run {
