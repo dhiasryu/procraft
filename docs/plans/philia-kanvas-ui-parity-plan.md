@@ -34,8 +34,8 @@ Sumber: `activity_main.xml`, `activity_main_content.xml`, `layout_main_drawer.xm
 | Drawer | `drawer_layout` 260dp, padding 24/30/24 | `MainDrawer` Compose 1:1 |
 | Header | `head_pendant` 68dp, `imageView_close` 30dp | Avatar + tombol tutup |
 | User | `tv_nick` 15sp bold, `tv_id` 12sp | Nama lokal + `id: 0` |
-| Menu | `user_profile_view` | Layar Profil (`activity_profile.xml`) |
-| Menu | `account_safe_view` | Layar Akun & Keamanan (`activity_security.xml`), versi lokal |
+| Menu | `user_profile_view` | Layar Profil (`activity_profile.xml`) — tampilan saja dulu |
+| Menu | `account_safe_view` | Layar Akun & Keamanan (`activity_security.xml`) — tampilan saja dulu |
 | Menu | `question_view` | Bantuan & Umpan Balik |
 | Menu | `draw_setting_view` | Pengaturan Menggambar (`activity_ui_setting.xml`, `activity_ui_brush_setting.xml`) |
 | Menu | `general_setting_view` | Pengaturan Umum (`activity_general_setting.xml`) |
@@ -44,7 +44,7 @@ Sumber: `activity_main.xml`, `activity_main_content.xml`, `layout_main_drawer.xm
 | Menu | `share_view` | Bagikan aplikasi |
 | Menu | `mark_view` | Beri rating |
 | Menu | `about_view` | Tentang (`activity_about.xml`) |
-| Menu | `logout_view` | Konfirmasi keluar/keluar aplikasi |
+| Menu | `logout_view` | Tampilan saja dulu (tombol keluar belum berfungsi) |
 | Menu | `vip_view`, `tv_login` | Tidak ditampilkan (tanpa server akun/VIP) |
 
 Bentuk baris menu: tinggi 40dp, teks 14sp, ikon panah kanan `ic_right` dengan tint `paint_view_bg_line_color`, jarak antar item mengikuti XML. Saat ini item baru Pengaturan, Profil, Backup, Tentang.
@@ -93,12 +93,15 @@ Semua layar pengaturan memakai layout masing-masing:
 - `activity_laboratory.xml`, `activity_check_net.xml`
 - `activity_backup.xml` (lokal), `activity_about.xml`
 
-### 3.7 Fase 6 — Profil, akun, keamanan (lokal, tanpa server)
-- `activity_profile.xml`: avatar, nick, jenis kelamin, area, tanda tangan; simpan lokal.
-- `activity_security.xml`: pengaturan keamanan lokal (kunci aplikasi/PIN bila sesuai).
-- `activity_login.xml`, `activity_pre_login.xml`, `activity_register*.xml`: hanya tampilan jika dibutuhkan; tanpa backend, alur akun memakai profil lokal. Tidak ada VIP/pembayaran.
+### 3.7 Fase 6 — Profil, akun, keamanan (tampilan saja dulu)
+Karena Philia Kanvas tidak punya sistem akun, semua layar akun dibuat tampilan saja dulu. Fungsi dapat ditambahkan nanti.
+- `activity_profile.xml`: tampilan avatar, nick, jenis kelamin, area, tanda tangan. Tombol dan input belum menyimpan data.
+- `activity_security.xml`: tampilan menu keamanan. Belum ada fungsi ubah password, bind, atau logout.
+- `activity_login.xml`, `activity_pre_login.xml`, `activity_register*.xml`, `activity_register2.xml`, `activity_register3.xml`, `activity_bind_phone.xml`, `activity_smsverify.xml`, `activity_verify_tip.xml`, `activity_paypwd_reset.xml`, `activity_un_register.xml`, `activity_device_manager.xml`: tampilan saja. Tidak ada koneksi server, login, atau pendaftaran.
+- Tidak ada VIP/pembayaran.
 
 ### 3.8 Fase 7 — Layar lain yang berguna
+Semua layar komunitas/cloud/kursus di bawah ini sesuai catatan: tampilan diadaptasi; fungsi yang butuh server memakai data lokal atau ditunda.
 - `activity_local_image.xml`, `activity_image_preview.xml`: pilih dan pratinjau gambar.
 - `activity_replay.xml`: pemutar ulang goresan.
 - `activity_filter.xml`: filter gambar.
