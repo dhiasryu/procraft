@@ -1,255 +1,305 @@
 package io.github.artcraftandroid.procraft.ui
 
+import android.content.Context
+import android.content.Intent
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.lazy.items
-import kotlinx.coroutines.launch
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.ModalNavigationDrawer
+import androidx.compose.foundation.shape.RectangleShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ModalDrawerSheet
-import androidx.compose.material3.NavigationDrawerItem
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.TextField
+import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.artcraftandroid.procraft.R
-import io.github.artcraftandroid.procraft.SettingsActivity
 import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
+import kotlinx.coroutines.launch
+
+/** The colours of the apk-artwork light interface, used by the gallery and its menus. */
+internal object Ak {
+    val Bg = Color(0xFFF5F5F5)
+    val White = Color(0xFFFFFFFF)
+    val TopBar = Color(0xFFF6F6F6)
+    val Name = Color(0xFF39393B)
+    val Normal = Color(0xFF646466)
+    val Sub = Color(0xFFCCCCCC)
+    val Accent = Color(0xFF0078FF)
+    val Line = Color(0xFFD9D9D9)
+    val Right = Color(0xFFCCCCCC)
+    val AddTint = Color(0xFFF6F6F6)
+}
+
+/** The full-screen pages a drawer menu item opens. */
+internal enum class GalleryPage { PROFILE, SECURITY, FEEDBACK, DRAW_SETTINGS, GENERAL_SETTINGS, BACKUP, NOTIFICATIONS, ABOUT, CREATE }
 
 /**
- * The gallery with the apk-artwork main screen: the drawer on the left and the bottom bar with
- * the Draft and Found tabs and the centre create button.
+ * The main gallery from the apk-artwork MainActivity: the drawer, the bottom bar with the Create
+ * and Discover tabs and the centre new canvas button, and the Draft tab with the local drafts.
  */
 @Composable
 fun GalleryMain(vm: CanvasViewModel) {
-    val drawerState = androidx.compose.material3.rememberDrawerState(androidx.compose.material3.DrawerValue.Closed)
+    val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
-    var selectedTab by remember { mutableStateOf(0) }
-    var openNewCanvas by remember { mutableStateOf(false) }
-    var showProfile by remember { mutableStateOf(false) }
-    var showBackup by remember { mutableStateOf(false) }
-    var showAbout by remember { mutableStateOf(false) }
-    val profilePrefs = androidx.compose.ui.platform.LocalContext.current.getSharedPreferences("profile", android.content.Context.MODE_PRIVATE)
-    var profileName by remember { mutableStateOf(profilePrefs.getString("name", "") ?: "") }
-    androidx.compose.material3.ModalNavigationDrawer(
+    val context = LocalContext.current
+    var selectedTab by remember { mutableIntStateOf(0) }
+    var page by remember { mutableStateOf<GalleryPage?>(null) }
+    var showLogout by remember { mutableStateOf(false) }
+    val prefs = remember(context) { context.getSharedPreferences("profile", Context.MODE_PRIVATE) }
+    val profileName = prefs.getString("name", "") ?: ""
+
+    fun closeDrawer() {
+        scope.launch { drawerState.close() }
+    }
+
+    fun open(target: GalleryPage) {
+        closeDrawer()
+        page = target
+    }
+
+    fun openDrawer() {
+        scope.launch { drawerState.open() }
+    }
+
+    ModalNavigationDrawer(
         drawerState = drawerState,
         drawerContent = {
-            androidx.compose.material3.ModalDrawerSheet(Modifier.width(260.dp)) {
-                val context = androidx.compose.ui.platform.LocalContext.current
+            ModalDrawerSheet(
+                modifier = Modifier.width(260.dp),
+                drawerShape = RectangleShape,
+                drawerContainerColor = Ak.White,
+                drawerContentColor = Ak.Normal,
+                drawerTonalElevation = 0.dp,
+                windowInsets = WindowInsets(0, 0, 0, 0),
+            ) {
                 Column(
-                    Modifier.fillMaxSize().padding(start = 24.dp, top = 30.dp, end = 24.dp, bottom = 0.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    Modifier.fillMaxSize().statusBarsPadding()
+                        .padding(start = 24.dp, top = 30.dp, end = 24.dp, bottom = 0.dp),
                 ) {
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.SpaceBetween) {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.Top,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
                         Image(
                             painter = painterResource(R.mipmap.default_head_image),
                             contentDescription = null,
                             modifier = Modifier.size(68.dp),
                         )
-                        IconButton(onClick = { scope.launch { drawerState.close() } }) {
-                            Icon(
+                        Box(
+                            Modifier.size(30.dp).clickable { closeDrawer() }.padding(6.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Image(
                                 painter = painterResource(R.mipmap.ic_close),
-                                contentDescription = null,
-                                modifier = Modifier.size(30.dp),
+                                contentDescription = "Close",
+                                modifier = Modifier.fillMaxSize(),
+                                colorFilter = ColorFilter.tint(Ak.Normal),
                             )
                         }
                     }
-                    Text(profileName.ifEmpty { "Philia Kanvas" }, fontSize = 15.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
-                    Text("id: 0", fontSize = 12.sp)
-                    HorizontalDivider()
-                    NavigationDrawerItem(
-                        label = { Text("Pengaturan") },
-                        selected = false,
-                        onClick = {
-                            scope.launch { drawerState.close() }
-                            context.startActivity(android.content.Intent(context, SettingsActivity::class.java))
-                        },
+                    Box(Modifier.height(14.dp))
+                    Text(
+                        profileName.ifEmpty { "Philia Kanvas" },
+                        color = Ak.Name,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
                     )
-                    NavigationDrawerItem(
-                        label = { Text("Profil") },
-                        selected = false,
-                        onClick = {
-                            scope.launch { drawerState.close() }
-                            showProfile = true
-                        },
-                    )
-                    NavigationDrawerItem(
-                        label = { Text("Backup") },
-                        selected = false,
-                        onClick = {
-                            scope.launch { drawerState.close() }
-                            showBackup = true
-                        },
-                    )
-                    NavigationDrawerItem(
-                        label = { Text("Tentang") },
-                        selected = false,
-                        onClick = {
-                            scope.launch { drawerState.close() }
-                            showAbout = true
-                        },
-                    )
+                    Text("id: 0", color = Ak.Normal, fontSize = 12.sp)
+                    Box(Modifier.height(20.dp))
+                    DrawerItem("Profile") { open(GalleryPage.PROFILE) }
+                    DrawerItem("Account & Security") { open(GalleryPage.SECURITY) }
+                    DrawerItem("Feedback") { open(GalleryPage.FEEDBACK) }
+                    DrawerItem("Drawing Settings") { open(GalleryPage.DRAW_SETTINGS) }
+                    DrawerItem("General Settings") { open(GalleryPage.GENERAL_SETTINGS) }
+                    DrawerItem("Backup") { open(GalleryPage.BACKUP) }
+                    DrawerItem("Notifications") { open(GalleryPage.NOTIFICATIONS) }
+                    DrawerItem("Share App") {
+                        closeDrawer()
+                        val send = Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(Intent.EXTRA_TEXT, "Philia Kanvas")
+                        }
+                        runCatching { context.startActivity(Intent.createChooser(send, "Share App")) }
+                    }
+                    DrawerItem("Rate Us") {
+                        closeDrawer()
+                        val market = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("market://details?id=${context.packageName}"))
+                        runCatching { context.startActivity(market) }
+                    }
+                    DrawerItem("About") { open(GalleryPage.ABOUT) }
+                    DrawerItem("Log Out") {
+                        closeDrawer()
+                        showLogout = true
+                    }
                 }
             }
         },
     ) {
-        androidx.compose.material3.Scaffold(
-            bottomBar = {
-                Column {
-                    Box(Modifier.fillMaxWidth().height(1.dp).background(Pc.Divider))
-                    Row(modifier = Modifier.fillMaxWidth().height(52.dp).background(Pc.Row), verticalAlignment = Alignment.CenterVertically) {
-                        Column(
-                            modifier = Modifier.weight(1f).padding(horizontal = 20.dp).clickable { selectedTab = 0 },
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(2.dp),
-                        ) {
-                            Image(
-                                painter = painterResource(if (selectedTab == 0) R.mipmap.ic_main_draw_select else R.mipmap.ic_main_draw),
-                                contentDescription = null,
-                            )
-                            Text("Draft", fontSize = 9.sp, color = if (selectedTab == 0) Pc.Accent else Pc.GalleryText)
-                        }
-                        Box(
-                            Modifier.size(38.dp).background(Pc.Accent).clickable { openNewCanvas = true },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                painter = painterResource(R.drawable.add),
-                                contentDescription = null,
-                                modifier = Modifier.size(24.dp),
-                            )
-                        }
-                        Column(
-                            modifier = Modifier.weight(1f).padding(horizontal = 20.dp).clickable { selectedTab = 1 },
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(2.dp),
-                        ) {
-                            Image(
-                                painter = painterResource(if (selectedTab == 1) R.mipmap.ic_main_found_select else R.mipmap.ic_main_found),
-                                contentDescription = null,
-                            )
-                            Text("Temukan", fontSize = 9.sp, color = if (selectedTab == 1) Pc.Accent else Pc.GalleryText)
+        Box(Modifier.fillMaxSize().background(Ak.Bg)) {
+            val current = page
+            if (current != null) {
+                when (current) {
+                    GalleryPage.PROFILE -> ProfilePage(profileName) { page = null }
+                    GalleryPage.SECURITY -> SecurityPage { page = null }
+                    GalleryPage.FEEDBACK -> FeedbackPage { page = null }
+                    GalleryPage.DRAW_SETTINGS -> DrawingSettingsPage { page = null }
+                    GalleryPage.GENERAL_SETTINGS -> GeneralSettingsPage { page = null }
+                    GalleryPage.BACKUP -> BackupPage(vm) { page = null }
+                    GalleryPage.NOTIFICATIONS -> NotificationsPage { page = null }
+                    GalleryPage.ABOUT -> AboutPage { page = null }
+                    GalleryPage.CREATE -> CreateCanvasPage(vm) { page = null }
+                }
+            } else {
+                Column(Modifier.fillMaxSize().statusBarsPadding()) {
+                    Box(Modifier.weight(1f).fillMaxWidth()) {
+                        if (selectedTab == 0) {
+                            DraftTab(vm, onOpenDrawer = ::openDrawer)
+                        } else {
+                            FoundTab(vm, onOpenDrawer = ::openDrawer)
                         }
                     }
+                    BottomBar(
+                        selectedTab = selectedTab,
+                        onDraft = { selectedTab = 0 },
+                        onCreate = { page = GalleryPage.CREATE },
+                        onFound = { selectedTab = 1 },
+                    )
                 }
+            }
+            ExportProgress(vm.exportShown, vm::cancelExport)
+            ImportProgress(vm.importShown, vm::cancelImport)
+            PluginOfferAlert(vm)
+            WrongBuildAlert(vm)
+        }
+    }
+
+    if (showLogout) {
+        AlertDialog(
+            onDismissRequest = { showLogout = false },
+            containerColor = Ak.White,
+            title = { Text("Log Out", color = Ak.Name) },
+            text = { Text("Are you sure you want to log out?", color = Ak.Normal) },
+            confirmButton = {
+                TextButton(onClick = { showLogout = false }) { Text("Log Out", color = Ak.Accent) }
             },
-        ) { padding ->
-            Box(Modifier.fillMaxSize().padding(padding)) {
-                if (openNewCanvas) {
-                    ZoomingGallery(vm, overlay = false, openNewCanvas = true, onNewCanvasChange = { if (!it) { openNewCanvas = false; selectedTab = 0 } })
-                } else if (selectedTab == 0) {
-                    ZoomingGallery(vm, overlay = false, openNewCanvas = false)
-                } else {
-                    val presets = vm.canvasPresets + io.github.artcraftandroid.procraft.gallery.StandardPresets
-                    androidx.compose.foundation.lazy.LazyColumn(Modifier.fillMaxSize().padding(16.dp)) {
-                        item { Text("Temukan", color = Pc.GalleryText, fontSize = 24.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold) }
-                        items(presets.size) { i ->
-                            val p = presets[i]
-                            PcCard(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-                                Text(p.name, color = Pc.Text)
-                                Text("${p.width} x ${p.height} px", color = Pc.TextDim, fontSize = 12.sp)
-                                PcButton("Buat", onClick = { vm.newPresetArtwork(p) }, modifier = Modifier.padding(top = 8.dp))
-                            }
-                        }
-                        item {
-                            PcButton("Kanvas kustom", onClick = { vm.openCustomCanvas() }, modifier = Modifier.padding(top = 8.dp))
-                        }
-                    }
-                }
-                androidx.compose.material3.IconButton(
-                    onClick = { scope.launch { drawerState.open() } },
-                    modifier = Modifier.align(Alignment.TopStart).padding(8.dp),
-                ) { Text("≡") }
-                val context = androidx.compose.ui.platform.LocalContext.current
-                if (showProfile) {
-                    androidx.compose.material3.AlertDialog(
-                        onDismissRequest = { showProfile = false },
-                        title = { Text("Profil", color = Pc.Text) },
-                        text = {
-                            androidx.compose.material3.TextField(
-                                value = profileName,
-                                onValueChange = { profileName = it },
-                                label = { Text("Nama") },
-                            )
-                        },
-                        confirmButton = {
-                            androidx.compose.material3.TextButton(onClick = {
-                                profilePrefs.edit().putString("name", profileName).apply()
-                                showProfile = false
-                            }) { Text("Simpan", color = Pc.Accent) }
-                        },
-                        dismissButton = {
-                            androidx.compose.material3.TextButton(onClick = { showProfile = false }) { Text("Batal", color = Pc.TextDim) }
-                        },
+            dismissButton = {
+                TextButton(onClick = { showLogout = false }) { Text("Cancel", color = Ak.Normal) }
+            },
+        )
+    }
+}
+
+@Composable
+private fun DrawerItem(label: String, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().height(40.dp).clickable(onClick = onClick),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(label, color = Ak.Normal, fontSize = 14.sp, modifier = Modifier.weight(1f))
+        Image(
+            painter = painterResource(R.mipmap.ic_right),
+            contentDescription = null,
+            modifier = Modifier.size(20.dp),
+            colorFilter = ColorFilter.tint(Ak.Right),
+        )
+    }
+}
+
+@Composable
+private fun BottomBar(
+    selectedTab: Int,
+    onDraft: () -> Unit,
+    onCreate: () -> Unit,
+    onFound: () -> Unit,
+) {
+    Column(Modifier.fillMaxWidth().background(Ak.Bg).navigationBarsPadding()) {
+        Box(Modifier.fillMaxWidth().height(1.dp).background(Ak.Line))
+        Row(
+            Modifier.fillMaxWidth().height(52.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                Modifier.weight(1f).fillMaxHeight().clickable(onClick = onDraft),
+                contentAlignment = Alignment.Center,
+            ) {
+                Column(
+                    Modifier.padding(horizontal = 20.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    Image(
+                        painter = painterResource(if (selectedTab == 0) R.mipmap.ic_main_draw_select else R.mipmap.ic_main_draw),
+                        contentDescription = null,
+                    )
+                    Text(
+                        "Create",
+                        color = if (selectedTab == 0) Ak.Name else Ak.Normal,
+                        fontSize = 9.sp,
                     )
                 }
-                if (showBackup) {
-                    androidx.compose.material3.AlertDialog(
-                        onDismissRequest = { showBackup = false },
-                        title = { Text("Backup", color = Pc.Text) },
-                        text = { Text("Ekspor semua karya ke perangkat.", color = Pc.TextDim) },
-                        confirmButton = {
-                            androidx.compose.material3.TextButton(onClick = {
-                                showBackup = false
-                                scope.launch {
-                                    if (vm.artworks.isNotEmpty()) {
-                                        vm.shareFromGallery(vm.artworks, "PNG")?.let { (files, mime) ->
-                                            offerToShare(vm, context, files, mime)
-                                        }
-                                    }
-                                }
-                            }) { Text("Ekspor", color = Pc.Accent) }
-                        },
-                        dismissButton = {
-                            androidx.compose.material3.TextButton(onClick = { showBackup = false }) { Text("Batal", color = Pc.TextDim) }
-                        },
+            }
+            Box(
+                Modifier.size(38.dp).background(Ak.Accent).clickable(onClick = onCreate),
+                contentAlignment = Alignment.Center,
+            ) {
+                Image(
+                    painter = painterResource(R.drawable.add),
+                    contentDescription = "New canvas",
+                    modifier = Modifier.size(22.dp),
+                    colorFilter = ColorFilter.tint(Ak.AddTint),
+                )
+            }
+            Box(
+                Modifier.weight(1f).fillMaxHeight().clickable(onClick = onFound),
+                contentAlignment = Alignment.Center,
+            ) {
+                Column(
+                    Modifier.padding(horizontal = 20.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    Image(
+                        painter = painterResource(if (selectedTab == 1) R.mipmap.ic_main_found_select else R.mipmap.ic_main_found),
+                        contentDescription = null,
+                    )
+                    Text(
+                        "Discover",
+                        color = if (selectedTab == 1) Ak.Name else Ak.Normal,
+                        fontSize = 9.sp,
                     )
                 }
-                if (showAbout) {
-                    val version = androidx.compose.runtime.remember {
-                        runCatching {
-                            val info = context.packageManager.getPackageInfo(context.packageName, 0)
-                            "Versi ${info.versionName}"
-                        }.getOrDefault("")
-                    }
-                    androidx.compose.material3.AlertDialog(
-                        onDismissRequest = { showAbout = false },
-                        title = { Text("Philia Kanvas", color = Pc.Text) },
-                        text = { Text(version, color = Pc.TextDim) },
-                        confirmButton = {
-                            androidx.compose.material3.TextButton(onClick = { showAbout = false }) { Text("OK", color = Pc.Accent) }
-                        },
-                    )
-                }
-                ExportProgress(vm.exportShown, vm::cancelExport)
-                ImportProgress(vm.importShown, vm::cancelImport)
-                PluginOfferAlert(vm)
-                WrongBuildAlert(vm)
             }
         }
     }
