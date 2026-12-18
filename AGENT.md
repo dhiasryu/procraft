@@ -32,3 +32,6 @@
 
 ## Tanda Tangan Build
 - Ketika build selalu gunakan tanda tangan yang sudah dibuat.
+
+## Fokus Pengembangan
+- Pengembangan aplikasi fokus ke Android.
