@@ -134,6 +134,10 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                         0, 1 -> ZoomingGallery(vm, overlay = false, openNewCanvas = selectedTab == 1, onNewCanvasChange = { if (!it) selectedTab = 0 })
                         2 -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text("Temukan", color = Pc.GalleryText) }
                     }
+                    androidx.compose.material3.IconButton(
+                        onClick = { scope.launch { drawerState.open() } },
+                        modifier = Modifier.align(Alignment.TopStart).padding(8.dp),
+                    ) { androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Menu, contentDescription = "Menu") }
                     // a share from the gallery shows its card there, and a file brought in its own
                     ExportProgress(vm.exportShown, vm::cancelExport)
                     ImportProgress(vm.importShown, vm::cancelImport)
@@ -141,10 +145,6 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                     WrongBuildAlert(vm)
                 }
             }
-        }
-        // tombol untuk membuka drawer (pojok kiri atas) sementara
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopStart) {
-            androidx.compose.material3.IconButton(onClick = { scope.launch { drawerState.open() } }) { androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Menu, contentDescription = "Menu") }
         }
         return
     }
