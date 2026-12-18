@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -201,7 +202,7 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
                 LazyVerticalGrid(
                     columns = GridCells.Fixed(2),
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(horizontal = 4.dp, top = 4.dp, bottom = 16.dp),
+                    contentPadding = PaddingValues(start = 4.dp, top = 4.dp, end = 4.dp, bottom = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
@@ -368,7 +369,7 @@ private fun DraftCell(a: Artwork, version: Int, selecting: Boolean, chosen: Bool
 }
 
 @Composable
-private fun DraftAction(label: String, enabled: Boolean, onClick: () -> Unit) {
+private fun RowScope.DraftAction(label: String, enabled: Boolean, onClick: () -> Unit) {
     Box(
         Modifier.weight(1f).fillMaxHeight().clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,

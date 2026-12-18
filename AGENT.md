@@ -29,6 +29,7 @@
 
 ## Build Workflow
 - Build workflow selalu pakai `philikanvas.yml`.
+- Jangan menunggu hasil build dengan `sleep` atau polling berulang. Setelah push, laporkan ke user. User yang menunggu build dan akan memberi tahu jika build gagal.
 
 ## Tanda Tangan Build
 - Ketika build selalu gunakan tanda tangan yang sudah dibuat.
