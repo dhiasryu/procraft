@@ -39,10 +39,10 @@ import kotlinx.coroutines.launch
  * back, as a picture of the canvas fades away over it.
  */
 @Composable
-fun ZoomingGallery(vm: CanvasViewModel, overlay: Boolean) {
+fun ZoomingGallery(vm: CanvasViewModel, overlay: Boolean, openNewCanvas: Boolean = false, onNewCanvasChange: (Boolean) -> Unit = {}) {
     val z = vm.galleryZoom?.takeIf { it.opening == overlay }
     if (z == null) {
-        if (!overlay) GalleryScreen(vm)
+        if (!overlay) GalleryScreen(vm, openNewCanvas, onNewCanvasChange)
         return
     }
     val progress = remember(z) { Animatable(0f) }
@@ -93,7 +93,7 @@ fun ZoomingGallery(vm: CanvasViewModel, overlay: Boolean) {
                         Modifier
                     },
                 ),
-        ) { GalleryScreen(vm) }
+        ) { GalleryScreen(vm, openNewCanvas, onNewCanvasChange) }
         // closing, the canvas fades away over its cell (upright, turned as the cell shows it)
         val picture = z.picture
         if (!z.opening && picture != null) {

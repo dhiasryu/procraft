@@ -131,8 +131,8 @@ private const val SLOW_OPENING_MS = 500L
 /** The gallery: every artwork as a thumbnail; + makes a new canvas. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun GalleryScreen(vm: CanvasViewModel) {
-    var newCanvas by remember { mutableStateOf(false) }
+fun GalleryScreen(vm: CanvasViewModel, openNewCanvas: Boolean = false, onNewCanvasChange: (Boolean) -> Unit = {}) {
+    var newCanvas by remember { mutableStateOf(openNewCanvas) }
     // where each stack's cell is (window pixels), for its artworks to fly out of as it opens
     val stackCellAt = remember { mutableMapOf<String, androidx.compose.ui.geometry.Rect>() }
     var renaming by remember { mutableStateOf<Artwork?>(null) }
@@ -594,7 +594,8 @@ fun GalleryScreen(vm: CanvasViewModel) {
 
         if (newCanvas) Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { newCanvas = false } })
         // its Clipboard row follows the system's clipboard while it is open
-        LaunchedEffect(newCanvas) { vm.newCanvasListShown(newCanvas) }
+        LaunchedEffect(openNewCanvas) { newCanvas = openNewCanvas }
+        LaunchedEffect(newCanvas) { vm.newCanvasListShown(newCanvas); onNewCanvasChange(newCanvas) }
         // hangs from the + button, 2 dp from the screen's edge, and grows out of its arrow
         val newLeft = maxWidth - 2.dp - NewCanvasWidth
         val newArrow = maxWidth - 49.dp - newLeft

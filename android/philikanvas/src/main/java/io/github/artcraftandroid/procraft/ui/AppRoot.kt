@@ -74,12 +74,78 @@ private fun Screens(vm: CanvasViewModel, keptClear: Clearance) {
 @Composable
 private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
     if (vm.screen == Screen.GALLERY) {
-        ZoomingGallery(vm, overlay = false)
-        // a share from the gallery shows its card there, and a file brought in its own
-        ExportProgress(vm.exportShown, vm::cancelExport)
-        ImportProgress(vm.importShown, vm::cancelImport)
-        PluginOfferAlert(vm)
-        WrongBuildAlert(vm)
+        // Fase 2: layar utama dengan bilah bawah (Draft/Create/Found) dan drawer menu
+        val drawerState = androidx.compose.material3.rememberDrawerState(androidx.compose.material3.DrawerValue.Closed)
+        val scope = androidx.compose.runtime.rememberCoroutineScope()
+        var selectedTab by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
+        androidx.compose.material3.ModalNavigationDrawer(
+            drawerState = drawerState,
+            drawerContent = {
+                androidx.compose.material3.ModalDrawerSheet {
+                    androidx.compose.foundation.layout.Column(
+                        Modifier.fillMaxSize().padding(16.dp),
+                        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+                    ) {
+                        Text("Philia Kanvas", fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, fontSize = 20.sp)
+                        androidx.compose.material3.NavigationDrawerItem(
+                            label = { Text("Pengaturan") },
+                            selected = false,
+                            onClick = {
+                                scope.launch { drawerState.close() }
+                                val ctx = androidx.compose.ui.platform.LocalContext.current
+                                ctx.startActivity(android.content.Intent(ctx, io.github.artcraftandroid.procraft.SettingsActivity::class.java))
+                            },
+                        )
+                        androidx.compose.material3.NavigationDrawerItem(
+                            label = { Text("Tentang") },
+                            selected = false,
+                            onClick = { scope.launch { drawerState.close() } },
+                        )
+                    }
+                }
+            },
+        ) {
+            androidx.compose.material3.Scaffold(
+                bottomBar = {
+                    androidx.compose.material3.NavigationBar {
+                        androidx.compose.material3.NavigationBarItem(
+                            selected = selectedTab == 0,
+                            onClick = { selectedTab = 0 },
+                            icon = { androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Folder, contentDescription = null) },
+                            label = { Text("Draft") },
+                        )
+                        androidx.compose.material3.NavigationBarItem(
+                            selected = selectedTab == 1,
+                            onClick = { selectedTab = 1 },
+                            icon = { androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Add, contentDescription = null) },
+                            label = { Text("Buat") },
+                        )
+                        androidx.compose.material3.NavigationBarItem(
+                            selected = selectedTab == 2,
+                            onClick = { selectedTab = 2 },
+                            icon = { androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Search, contentDescription = null) },
+                            label = { Text("Temukan") },
+                        )
+                    }
+                },
+            ) { padding ->
+                Box(Modifier.fillMaxSize().padding(padding)) {
+                    when (selectedTab) {
+                        0, 1 -> ZoomingGallery(vm, overlay = false, openNewCanvas = selectedTab == 1, onNewCanvasChange = { if (!it) selectedTab = 0 })
+                        2 -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text("Temukan", color = Pc.GalleryText) }
+                    }
+                    // a share from the gallery shows its card there, and a file brought in its own
+                    ExportProgress(vm.exportShown, vm::cancelExport)
+                    ImportProgress(vm.importShown, vm::cancelImport)
+                    PluginOfferAlert(vm)
+                    WrongBuildAlert(vm)
+                }
+            }
+        }
+        // tombol untuk membuka drawer (pojok kiri atas) sementara
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopStart) {
+            androidx.compose.material3.IconButton(onClick = { scope.launch { drawerState.open() } }) { androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Menu, contentDescription = "Menu") }
+        }
         return
     }
     // back closes an open panel first, then leaves the artwork for the gallery
