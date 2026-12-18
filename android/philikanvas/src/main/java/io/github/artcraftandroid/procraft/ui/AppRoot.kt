@@ -111,7 +111,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                         androidx.compose.material3.NavigationBarItem(
                             selected = selectedTab == 0,
                             onClick = { selectedTab = 0 },
-                            icon = { androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Folder, contentDescription = null) },
+                            icon = { androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Home, contentDescription = null) },
                             label = { Text("Draft") },
                         )
                         androidx.compose.material3.NavigationBarItem(
