@@ -3,17 +3,19 @@ name: Philia Kanvas APK
 # Builds the Philia Kanvas phone app (android/philikanvas) and uploads the APK.
 # Runs on the app's main branch (philia-kanvas), on the test branch
 # (freebuff/ujicoba), on work branches under it (philia-kanvas/<name>),
-# and by hand (Actions > Philia Kanvas APK > Run workflow).
+# on the Philia-kanvas-New-UI branch, and by hand (Actions > Philia Kanvas APK > Run workflow).
 on:
   push:
     branches:
       - philia-kanvas
       - 'philia-kanvas/**'
       - freebuff/ujicoba
+      - Philia-kanvas-New-UI
   pull_request:
     branches:
       - philia-kanvas
       - freebuff/ujicoba
+      - Philia-kanvas-New-UI
   workflow_dispatch:
     inputs:
       side_by_side:

@@ -26,3 +26,12 @@
 
 ## Konfirmasi
 - Selalu tanyakan sebelum mengeksekusi kode/perintah.
+
+## Build Workflow
+- Build workflow selalu pakai `philikanvas.yml`.
+
+## Tanda Tangan Build
+- Ketika build selalu gunakan tanda tangan yang sudah dibuat.
+
+## Fokus Pengembangan
+- Pengembangan aplikasi fokus ke Android.
