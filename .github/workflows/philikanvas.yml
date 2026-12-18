@@ -128,9 +128,22 @@ jobs:
             -Pprocraft.abis=arm64-v8a \
             -Pprocraft.sidebyside=${{ inputs.side_by_side }}
 
+      - name: Collect APK
+        run: |
+          echo "APK files found:"
+          find android/philikanvas/build -name '*.apk' -print
+          apk=$(find android/philikanvas/build -name '*.apk' -type f | head -n 1)
+          if [ -z "$apk" ]; then
+            echo "::error::No APK found under android/philikanvas/build"
+            exit 1
+          fi
+          mkdir -p dist
+          cp "$apk" "dist/philia-kanvas-arm64-v8a.apk"
+          ls -l dist
+
       - uses: actions/upload-artifact@v4
         with:
           name: philia-kanvas-arm64-v8a${{ (inputs.side_by_side != false) && '-test' || '' }}
-          path: android/philikanvas/build/outputs/apk/release/*.apk
+          path: dist/philia-kanvas-arm64-v8a.apk
           if-no-files-found: error
           compression-level: 0
