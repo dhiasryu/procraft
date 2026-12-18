@@ -5,7 +5,7 @@ name: Stroke replay test
 on:
   workflow_dispatch:
   push:
-    branches: [timelapse-stroke]
+    branches: [philia-kanvas-v2]
     paths:
       - ".github/workflows/stroke-replay-test.yml"
       - "crates/core/src/stroke_*.rs"
