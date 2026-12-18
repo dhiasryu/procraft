@@ -7,6 +7,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -82,6 +83,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             drawerState = drawerState,
             drawerContent = {
                 androidx.compose.material3.ModalDrawerSheet {
+                    val context = androidx.compose.ui.platform.LocalContext.current
                     androidx.compose.foundation.layout.Column(
                         Modifier.fillMaxSize().padding(16.dp),
                         verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
@@ -92,8 +94,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                             selected = false,
                             onClick = {
                                 scope.launch { drawerState.close() }
-                                val ctx = androidx.compose.ui.platform.LocalContext.current
-                                ctx.startActivity(android.content.Intent(ctx, io.github.artcraftandroid.procraft.SettingsActivity::class.java))
+                                context.startActivity(android.content.Intent(context, io.github.artcraftandroid.procraft.SettingsActivity::class.java))
                             },
                         )
                         androidx.compose.material3.NavigationDrawerItem(
@@ -108,22 +109,22 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             androidx.compose.material3.Scaffold(
                 bottomBar = {
                     androidx.compose.material3.NavigationBar {
-                        androidx.compose.material3.NavigationBarItem(
+                        NavigationBarItem(
                             selected = selectedTab == 0,
                             onClick = { selectedTab = 0 },
-                            icon = { androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Home, contentDescription = null) },
+                            icon = { Text("D") },
                             label = { Text("Draft") },
                         )
-                        androidx.compose.material3.NavigationBarItem(
+                        NavigationBarItem(
                             selected = selectedTab == 1,
                             onClick = { selectedTab = 1 },
-                            icon = { androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Add, contentDescription = null) },
+                            icon = { Text("+") },
                             label = { Text("Buat") },
                         )
-                        androidx.compose.material3.NavigationBarItem(
+                        NavigationBarItem(
                             selected = selectedTab == 2,
                             onClick = { selectedTab = 2 },
-                            icon = { androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Search, contentDescription = null) },
+                            icon = { Text("S") },
                             label = { Text("Temukan") },
                         )
                     }
@@ -137,7 +138,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                     androidx.compose.material3.IconButton(
                         onClick = { scope.launch { drawerState.open() } },
                         modifier = Modifier.align(Alignment.TopStart).padding(8.dp),
-                    ) { androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Menu, contentDescription = "Menu") }
+                    ) { Text("≡") }
                     // a share from the gallery shows its card there, and a file brought in its own
                     ExportProgress(vm.exportShown, vm::cancelExport)
                     ImportProgress(vm.importShown, vm::cancelImport)
