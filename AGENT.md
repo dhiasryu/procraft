@@ -26,3 +26,6 @@
 
 ## Konfirmasi
 - Selalu tanyakan sebelum mengeksekusi kode/perintah.
+
+## Build Workflow
+- Build workflow selalu pakai `philikanvas.yml`.
