@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="anim_seekbar_bg_color" format="color|reference" />
+    <attr name="anim_seekbar_stroke_color" format="color|reference" />
+    <attr name="colorAccent" format="color" />
+    <attr name="course_search_layout_bg" format="color|reference" />
+    <attr name="seekbar_bg" format="color|reference" />
+    <attr name="toggleviews_close_bg_color" format="color|reference" />
+    <attr name="toggleviews_open_bg_color" format="color|reference" />
+</resources>
