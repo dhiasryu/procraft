@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_item">#ffffff</color>
+    <color name="colorAccent">#0078ff</color>
+    <color name="controller_bg_dark">#48000000</color>
+    <color name="controller_bg_light">#00000000</color>
+    <color name="divider">#dddddd</color>
+    <color name="file_bottom_line">#ececec</color>
+    <color name="small_divider">#e5e5e5</color>
+    <color name="transparent">#00ffffff</color>
+</resources>
