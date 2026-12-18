@@ -1,0 +1,131 @@
+# Rencana Revisi Adaptasi UI & Fitur apk-artwork -> Philia Kanvas
+
+Branch kerja: `Philia-kanvas-New-UI`
+Status: rencana revisi setelah Fase 2 (belum dieksekusi, menunggu persetujuan)
+
+## 1. Kenapa hasil Fase 2 masih jauh dari mirip
+
+- **Drawer** masih memakai `NavigationDrawerItem` Material standar, bukan `layout_main_drawer.xml`. Item belum lengkap, tinggi baris, font, ikon panah kanan, jarak, dan warna belum sama.
+- **Header drawer** belum mengikuti layout asli: avatar 68dp, nick 15sp bold, id 12sp, tombol tutup 30dp dengan padding 6dp.
+- **Bottom bar**: tab kiri/kanan memakai `weight(1f)` sehingga posisinya tidak sama dengan `RelativeLayout` asli (`wrap_content`, padding 20dp, posisi tengah). Tombol tengah 38dp belum memanggil layar Buat Kanvas seperti `create_draft_parent`.
+- **Isi tab Draft dan Temukan** belum memakai layar apk-artwork (`activity_draft.xml`, `MainFragment2`), baru memakai galeri lama dan daftar preset sederhana.
+- **Menu drawer belum terhubung** ke layar masing-masing.
+- **Tema dan komponen** masih campuran gaya lama `Pc.*` dengan Material default.
+- **Fase 3 sampai 8 belum dikerjakan.**
+
+## 2. Prinsip kerja baru (wajib diikuti semua fase)
+
+1. **Layout-first (1:1 dari XML)**: setiap layar diadaptasi dari file layout di `apk-artwork/res/layout/`. Hierarki view, ukuran dp/sp, padding, margin, warna, selector/state, ikon, dan urutan tampilan diikuti layout asli.
+2. **Kode semirip mungkin**: struktur activity, nama view ID, alur klik, dan urutan logika diambil dari smali/Java `apk-artwork`, lalu ditulis ulang di Kotlin/Compose. Satu activity menjadi satu screen/composable; nama handler memakai nama view asli (mis. `draft_view`, `found_view`, `create_draft_parent`, `user_profile_view`).
+3. **Engine tidak diubah**: semua operasi gambar tetap lewat engine Rust Philia Kanvas (`CanvasViewModel`). Tidak menyalin `libPaintLib.so`. Jika fitur APK butuh kemampuan engine yang belum ada, UI disiapkan dan tombol ditandai butuh engine; engine Rust tidak diubah tanpa permintaan terpisah.
+4. **Bahasa tidak diubah**: semua teks memakai string yang sudah ada di Philia Kanvas (Inggris/Indonesia), bukan teks Mandarin `apk-artwork`. Nama key string mengikuti key asli jika memungkinkan.
+5. **Tidak boleh diubah**: logo, nama aplikasi, package, engine, bahasa.
+6. **Tidak diadaptasi**: SDK iklan, VIP/member, dan pembayaran. `vip_view` disembunyikan (`gone`) seperti di layout asli.
+7. **Aset**: salin drawable yang boleh dipakai dari `apk-artwork`. Jika tidak ada atau hak ciptanya tidak jelas, buat aset sendiri dengan gaya yang sama.
+8. **Bukti selesai per layar**: build CI `philikanvas.yml` sukses + screenshot berdampingan dengan APK referensi + semua tombol berfungsi. Layar belum dianggap selesai sebelum lolos.
+
+## 3. Peta inventaris layar dan status target
+
+### 3.1 Layar utama & drawer (revisi Fase 2)
+Sumber: `activity_main.xml`, `activity_main_content.xml`, `layout_main_drawer.xml`, `MainActivity.smali`.
+
+| Bagian | ID asli | Target |
+|---|---|---|
+| Drawer | `drawer_layout` 260dp, padding 24/30/24 | `MainDrawer` Compose 1:1 |
+| Header | `head_pendant` 68dp, `imageView_close` 30dp | Avatar + tombol tutup |
+| User | `tv_nick` 15sp bold, `tv_id` 12sp | Nama lokal + `id: 0` |
+| Menu | `user_profile_view` | Layar Profil (`activity_profile.xml`) |
+| Menu | `account_safe_view` | Layar Akun & Keamanan (`activity_security.xml`), versi lokal |
+| Menu | `question_view` | Bantuan & Umpan Balik |
+| Menu | `draw_setting_view` | Pengaturan Menggambar (`activity_ui_setting.xml`, `activity_ui_brush_setting.xml`) |
+| Menu | `general_setting_view` | Pengaturan Umum (`activity_general_setting.xml`) |
+| Menu | `backup_view` | Backup Data (`activity_backup.xml`), ekspor/impor lokal |
+| Menu | `notification_view` | Notifikasi Sistem (`activity_system_message.xml`), data lokal |
+| Menu | `share_view` | Bagikan aplikasi |
+| Menu | `mark_view` | Beri rating |
+| Menu | `about_view` | Tentang (`activity_about.xml`) |
+| Menu | `logout_view` | Konfirmasi keluar/keluar aplikasi |
+| Menu | `vip_view`, `tv_login` | Tidak ditampilkan (tanpa server akun/VIP) |
+
+Bentuk baris menu: tinggi 40dp, teks 14sp, ikon panah kanan `ic_right` dengan tint `paint_view_bg_line_color`, jarak antar item mengikuti XML. Saat ini item baru Pengaturan, Profil, Backup, Tentang.
+
+### 3.2 Bottom bar & tab
+Sumber: `activity_main_content.xml`.
+
+- Tinggi 52dp, garis atas 1px warna `#D9D9D9`, latar `bg_color`.
+- Tab kiri `draft_view`: ikon `bg_main_tab_draw` + `tv_draw` (9sp, margin atas 2dp), padding kiri/kanan 20dp, posisi di tengah area kiri.
+- Tombol tengah `create_draft_parent`: 38dp, latar `colorAccent` `#0078ff`, ikon `add` tint `group_member_item_bg_color`.
+- Tab kanan `found_view`: ikon `bg_main_tab_found` + `tv_found` (9sp), padding kiri/kanan 20dp.
+- Warna tab: normal `#646466`, terpilih `#39393b`.
+- Perbaiki icon tab agar memakai drawable/vektor asli (bukan PNG ganti) dan tint mengikuti state.
+- Klik tombol tengah membuka layar Buat Kanvas (`CreateCanvasScreen`), bukan panel galeri lama.
+
+### 3.3 Isi tab
+- **Draft**: adopsi `activity_draft.xml` (`DraftActivity`): grid draf, pilih, pilih semua, batal, hapus, baru dihapus, urutkan/cari. Sumber data: galeri/karya Philia Kanvas.
+- **Temukan**: adopsi layout `MainFragment2`/found (kategori, daftar konten, pencarian). Karena backend APK tidak tersedia, isi memakai data lokal (template, kertas, kuas, preset, tips) dengan tampilan sama.
+
+### 3.4 Fase 3 — Buat Kanvas
+- `CreateCanvasActivity` (`activity_create_canvas_2.xml` + 6 layout pendukung): preset ukuran, ukuran kustom (lebar, tinggi, DPI, mode warna, profil ICC), pilih kertas/latar, dari gambar, dari draf baru, laboratorium kanvas.
+- Semua tombol terhubung ke `vm.newArtwork` / preset / impor gambar yang sudah ada.
+
+### 3.5 Fase 4 — Editor Kanvas (PaintActivity)
+Sumber: `activity_paint.xml` dan 46+ layout panel. Adaptasi UI dan alur klik; operasi tetap ke engine Rust.
+
+Sub-fase:
+- 4a: kerangka `activity_paint.xml` (kanvas, top bar, tool bar kiri/kanan, indikator warna, tombol kembali, tombol simpan/ekspor).
+- 4b: panel kuas (`select_pen_view_1`, `layout_brush_setting`, `fragment_brush_params_setting`, `layout_select_brush_width`, `layout_select_brush_opacity`, `ChooseBrushActivity`, `BrushSettingActivity`, `UiBrushSettingActivity`).
+- 4c: panel warna (`view_palette_quse`, `ColorSettingView`, gradien).
+- 4d: layer & riwayat (`layout_layer_manager`, urutan, opacity, blend, hapus, duplikat, gabung).
+- 4e: seleksi & transformasi (`layout_xuanqu_setting_view`, `layout_xuanqu_move`, crop, transform).
+- 4f: filter & kurva (`FilterActivity`, `layout_filter_setting`, `layout_filter_pattern`).
+- 4g: teks (`layout_font_setting_view`, `TextUi`).
+- 4h: simetri, perspektif, liquify, pot kuas (`layout_symmetry_setting`, `layout_perspective_setting`, `liquefy_setting_view`, `paint_pot_setting_layout`).
+- 4i: GIF/animasi/replay/ekspor (`layout_gif_setting`, `gif_make_view`, `anim_make_view`, `ReplayActivity`, `layout_export_popwindow`).
+- 4j: 3D (`layout_preview_3d`, `top_3d_setting_view`, dll) — hanya jika engine sudah mendukung; jika belum, UI ditandai butuh engine.
+
+### 3.6 Fase 5 — Pengaturan
+Semua layar pengaturan memakai layout masing-masing:
+- `activity_general_setting.xml` + `activity_general_setting_content.xml`
+- `activity_ui_setting.xml`, `activity_ui_brush_setting.xml`, `activity_app_setting.xml`
+- `activity_gesture_setting.xml`, `activity_keyboard.xml`, `activity_tool_key_setting.xml`
+- `activity_font_size_setting.xml`, `activity_draft_storage_setting.xml`, `activity_file_compatibility_setting.xml`
+- `activity_quse_setting.xml`, `activity_water_mark_setting.xml`, `activity_water_mark_pos_setting.xml`
+- `activity_laboratory.xml`, `activity_check_net.xml`
+- `activity_backup.xml` (lokal), `activity_about.xml`
+
+### 3.7 Fase 6 — Profil, akun, keamanan (lokal, tanpa server)
+- `activity_profile.xml`: avatar, nick, jenis kelamin, area, tanda tangan; simpan lokal.
+- `activity_security.xml`: pengaturan keamanan lokal (kunci aplikasi/PIN bila sesuai).
+- `activity_login.xml`, `activity_pre_login.xml`, `activity_register*.xml`: hanya tampilan jika dibutuhkan; tanpa backend, alur akun memakai profil lokal. Tidak ada VIP/pembayaran.
+
+### 3.8 Fase 7 — Layar lain yang berguna
+- `activity_local_image.xml`, `activity_image_preview.xml`: pilih dan pratinjau gambar.
+- `activity_replay.xml`: pemutar ulang goresan.
+- `activity_filter.xml`: filter gambar.
+- `activity_search.xml`, `activity_idea_search.xml`, `activity_draw_idea.xml`, `activity_topic_list*.xml`, `activity_hot_detail.xml`: pencarian dan ide gambar dengan data lokal.
+- `activity_system_message.xml`: notifikasi lokal.
+- `activity_web_view.xml`: halaman syarat, privasi, sumber terbuka.
+- `activity_choose_album.xml`, `activity_publish.xml`, `activity_publish_setting.xml`, `activity_edit_label.xml`: alur pilih album/tag/publikasi diadaptasi ke ekspor/bagikan lokal.
+- `activity_course_square.xml`, `activity_course_detail.xml`, `activity_course_cate_detail.xml`, `activity_collected_course.xml`: kursus/tutorial dengan konten lokal.
+- `activity_my_cloud_desk.xml`, `activity_cloud_select_folder.xml`: arsip lokal (folder perangkat).
+- `activity_zone.xml`, `activity_report.xml`, `activity_device_manager.xml`: versi lokal.
+
+Catatan: layar komunitas/cloud/kursus di APK bergantung pada server `net.huanci.*`. Rencana ini mengadaptasi UI dan fungsi lokal yang setara, bukan koneksi ke server APK.
+
+### 3.9 Fase 8 — Polish & verifikasi
+- Build CI tiap fase dengan `.github/workflows/philikanvas.yml` dan signing yang sudah ada.
+- Screenshot tiap layar di perangkat, bandingkan berdampingan dengan `apk-artwork`.
+- Cek: dimensi, warna, font, ikon, state selected/disabled, semua klik, back, rotasi.
+- Perbaiki selisih sampai lolos checklist.
+
+## 4. Urutan pengerjaan
+
+1. Fase 2 revisi: drawer lengkap, bottom bar presisi, tab Draft & Temukan.
+2. Fase 3: Buat Kanvas.
+3. Fase 4: Editor PaintActivity (4a -> 4j).
+4. Fase 5: Pengaturan.
+5. Fase 6: Profil, akun, keamanan.
+6. Fase 7: Layar lain.
+7. Fase 8: Polish, screenshot comparison, verifikasi akhir.
+
+Setiap fase diakhiri commit, push ke `Philia-kanvas-New-UI`, build CI, dan laporan singkat hasil serta selisih yang tersisa.
