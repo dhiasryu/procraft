@@ -94,6 +94,8 @@ class MainActivity : ComponentActivity() {
             ) { AppRoot(model) }
         }
         lifecycleScope.launch { snapshotFlow { model.projectCanvas }.collect { showProjection() } }
+        // the bars show in the gallery and hide on the canvas
+        lifecycleScope.launch { snapshotFlow { model.screen }.collect { hideSystemBars() } }
         // wide colour while a Display P3 canvas is open, so its colours show as they are around it
         // too; else the default, as the canvas's surface then is: a wide window has had the
         // interface over the canvas blurred away, or the canvas dulled, on some tablets' screens
@@ -339,9 +341,17 @@ class MainActivity : ComponentActivity() {
         vm.lookAtSystemClipboard()
     }
 
-    /** The canvas uses the whole screen; a swipe from the edge shows the bars for a moment. */
+    /** The canvas uses the whole screen; a swipe from the edge shows the bars for a moment. The gallery shows them, as the original does. */
     private fun hideSystemBars() {
         val controller = WindowCompat.getInsetsController(window, window.decorView)
+        if (vm.screen == io.github.artcraftandroid.procraft.canvas.Screen.GALLERY) {
+            val dark = (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+                android.content.res.Configuration.UI_MODE_NIGHT_YES
+            controller.isAppearanceLightStatusBars = !dark
+            controller.isAppearanceLightNavigationBars = !dark
+            controller.show(WindowInsetsCompat.Type.systemBars())
+            return
+        }
         controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         controller.hide(WindowInsetsCompat.Type.systemBars())
     }

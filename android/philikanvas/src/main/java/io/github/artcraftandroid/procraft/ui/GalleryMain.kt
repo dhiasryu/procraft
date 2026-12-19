@@ -7,6 +7,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.offset
 import android.widget.Toast
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -198,7 +200,9 @@ fun GalleryMain(vm: CanvasViewModel) {
                     GalleryPage.RECENT_DELETED -> RecentDeletedPage(vm) { page = null }
                 }
             } else {
-                Column(Modifier.fillMaxSize().statusBarsPadding()) {
+                Column(Modifier.fillMaxSize()) {
+                    // under the status bar, the top bar's colour
+                    Box(Modifier.fillMaxWidth().windowInsetsTopHeight(WindowInsets.statusBars).background(Ak.TopBar))
                     Box(Modifier.weight(1f).fillMaxWidth()) {
                         if (selectedTab == 0) {
                             DraftTab(
@@ -272,14 +276,15 @@ private fun BottomBar(
         Box(Modifier.fillMaxWidth().height(1.dp).background(Ak.Line))
         Row(
             Modifier.fillMaxWidth().height(52.dp),
+            horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
-                Modifier.weight(1f).fillMaxHeight().clickable(onClick = onDraft),
+                Modifier.width(68.dp).fillMaxHeight().clickable(onClick = onDraft),
                 contentAlignment = Alignment.Center,
             ) {
                 Column(
-                    Modifier.padding(horizontal = 20.dp),
+                    Modifier,
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
@@ -307,11 +312,11 @@ private fun BottomBar(
                 )
             }
             Box(
-                Modifier.weight(1f).fillMaxHeight().clickable(onClick = onFound),
+                Modifier.width(68.dp).fillMaxHeight().clickable(onClick = onFound),
                 contentAlignment = Alignment.Center,
             ) {
                 Column(
-                    Modifier.padding(horizontal = 20.dp),
+                    Modifier,
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {

@@ -265,3 +265,7 @@ Branch: `Philia-kanvas-New-UI`
 - Recent Deleted: Delete di galeri memindah draft/folder ke `artworks-trash` (di samping folder galeri, supaya Rust tidak membacanya sebagai galeri). Halaman baru `GalleryTrash.kt`: menu Clear dan Restore, pilih, bar Restore, konfirmasi hapus permanen. Tidak ada hapus otomatis berdasarkan hari.
 - Ikon replay (`see_replay`) di pojok kiri bawah cover draft. Belum ada fungsi: menunggu sistem timelapse baru dari apk-artwork. Tampil di semua draft untuk sementara.
 - Teks Philia Kanvas di Draft 28sp (pilihan: muat satu baris). Ikon app di drawer selebar drawer (212dp).
+
+## 2026-12-20 — Atas dan bawah gallery sesuai screenshot
+- Status bar dan navigasi sistem kini tampil di galeri (disembunyikan hanya di kanvas), jadi top bar tidak tertutup kamera depan. Area status bar diwarnai warna top bar; ikon status mengikuti tema.
+- Bottom bar: tombol Create dan Discover rapat di kiri-kanan tombol tengah (sel 68dp, jarak pusat 53dp seperti asli), bukan tersebar.
