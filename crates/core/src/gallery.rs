@@ -599,10 +599,25 @@ fn write_order(at: &Path, order: &[String]) {
     }
 }
 
-/// Names the stack in `dir` (written whole); false if it couldn't be.
+/// Whether the stack in `dir` was made on purpose as a folder ([`ArtworkStore::new_stack`]): its
+/// name file says `keep`, and it stays when it holds nothing. Any other stack goes once empty.
+fn stack_kept(dir: &Path) -> bool {
+    fs::read(dir.join(STACK_FILE))
+        .ok()
+        .and_then(|b| serde_json::from_slice::<serde_json::Value>(&b).ok())
+        .and_then(|j| j.get("keep").and_then(serde_json::Value::as_bool))
+        .unwrap_or(false)
+}
+
+/// Names the stack in `dir` (written whole); false if it couldn't be. A stack kept when empty
+/// stays one.
 fn write_stack_name(dir: &Path, name: &str) -> bool {
     let name = if name.trim().is_empty() { STACK } else { name.trim() };
-    let text = serde_json::json!({ "name": name }).to_string();
+    let text = if stack_kept(dir) {
+        serde_json::json!({ "name": name, "keep": true }).to_string()
+    } else {
+        serde_json::json!({ "name": name }).to_string()
+    };
     let named = crate::project::write_atomically(&dir.join(STACK_FILE), |p| {
         crate::storage::write(p, &text).map_err(|e| crate::project::file_error("naming the stack", e))
     });
@@ -698,8 +713,8 @@ impl ArtworkStore {
                 GalleryEntry::Stack { .. } => None,
             })
             .collect();
-        if artworks.is_empty() {
-            // an empty stack goes away; not one holding an artwork being made (its folder would come
+        if artworks.is_empty() && !stack_kept(dir) {
+            // an empty stack goes away (not one made on purpose, a folder); not one holding an artwork being made (its folder would come
             // back without the stack's name file, hidden) or one that can't be read (recovery's)
             let _keeping = keeping();
             if folders(dir).is_empty() {
@@ -839,7 +854,7 @@ impl ArtworkStore {
     }
 
     /// What is in `folder` (a stack's, or none for the gallery) in its order; empty stacks go
-    /// away.
+    /// away, except those made on purpose ([`ArtworkStore::new_stack`]).
     pub fn list(&self, folder: Option<String>) -> Vec<GalleryEntry> {
         self.entries(&self.at(folder))
     }
@@ -853,6 +868,29 @@ impl ArtworkStore {
                 GalleryEntry::Stack { artworks, .. } => artworks,
             })
             .max_by_key(|a| a.modified_ms)
+    }
+
+    /// A new folder in the gallery named `name` ("Stack" if it is blank) that stays while it holds
+    /// no artwork, as one made on purpose; returns its folder (none made if the storage is full).
+    /// It goes in front of the others.
+    pub fn new_stack(&self, name: String) -> String {
+        let _keeping = keeping();
+        let dir = self.root.join(fresh_name());
+        let name = if name.trim().is_empty() { STACK } else { name.trim() };
+        let text = serde_json::json!({ "name": name, "keep": true }).to_string();
+        let named = fs::create_dir_all(&dir).is_ok()
+            && crate::project::write_atomically(&dir.join(STACK_FILE), |p| {
+                crate::storage::write(p, &text).map_err(|e| crate::project::file_error("making the folder", e))
+            })
+            .inspect_err(|e| log::warn!("{e}"))
+            .is_ok();
+        if !named {
+            let _ = fs::remove_dir_all(&dir);
+            return dir.to_string_lossy().into_owned();
+        }
+        let before = self.order(&self.root);
+        write_order(&self.root, &moved(&before, &name_of(&dir), 0));
+        dir.to_string_lossy().into_owned()
     }
 
     /// A new, empty folder for an artwork in `folder` (a stack's, or none for the gallery). A stack
@@ -925,7 +963,7 @@ impl ArtworkStore {
                 .is_ok()
             };
             // none of them copied, or its name not kept (the storage full): no copy left
-            if inside.is_empty() || !named() {
+            if (inside.is_empty() && !stack_kept(&dir)) || !named() {
                 let _ = fs::remove_dir_all(&copy);
                 return copy.to_string_lossy().into_owned();
             }
@@ -1653,6 +1691,29 @@ mod tests {
     }
 
     use std::collections::HashMap;
+
+    #[test]
+    fn a_folder_made_on_purpose_stays_empty_and_keeps_staying() {
+        let root = std::env::temp_dir().join(format!("procraft-keep-{}-{}", std::process::id(), fresh_name()));
+        let store = ArtworkStore::open(root.to_string_lossy().into_owned());
+        let a = artwork(&store, "A", None);
+        let folder = store.new_stack("Mine".into());
+        assert!(Path::new(&folder).is_dir());
+        assert_eq!(shown_sorted(&store), names(&["A", "Mine[]"]));
+        // renamed, it is still one
+        store.rename_stack(folder.clone(), "Other".into());
+        assert_eq!(shown_sorted(&store), names(&["A", "Other[]"]));
+        // an artwork put in, then taken out: the folder stays
+        store.put_onto(a.clone(), folder.clone());
+        assert_eq!(shown(&store, None), names(&["Other[A]"]));
+        store.move_entry(a, 0, None);
+        assert_eq!(shown_sorted(&store), names(&["A", "Other[]"]));
+        // a copy of it is empty too; a stack made by stacking still goes once empty
+        let copy = store.duplicate(folder.clone());
+        assert!(Path::new(&copy).is_dir());
+        assert_eq!(shown_sorted(&store), names(&["A", "Other[]", "Other[]"]));
+        let _ = fs::remove_dir_all(&root);
+    }
 
     #[test]
     fn select_takes_stacks_and_artworks_together() {

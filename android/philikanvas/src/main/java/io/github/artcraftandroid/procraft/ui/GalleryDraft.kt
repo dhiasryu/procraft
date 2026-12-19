@@ -2,6 +2,8 @@ package io.github.artcraftandroid.procraft.ui
 
 import android.graphics.BitmapFactory
 import android.widget.Toast
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.ui.window.PopupProperties
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.unit.IntOffset
@@ -115,7 +117,7 @@ internal fun DraftThumbnail(a: Artwork, version: Int, modifier: Modifier = Modif
 private fun draftTime(ms: Long): String = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date(ms))
 
 /** What the Draft tab is picking drafts for. */
-private enum class PickMode { NONE, SELECT, FOLDER }
+private enum class PickMode { NONE, SELECT }
 
 private val CoverShape = RoundedCornerShape(6.dp)
 
@@ -352,6 +354,7 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit, onCreate: (
                                 version = vm.galleryVersion,
                                 chosen = e.dir.name in selected,
                                 onClick = { if (picking) toggle() else vm.openArtwork(e) },
+                                onLongClick = { if (!picking) { mode = PickMode.SELECT; selected.clear(); selected.add(e.dir.name) } },
                             )
                             is Stack -> FolderCell(
                                 s = e,
@@ -364,6 +367,7 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit, onCreate: (
                                         vm.showStack(e)
                                     }
                                 },
+                                onLongClick = { if (!picking) { mode = PickMode.SELECT; selected.clear(); selected.add(e.dir.name) } },
                             )
                         }
                     }
@@ -402,19 +406,6 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit, onCreate: (
                 }
                 DraftAction(R.mipmap.ic_main_delete, "Delete", enabled = pick.entries.isNotEmpty()) { deleteAsk = pick }
             }
-        } else if (mode == PickMode.FOLDER) {
-            // picking the drafts for a new folder: one OK button
-            Box(Modifier.fillMaxWidth().height(1.dp).background(Ak.Line))
-            Row(Modifier.fillMaxWidth().height(52.dp).background(Ak.Bg).navigationBarsPadding()) {
-                DraftAction(R.mipmap.ic_sure, "OK", enabled = true) {
-                    if (pick.entries.size < 2) {
-                        Toast.makeText(context, "Pick 2 or more drafts", Toast.LENGTH_SHORT).show()
-                    } else {
-                        vm.makeFolder(pick.entries, folderName)
-                        endSelect()
-                    }
-                }
-            }
         }
     }
 
@@ -441,7 +432,7 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit, onCreate: (
             title = { Text("Use Guide", color = Ak.Name, fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    "Tap a draft to open it. Tap Select to pick drafts, then export, move, copy, rename or delete them. Tap New Folder, name it and pick the drafts to put in it.",
+                    "Tap a draft to open it. Tap Select to pick drafts, then export, move, copy, rename or delete them. Press and hold a draft to pick it. Tap New Folder to make a folder, then use Move to to put drafts in it.",
                     color = Ak.Normal,
                 )
             },
@@ -526,7 +517,7 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit, onCreate: (
                             endSelect()
                         }
                     } else {
-                        if (movable.size >= 2) {
+                        if (movable.isNotEmpty()) {
                             SortRow("New folder…", false) {
                                 folderName = ""
                                 moving = false
@@ -540,9 +531,6 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit, onCreate: (
                                 endSelect()
                             }
                         }
-                        if (movable.size < 2 && folders.isEmpty()) {
-                            Text("Pick 2 or more drafts to make a folder.", color = Ak.Normal, fontSize = 14.sp)
-                        }
                     }
                 }
             },
@@ -552,7 +540,7 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit, onCreate: (
         )
     }
     if (newFolder) {
-        // asked for the name first; then the drafts for it are picked (a Move to New folder already has them)
+        // the folder is made at once, empty (from Move to, with the picked drafts in it)
         AlertDialog(
             onDismissRequest = { newFolder = false },
             containerColor = Ak.White,
@@ -568,12 +556,11 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit, onCreate: (
             confirmButton = {
                 TextButton(onClick = {
                     newFolder = false
-                    if (mode == PickMode.SELECT && pick.entries.size >= 2) {
+                    if (mode == PickMode.SELECT && pick.entries.isNotEmpty()) {
                         vm.makeFolder(pick.entries, folderName)
                         endSelect()
                     } else {
-                        selected.clear()
-                        mode = PickMode.FOLDER
+                        vm.createFolder(folderName)
                     }
                 }) { Text("Create", color = Ak.Accent) }
             },
@@ -627,9 +614,10 @@ private fun CoverBox(ratio: Float, chosen: Boolean, sidePad: Dp, content: @Compo
 }
 
 @Composable
-private fun FolderCell(s: Stack, version: Int, chosen: Boolean, onClick: () -> Unit) {
+@OptIn(ExperimentalFoundationApi::class)
+private fun FolderCell(s: Stack, version: Int, chosen: Boolean, onClick: () -> Unit, onLongClick: () -> Unit) {
     // draft_foler_item_layout.xml: the folder picture with up to three covers in it, the name and count under it
-    Column(Modifier.fillMaxWidth().clickable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxWidth().combinedClickable(onClick = onClick, onLongClick = onLongClick), horizontalAlignment = Alignment.CenterHorizontally) {
         CoverBox(ratio = 480f / 401f, chosen = chosen, sidePad = 10.dp) {
             Image(
                 painter = painterResource(R.mipmap.draft_folder_img),
@@ -673,8 +661,9 @@ private fun FolderCell(s: Stack, version: Int, chosen: Boolean, onClick: () -> U
 }
 
 @Composable
-private fun DraftCell(a: Artwork, version: Int, chosen: Boolean, onClick: () -> Unit) {
-    Column(Modifier.fillMaxWidth().clickable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {
+@OptIn(ExperimentalFoundationApi::class)
+private fun DraftCell(a: Artwork, version: Int, chosen: Boolean, onClick: () -> Unit, onLongClick: () -> Unit) {
+    Column(Modifier.fillMaxWidth().combinedClickable(onClick = onClick, onLongClick = onLongClick), horizontalAlignment = Alignment.CenterHorizontally) {
         CoverBox(ratio = a.ratio, chosen = chosen, sidePad = 22.dp) {
             DraftThumbnail(a, version, Modifier.fillMaxSize(), ContentScale.FillBounds)
         }

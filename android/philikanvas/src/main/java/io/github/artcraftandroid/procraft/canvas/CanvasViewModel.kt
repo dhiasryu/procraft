@@ -2630,9 +2630,18 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** The picked [entries] (two or more, in the gallery) put together in a new stack, named [name] if it is not blank. */
+    /** A new, empty folder named [name], in the gallery. It stays while it holds nothing. */
+    fun createFolder(name: String) {
+        if (openStack != null) return
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { store.newStack(name) }
+            refreshGallery()
+        }
+    }
+
+    /** The picked [entries] (in the gallery) put together in a new stack, named [name] if it is not blank. */
     fun makeFolder(entries: List<io.github.artcraftandroid.procraft.gallery.GalleryEntry>, name: String) {
-        if (entries.size < 2 || openStack != null) return
+        if (entries.isEmpty() || openStack != null) return
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
                 val dir = store.stackPicked(entries)

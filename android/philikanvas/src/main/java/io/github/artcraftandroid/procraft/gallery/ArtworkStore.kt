@@ -68,6 +68,9 @@ class ArtworkStore(val root: File) {
     /** A copy under the same name, right after the original. */
     fun duplicate(a: Artwork): File = File(core.duplicate(a.dir.path))
 
+    /** A new folder in the gallery named [name], kept while it holds nothing; first in the gallery. */
+    fun newStack(name: String): File = File(core.newStack(name))
+
     /** Stack [s] and every artwork in it gone. */
     fun deleteStack(s: Stack) = core.delete(s.dir.path)
 

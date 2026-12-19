@@ -252,3 +252,10 @@ Branch: `Philia-kanvas-New-UI`
 - New Folder: dialog nama, lalu pilih draft, lalu OK. Folder butuh minimal 2 draft karena inti Rust menghapus folder kosong.
 - Tab Temukan dikosongkan (hanya judul), karena app offline.
 - Belum: ikon awan (cloud), ikon putar (see_replay). Spasi baris grid masih perkiraan.
+
+## 2026-12-20 — Folder kosong, tahan untuk pilih, ikon baru
+- Inti Rust (`crates/core/src/gallery.rs`): fungsi baru `new_stack(name)` membuat folder yang tetap ada walau kosong (tanda `"keep": true` di berkas nama; rename dan salin ikut menjaga tanda). Folder lain tetap hilang otomatis saat kosong, jadi tes acak lama tidak berubah. Tes baru: `a_folder_made_on_purpose_stays_empty_and_keeps_staying`. Belum dijalankan lokal (crates.io tidak terjangkau); CI yang menguji.
+- Kotlin: `ArtworkStore.newStack`, `CanvasViewModel.createFolder`; `makeFolder` kini boleh 1 draft.
+- New Folder: dialog nama lalu folder langsung jadi (kosong). Langkah "pilih draft lalu OK" dihapus. Dari Move to, "New folder…" membuat folder berisi draft terpilih.
+- Tahan (long press) draft atau folder masuk mode pilih dan item itu terpilih.
+- Ikon app: `icon.png` baru jadi `ic_launcher_foreground` semua kepadatan; warna latar adaptif `#171717`.
