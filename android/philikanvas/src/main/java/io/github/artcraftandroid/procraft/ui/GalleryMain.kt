@@ -76,7 +76,7 @@ internal object Ak {
     /** Disabled things and the drawer's arrows (main_drawer_right_tint_color). */
     val Sub: Color get() = pick(0xFFCCCCCC, 0xFF666666)
     /** colorAccent. */
-    val Accent: Color get() = pick(0xFF0078FF, 0xFF3399FF)
+    val Accent: Color get() = pick(0xFFF65776, 0xFFF65776)
     /** mainfragment_bottom_line_color. */
     val Line: Color get() = pick(0xFFD9D9D9, 0xFF383838)
     val Right: Color get() = pick(0xFFCCCCCC, 0xFF666666)
@@ -86,7 +86,7 @@ internal object Ak {
     val Field: Color get() = pick(0xFFFFFFFF, 0xFF333333)
     /** main_tab_tint_color / main_tab_tint_color_select. */
     val TabNormal: Color get() = pick(0xFF646466, 0xFFB3B3B3)
-    val TabSelected: Color get() = pick(0xFF39393B, 0xFF3399FF)
+    val TabSelected: Color get() = pick(0xFF39393B, 0xFFF65776)
     /** main_draft_name_text_color: a draft's name. */
     val DraftName: Color get() = pick(0xFF505050, 0xFFB3B3B3)
     /** brush_preview_secondary_color: a draft's date. */
@@ -165,16 +165,12 @@ fun GalleryMain(vm: CanvasViewModel) {
                             )
                         }
                     }
-                    Box(
-                        Modifier.padding(top = 5.dp).fillMaxWidth().height(36.dp).clip(RoundedCornerShape(4.dp))
-                            .background(Ak.Accent).clickable {
-                                closeDrawer()
-                                Toast.makeText(context, "Not available yet", Toast.LENGTH_SHORT).show()
-                            },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text("Log In", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                    }
+                    // the app's icon where the original has the Log In button
+                    Image(
+                        painter = painterResource(R.drawable.ic_launcher_foreground),
+                        contentDescription = "Philia Kanvas",
+                        modifier = Modifier.padding(top = 5.dp).size(72.dp).clip(RoundedCornerShape(16.dp)),
+                    )
                     Box(Modifier.height(20.dp))
                     DrawerItem("Feedback") { open(GalleryPage.FEEDBACK) }
                     DrawerItem("Drawing Settings") { open(GalleryPage.DRAW_SETTINGS) }

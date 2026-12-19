@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-/** A basic button styled with the Philia Kanvas accent colour (APK palette #0078FF). */
+/** A basic button styled with the Philia Kanvas accent colour (APK palette #F65776). */
 @Composable
 fun PcButton(
     text: String,

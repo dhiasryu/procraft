@@ -174,15 +174,13 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit, onCreate: (
         // the top bar of fragment_main.xml: the head at the left, then search and more
         Box(Modifier.fillMaxWidth().height(48.dp).background(Ak.TopBar)) {
             if (inFolder == null) {
+                // the app's name where the original has the head: it opens the drawer
                 Box(
-                    Modifier.align(Alignment.CenterStart).width(68.dp).height(45.dp).clickable(onClick = onOpenDrawer),
+                    Modifier.align(Alignment.CenterStart).fillMaxHeight().clickable(onClick = onOpenDrawer)
+                        .padding(horizontal = 16.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Image(
-                        painter = painterResource(R.mipmap.user_head_image),
-                        contentDescription = "Menu",
-                        colorFilter = ColorFilter.tint(Ak.IconTint),
-                    )
+                    Text("Philia Kanvas", color = Ak.Name, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                 }
             } else {
                 Box(
