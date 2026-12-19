@@ -2630,6 +2630,37 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** The picked [entries] (two or more, in the gallery) put together in a new stack, named [name] if it is not blank. */
+    fun makeFolder(entries: List<io.github.artcraftandroid.procraft.gallery.GalleryEntry>, name: String) {
+        if (entries.size < 2 || openStack != null) return
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                val dir = store.stackPicked(entries)
+                val clean = name.trim()
+                if (clean.isNotEmpty()) store.renameStack(io.github.artcraftandroid.procraft.gallery.Stack(dir, clean, emptyList()), clean)
+            }
+            refreshGallery()
+        }
+    }
+
+    /** Each of [artworks] put into stack [onto], from the gallery. */
+    fun moveIntoFolder(artworks: List<Artwork>, onto: io.github.artcraftandroid.procraft.gallery.Stack) {
+        if (openStack != null) return
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { for (a in artworks) store.putOnto(a, onto) }
+            refreshGallery()
+        }
+    }
+
+    /** Each of [entries] taken out of the stack open, to the gallery's front. */
+    fun takeAllOutOfStack(entries: List<io.github.artcraftandroid.procraft.gallery.GalleryEntry>) {
+        if (openStack == null) return
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { for (e in entries) store.move(e, 0, store.root) }
+            refreshGallery()
+        }
+    }
+
     fun renameStack(s: io.github.artcraftandroid.procraft.gallery.Stack, name: String) {
         viewModelScope.launch {
             withContext(Dispatchers.IO) { store.renameStack(s, name) }

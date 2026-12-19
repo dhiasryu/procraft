@@ -23,6 +23,9 @@ Tema: `terang` atau `gelap`.
 | Draft, kotak cari terbuka | `f2-draft-cari` |
 | Draft, menu more terbuka | `f2-draft-more` |
 | Draft, mode pilih | `f2-draft-pilih` |
+| Draft, ada folder | `f2-draft-folder` |
+| Di dalam folder | `f2-folder-isi` |
+| Dialog Pindah ke Folder | `f2-draft-pindah` |
 | Temukan | `f2-temukan` |
 | Drawer terbuka | `f2-drawer` |
 

@@ -232,3 +232,14 @@ Branch: `Philia-kanvas-New-UI`
 - Aset disalin dari apk-artwork: `user_head_image`, `ic_course_search`, `ic_home_more`, `ic_brush_search` (mipmap-xxhdpi).
 - Warna baru `Ak.Field` (isi kotak cari, terang = bg_item #FFFFFF, gelap mengikuti tema sistem).
 - Belum diuji di perangkat. Berikutnya: banner tips backup (3), aksi Pindah/Salin (4), tab Temukan (7).
+
+## 2026-12-19 — Fase 2 (5, 4): folder draf, Pindah, Salin
+Branch: `Philia-kanvas-New-UI`
+- Tab Draft kini memakai `vm.galleryEntries` (draf dan folder). Folder = "stack" milik core (satu tingkat, tanpa folder di dalam folder); tidak ada perubahan di Rust.
+- Sel folder (`FolderCell`) dari `draft_foler_item_layout.xml`: gambar `draft_folder_img` dengan sampai 3 sampul, nama dan jumlah draf di bawah. Di tema gelap gambar folder digelapkan.
+- Buka folder: top bar berganti ke panah kembali + nama folder; tombol back sistem keluar dari folder (atau dari mode pilih).
+- Aksi bawah mode pilih sesuai aslinya: Export, Move, Copy, Rename, Delete ("Cancel" dihapus; ada di top bar). Move: ke folder yang ada, "New folder…" (butuh 2 atau lebih terpilih), atau "Move out of this folder" saat di dalam folder. Copy memakai `duplicateEntries`, Delete memakai teks tanya dari core (`Pick.deleteTitle/deleteMessage`).
+- Menu more: "Create Folder" (masuk mode pilih; folder dibuat lewat Move > New folder).
+- Fungsi baru di `CanvasViewModel`: `makeFolder`, `moveIntoFolder`, `takeAllOutOfStack`.
+- Batasan: core menghapus folder kosong, jadi folder kosong bernama (seperti di aslinya) belum bisa; folder selalu dibuat dari 2 draf atau lebih. Mengubahnya butuh perubahan di core Rust.
+- Aset: `draft_folder_img` dari apk-artwork. Posisi sampul masih perkiraan (belum dibandingkan dengan screenshot).

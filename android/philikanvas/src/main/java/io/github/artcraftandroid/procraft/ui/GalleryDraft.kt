@@ -68,7 +68,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.artcraftandroid.procraft.R
 import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
+import androidx.activity.compose.BackHandler
+import androidx.compose.ui.graphics.ColorMatrix
 import io.github.artcraftandroid.procraft.gallery.Artwork
+import io.github.artcraftandroid.procraft.gallery.Stack
 import io.github.artcraftandroid.procraft.gallery.StandardPresets
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -79,7 +82,7 @@ import java.util.Locale
 
 /** A thumbnail of an artwork for the draft grid, read from its saved thumbnail. */
 @Composable
-internal fun DraftThumbnail(a: Artwork, version: Int, modifier: Modifier = Modifier) {
+internal fun DraftThumbnail(a: Artwork, version: Int, modifier: Modifier = Modifier, scale: ContentScale = ContentScale.Fit) {
     val image by produceState<ImageBitmap?>(null, a.dir.path, a.modified, version) {
         val decoded = withContext(Dispatchers.IO) { BitmapFactory.decodeFile(a.thumbnail.path)?.asImageBitmap() }
         if (decoded != null) value = decoded
@@ -89,7 +92,7 @@ internal fun DraftThumbnail(a: Artwork, version: Int, modifier: Modifier = Modif
         Image(
             bitmap = shown,
             contentDescription = a.name,
-            contentScale = ContentScale.Fit,
+            contentScale = scale,
             modifier = modifier,
         )
     }
@@ -103,7 +106,9 @@ private fun draftTime(ms: Long): String = SimpleDateFormat("yyyy-MM-dd HH:mm", L
  */
 @Composable
 internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
-    val artworks = vm.artworks
+    // what the gallery shows: drafts and folders (a folder open shows its drafts)
+    val artworks = vm.galleryEntries
+    val inFolder = vm.openStack
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var selecting by remember { mutableStateOf(false) }
@@ -112,8 +117,12 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
     var showSort by remember { mutableStateOf(false) }
     var showMore by remember { mutableStateOf(false) }
     var renaming by remember { mutableStateOf<Artwork?>(null) }
+    var renamingFolder by remember { mutableStateOf<Stack?>(null) }
+    var moving by remember { mutableStateOf(false) }
+    var newFolder by remember { mutableStateOf(false) }
+    var folderName by remember { mutableStateOf("") }
     var renameText by remember { mutableStateOf("") }
-    var deleting by remember { mutableStateOf<List<Artwork>>(emptyList()) }
+    var deleteAsk by remember { mutableStateOf<io.github.artcraftandroid.procraft.gallery.Pick?>(null) }
     var guide by remember { mutableStateOf(false) }
     var searching by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
@@ -129,24 +138,48 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
         val found = artworks.filter { query.isBlank() || it.name.contains(query.trim(), ignoreCase = true) }
         if (sortByName) found.sortedBy { it.name.lowercase() } else found.sortedByDescending { it.modified }
     }
-    val picked = sorted.filter { it.dir.name in selected }
+    val pick = remember(artworks, selected.toList(), inFolder) { vm.store.pick(artworks, selected.toList(), inFolder != null) }
+    BackHandler(enabled = selecting || inFolder != null) { if (selecting) endSelect() else vm.showStack(null) }
 
     Column(Modifier.fillMaxSize().background(Ak.Bg)) {
         // the top bar of fragment_main.xml: the head at the left, then search and more
         Box(Modifier.fillMaxWidth().height(48.dp).background(Ak.TopBar)) {
-            Box(
-                Modifier.align(Alignment.CenterStart).width(68.dp).height(45.dp).clickable(onClick = onOpenDrawer),
-                contentAlignment = Alignment.Center,
-            ) {
-                Image(
-                    painter = painterResource(R.mipmap.user_head_image),
-                    contentDescription = "Menu",
-                    colorFilter = ColorFilter.tint(Ak.Normal),
-                )
+            if (inFolder == null) {
+                Box(
+                    Modifier.align(Alignment.CenterStart).width(68.dp).height(45.dp).clickable(onClick = onOpenDrawer),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Image(
+                        painter = painterResource(R.mipmap.user_head_image),
+                        contentDescription = "Menu",
+                        colorFilter = ColorFilter.tint(Ak.Normal),
+                    )
+                }
+            } else {
+                Box(
+                    Modifier.align(Alignment.CenterStart).width(48.dp).fillMaxHeight().clickable { vm.showStack(null) },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Image(
+                        painter = painterResource(R.mipmap.ic_left_arrow),
+                        contentDescription = "Back",
+                        colorFilter = ColorFilter.tint(Ak.Name),
+                    )
+                }
+                if (!searching || selecting) {
+                    Text(
+                        inFolder.name,
+                        color = Ak.Name,
+                        fontSize = 15.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.align(Alignment.CenterStart).padding(start = 48.dp, end = 110.dp),
+                    )
+                }
             }
             if (searching && !selecting) {
                 Row(
-                    Modifier.align(Alignment.CenterStart).padding(start = 68.dp, end = 56.dp).fillMaxWidth().height(30.dp)
+                    Modifier.align(Alignment.CenterStart).padding(start = if (inFolder == null) 68.dp else 48.dp, end = 56.dp).fillMaxWidth().height(30.dp)
                         .clip(RoundedCornerShape(3.dp)).background(Ak.Field),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -216,6 +249,18 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
             }
             Box(Modifier.align(Alignment.TopEnd).padding(top = 44.dp, end = 4.dp)) {
                 DropdownMenu(expanded = showMore, onDismissRequest = { showMore = false }) {
+                    if (inFolder == null) {
+                        DropdownMenuItem(
+                            text = { Text("Create Folder", color = if (artworks.size < 2) Ak.Sub else Ak.Normal) },
+                            enabled = artworks.size >= 2,
+                            onClick = {
+                                showMore = false
+                                selecting = true
+                                selected.clear()
+                                Toast.makeText(context, "Pick 2 or more drafts, then tap Move to Folder", Toast.LENGTH_LONG).show()
+                            },
+                        )
+                    }
                     DropdownMenuItem(
                         text = { Text("Select", color = if (artworks.isEmpty()) Ak.Sub else Ak.Normal) },
                         enabled = artworks.isNotEmpty(),
@@ -256,20 +301,32 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    items(sorted, key = { it.dir.name }) { a ->
-                        DraftCell(
-                            a = a,
-                            version = vm.galleryVersion,
-                            selecting = selecting,
-                            chosen = a.dir.name in selected,
-                            onClick = {
-                                when {
-                                    selecting && a.dir.name in selected -> selected.remove(a.dir.name)
-                                    selecting -> selected.add(a.dir.name)
-                                    else -> vm.openArtwork(a)
-                                }
-                            },
-                        )
+                    items(sorted, key = { it.dir.name }) { e ->
+                        val toggle = {
+                            if (e.dir.name in selected) selected.remove(e.dir.name) else selected.add(e.dir.name)
+                        }
+                        when (e) {
+                            is Artwork -> DraftCell(
+                                a = e,
+                                version = vm.galleryVersion,
+                                selecting = selecting,
+                                chosen = e.dir.name in selected,
+                                onClick = { if (selecting) toggle() else vm.openArtwork(e) },
+                            )
+                            is Stack -> FolderCell(
+                                s = e,
+                                version = vm.galleryVersion,
+                                selecting = selecting,
+                                chosen = e.dir.name in selected,
+                                onClick = {
+                                    if (selecting) toggle() else {
+                                        query = ""
+                                        searching = false
+                                        vm.showStack(e)
+                                    }
+                                },
+                            )
+                        }
                     }
                 }
             }
@@ -279,22 +336,33 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
                 Modifier.fillMaxWidth().height(52.dp).background(Ak.White).navigationBarsPadding(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                DraftAction("Export", enabled = picked.isNotEmpty()) {
+                DraftAction("Export", enabled = pick.artworks.isNotEmpty()) {
                     scope.launch {
-                        vm.shareFromGallery(picked, "PNG")?.let { (files, mime) ->
+                        vm.shareFromGallery(pick.artworks, "PNG")?.let { (files, mime) ->
                             offerToShare(vm, context, files, mime)
                         }
                         endSelect()
                     }
                 }
-                DraftAction("Rename", enabled = picked.size == 1) {
-                    picked.singleOrNull()?.let { a ->
-                        renameText = a.name
-                        renaming = a
+                DraftAction("Move", enabled = pick.entries.any { it is Artwork }) { moving = true }
+                DraftAction("Copy", enabled = pick.entries.isNotEmpty()) {
+                    vm.duplicateEntries(pick.entries)
+                    endSelect()
+                }
+                DraftAction("Rename", enabled = pick.entries.size == 1) {
+                    when (val only = pick.entries.singleOrNull()) {
+                        is Artwork -> {
+                            renameText = only.name
+                            renaming = only
+                        }
+                        is Stack -> {
+                            renameText = only.name
+                            renamingFolder = only
+                        }
+                        null -> Unit
                     }
                 }
-                DraftAction("Delete", enabled = picked.isNotEmpty()) { deleting = picked }
-                DraftAction("Cancel", enabled = true) { endSelect() }
+                DraftAction("Delete", enabled = pick.entries.isNotEmpty()) { deleteAsk = pick }
             }
         }
     }
@@ -322,7 +390,7 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
             title = { Text("Use Guide", color = Ak.Name, fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    "Tap a draft to open it. Tap Select to pick drafts, then export, rename or delete them.",
+                    "Tap a draft to open it. Tap Select to pick drafts, then export, move, copy, rename or delete them. Pick 2 or more and tap Move to put them in a folder.",
                     color = Ak.Normal,
                 )
             },
@@ -351,29 +419,162 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
             },
         )
     }
-    if (deleting.isNotEmpty()) {
+    renamingFolder?.let { f ->
         AlertDialog(
-            onDismissRequest = { deleting = emptyList() },
+            onDismissRequest = { renamingFolder = null },
             containerColor = Ak.White,
-            title = {
-                Text(
-                    if (deleting.size == 1) "Delete “${deleting[0].name}”?" else "Delete ${deleting.size} drafts?",
-                    color = Ak.Name,
-                    fontWeight = FontWeight.Bold,
-                )
+            title = { Text("Rename", color = Ak.Name, fontWeight = FontWeight.Bold) },
+            text = {
+                TextField(value = renameText, onValueChange = { renameText = it }, label = { Text("Folder name") })
             },
-            text = { Text("This can't be undone.", color = Ak.Normal) },
             confirmButton = {
                 TextButton(onClick = {
-                    deleting.forEach { vm.deleteArtwork(it) }
-                    deleting = emptyList()
+                    val name = renameText.trim()
+                    if (name.isNotEmpty() && name != f.name) vm.renameStack(f, name)
+                    renamingFolder = null
+                    endSelect()
+                }) { Text("Save", color = Ak.Accent) }
+            },
+            dismissButton = {
+                TextButton(onClick = { renamingFolder = null }) { Text("Cancel", color = Ak.Normal) }
+            },
+        )
+    }
+    deleteAsk?.let { ask ->
+        AlertDialog(
+            onDismissRequest = { deleteAsk = null },
+            containerColor = Ak.White,
+            title = { Text(ask.deleteTitle, color = Ak.Name, fontWeight = FontWeight.Bold) },
+            text = { Text(ask.deleteMessage, color = Ak.Normal) },
+            confirmButton = {
+                TextButton(onClick = {
+                    vm.deleteEntries(ask.entries)
+                    deleteAsk = null
                     endSelect()
                 }) { Text("Delete", color = Ak.Accent) }
             },
             dismissButton = {
-                TextButton(onClick = { deleting = emptyList() }) { Text("Cancel", color = Ak.Normal) }
+                TextButton(onClick = { deleteAsk = null }) { Text("Cancel", color = Ak.Normal) }
             },
         )
+    }
+    if (moving) {
+        val movable = pick.entries.filterIsInstance<Artwork>()
+        val folders = artworks.filterIsInstance<Stack>()
+        AlertDialog(
+            onDismissRequest = { moving = false },
+            containerColor = Ak.White,
+            title = { Text("Move to Folder", color = Ak.Name, fontWeight = FontWeight.Bold) },
+            text = {
+                Column {
+                    if (inFolder != null) {
+                        SortRow("Move out of this folder", false) {
+                            vm.takeAllOutOfStack(movable)
+                            moving = false
+                            endSelect()
+                        }
+                    } else {
+                        if (pick.entries.size >= 2) {
+                            SortRow("New folder…", false) {
+                                folderName = ""
+                                moving = false
+                                newFolder = true
+                            }
+                        }
+                        folders.forEach { f ->
+                            SortRow(f.name, false) {
+                                vm.moveIntoFolder(movable, f)
+                                moving = false
+                                endSelect()
+                            }
+                        }
+                        if (pick.entries.size < 2 && folders.isEmpty()) {
+                            Text("Pick 2 or more drafts to make a folder.", color = Ak.Normal, fontSize = 14.sp)
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { moving = false }) { Text("Cancel", color = Ak.Normal) }
+            },
+        )
+    }
+    if (newFolder) {
+        AlertDialog(
+            onDismissRequest = { newFolder = false },
+            containerColor = Ak.White,
+            title = { Text("New Folder", color = Ak.Name, fontWeight = FontWeight.Bold) },
+            text = {
+                TextField(
+                    value = folderName,
+                    onValueChange = { if (it.length <= 10) folderName = it },
+                    singleLine = true,
+                    label = { Text("Folder name") },
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    vm.makeFolder(pick.entries, folderName)
+                    newFolder = false
+                    endSelect()
+                }) { Text("Create", color = Ak.Accent) }
+            },
+            dismissButton = {
+                TextButton(onClick = { newFolder = false }) { Text("Cancel", color = Ak.Normal) }
+            },
+        )
+    }
+}
+
+@Composable
+private fun FolderCell(s: Stack, version: Int, selecting: Boolean, chosen: Boolean, onClick: () -> Unit) {
+    // draft_foler_item_layout.xml: the folder picture with up to three covers in it, the name and count under it
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(Ak.White).clickable(onClick = onClick)) {
+        Box(Modifier.fillMaxWidth()) {
+            Image(
+                painter = painterResource(R.mipmap.draft_folder_img),
+                contentDescription = s.name,
+                contentScale = ContentScale.FillWidth,
+                modifier = Modifier.fillMaxWidth(),
+                colorFilter = if (Ak.dark) {
+                    ColorFilter.colorMatrix(
+                        ColorMatrix(
+                            floatArrayOf(
+                                0.25f, 0f, 0f, 0f, 0f,
+                                0f, 0.25f, 0f, 0f, 0f,
+                                0f, 0f, 0.25f, 0f, 0f,
+                                0f, 0f, 0f, 1f, 0f,
+                            ),
+                        ),
+                    )
+                } else null,
+            )
+            Row(
+                Modifier.matchParentSize().padding(start = 10.dp, end = 10.dp, top = 30.dp, bottom = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(1.3.dp),
+            ) {
+                s.artworks.take(3).forEach { a ->
+                    Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(2.dp)).background(Ak.Bg)) {
+                        DraftThumbnail(a, version, Modifier.fillMaxSize(), ContentScale.Crop)
+                    }
+                }
+            }
+            if (selecting) {
+                Image(
+                    painter = painterResource(if (chosen) R.mipmap.ic_checkbox_selected else R.mipmap.ic_checkbox),
+                    contentDescription = if (chosen) "Selected" else "Not selected",
+                    modifier = Modifier.align(Alignment.TopEnd).padding(6.dp).size(22.dp),
+                )
+            }
+        }
+        Column(
+            Modifier.fillMaxWidth().height(53.dp).padding(horizontal = 8.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(s.name, color = Ak.Name, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text("${s.artworks.size} drafts", color = Ak.Sub, fontSize = 11.sp, maxLines = 1, modifier = Modifier.padding(top = 1.dp))
+        }
     }
 }
 
