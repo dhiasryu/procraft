@@ -5,6 +5,7 @@ import android.content.Intent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -47,18 +48,26 @@ import io.github.artcraftandroid.procraft.R
 import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
 import kotlinx.coroutines.launch
 
-/** The colours of the apk-artwork light interface, used by the gallery and its menus. */
+/**
+ * The colours of the gallery and its menus. Light ones are the apk-artwork's; the dark ones follow
+ * the system's dark theme ([dark], set by [GalleryMain] from the system's setting).
+ */
 internal object Ak {
-    val Bg = Color(0xFFF5F5F5)
-    val White = Color(0xFFFFFFFF)
-    val TopBar = Color(0xFFF6F6F6)
-    val Name = Color(0xFF39393B)
-    val Normal = Color(0xFF646466)
-    val Sub = Color(0xFFCCCCCC)
-    val Accent = Color(0xFF0078FF)
-    val Line = Color(0xFFD9D9D9)
-    val Right = Color(0xFFCCCCCC)
-    val AddTint = Color(0xFFF6F6F6)
+    /** The system's dark theme is on. */
+    var dark by mutableStateOf(false)
+
+    private fun pick(light: Long, dark: Long) = Color(if (this.dark) dark else light)
+
+    val Bg: Color get() = pick(0xFFF5F5F5, 0xFF121212)
+    val White: Color get() = pick(0xFFFFFFFF, 0xFF1E1E1E)
+    val TopBar: Color get() = pick(0xFFF6F6F6, 0xFF1A1A1A)
+    val Name: Color get() = pick(0xFF39393B, 0xFFE6E6E8)
+    val Normal: Color get() = pick(0xFF646466, 0xFF9A9A9E)
+    val Sub: Color get() = pick(0xFFCCCCCC, 0xFF55555A)
+    val Accent: Color get() = Color(0xFF0078FF)
+    val Line: Color get() = pick(0xFFD9D9D9, 0xFF2C2C2E)
+    val Right: Color get() = pick(0xFFCCCCCC, 0xFF55555A)
+    val AddTint: Color get() = Color(0xFFF6F6F6)
 }
 
 /** The full-screen pages a drawer menu item opens. */
@@ -70,6 +79,8 @@ internal enum class GalleryPage { PROFILE, SECURITY, FEEDBACK, DRAW_SETTINGS, GE
  */
 @Composable
 fun GalleryMain(vm: CanvasViewModel) {
+    // the gallery's colours follow the system's light or dark theme
+    Ak.dark = isSystemInDarkTheme()
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -262,6 +273,7 @@ private fun BottomBar(
                     Image(
                         painter = painterResource(if (selectedTab == 0) R.mipmap.ic_main_draw_select else R.mipmap.ic_main_draw),
                         contentDescription = null,
+                        colorFilter = ColorFilter.tint(if (selectedTab == 0) Ak.Name else Ak.Normal),
                     )
                     Text(
                         "Create",
@@ -293,6 +305,7 @@ private fun BottomBar(
                     Image(
                         painter = painterResource(if (selectedTab == 1) R.mipmap.ic_main_found_select else R.mipmap.ic_main_found),
                         contentDescription = null,
+                        colorFilter = ColorFilter.tint(if (selectedTab == 1) Ak.Name else Ak.Normal),
                     )
                     Text(
                         "Discover",

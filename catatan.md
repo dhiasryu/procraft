@@ -216,3 +216,10 @@ Branch: `timelapse-stroke`
 - `Event::Base`: log yang baru dimulai pada artwork berisi menyimpan isi tiap layer (dipotong ke area terisi) sebelum langkah pertama; replay dimulai dari situ. Ukuran log ikut sebesar isi artwork saat log dinyalakan.
 - Tes GPU baru: dasar piksel (0 piksel beda), duplikat lewat Copy, potongan area (unit test tanpa GPU).
 - Belum: lapisan plugin tanpa langkah undo, gerakan goresan liquify.
+
+## 2026-12-19 — Fase 2: galeri ikut tema sistem (terang/gelap)
+Branch: `Philia-kanvas-New-UI`
+- `Ak` (warna galeri, drawer, dan halaman menunya) kini punya set terang (apk-artwork) dan set gelap; `GalleryMain` mengisi `Ak.dark` dari `isSystemInDarkTheme()`, jadi galeri ikut tema sistem dan berganti langsung saat tema berubah (manifest sudah menangani `uiMode`).
+- Ikon tab bawah (Create, Discover) diberi tint sesuai status terpilih supaya terbaca di tema gelap.
+- Dicek terhadap `activity_main_content.xml`: bottom bar (52dp, tombol tengah 38dp, tab di tengah tiap sisi) dan drawer (260dp, header 68dp, menu 40dp) sudah sesuai layout asli; tombol tengah sudah membuka Buat Kanvas.
+- Belum diuji di perangkat; editor kanvas masih memakai setelan "Light interface" sendiri (`Pc.light`), belum mengikuti tema sistem.
