@@ -243,3 +243,12 @@ Branch: `Philia-kanvas-New-UI`
 - Fungsi baru di `CanvasViewModel`: `makeFolder`, `moveIntoFolder`, `takeAllOutOfStack`.
 - Batasan: core menghapus folder kosong, jadi folder kosong bernama (seperti di aslinya) belum bisa; folder selalu dibuat dari 2 draf atau lebih. Mengubahnya butuh perubahan di core Rust.
 - Aset: `draft_folder_img` dari apk-artwork. Posisi sampul masih perkiraan (belum dibandingkan dengan screenshot).
+
+## 2026-12-19 — Fase 2 diselaraskan dengan screenshot asli
+- Warna `Ak` pakai nilai tema asli (AppTheme.Base / .Night): bg, top bar, garis, tab, nama draft, tanggal, aksen.
+- Bottom bar: tombol tengah bulat, tab terpilih pakai warna aksen; hilang saat pilih draft.
+- Drawer versi belum login: tombol X, tombol Log In, lima menu.
+- Draft tab ditulis ulang: grid 3 kolom tanpa kartu, cover 150dp rata bawah, tanggal `yyyy-MM-dd`, kotak cari kanan dengan tombol hapus, menu More 6 item (New Folder, Import, Select, Sort, Recent Deleted, Use Guide), tampilan kosong dengan gambar + tombol Start Creating, bar aksi ikon 5 kolom, pilihan dengan border + centang pojok.
+- New Folder: dialog nama, lalu pilih draft, lalu OK. Folder butuh minimal 2 draft karena inti Rust menghapus folder kosong.
+- Tab Temukan dikosongkan (hanya judul), karena app offline.
+- Belum: ikon awan (cloud), ikon putar (see_replay). Spasi baris grid masih perkiraan.

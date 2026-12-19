@@ -2,6 +2,20 @@ package io.github.artcraftandroid.procraft.ui
 
 import android.graphics.BitmapFactory
 import android.widget.Toast
+import androidx.compose.ui.window.PopupProperties
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.draw.alpha
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.border
+import androidx.compose.foundation.Canvas
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -100,18 +114,25 @@ internal fun DraftThumbnail(a: Artwork, version: Int, modifier: Modifier = Modif
 
 private fun draftTime(ms: Long): String = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date(ms))
 
+/** What the Draft tab is picking drafts for. */
+private enum class PickMode { NONE, SELECT, FOLDER }
+
+private val CoverShape = RoundedCornerShape(6.dp)
+
 /**
- * The Draft tab from the apk-artwork local draft page: a top bar with the title and selection
- * actions, a grid of drafts with their cover, name and time, and the selection bar at the bottom.
+ * The Draft tab from the apk-artwork local draft page (fragment_main.xml): the head, search and
+ * more in the top bar, three drafts to a row, and the action bar that takes the bottom bar's place
+ * while drafts are picked. [onPicking] tells the page when that happens.
  */
 @Composable
-internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
+internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit, onCreate: () -> Unit, onPicking: (Boolean) -> Unit) {
     // what the gallery shows: drafts and folders (a folder open shows its drafts)
     val artworks = vm.galleryEntries
     val inFolder = vm.openStack
     val context = LocalContext.current
+    val density = LocalDensity.current
     val scope = rememberCoroutineScope()
-    var selecting by remember { mutableStateOf(false) }
+    var mode by remember { mutableStateOf(PickMode.NONE) }
     val selected = remember { mutableStateListOf<String>() }
     var sortByName by remember { mutableStateOf(false) }
     var showSort by remember { mutableStateOf(false) }
@@ -128,18 +149,24 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
     var query by remember { mutableStateOf("") }
     val searchFocus = remember { FocusRequester() }
     LaunchedEffect(searching) { if (searching) runCatching { searchFocus.requestFocus() } }
+    LaunchedEffect(mode) { onPicking(mode != PickMode.NONE) }
+    DisposableEffect(Unit) { onDispose { onPicking(false) } }
+    val importFiles = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        if (uris.isNotEmpty()) vm.importFiles(uris)
+    }
 
     fun endSelect() {
-        selecting = false
+        mode = PickMode.NONE
         selected.clear()
     }
 
+    val picking = mode != PickMode.NONE
     val sorted = remember(artworks, sortByName, query) {
         val found = artworks.filter { query.isBlank() || it.name.contains(query.trim(), ignoreCase = true) }
         if (sortByName) found.sortedBy { it.name.lowercase() } else found.sortedByDescending { it.modified }
     }
     val pick = remember(artworks, selected.toList(), inFolder) { vm.store.pick(artworks, selected.toList(), inFolder != null) }
-    BackHandler(enabled = selecting || inFolder != null) { if (selecting) endSelect() else vm.showStack(null) }
+    BackHandler(enabled = picking || inFolder != null) { if (picking) endSelect() else vm.showStack(null) }
 
     Column(Modifier.fillMaxSize().background(Ak.Bg)) {
         // the top bar of fragment_main.xml: the head at the left, then search and more
@@ -152,7 +179,7 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
                     Image(
                         painter = painterResource(R.mipmap.user_head_image),
                         contentDescription = "Menu",
-                        colorFilter = ColorFilter.tint(Ak.Normal),
+                        colorFilter = ColorFilter.tint(Ak.IconTint),
                     )
                 }
             } else {
@@ -163,10 +190,10 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
                     Image(
                         painter = painterResource(R.mipmap.ic_left_arrow),
                         contentDescription = "Back",
-                        colorFilter = ColorFilter.tint(Ak.Name),
+                        colorFilter = ColorFilter.tint(Ak.IconTint),
                     )
                 }
-                if (!searching || selecting) {
+                if (!searching && !picking) {
                     Text(
                         inFolder.name,
                         color = Ak.Name,
@@ -177,52 +204,63 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
                     )
                 }
             }
-            if (searching && !selecting) {
-                Row(
-                    Modifier.align(Alignment.CenterStart).padding(start = if (inFolder == null) 68.dp else 48.dp, end = 56.dp).fillMaxWidth().height(30.dp)
-                        .clip(RoundedCornerShape(3.dp)).background(Ak.Field),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Image(
-                        painter = painterResource(R.mipmap.ic_brush_search),
-                        contentDescription = null,
-                        modifier = Modifier.padding(start = 3.dp).size(20.dp),
-                        colorFilter = ColorFilter.tint(Ak.Normal),
-                    )
-                    BasicTextField(
-                        value = query,
-                        onValueChange = { query = it },
-                        singleLine = true,
-                        textStyle = TextStyle(color = Ak.Name, fontSize = 12.sp),
-                        cursorBrush = SolidColor(Ak.Accent),
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                        modifier = Modifier.weight(1f).padding(horizontal = 4.dp).focusRequester(searchFocus),
-                        decorationBox = { inner ->
-                            Box(contentAlignment = Alignment.CenterStart) {
-                                if (query.isEmpty()) Text("Search", color = Ak.Sub, fontSize = 12.sp)
-                                inner()
-                            }
-                        },
-                    )
-                }
-            }
             Row(
                 Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(end = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (selecting) {
+                if (searching) {
+                    // the search box: a hint, the typed words and a clear button where the icon was
+                    Row(
+                        Modifier.widthIn(max = 210.dp).width(if (picking) 120.dp else 210.dp).height(30.dp)
+                            .clip(RoundedCornerShape(3.dp)).background(Ak.Field),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        BasicTextField(
+                            value = query,
+                            onValueChange = { query = it },
+                            singleLine = true,
+                            textStyle = TextStyle(color = Ak.Name, fontSize = 12.sp),
+                            cursorBrush = SolidColor(Ak.Accent),
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                            modifier = Modifier.weight(1f).padding(horizontal = 8.dp).focusRequester(searchFocus),
+                            decorationBox = { inner ->
+                                Box(contentAlignment = Alignment.CenterStart) {
+                                    if (query.isEmpty()) Text("Search content", color = Ak.Sub, fontSize = 12.sp, maxLines = 1)
+                                    inner()
+                                }
+                            },
+                        )
+                        Image(
+                            painter = painterResource(R.mipmap.ic_clear),
+                            contentDescription = "Clear",
+                            modifier = Modifier.clickable {
+                                if (query.isEmpty()) searching = false else query = ""
+                            }.padding(6.dp).size(18.dp),
+                            colorFilter = ColorFilter.tint(Ak.Normal),
+                        )
+                    }
+                } else {
+                    Image(
+                        painter = painterResource(R.mipmap.ic_course_search),
+                        contentDescription = "Search",
+                        modifier = Modifier.clickable { searching = true }.padding(10.dp),
+                        colorFilter = ColorFilter.tint(Ak.IconTint),
+                    )
+                }
+                if (mode == PickMode.SELECT) {
+                    val all = selected.size == artworks.size && artworks.isNotEmpty()
                     Text(
-                        if (selected.size == artworks.size && artworks.isNotEmpty()) "Deselect All" else "Select All",
+                        if (all) "Deselect All" else "Select All",
                         color = Ak.Name,
                         fontSize = 15.sp,
+                        maxLines = 1,
                         modifier = Modifier.clickable {
-                            if (selected.size == artworks.size && artworks.isNotEmpty()) selected.clear()
-                            else {
-                                selected.clear()
-                                selected.addAll(artworks.map { it.dir.name })
-                            }
+                            selected.clear()
+                            if (!all) selected.addAll(artworks.map { it.dir.name })
                         }.padding(8.dp),
                     )
+                }
+                if (picking) {
                     Text(
                         "Cancel",
                         color = Ak.Name,
@@ -231,75 +269,78 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
                     )
                 } else {
                     Image(
-                        painter = painterResource(R.mipmap.ic_course_search),
-                        contentDescription = "Search",
-                        modifier = Modifier.clickable {
-                            searching = !searching
-                            if (!searching) query = ""
-                        }.padding(10.dp),
-                        colorFilter = ColorFilter.tint(Ak.Name),
-                    )
-                    Image(
                         painter = painterResource(R.mipmap.ic_home_more),
                         contentDescription = "More",
                         modifier = Modifier.clickable { showMore = true }.padding(6.dp),
-                        colorFilter = ColorFilter.tint(Ak.Normal),
+                        colorFilter = ColorFilter.tint(Ak.IconTint),
                     )
                 }
             }
-            Box(Modifier.align(Alignment.TopEnd).padding(top = 44.dp, end = 4.dp)) {
-                DropdownMenu(expanded = showMore, onDismissRequest = { showMore = false }) {
-                    if (inFolder == null) {
-                        DropdownMenuItem(
-                            text = { Text("Create Folder", color = if (artworks.size < 2) Ak.Sub else Ak.Normal) },
-                            enabled = artworks.size >= 2,
-                            onClick = {
+            if (showMore) {
+                // the more menu: a panel under the button, 176dp wide, rows 40dp high
+                Popup(
+                    alignment = Alignment.TopEnd,
+                    offset = IntOffset(with(density) { (-6).dp.roundToPx() }, with(density) { 46.dp.roundToPx() }),
+                    onDismissRequest = { showMore = false },
+                    properties = PopupProperties(focusable = true),
+                ) {
+                    Column(Modifier.width(176.dp).clip(RoundedCornerShape(8.dp)).background(Ak.Popup).padding(vertical = 4.dp)) {
+                        if (inFolder == null) {
+                            MoreItem("New Folder") {
                                 showMore = false
-                                selecting = true
-                                selected.clear()
-                                Toast.makeText(context, "Pick 2 or more drafts, then tap Move to Folder", Toast.LENGTH_LONG).show()
-                            },
-                        )
-                    }
-                    DropdownMenuItem(
-                        text = { Text("Select", color = if (artworks.isEmpty()) Ak.Sub else Ak.Normal) },
-                        enabled = artworks.isNotEmpty(),
-                        onClick = {
+                                folderName = ""
+                                newFolder = true
+                            }
+                        }
+                        MoreItem("Import") {
                             showMore = false
-                            selecting = true
+                            importFiles.launch(arrayOf("*/*"))
+                        }
+                        MoreItem("Select", enabled = artworks.isNotEmpty()) {
+                            showMore = false
                             selected.clear()
-                        },
-                    )
-                    DropdownMenuItem(
-                        text = { Text("Sort", color = Ak.Normal) },
-                        onClick = { showMore = false; showSort = true },
-                    )
-                    DropdownMenuItem(
-                        text = { Text("Recent Deleted", color = Ak.Normal) },
-                        onClick = {
+                            mode = PickMode.SELECT
+                        }
+                        MoreItem("Sort") { showMore = false; showSort = true }
+                        MoreItem("Recent Deleted") {
                             showMore = false
                             Toast.makeText(context, "No recently deleted drafts", Toast.LENGTH_SHORT).show()
-                        },
-                    )
-                    DropdownMenuItem(
-                        text = { Text("Use Guide", color = Ak.Normal) },
-                        onClick = { showMore = false; guide = true },
-                    )
+                        }
+                        MoreItem("Use Guide") { showMore = false; guide = true }
+                    }
                 }
             }
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (sorted.isEmpty()) {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(if (query.isBlank()) "No drafts yet. Tap + to create." else "No drafts found.", color = Ak.Normal, fontSize = 15.sp)
+                // the empty view: the picture, the words and the Start Creating button
+                Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                    Image(
+                        painter = painterResource(if (Ak.dark) R.drawable.no_data_draft_night else R.drawable.no_data_draft),
+                        contentDescription = null,
+                    )
+                    Text(
+                        if (query.isBlank()) "No drafts yet" else "No drafts found",
+                        color = Ak.TimeText,
+                        fontSize = 14.sp,
+                        modifier = Modifier.padding(top = 12.dp),
+                    )
+                    if (query.isBlank() && inFolder == null) {
+                        Box(
+                            Modifier.padding(top = 16.dp).width(100.dp).height(30.dp).clip(RoundedCornerShape(15.dp))
+                                .background(Ak.Accent).clickable(onClick = onCreate),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text("Start Creating", color = Color(0xFFFEFEFE), fontSize = 12.sp, maxLines = 1)
+                        }
+                    }
                 }
             } else {
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(2),
+                    columns = GridCells.Fixed(3),
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 4.dp, top = 4.dp, end = 4.dp, bottom = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    contentPadding = PaddingValues(start = 8.dp, top = 28.dp, end = 8.dp, bottom = 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(28.dp),
                 ) {
                     items(sorted, key = { it.dir.name }) { e ->
                         val toggle = {
@@ -309,17 +350,15 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
                             is Artwork -> DraftCell(
                                 a = e,
                                 version = vm.galleryVersion,
-                                selecting = selecting,
                                 chosen = e.dir.name in selected,
-                                onClick = { if (selecting) toggle() else vm.openArtwork(e) },
+                                onClick = { if (picking) toggle() else vm.openArtwork(e) },
                             )
                             is Stack -> FolderCell(
                                 s = e,
                                 version = vm.galleryVersion,
-                                selecting = selecting,
                                 chosen = e.dir.name in selected,
                                 onClick = {
-                                    if (selecting) toggle() else {
+                                    if (picking) toggle() else {
                                         query = ""
                                         searching = false
                                         vm.showStack(e)
@@ -331,12 +370,11 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
                 }
             }
         }
-        if (selecting) {
-            Row(
-                Modifier.fillMaxWidth().height(52.dp).background(Ak.White).navigationBarsPadding(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                DraftAction("Export", enabled = pick.artworks.isNotEmpty()) {
+        if (mode == PickMode.SELECT) {
+            // the action bar of fragment_main.xml: five icon buttons with a label under each
+            Box(Modifier.fillMaxWidth().height(1.dp).background(Ak.Line))
+            Row(Modifier.fillMaxWidth().height(52.dp).background(Ak.Bg).navigationBarsPadding()) {
+                DraftAction(R.mipmap.ic_main_export, "Export", enabled = pick.artworks.isNotEmpty()) {
                     scope.launch {
                         vm.shareFromGallery(pick.artworks, "PNG")?.let { (files, mime) ->
                             offerToShare(vm, context, files, mime)
@@ -344,12 +382,12 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
                         endSelect()
                     }
                 }
-                DraftAction("Move", enabled = pick.entries.any { it is Artwork }) { moving = true }
-                DraftAction("Copy", enabled = pick.entries.isNotEmpty()) {
+                DraftAction(R.mipmap.ic_main_move, "Move to", enabled = pick.entries.any { it is Artwork }) { moving = true }
+                DraftAction(R.mipmap.ic_main_copy, "Copy", enabled = pick.entries.isNotEmpty()) {
                     vm.duplicateEntries(pick.entries)
                     endSelect()
                 }
-                DraftAction("Rename", enabled = pick.entries.size == 1) {
+                DraftAction(R.mipmap.ic_main_rename, "Rename", enabled = pick.entries.size == 1) {
                     when (val only = pick.entries.singleOrNull()) {
                         is Artwork -> {
                             renameText = only.name
@@ -362,7 +400,20 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
                         null -> Unit
                     }
                 }
-                DraftAction("Delete", enabled = pick.entries.isNotEmpty()) { deleteAsk = pick }
+                DraftAction(R.mipmap.ic_main_delete, "Delete", enabled = pick.entries.isNotEmpty()) { deleteAsk = pick }
+            }
+        } else if (mode == PickMode.FOLDER) {
+            // picking the drafts for a new folder: one OK button
+            Box(Modifier.fillMaxWidth().height(1.dp).background(Ak.Line))
+            Row(Modifier.fillMaxWidth().height(52.dp).background(Ak.Bg).navigationBarsPadding()) {
+                DraftAction(R.mipmap.ic_sure, "OK", enabled = true) {
+                    if (pick.entries.size < 2) {
+                        Toast.makeText(context, "Pick 2 or more drafts", Toast.LENGTH_SHORT).show()
+                    } else {
+                        vm.makeFolder(pick.entries, folderName)
+                        endSelect()
+                    }
+                }
             }
         }
     }
@@ -390,7 +441,7 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
             title = { Text("Use Guide", color = Ak.Name, fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    "Tap a draft to open it. Tap Select to pick drafts, then export, move, copy, rename or delete them. Pick 2 or more and tap Move to put them in a folder.",
+                    "Tap a draft to open it. Tap Select to pick drafts, then export, move, copy, rename or delete them. Tap New Folder, name it and pick the drafts to put in it.",
                     color = Ak.Normal,
                 )
             },
@@ -412,6 +463,7 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
                     val name = renameText.trim()
                     if (name.isNotEmpty() && name != a.name) vm.renameArtwork(a, name)
                     renaming = null
+                    endSelect()
                 }) { Text("Save", color = Ak.Accent) }
             },
             dismissButton = {
@@ -474,7 +526,7 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
                             endSelect()
                         }
                     } else {
-                        if (pick.entries.size >= 2) {
+                        if (movable.size >= 2) {
                             SortRow("New folder…", false) {
                                 folderName = ""
                                 moving = false
@@ -488,7 +540,7 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
                                 endSelect()
                             }
                         }
-                        if (pick.entries.size < 2 && folders.isEmpty()) {
+                        if (movable.size < 2 && folders.isEmpty()) {
                             Text("Pick 2 or more drafts to make a folder.", color = Ak.Normal, fontSize = 14.sp)
                         }
                     }
@@ -500,6 +552,7 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
         )
     }
     if (newFolder) {
+        // asked for the name first; then the drafts for it are picked (a Move to New folder already has them)
         AlertDialog(
             onDismissRequest = { newFolder = false },
             containerColor = Ak.White,
@@ -514,9 +567,14 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
             },
             confirmButton = {
                 TextButton(onClick = {
-                    vm.makeFolder(pick.entries, folderName)
                     newFolder = false
-                    endSelect()
+                    if (mode == PickMode.SELECT && pick.entries.size >= 2) {
+                        vm.makeFolder(pick.entries, folderName)
+                        endSelect()
+                    } else {
+                        selected.clear()
+                        mode = PickMode.FOLDER
+                    }
                 }) { Text("Create", color = Ak.Accent) }
             },
             dismissButton = {
@@ -527,22 +585,64 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
 }
 
 @Composable
-private fun FolderCell(s: Stack, version: Int, selecting: Boolean, chosen: Boolean, onClick: () -> Unit) {
+private fun MoreItem(label: String, enabled: Boolean = true, onClick: () -> Unit) {
+    Box(
+        Modifier.fillMaxWidth().height(40.dp).clickable(enabled = enabled, onClick = onClick).padding(start = 21.dp, end = 12.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Text(label, color = if (enabled) Ak.Item else Ak.Sub, fontSize = 14.sp, maxLines = 1)
+    }
+}
+
+/**
+ * The cover of a draft or folder: a box 150dp high, the picture on its floor, fitted to [ratio].
+ * A picked cover gets the accent border and the check in its corner.
+ */
+@Composable
+private fun CoverBox(ratio: Float, chosen: Boolean, sidePad: Dp, content: @Composable BoxScope.() -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth().height(150.dp).padding(horizontal = sidePad), contentAlignment = Alignment.BottomCenter) {
+        val r = ratio.coerceIn(0.2f, 5f)
+        val w = minOf(maxWidth, maxHeight * r)
+        Box(Modifier.size(w, w / r).clip(CoverShape)) {
+            content()
+            if (chosen) {
+                Box(Modifier.matchParentSize().border(2.dp, Ak.Accent, CoverShape))
+                Canvas(Modifier.align(Alignment.TopEnd).size(34.dp)) {
+                    val tri = Path().apply {
+                        moveTo(0f, 0f)
+                        lineTo(size.width, 0f)
+                        lineTo(size.width, size.height)
+                        close()
+                    }
+                    drawPath(tri, Ak.Accent)
+                }
+                Image(
+                    painter = painterResource(R.mipmap.draft_sel_check),
+                    contentDescription = "Selected",
+                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 4.dp, end = 3.dp).size(15.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun FolderCell(s: Stack, version: Int, chosen: Boolean, onClick: () -> Unit) {
     // draft_foler_item_layout.xml: the folder picture with up to three covers in it, the name and count under it
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(Ak.White).clickable(onClick = onClick)) {
-        Box(Modifier.fillMaxWidth()) {
+    Column(Modifier.fillMaxWidth().clickable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {
+        CoverBox(ratio = 480f / 401f, chosen = chosen, sidePad = 10.dp) {
             Image(
                 painter = painterResource(R.mipmap.draft_folder_img),
                 contentDescription = s.name,
-                contentScale = ContentScale.FillWidth,
-                modifier = Modifier.fillMaxWidth(),
+                contentScale = ContentScale.FillBounds,
+                modifier = Modifier.fillMaxSize(),
                 colorFilter = if (Ak.dark) {
                     ColorFilter.colorMatrix(
                         ColorMatrix(
                             floatArrayOf(
-                                0.25f, 0f, 0f, 0f, 0f,
-                                0f, 0.25f, 0f, 0f, 0f,
-                                0f, 0f, 0.25f, 0f, 0f,
+                                0.42f, 0f, 0f, 0f, 0f,
+                                0f, 0.42f, 0f, 0f, 0f,
+                                0f, 0f, 0.42f, 0f, 0f,
                                 0f, 0f, 0f, 1f, 0f,
                             ),
                         ),
@@ -550,7 +650,7 @@ private fun FolderCell(s: Stack, version: Int, selecting: Boolean, chosen: Boole
                 } else null,
             )
             Row(
-                Modifier.matchParentSize().padding(start = 10.dp, end = 10.dp, top = 30.dp, bottom = 10.dp),
+                Modifier.matchParentSize().padding(start = 7.dp, end = 7.dp, top = 18.dp, bottom = 7.dp),
                 horizontalArrangement = Arrangement.spacedBy(1.3.dp),
             ) {
                 s.artworks.take(3).forEach { a ->
@@ -559,77 +659,58 @@ private fun FolderCell(s: Stack, version: Int, selecting: Boolean, chosen: Boole
                     }
                 }
             }
-            if (selecting) {
-                Image(
-                    painter = painterResource(if (chosen) R.mipmap.ic_checkbox_selected else R.mipmap.ic_checkbox),
-                    contentDescription = if (chosen) "Selected" else "Not selected",
-                    modifier = Modifier.align(Alignment.TopEnd).padding(6.dp).size(22.dp),
-                )
-            }
         }
-        Column(
-            Modifier.fillMaxWidth().height(53.dp).padding(horizontal = 8.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text(s.name, color = Ak.Name, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text("${s.artworks.size} drafts", color = Ak.Sub, fontSize = 11.sp, maxLines = 1, modifier = Modifier.padding(top = 1.dp))
-        }
-    }
-}
-
-@Composable
-private fun DraftCell(a: Artwork, version: Int, selecting: Boolean, chosen: Boolean, onClick: () -> Unit) {
-    Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(Ak.White).clickable(onClick = onClick),
-    ) {
-        Box(
-            Modifier.fillMaxWidth().aspectRatio(a.ratio.coerceIn(0.45f, 2.2f)).background(Ak.White),
-        ) {
-            DraftThumbnail(a, version, Modifier.fillMaxSize().padding(6.dp))
-            if (selecting) {
-                Image(
-                    painter = painterResource(if (chosen) R.mipmap.ic_checkbox_selected else R.mipmap.ic_checkbox),
-                    contentDescription = if (chosen) "Selected" else "Not selected",
-                    modifier = Modifier.align(Alignment.TopEnd).padding(6.dp).size(22.dp),
-                )
-            }
-        }
-        Column(
-            Modifier.fillMaxWidth().height(53.dp).padding(horizontal = 8.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text(
-                a.name,
-                color = Ak.Name,
-                fontSize = 12.sp,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                draftTime(a.modified),
-                color = Ak.Sub,
-                fontSize = 11.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(top = 1.dp),
-            )
-        }
-    }
-}
-
-@Composable
-private fun RowScope.DraftAction(label: String, enabled: Boolean, onClick: () -> Unit) {
-    Box(
-        Modifier.weight(1f).fillMaxHeight().clickable(enabled = enabled, onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
         Text(
-            label,
-            color = if (enabled) Ak.Accent else Ak.Sub,
-            fontSize = 15.sp,
+            s.name,
+            color = Ak.DraftName,
+            fontSize = 12.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 6.dp),
         )
+        Text("${s.artworks.size} items", color = Ak.Secondary, fontSize = 11.sp, maxLines = 1)
+    }
+}
+
+@Composable
+private fun DraftCell(a: Artwork, version: Int, chosen: Boolean, onClick: () -> Unit) {
+    Column(Modifier.fillMaxWidth().clickable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {
+        CoverBox(ratio = a.ratio, chosen = chosen, sidePad = 22.dp) {
+            DraftThumbnail(a, version, Modifier.fillMaxSize(), ContentScale.FillBounds)
+        }
+        Text(
+            a.name,
+            color = Ak.DraftName,
+            fontSize = 12.sp,
+            maxLines = 2,
+            textAlign = TextAlign.Center,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 6.dp),
+        )
+        Text(
+            draftTime(a.modified),
+            color = Ak.Secondary,
+            fontSize = 11.sp,
+            maxLines = 1,
+            modifier = Modifier.padding(top = 1.dp),
+        )
+    }
+}
+
+@Composable
+private fun RowScope.DraftAction(icon: Int, label: String, enabled: Boolean, onClick: () -> Unit) {
+    Column(
+        Modifier.weight(1f).fillMaxHeight().clickable(enabled = enabled, onClick = onClick),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Image(
+            painter = painterResource(icon),
+            contentDescription = label,
+            modifier = Modifier.size(24.dp).alpha(if (enabled) 1f else 0.35f),
+            colorFilter = ColorFilter.tint(Ak.Item),
+        )
+        Text(label, color = Ak.Item.copy(alpha = if (enabled) 1f else 0.35f), fontSize = 10.sp, maxLines = 1)
     }
 }
 
@@ -645,96 +726,14 @@ private fun SortRow(label: String, chosen: Boolean, onClick: () -> Unit) {
 }
 
 /**
- * The Discover tab from fragment_found.xml: the title bar and a scrolling list of local content,
- * the canvas sizes and the ways to start a new canvas.
+ * The Discover tab from fragment_found.xml. Philia Kanvas is offline, so it shows only its title bar.
  */
 @Composable
 internal fun FoundTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
-    val presets = remember(vm.canvasPresets) { vm.canvasPresets + StandardPresets }
-    val context = LocalContext.current
-    val photo = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        uri?.let(vm::newFromPicture)
-    }
     Column(Modifier.fillMaxSize().background(Ak.Bg)) {
-        // fragment_found.xml: the title alone, centred (the drawer opens from the Draft tab's head or a swipe)
-        Box(Modifier.fillMaxWidth().height(48.dp).background(Ak.White)) {
-            Text(
-                "Discover",
-                color = Ak.Name,
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.align(Alignment.Center),
-            )
+        Box(Modifier.fillMaxWidth().height(48.dp).background(Ak.TopBar), contentAlignment = Alignment.Center) {
+            Text("Discover", color = Ak.Item, fontSize = 17.sp, fontWeight = FontWeight.Bold)
         }
-        LazyColumn(
-            Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = 24.dp),
-        ) {
-            item {
-                Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    FoundShortcut("Custom Canvas", Modifier.weight(1f)) { vm.openCustomCanvas() }
-                    FoundShortcut("From Picture", Modifier.weight(1f)) {
-                        photo.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                    }
-                }
-            }
-            item {
-                Text(
-                    "Canvas Sizes",
-                    color = Ak.Name,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 8.dp),
-                )
-            }
-            items(presets.size) { i ->
-                val p = presets[i]
-                Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)
-                        .clip(RoundedCornerShape(6.dp)).background(Ak.White)
-                        .clickable { vm.newPresetArtwork(p) }.padding(horizontal = 16.dp, vertical = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        Text(p.name, color = Ak.Name, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                        Text("${p.width} × ${p.height} px · ${p.label}", color = Ak.Normal, fontSize = 12.sp)
-                    }
-                    Image(
-                        painter = painterResource(R.mipmap.ic_right),
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp),
-                        colorFilter = ColorFilter.tint(Ak.Right),
-                    )
-                }
-            }
-            item {
-                Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    FoundShortcut("New Canvas", Modifier.weight(1f)) {
-                        vm.newArtwork(1600, 2560)
-                    }
-                    FoundShortcut("More Sizes", Modifier.weight(1f)) {
-                        Toast.makeText(context, "Open the + button for more sizes", Toast.LENGTH_SHORT).show()
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun FoundShortcut(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Box(
-        modifier.clip(RoundedCornerShape(6.dp)).background(Ak.White).clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 16.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(label, color = Ak.Accent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
     }
 }
 

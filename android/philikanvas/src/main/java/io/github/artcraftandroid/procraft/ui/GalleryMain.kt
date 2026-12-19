@@ -2,6 +2,11 @@ package io.github.artcraftandroid.procraft.ui
 
 import android.content.Context
 import android.content.Intent
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.offset
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -49,8 +54,8 @@ import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
 import kotlinx.coroutines.launch
 
 /**
- * The colours of the gallery and its menus. Light ones are the apk-artwork's; the dark ones follow
- * the system's dark theme ([dark], set by [GalleryMain] from the system's setting).
+ * The colours of the gallery and its menus, as the apk-artwork's themes give them: AppTheme.Base
+ * (light) and AppTheme.Base.Night (dark). [dark] is set by [GalleryMain] from the system's theme.
  */
 internal object Ak {
     /** The system's dark theme is on. */
@@ -58,18 +63,42 @@ internal object Ak {
 
     private fun pick(light: Long, dark: Long) = Color(if (this.dark) dark else light)
 
-    val Bg: Color get() = pick(0xFFF5F5F5, 0xFF121212)
-    val White: Color get() = pick(0xFFFFFFFF, 0xFF1E1E1E)
-    val TopBar: Color get() = pick(0xFFF6F6F6, 0xFF1A1A1A)
-    val Name: Color get() = pick(0xFF39393B, 0xFFE6E6E8)
-    val Normal: Color get() = pick(0xFF646466, 0xFF9A9A9E)
-    val Sub: Color get() = pick(0xFFCCCCCC, 0xFF55555A)
-    val Accent: Color get() = Color(0xFF0078FF)
-    val Line: Color get() = pick(0xFFD9D9D9, 0xFF2C2C2E)
-    val Right: Color get() = pick(0xFFCCCCCC, 0xFF55555A)
-    val AddTint: Color get() = Color(0xFFF6F6F6)
-    /** The search box's fill (the apk-artwork's bg_item). */
-    val Field: Color get() = pick(0xFFFFFFFF, 0xFF2C2C2E)
+    /** main_content_bg_color: the page behind the drafts and the bottom bar. */
+    val Bg: Color get() = pick(0xFFF5F5F5, 0xFF272727)
+    /** Surfaces: the drawer (main_drawlayout_bg_color), dialogs and cards. */
+    val White: Color get() = pick(0xFFFFFFFF, 0xFF2E2E2E)
+    /** main_top_bar_bg_color. */
+    val TopBar: Color get() = pick(0xFFFFFFFF, 0xFF212121)
+    /** name_text_color. */
+    val Name: Color get() = pick(0xFF39393B, 0xFFDDDDDD)
+    /** normal_text_color. */
+    val Normal: Color get() = pick(0xFF646466, 0xFF888888)
+    /** Disabled things and the drawer's arrows (main_drawer_right_tint_color). */
+    val Sub: Color get() = pick(0xFFCCCCCC, 0xFF666666)
+    /** colorAccent. */
+    val Accent: Color get() = pick(0xFF0078FF, 0xFF3399FF)
+    /** mainfragment_bottom_line_color. */
+    val Line: Color get() = pick(0xFFD9D9D9, 0xFF383838)
+    val Right: Color get() = pick(0xFFCCCCCC, 0xFF666666)
+    /** main_create_draft_add_tint_color: the plus on the centre button. */
+    val AddTint: Color get() = pick(0xFFF6F6F6, 0xFFFFFFFF)
+    /** The search box's fill. */
+    val Field: Color get() = pick(0xFFFFFFFF, 0xFF333333)
+    /** main_tab_tint_color / main_tab_tint_color_select. */
+    val TabNormal: Color get() = pick(0xFF646466, 0xFFB3B3B3)
+    val TabSelected: Color get() = pick(0xFF39393B, 0xFF3399FF)
+    /** main_draft_name_text_color: a draft's name. */
+    val DraftName: Color get() = pick(0xFF505050, 0xFFB3B3B3)
+    /** brush_preview_secondary_color: a draft's date. */
+    val Secondary: Color get() = pick(0xFFCCCCCC, 0xFF636363)
+    /** time_text_color: the empty view's words. */
+    val TimeText: Color get() = pick(0xFFA6A7AB, 0xFF555555)
+    /** item_text_color: menu items, the action bar, the top bar's words. */
+    val Item: Color get() = pick(0xFF39393B, 0xFFA1A2A3)
+    /** paint_setting_item_iv_tint_color / brush_params_bold_title_color: the top bar's icons. */
+    val IconTint: Color get() = pick(0xFF444444, 0xFFDDDDDD)
+    /** The more-menu's panel. */
+    val Popup: Color get() = pick(0xFFF6F6F6, 0xFF1A1A1A)
 }
 
 /** The full-screen pages a drawer menu item opens. */
@@ -89,6 +118,8 @@ fun GalleryMain(vm: CanvasViewModel) {
     var selectedTab by remember { mutableIntStateOf(0) }
     var page by remember { mutableStateOf<GalleryPage?>(null) }
     var showLogout by remember { mutableStateOf(false) }
+    // the draft tab is picking drafts: its action bar takes the bottom bar's place
+    var draftPicking by remember { mutableStateOf(false) }
     val prefs = remember(context) { context.getSharedPreferences("profile", Context.MODE_PRIVATE) }
     val profileName = prefs.getString("name", "") ?: ""
 
@@ -120,62 +151,36 @@ fun GalleryMain(vm: CanvasViewModel) {
                     Modifier.fillMaxSize().statusBarsPadding()
                         .padding(start = 24.dp, top = 30.dp, end = 24.dp, bottom = 0.dp),
                 ) {
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.Top,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Image(
-                            painter = painterResource(R.mipmap.default_head_image),
-                            contentDescription = null,
-                            modifier = Modifier.size(68.dp),
-                        )
+                    // layout_main_drawer.xml, as it shows with no one logged in
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                         Box(
-                            Modifier.size(30.dp).clickable { closeDrawer() }.padding(6.dp),
+                            Modifier.offset(x = 4.dp, y = (-4).dp).size(30.dp).clickable { closeDrawer() }.padding(6.dp),
                             contentAlignment = Alignment.Center,
                         ) {
                             Image(
                                 painter = painterResource(R.mipmap.ic_close),
                                 contentDescription = "Close",
                                 modifier = Modifier.fillMaxSize(),
-                                colorFilter = ColorFilter.tint(Ak.Normal),
+                                colorFilter = ColorFilter.tint(Ak.IconTint),
                             )
                         }
                     }
-                    Box(Modifier.height(14.dp))
-                    Text(
-                        profileName.ifEmpty { "Philia Kanvas" },
-                        color = Ak.Name,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Text("id: 0", color = Ak.Normal, fontSize = 12.sp)
+                    Box(
+                        Modifier.padding(top = 5.dp).fillMaxWidth().height(36.dp).clip(RoundedCornerShape(4.dp))
+                            .background(Ak.Accent).clickable {
+                                closeDrawer()
+                                Toast.makeText(context, "Not available yet", Toast.LENGTH_SHORT).show()
+                            },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("Log In", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    }
                     Box(Modifier.height(20.dp))
-                    DrawerItem("Profile") { open(GalleryPage.PROFILE) }
-                    DrawerItem("Account & Security") { open(GalleryPage.SECURITY) }
                     DrawerItem("Feedback") { open(GalleryPage.FEEDBACK) }
                     DrawerItem("Drawing Settings") { open(GalleryPage.DRAW_SETTINGS) }
                     DrawerItem("General Settings") { open(GalleryPage.GENERAL_SETTINGS) }
-                    DrawerItem("Backup") { open(GalleryPage.BACKUP) }
-                    DrawerItem("Notifications") { open(GalleryPage.NOTIFICATIONS) }
-                    DrawerItem("Share App") {
-                        closeDrawer()
-                        val send = Intent(Intent.ACTION_SEND).apply {
-                            type = "text/plain"
-                            putExtra(Intent.EXTRA_TEXT, "Philia Kanvas")
-                        }
-                        runCatching { context.startActivity(Intent.createChooser(send, "Share App")) }
-                    }
-                    DrawerItem("Rate Us") {
-                        closeDrawer()
-                        val market = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("market://details?id=${context.packageName}"))
-                        runCatching { context.startActivity(market) }
-                    }
+                    DrawerItem("Data Backup") { open(GalleryPage.BACKUP) }
                     DrawerItem("About") { open(GalleryPage.ABOUT) }
-                    DrawerItem("Log Out") {
-                        closeDrawer()
-                        showLogout = true
-                    }
                 }
             }
         },
@@ -198,17 +203,24 @@ fun GalleryMain(vm: CanvasViewModel) {
                 Column(Modifier.fillMaxSize().statusBarsPadding()) {
                     Box(Modifier.weight(1f).fillMaxWidth()) {
                         if (selectedTab == 0) {
-                            DraftTab(vm, onOpenDrawer = ::openDrawer)
+                            DraftTab(
+                                vm,
+                                onOpenDrawer = ::openDrawer,
+                                onCreate = { page = GalleryPage.CREATE },
+                                onPicking = { draftPicking = it },
+                            )
                         } else {
                             FoundTab(vm, onOpenDrawer = ::openDrawer)
                         }
                     }
-                    BottomBar(
-                        selectedTab = selectedTab,
-                        onDraft = { selectedTab = 0 },
-                        onCreate = { page = GalleryPage.CREATE },
-                        onFound = { selectedTab = 1 },
-                    )
+                    if (!(selectedTab == 0 && draftPicking)) {
+                        BottomBar(
+                            selectedTab = selectedTab,
+                            onDraft = { selectedTab = 0 },
+                            onCreate = { page = GalleryPage.CREATE },
+                            onFound = { selectedTab = 1 },
+                        )
+                    }
                 }
             }
             ExportProgress(vm.exportShown, vm::cancelExport)
@@ -275,17 +287,17 @@ private fun BottomBar(
                     Image(
                         painter = painterResource(if (selectedTab == 0) R.mipmap.ic_main_draw_select else R.mipmap.ic_main_draw),
                         contentDescription = null,
-                        colorFilter = ColorFilter.tint(if (selectedTab == 0) Ak.Name else Ak.Normal),
+                        colorFilter = ColorFilter.tint(if (selectedTab == 0) Ak.TabSelected else Ak.TabNormal),
                     )
                     Text(
                         "Create",
-                        color = if (selectedTab == 0) Ak.Name else Ak.Normal,
+                        color = if (selectedTab == 0) Ak.TabSelected else Ak.TabNormal,
                         fontSize = 9.sp,
                     )
                 }
             }
             Box(
-                Modifier.size(38.dp).background(Ak.Accent).clickable(onClick = onCreate),
+                Modifier.size(38.dp).clip(CircleShape).background(Ak.Accent).clickable(onClick = onCreate),
                 contentAlignment = Alignment.Center,
             ) {
                 Image(
@@ -307,11 +319,11 @@ private fun BottomBar(
                     Image(
                         painter = painterResource(if (selectedTab == 1) R.mipmap.ic_main_found_select else R.mipmap.ic_main_found),
                         contentDescription = null,
-                        colorFilter = ColorFilter.tint(if (selectedTab == 1) Ak.Name else Ak.Normal),
+                        colorFilter = ColorFilter.tint(if (selectedTab == 1) Ak.TabSelected else Ak.TabNormal),
                     )
                     Text(
                         "Discover",
-                        color = if (selectedTab == 1) Ak.Name else Ak.Normal,
+                        color = if (selectedTab == 1) Ak.TabSelected else Ak.TabNormal,
                         fontSize = 9.sp,
                     )
                 }
