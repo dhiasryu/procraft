@@ -2615,18 +2615,36 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** [entries] deleted, a stack with every artwork in it (Delete asks first). */
+    /** [entries] deleted into Recent Deleted, a stack with every artwork in it (Delete asks first). */
     fun deleteEntries(entries: List<io.github.artcraftandroid.procraft.gallery.GalleryEntry>) {
         viewModelScope.launch {
-            withContext(Dispatchers.IO) {
-                for (e in entries) {
-                    when (e) {
-                        is Artwork -> store.delete(e)
-                        is io.github.artcraftandroid.procraft.gallery.Stack -> store.deleteStack(e)
-                    }
-                }
-            }
+            withContext(Dispatchers.IO) { for (e in entries) store.trash(e) }
             refreshGallery()
+        }
+    }
+
+    /** What Recent Deleted shows (see [refreshTrashed]). */
+    var trashed by mutableStateOf<List<io.github.artcraftandroid.procraft.gallery.GalleryEntry>>(emptyList())
+        private set
+
+    fun refreshTrashed() {
+        viewModelScope.launch { trashed = withContext(Dispatchers.IO) { store.trashed() } }
+    }
+
+    /** [entries] of Recent Deleted back in the gallery. */
+    fun restoreEntries(entries: List<io.github.artcraftandroid.procraft.gallery.GalleryEntry>) {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { for (e in entries) store.restore(e) }
+            trashed = withContext(Dispatchers.IO) { store.trashed() }
+            refreshGallery()
+        }
+    }
+
+    /** [entries] of Recent Deleted gone for good; all of them if [entries] is null. */
+    fun purgeTrashed(entries: List<io.github.artcraftandroid.procraft.gallery.GalleryEntry>? = null) {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { if (entries == null) store.purgeAll() else entries.forEach(store::purge) }
+            trashed = withContext(Dispatchers.IO) { store.trashed() }
         }
     }
 

@@ -127,7 +127,13 @@ private val CoverShape = RoundedCornerShape(6.dp)
  * while drafts are picked. [onPicking] tells the page when that happens.
  */
 @Composable
-internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit, onCreate: () -> Unit, onPicking: (Boolean) -> Unit) {
+internal fun DraftTab(
+    vm: CanvasViewModel,
+    onOpenDrawer: () -> Unit,
+    onCreate: () -> Unit,
+    onPicking: (Boolean) -> Unit,
+    onRecentDeleted: () -> Unit,
+) {
     // what the gallery shows: drafts and folders (a folder open shows its drafts)
     val artworks = vm.galleryEntries
     val inFolder = vm.openStack
@@ -147,6 +153,9 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit, onCreate: (
     var renameText by remember { mutableStateOf("") }
     var deleteAsk by remember { mutableStateOf<io.github.artcraftandroid.procraft.gallery.Pick?>(null) }
     var guide by remember { mutableStateOf(false) }
+    // the tip under the top bar (backup_tips_parent), closed for good once its X is tapped
+    val tipPrefs = remember(context) { context.getSharedPreferences("gallery", android.content.Context.MODE_PRIVATE) }
+    var tipClosed by remember { mutableStateOf(runCatching { tipPrefs.getBoolean("backup_tip_closed", false) }.getOrDefault(false)) }
     var searching by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
     val searchFocus = remember { FocusRequester() }
@@ -180,7 +189,7 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit, onCreate: (
                         .padding(horizontal = 16.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("Philia Kanvas", color = Ak.Name, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                    Text("Philia Kanvas", color = Ak.Name, fontSize = 28.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                 }
             } else {
                 Box(
@@ -304,11 +313,17 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit, onCreate: (
                         MoreItem("Sort") { showMore = false; showSort = true }
                         MoreItem("Recent Deleted") {
                             showMore = false
-                            Toast.makeText(context, "No recently deleted drafts", Toast.LENGTH_SHORT).show()
+                            onRecentDeleted()
                         }
                         MoreItem("Use Guide") { showMore = false; guide = true }
                     }
                 }
+            }
+        }
+        if (inFolder == null && !picking && !tipClosed) {
+            BackupTip {
+                tipClosed = true
+                runCatching { tipPrefs.edit().putBoolean("backup_tip_closed", true).apply() }
             }
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -486,7 +501,7 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit, onCreate: (
             onDismissRequest = { deleteAsk = null },
             containerColor = Ak.White,
             title = { Text(ask.deleteTitle, color = Ak.Name, fontWeight = FontWeight.Bold) },
-            text = { Text(ask.deleteMessage, color = Ak.Normal) },
+            text = { Text("It will be moved to Recent Deleted, where you can restore it.", color = Ak.Normal) },
             confirmButton = {
                 TextButton(onClick = {
                     vm.deleteEntries(ask.entries)
@@ -569,8 +584,32 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit, onCreate: (
     }
 }
 
+/** The tip of fragment_main.xml's backup_tips_parent: a line about where drafts are kept, with a close X. */
 @Composable
-private fun MoreItem(label: String, enabled: Boolean = true, onClick: () -> Unit) {
+private fun BackupTip(onClose: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().background(if (Ak.dark) Color(0xFF2F2F2F) else Color(0xFFEAEAEA))
+            .padding(start = 20.dp, top = 8.dp, end = 16.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("Tip:", color = Ak.Accent, fontSize = 12.sp)
+        Text(
+            "Drafts are kept on this device. Do not delete or change Philia Kanvas data files. Before resetting or changing devices, back up your data so no drafts are lost.",
+            color = if (Ak.dark) Color(0xFF888888) else Color(0xFF666666),
+            fontSize = 11.sp,
+            modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
+        )
+        Image(
+            painter = painterResource(R.mipmap.ic_close),
+            contentDescription = "Close",
+            modifier = Modifier.size(16.dp).clickable(onClick = onClose),
+            colorFilter = ColorFilter.tint(if (Ak.dark) Color(0xFF888888) else Color(0xFF666666)),
+        )
+    }
+}
+
+@Composable
+internal fun MoreItem(label: String, enabled: Boolean = true, onClick: () -> Unit) {
     Box(
         Modifier.fillMaxWidth().height(40.dp).clickable(enabled = enabled, onClick = onClick).padding(start = 21.dp, end = 12.dp),
         contentAlignment = Alignment.CenterStart,
@@ -613,7 +652,7 @@ private fun CoverBox(ratio: Float, chosen: Boolean, sidePad: Dp, content: @Compo
 
 @Composable
 @OptIn(ExperimentalFoundationApi::class)
-private fun FolderCell(s: Stack, version: Int, chosen: Boolean, onClick: () -> Unit, onLongClick: () -> Unit) {
+internal fun FolderCell(s: Stack, version: Int, chosen: Boolean, onClick: () -> Unit, onLongClick: () -> Unit) {
     // draft_foler_item_layout.xml: the folder picture with up to three covers in it, the name and count under it
     Column(Modifier.fillMaxWidth().combinedClickable(onClick = onClick, onLongClick = onLongClick), horizontalAlignment = Alignment.CenterHorizontally) {
         CoverBox(ratio = 480f / 401f, chosen = chosen, sidePad = 10.dp) {
@@ -660,10 +699,18 @@ private fun FolderCell(s: Stack, version: Int, chosen: Boolean, onClick: () -> U
 
 @Composable
 @OptIn(ExperimentalFoundationApi::class)
-private fun DraftCell(a: Artwork, version: Int, chosen: Boolean, onClick: () -> Unit, onLongClick: () -> Unit) {
+internal fun DraftCell(a: Artwork, version: Int, chosen: Boolean, onClick: () -> Unit, onLongClick: () -> Unit, showReplay: Boolean = true) {
     Column(Modifier.fillMaxWidth().combinedClickable(onClick = onClick, onLongClick = onLongClick), horizontalAlignment = Alignment.CenterHorizontally) {
         CoverBox(ratio = a.ratio, chosen = chosen, sidePad = 22.dp) {
             DraftThumbnail(a, version, Modifier.fillMaxSize(), ContentScale.FillBounds)
+            if (showReplay) {
+                // item_draft_layout.xml's see_replay: bottom left of the cover (it plays the time-lapse; not wired yet)
+                Image(
+                    painter = painterResource(R.mipmap.see_replay),
+                    contentDescription = "Replay",
+                    modifier = Modifier.align(Alignment.BottomStart).padding(start = 7.dp, bottom = 7.dp),
+                )
+            }
         }
         Text(
             a.name,

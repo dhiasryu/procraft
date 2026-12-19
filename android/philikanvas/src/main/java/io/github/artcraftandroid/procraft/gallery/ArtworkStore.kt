@@ -68,6 +68,28 @@ class ArtworkStore(val root: File) {
     /** A copy under the same name, right after the original. */
     fun duplicate(a: Artwork): File = File(core.duplicate(a.dir.path))
 
+    /** Where deleted drafts wait (Recent Deleted): beside the gallery's folder, so the gallery never reads them as its own. */
+    val trashRoot: File = File(root.parentFile ?: root, "artworks-trash")
+    private val trashCore by lazy { CoreArtworkStore.open(trashRoot.path) }
+
+    /** [e] (an artwork, or a stack with its artworks) taken out of the gallery into Recent Deleted. */
+    fun trash(e: GalleryEntry): Boolean {
+        trashRoot.mkdirs()
+        return e.dir.renameTo(File(trashRoot, e.dir.name))
+    }
+
+    /** What Recent Deleted holds. */
+    fun trashed(): List<GalleryEntry> = if (trashRoot.isDirectory) trashCore.list(null).map(::entry) else emptyList()
+
+    /** [e] from Recent Deleted back in the gallery. */
+    fun restore(e: GalleryEntry): Boolean = e.dir.renameTo(File(root, e.dir.name))
+
+    /** [e] gone for good from Recent Deleted. */
+    fun purge(e: GalleryEntry) { e.dir.deleteRecursively() }
+
+    /** Everything in Recent Deleted gone for good. */
+    fun purgeAll() { trashRoot.listFiles()?.forEach { it.deleteRecursively() } }
+
     /** A new folder in the gallery named [name], kept while it holds nothing; first in the gallery. */
     fun newStack(name: String): File = File(core.newStack(name))
 

@@ -259,3 +259,9 @@ Branch: `Philia-kanvas-New-UI`
 - New Folder: dialog nama lalu folder langsung jadi (kosong). Langkah "pilih draft lalu OK" dihapus. Dari Move to, "New folder…" membuat folder berisi draft terpilih.
 - Tahan (long press) draft atau folder masuk mode pilih dan item itu terpilih.
 - Ikon app: `icon.png` baru jadi `ic_launcher_foreground` semua kepadatan; warna latar adaptif `#171717`.
+
+## 2026-12-20 — Penutup Fase 2: banner, Recent Deleted, ikon replay
+- Banner tip backup di bawah top bar Draft (teks lokal, tombol X, tersimpan di prefs `gallery`/`backup_tip_closed`).
+- Recent Deleted: Delete di galeri memindah draft/folder ke `artworks-trash` (di samping folder galeri, supaya Rust tidak membacanya sebagai galeri). Halaman baru `GalleryTrash.kt`: menu Clear dan Restore, pilih, bar Restore, konfirmasi hapus permanen. Tidak ada hapus otomatis berdasarkan hari.
+- Ikon replay (`see_replay`) di pojok kiri bawah cover draft. Belum ada fungsi: menunggu sistem timelapse baru dari apk-artwork. Tampil di semua draft untuk sementara.
+- Teks Philia Kanvas di Draft 28sp (pilihan: muat satu baris). Ikon app di drawer selebar drawer (212dp).

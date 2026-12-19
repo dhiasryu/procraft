@@ -7,6 +7,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.offset
 import android.widget.Toast
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -102,7 +103,7 @@ internal object Ak {
 }
 
 /** The full-screen pages a drawer menu item opens. */
-internal enum class GalleryPage { PROFILE, SECURITY, FEEDBACK, DRAW_SETTINGS, GENERAL_SETTINGS, BACKUP, NOTIFICATIONS, ABOUT, CREATE }
+internal enum class GalleryPage { PROFILE, SECURITY, FEEDBACK, DRAW_SETTINGS, GENERAL_SETTINGS, BACKUP, NOTIFICATIONS, ABOUT, CREATE, RECENT_DELETED }
 
 /**
  * The main gallery from the apk-artwork MainActivity: the drawer, the bottom bar with the Create
@@ -169,7 +170,7 @@ fun GalleryMain(vm: CanvasViewModel) {
                     Image(
                         painter = painterResource(R.drawable.ic_launcher_foreground),
                         contentDescription = "Philia Kanvas",
-                        modifier = Modifier.padding(top = 5.dp).size(72.dp).clip(RoundedCornerShape(16.dp)),
+                        modifier = Modifier.padding(top = 5.dp).fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(40.dp)),
                     )
                     Box(Modifier.height(20.dp))
                     DrawerItem("Feedback") { open(GalleryPage.FEEDBACK) }
@@ -194,6 +195,7 @@ fun GalleryMain(vm: CanvasViewModel) {
                     GalleryPage.NOTIFICATIONS -> NotificationsPage { page = null }
                     GalleryPage.ABOUT -> AboutPage { page = null }
                     GalleryPage.CREATE -> CreateCanvasPage(vm) { page = null }
+                    GalleryPage.RECENT_DELETED -> RecentDeletedPage(vm) { page = null }
                 }
             } else {
                 Column(Modifier.fillMaxSize().statusBarsPadding()) {
@@ -204,6 +206,7 @@ fun GalleryMain(vm: CanvasViewModel) {
                                 onOpenDrawer = ::openDrawer,
                                 onCreate = { page = GalleryPage.CREATE },
                                 onPicking = { draftPicking = it },
+                                onRecentDeleted = { page = GalleryPage.RECENT_DELETED },
                             )
                         } else {
                             FoundTab(vm, onOpenDrawer = ::openDrawer)
