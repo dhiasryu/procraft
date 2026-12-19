@@ -68,6 +68,8 @@ internal object Ak {
     val Line: Color get() = pick(0xFFD9D9D9, 0xFF2C2C2E)
     val Right: Color get() = pick(0xFFCCCCCC, 0xFF55555A)
     val AddTint: Color get() = Color(0xFFF6F6F6)
+    /** The search box's fill (the apk-artwork's bg_item). */
+    val Field: Color get() = pick(0xFFFFFFFF, 0xFF2C2C2E)
 }
 
 /** The full-screen pages a drawer menu item opens. */

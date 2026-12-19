@@ -223,3 +223,12 @@ Branch: `Philia-kanvas-New-UI`
 - Ikon tab bawah (Create, Discover) diberi tint sesuai status terpilih supaya terbaca di tema gelap.
 - Dicek terhadap `activity_main_content.xml`: bottom bar (52dp, tombol tengah 38dp, tab di tengah tiap sisi) dan drawer (260dp, header 68dp, menu 40dp) sudah sesuai layout asli; tombol tengah sudah membuka Buat Kanvas.
 - Belum diuji di perangkat; editor kanvas masih memakai setelan "Light interface" sendiri (`Pc.light`), belum mengikuti tema sistem.
+
+## 2026-12-19 — Fase 2 (1, 2): top bar Draft dan Temukan, pencarian draf
+Branch: `Philia-kanvas-New-UI`
+- Top bar Draft dari `fragment_main.xml`: kiri ikon kepala `user_head_image` (68x45dp, membuka drawer), kanan ikon cari `ic_course_search` dan ikon more `ic_home_more`; judul "Draft" dan teks "≡" dihapus (tidak ada di aslinya). "Select" pindah ke menu more.
+- Pencarian draf: ikon cari membuka kotak cari (30dp, sudut 3dp, ikon `ic_brush_search`); daftar draf disaring menurut nama; ikon cari lagi menutup dan mengosongkan.
+- Top bar Temukan dari `fragment_found.xml`: hanya judul di tengah, tombol "≡" dihapus.
+- Aset disalin dari apk-artwork: `user_head_image`, `ic_course_search`, `ic_home_more`, `ic_brush_search` (mipmap-xxhdpi).
+- Warna baru `Ak.Field` (isi kotak cari, terang = bg_item #FFFFFF, gelap mengikuti tema sistem).
+- Belum diuji di perangkat. Berikutnya: banner tips backup (3), aksi Pindah/Salin (4), tab Temukan (7).

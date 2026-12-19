@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -28,6 +29,15 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -105,42 +115,73 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
     var renameText by remember { mutableStateOf("") }
     var deleting by remember { mutableStateOf<List<Artwork>>(emptyList()) }
     var guide by remember { mutableStateOf(false) }
+    var searching by remember { mutableStateOf(false) }
+    var query by remember { mutableStateOf("") }
+    val searchFocus = remember { FocusRequester() }
+    LaunchedEffect(searching) { if (searching) runCatching { searchFocus.requestFocus() } }
 
     fun endSelect() {
         selecting = false
         selected.clear()
     }
 
-    val sorted = remember(artworks, sortByName) {
-        if (sortByName) artworks.sortedBy { it.name.lowercase() } else artworks.sortedByDescending { it.modified }
+    val sorted = remember(artworks, sortByName, query) {
+        val found = artworks.filter { query.isBlank() || it.name.contains(query.trim(), ignoreCase = true) }
+        if (sortByName) found.sortedBy { it.name.lowercase() } else found.sortedByDescending { it.modified }
     }
     val picked = sorted.filter { it.dir.name in selected }
 
     Column(Modifier.fillMaxSize().background(Ak.Bg)) {
+        // the top bar of fragment_main.xml: the head at the left, then search and more
         Box(Modifier.fillMaxWidth().height(48.dp).background(Ak.TopBar)) {
-            Row(
-                Modifier.align(Alignment.CenterStart).fillMaxHeight().clickable(onClick = onOpenDrawer)
-                    .padding(start = 14.dp, end = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
+            Box(
+                Modifier.align(Alignment.CenterStart).width(68.dp).height(45.dp).clickable(onClick = onOpenDrawer),
+                contentAlignment = Alignment.Center,
             ) {
-                Text("≡", color = Ak.Name, fontSize = 24.sp)
+                Image(
+                    painter = painterResource(R.mipmap.user_head_image),
+                    contentDescription = "Menu",
+                    colorFilter = ColorFilter.tint(Ak.Normal),
+                )
             }
-            Text(
-                "Draft",
-                color = Ak.Name,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.align(Alignment.Center),
-            )
+            if (searching && !selecting) {
+                Row(
+                    Modifier.align(Alignment.CenterStart).padding(start = 68.dp, end = 56.dp).fillMaxWidth().height(30.dp)
+                        .clip(RoundedCornerShape(3.dp)).background(Ak.Field),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Image(
+                        painter = painterResource(R.mipmap.ic_brush_search),
+                        contentDescription = null,
+                        modifier = Modifier.padding(start = 3.dp).size(20.dp),
+                        colorFilter = ColorFilter.tint(Ak.Normal),
+                    )
+                    BasicTextField(
+                        value = query,
+                        onValueChange = { query = it },
+                        singleLine = true,
+                        textStyle = TextStyle(color = Ak.Name, fontSize = 12.sp),
+                        cursorBrush = SolidColor(Ak.Accent),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        modifier = Modifier.weight(1f).padding(horizontal = 4.dp).focusRequester(searchFocus),
+                        decorationBox = { inner ->
+                            Box(contentAlignment = Alignment.CenterStart) {
+                                if (query.isEmpty()) Text("Search", color = Ak.Sub, fontSize = 12.sp)
+                                inner()
+                            }
+                        },
+                    )
+                }
+            }
             Row(
-                Modifier.align(Alignment.CenterEnd).padding(end = 6.dp),
+                Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(end = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (selecting) {
                     Text(
                         if (selected.size == artworks.size && artworks.isNotEmpty()) "Deselect All" else "Select All",
-                        color = Ak.Accent,
-                        fontSize = 12.sp,
+                        color = Ak.Name,
+                        fontSize = 15.sp,
                         modifier = Modifier.clickable {
                             if (selected.size == artworks.size && artworks.isNotEmpty()) selected.clear()
                             else {
@@ -151,30 +192,39 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
                     )
                     Text(
                         "Cancel",
-                        color = Ak.Accent,
-                        fontSize = 12.sp,
+                        color = Ak.Name,
+                        fontSize = 15.sp,
                         modifier = Modifier.clickable { endSelect() }.padding(8.dp),
                     )
                 } else {
-                    Text(
-                        "Select",
-                        color = if (artworks.isEmpty()) Ak.Sub else Ak.Accent,
-                        fontSize = 12.sp,
-                        modifier = Modifier.clickable(enabled = artworks.isNotEmpty()) {
-                            selecting = true
-                            selected.clear()
-                        }.padding(8.dp),
+                    Image(
+                        painter = painterResource(R.mipmap.ic_course_search),
+                        contentDescription = "Search",
+                        modifier = Modifier.clickable {
+                            searching = !searching
+                            if (!searching) query = ""
+                        }.padding(10.dp),
+                        colorFilter = ColorFilter.tint(Ak.Name),
                     )
-                    Text(
-                        "⋮",
-                        color = Ak.Name,
-                        fontSize = 20.sp,
-                        modifier = Modifier.clickable { showMore = true }.padding(horizontal = 8.dp, vertical = 2.dp),
+                    Image(
+                        painter = painterResource(R.mipmap.ic_home_more),
+                        contentDescription = "More",
+                        modifier = Modifier.clickable { showMore = true }.padding(6.dp),
+                        colorFilter = ColorFilter.tint(Ak.Normal),
                     )
                 }
             }
             Box(Modifier.align(Alignment.TopEnd).padding(top = 44.dp, end = 4.dp)) {
                 DropdownMenu(expanded = showMore, onDismissRequest = { showMore = false }) {
+                    DropdownMenuItem(
+                        text = { Text("Select", color = if (artworks.isEmpty()) Ak.Sub else Ak.Normal) },
+                        enabled = artworks.isNotEmpty(),
+                        onClick = {
+                            showMore = false
+                            selecting = true
+                            selected.clear()
+                        },
+                    )
                     DropdownMenuItem(
                         text = { Text("Sort", color = Ak.Normal) },
                         onClick = { showMore = false; showSort = true },
@@ -196,7 +246,7 @@ internal fun DraftTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (sorted.isEmpty()) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("No drafts yet. Tap + to create.", color = Ak.Normal, fontSize = 15.sp)
+                    Text(if (query.isBlank()) "No drafts yet. Tap + to create." else "No drafts found.", color = Ak.Normal, fontSize = 15.sp)
                 }
             } else {
                 LazyVerticalGrid(
@@ -405,14 +455,8 @@ internal fun FoundTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
         uri?.let(vm::newFromPicture)
     }
     Column(Modifier.fillMaxSize().background(Ak.Bg)) {
+        // fragment_found.xml: the title alone, centred (the drawer opens from the Draft tab's head or a swipe)
         Box(Modifier.fillMaxWidth().height(48.dp).background(Ak.White)) {
-            Row(
-                Modifier.align(Alignment.CenterStart).fillMaxHeight().clickable(onClick = onOpenDrawer)
-                    .padding(horizontal = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text("≡", color = Ak.Name, fontSize = 24.sp)
-            }
             Text(
                 "Discover",
                 color = Ak.Name,
