@@ -656,33 +656,39 @@ internal fun FolderCell(s: Stack, version: Int, chosen: Boolean, onClick: () -> 
     // draft_foler_item_layout.xml: the folder picture with up to three covers in it, the name and count under it
     Column(Modifier.fillMaxWidth().combinedClickable(onClick = onClick, onLongClick = onLongClick), horizontalAlignment = Alignment.CenterHorizontally) {
         CoverBox(ratio = 480f / 401f, chosen = chosen, sidePad = 10.dp) {
+            // the picture is translucent grey, as it is in the original: no tint of its own
             Image(
                 painter = painterResource(R.mipmap.draft_folder_img),
                 contentDescription = s.name,
                 contentScale = ContentScale.FillBounds,
                 modifier = Modifier.fillMaxSize(),
-                colorFilter = if (Ak.dark) {
-                    ColorFilter.colorMatrix(
-                        ColorMatrix(
-                            floatArrayOf(
-                                0.42f, 0f, 0f, 0f, 0f,
-                                0f, 0.42f, 0f, 0f, 0f,
-                                0f, 0f, 0.42f, 0f, 0f,
-                                0f, 0f, 0f, 1f, 0f,
-                            ),
-                        ),
-                    )
-                } else null,
             )
-            Row(
-                Modifier.matchParentSize().padding(start = 7.dp, end = 7.dp, top = 18.dp, bottom = 7.dp),
-                horizontalArrangement = Arrangement.spacedBy(1.3.dp),
-            ) {
-                s.artworks.take(3).forEach { a ->
-                    Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(2.dp)).background(Ak.Bg)) {
-                        DraftThumbnail(a, version, Modifier.fillMaxSize(), ContentScale.Crop)
+            // the covers sit on the left of the folder (measured on the original: 6.5% in from the
+            // left, 24% from the right, 19% from the top, 8% from the bottom), the first the widest
+            Row(Modifier.matchParentSize()) {
+                Box(Modifier.weight(0.065f))
+                Column(Modifier.weight(0.69f).fillMaxHeight()) {
+                    Box(Modifier.weight(0.187f))
+                    Row(
+                        Modifier.weight(0.736f).fillMaxWidth().clip(RoundedCornerShape(3.dp))
+                            .background(if (s.artworks.isEmpty()) Color.Transparent else Color(0x99000000)),
+                        horizontalArrangement = Arrangement.spacedBy(1.dp),
+                    ) {
+                        val shown = s.artworks.take(3)
+                        val weights = when (shown.size) {
+                            1 -> listOf(1f)
+                            2 -> listOf(0.72f, 0.28f)
+                            else -> listOf(0.6f, 0.2f, 0.2f)
+                        }
+                        shown.forEachIndexed { i, a ->
+                            Box(Modifier.weight(weights[i]).fillMaxHeight().background(Ak.Bg)) {
+                                DraftThumbnail(a, version, Modifier.fillMaxSize(), ContentScale.Crop)
+                            }
+                        }
                     }
+                    Box(Modifier.weight(0.077f))
                 }
+                Box(Modifier.weight(0.245f))
             }
         }
         Text(

@@ -269,3 +269,7 @@ Branch: `Philia-kanvas-New-UI`
 ## 2026-12-20 — Atas dan bawah gallery sesuai screenshot
 - Status bar dan navigasi sistem kini tampil di galeri (disembunyikan hanya di kanvas), jadi top bar tidak tertutup kamera depan. Area status bar diwarnai warna top bar; ikon status mengikuti tema.
 - Bottom bar: tombol Create dan Discover rapat di kiri-kanan tombol tengah (sel 68dp, jarak pusat 53dp seperti asli), bukan tersebar.
+
+## 2026-12-20 — Folder disamakan dengan asli
+- Gambar folder (`draft_folder_img`) memang abu-abu tembus pandang; tint gelap dihapus, sehingga warnanya sama dengan asli (±#5F5F5F di tema gelap).
+- Cover di dalam folder memakai ukuran terukur dari screenshot asli: mulai 6,5% dari kiri, sisa 24% di kanan, 19% dari atas, 8% dari bawah; cover pertama paling lebar, garis pemisah 1dp. Folder kosong tidak menampilkan cover.
