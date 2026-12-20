@@ -1,6 +1,14 @@
 package io.github.artcraftandroid.procraft.ui
 
 import android.widget.Toast
+import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -126,33 +134,32 @@ internal fun CreateCanvasPage(vm: CanvasViewModel, onBack: () -> Unit) {
                 Text("Lab", color = Ak.Name, fontSize = 14.sp, modifier = Modifier.padding(start = 5.dp))
             }
         }
-        if (sizeForm) {
-            SizeForm(
-                vm,
-                start = editIndex?.let { vm.canvasPresets.getOrNull(it) } ?: vm.customCanvasStart(),
-                editIndex = editIndex,
-                onSaved = { sizeForm = false; editIndex = null },
-            )
-        } else {
-            // head_view: the four ways to start
-            Row(Modifier.fillMaxWidth().background(Ak.Bg).padding(top = 30.dp, bottom = 10.dp)) {
-                CreateKind("Custom", R.mipmap.ic_custom_canvas, true, Modifier.weight(1f).padding(start = 30.dp, end = 16.dp)) {
-                    editIndex = null
-                    sizeForm = true
-                }
-                CreateKind("Animation", R.mipmap.ic_create_anim, true, Modifier.weight(1f).padding(horizontal = 16.dp)) { soon() }
-                CreateKind("Open Image", R.mipmap.ic_create_canvas_by_pic, true, Modifier.weight(1f).padding(horizontal = 16.dp)) {
-                    photo.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                }
-                CreateKind(
-                    "Template",
-                    if (Ak.dark) R.mipmap.ic_create_canvas_by_template_night else R.mipmap.ic_create_canvas_by_template,
-                    false,
-                    Modifier.weight(1f).padding(start = 16.dp, end = 30.dp),
-                ) { soon() }
+        // head_view: the four ways to start
+        Row(Modifier.fillMaxWidth().background(Ak.Bg).padding(top = 30.dp, bottom = 10.dp)) {
+            CreateKind("Custom", R.mipmap.ic_custom_canvas, true, Modifier.weight(1f).padding(start = 30.dp, end = 16.dp)) {
+                editIndex = null
+                sizeForm = true
             }
-            PresetLists(vm, onEdit = { i -> editIndex = i; sizeForm = true })
+            CreateKind("Animation", R.mipmap.ic_create_anim, true, Modifier.weight(1f).padding(horizontal = 16.dp)) { soon() }
+            CreateKind("Open Image", R.mipmap.ic_create_canvas_by_pic, true, Modifier.weight(1f).padding(horizontal = 16.dp)) {
+                photo.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            }
+            CreateKind(
+                "Template",
+                if (Ak.dark) R.mipmap.ic_create_canvas_by_template_night else R.mipmap.ic_create_canvas_by_template,
+                false,
+                Modifier.weight(1f).padding(start = 16.dp, end = 30.dp),
+            ) { soon() }
         }
+        PresetLists(vm, onEdit = { i -> editIndex = i; sizeForm = true })
+    }
+    if (sizeForm) {
+        SizeDialog(
+            vm,
+            start = editIndex?.let { vm.canvasPresets.getOrNull(it) } ?: vm.customCanvasStart(),
+            editIndex = editIndex,
+            onClose = { sizeForm = false; editIndex = null },
+        )
     }
 }
 
@@ -168,7 +175,7 @@ private fun CreateKind(label: String, icon: Int, tint: Boolean, modifier: Modifi
     }
 }
 
-/** list_view: the Preset Canvas and My Canvas tabs, each a list of canvases to start from. */
+/** list_view: the Preset Canvas and My Canvas tabs, each a grid of canvases to start from. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun PresetLists(vm: CanvasViewModel, onEdit: (Int) -> Unit) {
@@ -176,10 +183,10 @@ private fun PresetLists(vm: CanvasViewModel, onEdit: (Int) -> Unit) {
     var menuFor by remember { mutableStateOf<Int?>(null) }
     val own = vm.canvasPresets.withIndex().filter { it.value !in StandardPresets }
     Column(Modifier.fillMaxSize().background(Ak.Bg)) {
-        Row(Modifier.padding(start = 20.dp, top = 35.dp)) {
-            ListTab("Preset Canvas", !mine) { mine = false }
+        Row(Modifier.padding(start = 30.dp, top = 35.dp)) {
+            ListTab("Preset Canvas", !mine) { mine = false; menuFor = null }
             Box(Modifier.width(40.dp))
-            ListTab("My Canvas", mine) { mine = true }
+            ListTab("My Canvas", mine) { mine = true; menuFor = null }
         }
         if (mine && own.isEmpty()) {
             Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
@@ -191,39 +198,43 @@ private fun PresetLists(vm: CanvasViewModel, onEdit: (Int) -> Unit) {
             }
         } else {
             val shown = if (mine) own.map { it.index to it.value } else StandardPresets.map { -1 to it }
-            LazyColumn(
-                Modifier.fillMaxSize().padding(start = 20.dp, end = 20.dp),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 16.dp, bottom = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+            // canvas_templete_item.xml in its wide form (cards 124dp wide, 22dp apart), as many to a row as fit
+            LazyVerticalGrid(
+                columns = GridCells.Adaptive(124.dp),
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(22.dp),
+                verticalArrangement = Arrangement.spacedBy(22.dp),
             ) {
                 itemsIndexed(shown) { _, (index, p) ->
-                    Column {
-                        Row(
-                            Modifier.fillMaxWidth().height(44.dp).clip(RowShape).background(InputBg).combinedClickable(
-                                onClick = { menuFor = null; vm.newPresetArtwork(p) },
-                                onLongClick = { if (mine) menuFor = if (menuFor == index) null else index },
-                            ).padding(horizontal = 12.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            PresetTag(p.width, p.height)
-                            Text(
-                                p.name,
-                                color = InputText,
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f).padding(start = 10.dp, end = 4.dp),
-                            )
-                            Text(CanvasPreset.chip(p.profile), color = Sub2Text, fontSize = 10.sp, modifier = Modifier.padding(end = 6.dp))
-                            Text(p.label, color = SubText, fontSize = 12.sp, maxLines = 1, modifier = Modifier.padding(end = 2.dp))
+                    Box(
+                        Modifier.fillMaxWidth().aspectRatio(148f / 130f).clip(RowShape).background(InputBg).combinedClickable(
+                            onClick = { menuFor = null; vm.newPresetArtwork(p) },
+                            onLongClick = { if (mine) menuFor = if (menuFor == index) null else index },
+                        ),
+                    ) {
+                        Column(Modifier.align(Alignment.Center).fillMaxWidth().padding(horizontal = 12.dp)) {
+                            Row(verticalAlignment = Alignment.Top) {
+                                Text(
+                                    p.name,
+                                    color = InputText,
+                                    fontSize = 16.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f).padding(end = 6.dp),
+                                )
+                                PresetTag(p.width, p.height)
+                            }
+                            Text(p.label, color = SubText, fontSize = 11.sp, maxLines = 1, modifier = Modifier.padding(top = 10.dp))
                             val layers = remember(p) { vm.layersFor(p.width, p.height) }
-                            Text("$layers layers", color = SubText, fontSize = 12.sp, maxLines = 1)
+                            Text("$layers layers", color = SubText, fontSize = 11.sp, maxLines = 1, modifier = Modifier.padding(top = 3.dp))
+                            Text(CanvasPreset.chip(p.profile), color = Sub2Text, fontSize = 10.sp, modifier = Modifier.padding(top = 10.dp))
                         }
                         if (mine && menuFor == index) {
-                            // pad_menu: Edit and Delete
+                            // pad_menu: Edit and Delete over the card
                             Row(
-                                Modifier.padding(top = 4.dp).fillMaxWidth().height(44.dp).clip(RowShape).background(InputBg),
+                                Modifier.matchParentSize().clip(RoundedCornerShape(4.dp)).background(c(0xFFF6F6F6, 0xFF262626)),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 MenuAction("Edit", R.mipmap.ic_layer_rename_small, Modifier.weight(1f)) {
@@ -244,7 +255,7 @@ private fun PresetLists(vm: CanvasViewModel, onEdit: (Int) -> Unit) {
 }
 
 /**
- * iv_tag of canvas_templete_item_phone.xml: a 20dp box with an outline of the canvas's shape, as
+ * iv_tag of canvas_templete_item.xml: a 20dp box with an outline of the canvas's shape, as
  * the original's adapter draws it (1.33dp outline in normal_text_color, corner 0.67dp; the long
  * side 20dp and the short side at least 10dp, a square 18dp).
  */
@@ -269,10 +280,10 @@ private fun PresetTag(width: Int, height: Int) {
 
 @Composable
 private fun MenuAction(label: String, icon: Int, modifier: Modifier, onClick: () -> Unit) {
-    Row(
+    Column(
         modifier.fillMaxHeight().clickable(onClick = onClick),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
     ) {
         Image(
             painter = painterResource(icon),
@@ -280,20 +291,57 @@ private fun MenuAction(label: String, icon: Int, modifier: Modifier, onClick: ()
             modifier = Modifier.size(24.dp),
             colorFilter = ColorFilter.tint(Ak.Item),
         )
-        Text(label, color = Ak.Item, fontSize = 10.sp, modifier = Modifier.padding(start = 4.dp))
+        Text(label, color = Ak.Item, fontSize = 10.sp, modifier = Modifier.padding(top = 4.dp))
     }
 }
 
 @Composable
-private fun ListTab(label: String, selected: Boolean, onClick: () -> Unit) {
+private fun ListTab(label: String, selected: Boolean, size: androidx.compose.ui.unit.TextUnit = 12.sp, onClick: () -> Unit) {
     Column(Modifier.clickable(onClick = onClick)) {
         // item_text_color_selector: the accent when selected, else paint_setting_item_sub_text_color
-        Text(label, color = if (selected) Ak.Accent else c(0xFF666666, 0xFF646466), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+        Text(label, color = if (selected) Ak.Accent else c(0xFF666666, 0xFF646466), fontSize = size, fontWeight = FontWeight.Bold)
         Box(Modifier.padding(top = 7.dp).height(1.67.dp).fillMaxWidth().background(if (selected) Ak.Accent else Color.Transparent))
     }
 }
 
-/** size_setting_layout: the paper background, then the size, PPI, unit and colour profile, Create and Save this canvas. */
+/** The papers of the dialog, in the order of the original: its picture, and the words under it. */
+private data class Paper(val label: String, val image: Int?)
+
+private val Papers = listOf(
+    Paper("No Texture", null),
+    Paper("Rough Watercolor", R.mipmap.paper_cushuicai),
+    Paper("Medium Watercolor", R.mipmap.paper_zhongshuicai),
+    Paper("Fine Watercolor", R.mipmap.paper_xishuicai),
+    Paper("Ink", R.mipmap.paper_shuimo),
+    Paper("Calligraphy", R.mipmap.paper_shufa),
+)
+
+/**
+ * The size dialog of activity_create_canvas_detail_2.xml: the Normal and Pixel Canvas tabs, the
+ * papers, then the size, PPI, unit and colour profile, Create and Save This Canvas. Papers and
+ * Pixel Canvas need the engine; they only show for now.
+ */
+@Composable
+private fun SizeDialog(vm: CanvasViewModel, start: CanvasPreset, editIndex: Int?, onClose: () -> Unit) {
+    androidx.compose.ui.window.Dialog(
+        onDismissRequest = onClose,
+        properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
+    ) {
+        Box(
+            Modifier.fillMaxWidth().padding(horizontal = 40.dp).heightIn(max = 640.dp).clip(RoundedCornerShape(12.dp))
+                .background(Ak.Bg),
+        ) {
+            SizeForm(vm, start, editIndex, onClose)
+            Image(
+                painter = painterResource(R.mipmap.ic_close_circle),
+                contentDescription = "Close",
+                modifier = Modifier.align(Alignment.TopEnd).padding(top = 12.dp, end = 12.dp).size(24.dp).clickable(onClick = onClose).padding(2.dp),
+                colorFilter = ColorFilter.tint(Ak.IconTint),
+            )
+        }
+    }
+}
+
 @Composable
 private fun SizeForm(vm: CanvasViewModel, start: CanvasPreset, editIndex: Int?, onSaved: () -> Unit) {
     val context = LocalContext.current
@@ -303,10 +351,10 @@ private fun SizeForm(vm: CanvasViewModel, start: CanvasPreset, editIndex: Int?, 
     var unit by remember { mutableStateOf(SizeUnit.entries.firstOrNull { it.key == start.unit } ?: SizeUnit.PIXELS) }
     var profile by remember { mutableStateOf(start.profile) }
     var background by remember { mutableStateOf(start.background) }
+    var paper by remember { mutableStateOf(0) }
     var presetMenu by remember { mutableStateOf(false) }
     var unitMenu by remember { mutableStateOf(false) }
     var profileMenu by remember { mutableStateOf(false) }
-    var colorDialog by remember { mutableStateOf(false) }
     var nameDialog by remember { mutableStateOf(false) }
     var name by remember { mutableStateOf(start.name) }
 
@@ -351,169 +399,138 @@ private fun SizeForm(vm: CanvasViewModel, start: CanvasPreset, editIndex: Int?, 
     val now = current()
     val layers = now?.let { vm.layersFor(it.width, it.height) }
 
-    Column(
-        Modifier.fillMaxSize().background(Ak.Bg).verticalScroll(rememberScrollState())
-            .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 10.dp),
-    ) {
-        Text("Background", color = InputText, fontSize = 14.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 14.dp))
-        Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.Top) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(Modifier.size(66.dp).clip(RowShape).background(InputBg).clickable { colorDialog = true }, contentAlignment = Alignment.Center) {
-                    Box(Modifier.size(40.dp).clip(RoundedCornerShape(6.dp)).background(Color(0xFF000000.toInt() or background)))
-                }
-                Text("Background Color", color = Words, fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
-            }
-            Column(Modifier.padding(start = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(
-                    Modifier.size(66.dp).clip(RowShape).background(InputBg)
-                        .clickable { Toast.makeText(context, "Not available yet", Toast.LENGTH_SHORT).show() },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Image(
-                        painter = painterResource(R.mipmap.ic_add),
-                        contentDescription = "Add paper",
-                        colorFilter = ColorFilter.tint(c(0xFF444444, 0xFFDDDDDD)),
-                    )
-                }
-                Text("Paper", color = Words, fontSize = 12.sp, modifier = Modifier.padding(top = 9.dp))
-            }
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 20.dp, top = 24.dp, end = 20.dp, bottom = 24.dp)) {
+        // ll_title: Normal Canvas and Pixel Canvas
+        Row {
+            ListTab("Normal Canvas", true, 14.sp) {}
+            Box(Modifier.width(40.dp))
+            ListTab("Pixel Canvas", false, 14.sp) { Toast.makeText(context, "Not available yet", Toast.LENGTH_SHORT).show() }
         }
-
-        Text("Canvas Info", color = InputText, fontSize = 14.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 20.dp, bottom = 14.dp))
-        Box(Modifier.padding(bottom = 36.dp)) {
-            FormRow(Modifier.clickable { presetMenu = true }) {
-                FormLabel("Preset Canvas")
-                Image(
-                    painter = painterResource(R.mipmap.ic_arrow_down),
-                    contentDescription = null,
-                    modifier = Modifier.align(Alignment.CenterEnd).padding(end = 16.dp),
-                    colorFilter = ColorFilter.tint(ArrowTint),
-                )
-            }
-            DropdownMenu(expanded = presetMenu, onDismissRequest = { presetMenu = false }) {
-                (StandardPresets + vm.canvasPresets.filter { it !in StandardPresets }).forEach { p ->
-                    DropdownMenuItem(text = { Text("${p.name}  ${p.label}") }, onClick = { presetMenu = false; load(p) })
-                }
-            }
-        }
-        FormRow {
-            FormLabel("Width")
-            FormInput(width, Modifier.align(Alignment.CenterEnd)) { width = it }
-        }
-        FormRow(Modifier.padding(top = 4.dp)) {
-            FormLabel("Height")
-            FormInput(height, Modifier.align(Alignment.CenterEnd)) { height = it }
-        }
-        Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("Size: 1 – $MAX_SIDE px", color = Words, fontSize = 12.sp)
-            Text("Max layers: ${layers ?: "-"}", color = Words, fontSize = 12.sp)
-        }
-        Row(Modifier.fillMaxWidth().padding(top = 20.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            FormRow(Modifier.weight(1f)) {
-                FormLabel("PPI")
-                FormInput(dpi, Modifier.align(Alignment.CenterEnd), width = 50) { dpi = it }
-            }
-            Box(Modifier.weight(1f)) {
-                FormRow(Modifier.clickable { unitMenu = true }) {
-                    FormLabel("Unit")
-                    Row(Modifier.align(Alignment.CenterEnd).padding(end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(unit.mark, color = InputText, fontSize = 13.sp)
-                        Image(
-                            painter = painterResource(R.mipmap.ic_arrow_down),
-                            contentDescription = null,
-                            modifier = Modifier.padding(start = 3.dp),
-                            colorFilter = ColorFilter.tint(ArrowTint),
+        Column(Modifier.padding(horizontal = 20.dp)) {
+            // rv_paper: six papers, 66dp each, the picked one framed in the accent colour
+            Row(Modifier.padding(top = 28.dp).horizontalScroll(rememberScrollState()).offset(x = (-4).dp)) {
+                Papers.forEachIndexed { i, p ->
+                    Column(Modifier.padding(horizontal = 4.dp).width(74.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Box(
+                            Modifier.size(66.dp).clip(RowShape).background(Color.White).clickable {
+                                paper = i
+                                if (i != 0) Toast.makeText(context, "Paper textures need the engine; plain paper is used", Toast.LENGTH_SHORT).show()
+                            },
+                        ) {
+                            p.image?.let {
+                                Image(
+                                    painter = painterResource(it),
+                                    contentDescription = p.label,
+                                    contentScale = androidx.compose.ui.layout.ContentScale.FillBounds,
+                                    modifier = Modifier.fillMaxSize().padding(0.5.dp),
+                                )
+                            }
+                            if (paper == i) Box(Modifier.fillMaxSize().border(1.5.dp, Ak.Accent, RowShape))
+                        }
+                        Text(
+                            p.label,
+                            color = Words,
+                            fontSize = 12.sp,
+                            textAlign = TextAlign.Center,
+                            maxLines = 2,
+                            modifier = Modifier.padding(top = 9.dp),
                         )
                     }
                 }
-                DropdownMenu(expanded = unitMenu, onDismissRequest = { unitMenu = false }) {
-                    SizeUnit.entries.forEach { u ->
-                        DropdownMenuItem(text = { Text(u.label) }, onClick = { unitMenu = false; convert(u) })
+            }
+            Text("Canvas Info", color = InputText, fontSize = 14.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 18.dp, bottom = 14.dp))
+            Box(Modifier.size(0.dp)) {
+                DropdownMenu(expanded = presetMenu, onDismissRequest = { presetMenu = false }) {
+                    (StandardPresets + vm.canvasPresets.filter { it !in StandardPresets }).forEach { p ->
+                        DropdownMenuItem(text = { Text("${p.name}  ${p.label}") }, onClick = { presetMenu = false; load(p) })
                     }
                 }
             }
-            Box(Modifier.weight(2f)) {
-                FormRow(Modifier.clickable { profileMenu = true }) {
-                    FormLabel("Color")
-                    Row(Modifier.align(Alignment.CenterEnd).padding(end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(CanvasPreset.chip(profile), color = InputText, fontSize = 12.sp, maxLines = 1)
-                        Image(
-                            painter = painterResource(R.mipmap.ic_arrow_down),
-                            contentDescription = null,
-                            modifier = Modifier.padding(start = 3.dp),
-                            colorFilter = ColorFilter.tint(ArrowTint),
-                        )
-                    }
-                }
-                DropdownMenu(expanded = profileMenu, onDismissRequest = { profileMenu = false }) {
-                    listOf(CanvasPreset.SRGB, CanvasPreset.P3).forEach { pr ->
-                        DropdownMenuItem(text = { Text(pr) }, onClick = { profileMenu = false; profile = pr })
-                    }
-                }
+            FormRow {
+                FormLabel("Width")
+                FormInput(width, Modifier.align(Alignment.CenterEnd)) { width = it }
             }
-        }
-        Text("PPI: 1 – 9999", color = Words, fontSize = 12.sp, modifier = Modifier.padding(start = 20.dp, top = 8.dp))
-        Box(
-            Modifier.padding(top = 20.dp).fillMaxWidth().height(40.dp).clip(RowShape).background(Ak.Accent).clickable {
-                val p = valid() ?: return@clickable
-                if (editIndex != null) {
-                    vm.replacePreset(editIndex, p)
-                    Toast.makeText(context, "Saved", Toast.LENGTH_SHORT).show()
-                    onSaved()
-                } else {
-                    vm.createCustomCanvas(p)
+            FormRow(Modifier.padding(top = 4.dp)) {
+                FormLabel("Height")
+                FormInput(height, Modifier.align(Alignment.CenterEnd)) { height = it }
+            }
+            Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text("Range (1 - $MAX_SIDE px)", color = Words, fontSize = 12.sp)
+                Text("Max layers: ${layers ?: "-"}", color = Words, fontSize = 12.sp)
+            }
+            Row(Modifier.fillMaxWidth().padding(top = 20.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                FormRow(Modifier.weight(1f)) {
+                    FormLabel("PPI")
+                    FormInput(dpi, Modifier.align(Alignment.CenterEnd), width = 30) { dpi = it }
                 }
-            },
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(if (editIndex != null) "Save" else "Create", color = Color(0xFFFEFEFE), fontSize = 15.sp, fontWeight = FontWeight.Bold)
-        }
-        if (editIndex == null) {
-            Text(
-                "Save This Canvas",
-                color = InputText,
-                fontSize = 14.sp,
-                modifier = Modifier.align(Alignment.CenterHorizontally).clickable { if (valid() != null) nameDialog = true }
-                    .padding(8.dp).padding(top = 4.dp),
-            )
-        }
-    }
-
-    if (colorDialog) {
-        var hex by remember { mutableStateOf("%06X".format(background and 0xFFFFFF)) }
-        AlertDialog(
-            onDismissRequest = { colorDialog = false },
-            containerColor = Ak.White,
-            title = { Text("Background Color", color = Ak.Name, fontWeight = FontWeight.Bold) },
-            text = {
-                Column {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        listOf(0xFFFFFF, 0x000000, 0xF5E6C8, 0xFDE7EF, 0xE6F0FF, 0xDFF5E1, 0xBFBFBF).forEach { col ->
-                            Box(
-                                Modifier.size(30.dp).clip(RoundedCornerShape(6.dp)).background(Color(0xFF000000.toInt() or col))
-                                    .clickable { hex = "%06X".format(col) },
+                Box(Modifier.weight(1f)) {
+                    FormRow(Modifier.clickable { unitMenu = true }) {
+                        FormLabel("Unit")
+                        Row(Modifier.align(Alignment.CenterEnd).padding(end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(unit.mark, color = InputText, fontSize = 13.sp)
+                            Image(
+                                painter = painterResource(R.mipmap.ic_arrow_down),
+                                contentDescription = null,
+                                modifier = Modifier.padding(start = 3.dp),
+                                colorFilter = ColorFilter.tint(ArrowTint),
                             )
                         }
                     }
-                    BasicTextField(
-                        value = hex,
-                        onValueChange = { hex = it.uppercase().filter { ch -> ch in "0123456789ABCDEF" }.take(6) },
-                        singleLine = true,
-                        textStyle = TextStyle(color = Ak.Name, fontSize = 15.sp),
-                        cursorBrush = SolidColor(Ak.Accent),
-                        modifier = Modifier.padding(top = 16.dp).fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(Ak.Field).padding(10.dp),
-                    )
+                    DropdownMenu(expanded = unitMenu, onDismissRequest = { unitMenu = false }) {
+                        SizeUnit.entries.forEach { u ->
+                            DropdownMenuItem(text = { Text(u.label) }, onClick = { unitMenu = false; convert(u) })
+                        }
+                    }
                 }
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    hex.toIntOrNull(16)?.let { if (hex.length == 6) background = it }
-                    colorDialog = false
-                }) { Text("OK", color = Ak.Accent) }
-            },
-            dismissButton = { TextButton(onClick = { colorDialog = false }) { Text("Cancel", color = Ak.Normal) } },
-        )
+                Box(Modifier.weight(2f)) {
+                    FormRow(Modifier.clickable { profileMenu = true }) {
+                        FormLabel("Color Profile")
+                        Row(Modifier.align(Alignment.CenterEnd).padding(end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(CanvasPreset.chip(profile), color = InputText, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Image(
+                                painter = painterResource(R.mipmap.ic_arrow_down),
+                                contentDescription = null,
+                                modifier = Modifier.padding(start = 3.dp),
+                                colorFilter = ColorFilter.tint(ArrowTint),
+                            )
+                        }
+                    }
+                    DropdownMenu(expanded = profileMenu, onDismissRequest = { profileMenu = false }) {
+                        listOf(CanvasPreset.SRGB, CanvasPreset.P3).forEach { pr ->
+                            DropdownMenuItem(text = { Text(pr) }, onClick = { profileMenu = false; profile = pr })
+                        }
+                    }
+                }
+            }
+            Text("Range (1 - 9999)", color = Words, fontSize = 12.sp, modifier = Modifier.padding(start = 20.dp, top = 8.dp))
+            Box(
+                Modifier.padding(top = 20.dp).align(Alignment.CenterHorizontally).fillMaxWidth(0.58f).height(40.dp).clip(RoundedCornerShape(6.dp))
+                    .background(Ak.Accent).clickable {
+                        val p = valid() ?: return@clickable
+                        if (editIndex != null) {
+                            vm.replacePreset(editIndex, p)
+                            Toast.makeText(context, "Saved", Toast.LENGTH_SHORT).show()
+                            onSaved()
+                        } else {
+                            vm.createCustomCanvas(p)
+                        }
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(if (editIndex != null) "Save" else "Create", color = Color(0xFFFEFEFE), fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            }
+            if (editIndex == null) {
+                Text(
+                    "Save This Canvas",
+                    color = InputText,
+                    fontSize = 14.sp,
+                    modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 4.dp).clickable { if (valid() != null) nameDialog = true }
+                        .padding(8.dp),
+                )
+            }
+        }
     }
+
     if (nameDialog) {
         AlertDialog(
             onDismissRequest = { nameDialog = false },
@@ -551,7 +568,7 @@ private fun FormRow(modifier: Modifier = Modifier, content: @Composable androidx
 
 @Composable
 private fun androidx.compose.foundation.layout.BoxScope.FormLabel(text: String) {
-    Text(text, color = InputText, fontSize = 14.sp, maxLines = 1, modifier = Modifier.align(Alignment.CenterStart).padding(start = 20.dp))
+    Text(text, color = IvTint, fontSize = 14.sp, maxLines = 1, modifier = Modifier.align(Alignment.CenterStart).padding(start = 16.dp))
 }
 
 @Composable
@@ -560,9 +577,9 @@ private fun FormInput(value: String, modifier: Modifier, width: Int = 120, onCha
         value = value,
         onValueChange = { v -> onChange(v.filter { it.isDigit() || it == '.' }.take(8)) },
         singleLine = true,
-        textStyle = TextStyle(color = InputText, fontSize = 13.sp, textAlign = TextAlign.End),
+        textStyle = TextStyle(color = IvTint, fontSize = 12.sp, textAlign = TextAlign.End),
         cursorBrush = SolidColor(Ak.Accent),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-        modifier = modifier.padding(end = 20.dp).widthIn(min = width.dp),
+        modifier = modifier.padding(end = 16.dp).widthIn(min = width.dp),
     )
 }

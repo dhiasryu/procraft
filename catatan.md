@@ -286,3 +286,9 @@ Branch: `Philia-kanvas-New-UI`
 - Item preset: ikon tag 20dp di kiri nama (garis luar 1,33dp berbentuk rasio kanvas; sisi panjang 20dp, sisi pendek minimal 10dp, kotak 18dp) sesuai `CreateCanvasActivity$o00Oo0`; nama dimulai 10dp setelah tag.
 - Tab Preset/My Canvas: warna normal `#666666` (terang), garis bawah 1,67dp.
 - Cara kerja: layout XML dan smali dijadikan sumber utama; screenshot asli hanya untuk uji akhir.
+
+## 2026-12-20 — Fase 3: Buat Kanvas disamakan dengan screenshot asli
+- Daftar preset / Kanvas Saya jadi grid kartu (kolom adaptif, kartu 124dp, jarak 22dp) dengan ikon bentuk, nama, ukuran, jumlah layer, profil warna. Tekan lama kartu Kanvas Saya: menu Edit / Delete.
+- Form ukuran sekarang dialog (activity_create_canvas_detail_2.xml): tab Normal/Pixel Canvas, 6 kertas, Canvas Info, PPI/Unit/Color, Create, Save This Canvas, tombol tutup.
+- Kertas hanya tampilan (butuh engine). Pixel Canvas, Animation, Template belum ada.
+- Screenshot asli disimpan di docs/screenshots/asli/f3-*.jpg.
