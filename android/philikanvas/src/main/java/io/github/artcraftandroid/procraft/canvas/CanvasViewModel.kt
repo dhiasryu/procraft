@@ -2749,6 +2749,20 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** What Custom Canvas opens with for a new canvas: the size, DPI and profile of the last made there (the shared core decides). */
     fun customCanvasStart(): CanvasPreset = CanvasPreset.from(io.github.artcraftandroid.procraft.core.customCanvasStart(presetPrefs.getString(CUSTOM_LAST, null)))
 
+    /** [p] kept in the list of canvases (Save this canvas), not made into an artwork. */
+    fun addPreset(p: CanvasPreset) = savePresets(canvasPresets + p)
+
+    /** The preset at [index] kept as [p]. */
+    fun replacePreset(index: Int, p: CanvasPreset) {
+        if (index in canvasPresets.indices) savePresets(canvasPresets.toMutableList().also { it[index] = p })
+    }
+
+    /** A new artwork made as [p] says from the Create button; the next custom canvas opens as this one is. */
+    fun createCustomCanvas(p: CanvasPreset) {
+        presetPrefs.edit().putString(CUSTOM_LAST, io.github.artcraftandroid.procraft.core.customCanvasKept(p.core())).apply()
+        newPresetArtwork(p)
+    }
+
     fun deletePreset(index: Int) {
         if (index in canvasPresets.indices) savePresets(canvasPresets.filterIndexed { i, _ -> i != index })
     }

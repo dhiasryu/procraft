@@ -273,3 +273,11 @@ Branch: `Philia-kanvas-New-UI`
 ## 2026-12-20 — Folder disamakan dengan asli
 - Gambar folder (`draft_folder_img`) memang abu-abu tembus pandang; tint gelap dihapus, sehingga warnanya sama dengan asli (±#5F5F5F di tema gelap).
 - Cover di dalam folder memakai ukuran terukur dari screenshot asli: mulai 6,5% dari kiri, sisa 24% di kanan, 19% dari atas, 8% dari bawah; cover pertama paling lebar, garis pemisah 1dp. Folder kosong tidak menampilkan cover.
+
+## 2026-12-20 — Fase 3: halaman Buat Kanvas (activity_create_canvas_2.xml)
+- `ui/GalleryCreate.kt` baru (halaman lama di `GalleryDraft.kt` dihapus). Warna, ukuran dp/sp, dan urutan view dari XML asli; tema terang dan gelap.
+- Top bar: kembali, judul, tombol Lab (belum tersedia). Empat cara mulai: Custom (buka form ukuran), Animation (belum ada engine), Open Image (picker foto, sudah ada), Template (belum ada).
+- Tab Preset Canvas (preset standar) dan My Canvas (buatan sendiri; tahan item untuk Edit/Delete; kosong menampilkan gambar kosong). Tap item membuat kanvas.
+- Form ukuran: Background (warna latar bisa dipilih; Paper belum ada), Canvas Info: Preset Canvas (dropdown), Width, Height, batas ukuran dan jumlah layer maksimum (dari inti: `layersFor`), PPI, Unit (px/mm/cm/in, nilai ikut dikonversi), Color (sRGB / Display P3), Create, Save This Canvas (simpan ke My Canvas).
+- VM: `addPreset`, `replacePreset`, `createCustomCanvas`.
+- Belum atau tebakan: ikon tag di item preset (di asli diatur lewat kode), sudut dan warna baris form, garis bawah tab, kertas (paper) dan template.
