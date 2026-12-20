@@ -83,6 +83,17 @@ private val RowShape = RoundedCornerShape(8.dp)
 
 private const val MAX_SIDE = 16384
 
+/** The six presets of the first Philia builds; a saved list may still hold them, and they are not the user's own. */
+private fun CanvasPreset.isOldStandard() = when (name) {
+    "Square" -> unit == "px" && sizeWidth == 2048f && sizeHeight == 2048f
+    "4K" -> unit == "px" && sizeWidth == 4096f && sizeHeight == 1714f
+    "A4" -> unit == "mm" && sizeWidth == 210f && sizeHeight == 297f
+    "4 \u00d7 6 Photo" -> unit == "in" && sizeWidth == 6f && sizeHeight == 4f
+    "Paper" -> unit == "in" && sizeWidth == 11f && sizeHeight == 8.5f
+    "Comic" -> unit == "in" && sizeWidth == 6f && sizeHeight == 9.5f
+    else -> false
+}
+
 /**
  * The Create Canvas page from activity_create_canvas_2.xml: the top bar, the four ways to start,
  * the Preset Canvas and My Canvas lists, and (from Custom) the size form with the paper background.
@@ -181,7 +192,7 @@ private fun CreateKind(label: String, icon: Int, tint: Boolean, modifier: Modifi
 private fun PresetLists(vm: CanvasViewModel, onEdit: (Int) -> Unit) {
     var mine by remember { mutableStateOf(false) }
     var menuFor by remember { mutableStateOf<Int?>(null) }
-    val own = vm.canvasPresets.withIndex().filter { it.value !in StandardPresets }
+    val own = vm.canvasPresets.withIndex().filter { it.value !in StandardPresets && !it.value.isOldStandard() }
     Column(Modifier.fillMaxSize().background(Ak.Bg)) {
         Row(Modifier.padding(start = 30.dp, top = 35.dp)) {
             ListTab("Preset Canvas", !mine) { mine = false; menuFor = null }
@@ -441,7 +452,7 @@ private fun SizeForm(vm: CanvasViewModel, start: CanvasPreset, editIndex: Int?, 
             Text("Canvas Info", color = InputText, fontSize = 14.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 18.dp, bottom = 14.dp))
             Box(Modifier.size(0.dp)) {
                 DropdownMenu(expanded = presetMenu, onDismissRequest = { presetMenu = false }) {
-                    (StandardPresets + vm.canvasPresets.filter { it !in StandardPresets }).forEach { p ->
+                    (StandardPresets + vm.canvasPresets.filter { it !in StandardPresets && !it.isOldStandard() }).forEach { p ->
                         DropdownMenuItem(text = { Text("${p.name}  ${p.label}") }, onClick = { presetMenu = false; load(p) })
                     }
                 }

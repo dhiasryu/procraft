@@ -142,15 +142,23 @@ pub fn profile_chip(profile: String) -> String {
 /// The presets a new gallery starts with.
 #[uniffi::export]
 pub fn standard_presets() -> Vec<CanvasPreset> {
-    let comic = cmyk_profiles().into_iter().next().unwrap_or_else(|| SRGB.to_owned());
+    // the list of the original app: ratios, screen, paper sizes, then the two papers
+    // (Watercolor and Ink have no paper texture here yet; they are plain canvases)
+    let px = |name: &str, w: f32, h: f32| CanvasPreset::new(name, "px", (w, h), 300.0, SRGB);
+    let mm = |name: &str, w: f32, h: f32| CanvasPreset::new(name, "mm", (w, h), 300.0, SRGB);
     vec![
-        CanvasPreset::new("Square", "px", (2048.0, 2048.0), 132.0, SRGB),
-        CanvasPreset::new("4K", "px", (4096.0, 1714.0), 132.0, SRGB),
-        CanvasPreset::new("A4", "mm", (210.0, 297.0), 300.0, SRGB),
-        CanvasPreset::new("4 \u{d7} 6 Photo", "in", (6.0, 4.0), 300.0, SRGB),
-        CanvasPreset::new("Paper", "in", (11.0, 8.5), 300.0, SRGB),
-        // printed: CMYK
-        CanvasPreset::new("Comic", "in", (6.0, 9.5), 400.0, &comic),
+        px("9:16", 1080.0, 1920.0),
+        px("3:4", 1080.0, 1440.0),
+        px("1:1", 1080.0, 1080.0),
+        px("16:9", 1080.0, 607.0),
+        px("4:3", 1080.0, 810.0),
+        px("Screen", 720.0, 1600.0),
+        mm("A4", 210.0, 297.0),
+        mm("A5", 148.0, 210.0),
+        mm("A6", 105.0, 148.0),
+        mm("Postcard", 100.0, 148.0),
+        px("Watercolor", 720.0, 1600.0),
+        px("Ink", 720.0, 1600.0),
     ]
 }
 
@@ -246,12 +254,13 @@ mod tests {
         let a4 = list.iter().find(|p| p.name == "A4").unwrap();
         assert_eq!((preset_width(a4.clone()), preset_height(a4.clone())), (2480, 3508));
         assert_eq!(preset_label(a4.clone()), "210 \u{d7} 297mm");
-        let paper = list.iter().find(|p| p.name == "Paper").unwrap();
+        let paper = CanvasPreset::new("Paper", "in", (11.0, 8.5), 300.0, SRGB);
         assert_eq!(preset_label(paper.clone()), "11\u{2033} \u{d7} 8.5\u{2033}");
         assert_eq!((preset_width(paper.clone()), preset_height(paper.clone())), (3300, 2550));
         let square = list.first().unwrap();
-        assert_eq!(preset_label(square.clone()), "2048 \u{d7} 2048px");
-        assert_eq!(profile_chip(list.last().unwrap().profile.clone()), "CMYK");
+        assert_eq!(preset_label(square.clone()), "1080 \u{d7} 1920px");
+        let cmyk = cmyk_profiles().into_iter().next().unwrap_or_else(|| SRGB.to_owned());
+        assert_eq!(profile_chip(cmyk), "CMYK");
         assert_eq!(profile_chip(P3.into()), "P3");
         assert_eq!(profile_chip(SRGB.into()), "sRGB");
         // kept within what a canvas can be

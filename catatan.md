@@ -297,3 +297,8 @@ Branch: `Philia-kanvas-New-UI`
 - Tab (Preset/My Canvas, Normal/Pixel Canvas) lebar 0 karena garis bawah fillMaxWidth; sekarang lebar sesuai teks (IntrinsicSize.Max).
 - Deretan kertas: lebar item 75dp (tadi 82dp, terpotong). Kolom grid adaptif min 112dp (4 kolom di layar 605dp).
 - Catatan: daftar preset bawaan (Square, 4K, ...) beda dari aplikasi asli (9:16, 3:4, 1:1, 16:9, 4:3, Screen, A4, A5, A6, Postcard, Watercolor, Ink); ada di Rust standard_presets.
+
+## 2026-12-20 — Fase 3: daftar preset disamakan dengan app asli
+- `standard_presets` (Rust, crates/core/src/presets.rs): 9:16, 3:4, 1:1, 16:9, 4:3, Screen, A4, A5, A6, Postcard, Watercolor, Ink (PPI 300, sRGB). Watercolor/Ink belum bertekstur (butuh engine).
+- Daftar tersimpan lama masih berisi 6 preset lama; GalleryCreate.kt menyembunyikannya dari My Canvas (`isOldStandard`).
+- Tes `sizes_come_out_in_pixels_and_as_the_list_shows_them` disesuaikan. Belum dijalankan lokal (CI Rust).
