@@ -40,11 +40,9 @@
 
     move-result-object p1
 
-    const-string v0, "CgEFERYMAAMENxIJBBsADw=="
+    const-string v0, "broadcast_action"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -52,12 +50,10 @@
 
     if-eqz p1, :cond_0
 
-    const-string p1, "CRcOAhccEg=="
+    const-string p1, "address"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p2, p1}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 

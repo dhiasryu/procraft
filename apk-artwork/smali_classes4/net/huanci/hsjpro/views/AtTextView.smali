@@ -27,11 +27,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "QDM2C1AGBVJKQQhbDSleTEktM0NHSS9FXlhcSh0DExlNW1JZE0IXXllQSVIsFVoRQQ8="
+    const-string v0, "(@\\{\"id\":){1}[1-9][0-9]*?(,\"nick\":\"){1}.+?(\"\\}){1}"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/views/AtTextView;->atRegStr:Ljava/lang/String;
 
@@ -49,12 +47,10 @@
     .line 2
     iput-boolean p1, p0, Lnet/huanci/hsjpro/views/AtTextView;->clickParent:Z
 
-    const-string p1, "QDM2C1AGBVJKQQhbDSleTEktM0NHSS9FXlhcSh0DExlNW1JZE0IXXllQSVIsFVoRQQ8="
+    const-string p1, "(@\\{\"id\":){1}[1-9][0-9]*?(,\"nick\":\"){1}.+?(\"\\}){1}"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
@@ -80,12 +76,10 @@
     .line 5
     iput-boolean p1, p0, Lnet/huanci/hsjpro/views/AtTextView;->clickParent:Z
 
-    const-string p1, "QDM2C1AGBVJKQQhbDSleTEktM0NHSS9FXlhcSh0DExlNW1JZE0IXXllQSVIsFVoRQQ8="
+    const-string p1, "(@\\{\"id\":){1}[1-9][0-9]*?(,\"nick\":\"){1}.+?(\"\\}){1}"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
@@ -111,12 +105,10 @@
     .line 8
     iput-boolean p1, p0, Lnet/huanci/hsjpro/views/AtTextView;->clickParent:Z
 
-    const-string p1, "QDM2C1AGBVJKQQhbDSleTEktM0NHSS9FXlhcSh0DExlNW1JZE0IXXllQSVIsFVoRQQ8="
+    const-string p1, "(@\\{\"id\":){1}[1-9][0-9]*?(,\"nick\":\"){1}.+?(\"\\}){1}"
 
     .line 9
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
@@ -265,11 +257,9 @@
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p1, "Rl1E"
+    const-string p1, "..."
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -440,12 +430,10 @@
 
     const/4 v9, 0x7
 
-    const-string v10, "RFEEGREEQ0pS"
+    const-string v10, ",\"nick\":\""
 
     .line 13
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     invoke-virtual {v7, v10}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
@@ -630,11 +618,9 @@
 
     invoke-virtual {v11, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v4, "KA=="
+    const-string v4, "@"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v11, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -862,11 +848,9 @@
 
     invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "h8/w"
+    const-string v2, "："
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1040,22 +1024,18 @@
 
     invoke-direct {v2, v3, p1, p0}, Lo00Oo0o/o0000O00;-><init>(Landroid/content/Context;Ljava/lang/String;Landroid/widget/TextView;)V
 
-    const-string p1, "Mw=="
+    const-string p1, "["
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     .line 17
     invoke-virtual {v0, p1}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
     move-result p1
 
-    const-string v3, "NQ=="
+    const-string v3, "]"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v3}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 

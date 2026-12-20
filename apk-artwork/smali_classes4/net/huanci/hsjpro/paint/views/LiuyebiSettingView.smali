@@ -1539,12 +1539,10 @@
     goto :goto_2
 
     :sswitch_3
-    const-string p1, "jvzlmMzWiPD5gdLT"
+    const-string p1, "描边选项"
 
     .line 23
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

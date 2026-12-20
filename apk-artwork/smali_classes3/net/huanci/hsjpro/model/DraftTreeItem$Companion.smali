@@ -217,7 +217,7 @@
 
     move-result-object v6
 
-    const-string v7, "AQc="
+    const-string v7, "it"
 
     if-eqz v6, :cond_3
 
@@ -255,9 +255,8 @@
     if-eqz v6, :cond_1
 
     .line 7
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v7
 
     invoke-static {v2, v6}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -282,9 +281,8 @@
     if-eqz v6, :cond_1
 
     .line 9
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v7
 
     invoke-static {v2, v6}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -412,11 +410,9 @@
 .method public final checkDraftSelectState(Lnet/huanci/paintlib/model/DrawInfo;)Z
     .locals 1
 
-    const-string v0, "DAELFgY="
+    const-string v0, "draft"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -453,11 +449,9 @@
 .method public final checkFolderSelectState(Lnet/huanci/paintlib/model/DraftFolderModel;)Z
     .locals 1
 
-    const-string v0, "DhwGFBcdLB8UDR8="
+    const-string v0, "folderModel"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -657,11 +651,9 @@
 .method public final setDraftSelectState(Lnet/huanci/paintlib/model/DrawInfo;Z)V
     .locals 1
 
-    const-string v0, "DAELFgY="
+    const-string v0, "draft"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -691,11 +683,9 @@
 .method public final setFolderSelectState(Lnet/huanci/paintlib/model/DraftFolderModel;Z)V
     .locals 1
 
-    const-string v0, "DhwGFBcdLB8UDR8="
+    const-string v0, "folderModel"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 

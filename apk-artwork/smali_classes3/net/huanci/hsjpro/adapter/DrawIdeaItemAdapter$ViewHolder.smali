@@ -182,11 +182,9 @@
     .line 14
     iget-object p1, p0, Lnet/huanci/hsjpro/adapter/DrawIdeaItemAdapter$ViewHolder;->OooO0o0:Landroid/widget/TextView;
 
-    const-string p2, "Rl1E"
+    const-string p2, "..."
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setHint(Ljava/lang/CharSequence;)V
 

@@ -252,11 +252,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "SxYSBBcBEhkfBlMtPC0qOSQvGxsLFBcdPhYCCR4PEgcJBxUCNxUPBBEHQUpQDR0LEh4Kaw=="
+    const-string v1, "#extension GL_EXT_shader_framebuffer_fetch : enable\n"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -271,11 +269,9 @@
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "SxcPFhsBBFA1MCc1IzouJTUiNzU4MT8qIyU2LjY4LzQqNTM4SEJg"
+    const-string v0, "#define EXT_SHADER_FRAMEBUFFER_FETCH 1\n"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -302,11 +298,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "SxYSBBcBEhkfBlMtPC0uMz0vGxsLFBcdPhYCCR4PEgcJBxUCNxUPBBEHQUpQDR0LEh4Kaw=="
+    const-string v1, "#extension GL_ARM_shader_framebuffer_fetch : enable\n"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -321,11 +315,9 @@
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "SxcPFhsBBFAxOj41IzouJTUiNzU4MT8qIyU2LjY4LzQqNTM4SEJg"
+    const-string v0, "#define ARM_SHADER_FRAMEBUFFER_FETCH 1\n"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

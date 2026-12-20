@@ -34,12 +34,10 @@
 
     new-array v1, v0, [Ljava/lang/String;
 
-    const-string v2, "YmkvCAIAEwQ0GhIMBDsBBx89BxcPHFwfEx8EB1Enen8rExEWHDUDHBcmDxYfemNgeBQGDRUgCQcCaHNPYFh5emVgfhAKBhkeKgoeFTsBBRUIcHFKcVpsc2J6YhETBBcjBB4XHBtyc1JuSXNSq8Jten0qGQAfGgcuAhMJFTkeDhx4YnhlBx8cDBYYPhMCBGhxSHJCeWB9a3oTGhYLBBc7CB0VcHFKcVpmc2J6YhAFBhcdNhkUHBtyc1JuSXVie3lhEx0ZBAI4DRoNGAZ3ZVBxQHZ4YHhnExEEDScTABd3ZFBxQHZ4YnhlCAMxHQcFIxMZBGh2SHJCeGBha3YFGxYYORZ3ZlBxQHZ4aXh+Ah8dGAEPAwEjAAkVGjcLBBN3aVBxQHt4fXhqFRkEBBZyeVJuSXlieHliEREbCAYVIRdyelJuSXVienlgEREbCAYVJhIHFWpkQXFYYWFPen8LExEWHDUDHBcmDxYfcH9Kc1pkU35eLAELFgYpCBwVIR0MH2B8a3sTCR0cEQE4CBQEAGtnUHNHZGJkYn8JERwZAAM4DRoNGAZ3b1BxQHZ4aXh+Ah8dGAEPAwEjAAkVGicTABd3blBxQHZ4YXhmEREZBgc+GR8KeWBQaVtpYmBlaxkDLQseFQABABxoeVNrWHp9c3p6BRwOGRQWNRkdDWt4UHNHYmJgYnsaERsBFSYVGmt5UHNHZGJiYnkMBR4DMhMCDRYEaGZPYFh4emBgewEMExUVBiQDFAYHeWVQaVtvYmZlbQMTGhYPHjoKCBcYHGt8UHNHZGJlYn4HEQojAAkVGjAFBRwbeWdQaVtvYmBlaxwRERYYMx0aDwRocFNrWHd9b3p2BRISPRcCeWlQaVtpYmJlaRYZBhIGPRcCeWpQaVtpYmVlbhkeAQcpERwZAAMnARceGGp0QXFYbWFyemIGDxkEKxIEBhMcKRUZDxseaG5PYFh1emdgfBsBCAQiCQcPJAsfBGhtSHJCdWB6a30dCQspERwZAAMjAQkPaGxPYFh1emNgeAIGAjMfHR0eaG1PYFh1emVgfhoOEiMVHCMDEzEAFB4EcFNKcVpnc396bwATHhE/DgNoSVNrWHd9b3p2GhwFHTsLeVJQaVtvYmRlbxwRGwc5EQQKMgkeOBwZaFFPYFh1en5gdR8fNxUCcFdKcVpqc2F6YQAeHwAOBhU5DGtPUHNHaGJmYn0aEQAKDwQ2Bx8OFQAmBWhWSHJCeWB8a3sCDRATEx4KNRkdDWtNUHNHYmJ/YnQZEQQKKhUJcFtKcVpmc2B6YB8PAwEADzkUcFpKcVpqc2J6Yh8PAwEADz4RBRZyWlJuSXliSXlzGQEgERUeKxwaCQAGBhgEOAEFBBcMFRkfBmtBUHNHaWJ/YnQFBxwKEzkUcF9KcVpqc2Z6Zh4LAhkKFSMVBB8PAjsLeV1QaVtvYmplcR0RGhgPBCEKDRwVGj0DExl3T1BxQHp4YnhlFhkXDx8TNAAOFmhfSHJCeDBca2keDQdEGAcODxMZRgMLGRwbDRkSRh4FFBcDI2Q1EAMFAgYrExEWHDoEFh0iDhQVBDtrEnQfEx8EB0A="
+    const-string v2, "\n\u001aExportDraftInfoModel.proto\"M\n\rDraftFileInfo\u0012\u0010\n\u0008filePath\u0018\u0001 \u0001(\t\u0012\u0016\n\u000ebeginByteIndex\u0018\u0002 \u0001(\u0003\u0012\u0012\n\nbyteLength\u0018\u0003 \u0001(\u0003\"ñ\u0007\n\u000fExportDraftInfo\u0012\u0012\n\nfolderName\u0018\u0001 \u0001(\t\u0012\u0012\n\ncreateTime\u0018\u0002 \u0001(\t\u0012\u0012\n\ncoverWidth\u0018\u0003 \u0001(\u0005\u0012\u0013\n\u000bcoverHeight\u0018\u0004 \u0001(\u0005\u0012\u0010\n\u0008rateType\u0018\u0005 \u0001(\u0005\u0012\u0012\n\nisAutoSave\u0018\u0006 \u0001(\u0008\u0012\u000e\n\u0006userId\u0018\u0007 \u0001(\u0005\u0012\u0019\n\u0011compressLayerData\u0018\u0008 \u0001(\u0008\u0012\r\n\u0005title\u0018\t \u0001(\t\u0012\u0010\n\u0008activeId\u0018\n \u0001(\u0005\u0012\u0012\n\nactiveName\u0018\u000b \u0001(\t\u0012%\n\rdraftFileInfo\u0018\u000c \u0003(\u000b2\u000e.DraftFileInfo\u0012\u0013\n\u000bcanvasWidth\u0018\r \u0001(\u0005\u0012\u0014\n\u000ccanvasHeight\u0018\u000e \u0001(\u0005\u0012\u0019\n\u0011compressLayerType\u0018\u000f \u0001(\u0005\u0012\u0011\n\tpaintTime\u0018\u0010 \u0001(\u0003\u0012\u0012\n\nisExternal\u0018\u0011 \u0001(\u0008\u0012\u0012\n\nmodifyTime\u0018\u0012 \u0001(\u0003\u0012\u0010\n\u0008paintVer\u0018\u0013 \u0001(\u0005\u0012\u0012\n\nfullScreen\u0018\u0014 \u0001(\u0008\u0012\u0013\n\u000bscreenWidth\u0018\u0015 \u0001(\u0005\u0012\u0014\n\u000cscreenHeight\u0018\u0016 \u0001(\u0005\u0012\u0015\n\rmaxLayerCount\u0018\u0017 \u0001(\u0005\u0012\u0012\n\nlayerCount\u0018\u0018 \u0001(\u0005\u0012\u000e\n\u0006maxMem\u0018\u0019 \u0001(\u0003\u0012\u0010\n\u0008finalMem\u0018\u001a \u0001(\u0003\u0012\u0017\n\u000finitCanvasWidth\u0018\u001b \u0001(\u0005\u0012\u0018\n\u0010initCanvasHeight\u0018\u001c \u0001(\u0005\u0012\u0014\n\u000cinitRateType\u0018\u001d \u0001(\u0005\u0012\u0015\n\rmaxCanvasSize\u0018\u001e \u0001(\u0005\u0012\u0010\n\u0008picCount\u0018\u001f \u0001(\u0005\u0012\u0016\n\u000ehasSetPicCount\u0018  \u0001(\u0008\u0012\u000f\n\u0007syncPos\u0018! \u0001(\u0005\u0012\u000e\n\u0006roomId\u0018\" \u0001(\u0005\u0012\u0016\n\u000elastSaveSynPos\u0018# \u0001(\u0005\u0012\r\n\u0005mpVer\u0018$ \u0001(\u0005\u0012\u0011\n\tstorageId\u0018% \u0001(\t\u0012\u0016\n\u000eparentFolderId\u0018& \u0001(\t\u0012\u0013\n\u000brecycleTime\u0018' \u0001(\u0003\u0012\u000f\n\u0007saveKey\u0018( \u0001(\t\u0012\u0010\n\u0008lessonId\u0018) \u0001(\u0005\u0012\u0012\n\nlessonName\u0018* \u0001(\t\u0012!\n\u0019isOpenCopyrightProtection\u0018+ \u0001(\u0008\u0012\u000f\n\u0007ownerId\u0018, \u0001(\u0005\u0012\u0016\n\u000emarketSellerId\u0018- \u0001(\u0005\u0012\u0018\n\u0010marketSellerNick\u0018. \u0001(\t\u0012\u0012\n\nwigglyDraw\u0018/ \u0001(\u0008B3\n\u0019net.huanci.paintlib.modelB\u0014ExportDraftInfoModelH\u0001b\u0006proto3"
 
     .line 1
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -78,27 +76,21 @@
 
     new-array v5, v4, [Ljava/lang/String;
 
-    const-string v6, "LhoGFSIOFRg="
+    const-string v6, "FilePath"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v5, v3
 
-    const-string v6, "KhYNGRwtGAQVIR0OFQo="
+    const-string v6, "BeginByteIndex"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v5, v0
 
-    const-string v6, "KgoeFT4KDxcEAA=="
+    const-string v6, "ByteLength"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/4 v7, 0x2
 
@@ -132,463 +124,369 @@
 
     new-array v5, v5, [Ljava/lang/String;
 
-    const-string v6, "LhwGFBcdLxEdDQ=="
+    const-string v6, "FolderName"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v5, v3
 
-    const-string v3, "KwEPEQYKNRkdDQ=="
+    const-string v3, "CreateTime"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     aput-object v3, v5, v0
 
-    const-string v0, "KxwcFQA4CBQEAA=="
+    const-string v0, "CoverWidth"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     aput-object v0, v5, v7
 
-    const-string v0, "KxwcFQAnBBkXAAc="
+    const-string v0, "CoverHeight"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     aput-object v0, v5, v4
 
-    const-string v0, "OhIeFSYWERU="
+    const-string v0, "RateType"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v3, 0x4
 
     aput-object v0, v5, v3
 
-    const-string v0, "IQArBQYAMhEGDQ=="
+    const-string v0, "IsAutoSave"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v3, 0x5
 
     aput-object v0, v5, v3
 
-    const-string v0, "PQAPAjsL"
+    const-string v0, "UserId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v3, 0x6
 
     aput-object v0, v5, v3
 
-    const-string v0, "KxwHAAAKEgM8CQoPAjYOFRE="
+    const-string v0, "CompressLayerData"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v3, 0x7
 
     aput-object v0, v5, v3
 
-    const-string v0, "PBoeHBc="
+    const-string v0, "Title"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x8
 
     aput-object v0, v5, v3
 
-    const-string v0, "KRAeGQQKKBQ="
+    const-string v0, "ActiveId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x9
 
     aput-object v0, v5, v3
 
-    const-string v0, "KRAeGQQKLxEdDQ=="
+    const-string v0, "ActiveName"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0xa
 
     aput-object v0, v5, v3
 
-    const-string v0, "LAELFgYpCBwVIR0MHw=="
+    const-string v0, "DraftFileInfo"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0xb
 
     aput-object v0, v5, v3
 
-    const-string v0, "KxIEBhMcNhkUHBs="
+    const-string v0, "CanvasWidth"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0xc
 
     aput-object v0, v5, v3
 
-    const-string v0, "KxIEBhMcKRUZDxse"
+    const-string v0, "CanvasHeight"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0xd
 
     aput-object v0, v5, v3
 
-    const-string v0, "KxwHAAAKEgM8CQoPAiYWERU="
+    const-string v0, "CompressLayerType"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0xe
 
     aput-object v0, v5, v3
 
-    const-string v0, "OBIDHgY7CB0V"
+    const-string v0, "PaintTime"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0xf
 
     aput-object v0, v5, v3
 
-    const-string v0, "IQAvCAYKEx4RBA=="
+    const-string v0, "IsExternal"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x10
 
     aput-object v0, v5, v3
 
-    const-string v0, "JRwOGRQWNRkdDQ=="
+    const-string v0, "ModifyTime"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x11
 
     aput-object v0, v5, v3
 
-    const-string v0, "OBIDHgY5BAI="
+    const-string v0, "PaintVer"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x12
 
     aput-object v0, v5, v3
 
-    const-string v0, "LgYGHCEMExUVBg=="
+    const-string v0, "FullScreen"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x13
 
     aput-object v0, v5, v3
 
-    const-string v0, "OxAYFRcBNhkUHBs="
+    const-string v0, "ScreenWidth"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x14
 
     aput-object v0, v5, v3
 
-    const-string v0, "OxAYFRcBKRUZDxse"
+    const-string v0, "ScreenHeight"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x15
 
     aput-object v0, v5, v3
 
-    const-string v0, "JRISPBMWBAIzBwYEBA=="
+    const-string v0, "MaxLayerCount"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x16
 
     aput-object v0, v5, v3
 
-    const-string v0, "JBITFQAsDgUeHA=="
+    const-string v0, "LayerCount"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x17
 
     aput-object v0, v5, v3
 
-    const-string v0, "JRISPRcC"
+    const-string v0, "MaxMem"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x18
 
     aput-object v0, v5, v3
 
-    const-string v0, "LhoEER4iBB0="
+    const-string v0, "FinalMem"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x19
 
     aput-object v0, v5, v3
 
-    const-string v0, "IR0DBDEODwYRGyQDFAYH"
+    const-string v0, "InitCanvasWidth"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x1a
 
     aput-object v0, v5, v3
 
-    const-string v0, "IR0DBDEODwYRGzsPGRUHFQ=="
+    const-string v0, "InitCanvasHeight"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x1b
 
     aput-object v0, v5, v3
 
-    const-string v0, "IR0DBCAOFRUkEQMP"
+    const-string v0, "InitRateType"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x1c
 
     aput-object v0, v5, v3
 
-    const-string v0, "JRISMxMBFxEDOxoQFQ=="
+    const-string v0, "MaxCanvasSize"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x1d
 
     aput-object v0, v5, v3
 
-    const-string v0, "OBoJMx0aDwQ="
+    const-string v0, "PicCount"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x1e
 
     aput-object v0, v5, v3
 
-    const-string v0, "IBIZIxcbMRkTKxwfHgY="
+    const-string v0, "HasSetPicCount"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x1f
 
     aput-object v0, v5, v3
 
-    const-string v0, "OwoEEyIAEg=="
+    const-string v0, "SyncPos"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x20
 
     aput-object v0, v5, v3
 
-    const-string v0, "OhwFHTsL"
+    const-string v0, "RoomId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x21
 
     aput-object v0, v5, v3
 
-    const-string v0, "JBIZBCEOFxUjER06HwE="
+    const-string v0, "LastSaveSynPos"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x22
 
     aput-object v0, v5, v3
 
-    const-string v0, "JQM8FQA="
+    const-string v0, "MpVer"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x23
 
     aput-object v0, v5, v3
 
-    const-string v0, "OwcFAhMIBDkU"
+    const-string v0, "StorageId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x24
 
     aput-object v0, v5, v3
 
-    const-string v0, "OBIYFRwbJx8cDBYYORY="
+    const-string v0, "ParentFolderId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x25
 
     aput-object v0, v5, v3
 
-    const-string v0, "OhYJCREDBCQZBRY="
+    const-string v0, "RecycleTime"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x26
 
     aput-object v0, v5, v3
 
-    const-string v0, "OxIcFTkKGA=="
+    const-string v0, "SaveKey"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x27
 
     aput-object v0, v5, v3
 
-    const-string v0, "JBYZAx0BKBQ="
+    const-string v0, "LessonId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x28
 
     aput-object v0, v5, v3
 
-    const-string v0, "JBYZAx0BLxEdDQ=="
+    const-string v0, "LessonName"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x29
 
     aput-object v0, v5, v3
 
-    const-string v0, "IQAlABcBIh8AEQEDFxobMQIfHBYJBBsADw=="
+    const-string v0, "IsOpenCopyrightProtection"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x2a
 
     aput-object v0, v5, v3
 
-    const-string v0, "JwQEFQAmBQ=="
+    const-string v0, "OwnerId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x2b
 
     aput-object v0, v5, v3
 
-    const-string v0, "JRIYGxcbMhUcBBYYORY="
+    const-string v0, "MarketSellerId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x2c
 
     aput-object v0, v5, v3
 
-    const-string v0, "JRIYGxcbMhUcBBYYPhsMCg=="
+    const-string v0, "MarketSellerNick"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x2d
 
     aput-object v0, v5, v3
 
-    const-string v0, "PxoNFx4WJQIRHw=="
+    const-string v0, "WigglyDraw"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0x2e
 

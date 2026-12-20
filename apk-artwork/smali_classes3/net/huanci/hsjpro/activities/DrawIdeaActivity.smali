@@ -137,12 +137,10 @@
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v1, "DhwYIAcNDRkDAA=="
+    const-string v1, "forPublish"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
@@ -260,11 +258,9 @@
 
     move-result-object p1
 
-    const-string v1, "DhwYIAcNDRkDAA=="
+    const-string v1, "forPublish"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1, v0}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
 
@@ -354,33 +350,27 @@
     .line 3
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/DrawIdeaActivity;->OooOO0:Ljava/util/List;
 
-    const-string v1, "j/DHmeXH"
+    const-string v1, "热门"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     .line 4
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/DrawIdeaActivity;->OooOO0:Ljava/util/List;
 
-    const-string v1, "ju/qluTf"
+    const-string v1, "最新"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     .line 5
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/DrawIdeaActivity;->OooOO0:Ljava/util/List;
 
-    const-string v1, "gN3Imerq"
+    const-string v1, "订阅"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
@@ -517,12 +507,10 @@
 
     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
 
-    const-string v1, "DAELBzsLBBE="
+    const-string v1, "drawIdea"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
 

@@ -45,59 +45,45 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "BQUaPRMbExkI"
+    const-string v0, "mvpMatrix"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00O0000;->OooOOo:Ljava/lang/String;
 
-    const-string v0, "AR06HwEGFRkfBg=="
+    const-string v0, "inPosition"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00O0000;->OooOOoo:Ljava/lang/String;
 
-    const-string v0, "AR0+FQoMDh8CDA=="
+    const-string v0, "inTexcoord"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00O0000;->OooOo00:Ljava/lang/String;
 
-    const-string v0, "GBYYExcBFQ=="
+    const-string v0, "percent"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00O0000;->OooOo0:Ljava/lang/String;
 
-    const-string v0, "HQU+FQo="
+    const-string v0, "uvTex"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00O0000;->OooOo0O:Ljava/lang/String;
 
-    const-string v0, "HAoaFQ=="
+    const-string v0, "type"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00O0000;->OooOo0o:Ljava/lang/String;
 
-    const-string v0, "HhYY"
+    const-string v0, "ver"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00O0000;->OooOo:Ljava/lang/String;
 
@@ -198,11 +184,9 @@
     .line 8
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "CxAJ"
+    const-string v1, "ccc"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -213,11 +197,9 @@
     .line 9
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "BBobJBcXMg=="
+    const-string v1, "liqTexS"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -228,11 +210,9 @@
     .line 10
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "HBYSPxQJ"
+    const-string v1, "texOff"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -290,21 +270,17 @@
 .method public OooOOo0()V
     .locals 1
 
-    const-string v0, "GxsLFBcdEl8SBBoeXgQcCQ=="
+    const-string v0, "shaders/blit.vsh"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0O0O/o000O;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "GxsLFBcdEl8EDQsfBlwJEhg="
+    const-string v0, "shaders/texuv.fsh"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0O0O/o000O;->OooO0OO:Ljava/lang/String;
 

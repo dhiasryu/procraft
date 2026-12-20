@@ -52,11 +52,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "Gx4ZLxEABRU="
+    const-string v0, "sms_code"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PaypwdResetActivity;->OooOO0O:Ljava/lang/String;
 
@@ -237,12 +235,10 @@
 
     iput-object v0, p0, Lnet/huanci/hsjpro/activities/PaypwdResetActivity;->OooO0oo:Ljava/lang/String;
 
-    const-string v0, "OBsFHhchFB0="
+    const-string v0, "PhoneNum"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -260,12 +256,10 @@
 
     if-eqz p1, :cond_1
 
-    const-string p1, "jvrhlu7VhP/HjMvnmPHShcjKj9rQn87u"
+    const-string p1, "手机号不能为空！"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

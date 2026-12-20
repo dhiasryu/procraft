@@ -1,0 +1,264 @@
+.class Lcom/qq/e/comm/plugin/nz$c;
+.super Ljava/lang/Object;
+.source "A"
+
+# interfaces
+.implements Lcom/qq/e/comm/adevent/ADListener;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/qq/e/comm/plugin/nz;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0xa
+    name = "c"
+.end annotation
+
+
+# instance fields
+.field private a:Lcom/qq/e/comm/plugin/s4$b;
+
+.field private b:Z
+
+.field private c:Z
+
+.field private d:Ljava/util/Queue;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Queue<",
+            "Lcom/qq/e/comm/adevent/ADEvent;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method constructor <init>(Lcom/qq/e/comm/plugin/s4$b;)V
+    .locals 1
+
+    .line 340
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const/4 v0, 0x0
+
+    .line 341
+    iput-boolean v0, p0, Lcom/qq/e/comm/plugin/nz$c;->c:Z
+
+    .line 342
+    new-instance v0, Ljava/util/LinkedList;
+
+    invoke-direct {v0}, Ljava/util/LinkedList;-><init>()V
+
+    iput-object v0, p0, Lcom/qq/e/comm/plugin/nz$c;->d:Ljava/util/Queue;
+
+    .line 345
+    iput-object p1, p0, Lcom/qq/e/comm/plugin/nz$c;->a:Lcom/qq/e/comm/plugin/s4$b;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method a()Ljava/util/Queue;
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/Queue<",
+            "Lcom/qq/e/comm/adevent/ADEvent;",
+            ">;"
+        }
+    .end annotation
+
+    .line 406
+    iget-object v0, p0, Lcom/qq/e/comm/plugin/nz$c;->d:Ljava/util/Queue;
+
+    return-object v0
+.end method
+
+.method b()V
+    .locals 1
+
+    const/4 v0, 0x1
+
+    .line 403
+    iput-boolean v0, p0, Lcom/qq/e/comm/plugin/nz$c;->c:Z
+
+    return-void
+.end method
+
+.method public onADEvent(Lcom/qq/e/comm/adevent/ADEvent;)V
+    .locals 2
+
+    .line 346
+    invoke-virtual {p1}, Lcom/qq/e/comm/adevent/ADEvent;->getType()I
+
+    .line 347
+    invoke-virtual {p1}, Lcom/qq/e/comm/adevent/ADEvent;->getType()I
+
+    move-result v0
+
+    const/16 v1, 0x64
+
+    if-eq v0, v1, :cond_6
+
+    const/16 v1, 0x65
+
+    if-eq v0, v1, :cond_4
+
+    const/16 v1, 0x67
+
+    if-eq v0, v1, :cond_3
+
+    const/16 v1, 0x69
+
+    if-eq v0, v1, :cond_0
+
+    packed-switch v0, :pswitch_data_0
+
+    goto :goto_0
+
+    .line 374
+    :pswitch_0
+    iget-object p1, p0, Lcom/qq/e/comm/plugin/nz$c;->a:Lcom/qq/e/comm/plugin/s4$b;
+
+    invoke-interface {p1}, Lcom/qq/e/comm/plugin/s4$b;->b()V
+
+    goto :goto_1
+
+    .line 382
+    :pswitch_1
+    iget-object v0, p0, Lcom/qq/e/comm/plugin/nz$c;->a:Lcom/qq/e/comm/plugin/s4$b;
+
+    invoke-interface {v0, p1}, Lcom/qq/e/comm/plugin/s4$b;->d(Lcom/qq/e/comm/adevent/ADEvent;)V
+
+    goto :goto_1
+
+    .line 387
+    :cond_0
+    iget-object v0, p0, Lcom/qq/e/comm/plugin/nz$c;->a:Lcom/qq/e/comm/plugin/s4$b;
+
+    if-eqz v0, :cond_1
+
+    .line 388
+    invoke-interface {v0}, Lcom/qq/e/comm/plugin/s4$b;->c()V
+
+    .line 394
+    :cond_1
+    :goto_0
+    iget-boolean v0, p0, Lcom/qq/e/comm/plugin/nz$c;->c:Z
+
+    if-eqz v0, :cond_2
+
+    iget-object v0, p0, Lcom/qq/e/comm/plugin/nz$c;->a:Lcom/qq/e/comm/plugin/s4$b;
+
+    if-eqz v0, :cond_2
+
+    .line 395
+    invoke-interface {v0, p1}, Lcom/qq/e/comm/plugin/s4$b;->a(Lcom/qq/e/comm/adevent/ADEvent;)V
+
+    .line 397
+    :cond_2
+    iget-object v0, p0, Lcom/qq/e/comm/plugin/nz$c;->d:Ljava/util/Queue;
+
+    invoke-interface {v0, p1}, Ljava/util/Queue;->offer(Ljava/lang/Object;)Z
+
+    goto :goto_1
+
+    .line 398
+    :cond_3
+    iget-object v0, p0, Lcom/qq/e/comm/plugin/nz$c;->d:Ljava/util/Queue;
+
+    invoke-interface {v0, p1}, Ljava/util/Queue;->offer(Ljava/lang/Object;)Z
+
+    .line 399
+    iget-object v0, p0, Lcom/qq/e/comm/plugin/nz$c;->a:Lcom/qq/e/comm/plugin/s4$b;
+
+    if-eqz v0, :cond_7
+
+    iget-boolean v1, p0, Lcom/qq/e/comm/plugin/nz$c;->c:Z
+
+    if-eqz v1, :cond_7
+
+    .line 400
+    invoke-interface {v0, p1}, Lcom/qq/e/comm/plugin/s4$b;->a(Lcom/qq/e/comm/adevent/ADEvent;)V
+
+    .line 401
+    iget-object p1, p0, Lcom/qq/e/comm/plugin/nz$c;->a:Lcom/qq/e/comm/plugin/s4$b;
+
+    invoke-interface {p1}, Lcom/qq/e/comm/plugin/s4$b;->a()V
+
+    goto :goto_1
+
+    .line 406
+    :cond_4
+    iget-object v0, p0, Lcom/qq/e/comm/plugin/nz$c;->d:Ljava/util/Queue;
+
+    invoke-interface {v0, p1}, Ljava/util/Queue;->offer(Ljava/lang/Object;)Z
+
+    .line 407
+    iget-object v0, p0, Lcom/qq/e/comm/plugin/nz$c;->a:Lcom/qq/e/comm/plugin/s4$b;
+
+    if-eqz v0, :cond_5
+
+    iget-boolean v1, p0, Lcom/qq/e/comm/plugin/nz$c;->b:Z
+
+    if-nez v1, :cond_5
+
+    const/4 v1, 0x1
+
+    .line 408
+    iput-boolean v1, p0, Lcom/qq/e/comm/plugin/nz$c;->b:Z
+
+    .line 409
+    invoke-interface {v0, p1}, Lcom/qq/e/comm/plugin/s4$b;->b(Lcom/qq/e/comm/adevent/ADEvent;)V
+
+    .line 412
+    :cond_5
+    iget-object v0, p0, Lcom/qq/e/comm/plugin/nz$c;->a:Lcom/qq/e/comm/plugin/s4$b;
+
+    if-eqz v0, :cond_7
+
+    iget-boolean v1, p0, Lcom/qq/e/comm/plugin/nz$c;->c:Z
+
+    if-eqz v1, :cond_7
+
+    .line 413
+    invoke-interface {v0, p1}, Lcom/qq/e/comm/plugin/s4$b;->a(Lcom/qq/e/comm/adevent/ADEvent;)V
+
+    goto :goto_1
+
+    .line 414
+    :cond_6
+    iget-object v0, p0, Lcom/qq/e/comm/plugin/nz$c;->d:Ljava/util/Queue;
+
+    invoke-interface {v0, p1}, Ljava/util/Queue;->offer(Ljava/lang/Object;)Z
+
+    .line 415
+    iget-object v0, p0, Lcom/qq/e/comm/plugin/nz$c;->a:Lcom/qq/e/comm/plugin/s4$b;
+
+    if-eqz v0, :cond_7
+
+    .line 416
+    invoke-interface {v0, p1}, Lcom/qq/e/comm/plugin/s4$b;->c(Lcom/qq/e/comm/adevent/ADEvent;)V
+
+    :cond_7
+    :goto_1
+    return-void
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x191
+        :pswitch_1
+        :pswitch_1
+        :pswitch_1
+        :pswitch_1
+        :pswitch_1
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
+.end method

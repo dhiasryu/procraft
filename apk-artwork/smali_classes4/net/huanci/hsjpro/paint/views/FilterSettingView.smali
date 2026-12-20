@@ -2719,13 +2719,13 @@
 
     const v5, 0x7f0c0295
 
-    const-string v6, "jdfNlcLg"
+    const-string v6, "大小"
 
-    const-string v7, "jtvLl8HlhMrW"
+    const-string v7, "模糊度"
 
     const/4 v9, 0x3
 
-    const-string v10, "jc/QlcjJ"
+    const-string v10, "强度"
 
     const/4 v11, 0x0
 
@@ -2775,11 +2775,10 @@
 
     const/high16 v5, 0x3f800000    # 1.0f
 
-    const-string v1, "jd3XlcjJ"
+    const-string v1, "宽度"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v1
 
     const/4 v7, 0x0
 
@@ -2802,11 +2801,10 @@
 
     const/high16 v19, 0x41200000    # 10.0f
 
-    const-string v2, "jsXimevLiOTfgc7V"
+    const-string v2, "消除锯齿"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v2
 
     const/16 v21, 0x1
 
@@ -2888,11 +2886,10 @@
 
     const/high16 v19, 0x3f800000    # 1.0f
 
-    const-string v1, "gdjylcjJ"
+    const-string v1, "高度"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v1
 
     const/16 v21, 0x0
 
@@ -2915,9 +2912,8 @@
 
     const/16 v17, 0x0
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v10
 
     new-instance v0, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o000oOoO;
 
@@ -2936,11 +2932,10 @@
 
     const/high16 v16, 0x41700000    # 15.0f
 
-    const-string v0, "gdH2mPvdic3cj9TR"
+    const-string v0, "颜色转移"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v0
 
     new-instance v22, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o0OoOo0;
 
@@ -2999,9 +2994,8 @@
 
     const/high16 v5, 0x42c80000    # 100.0f
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v10
 
     const/4 v7, 0x2
 
@@ -3044,9 +3038,8 @@
 
     const/high16 v20, 0x42c80000    # 100.0f
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v21
+    move-object/16 v21, v6
 
     const/16 v22, 0x2
 
@@ -3263,11 +3256,9 @@
     .line 53
     new-instance v7, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o000Oo0;
 
-    const-string v9, "jf7/mPvd"
+    const-string v9, "单色"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     new-instance v13, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o00000OO;
 
@@ -3286,11 +3277,10 @@
 
     const/high16 v20, 0x42c80000    # 100.0f
 
-    const-string v13, "jtz+lMzk"
+    const-string v13, "比例"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v21
+    move-object/16 v21, v13
 
     const/16 v22, 0x2
 
@@ -3315,9 +3305,8 @@
 
     const/high16 v27, 0x42c80000    # 100.0f
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v28
+    move-object/16 v28, v10
 
     const/16 v29, 0x2
 
@@ -3334,11 +3323,10 @@
     .line 56
     new-instance v10, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o000O0;
 
-    const-string v16, "jfPnmdD+"
+    const-string v16, "倍频"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v21
+    move-object/16 v21, v16
 
     new-instance v1, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o0000O00;
 
@@ -3361,11 +3349,10 @@
 
     const/high16 v29, 0x42c80000    # 100.0f
 
-    const-string v16, "jsrnlsfu"
+    const-string v16, "湍流"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v30
+    move-object/16 v30, v16
 
     const/16 v31, 0x2
 
@@ -3382,11 +3369,10 @@
     .line 58
     new-instance v2, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o000Oo0;
 
-    const-string v16, "jfzKlfjP"
+    const-string v16, "叠加"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v16
 
     new-instance v4, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o0000O0;
 
@@ -3679,9 +3665,8 @@
 
     const/high16 v19, 0x42c80000    # 100.0f
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v7
 
     const/16 v21, 0x0
 
@@ -3711,11 +3696,10 @@
 
     const/high16 v26, 0x42c80000    # 100.0f
 
-    const-string v3, "jMvHlc3shP36jc3u"
+    const-string v3, "中心半径"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v27
+    move-object/16 v27, v3
 
     const/16 v28, 0x2
 
@@ -3834,11 +3818,10 @@
 
     const/high16 v19, 0x42c80000    # 100.0f
 
-    const-string v1, "gMT3l9TU"
+    const-string v1, "距离"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v1
 
     const/16 v21, 0x2
 
@@ -4035,12 +4018,10 @@
     .line 125
     invoke-virtual {v1, v0}, Landroid/widget/CheckBox;->setChecked(Z)V
 
-    const-string v0, "jMz3l+f2h+j+jcnM"
+    const-string v0, "保留明度"
 
     .line 126
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Landroid/widget/CheckBox;->setText(Ljava/lang/CharSequence;)V
 
@@ -4090,11 +4071,10 @@
 
     const/high16 v25, 0x42c80000    # 100.0f
 
-    const-string v0, "j8nI"
+    const-string v0, "红"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v26
+    move-object/16 v26, v0
 
     const/16 v27, 0x2
 
@@ -4135,11 +4115,10 @@
     .line 135
     new-instance v5, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o000O0;
 
-    const-string v0, "j8jV"
+    const-string v0, "绿"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v26
+    move-object/16 v26, v0
 
     new-instance v28, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o0Oo0oo;
 
@@ -4176,11 +4155,10 @@
     .line 138
     new-instance v3, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o000O0;
 
-    const-string v0, "gOD3"
+    const-string v0, "蓝"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v26
+    move-object/16 v26, v0
 
     new-instance v28, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o0OO00O;
 
@@ -4352,9 +4330,8 @@
 
     const/high16 v19, 0x41200000    # 10.0f
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v10
 
     const/16 v21, 0x1
 
@@ -4405,9 +4382,8 @@
 
     const/high16 v19, 0x41200000    # 10.0f
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v10
 
     const/16 v21, 0x1
 
@@ -4460,9 +4436,8 @@
 
     const/high16 v21, 0x41200000    # 10.0f
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v22
+    move-object/16 v22, v10
 
     const/16 v23, 0x1
 
@@ -4543,11 +4518,10 @@
 
     const/high16 v19, 0x42c80000    # 100.0f
 
-    const-string v2, "gef6lf75hMrW"
+    const-string v2, "锐化度"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v2
 
     const/16 v21, 0x2
 
@@ -4627,9 +4601,8 @@
 
     const/high16 v19, 0x3f800000    # 1.0f
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v6
 
     const/16 v21, 0x0
 
@@ -4684,11 +4657,10 @@
 
     const/high16 v19, 0x42c80000    # 100.0f
 
-    const-string v2, "jfz7lffmhMrW"
+    const-string v2, "发光度"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v2
 
     const/16 v21, 0x2
 
@@ -4713,11 +4685,10 @@
 
     const/high16 v26, 0x42c80000    # 100.0f
 
-    const-string v3, "jvrDlufMhMrW"
+    const-string v3, "扩散度"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v27
+    move-object/16 v27, v3
 
     const/16 v28, 0x2
 
@@ -4785,9 +4756,8 @@
 
     const/high16 v20, 0x42c80000    # 100.0f
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v21
+    move-object/16 v21, v10
 
     const/16 v22, 0x2
 
@@ -4809,11 +4779,9 @@
     .line 180
     new-instance v2, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o000Oo0;
 
-    const-string v3, "jc7DmPvd"
+    const-string v3, "彩色"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     new-instance v4, Lnet/huanci/hsjpro/paint/views/FilterSettingView$OooOOO;
 
@@ -4925,11 +4893,9 @@
     .line 194
     new-instance v1, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o000Oo0;
 
-    const-string v2, "gen6mOXghs3hjtPW"
+    const-string v2, "隐藏网格"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     new-instance v3, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o000O000;
 
@@ -4948,11 +4914,10 @@
 
     const/high16 v20, 0x42c80000    # 100.0f
 
-    const-string v3, "gM7Elcn8hN7NjcnM"
+    const-string v3, "轮廓宽度"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v21
+    move-object/16 v21, v3
 
     const/16 v22, 0x2
 
@@ -4977,11 +4942,10 @@
 
     const/high16 v27, 0x42c80000    # 100.0f
 
-    const-string v4, "j877ltLTiOfEgMT3"
+    const-string v4, "网格间距"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v28
+    move-object/16 v28, v4
 
     const/16 v29, 0x2
 
@@ -4995,23 +4959,19 @@
 
     invoke-direct/range {v23 .. v30}, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o000O0;-><init>(FFFFLjava/lang/String;ILnet/huanci/hsjpro/paint/views/FilterSettingView$o000O00;)V
 
-    const-string v4, "AhoLHhga"
+    const-string v4, "jianju"
 
     .line 197
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o000O0;->OooO00o(Ljava/lang/String;)V
 
     .line 198
     new-instance v4, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o000Oo0;
 
-    const-string v5, "gcj7l+vShs3hjtPW"
+    const-string v5, "黑白网格"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     new-instance v7, Lnet/huanci/hsjpro/paint/views/FilterSettingView$OooO0OO;
 
@@ -5019,12 +4979,10 @@
 
     invoke-direct {v4, v15, v5, v7}, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o000Oo0;-><init>(ZLjava/lang/String;Lo00OOOo0/OooO0O0;)V
 
-    const-string v5, "ABYDEhMG"
+    const-string v5, "heibai"
 
     .line 199
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o000Oo0;->OooO00o(Ljava/lang/String;)V
 
@@ -5228,9 +5186,8 @@
 
     const/high16 v19, 0x3f800000    # 1.0f
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v7
 
     const/16 v21, 0x0
 
@@ -5261,11 +5218,10 @@
 
     const/high16 v26, 0x3f800000    # 1.0f
 
-    const-string v4, "jtvLl8HlhNTXjcPl"
+    const-string v4, "模糊大小"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v27
+    move-object/16 v27, v4
 
     const/16 v28, 0x0
 
@@ -5321,11 +5277,10 @@
 
     const/high16 v20, 0x42c80000    # 100.0f
 
-    const-string v0, "gPrYl+nX"
+    const-string v0, "色相"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v21
+    move-object/16 v21, v0
 
     const/16 v22, 0x2
 
@@ -5360,11 +5315,10 @@
 
     const/high16 v28, 0x42c80000    # 100.0f
 
-    const-string v1, "gdbbleDjhMrW"
+    const-string v1, "饱和度"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v29
+    move-object/16 v29, v1
 
     const/16 v30, 0x2
 
@@ -5385,11 +5339,10 @@
 
     const/high16 v19, 0x40000000    # 2.0f
 
-    const-string v2, "juvklcjJ"
+    const-string v2, "明度"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v21
+    move-object/16 v21, v2
 
     new-instance v2, Lnet/huanci/hsjpro/paint/views/FilterSettingView$OooOO0;
 
@@ -5412,11 +5365,10 @@
 
     const/high16 v27, 0x42c80000    # 100.0f
 
-    const-string v3, "jdzTlt37hMrW"
+    const-string v3, "对比度"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v28
+    move-object/16 v28, v3
 
     const/16 v29, 0x2
 
@@ -5923,12 +5875,10 @@
 
     if-eqz v0, :cond_5
 
-    const-string v1, "ABYDEhMG"
+    const-string v1, "heibai"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -5952,12 +5902,10 @@
     goto :goto_3
 
     :cond_1
-    const-string v1, "AhoLHhga"
+    const-string v1, "jianju"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 

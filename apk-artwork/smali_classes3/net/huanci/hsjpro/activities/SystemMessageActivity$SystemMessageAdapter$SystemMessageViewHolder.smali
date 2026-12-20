@@ -37,11 +37,9 @@
         }
     .end annotation
 
-    const-string v0, "AQcPHSQGBAc="
+    const-string v0, "itemView"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -57,11 +55,9 @@
 
     move-result-object v0
 
-    const-string v1, "AQcPHSQGBAdeDhoEFCQGBAcyEToOWCBBCBReHAU1BBsbDRVZ"
+    const-string v1, "itemView.findViewById(R.id.tv_title)"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -76,11 +72,9 @@
 
     move-result-object v0
 
-    const-string v1, "AQcPHSQGBAdeDhoEFCQGBAcyEToOWCBBCBReHAU1Ex0BFRUeHFo="
+    const-string v1, "itemView.findViewById(R.id.tv_content)"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -95,11 +89,9 @@
 
     move-result-object v0
 
-    const-string v1, "AQcPHSQGBAdeDhoEFCQGBAcyEToOWCBBCBReHAU1BBsCBFk="
+    const-string v1, "itemView.findViewById(R.id.tv_time)"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -114,11 +106,9 @@
 
     move-result-object v0
 
-    const-string v1, "AQcPHSQGBAdeDhoEFCQGBAcyEToOWCBBCBReHAU1FBcbABkcQQ=="
+    const-string v1, "itemView.findViewById(R.id.tv_detail)"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 

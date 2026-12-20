@@ -18,19 +18,15 @@
 .method public OooO0O0(Lnet/huanci/paintlib/views/PaintView;Lcom/google/protobuf/Any;IZZLnet/huanci/paintlib/model/ActionFragment;)Lo00o00o/o0000O0O;
     .locals 7
 
-    const-string p4, "GBIDHgYsDh4EDQse"
+    const-string p4, "paintContext"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p1, p4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string p4, "CRAeGR0B"
+    const-string p4, "action"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p2, p4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -56,11 +52,9 @@
 
     move-result-object p2
 
-    const-string p5, "CRAeGR0BTwUeGBIJG04uBRQ2GhIHFTEAg/DWARwESkgMDREDG10AEQQOa1BQSFNKUFJPSA=="
+    const-string p5, "action.unpack<AddFrameCo…ion::class.java\n        )"
 
-    invoke-static {p5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p5
 
     invoke-static {p2, p5}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -200,19 +194,15 @@
 .method public OooO0OO(Lnet/huanci/paintlib/views/PaintView;Lcom/google/protobuf/Any;IZZLnet/huanci/paintlib/model/ActionFragment;)Lo00o00o/o0000O0O;
     .locals 6
 
-    const-string p4, "GBIDHgYsDh4EDQse"
+    const-string p4, "paintContext"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p1, p4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string p4, "CRAeGR0B"
+    const-string p4, "action"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p2, p4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -243,11 +233,9 @@
 
     move-result-object p2
 
-    const-string p5, "CRAeGR0BTwUeGBIJG04uBRQ2GhIHFTEAg/DWARwESkgMDREDG10AEQQOa1BQSFNKUFJPSA=="
+    const-string p5, "action.unpack<AddFrameCo…ion::class.java\n        )"
 
-    invoke-static {p5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p5
 
     invoke-static {p2, p5}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -262,11 +250,9 @@
 
     move-result-object v1
 
-    const-string v2, "CRcONgAODBUzBx0eFRwbLRkDHF0MAhMCBDMfBgcPHgYmBQ=="
+    const-string v2, "addFrameContentList.frameContentId"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 

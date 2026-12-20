@@ -37,11 +37,9 @@
     .line 1
     new-instance v0, Lcn/painterclub/colormanager/ProfileRGB$Named;
 
-    const-string v1, "OyEtMg=="
+    const-string v1, "SRGB"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -52,11 +50,9 @@
     .line 2
     new-instance v1, Lcn/painterclub/colormanager/ProfileRGB$Named;
 
-    const-string v3, "LDo5IB4OGC8gWw=="
+    const-string v3, "DISPlay_P3"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 

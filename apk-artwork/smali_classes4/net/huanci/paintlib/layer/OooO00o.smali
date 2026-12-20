@@ -16793,11 +16793,9 @@
 
     if-nez v7, :cond_11
 
-    const-string v7, "WRwkGAUwVQckAho5PAUlLggHGEcbMQ=="
+    const-string v7, "1oNhw_4wTjiSLwJOxwp4qA"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     move-wide/from16 p16, v1
 
@@ -16812,11 +16810,9 @@
 
     if-nez v1, :cond_12
 
-    const-string v1, "D0I5HT8MJBUkLTwGISY7KCEbMhQcIQ=="
+    const-string v1, "g1SmMcEeTEOlQTTIQkZgvQ"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual/range {p3 .. p3}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getId()Ljava/lang/String;
 
@@ -17019,12 +17015,10 @@
 
     move-result-object v48
 
-    const-string v8, "HBYSBAcdBAM="
+    const-string v8, "textures"
 
     .line 78
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -17032,11 +17026,9 @@
 
     if-nez v8, :cond_16
 
-    const-string v8, "GAA="
+    const-string v8, "ps"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -17044,11 +17036,9 @@
 
     if-nez v8, :cond_16
 
-    const-string v8, "GAc="
+    const-string v8, "pt"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -17175,12 +17165,10 @@
 
     move-result-object v48
 
-    const-string v0, "HBYSBAcdBAM="
+    const-string v0, "textures"
 
     .line 85
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v9, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -17188,11 +17176,9 @@
 
     if-nez v0, :cond_1a
 
-    const-string v0, "GAA="
+    const-string v0, "ps"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v9, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -17200,11 +17186,9 @@
 
     if-nez v0, :cond_1a
 
-    const-string v0, "GAc="
+    const-string v0, "pt"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v9, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -33643,12 +33627,10 @@
 
     move-result-object v25
 
-    const-string v14, "HBYSBAcdBAM="
+    const-string v14, "textures"
 
     .line 11
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
 
     invoke-virtual {v13, v14}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -33656,11 +33638,9 @@
 
     if-nez v14, :cond_7
 
-    const-string v14, "GAA="
+    const-string v14, "ps"
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
 
     invoke-virtual {v13, v14}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -33668,11 +33648,9 @@
 
     if-nez v14, :cond_7
 
-    const-string v14, "GAc="
+    const-string v14, "pt"
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
 
     invoke-virtual {v13, v14}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -38830,11 +38808,9 @@
 
     if-nez v6, :cond_f
 
-    const-string v6, "WRwkGAUwVQckAho5PAUlLggHGEcbMQ=="
+    const-string v6, "1oNhw_4wTjiSLwJOxwp4qA"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     .line 75
     invoke-virtual/range {p3 .. p3}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getId()Ljava/lang/String;
@@ -38847,11 +38823,9 @@
 
     if-nez v6, :cond_f
 
-    const-string v6, "D0I5HT8MJBUkLTwGISY7KCEbMhQcIQ=="
+    const-string v6, "g1SmMcEeTEOlQTTIQkZgvQ"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual/range {p3 .. p3}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getId()Ljava/lang/String;
 
@@ -39224,11 +39198,11 @@
     .line 119
     iget-boolean v2, v1, Lnet/huanci/paintlib/layer/OooO00o$OooO0O0;->o0000O0O:Z
 
-    const-string v6, "GAc="
+    const-string v6, "pt"
 
-    const-string v7, "GAA="
+    const-string v7, "ps"
 
-    const-string v8, "HBYSBAcdBAM="
+    const-string v8, "textures"
 
     if-eqz v2, :cond_15
 
@@ -39254,23 +39228,8 @@
 
     iget-object v2, v2, Lnet/huanci/paintlib/layer/OooO00o$OooO0O0;->o00000oO:Ljava/lang/String;
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
-
-    invoke-virtual {v2, v9}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v2
-
-    if-nez v2, :cond_14
-
-    iget-object v2, v0, Lnet/huanci/paintlib/layer/OooO00o;->Oooo000:Lnet/huanci/paintlib/layer/OooO00o$OooO0O0;
-
-    iget-object v2, v2, Lnet/huanci/paintlib/layer/OooO00o$OooO0O0;->o00000oO:Ljava/lang/String;
-
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v9
+    move-object/16 v9, v8
 
     invoke-virtual {v2, v9}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -39282,9 +39241,21 @@
 
     iget-object v2, v2, Lnet/huanci/paintlib/layer/OooO00o$OooO0O0;->o00000oO:Ljava/lang/String;
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v7
+
+    invoke-virtual {v2, v9}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_14
+
+    iget-object v2, v0, Lnet/huanci/paintlib/layer/OooO00o;->Oooo000:Lnet/huanci/paintlib/layer/OooO00o$OooO0O0;
+
+    iget-object v2, v2, Lnet/huanci/paintlib/layer/OooO00o$OooO0O0;->o00000oO:Ljava/lang/String;
+
+
+    move-object/16 v9, v6
 
     invoke-virtual {v2, v9}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -39545,23 +39516,8 @@
 
     iget-object v2, v2, Lnet/huanci/paintlib/layer/OooO00o$OooO0O0;->o0000Ooo:Ljava/lang/String;
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
-
-    invoke-virtual {v2, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v2
-
-    if-nez v2, :cond_1b
-
-    iget-object v2, v0, Lnet/huanci/paintlib/layer/OooO00o;->Oooo000:Lnet/huanci/paintlib/layer/OooO00o$OooO0O0;
-
-    iget-object v2, v2, Lnet/huanci/paintlib/layer/OooO00o$OooO0O0;->o0000Ooo:Ljava/lang/String;
-
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v4
+    move-object/16 v4, v8
 
     invoke-virtual {v2, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -39573,9 +39529,21 @@
 
     iget-object v2, v2, Lnet/huanci/paintlib/layer/OooO00o$OooO0O0;->o0000Ooo:Ljava/lang/String;
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v7
+
+    invoke-virtual {v2, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_1b
+
+    iget-object v2, v0, Lnet/huanci/paintlib/layer/OooO00o;->Oooo000:Lnet/huanci/paintlib/layer/OooO00o$OooO0O0;
+
+    iget-object v2, v2, Lnet/huanci/paintlib/layer/OooO00o$OooO0O0;->o0000Ooo:Ljava/lang/String;
+
+
+    move-object/16 v4, v6
 
     invoke-virtual {v2, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -42088,12 +42056,10 @@
 
     move-result-object v45
 
-    const-string v15, "HBYSBAcdBAM="
+    const-string v15, "textures"
 
     .line 30
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v12, v15}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -42101,11 +42067,9 @@
 
     if-nez v15, :cond_e
 
-    const-string v15, "GAA="
+    const-string v15, "ps"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v12, v15}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -42113,11 +42077,9 @@
 
     if-nez v15, :cond_e
 
-    const-string v15, "GAc="
+    const-string v15, "pt"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v12, v15}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 

@@ -96,12 +96,10 @@
 
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
 
-    const-string v1, "GBIeGA=="
+    const-string v1, "path"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/baidu/CreateResponse;->getPath()Ljava/lang/String;
 
@@ -109,12 +107,10 @@
 
     invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    const-string v1, "BQcDHRc="
+    const-string v1, "mtime"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/baidu/CreateResponse;->getMtime()J
 
@@ -143,22 +139,18 @@
 
     :cond_0
     :goto_0
-    const-string p1, "ChIDFAdCFxkVHw=="
+    const-string p1, "baidu-view"
 
     .line 7
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "Bx0sGR4KIgIVCQcPIwcMAhUDG1MAAx0BIAICCQpXUA=="
+    const-string v1, "onFileCreateSuccess jsonArray= "
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -180,12 +172,10 @@
 
     invoke-static {p1, v0}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string p1, "ChIDFAcwBxkcDSwfAB4AABQvDhIDHA=="
+    const-string p1, "baidu_file_upload_fail"
 
     .line 8
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/BackupActivity$OooOO0;->OooO0Oo:Lnet/huanci/hsjpro/activities/BackupActivity;
 

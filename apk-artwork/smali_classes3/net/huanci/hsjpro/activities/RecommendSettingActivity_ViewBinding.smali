@@ -22,12 +22,10 @@
     .line 2
     iput-object p1, p0, Lnet/huanci/hsjpro/activities/RecommendSettingActivity_ViewBinding;->OooO0O0:Lnet/huanci/hsjpro/activities/RecommendSettingActivity;
 
-    const-string v0, "DhoPHBZPRgIVCxwHHRcBBSQJGBYtAh0aEVc="
+    const-string v0, "field 'recommendTypeGroup'"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/RadioGroup;
 
@@ -41,12 +39,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/RecommendSettingActivity;->recommendTypeGroup:Landroid/widget/RadioGroup;
 
-    const-string v0, "DhoPHBZPRgIVCxwHFRwLMxEUARwlBBoKE1c="
+    const-string v0, "field 'recomendRadioOther'"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatRadioButton;
 
@@ -60,12 +56,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/RecommendSettingActivity;->recomendRadioOther:Landroidx/appcompat/widget/AppCompatRadioButton;
 
-    const-string v0, "DhoPHBZPRgIVCxwHHRcBBSIRDBoFPh0BBFc="
+    const-string v0, "field 'recommendRadioNone'"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatRadioButton;
 
@@ -79,12 +73,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/RecommendSettingActivity;->recommendRadioNone:Landroidx/appcompat/widget/AppCompatRadioButton;
 
-    const-string v0, "DhoPHBZPRgIVCxwHHRcBBSIRDBoFIxcDB1c="
+    const-string v0, "field 'recommendRadioSelf'"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatRadioButton;
 
@@ -98,12 +90,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/RecommendSettingActivity;->recommendRadioSelf:Landroidx/appcompat/widget/AppCompatRadioButton;
 
-    const-string v0, "DhoPHBZPRgIVCxwHHRcBBSMEER8PNwAAFABX"
+    const-string v0, "field 'recommendStyleGroup'"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/LinearLayout;
 
@@ -117,12 +107,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/RecommendSettingActivity;->recommendStyleGroup:Landroid/widget/LinearLayout;
 
-    const-string v0, "DhoPHBZPRgIVCxwHHRcBBS8cDRUeMx0aDwRX"
+    const-string v0, "field 'recommend_leftCount'"
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -136,12 +124,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/RecommendSettingActivity;->recommend_leftCount:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRhwRERwfBC0dBBMfBR4PHhYwEhUcDlQ="
+    const-string v0, "field 'layout_recommend_self'"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f0906e1
 
@@ -151,12 +137,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/RecommendSettingActivity;->layout_recommend_self:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRhkdCRQPJhsKFi8eBwcDFgtI"
+    const-string v0, "field 'imageView_notify'"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f090573
 
@@ -166,12 +150,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/RecommendSettingActivity;->imageView_notify:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRgQfGDELAlU="
+    const-string v0, "field 'topBar'"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/TopBar;
 
@@ -185,12 +167,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/RecommendSettingActivity;->topBar:Lnet/huanci/hsjpro/views/TopBar;
 
-    const-string v0, "DhoPHBZPRgQVEAc8GRcYPgQJGBZN"
+    const-string v0, "field 'textView_type'"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f090c4a
 
@@ -200,12 +180,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/RecommendSettingActivity;->textView_type:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRhwRERwfBC0bGAAVTw=="
+    const-string v0, "field 'layout_type'"
 
     .line 13
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/RelativeLayout;
 
@@ -219,12 +197,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/RecommendSettingActivity;->layout_type:Landroid/widget/RelativeLayout;
 
-    const-string v0, "DhoPHBZPRhwRERwfBC0dAAQZBhRN"
+    const-string v0, "field 'layout_rating'"
 
     .line 14
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/LinearLayout;
 
@@ -238,12 +214,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/RecommendSettingActivity;->layout_rating:Landroid/widget/LinearLayout;
 
-    const-string v0, "DhoPHBZPRh4fLBIeETMBBTUCGhwYNBMbACYZDQRN"
+    const-string v0, "field 'noDataAndErrorDataView'"
 
     .line 15
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/emptyview/NoDataAndErrorDataView;
 
@@ -322,11 +296,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "KhoEFBsBBgNQCR8YFRMLGFATBBYLAhcLTw=="
+    const-string v1, "Bindings already cleared."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

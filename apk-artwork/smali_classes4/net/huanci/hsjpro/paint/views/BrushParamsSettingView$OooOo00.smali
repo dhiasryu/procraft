@@ -187,18 +187,16 @@
 
     iput-object v5, v10, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView$OooOo00;->OooOOo:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    const-string v16, "gdH2mPvdhPrYjvPr"
+    const-string v16, "颜色动态"
 
     .line 11
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v16
 
-    const-string v17, "gPrYl+nX"
+    const-string v17, "色相"
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v17
 
     invoke-static {}, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView;->access$1300()Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
@@ -259,15 +257,13 @@
     invoke-virtual/range {v0 .. v9}, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;->setupInfo(Ljava/lang/String;Ljava/lang/String;FFFILnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;FLnet/huanci/hsjpro/paint/views/BrushSeekbarView$OooO0O0;)V
 
     .line 12
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v16
 
-    const-string v20, "gdbbleDjhMrW"
+    const-string v20, "饱和度"
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v20
 
     invoke-static {}, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView;->access$1300()Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
@@ -304,15 +300,13 @@
     invoke-virtual/range {v0 .. v9}, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;->setupInfo(Ljava/lang/String;Ljava/lang/String;FFFILnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;FLnet/huanci/hsjpro/paint/views/BrushSeekbarView$OooO0O0;)V
 
     .line 13
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v16
 
-    const-string v22, "juvklcjJ"
+    const-string v22, "明度"
 
-    invoke-static/range {v22 .. v22}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v22
 
     const/4 v3, 0x0
 
@@ -353,15 +347,13 @@
     invoke-virtual/range {v0 .. v9}, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;->setupInfo(Ljava/lang/String;Ljava/lang/String;FFFILnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;FLnet/huanci/hsjpro/paint/views/BrushSeekbarView$OooO0O0;)V
 
     .line 14
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v16
 
-    const-string v16, "gM3vlfjGiNLsgPrY"
+    const-string v16, "辅助颜色"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v16
 
     const/4 v3, 0x0
 
@@ -516,16 +508,13 @@
 
     iput-object v0, v10, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView$OooOo00;->OooOoO:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    const-string v19, "gdH2mPvdhP77jfnx"
+    const-string v19, "颜色压力"
 
     .line 28
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
+    move-object/16 v23, v19
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v17
 
     const/high16 v24, -0x40800000    # -1.0f
 
@@ -600,13 +589,11 @@
     invoke-virtual/range {v0 .. v9}, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;->setupInfo(Ljava/lang/String;Ljava/lang/String;FFFILnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;FLnet/huanci/hsjpro/paint/views/BrushSeekbarView$OooO0O0;)V
 
     .line 29
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v19
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v20
 
     const/high16 v3, -0x40800000    # -1.0f
 
@@ -647,13 +634,11 @@
     invoke-virtual/range {v0 .. v9}, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;->setupInfo(Ljava/lang/String;Ljava/lang/String;FFFILnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;FLnet/huanci/hsjpro/paint/views/BrushSeekbarView$OooO0O0;)V
 
     .line 30
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v19
 
-    invoke-static/range {v22 .. v22}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v22
 
     const/high16 v3, -0x40800000    # -1.0f
 
@@ -694,13 +679,11 @@
     invoke-virtual/range {v0 .. v9}, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;->setupInfo(Ljava/lang/String;Ljava/lang/String;FFFILnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;FLnet/huanci/hsjpro/paint/views/BrushSeekbarView$OooO0O0;)V
 
     .line 31
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v19
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v16
 
     const/4 v3, 0x0
 
@@ -741,15 +724,13 @@
     invoke-virtual/range {v0 .. v9}, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;->setupInfo(Ljava/lang/String;Ljava/lang/String;FFFILnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;FLnet/huanci/hsjpro/paint/views/BrushSeekbarView$OooO0O0;)V
 
     .line 32
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v19
 
-    const-string v0, "ju/qlcLghP77jfnx"
+    const-string v0, "最小压力"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v0
 
     const/4 v3, 0x0
 

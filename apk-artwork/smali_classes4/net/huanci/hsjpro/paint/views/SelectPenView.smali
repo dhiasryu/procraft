@@ -192,11 +192,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "AxYTMgAaEhggCQELHQE8BAQEAR0NJwAOEQAVGiUDFQU="
+    const-string v0, "keyBrushParamsSettingWrapperView"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/paint/views/SelectPenView;->keyBrushParamsSettingWrapperView:Ljava/lang/String;
 
@@ -1654,12 +1652,10 @@
 
     if-nez v0, :cond_0
 
-    const-string p1, "jMvnmPHShPjQgerOlfTqhs3ej9/+lfrYhsv0"
+    const-string p1, "不能删除内置笔刷组"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -2008,17 +2004,15 @@
 
     if-eqz v6, :cond_0
 
-    const-string v6, "Rh8IAgc="
+    const-string v6, ".lbru"
 
     goto :goto_0
 
     :cond_0
-    const-string v6, "RhEYBQ=="
+    const-string v6, ".bru"
 
     :goto_0
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/4 v7, 0x0
 
@@ -2734,11 +2728,9 @@
 
     move-result-object v0
 
-    const-string v1, "RhIIAg=="
+    const-string v1, ".abr"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
@@ -2749,11 +2741,9 @@
 
     move-result-object v0
 
-    const-string v1, "Rh8IAgc="
+    const-string v1, ".lbru"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
@@ -4604,11 +4594,9 @@
 
     move-result-object p1
 
-    const-string p3, "j9LEldz1htfLgerOlt/Lhtzkjfvdl+jrhP72jfzYmNzfhM3ljeP9"
+    const-string p3, "确定移除此笔刷的历史记录吗"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     .line 4
     invoke-virtual {p1, p3}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOoo(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
@@ -5984,11 +5972,9 @@
 
     const/4 v2, 0x0
 
-    const-string v3, "jsbrmfXg"
+    const-string v3, "流量"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x0
 
@@ -6768,11 +6754,9 @@
 
     move-result-object p1
 
-    const-string v0, "GBIDHgYwBhUEBRwYFRAdFAMYNxAGGREE"
+    const-string v0, "paint_getmorebrush_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-wide/16 v1, 0x0
 
@@ -6805,21 +6789,17 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "Vx0LBhAOE01AThcPEgcIXA=="
+    const-string v2, "?navbar=0&debug="
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string p1, "S1wJHBMcEhkWARALBBsAD08ECRQjFE9d"
+    const-string p1, "#/classification?tagId=2"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -7611,12 +7591,10 @@
 
     move-result-object v0
 
-    const-string v1, "RgMEFw=="
+    const-string v1, ".png"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-string v2, ""
 
@@ -7624,12 +7602,10 @@
 
     move-result-object v1
 
-    const-string v2, "Rw=="
+    const-string v2, "/"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->lastIndexOf(Ljava/lang/String;)I
 
@@ -7641,23 +7617,19 @@
 
     move-result-object v2
 
-    const-string v3, "NxI="
+    const-string v3, "_a"
 
     .line 4
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v3
 
-    const-string v4, "Nw=="
+    const-string v4, "_"
 
     .line 5
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v2, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -7690,12 +7662,10 @@
 
     move-result-object v1
 
-    const-string v4, "HBYSBAcdBAM="
+    const-string v4, "textures"
 
     .line 7
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v1, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -7959,11 +7929,9 @@
 
     move-result-object v3
 
-    const-string v4, "DAE+RUI3CwgjCwY7LyIFLkFEGyI+MQ=="
+    const-string v4, "drT50XjxScuQ_PjO14sQTA"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 

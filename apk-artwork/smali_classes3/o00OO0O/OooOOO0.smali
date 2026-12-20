@@ -120,15 +120,12 @@
         }
     .end annotation
 
-    const-string v0, "OzYmNTE7QVpQLiElPVIMDR8FDCwOAhMJFS8WAR8PLwYOEhtQPzsvIjdPFAMVGjoOUE9PXlAxJjdKFAAOBwQ5DFNXUE1PID40SBoZJQIDDhEUSE5KQQ=="
+    const-string v0, "SELECT * FROM cloud_draft_file_task WHERE userId = ? AND draftId = ? AND isUpload = 1"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x2
 
@@ -286,15 +283,12 @@
         }
     .end annotation
 
-    const-string v0, "OzYmNTE7QVpQLiElPVIMDR8FDCwOAhMJFS8WAR8PLwYOEhtQPzsvIjdPFAMVGjoOUE9PXlAxJjdKFAAOBwQ5DFNXUE1PID40SBoZJQIDDhEUSE5KQA=="
+    const-string v0, "SELECT * FROM cloud_draft_file_task WHERE userId = ? AND draftId = ? AND isUpload = 0"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x2
 

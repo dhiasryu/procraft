@@ -83,12 +83,10 @@
     .line 1
     invoke-direct {p0, p1}, Landroid/widget/RelativeLayout;-><init>(Landroid/content/Context;)V
 
-    const-string p1, "BBwJER4="
+    const-string p1, "local"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/paint/views/FontSettingView;->LocalFont:Ljava/lang/String;
 
@@ -101,12 +99,10 @@
     .line 3
     invoke-direct {p0, p1, p2}, Landroid/widget/RelativeLayout;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
 
-    const-string p1, "BBwJER4="
+    const-string p1, "local"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/paint/views/FontSettingView;->LocalFont:Ljava/lang/String;
 
@@ -119,12 +115,10 @@
     .line 5
     invoke-direct {p0, p1, p2, p3}, Landroid/widget/RelativeLayout;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
 
-    const-string p1, "BBwJER4="
+    const-string p1, "local"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/paint/views/FontSettingView;->LocalFont:Ljava/lang/String;
 
@@ -140,12 +134,10 @@
     .line 7
     invoke-direct {p0, p1, p2, p3, p4}, Landroid/widget/RelativeLayout;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V
 
-    const-string p1, "BBwJER4="
+    const-string p1, "local"
 
     .line 8
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/paint/views/FontSettingView;->LocalFont:Ljava/lang/String;
 
@@ -357,11 +349,9 @@
 
     move-result-object v1
 
-    const-string v2, "RUI="
+    const-string v2, "-1"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Lo00OOO0O/OooO;->OooOOO0(Ljava/lang/String;)Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;
 
@@ -1033,12 +1023,10 @@
 
     invoke-virtual {p2, p3}, Ljava/util/HashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string p2, "jd79lM/8h8rgjuXtlMnZhcjSjdfbn87u"
+    const-string p2, "字体源文件丢失！"
 
     .line 11
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p2}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -1217,7 +1205,7 @@
 
     move-result v1
 
-    const-string v2, "SzAsMzQrUA=="
+    const-string v2, "#CFCFD1"
 
     const/4 v3, 0x1
 
@@ -1246,9 +1234,7 @@
     move-result v0
 
     :goto_0
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v2}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -1282,9 +1268,7 @@
     move-result v0
 
     :goto_1
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v2}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -1512,12 +1496,10 @@
 .method public init()V
     .locals 3
 
-    const-string v0, "GBIDHgY7GQQ4BwEDCh0BFREc"
+    const-string v0, "paintTxtHorizontal"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x1
 
@@ -1747,7 +1729,7 @@
 
     move-result v0
 
-    const-string v1, "GBIDHgY7GQQ4BwEDCh0BFREc"
+    const-string v1, "paintTxtHorizontal"
 
     const/4 v2, 0x1
 
@@ -1905,11 +1887,9 @@
 
     move-result-object v5
 
-    const-string v6, "RUI="
+    const-string v6, "-1"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2002,11 +1982,9 @@
     .line 29
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/FontSettingView;->words_font_rv:Landroidx/recyclerview/widget/RecyclerView;
 
-    const-string v1, "HxwYFAEwEwYvGxAYHx4DPgAfGyo="
+    const-string v1, "words_rv_scroll_posY"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1, v3}, Lo00Oo00/o00OO0OO;->OooOo0(Ljava/lang/String;I)I
 
@@ -2108,9 +2086,8 @@
     if-eqz p1, :cond_9
 
     .line 42
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v1
 
     invoke-static {p1, v3}, Lo00Oo00/o00OO0OO;->o000(Ljava/lang/String;Z)V
 
@@ -2200,9 +2177,8 @@
     if-eqz p1, :cond_9
 
     .line 54
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v1
 
     invoke-static {p1, v2}, Lo00Oo00/o00OO0OO;->o000(Ljava/lang/String;Z)V
 
@@ -2674,12 +2650,10 @@
     :cond_1
     if-ne v0, v1, :cond_5
 
-    const-string p1, "jt7Jle7Hhcj7gM7Xld/4hc3jh8/mmN3Yhtj9jfPz"
+    const-string p1, "正在下载字体，请稍候"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_INFO:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -2696,12 +2670,10 @@
 
     if-eqz v0, :cond_3
 
-    const-string p1, "jd79lM/8h+b3jMjclMrihN3oje/C"
+    const-string p1, "字体文件不存在"
 
     .line 8
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -2752,11 +2724,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "jc75lfvihcjKjvrhlu7Vhs3hj8j2n87jhcj7gM7Xme7vidbxjsXimPL4h8XxgfTl"
+    const-string v2, "当前为手机网络，下载需要消耗流量"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2767,11 +2737,9 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "h8/mlurAhODWjc/qldXkhcj7gM7Xn87w"
+    const-string v2, "，是否开始下载？"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3210,12 +3178,10 @@
 
     move-result-object v4
 
-    const-string v0, "RUI="
+    const-string v0, "-1"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v4, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3369,12 +3335,10 @@
     goto :goto_1
 
     :cond_6
-    const-string p1, "jd79lM/8h+b3jMjclMrihN3oje/C"
+    const-string p1, "字体文件不存在"
 
     .line 25
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

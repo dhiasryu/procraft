@@ -6637,22 +6637,18 @@
     return-void
 
     :cond_0
-    const-string v0, "LxoMIxEdDhwcJBoEFRMdLREJBwYe"
+    const-string v0, "GifScrollLinearLayout"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "GxAYHx4DNxUCHBoJER5PBRkDHBIEExc2QU1Q"
+    const-string v2, "scrollVertical distanceY = "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -8977,11 +8973,9 @@
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v0, "TQ=="
+    const-string v0, "%"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -12392,18 +12386,14 @@
 .method public onLayout(ZIIII)V
     .locals 8
 
-    const-string p5, "DxoMIxEdDhwcOwoEEw=="
+    const-string p5, "gifScrollSync"
 
     .line 1
-    invoke-static {p5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p5
 
-    const-string v0, "Bx0mEQsAFARQ"
+    const-string v0, "onLayout "
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p5, v0}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -12668,18 +12658,14 @@
 
     invoke-virtual {p0, p1, v0}, Landroid/view/ViewGroup;->setMeasuredDimension(II)V
 
-    const-string p1, "DxoMIxEdDhwcOwoEEw=="
+    const-string p1, "gifScrollSync"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
-    const-string v0, "Bx0nFRMcFAIVSA=="
+    const-string v0, "onMeasure "
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 

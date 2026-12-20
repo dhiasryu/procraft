@@ -136,11 +136,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "h8/m"
+    const-string v1, "，"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -318,12 +316,10 @@
 
     if-eqz v0, :cond_0
 
-    const-string v1, "HBYHAB4OFRU5DA=="
+    const-string v1, "templateId"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, -0x1
 
@@ -1187,9 +1183,9 @@
     if-eqz v6, :cond_d
 
     :cond_4
-    const-string v7, "Rw=="
+    const-string v7, "/"
 
-    const-string v8, "h8/w"
+    const-string v8, "："
 
     if-eqz v5, :cond_7
 
@@ -1227,9 +1223,8 @@
     if-eq v10, v11, :cond_5
 
     .line 21
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
+    move-object/16 v11, v7
 
     invoke-virtual {v9, v11}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
 
@@ -1246,9 +1241,8 @@
 
     invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
+    move-object/16 v11, v8
 
     invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1301,9 +1295,8 @@
     if-eq v9, v10, :cond_8
 
     .line 27
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v7
 
     invoke-virtual {v4, v10}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
 
@@ -1320,9 +1313,7 @@
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1674,12 +1665,11 @@
 
     invoke-direct {p1}, Ljava/util/HashMap;-><init>()V
 
-    const-string v0, "HBYHAB4OFRUvAQcPHS0LDS8TBBoJGw=="
+    const-string v0, "template_item_dl_click"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     iget-object v2, p0, Lnet/huanci/hsjpro/dialog/TemplateDetailDialog;->Oooo000:Lnet/huanci/hsjpro/model/result/TemplateDetailResult$TemplateDetailModel;
 
@@ -1691,17 +1681,15 @@
 
     if-ne v2, v3, :cond_0
 
-    const-string v2, "jfbnmMbW"
+    const-string v2, "免费"
 
     goto :goto_0
 
     :cond_0
-    const-string v2, "jM/wleP3hPX9gMfT"
+    const-string v2, "会员免费"
 
     :goto_0
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p1, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1710,9 +1698,7 @@
 
     move-result-object v1
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-wide/16 v2, 0x0
 

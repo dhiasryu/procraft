@@ -66,11 +66,9 @@
 
     invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v1, "RA=="
+    const-string v1, ","
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -178,12 +176,10 @@
 .method public getKey()Ljava/lang/String;
     .locals 1
 
-    const-string v0, "GxIcFS0dBAMEBwEPLxAdFAMY"
+    const-string v0, "save_restore_brush"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     return-object v0
 .end method

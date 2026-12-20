@@ -38,18 +38,14 @@
 .method public onAdClicked()V
     .locals 2
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "SBEPGQgGElAfBjIOMx4GAhs="
+    const-string v1, " beizis onAdClick"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -59,18 +55,14 @@
 .method public onAdClosed()V
     .locals 2
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "ChYDChscQR8eKRcpHB0cBBQ="
+    const-string v1, "beizis onAdClosed"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -98,22 +90,18 @@
 .method public onAdFailedToLoad(I)V
     .locals 3
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "ChYDChscQR8eKRcsERsDBBQkBz8FERZPBAICBwEpHxYKWw=="
+    const-string v2, "beizis onAdFailedToLoad errorCode:"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -181,18 +169,15 @@
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    const-string v1, "Dh8LAxowABQvGxsFBy0bExETAw=="
+    const-string v1, "flash_ad_show_track"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
-    const-string v3, "ChYDChsc"
+    const-string v3, "beizis"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v0, v2, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -201,24 +186,19 @@
 
     iget-object v2, v2, Lo00Oo0O0/oo000o;->OooO:Landroid/content/Context;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v2, v1, v0}, Lcom/tendcloud/tenddata/TalkingDataSDK;->onEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
-    const-string v2, "ChYDChscQZXJ15b7+pflwZjN1ZbE/JTn8VAfBjIOPB0OBRUU"
+    const-string v2, "beizis 广告加载完成 onAdLoaded"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -262,19 +242,15 @@
     iput-object v3, v1, Lo00Oo0O0/oo000o;->OooOOoo:Ljava/lang/String;
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "ChYDChscQR8eKRcmHxMLBBRQDRAaHU9P"
+    const-string v3, "beizis onAdLoaded ecpm= "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -284,11 +260,9 @@
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
 
-    const-string v3, "SFMPCAYdADQRHBJXUA=="
+    const-string v3, "  extraData= "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -329,18 +303,14 @@
 .method public onAdShown()V
     .locals 4
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "ChYDChscQR8eKRc5GB0YDw=="
+    const-string v1, "beizis onAdShown"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -376,18 +346,15 @@
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    const-string v1, "Dh8LAxowABQvGhYLHC0cCR8HNwcYEREE"
+    const-string v1, "flash_ad_real_show_track"
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
-    const-string v3, "ChYDChsc"
+    const-string v3, "beizis"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v0, v2, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -396,9 +363,7 @@
 
     iget-object v2, v2, Lo00Oo0O0/oo000o;->OooO:Landroid/content/Context;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v2, v1, v0}, Lcom/tendcloud/tenddata/TalkingDataSDK;->onEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V
 
@@ -425,22 +390,18 @@
 .method public onAdTick(J)V
     .locals 3
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "ChYDChscQR8eKRc+GREEQR0ZBB8DAycBCAQ2AR0DAxoKBVBNVVM="
+    const-string v2, "beizis onAdTick millisUnitFinished == "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

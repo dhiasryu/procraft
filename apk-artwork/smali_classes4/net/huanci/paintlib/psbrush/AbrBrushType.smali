@@ -32,11 +32,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/psbrush/AbrBrushType;
 
-    const-string v1, "KxwHAAcbBBQ="
+    const-string v1, "Computed"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -49,11 +47,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/psbrush/AbrBrushType;
 
-    const-string v4, "OxIHAB4KBQ=="
+    const-string v4, "Sampled"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     const/4 v5, 0x2
 

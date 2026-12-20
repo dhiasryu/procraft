@@ -97,12 +97,10 @@
 
     if-eqz p2, :cond_1
 
-    const-string p2, "NxI="
+    const-string p2, "_a"
 
     .line 7
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     goto :goto_1
 
@@ -110,7 +108,7 @@
     const-string p2, ""
 
     :goto_1
-    const-string v1, "RgMEFw=="
+    const-string v1, ".png"
 
     if-eqz p1, :cond_2
 
@@ -126,11 +124,9 @@
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "Nw=="
+    const-string v2, "_"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -143,9 +139,8 @@
 
     invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v1
 
     invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

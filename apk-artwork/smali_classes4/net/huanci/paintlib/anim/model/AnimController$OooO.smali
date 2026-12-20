@@ -28,19 +28,15 @@
 .method public constructor <init>(ZLjava/lang/String;ILjava/lang/String;)V
     .locals 1
 
-    const-string v0, "ChYMHwAKJwIRBRYpHxwbBB4EJBoZBDsL"
+    const-string v0, "beforeFrameContentListId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "BhYSBDQdAB0VKxwEBBcBFTwZGwcjFA=="
+    const-string v0, "nextFrameContentListId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p4, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 

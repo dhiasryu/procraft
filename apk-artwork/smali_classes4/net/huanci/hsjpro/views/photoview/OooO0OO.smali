@@ -91,11 +91,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "OBsFBB05CBUHKQceEREHBAI="
+    const-string v0, "PhotoViewAttacher"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/views/photoview/OooO0OO;->OooOooo:Ljava/lang/String;
 
@@ -314,11 +312,9 @@
     :cond_0
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "JRoOKh0ADFAYCQBKBB1PAxVQBBYZA1IbCREeSD4LCCgADh0="
+    const-string p1, "MidZoom has to be less than MaxZoom"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -328,11 +324,9 @@
     :cond_1
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "JRoEKh0ADFAYCQBKBB1PAxVQBBYZA1IbCREeSD4DFCgADh0="
+    const-string p1, "MinZoom has to be less than MidZoom"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -401,11 +395,9 @@
 
     invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p0, "SBoZUBwAFVADHQMaHwAbBBRQAR1KIBoAFR8mARYd"
+    const-string p0, " is not supported in PhotoView"
 
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -704,11 +696,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "PBsPUDsCABcVPhoPB1UcQSMTCR8PJAsfBFAYCQBKEhcKD1ATABIEFxcLQQMZBhAPUBMbFRETABoEF1IOQSAYBwcFJhsKFjEEHBIJGBcd"
+    const-string v1, "The ImageView's ScaleType has been changed since attaching a PhotoViewAttacher"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
@@ -1121,11 +1111,9 @@
     .line 4
     sget-object v1, Lnet/huanci/hsjpro/views/photoview/OooO0OO;->OooOooo:Ljava/lang/String;
 
-    const-string v2, "IR4LFxc5CBUHSB0FUB4ADxcVGlMPCBscFQNeSCoFBVIcCR8FBBdKHh0bQQUDDVMeGBscQSAYBwcFJhsKFjEEHBIJGBcdQREeEVMHHwAKTw=="
+    const-string v2, "ImageView no longer exists. You should not use this PhotoViewAttacher any more."
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -1490,11 +1478,9 @@
     :cond_2
     new-instance p1, Ljava/lang/IllegalArgumentException;
 
-    const-string v0, "JRIeAhsXQRMRBh0FBFINBFAeHR8G"
+    const-string v0, "Matrix cannot be null"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p1, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -2201,11 +2187,9 @@
     :cond_2
     sget-object p1, Lnet/huanci/hsjpro/views/photoview/OooO0OO;->OooOooo:Ljava/lang/String;
 
-    const-string v0, "Bx0+HwcMCVAXDQc6EQAKDwRYQVMYFQYaEx4VDFMEBR4D"
+    const-string v0, "onTouch getParent() returned null"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 

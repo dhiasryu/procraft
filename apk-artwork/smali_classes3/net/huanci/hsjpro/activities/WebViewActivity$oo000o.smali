@@ -61,12 +61,10 @@
         }
     .end annotation
 
-    const-string p1, "gMfHlMvfhNTBgMfPn87jid/HjtDqlu3Khs3hj8j2"
+    const-string p1, "购买失败，请检查网络"
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -112,12 +110,10 @@
 
     if-ne p2, v0, :cond_0
 
-    const-string p1, "gMfHlMvfh/jgjfn1"
+    const-string p1, "购买成功"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_SUCCESS:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -128,11 +124,9 @@
 
     iget-object p1, p1, Lnet/huanci/hsjpro/activities/WebViewActivity;->OooOoo0:Landroid/webkit/WebView;
 
-    const-string p2, "AhIcEQEMExkAHEkaEQs/Ex8UHRAeIwcMAhUDG1tD"
+    const-string p2, "javascript:payProductSuccess()"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p1, p2}, Lo00Oo00/o000O0Oo;->OooO0Oo(Landroid/webkit/WebView;Ljava/lang/String;)V
 
@@ -152,11 +146,9 @@
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "gMfHlMvfhNTBgMfP"
+    const-string v0, "购买失败"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -179,11 +171,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "RA=="
+    const-string v1, ","
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

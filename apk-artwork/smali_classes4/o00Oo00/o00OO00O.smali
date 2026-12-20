@@ -385,11 +385,9 @@
 
     move-result-object v0
 
-    const-string v1, "jf3Rl8n+hN7q"
+    const-string v1, "去绑定"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v2, Lo00Oo00/o00OO00O$OooO;
 
@@ -703,12 +701,10 @@
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    const-string v1, "DhIJFSEbAAQFGw=="
+    const-string v1, "faceStatus"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 

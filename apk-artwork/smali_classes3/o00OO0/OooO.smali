@@ -320,20 +320,17 @@
 
     new-array v4, v12, [Ljava/lang/String;
 
-    const-string v5, "IiMt"
+    const-string v5, "JPG"
 
     .line 14
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v5
 
     aput-object v6, v4, v10
 
-    const-string v6, "OD0t"
+    const-string v6, "PNG"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v4, v11
 
@@ -362,9 +359,8 @@
     invoke-virtual {v3, v6}, Landroid/widget/Spinner;->setOnItemSelectedListener(Landroid/widget/AdapterView$OnItemSelectedListener;)V
 
     .line 19
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v5
 
     iget-object v5, v0, Lo00OO0/OooO;->OooO0O0:Lo00OO0o0/o00Ooo;
 

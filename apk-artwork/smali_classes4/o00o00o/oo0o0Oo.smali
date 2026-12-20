@@ -18,19 +18,15 @@
 .method public OooO0O0(Lnet/huanci/paintlib/views/PaintView;Lcom/google/protobuf/Any;IZZLnet/huanci/paintlib/model/ActionFragment;)Lo00o00o/o0000O0O;
     .locals 6
 
-    const-string p4, "GBIDHgYsDh4EDQse"
+    const-string p4, "paintContext"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p1, p4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string p4, "CRAeGR0B"
+    const-string p4, "action"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p2, p4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -56,11 +52,9 @@
 
     move-result-object p2
 
-    const-string p5, "CRAeGR0BTwUeGBIJG04rBBwVHBYsAhMCg/DWARwESkgMDREDG10AEQQOa1BQSFNKUFJPSA=="
+    const-string p5, "action.unpack<DeleteFram…ion::class.java\n        )"
 
-    invoke-static {p5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p5
 
     invoke-static {p2, p5}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -79,11 +73,9 @@
 
     move-result-object v0
 
-    const-string v1, "DBYGFQYKJwIRBRYpHxwbBB4EJBoZBFwLAAQRRhoO"
+    const-string v1, "deleteFrameContentList.data.id"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -199,19 +191,15 @@
 
     move-object/from16 v2, p6
 
-    const-string v3, "GBIDHgYsDh4EDQse"
+    const-string v3, "paintContext"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v0, v3}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v3, "CRAeGR0B"
+    const-string v3, "action"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v1, v3}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -237,11 +225,9 @@
 
     move-result-object v1
 
-    const-string v4, "CRAeGR0BTwUeGBIJG04rBBwVHBYsAhMCg/DWARwESkgMDREDG10AEQQOa1BQSFNKUFJPSA=="
+    const-string v4, "action.unpack<DeleteFram…ion::class.java\n        )"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-static {v1, v4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -254,11 +240,9 @@
 
     move-result-object v5
 
-    const-string v6, "DBYGFQYKJwIRBRYpHxwbBB4EJBoZBDMMFRkfBl0OEQYO"
+    const-string v6, "deleteFrameContentListAction.data"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-static {v5, v6}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 

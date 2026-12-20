@@ -187,12 +187,10 @@
 .method public final OooO0o0()Z
     .locals 1
 
-    const-string v0, "BwMaHw=="
+    const-string v0, "oppo"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lo00o00/o0OoOo0;->OooO0oo(Ljava/lang/String;)Z
 
@@ -200,11 +198,9 @@
 
     if-nez v0, :cond_1
 
-    const-string v0, "Bx0PAB4aEg=="
+    const-string v0, "oneplus"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lo00o00/o0OoOo0;->OooO0oo(Ljava/lang/String;)Z
 

@@ -212,11 +212,10 @@
 
     new-instance v18, Lcn/painterclub/colormanager/LocalColorSpace$OooO0o;
 
-    const-string v6, "GyEtMlImJDNGWUpcRl9dT0E="
+    const-string v6, "sRGB IEC61966-2.1"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v6
 
     .line 18
     invoke-virtual/range {v16 .. v16}, Ljava/lang/Enum;->ordinal()I
@@ -265,11 +264,10 @@
 
     new-instance v8, Lcn/painterclub/colormanager/LocalColorSpace$OooO0o;
 
-    const-string v9, "GyEtMlImJDNGWUpcRl9dT0FQQD8DHhcOE1k="
+    const-string v9, "sRGB IEC61966-2.1 (Linear)"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v17
+    move-object/16 v17, v9
 
     .line 21
     invoke-virtual {v6}, Ljava/lang/Enum;->ordinal()I
@@ -312,11 +310,10 @@
 
     new-instance v8, Lcn/painterclub/colormanager/LocalColorSpace$OooO0o;
 
-    const-string v9, "GxA4NzBCDxxQITYpUEReWEZGRUFHQkhdUUBD"
+    const-string v9, "scRGB-nl IEC 61966-2-2:2003"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v17
+    move-object/16 v17, v9
 
     sget-object v21, LOooOO0O/OooO0OO;->OooO00o:LOooOO0O/OooO0OO;
 
@@ -361,11 +358,10 @@
 
     new-instance v8, Lcn/painterclub/colormanager/LocalColorSpace$OooO0o;
 
-    const-string v9, "GxA4NzBPKDUzSEVbSURZTEJdWklYQEJc"
+    const-string v9, "scRGB IEC 61966-2-2:2003"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v17
+    move-object/16 v17, v9
 
     .line 27
     invoke-virtual {v6}, Ljava/lang/Enum;->ordinal()I
@@ -405,11 +401,10 @@
 
     new-instance v17, Lcn/painterclub/colormanager/LocalColorSpace$OooO0o;
 
-    const-string v6, "OhYJXlImNSVdOlMoJFxYUUldXQ=="
+    const-string v6, "Rec. ITU-R BT.709-5"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v6
 
     new-array v8, v4, [F
 
@@ -464,11 +459,10 @@
 
     new-instance v17, Lcn/painterclub/colormanager/LocalColorSpace$OooO0o;
 
-    const-string v6, "OhYJXlImNSVdOlMoJFxdUUJARUI="
+    const-string v6, "Rec. ITU-R BT.2020-1"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v6
 
     new-array v8, v4, [F
 
@@ -515,11 +509,10 @@
 
     new-instance v7, Lcn/painterclub/colormanager/LocalColorSpace$OooO0o;
 
-    const-string v8, "Oz46JDdPMyBQXEBbXUBCU0BAX1MuMztPSSBDQQ=="
+    const-string v8, "SMPTE RP 431-2-2007 DCI (P3)"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v17
+    move-object/16 v17, v8
 
     new-array v8, v4, [F
 
@@ -570,11 +563,10 @@
 
     new-instance v17, Lcn/painterclub/colormanager/LocalColorSpace$OooO0o;
 
-    const-string v6, "LBoZAB4OGFAgWw=="
+    const-string v6, "Display P3"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v6
 
     new-array v8, v4, [F
 
@@ -613,11 +605,9 @@
 
     new-instance v11, Lcn/painterclub/colormanager/LocalColorSpace$OooO0o;
 
-    const-string v6, "Jic5M1JHUElFW1o="
+    const-string v6, "NTSC (1953)"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     new-instance v7, Lcn/painterclub/colormanager/LocalColorSpace$OooO0o$OooO00o;
 
@@ -673,11 +663,10 @@
 
     new-instance v4, Lcn/painterclub/colormanager/LocalColorSpace$OooO0o;
 
-    const-string v5, "Oz46JDdCIlAiLzE="
+    const-string v5, "SMPTE-C RGB"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v5
 
     new-array v8, v13, [F
 
@@ -719,11 +708,10 @@
 
     new-instance v4, Lcn/painterclub/colormanager/LocalColorSpace$OooO0o;
 
-    const-string v6, "KRcFEhdPMzcySFtbSUtXSA=="
+    const-string v6, "Adobe RGB (1998)"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v17
+    move-object/16 v17, v6
 
     new-array v6, v5, [F
 
@@ -770,11 +758,10 @@
 
     new-instance v3, Lcn/painterclub/colormanager/LocalColorSpace$OooO0o;
 
-    const-string v4, "OjwnPVI9JjJQISAlUEBdUUJIRUFQQkJeUg=="
+    const-string v4, "ROMM RGB ISO 22028-2:2013"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v4
 
     new-array v8, v5, [F
 
@@ -820,11 +807,10 @@
 
     new-instance v2, Lcn/painterclub/colormanager/LocalColorSpace$OooO0o;
 
-    const-string v3, "Oz46JDdPMiRQWkNcRV9eW0JAWUFKMTEqMg=="
+    const-string v3, "SMPTE ST 2065-1:2012 ACES"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v3
 
     new-array v8, v5, [F
 
@@ -864,11 +850,10 @@
 
     new-instance v2, Lcn/painterclub/colormanager/LocalColorSpace$OooO0o;
 
-    const-string v4, "KRALFBcCGFAjRUFaQUZCUUBESDIpNSEMBg=="
+    const-string v4, "Academy S-2014-004 ACEScg"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v4
 
     new-array v8, v5, [F
 
@@ -898,11 +883,9 @@
 
     new-instance v2, Lcn/painterclub/colormanager/LocalColorSpace$OooO;
 
-    const-string v3, "LxYEFQAGAlAoMSk="
+    const-string v3, "Generic XYZ"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 56
     invoke-virtual {v0}, Ljava/lang/Enum;->ordinal()I
@@ -924,11 +907,9 @@
 
     new-instance v2, Lcn/painterclub/colormanager/LocalColorSpace$OooO0OO;
 
-    const-string v3, "LxYEFQAGAlA8QhJAElg="
+    const-string v3, "Generic L*a*b*"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 58
     invoke-virtual {v0}, Ljava/lang/Enum;->ordinal()I
@@ -1179,11 +1160,9 @@
     :cond_0
     new-instance p1, Ljava/lang/IllegalArgumentException;
 
-    const-string p2, "PBsPUBsLQR0FGwdKEhdPAxUEHxYPHlJCUFARBhdKRkE="
+    const-string p2, "The id must be between -1 and 63"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-direct {p1, p2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -1193,11 +1172,9 @@
     :cond_1
     new-instance p1, Ljava/lang/IllegalArgumentException;
 
-    const-string p2, "KVMJHx4AE1ADGBIJFVICFAMESBsLBhdPAFAdBxcPHA=="
+    const-string p2, "A color space must have a model"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-direct {p1, p2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -1207,11 +1184,9 @@
     :cond_2
     new-instance p1, Ljava/lang/IllegalArgumentException;
 
-    const-string p2, "PBsPUBwODBVQBxVKEVIMDhwfGlMZABMMBFATCR0EHwZPAxVQBgYGHFIODxRQBQYZBFIMDh4ECRoEUBMbQRwVCQAeUENPAhgRGhIJBBcd"
+    const-string p2, "The name of a color space cannot be null and must contain at least 1 character"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-direct {p1, p2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -2820,11 +2795,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "SFsDFE8="
+    const-string v1, " (id="
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2832,11 +2805,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v1, "RFMHHxYKDU0="
+    const-string v1, ", model="
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2844,11 +2815,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    const-string v1, "QQ=="
+    const-string v1, ")"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

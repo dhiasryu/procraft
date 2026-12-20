@@ -49,17 +49,15 @@
     .line 1
     new-instance v8, Lnet/huanci/hsjpro/utils/MultiFolderDiskLruCacheWrapper$CacheFolder;
 
-    const-string v0, "IT4="
+    const-string v0, "IM"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
-    const-string v0, "AR4aGRE="
+    const-string v0, "impic"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v0
 
     const/4 v2, 0x0
 
@@ -78,17 +76,15 @@
     .line 2
     new-instance v0, Lnet/huanci/hsjpro/utils/MultiFolderDiskLruCacheWrapper$CacheFolder;
 
-    const-string v1, "KzwnPT0h"
+    const-string v1, "COMMON"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v1
 
-    const-string v1, "AR4LFxcwDBEeCRQPAi0LCAMbNxALExoK"
+    const-string v1, "image_manager_disk_cache"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v1
 
     const/4 v11, 0x1
 

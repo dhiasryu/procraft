@@ -192,7 +192,7 @@
     move v5, v4
 
     :goto_0
-    const-string v6, "Nx4="
+    const-string v6, "_m"
 
     if-ge v5, v3, :cond_1
 
@@ -203,9 +203,7 @@
 
     move-result-object v8
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v8, v6}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
@@ -301,9 +299,8 @@
 
     invoke-virtual {v2, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v6
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -320,12 +317,10 @@
     goto :goto_2
 
     :cond_2
-    const-string v0, "GAEFExccElAcBwAeXFINBBcZBlMZEQQK"
+    const-string v0, "process lost, begin save"
 
     .line 15
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lnet/huanci/paintlib/manager/oo0o0Oo;->Oooo00O(Ljava/lang/String;)V
 

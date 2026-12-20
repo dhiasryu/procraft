@@ -247,12 +247,10 @@
 .method public createQuery()Ljava/lang/String;
     .locals 1
 
-    const-string v0, "IT05NSA7QT8iSCEvID4uIjVQIT0+P1IPAhwfHRc1FAAOBwQvDhoGFS0bAAMbCFNCEBsLAVwQHQAPAjsLAVwQDAELFgYmBRBcCAUPAgEGDh4QRBMHFEcPTRAWAR8PPBcBBgQYCF8KHB0MABwgCQcCEF4PDR8TCR8/AB4AABQkBQM6EQYHAVwQCx8FBRY/AAQYCF8KAwYOFQUDCF8KEwcdExUeHD8PHhUbCRBcCBoZJQIDDhEUCFpKJjMjNDUjSFsEBR4DCBZYV19KQFtDXlxPRExGT15QTU9cV19VXE1DXlxPQQ=="
+    const-string v0, "INSERT OR REPLACE INTO `cloud_draft_file_task` (`id`,`userId`,`draftId`,`version`,`md5`,`fileLength`,`localPath`,`localUploadTmpPath`,`cloudPath`,`status`,`currentLength`,`isUpload`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?,?)"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     return-object v0
 .end method

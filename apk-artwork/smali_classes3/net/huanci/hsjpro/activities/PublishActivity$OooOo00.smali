@@ -133,7 +133,7 @@
 
     move-result-object v5
 
-    const-string v6, "jejUl/vohP77j8/DldbeicTV"
+    const-string v6, "图片压缩失败"
 
     if-nez v5, :cond_2
 
@@ -143,9 +143,8 @@
     invoke-static {v0, v3}, Lnet/huanci/hsjpro/activities/PublishActivity;->o0OoO0o(Lnet/huanci/hsjpro/activities/PublishActivity;Z)Z
 
     .line 6
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v6
 
     sget-object v2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -466,9 +465,8 @@
     invoke-static {v0, v3}, Lnet/huanci/hsjpro/activities/PublishActivity;->o0OoO0o(Lnet/huanci/hsjpro/activities/PublishActivity;Z)Z
 
     .line 31
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v6
 
     sget-object v2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

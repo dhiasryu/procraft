@@ -15,12 +15,10 @@
     invoke-direct {p0}, Ljavax/net/ssl/SSLSocketFactory;-><init>()V
 
     :try_start_0
-    const-string v0, "PD85"
+    const-string v0, "TLS"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Ljavax/net/ssl/SSLContext;->getInstance(Ljava/lang/String;)Ljavax/net/ssl/SSLContext;
 
@@ -96,22 +94,18 @@
 
     const/4 v2, 0x0
 
-    const-string v3, "PD85BkNBUA=="
+    const-string v3, "TLSv1.1"
 
     .line 3
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     aput-object v3, v1, v2
 
     const/4 v2, 0x1
 
-    const-string v3, "PD85BkNBUw=="
+    const-string v3, "TLSv1.2"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     aput-object v3, v1, v2
 

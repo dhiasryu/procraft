@@ -55,59 +55,45 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "EBoEXRoODxQfHhYYIxYEJRUcDRQLBBc="
+    const-string v0, "xin-handoverSdkDelegate"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o000OO00;->OooO:Ljava/lang/String;
 
-    const-string v0, "BQANJAsfBA=="
+    const-string v0, "msgType"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o000OO00;->OooOO0o:Ljava/lang/String;
 
-    const-string v0, "DBIeETEADwQVBgc="
+    const-string v0, "dataContent"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o000OO00;->OooOOO0:Ljava/lang/String;
 
-    const-string v0, "BhwOFTsL"
+    const-string v0, "nodeId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o000OO00;->OooOOO:Ljava/lang/String;
 
-    const-string v0, "DR8DFxsNCBwZHAo="
+    const-string v0, "eligibility"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o000OO00;->OooOOOO:Ljava/lang/String;
 
-    const-string v0, "DQEYHwAsDhQV"
+    const-string v0, "errorCode"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o000OO00;->OooOOOo:Ljava/lang/String;
 
-    const-string v0, "Bx0GGRwKJRUGJgYH"
+    const-string v0, "onlineDevNum"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o000OO00;->OooOOo0:Ljava/lang/String;
 
@@ -371,11 +357,9 @@
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "CxwEBBsBFBkEESEPAwcDFTYVDRcIEREEW1A="
+    const-string v1, "continuityResultFeedback: "
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -415,27 +399,21 @@
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
 
     :try_start_0
-    const-string v1, "PhYYAxsADw=="
+    const-string v1, "Version"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "WV1aXkE="
+    const-string v2, "1.0.3"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    const-string v1, "OBsFHhc="
+    const-string v1, "Phone"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p0}, Lo00Oo00/o000OO00;->OooOOo0()Lorg/json/JSONArray;
 
@@ -443,12 +421,10 @@
 
     invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    const-string v1, "PBIIHBcb"
+    const-string v1, "Tablet"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p0}, Lo00Oo00/o000OO00;->OooOOOo()Lorg/json/JSONArray;
 
@@ -463,11 +439,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "CwEPEQYKJBwZDxoIGR4GFQk6GxwESg=="
+    const-string v3, "createEligibilityJson:"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -512,38 +486,30 @@
 
     invoke-direct {v1}, Lorg/json/JSONObject;-><init>()V
 
-    const-string v2, "OBwGGREW"
+    const-string v2, "Policy"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x1
 
     invoke-virtual {v1, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    const-string v2, "OBIJGxMIBA=="
+    const-string v2, "Package"
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v3, "BhYeXhoaAB4TAV0CAxgfEx8="
+    const-string v3, "net.huanci.hsjpro"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    const-string v2, "KQMaORY="
+    const-string v2, "AppId"
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const v3, 0x6393437
 
@@ -559,42 +525,32 @@
     .line 7
     invoke-virtual {v2, v3}, Lorg/json/JSONArray;->put(I)Lorg/json/JSONArray;
 
-    const-string v3, "KQMaPRMdChUE"
+    const-string v3, "AppMarket"
 
     .line 8
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v3, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    const-string v2, "JRoEJhcdEhkfBjAFFBc="
+    const-string v2, "MinVersionCode"
 
     .line 9
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v3, "WUZf"
+    const-string v3, "155"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    const-string v2, "JRoEJhcdEhkfBg=="
+    const-string v2, "MinVersion"
 
     .line 10
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v3, "Wl1YXkA="
+    const-string v3, "2.2.2"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
@@ -609,11 +565,9 @@
     :catch_0
     sget-object v1, Lo00Oo00/o000OO00;->OooO:Ljava/lang/String;
 
-    const-string v2, "CwEPEQYKMREUIgAFHkhPAhEECxtKOiEgLzUICxYaBBsAD14="
+    const-string v2, "createPadJson: catch JSONException."
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -657,38 +611,30 @@
 
     invoke-direct {v1}, Lorg/json/JSONObject;-><init>()V
 
-    const-string v2, "OBwGGREW"
+    const-string v2, "Policy"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x1
 
     invoke-virtual {v1, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    const-string v2, "OBIJGxMIBA=="
+    const-string v2, "Package"
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v3, "BhYeXhoaAB4TAV0CAxgfEx8="
+    const-string v3, "net.huanci.hsjpro"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    const-string v2, "KQMaORY="
+    const-string v2, "AppId"
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const v3, 0x6393437
 
@@ -704,42 +650,32 @@
     .line 7
     invoke-virtual {v2, v3}, Lorg/json/JSONArray;->put(I)Lorg/json/JSONArray;
 
-    const-string v3, "KQMaPRMdChUE"
+    const-string v3, "AppMarket"
 
     .line 8
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v3, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    const-string v2, "JRoEJhcdEhkfBjAFFBc="
+    const-string v2, "MinVersionCode"
 
     .line 9
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v3, "WUZf"
+    const-string v3, "155"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    const-string v2, "JRoEJhcdEhkfBg=="
+    const-string v2, "MinVersion"
 
     .line 10
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v3, "Wl1YXkA="
+    const-string v3, "2.2.2"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
@@ -754,11 +690,9 @@
     :catch_0
     sget-object v1, Lo00Oo00/o000OO00;->OooO:Ljava/lang/String;
 
-    const-string v2, "CwEPEQYKMRgfBhYgAx0BW1ATCQcJGFIlMj8+LQsJFQIbCB8eRg=="
+    const-string v2, "createPhoneJson: catch JSONException."
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -913,11 +847,9 @@
     .line 1
     sget-object v0, Lo00Oo00/o000OO00;->OooO:Ljava/lang/String;
 
-    const-string v1, "IBIEFB0ZBAJQOzchUBsBCAQ="
+    const-string v1, "Handover SDK init"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -984,11 +916,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "GhYLHCEKDxQ4CR0OHwQKEzICBxIOExMcFUo="
+    const-string v3, "realSendHandoverBroadcast:"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1060,11 +990,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "GxYEFCEbDgAiDQJQUA=="
+    const-string v3, "sendStopReq: "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1093,11 +1021,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "GxYEFDoODxQfHhYYMgAAABQTCQAeUFIADxwZBhYuFQQhFB1NSA=="
+    const-string v2, "sendHandoverBroadcast  onlineDevNum= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1105,11 +1031,9 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v2, "SBsFHh0dKREeDBwcFQAGDxdNSA=="
+    const-string v2, " honorHandovering= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1118,17 +1042,15 @@
 
     if-eqz v2, :cond_0
 
-    const-string v2, "HAEfFQ=="
+    const-string v2, "true"
 
     goto :goto_0
 
     :cond_0
-    const-string v2, "DhIGAxc="
+    const-string v2, "false"
 
     :goto_0
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

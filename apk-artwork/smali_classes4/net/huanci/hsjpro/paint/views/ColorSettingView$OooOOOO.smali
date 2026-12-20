@@ -184,12 +184,10 @@
     goto :goto_2
 
     :cond_2
-    const-string p1, "jejUl/voicffjc3ulfXViOTp"
+    const-string p1, "图片路径出错"
 
     .line 16
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

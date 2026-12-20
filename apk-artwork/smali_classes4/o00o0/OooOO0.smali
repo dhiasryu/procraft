@@ -87,12 +87,10 @@
     goto :goto_0
 
     :cond_0
-    const-string p1, "jMvnlubAh/zxj+numdDzifnCjtvLlc7g"
+    const-string p1, "不支持的颜色模式"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lo00o0/OooOO0;->OooO0O0:Ljava/lang/String;
 

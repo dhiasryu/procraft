@@ -61,11 +61,9 @@
 
     iget-object v4, v0, Lnet/huanci/hsjpro/activities/PaintActivity$o0O0o000;->OooOO0:Lnet/huanci/hsjpro/activities/PaintActivity;
 
-    const-string v0, "AR4LFxdACwAVDw=="
+    const-string v0, "image/jpeg"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v3, p0, Lnet/huanci/hsjpro/activities/PaintActivity$o0O0o000$OooO0OO;->OooO0oo:Lnet/huanci/hsjpro/activities/PaintActivity$o0O0o000;
 

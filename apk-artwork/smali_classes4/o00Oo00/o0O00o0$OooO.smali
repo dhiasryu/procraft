@@ -188,11 +188,9 @@
 
     move-result-object v2
 
-    const-string v3, "AgBHBQIDDhEURRoHF1wfDxc="
+    const-string v3, "js-upload-img.png"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-direct {v6, v2, v3}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 

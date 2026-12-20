@@ -395,12 +395,10 @@
     goto/16 :goto_1
 
     :cond_6
-    const-string v0, "S0BTQ0tcIw=="
+    const-string v0, "#39393B"
 
     .line 25
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -479,12 +477,10 @@
 
     if-lez v1, :cond_7
 
-    const-string v0, "SzYvNTcqJA=="
+    const-string v0, "#EEEEEE"
 
     .line 27
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 

@@ -34,19 +34,15 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "CwATGR8ITwARBhcLABMGDwReBhYe"
+    const-string v0, "csyimg.pandapaint.net"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo0o0Oo/OooO0OO;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "AR4NXgIODxQRGBIDHgZBDxUE"
+    const-string v0, "img.pandapaint.net"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo0o0Oo/OooO0OO;->OooO0OO:Ljava/lang/String;
 

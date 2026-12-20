@@ -7,12 +7,10 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "CxwGHwACAB4RDxYY"
+    const-string v0, "colormanager"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
 

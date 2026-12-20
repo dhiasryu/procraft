@@ -65,15 +65,13 @@
 .method public static OooO0o0(Ljava/lang/String;Landroid/content/Context;)V
     .locals 8
 
-    const-string v0, "EBoETU8="
+    const-string v0, "xin=="
 
     :try_start_0
-    const-string v1, "CR0OAh0GBV4eDQdEBxsJCF45PxoMGT8ODxEXDQE="
+    const-string v1, "android.net.wifi.IWifiManager"
 
     .line 1
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
@@ -82,11 +80,9 @@
     .line 2
     const-class v2, Landroid/net/wifi/WifiManager;
 
-    const-string v3, "BSAPAgQGAhU="
+    const-string v3, "mService"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
@@ -97,12 +93,10 @@
     .line 3
     invoke-virtual {v2, v3}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    const-string v4, "HxoMGQ=="
+    const-string v4, "wifi"
 
     .line 4
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {p1, v4}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -128,11 +122,9 @@
 
     new-instance v1, Lo00Oo00/o000OOo0$OooO00o;
 
-    const-string v7, "DxYeMx0BDxUTHBoFHjsBBx8="
+    const-string v7, "getConnectionInfo"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-direct {v1, p0, v7, v4}, Lo00Oo00/o000OOo0$OooO00o;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)V
 
@@ -147,15 +139,12 @@
     sput-boolean v3, Lo00Oo00/o000OOo0;->OooO00o:Z
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-object/16 p0, v0
 
-    const-string p1, "HxoMGT8ODxEXDQFKGB0AClADHRAJFQEc"
+    const-string p1, "wifiManager hook success"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p0, p1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
     :try_end_0
@@ -167,19 +156,16 @@
     move-exception p0
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "HxoMGT8ODxEXDQFKGB0AClAVGgEFAk9P"
+    const-string v1, "wifiManager hook error= "
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

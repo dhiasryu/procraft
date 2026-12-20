@@ -1,0 +1,31 @@
+package com.qq.e.comm.plugin;
+
+import android.util.Pair;
+import java.util.Map;
+
+
+
+abstract class v4 {
+    private final boolean a;
+    private final Map<String, Integer> c;
+    protected String d = getClass().getSimpleName();
+    private final int b = a();
+
+    protected abstract int a();
+
+    protected Pair<String, Integer> a(String str);
+
+    private void a(String str, String str2, String str3, e2 e2Var);
+
+    int a(StackTraceElement[] stackTraceElementArr, String str, e2 e2Var);
+
+    protected abstract Map<String, Integer> b();
+
+    final boolean c();
+
+    public v4() {
+        Map<String, Integer> mapB = b();
+        this.c = mapB;
+        this.a = (mapB == null || mapB.isEmpty()) ? false : true;
+    }
+}

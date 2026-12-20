@@ -38,18 +38,14 @@
 .method public onAdDismissed()V
     .locals 2
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "JBoEFysKTB8eKx8FAxc="
+    const-string v1, "LingYe-onClose"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -89,18 +85,15 @@
 .method public onAdRequest()V
     .locals 5
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
-    const-string v2, "JBoEFysKTB8eJBwLFA=="
+    const-string v2, "LingYe-onLoad"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -142,19 +135,15 @@
     iput v3, v1, Lo00Oo0O0/oo000o;->OooO0oo:F
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "JBoEFysKTB8eJBwLFFIOBSACARAPTVI="
+    const-string v3, "LingYe-onLoad adPrice= "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -175,18 +164,15 @@
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    const-string v1, "Dh8LAxowABQvGxsFBy0bExETAw=="
+    const-string v1, "flash_ad_show_track"
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v1
 
-    const-string v4, "gdHsmdPa"
+    const-string v4, "领页"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-interface {v0, v3, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -195,9 +181,7 @@
 
     iget-object v3, v3, Lo00Oo0O0/oo000o;->OooO:Landroid/content/Context;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v3, v1, v0}, Lcom/tendcloud/tenddata/TalkingDataSDK;->onEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V
 
@@ -233,18 +217,14 @@
 .method public onClick()V
     .locals 2
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "JBoEFysKTB8eKx8DExk="
+    const-string v1, "LingYe-onClick"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -254,18 +234,14 @@
 .method public onExposure()V
     .locals 4
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "JBoEFysKTB8eOxsFBw=="
+    const-string v1, "LingYe-onShow"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -301,18 +277,15 @@
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    const-string v1, "Dh8LAxowABQvGhYLHC0cCR8HNwcYEREE"
+    const-string v1, "flash_ad_real_show_track"
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
-    const-string v3, "gdHsmdPa"
+    const-string v3, "领页"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v0, v2, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -321,9 +294,7 @@
 
     iget-object v2, v2, Lo00Oo0O0/oo000o;->OooO:Landroid/content/Context;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v2, v1, v0}, Lcom/tendcloud/tenddata/TalkingDataSDK;->onEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V
 
@@ -356,22 +327,18 @@
 .method public onNoAd(Ljava/lang/String;)V
     .locals 3
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "JBoEFysKTB8eLQEYHwBPBAICBwFXUA=="
+    const-string v2, "LingYe-onError error= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

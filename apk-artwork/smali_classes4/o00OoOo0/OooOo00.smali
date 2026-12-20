@@ -199,12 +199,10 @@
 
     if-eqz p0, :cond_4
 
-    const-string p0, "GxYGLxAdFAMY"
+    const-string p0, "sel_brush"
 
     .line 3
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getId()Ljava/lang/String;
 
@@ -216,11 +214,9 @@
 
     if-nez p0, :cond_4
 
-    const-string p0, "BBobBRcJGA=="
+    const-string p0, "liquefy"
 
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     .line 4
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getName()Ljava/lang/String;
@@ -428,12 +424,10 @@
 
     move-result-object v0
 
-    const-string v3, "BQdSQUVZ"
+    const-string v3, "mt8176"
 
     .line 4
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -441,12 +435,10 @@
 
     sput-boolean v3, Lo00OoOOo/Oooo0;->OooOOO:Z
 
-    const-string v3, "BQdcR0RdBg=="
+    const-string v3, "mt6762g"
 
     .line 5
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -454,12 +446,10 @@
 
     sput-boolean v3, Lo00OoOOo/Oooo0;->OooOOOO:Z
 
-    const-string v3, "BQdcR0VWF18THQ=="
+    const-string v3, "mt6779v/cu"
 
     .line 6
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -467,12 +457,10 @@
 
     sput-boolean v3, Lo00OoOOo/Oooo0;->OooOo00:Z
 
-    const-string v3, "BQdcR0Rc"
+    const-string v3, "mt6763"
 
     .line 7
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -508,12 +496,10 @@
 
     sput v3, Lo00OoOo0/OooOo00;->OooOOOo:I
 
-    const-string v3, "BRISLwYKGS8DAQkP"
+    const-string v3, "max_tex_size"
 
     .line 11
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     sget v4, Lo00OoOo0/OooOo00;->OooOOo:I
 
@@ -523,12 +509,11 @@
     :cond_1
     sput-boolean v1, Lo00OoOOo/Oooo0;->OooOOo0:Z
 
-    const-string v3, "BQc="
+    const-string v3, "mt"
 
     .line 13
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v3
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -537,9 +522,7 @@
     if-eqz v4, :cond_3
 
     .line 14
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const-string v4, ""
 
@@ -612,12 +595,11 @@
 
     :catch_0
     :cond_3
-    const-string v3, "AxoYGRxWUUBADQ=="
+    const-string v3, "kirin9000e"
 
     .line 21
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v3
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -643,12 +625,10 @@
     :goto_2
     sput-boolean v4, Lo00OoOOo/Oooo0;->OooOOOo:Z
 
-    const-string v4, "AxoYGRxXUUJA"
+    const-string v4, "kirin8020"
 
     .line 22
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -656,11 +636,9 @@
 
     if-nez v4, :cond_7
 
-    const-string v4, "AxoYGRxWUUFA"
+    const-string v4, "kirin9010"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 23
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -669,11 +647,9 @@
 
     if-nez v4, :cond_7
 
-    const-string v4, "AxoYGRxWUUJA"
+    const-string v4, "kirin9020"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -681,11 +657,9 @@
 
     if-nez v4, :cond_7
 
-    const-string v4, "AxoYGRxWUUNA"
+    const-string v4, "kirin9030"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -693,11 +667,9 @@
 
     if-nez v4, :cond_7
 
-    const-string v4, "AxoYGRwbWEI="
+    const-string v4, "kirint92"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 24
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -706,11 +678,9 @@
 
     if-nez v4, :cond_7
 
-    const-string v4, "AxoYGRwbWUI="
+    const-string v4, "kirint82"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -718,11 +688,9 @@
 
     if-nez v4, :cond_7
 
-    const-string v4, "AxoYGRxWUUBAG0I="
+    const-string v4, "kirin9000s1"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -744,28 +712,26 @@
     :goto_4
     sput-boolean v4, Lo00OoOOo/Oooo0;->OooOo:Z
 
-    const-string v4, "BQAHSEtYVw=="
+    const-string v4, "msm8976"
 
     .line 25
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v4
 
     invoke-virtual {v0, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v5
 
-    const-string v6, "BQAHSEtbUQ=="
+    const-string v6, "msm8940"
 
-    const-string v7, "BQAHSEtcVg=="
+    const-string v7, "msm8937"
 
-    const-string v8, "BQAHSEtaUg=="
+    const-string v8, "msm8953"
 
     if-nez v5, :cond_9
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v8
 
     .line 26
     invoke-virtual {v0, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -774,9 +740,8 @@
 
     if-nez v5, :cond_9
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v6
 
     .line 27
     invoke-virtual {v0, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -785,9 +750,8 @@
 
     if-nez v5, :cond_9
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v7
 
     .line 28
     invoke-virtual {v0, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -810,12 +774,10 @@
     :goto_6
     sput-boolean v5, Lo00OoOOo/Oooo0;->OooOOo:Z
 
-    const-string v5, "HR0DAx0MQQRGWUM="
+    const-string v5, "unisoc t610"
 
     .line 29
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v0, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -824,9 +786,8 @@
     sput-boolean v5, Lo00OoOOo/Oooo0;->OooOoO0:Z
 
     .line 30
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v7
 
     invoke-virtual {v0, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -834,11 +795,9 @@
 
     if-nez v5, :cond_c
 
-    const-string v5, "GQYLHBEADB0="
+    const-string v5, "qualcomm"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     .line 31
     invoke-virtual {v0, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -847,11 +806,9 @@
 
     if-eqz v5, :cond_a
 
-    const-string v5, "XEZa"
+    const-string v5, "450"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v0, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -859,11 +816,9 @@
 
     if-nez v5, :cond_c
 
-    const-string v5, "XkVa"
+    const-string v5, "660"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v0, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -872,9 +827,8 @@
     if-nez v5, :cond_c
 
     :cond_a
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v8
 
     .line 32
     invoke-virtual {v0, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -883,9 +837,7 @@
 
     if-nez v5, :cond_c
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 33
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -894,9 +846,8 @@
 
     if-nez v4, :cond_c
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v6
 
     .line 34
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -905,11 +856,9 @@
 
     if-nez v4, :cond_c
 
-    const-string v4, "GxcHREFW"
+    const-string v4, "sdm439"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 35
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -918,11 +867,9 @@
 
     if-nez v4, :cond_c
 
-    const-string v4, "GxcHRkFd"
+    const-string v4, "sdm632"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 36
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -931,11 +878,9 @@
 
     if-nez v4, :cond_c
 
-    const-string v4, "BQAHSEtWVw=="
+    const-string v4, "msm8996"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 37
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -944,11 +889,9 @@
 
     if-nez v4, :cond_c
 
-    const-string v4, "BQAHSEtWWQ=="
+    const-string v4, "msm8998"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 38
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -971,12 +914,10 @@
     :goto_8
     sput-boolean v4, Lo00OoOOo/Oooo0;->OooOOoo:Z
 
-    const-string v4, "BQdcR0ta"
+    const-string v4, "mt6795"
 
     .line 39
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -984,11 +925,9 @@
 
     if-nez v4, :cond_d
 
-    const-string v4, "BQdcSEFc"
+    const-string v4, "mt6833"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 40
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -997,11 +936,9 @@
 
     if-nez v4, :cond_d
 
-    const-string v4, "BQdcSEVc"
+    const-string v4, "mt6873"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 41
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1010,11 +947,9 @@
 
     if-nez v4, :cond_d
 
-    const-string v4, "BQdcSEdc"
+    const-string v4, "mt6853"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 42
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1023,11 +958,9 @@
 
     if-nez v4, :cond_d
 
-    const-string v4, "BQdcSEVa"
+    const-string v4, "mt6875"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 43
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1036,11 +969,9 @@
 
     if-nez v4, :cond_d
 
-    const-string v4, "BQdcSEVY"
+    const-string v4, "mt6877"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 44
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1049,11 +980,9 @@
 
     if-nez v4, :cond_d
 
-    const-string v4, "BQdcSEpa"
+    const-string v4, "mt6885"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 45
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1062,11 +991,9 @@
 
     if-nez v4, :cond_d
 
-    const-string v4, "BQdcSEpW"
+    const-string v4, "mt6889"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 46
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1075,11 +1002,9 @@
 
     if-nez v4, :cond_d
 
-    const-string v4, "BQdcSEte"
+    const-string v4, "mt6891"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 47
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1088,11 +1013,9 @@
 
     if-nez v4, :cond_d
 
-    const-string v4, "BQdcSEtc"
+    const-string v4, "mt6893"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 48
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1101,11 +1024,9 @@
 
     if-nez v4, :cond_d
 
-    const-string v4, "BQdcSEta"
+    const-string v4, "mt6895"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 49
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1114,11 +1035,9 @@
 
     if-nez v4, :cond_d
 
-    const-string v4, "BQdcSUpc"
+    const-string v4, "mt6983"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 50
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1127,11 +1046,9 @@
 
     if-nez v4, :cond_d
 
-    const-string v4, "BQdSR0Ve"
+    const-string v4, "mt8771"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 51
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1140,9 +1057,7 @@
 
     if-nez v4, :cond_d
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 52
     invoke-virtual {v0, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1151,11 +1066,9 @@
 
     if-nez v3, :cond_d
 
-    const-string v3, "BQdSR0te"
+    const-string v3, "mt8791"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 53
     invoke-virtual {v0, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1164,11 +1077,9 @@
 
     if-nez v3, :cond_d
 
-    const-string v3, "HR0DAx0M"
+    const-string v3, "unisoc"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 54
     invoke-virtual {v0, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1187,11 +1098,9 @@
     :cond_e
     sget-object v0, Landroid/os/Build;->MODEL:Ljava/lang/String;
 
-    const-string v3, "ODY7PUJf"
+    const-string v3, "PEQM00"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v3}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
@@ -1199,11 +1108,9 @@
 
     if-nez v3, :cond_f
 
-    const-string v3, "ODUtPUJf"
+    const-string v3, "PFGM00"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 57
     invoke-virtual {v0, v3}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -1212,11 +1119,9 @@
 
     if-nez v3, :cond_f
 
-    const-string v3, "ODU8PUNf"
+    const-string v3, "PFVM10"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 58
     invoke-virtual {v0, v3}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -1225,11 +1130,9 @@
 
     if-nez v3, :cond_f
 
-    const-string v3, "ODY6PUJf"
+    const-string v3, "PEPM00"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 59
     invoke-virtual {v0, v3}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -1368,12 +1271,11 @@
     .line 6
     sput p2, Lo00OoOo0/OooOo00;->OooOOo0:I
 
-    const-string p2, "BRISLwYKGS8DAQkP"
+    const-string p2, "max_tex_size"
 
     .line 7
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
+    move-object/16 p3, p2
 
     const/4 v0, 0x0
 
@@ -1381,12 +1283,11 @@
 
     move-result p3
 
-    const-string v1, "GwYaAB0dFS8GHBU="
+    const-string v1, "support_vtf"
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     const/4 v3, -0x1
 
@@ -1394,12 +1295,11 @@
 
     move-result v2
 
-    const-string v4, "Dx81Ex0DDgIvGwMLExc="
+    const-string v4, "gl_color_space"
 
     .line 9
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v4
 
     invoke-static {v5, v3}, Lo00o0o00/o0000Ooo;->OooO0OO(Ljava/lang/String;I)I
 
@@ -1483,52 +1383,42 @@
     sput-boolean v0, Lo00OoOo0/OooOo00;->OooOOoo:Z
 
     .line 18
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     sget p3, Lo00OoOo0/OooOo00;->OooOOo:I
 
     invoke-static {p2, p3}, Lo00o0o00/o0000Ooo;->OooO0oO(Ljava/lang/String;I)V
 
     .line 19
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v1
 
     invoke-static {p2, v2}, Lo00o0o00/o0000Ooo;->OooO0oO(Ljava/lang/String;I)V
 
     .line 20
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v4
 
     invoke-static {p2, v5}, Lo00o0o00/o0000Ooo;->OooO0oO(Ljava/lang/String;I)V
 
-    const-string p2, "GB0N"
+    const-string p2, "png"
 
     .line 21
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p2}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
 
-    const-string p2, "AgMPFw=="
+    const-string p2, "jpeg"
 
     .line 22
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p2}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
 
-    const-string p2, "OBIDHgYjCBI="
+    const-string p2, "PaintLib"
 
     .line 23
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p2}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
 
@@ -1547,11 +1437,9 @@
     :cond_6
     new-instance p1, Ljava/lang/RuntimeException;
 
-    const-string p2, "AR0MHzoODxQcDQGOyP+H4s2U0MmN2cg="
+    const-string p2, "infoHandler不能为空"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-direct {p1, p2}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 
@@ -1561,11 +1449,9 @@
     :cond_7
     new-instance p1, Ljava/lang/RuntimeException;
 
-    const-string p2, "jubalv/BhMrjjMvnmPHShcjKj9rQ"
+    const-string p2, "数据库不能为空"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-direct {p1, p2}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 
@@ -1575,11 +1461,9 @@
     :cond_8
     new-instance p1, Ljava/lang/RuntimeException;
 
-    const-string p2, "CQMaHBsMAAQZBx2OyP+H4s2U0MmN2cg="
+    const-string p2, "application不能为空"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-direct {p1, p2}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 

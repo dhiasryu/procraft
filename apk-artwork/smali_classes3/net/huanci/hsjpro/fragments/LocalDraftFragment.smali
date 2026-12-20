@@ -730,11 +730,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "NwsH"
+    const-string v1, "_xm"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1067,75 +1065,59 @@
 
     invoke-direct {v1}, Landroid/os/Bundle;-><init>()V
 
-    const-string v2, "CxsFHwEKPhQCCRUeLx8ABRU="
+    const-string v2, "choose_draft_mode"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2, p0}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
-    const-string p0, "BRISIxcDBBMEKxwfHgY="
+    const-string p0, "maxSelectCount"
 
     .line 4
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {v1, p0, p1}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
-    const-string p0, "CgYJGxcbNQkADQ=="
+    const-string p0, "bucketType"
 
     .line 5
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {v1, p0, p2}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
-    const-string p0, "GB8LCTMBBTQCCQQ="
+    const-string p0, "playAndDraw"
 
     .line 6
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {v1, p0, p3}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 
-    const-string p0, "BRYYFxc7Dj8eDTUDHBc="
+    const-string p0, "mergeToOneFile"
 
     .line 7
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {v1, p0, p5}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 
-    const-string p0, "CxwfAgEKLB8UDR8="
+    const-string p0, "courseModel"
 
     .line 8
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {v1, p0, p4}, Landroid/os/Bundle;->putParcelable(Ljava/lang/String;Landroid/os/Parcelable;)V
 
-    const-string p0, "GxYGFREbIh8AEQEDFxobNQkADQ=="
+    const-string p0, "selectCopyrightType"
 
     .line 9
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {v1, p0, p6}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
-    const-string p0, "GAEFBBcMFTMfGAoYGRUHFQ=="
+    const-string p0, "protectCopyright"
 
     .line 10
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {v1, p0, p7}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 
@@ -1178,12 +1160,10 @@
 
     if-eqz v0, :cond_0
 
-    const-string v1, "CxsFHwEKPhQCCRUeLx8ABRU="
+    const-string v1, "choose_draft_mode"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -1193,12 +1173,10 @@
 
     iput v1, p0, Lnet/huanci/hsjpro/fragments/LocalDraftFragment;->Oooo0O0:I
 
-    const-string v1, "BRISIxcDBBMEKxwfHgY="
+    const-string v1, "maxSelectCount"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, v2}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
 
@@ -1206,12 +1184,10 @@
 
     iput v1, p0, Lnet/huanci/hsjpro/fragments/LocalDraftFragment;->Oooo0OO:I
 
-    const-string v1, "CgYJGxcbNQkADQ=="
+    const-string v1, "bucketType"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, v2}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
 
@@ -1219,12 +1195,10 @@
 
     iput v1, p0, Lnet/huanci/hsjpro/fragments/LocalDraftFragment;->Oooo0o0:I
 
-    const-string v1, "GB8LCTMBBTQCCQQ="
+    const-string v1, "playAndDraw"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
 
@@ -1232,12 +1206,10 @@
 
     iput-boolean v1, p0, Lnet/huanci/hsjpro/fragments/LocalDraftFragment;->Oooo0o:Z
 
-    const-string v1, "CxwfAgEKLB8UDR8="
+    const-string v1, "courseModel"
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/os/Bundle;->getParcelable(Ljava/lang/String;)Landroid/os/Parcelable;
 
@@ -1247,12 +1219,10 @@
 
     iput-object v1, p0, Lnet/huanci/hsjpro/fragments/LocalDraftFragment;->Oooo0oO:Lnet/huanci/paintlib/model/CourseModelParcelable;
 
-    const-string v1, "GxYGFREbIh8AEQEDFxobNQkADQ=="
+    const-string v1, "selectCopyrightType"
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
 
@@ -1260,12 +1230,10 @@
 
     iput v1, p0, Lnet/huanci/hsjpro/fragments/LocalDraftFragment;->OooooO0:I
 
-    const-string v1, "GAEFBBcMFTMfGAoYGRUHFQ=="
+    const-string v1, "protectCopyright"
 
     .line 9
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
 
@@ -1273,12 +1241,10 @@
 
     iput-boolean v1, p0, Lnet/huanci/hsjpro/fragments/LocalDraftFragment;->OooooOO:Z
 
-    const-string v1, "BRYYFxc7Dj8eDTUDHBc="
+    const-string v1, "mergeToOneFile"
 
     .line 10
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
 
@@ -2043,22 +2009,18 @@
     goto :goto_1
 
     :cond_1
-    const-string v2, "ju/AlePShOD9"
+    const-string v2, "未命名"
 
     .line 9
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     :goto_1
-    const-string v2, "Rw=="
+    const-string v2, "/"
 
     .line 10
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2113,12 +2075,10 @@
 
     if-eqz v2, :cond_4
 
-    const-string p1, "gfPjlMrChur0jtvLlu/QhMfCjc/qleLAhvn4ju7plM3yh/rUh8/mlMrih+Tfjv/rld3ThPfKjeDMDg=="
+    const-string p1, "选中的模板已开启版权保护，不支持导出哦~"
 
     .line 17
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v1, p1}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOoo(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 
@@ -2149,11 +2109,9 @@
 
     invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p1, "SJXC0ZTy3pXH2pbW8Jf/zpf54JX385bQ/Jb6zJzW/JbX7Jbkx5Xm8ZfA3ZX30pb51p3T7Zbox5b61pfA3ZX30prq+ZbXzJfq7JbvxpbU95bYyZX3z53T/g=="
+    const-string p1, " 模板已开启版权保护，不支持导出哦，是否导出选中的其他模板？"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2661,21 +2619,17 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "QA=="
+    const-string v1, "("
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string p1, "QQ=="
+    const-string p1, ")"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2835,11 +2789,9 @@
 
     invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v7, "AR0MHw=="
+    const-string v7, "info"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2854,11 +2806,9 @@
 
     move-result-object v6
 
-    const-string v7, "GhYZBB0dBC8ABxoEBA=="
+    const-string v7, "restore_point"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {v6, v7}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -3465,12 +3415,10 @@
 .method public final o0000OOo()V
     .locals 4
 
-    const-string v0, "DAELFgYwEh8CHCweCQIK"
+    const-string v0, "draft_sort_type"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lnet/huanci/hsjpro/activities/DraftActivity$DRAFT_SORT_TYPE;->BY_TIME:Lnet/huanci/hsjpro/activities/DraftActivity$DRAFT_SORT_TYPE;
 
@@ -5299,7 +5247,7 @@
 
     const v6, 0x7f11098b
 
-    const-string v7, "Nw=="
+    const-string v7, "_"
 
     const v8, 0x7f110433
 
@@ -5401,9 +5349,8 @@
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v7
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5479,9 +5426,8 @@
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v7
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5804,9 +5750,8 @@
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v7
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5924,9 +5869,8 @@
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v7
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5974,12 +5918,10 @@
 
     invoke-direct {p1}, Landroid/content/Intent;-><init>()V
 
-    const-string v0, "DhoGFSIOFRg="
+    const-string v0, "filePath"
 
     .line 91
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-string v2, ""
 

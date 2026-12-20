@@ -38,19 +38,15 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "OBIDHgYqEwIfGjsPHAIKEw=="
+    const-string v0, "PaintErrorHelper"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0o00/o0000O00;->OooO0OO:Ljava/lang/String;
 
-    const-string v0, "GBIDHgYwBQIRDgc1ERwLPhYZBBYZ"
+    const-string v0, "paint_draft_and_files"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0o00/o0000O00;->OooO0Oo:Ljava/lang/String;
 

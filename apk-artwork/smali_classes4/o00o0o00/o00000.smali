@@ -11,11 +11,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "JRYHHwAWKRUcGBYY"
+    const-string v0, "MemoryHelper"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0o00/o00000;->OooO00o:Ljava/lang/String;
 
@@ -25,12 +23,10 @@
 .method public static OooO00o(Landroid/content/Context;)J
     .locals 2
 
-    const-string v0, "CRAeGQQGFQk="
+    const-string v0, "activity"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -70,12 +66,10 @@
 .method public static OooO0OO(Landroid/content/Context;ZZZ)J
     .locals 6
 
-    const-string v0, "CRAeGQQGFQk="
+    const-string v0, "activity"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 

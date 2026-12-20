@@ -214,11 +214,9 @@
 
     check-cast v2, Ljava/lang/String;
 
-    const-string v3, "Rh8IAgc="
+    const-string v3, ".lbru"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 

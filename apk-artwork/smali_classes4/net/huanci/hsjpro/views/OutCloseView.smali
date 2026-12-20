@@ -99,63 +99,51 @@
     goto :goto_0
 
     :cond_1
-    const-string p3, "j8/8mMz+ic71jfnDl8jQ"
+    const-string p3, "编辑辅助线"
 
     .line 2
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    const-string p2, "jfbZmeXCic71jfnDl8jQ"
+    const-string p2, "关闭辅助线"
 
     .line 3
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     goto :goto_0
 
     :cond_2
-    const-string p3, "j8/8mMz+hN/Jj9Ta"
+    const-string p3, "编辑对称"
 
     .line 4
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    const-string p2, "jfbZmeXChN/Jj9Ta"
+    const-string p2, "关闭对称"
 
     .line 5
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     goto :goto_0
 
     :cond_3
-    const-string p3, "j8/8mMz+iPD5jf/Q"
+    const-string p3, "编辑选区"
 
     .line 6
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    const-string p2, "jsvvmevLiPD5jf/Q"
+    const-string p2, "清除选区"
 
     .line 7
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -220,11 +208,9 @@
 
     move-result-object v3
 
-    const-string v4, "j8/8mMz+ic71jfnDl8jQ"
+    const-string v4, "编辑辅助线"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Landroid/text/TextPaint;->measureText(Ljava/lang/String;)F
 
@@ -508,12 +494,10 @@
 
     if-nez v0, :cond_0
 
-    const-string p1, "gNzdmNzRhs3ej/HTlfXUhOP9jcn+lMjkhcvGh8/r"
+    const-string p1, "请设置点击响应事件！"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

@@ -885,18 +885,14 @@
 .method public Oooo000(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V
     .locals 0
 
-    const-string p1, "EBoE"
+    const-string p1, "xin"
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
-    const-string p2, "LBYMEQcDFTkEDR4+HwcMCTgVBAMPAjEODRwSCRABUB0BMgcZGBYO"
+    const-string p2, "DefaultItemTouchHelperCallback onSwiped"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p1, p2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 

@@ -330,11 +330,9 @@
     :cond_3
     new-instance p1, Ljava/lang/RuntimeException;
 
-    const-string p2, "ge/qmNTuhOzYKQMaMx0CEREEKRAeGQQGFQmU0N6Cz+mHwPw="
+    const-string p2, "需要在AppCompatActivity中进行"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-direct {p1, p2}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 

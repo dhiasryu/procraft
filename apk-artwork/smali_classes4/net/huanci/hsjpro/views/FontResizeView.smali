@@ -83,12 +83,10 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "S0FYQkBdUw=="
+    const-string v0, "#222222"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -238,13 +236,12 @@
 
     move-result v3
 
-    const-string v5, "KQ=="
+    const-string v5, "A"
 
     if-eqz v3, :cond_2
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v5
 
     iput-object v3, p0, Lnet/huanci/hsjpro/views/FontResizeView;->leftText:Ljava/lang/String;
 
@@ -291,9 +288,8 @@
 
     if-eqz v3, :cond_4
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v5
 
     iput-object v3, p0, Lnet/huanci/hsjpro/views/FontResizeView;->rightText:Ljava/lang/String;
 

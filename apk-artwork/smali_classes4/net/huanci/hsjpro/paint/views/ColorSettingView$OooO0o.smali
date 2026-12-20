@@ -94,12 +94,10 @@
 
     invoke-direct {v0}, Lnet/huanci/hsjpro/model/BaseColorModel;-><init>()V
 
-    const-string v1, "gN3alc3pifnC"
+    const-string v1, "记忆色"
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setTitle(Ljava/lang/String;)V
 
@@ -120,12 +118,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setColors([I)V
 
-    const-string v1, "RUI="
+    const-string v1, "-1"
 
     .line 12
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setCardID(Ljava/lang/String;)V
 

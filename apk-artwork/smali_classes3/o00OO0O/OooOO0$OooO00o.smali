@@ -243,12 +243,10 @@
 .method public createQuery()Ljava/lang/String;
     .locals 1
 
-    const-string v0, "IT05NSA7QT8iSCEvID4uIjVQIT0+P1IPAhwfHRc1FAAOBwQvDhwGFBcdAVBYCBoOEF4PERECDR0eORYPTRACDR4FBBcmBRBcCAEPHR0bBCARGhYEBDsLAVwQHhYYAxsADxBcCB0LHRcPTRATGhYLBBc7CB0VCF8KHR0LCBYJPBoHFRJDAQUDDQEjFBJDAQIVCwoJHBc7CB0VCF8KAhcMGBMcDToOEF4PCAMjABwdEF4PCAM0DR8PBBcPSFAmKT8/NSFPSU9cV19VXE1DXlxPRExGT15QTU9cV19VXE1G"
+    const-string v0, "INSERT OR REPLACE INTO `cloud_draft_folder` (`id`,`parentId`,`remoteId`,`remoteParentId`,`version`,`name`,`createTime`,`modifyTime`,`userId`,`recycleTime`,`recycleId`,`isShow`,`isDelete`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     return-object v0
 .end method

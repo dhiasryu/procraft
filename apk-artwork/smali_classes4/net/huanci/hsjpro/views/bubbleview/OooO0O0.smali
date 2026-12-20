@@ -1180,11 +1180,9 @@
 
     move-result-object v3
 
-    const-string v4, "GhYJHx8fFAQVOBIOFBsBBg=="
+    const-string v4, "recomputePadding"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 5
     invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1193,18 +1191,14 @@
 
     if-eqz v3, :cond_1
 
-    const-string v0, "KgYIEh4KKB0ABA=="
+    const-string v0, "BubbleImpl"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "KxIGHBcLQQMVHCMLFBYGDxdQCgpKJhsKFlAfBlMFHBZPIB4UGhwDFFIfDREEDhwYHQ=="
+    const-string v1, "Called setPadding by View on old Android platform"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 

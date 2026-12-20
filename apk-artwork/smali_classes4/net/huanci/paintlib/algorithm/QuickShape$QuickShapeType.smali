@@ -55,11 +55,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/algorithm/QuickShape$QuickShapeType;
 
-    const-string v1, "PR0BHh0YDw=="
+    const-string v1, "Unknown"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -70,11 +68,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/algorithm/QuickShape$QuickShapeType;
 
-    const-string v3, "OxYNHRcBFQ=="
+    const-string v3, "Segment"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -85,11 +81,9 @@
     .line 3
     new-instance v3, Lnet/huanci/paintlib/algorithm/QuickShape$QuickShapeType;
 
-    const-string v5, "JQYGBBs8BBcdDR0e"
+    const-string v5, "MultiSegment"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -100,11 +94,9 @@
     .line 4
     new-instance v5, Lnet/huanci/paintlib/algorithm/QuickShape$QuickShapeType;
 
-    const-string v7, "KxoYEx4K"
+    const-string v7, "Circle"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -115,11 +107,9 @@
     .line 5
     new-instance v7, Lnet/huanci/paintlib/algorithm/QuickShape$QuickShapeType;
 
-    const-string v9, "LR8GGQIcBA=="
+    const-string v9, "Ellipse"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -130,11 +120,9 @@
     .line 6
     new-instance v9, Lnet/huanci/paintlib/algorithm/QuickShape$QuickShapeType;
 
-    const-string v11, "PAEDERwIDRU="
+    const-string v11, "Triangle"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 
@@ -145,11 +133,9 @@
     .line 7
     new-instance v11, Lnet/huanci/paintlib/algorithm/QuickShape$QuickShapeType;
 
-    const-string v13, "OhYJBBMBBhwV"
+    const-string v13, "Rectangle"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/4 v14, 0x6
 
@@ -160,11 +146,9 @@
     .line 8
     new-instance v13, Lnet/huanci/paintlib/algorithm/QuickShape$QuickShapeType;
 
-    const-string v15, "OBwGCRUADw=="
+    const-string v15, "Polygon"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/4 v14, 0x7
 
@@ -175,11 +159,10 @@
     .line 9
     new-instance v15, Lnet/huanci/paintlib/algorithm/QuickShape$QuickShapeType;
 
-    const-string v16, "KwYYBhc="
+    const-string v16, "Curve"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v16
 
     const/16 v12, 0x8
 
@@ -190,11 +173,10 @@
     .line 10
     new-instance v14, Lnet/huanci/paintlib/algorithm/QuickShape$QuickShapeType;
 
-    const-string v17, "KQEJ"
+    const-string v17, "Arc"
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v17
 
     const/16 v10, 0x9
 
@@ -205,11 +187,10 @@
     .line 11
     new-instance v12, Lnet/huanci/paintlib/algorithm/QuickShape$QuickShapeType;
 
-    const-string v18, "JRoEHwAuExM="
+    const-string v18, "MinorArc"
 
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v18
 
     const/16 v8, 0xa
 

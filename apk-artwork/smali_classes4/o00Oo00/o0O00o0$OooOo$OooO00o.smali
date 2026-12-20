@@ -58,11 +58,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "j9/+lfrYhcj6jM/KldbeicTVUlM="
+    const-string v1, "笔刷上传失败: "
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -97,12 +95,10 @@
 .method public onSuccess(Ljava/lang/String;)V
     .locals 4
 
-    const-string v0, "j9/+lfrYhcj6jM/Klvr/hPrv"
+    const-string v0, "笔刷上传成功"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -171,12 +167,10 @@
 
     invoke-virtual {v0, p1}, Lnet/huanci/hsjpro/model/JSModel$UploadBrushInfo;->setBrushIds(Ljava/util/ArrayList;)V
 
-    const-string p1, "AhIcEQEMExkAHEkZFR4KAgQyGgYZGCEaAhMVGwBCV1deRQNXQQ=="
+    const-string p1, "javascript:selectBrushSuccess('%1$s')"
 
     .line 8
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     new-array v2, v2, [Ljava/lang/Object;
 
@@ -219,12 +213,10 @@
     .line 13
     invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    const-string v0, "AhIcEQEMExkAHEkfAB4AABQyGgYZGCEaAhMVGwBCV1deRQNXQQ=="
+    const-string v0, "javascript:uploadBrushSuccess('%1$s')"
 
     .line 14
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-array v2, v2, [Ljava/lang/Object;
 

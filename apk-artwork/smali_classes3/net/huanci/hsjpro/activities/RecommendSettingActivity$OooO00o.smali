@@ -101,12 +101,10 @@
 
     if-ne v3, v1, :cond_2
 
-    const-string p1, "gNzdmfLmh/vZjvflleL+hcjjjf/Q"
+    const-string p1, "请选择意向专区"
 
     .line 5
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_WARNING:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -122,11 +120,9 @@
 
     move-result-object v4
 
-    const-string v5, "AQA8GRYKDg=="
+    const-string v5, "isVideo"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5, v0}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
 
@@ -241,30 +237,24 @@
 
     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
 
-    const-string v4, "OhYJHx8CBB4UOwcTHBckBAk="
+    const-string v4, "RecommendStyleKey"
 
     .line 19
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string p1, "OhYJHx8CBB4UPAoaFTkKGA=="
+    const-string p1, "RecommendTypeKey"
 
     .line 20
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string p1, "OhYJHx8CBB4UPAoaFTwODBU="
+    const-string p1, "RecommendTypeName"
 
     .line 21
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 

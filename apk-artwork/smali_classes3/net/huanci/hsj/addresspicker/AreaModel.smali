@@ -33,12 +33,10 @@
 
     new-array v1, v0, [Ljava/lang/String;
 
-    const-string v2, "YnkrAhcOTwACBwcFUkBlZTECDRJ4enhtCBRoaVNrWHd9cXp4DhIeGBcdKBRoalNrWHd9bXp0BhIHFWpsQXFYYVEeenouDRwxGhYLA2B1a3sTBwYEBAAWLRkDHGtrUHFHakJ1RjIYFRN9eXp5GwcLBBcjCAMEcHFKc1pkU3VeKQEPEWB4a3gTAQcTPBscFWhzSHBCe0BqTzECDRJ4aXhlExUXARwEPBscFWh0SHBCe0BqTzECDRIoW3hzDxUERhsfERwMCF4YGxlEERYLExUDGwMDExkKEzJ5KQEPET8ABRUcIHIIdgIdDgQfWw=="
+    const-string v2, "\n\nArea.proto\"2\n\u0004Area\u0012\n\n\u0002id\u0018\u0001 \u0001(\u0005\u0012\u0010\n\u0008fatherId\u0018\u0002 \u0001(\u0005\u0012\u000c\n\u0004name\u0018\u0003 \u0001(\t\"t\n\u0008AllAreas\u0012\u001a\n\u000bcountryList\u0018\u0001 \u0003(\u000b2\u0005.Area\u0012\u0018\n\tstateList\u0018\u0002 \u0003(\u000b2\u0005.Area\u0012\u0017\n\u0008cityList\u0018\u0003 \u0003(\u000b2\u0005.Area\u0012\u0019\n\nregionList\u0018\u0004 \u0003(\u000b2\u0005.AreaB+\n\u001cnet.huanci.hsj.addresspickerB\tAreaModelH\u0001b\u0006proto3"
 
     .line 1
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -77,27 +75,21 @@
 
     new-array v5, v4, [Ljava/lang/String;
 
-    const-string v6, "IRc="
+    const-string v6, "Id"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v5, v3
 
-    const-string v6, "LhIeGBcdKBQ="
+    const-string v6, "FatherId"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v5, v0
 
-    const-string v6, "JhIHFQ=="
+    const-string v6, "Name"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/4 v7, 0x2
 
@@ -131,35 +123,27 @@
 
     new-array v5, v5, [Ljava/lang/String;
 
-    const-string v6, "KxwfHgYdGDwZGwc="
+    const-string v6, "CountryList"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v5, v3
 
-    const-string v3, "OwcLBBcjCAME"
+    const-string v3, "StateList"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     aput-object v3, v5, v0
 
-    const-string v0, "KxoeCT4GEgQ="
+    const-string v0, "CityList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     aput-object v0, v5, v7
 
-    const-string v0, "OhYNGR0BLRkDHA=="
+    const-string v0, "RegionList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     aput-object v0, v5, v4
 

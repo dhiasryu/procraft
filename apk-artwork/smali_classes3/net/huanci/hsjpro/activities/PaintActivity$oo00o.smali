@@ -63,12 +63,11 @@
 
     invoke-virtual {v0}, Lo00Oo0o/o00oO0o;->OooOOo0()V
 
-    const-string v0, "GAs="
+    const-string v0, "px"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     .line 3
     sget-object v2, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;->SettingType_Px:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;
@@ -127,9 +126,9 @@
 
     const v8, 0x7f0902f9
 
-    const-string v9, "BR4="
+    const-string v9, "mm"
 
-    const-string v10, "Cx4="
+    const-string v10, "cm"
 
     const/high16 v11, 0x41200000    # 10.0f
 
@@ -149,9 +148,8 @@
 
     .line 10
     :cond_0
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v9
 
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/PaintActivity$oo00o;->OooO0oo:Ljava/lang/String;
 
@@ -175,9 +173,8 @@
 
     .line 12
     :cond_1
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v10
 
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/PaintActivity$oo00o;->OooO0oo:Ljava/lang/String;
 
@@ -208,9 +205,8 @@
 
     .line 14
     :cond_3
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v9
 
     .line 15
     sget-object v2, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;->SettingType_Mm:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;
@@ -230,9 +226,7 @@
     div-float/2addr v7, p1
 
     .line 16
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v5, p0, Lnet/huanci/hsjpro/activities/PaintActivity$oo00o;->OooO0oo:Ljava/lang/String;
 
@@ -255,9 +249,8 @@
 
     .line 18
     :cond_4
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v10
 
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/PaintActivity$oo00o;->OooO0oo:Ljava/lang/String;
 
@@ -276,9 +269,8 @@
 
     .line 20
     :cond_5
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v10
 
     .line 21
     sget-object v2, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;->SettingType_Cm:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;
@@ -302,9 +294,7 @@
     div-float/2addr v7, v11
 
     .line 22
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v5, p0, Lnet/huanci/hsjpro/activities/PaintActivity$oo00o;->OooO0oo:Ljava/lang/String;
 
@@ -329,9 +319,8 @@
 
     .line 24
     :cond_6
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v9
 
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/PaintActivity$oo00o;->OooO0oo:Ljava/lang/String;
 
@@ -358,11 +347,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "j877ltLThMDKjdzS"
+    const-string v4, "网格尺寸"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

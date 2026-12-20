@@ -335,20 +335,17 @@
 
     new-array v3, v10, [Ljava/lang/String;
 
-    const-string v4, "JSNeXTpBU0ZE"
+    const-string v4, "MP4-H.264"
 
     .line 12
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v4
 
     aput-object v5, v3, v8
 
-    const-string v5, "JTw8XSAjJA=="
+    const-string v5, "MOV-RLE"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     aput-object v5, v3, v9
 
@@ -387,9 +384,8 @@
     invoke-virtual {v2, v5}, Landroid/widget/Spinner;->setOnItemSelectedListener(Landroid/widget/AdapterView$OnItemSelectedListener;)V
 
     .line 17
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v4
 
     iget-object v4, v0, Lo00OO0/OooOOO;->OooO0O0:Lo00OO0o0/o00Ooo;
 

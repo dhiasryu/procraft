@@ -41,59 +41,45 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "BQUaPRMbExkI"
+    const-string v0, "mvpMatrix"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000O000;->OooOOOo:Ljava/lang/String;
 
-    const-string v0, "GwEJOR8IMhkKDQ=="
+    const-string v0, "srcImgSize"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000O000;->OooOOo0:Ljava/lang/String;
 
-    const-string v0, "BBobJQQ7BAg="
+    const-string v0, "liqUvTex"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000O000;->OooOOo:Ljava/lang/String;
 
-    const-string v0, "DwEDFDEAFB4E"
+    const-string v0, "gridCount"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000O000;->OooOOoo:Ljava/lang/String;
 
-    const-string v0, "GhYEFBcdMwQ="
+    const-string v0, "renderRt"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000O000;->OooOo00:Ljava/lang/String;
 
-    const-string v0, "GBYYExcBFQ=="
+    const-string v0, "percent"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000O000;->OooOo0:Ljava/lang/String;
 
-    const-string v0, "Gx45GQgK"
+    const-string v0, "smSize"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000O000;->OooOo0O:Ljava/lang/String;
 
@@ -194,11 +180,9 @@
     .line 8
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "CxAJ"
+    const-string v1, "ccc"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -246,21 +230,17 @@
 .method public OooOOo0()V
     .locals 1
 
-    const-string v0, "GxsLFBcdEl8SBBoeHBsMABMYDV0cAxo="
+    const-string v0, "shaders/blitlicache.vsh"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0O0O/o000O;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "GxsLFBcdEl8SBBoeHBsMABMYDV0MAxo="
+    const-string v0, "shaders/blitlicache.fsh"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0O0O/o000O;->OooO0OO:Ljava/lang/String;
 

@@ -1,0 +1,71 @@
+.class Lcom/qq/e/comm/plugin/tz$b;
+.super Landroid/animation/AnimatorListenerAdapter;
+.source "A"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/qq/e/comm/plugin/tz;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0xa
+    name = "b"
+.end annotation
+
+
+# instance fields
+.field private a:Z
+
+
+# direct methods
+.method private constructor <init>()V
+    .locals 1
+
+    .line 158
+    invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
+
+    const/4 v0, 0x1
+
+    .line 165
+    iput-boolean v0, p0, Lcom/qq/e/comm/plugin/tz$b;->a:Z
+
+    return-void
+.end method
+
+.method synthetic constructor <init>(Lcom/qq/e/comm/plugin/tz$a;)V
+    .locals 0
+
+    .line 323
+    invoke-direct {p0}, Lcom/qq/e/comm/plugin/tz$b;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public onAnimationCancel(Landroid/animation/Animator;)V
+    .locals 0
+
+    const/4 p1, 0x0
+
+    .line 176
+    iput-boolean p1, p0, Lcom/qq/e/comm/plugin/tz$b;->a:Z
+
+    return-void
+.end method
+
+.method public onAnimationEnd(Landroid/animation/Animator;)V
+    .locals 1
+
+    .line 169
+    iget-boolean v0, p0, Lcom/qq/e/comm/plugin/tz$b;->a:Z
+
+    if-eqz v0, :cond_0
+
+    .line 170
+    invoke-virtual {p1}, Landroid/animation/Animator;->start()V
+
+    :cond_0
+    return-void
+.end method

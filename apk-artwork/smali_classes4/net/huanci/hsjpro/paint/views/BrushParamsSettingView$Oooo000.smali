@@ -541,15 +541,13 @@
     .line 42
     iget-object v0, v10, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView$Oooo000;->Oooo00O:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    const-string v16, "jsTdmPvd"
+    const-string v16, "混色"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v16
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v16
 
     invoke-static {}, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView;->access$1300()Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
@@ -594,17 +592,14 @@
     .line 43
     iget-object v0, v10, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView$Oooo000;->Oooo0oo:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    const-string v19, "jsXolvjW"
+    const-string v19, "涂抹"
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v19
 
-    const-string v2, "jc/QlcjJ"
+    const-string v2, "强度"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {}, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView;->access$1300()Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
@@ -647,15 +642,12 @@
     .line 44
     iget-object v0, v10, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView$Oooo000;->Oooo0:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v16
 
-    const-string v2, "gPrYlcnZhczI"
+    const-string v2, "色延伸"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -698,15 +690,12 @@
     .line 45
     iget-object v0, v10, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView$Oooo000;->Oooo:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v19
 
-    const-string v2, "gebVlcjJ"
+    const-string v2, "长度"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -747,15 +736,12 @@
     .line 46
     iget-object v0, v10, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView$Oooo000;->Oooo0O0:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v16
 
-    const-string v2, "jsPelfrpiPf/"
+    const-string v2, "水分量"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -794,15 +780,12 @@
     .line 47
     iget-object v0, v10, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView$Oooo000;->OoooO00:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v19
 
-    const-string v2, "juz+leDj"
+    const-string v2, "柔和"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/high16 v3, 0x3e800000    # 0.25f
 
@@ -847,15 +830,13 @@
     .line 48
     iget-object v0, v10, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView$Oooo000;->Oooo0OO:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v16
 
-    const-string v16, "jtvLl8Hl"
+    const-string v16, "模糊"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v16
 
     const/4 v3, 0x0
 
@@ -894,13 +875,11 @@
     .line 49
     iget-object v0, v10, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView$Oooo000;->OoooO0:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v19
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v16
 
     const/4 v3, 0x0
 
@@ -963,11 +942,9 @@
 
     const/4 v1, 0x0
 
-    const-string v2, "jtvLl8HlhMrW"
+    const-string v2, "模糊度"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -1010,11 +987,9 @@
 
     const/4 v1, 0x0
 
-    const-string v2, "jtvLl8HlhNTXjcPl"
+    const-string v2, "模糊大小"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -1424,16 +1399,14 @@
 
     iput-object v0, v10, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView$Oooo000;->OooOo:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    const-string v1, "jubamfXg"
+    const-string v1, "数量"
 
     .line 66
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v1
 
     const/high16 v4, 0x3f800000    # 1.0f
 

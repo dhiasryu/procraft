@@ -42,7 +42,7 @@
     .line 1
     iget v0, p1, Landroid/os/Message;->what:I
 
-    const-string v1, "EBoE"
+    const-string v1, "xin"
 
     const/4 v2, 0x1
 
@@ -69,15 +69,12 @@
     if-eqz v0, :cond_1
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v1
 
-    const-string v0, "IDwkPyAwKTE+LCwpPzw7KD4lISczLzQuKDw1LCwsNTcrIzEzI0lKBBoKQRgRBhcFBhcdQRkDSAYEEQQOCBwRCh8PXg=="
+    const-string v0, "HONOR_HAND_CONTINUITY_FAILED_FEEDBACK: the handover is unavailable."
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -116,15 +113,12 @@
     if-eqz v0, :cond_3
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v1
 
-    const-string v0, "IDwkPyAwKTE+LCwpPzw7KD4lISczLyE6IjM1OyA1NjcqJTIxKzhQUAYHBFAYCR0OHwQKE1AZG1MfHhMZABkcCREGFVw="
+    const-string v0, "HONOR_HAND_CONTINUITY_SUCCESS_FEEDBACK: the handover is unavailable."
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 

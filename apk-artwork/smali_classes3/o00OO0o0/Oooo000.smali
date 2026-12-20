@@ -79,243 +79,183 @@
 .method public static constructor <clinit>()V
     .locals 2
 
-    const-string v0, "JDI+NSE7PiY1OiAjPzwwIj80LQ=="
+    const-string v0, "LATEST_VERSION_CODE"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooO00o:Ljava/lang/String;
 
-    const-string v0, "BhYeXhoaAB4TAV0CAxgfEx9eJyMvPi0jICMkNzYuOSYwJSIxLic="
+    const-string v0, "net.huanci.hsjpro.OPEN_LAST_EDIT_DRAFT"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8fGwBHExxCEBkeDxcLH1wODRkJHR0JA1wMDh0="
+    const-string v0, "https://oss-cn-qingdao.aliyuncs.com"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooO0OO:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8fGwBHEREMBBwVGhIeFVwODRkJHR0JA1wMDh0="
+    const-string v0, "https://oss-accelerate.aliyuncs.com"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooO0Oo:Ljava/lang/String;
 
-    const-string v0, "HwsPEhNWURJEWEcOEUFWVxEW"
+    const-string v0, "wxeba90b404da396af"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooO0o0:Ljava/lang/String;
 
-    const-string v0, "WUVaREpcUEBGWA=="
+    const-string v0, "1604831060"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooO0o:Ljava/lang/String;
 
-    const-string v0, "HAcCGA=="
+    const-string v0, "tthh"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooO0oO:Ljava/lang/String;
 
-    const-string v0, "AAAAFhcKBRIRCxg="
+    const-string v0, "hsjfeedback"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooO0oo:Ljava/lang/String;
 
-    const-string v0, "AAAAEx4AFBQ="
+    const-string v0, "hsjcloud"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooO:Ljava/lang/String;
 
-    const-string v0, "Cx8FBRYLExEWHA=="
+    const-string v0, "clouddraft"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooOO0:Ljava/lang/String;
 
-    const-string v0, "WkNSR0Y="
+    const-string v0, "20874"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooOO0O:Ljava/lang/String;
 
-    const-string v0, "WUNeSUNb"
+    const-string v0, "104914"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooOO0o:Ljava/lang/String;
 
-    const-string v0, "WUFbQ0tdUkRHWA=="
+    const-string v0, "1213923470"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooOOO0:Ljava/lang/String;
 
-    const-string v0, "UENYQ0BXV0BBWkBdR0paVQ=="
+    const-string v0, "8023286012377854"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooOOO:Ljava/lang/String;
 
-    const-string v0, "W0NfSUVbV0U="
+    const-string v0, "30597465"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooOOOO:Ljava/lang/String;
 
-    const-string v0, "CxYIFkEMUkVFWUNfFkBYVg=="
+    const-string v0, "cebf3c355105f277"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooOOOo:Ljava/lang/String;
 
-    const-string v0, "WkNYREJWUEhBXUZZRUY="
+    const-string v0, "20240918155354"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooOOo0:Ljava/lang/String;
 
-    const-string v0, "WUJbSUJf"
+    const-string v0, "111900"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooOOo:Ljava/lang/String;
 
-    const-string v0, "XkNaSUtZ"
+    const-string v0, "600996"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooOOoo:Ljava/lang/String;
 
-    const-string v0, "C0RdERZXBBYTXEcPRUJcWQ=="
+    const-string v0, "c77ad8efc44e5038"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooOo00:Ljava/lang/String;
 
-    const-string v0, "DBYMEQcDFQ=="
+    const-string v0, "default"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooOo0:Ljava/lang/String;
 
-    const-string v0, "IjALKSULLUI+CR8aIx9ZGwAeDR0="
+    const-string v0, "JCaYWdL2NalpSm6zpnen"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooOo0O:Ljava/lang/String;
 
-    const-string v0, "WUZTRkJaVEI="
+    const-string v0, "15960552"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooOo0o:Ljava/lang/String;
 
-    const-string v0, "RhsZGg=="
+    const-string v0, ".hsj"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooOo:Ljava/lang/String;
 
-    const-string v0, "UDZTNUBcJTY="
+    const-string v0, "8E9E23DF"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooOoO0:Ljava/lang/String;
 
-    const-string v0, "CxwHXhoGCR8eBwFEGBMBBR8GDQFEMTE7KD8+Nz8rJTwsKS8xOCM="
+    const-string v0, "com.hihonor.handover.ACTION_LAUNCH_APP"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooOooO:Ljava/lang/String;
 
-    const-string v0, "CxwHXhoGCR8eBwFEGBMBBR8GDQFEMTE7KD8+NzI6IC0rICQxNzsrPjYgNzUi"
+    const-string v0, "com.hihonor.handover.ACTION_APP_DATA_HANDOVER"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->OooOooo:Ljava/lang/String;
 
-    const-string v0, "KTA+OT0hPjEgOCwuMSYuPjgxJjclJjc9PjYiJz41Nj4uMjgxKycjJjs7OA=="
+    const-string v0, "ACTION_APP_DATA_HANDOVER_FROM_FLASHACTIVITY"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->Oooo000:Ljava/lang/String;
 
-    const-string v0, "ITcrMSsGA0E="
+    const-string v0, "IDAAYib1"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->Oooo00O:Ljava/lang/String;
 
-    const-string v0, "IxIwChcVLB0nHhkpCBUWUhIgOkAgJQpeVykaWT4fCjA3ICEFITQkHRY3WUU0JxAMHENaIDExHSEuOTtWDxYyUAsYNisnFDMXMlg7IDRcNRgSL0YjOzgeLiIUMQBeIBU6URk6DUNeFQArLjE6QysIOCIJFygWETAHF0Q8BwohLDQlX0MtAjgaAiMeRB0cGycIAEAeNDBdLBcCHUUmCBcDKEVDDCpSNTNeDwUAEFwNBRFbSkMpOlhaQhshExNDAUYsNhkqAhceOQkPPEI5GTgpLSEsEjMgMD4GQyU/GxpaVSU7GEIkQ11eU0knUSAEPV0XFQciDBItXytfMh0VPkcwGBQAKUIROwcLRkMrVQUoUDYpNhE+OAc0EBdcIgUILQIpPSMnRjVeGSICARcaFBdANQRJBTgoOkYdVhchDhRbEj0HVkkFHRA9RCMrKRUnLiQGJTw4DAkhVU4="
+    const-string v0, "KaZzezMmWvjCxgy3bPR3JUx16Yj1MuzBXAQuIGNmdX85DOcfl15AAAuRDII9nfB8xrFYHuCgZ+QPF3ThbG5IKJqORdYs4PgU0iJe04erDOAJ+XbHPfvXfyCmg6SfzQDGO/1BcHjjPt4oszWxh3tDB2Mgru6LxelI53dY8EA1nupx/guc4+3YR+02iNrc3i5FFkEcgnQzeL0VxHYERFbAOQNv+VUkh54UKp1N3/129W9SnM/xtwRdaG/Y0SmeV4ZhfoH2aSta61D4uX8ECFcQYwDxd6RwgLrYUPM6G1xRridpde/Tt9mKBJ4r7gQfg1bOh79uucW4QDHeWFWlUNWmyQ=="
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/Oooo000;->Oooo00o:Ljava/lang/String;
 
@@ -327,12 +267,10 @@
     .line 2
     sput-boolean v0, Lo00OO0o0/Oooo000;->OooOoOO:Z
 
-    const-string v1, "CR0OAh0GBV4CDQAFBQAMBEpfRx0PBFwHFBEeCxpEGAEFEQIfRxcYEQUOAxwVRw=="
+    const-string v1, "android.resource://net.huanci.hsjpro/drawable/"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     sput-object v1, Lo00OO0o0/Oooo000;->OooOoo0:Ljava/lang/String;
 

@@ -1,0 +1,31 @@
+package com.qq.e.comm.plugin;
+
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+
+
+class w00 {
+    private static final AtomicInteger a = new AtomicInteger(1);
+
+    static v00 a(wt wtVar);
+
+    static JSONObject a(List<v00> list) {
+        if (list == null || list.size() <= 0) {
+            return null;
+        }
+        JSONArray jSONArray = new JSONArray();
+        for (int i = 0; i < list.size(); i++) {
+            jSONArray.put(new jn(list.get(i).c()).a());
+        }
+        jn jnVarB = q00.b();
+        jnVarB.a("perfs", jSONArray);
+        return jnVarB.a();
+    }
+
+    static v00 a(int i, String str) {
+        return new v00(i, str);
+    }
+}

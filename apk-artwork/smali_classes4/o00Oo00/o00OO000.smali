@@ -462,12 +462,10 @@
     .line 6
     invoke-static {p0}, Lcn/fly/verify/FlyVerify;->setTimeOut(I)V
 
-    const-string p0, "BhYeXhoaAB4TAV0CAxgfEx9eCRcLAAYKE14jDRA8FQAGBwk0ARIGHxUuBREAHBYY"
+    const-string p0, "net.huanci.hsjpro.adapter.SecVerifyDialogAdapter"
 
     .line 7
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-static {p0}, Lcn/fly/verify/FlyVerify;->setAdapterFullName(Ljava/lang/String;)V
 

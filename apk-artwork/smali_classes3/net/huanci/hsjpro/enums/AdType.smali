@@ -40,11 +40,9 @@
     .line 1
     new-instance v0, Lnet/huanci/hsjpro/enums/AdType;
 
-    const-string v1, "JjwkNQ=="
+    const-string v1, "NONE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -55,11 +53,9 @@
     .line 2
     new-instance v1, Lnet/huanci/hsjpro/enums/AdType;
 
-    const-string v3, "JzUsOTEuLQ=="
+    const-string v3, "OFFICAL"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -70,11 +66,9 @@
     .line 3
     new-instance v3, Lnet/huanci/hsjpro/enums/AdType;
 
-    const-string v5, "KjYjKjs8"
+    const-string v5, "BEIZIS"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -85,11 +79,9 @@
     .line 4
     new-instance v5, Lnet/huanci/hsjpro/enums/AdType;
 
-    const-string v7, "Lzc+"
+    const-string v7, "GDT"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -100,11 +92,9 @@
     .line 5
     new-instance v7, Lnet/huanci/hsjpro/enums/AdType;
 
-    const-string v9, "MjsrPjU2NA=="
+    const-string v9, "ZHANGYU"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -115,11 +105,9 @@
     .line 6
     new-instance v9, Lnet/huanci/hsjpro/enums/AdType;
 
-    const-string v11, "JTYjIzo6"
+    const-string v11, "MEISHU"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 
@@ -130,11 +118,9 @@
     .line 7
     new-instance v11, Lnet/huanci/hsjpro/enums/AdType;
 
-    const-string v13, "MTw/JCcm"
+    const-string v13, "YOUTUI"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/4 v14, 0x6
 
@@ -145,11 +131,9 @@
     .line 8
     new-instance v13, Lnet/huanci/hsjpro/enums/AdType;
 
-    const-string v15, "JDokNysq"
+    const-string v15, "LINGYE"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/4 v14, 0x7
 

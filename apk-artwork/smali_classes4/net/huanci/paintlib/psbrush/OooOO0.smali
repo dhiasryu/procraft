@@ -63,12 +63,10 @@
 
     invoke-direct {v0, p0, p1, p2, v1}, Ljava/lang/String;-><init>([BIILjava/nio/charset/Charset;)V
 
-    const-string p0, "NAZaQEJf"
+    const-string p0, "\\u0000"
 
     .line 2
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     const-string p1, ""
 
@@ -217,11 +215,9 @@
     :cond_0
     new-instance p0, Ljava/lang/ArrayIndexOutOfBoundsException;
 
-    const-string p1, "KgYMFhcdQR4fHFMGEQAIBFAVBhwfFxpPFR9QGhYLFFJbQRIJHBYZ"
+    const-string p1, "Buffer not large enough to read 4 bytes"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-direct {p0, p1}, Ljava/lang/ArrayIndexOutOfBoundsException;-><init>(Ljava/lang/String;)V
 

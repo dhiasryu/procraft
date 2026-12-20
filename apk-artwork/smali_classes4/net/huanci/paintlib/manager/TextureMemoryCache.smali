@@ -55,11 +55,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "PBYSBAcdBD0VBRwYCTEOAhgV"
+    const-string v0, "TextureMemoryCache"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/manager/TextureMemoryCache;->OooO:Ljava/lang/String;
 

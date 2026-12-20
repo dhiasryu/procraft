@@ -32,11 +32,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/enums/BlitType;
 
-    const-string v1, "Kj8jJC07OCA1NzcjIjcsNQ=="
+    const-string v1, "BLIT_TYPE_DIRECT"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -47,11 +45,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/enums/BlitType;
 
-    const-string v3, "Kj8jJC07OCA1NyM4NT86LSQ="
+    const-string v3, "BLIT_TYPE_PREMULT"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -62,11 +58,9 @@
     .line 3
     new-instance v3, Lnet/huanci/paintlib/enums/BlitType;
 
-    const-string v5, "Kj8jJC07OCA1NzcvICAqLCU8PA=="
+    const-string v5, "BLIT_TYPE_DEPREMULT"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -77,11 +71,9 @@
     .line 4
     new-instance v5, Lnet/huanci/paintlib/enums/BlitType;
 
-    const-string v7, "Kj8jJC07OCA1NyYkICAqLCU8PA=="
+    const-string v7, "BLIT_TYPE_UNPREMULT"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 

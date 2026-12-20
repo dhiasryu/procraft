@@ -42,22 +42,18 @@
 .method public onStartFailed(Ljava/lang/Exception;)V
     .locals 3
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "DxceUB0BMgQRGgcsERsDBBRKSA=="
+    const-string v2, "gdt onStartFailed: "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -84,18 +80,14 @@
 .method public onStartSuccess()V
     .locals 2
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "DxceUB0BMgQRGgc5BREMBAMDUlM="
+    const-string v1, "gdt onStartSuccess: "
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 

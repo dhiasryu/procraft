@@ -49,11 +49,9 @@
 
     move-result-object v0
 
-    const-string v1, "AxYTNhsDFRUCLgELFx8KDwQ="
+    const-string v1, "keyFilterFragment"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lnet/huanci/hsjpro/fragments/BaseDialogFragment;->OooOOo0(Landroidx/fragment/app/FragmentManager;Ljava/lang/String;)V
 

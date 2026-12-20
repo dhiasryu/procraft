@@ -87,75 +87,59 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "HQMGHxMLIhwfHRcoAgccCQ=="
+    const-string v0, "uploadCloudBrush"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/fragments/ChooseBrushFragment;->OooOoo0:Ljava/lang/String;
 
-    const-string v0, "BRISIxcDBBMEKxwfHgY="
+    const-string v0, "maxSelectCount"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/fragments/ChooseBrushFragment;->OooOoo:Ljava/lang/String;
 
-    const-string v0, "BRYYFxc7Dj8eDTUDHBc="
+    const-string v0, "mergeToOneFile"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/fragments/ChooseBrushFragment;->OooOooO:Ljava/lang/String;
 
-    const-string v0, "GxYGFREbIh8AEQEDFxobNQkADQ=="
+    const-string v0, "selectCopyrightType"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/fragments/ChooseBrushFragment;->OooOooo:Ljava/lang/String;
 
-    const-string v0, "GAEFBBcMFTMfGAoYGRUHFQ=="
+    const-string v0, "protectCopyright"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/fragments/ChooseBrushFragment;->Oooo000:Ljava/lang/String;
 
-    const-string v0, "CgEfAxo7GAAV"
+    const-string v0, "brushType"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/fragments/ChooseBrushFragment;->Oooo00O:Ljava/lang/String;
 
-    const-string v0, "BRIYFxsB"
+    const-string v0, "margin"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/fragments/ChooseBrushFragment;->Oooo00o:Ljava/lang/String;
 
-    const-string v0, "GxsFByYWERU="
+    const-string v0, "showType"
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/fragments/ChooseBrushFragment;->Oooo0:Ljava/lang/String;
 
@@ -805,11 +789,9 @@
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v5, "Nw=="
+    const-string v5, "_"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -866,11 +848,9 @@
 
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "CgEfLxYOFRE="
+    const-string v0, "bru_data"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -975,12 +955,10 @@
 
     invoke-direct {v2}, Landroid/content/Intent;-><init>()V
 
-    const-string v4, "DhoGFSIOFRg="
+    const-string v4, "filePath"
 
     .line 18
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v2, v4, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
@@ -1029,30 +1007,24 @@
     goto :goto_2
 
     :cond_3
-    const-string v3, "CgEfAxohAB0VGw=="
+    const-string v3, "brushNames"
 
     .line 24
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3, v1}, Landroid/content/Intent;->putStringArrayListExtra(Ljava/lang/String;Ljava/util/ArrayList;)Landroid/content/Intent;
 
-    const-string v1, "CgEfAxomBQM="
+    const-string v1, "brushIds"
 
     .line 25
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v2, v1, v4}, Landroid/content/Intent;->putStringArrayListExtra(Ljava/lang/String;Ljava/util/ArrayList;)Landroid/content/Intent;
 
-    const-string v1, "CgEfAxo7GAAV"
+    const-string v1, "brushType"
 
     .line 26
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget v3, p0, Lnet/huanci/hsjpro/fragments/ChooseBrushFragment;->OooOoO:I
 
@@ -1204,7 +1176,7 @@
 
     const-string v4, ""
 
-    const-string v5, "DhoGFSIOFRg="
+    const-string v5, "filePath"
 
     if-ne v0, v1, :cond_3
 
@@ -1239,18 +1211,15 @@
     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
 
     .line 11
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v5
 
     invoke-virtual {v0, v1, v4}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    const-string v1, "CgEfAxo7GAAV"
+    const-string v1, "brushType"
 
     .line 12
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget v2, p0, Lnet/huanci/hsjpro/fragments/ChooseBrushFragment;->OooOoO:I
 
@@ -1333,9 +1302,8 @@
     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
 
     .line 22
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v5
 
     invoke-virtual {v0, v1, v4}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 

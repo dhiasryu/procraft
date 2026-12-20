@@ -148,12 +148,10 @@
     .locals 3
 
     :try_start_0
-    const-string v0, "BSMFAAcf"
+    const-string v0, "mPopup"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Lcom/mob/tools/utils/ReflectHelper;->getInstanceField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
@@ -192,12 +190,10 @@
     :catchall_0
     move-exception v0
 
-    const-string v1, "Cx8PEQAjCAMEKhIJGxUdDgUeDA=="
+    const-string v1, "clearListBackground"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
 

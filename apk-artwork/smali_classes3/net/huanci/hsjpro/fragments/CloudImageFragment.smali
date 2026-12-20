@@ -262,21 +262,17 @@
 
     invoke-direct {v1}, Landroid/os/Bundle;-><init>()V
 
-    const-string v2, "GBoJPR0LBBw8AQAe"
+    const-string v2, "picModelList"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2, p0}, Landroid/os/Bundle;->putParcelableArrayList(Ljava/lang/String;Ljava/util/ArrayList;)V
 
-    const-string p0, "IzYzLz8uOS8jLT81Mz06LyQ="
+    const-string p0, "KEY_MAX_SEL_COUNT"
 
     .line 4
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {v1, p0, p1}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
@@ -348,11 +344,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "RA=="
+    const-string v3, ","
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -608,12 +602,10 @@
 
     if-eqz v0, :cond_0
 
-    const-string v2, "GBoJPR0LBBw8AQAe"
+    const-string v2, "picModelList"
 
     .line 2
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Landroid/os/Bundle;->getParcelableArrayList(Ljava/lang/String;)Ljava/util/ArrayList;
 
@@ -621,12 +613,10 @@
 
     iput-object v2, p0, Lnet/huanci/hsjpro/fragments/CloudImageFragment;->Oooo00o:Ljava/util/ArrayList;
 
-    const-string v2, "IzYzLz8uOS8jLT81Mz06LyQ="
+    const-string v2, "KEY_MAX_SEL_COUNT"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2, v1}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
 

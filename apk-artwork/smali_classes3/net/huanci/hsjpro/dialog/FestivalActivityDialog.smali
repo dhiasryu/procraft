@@ -443,12 +443,10 @@
 
     if-eqz v0, :cond_0
 
-    const-string v1, "BRwOFR4="
+    const-string v1, "model"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/os/Bundle;->getParcelable(Ljava/lang/String;)Landroid/os/Parcelable;
 
@@ -458,12 +456,10 @@
 
     iput-object v1, p0, Lnet/huanci/hsjpro/dialog/FestivalActivityDialog;->OooOOOo:Lnet/huanci/hsjpro/model/FestivalActivityModel;
 
-    const-string v1, "CRAeGQQGFQk5DAA="
+    const-string v1, "activityIds"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
 

@@ -11,11 +11,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "PQcDHAE="
+    const-string v0, "Utils"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo0oo/o0000;->OooO00o:Ljava/lang/String;
 

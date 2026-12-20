@@ -321,219 +321,165 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "HAoaFQ=="
+    const-string v0, "type"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o000OO:Ljava/lang/String;
 
-    const-string v0, "AR4LFxc/AAQY"
+    const-string v0, "imagePath"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0000O:Ljava/lang/String;
 
-    const-string v0, "DhoGFSIOFRg="
+    const-string v0, "filePath"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0000OO0:Ljava/lang/String;
 
-    const-string v0, "HhoOFR0/AAQY"
+    const-string v0, "videoPath"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0000OO:Ljava/lang/String;
 
-    const-string v0, "GAYIHBscCSQJGBY="
+    const-string v0, "publishType"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0000OOO:Ljava/lang/String;
 
-    const-string v0, "HhoZGRADBCMECQcfAw=="
+    const-string v0, "visibleStatus"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0000OOo:Ljava/lang/String;
 
-    const-string v0, "HBweER4jCB4VKxwfHgY="
+    const-string v0, "totalLineCount"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0000Oo0:Ljava/lang/String;
 
-    const-string v0, "CR0DHTQdAB0VKxwfHgY="
+    const-string v0, "animFrameCount"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0000Oo:Ljava/lang/String;
 
-    const-string v0, "AR4LFxcYCBQEAA=="
+    const-string v0, "imagewidth"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0000OoO:Ljava/lang/String;
 
-    const-string v0, "AR4LFxcnBBkXAAc="
+    const-string v0, "imageHeight"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0000o0:Ljava/lang/String;
 
-    const-string v0, "AQAuFRAaBg=="
+    const-string v0, "isDebug"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0000o0O:Ljava/lang/String;
 
-    const-string v0, "CRAeGQQKKBQ="
+    const-string v0, "activeId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0000o0o:Ljava/lang/String;
 
-    const-string v0, "CRAeGQQKLxEdDQ=="
+    const-string v0, "activeName"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0000o:Ljava/lang/String;
 
-    const-string v0, "CxwEBBMGDyAZCw=="
+    const-string v0, "containPic"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0000oO0:Ljava/lang/String;
 
-    const-string v0, "CxIEBhMcNhkUHBs="
+    const-string v0, "canvasWidth"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0000oOO:Ljava/lang/String;
 
-    const-string v0, "CxIEBhMcKRUZDxse"
+    const-string v0, "canvasHeight"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0000oOo:Ljava/lang/String;
 
-    const-string v0, "AxYTNAAOFjkUDRI="
+    const-string v0, "keyDrawIdea"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0000oo0:Ljava/lang/String;
 
-    const-string v0, "HxwYFDYdABYEIRc="
+    const-string v0, "wordDraftId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0000ooO:Ljava/lang/String;
 
-    const-string v0, "IzYzLzshNTU+PCw6JTAjKCM4NycjPTc="
+    const-string v0, "KEY_INTENT_PUBLISH_TIME"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o000:Ljava/lang/String;
 
-    const-string v0, "IzYzLzshNTU+PCw6JTAjKCM4NzonMTUqPj8+JCo="
+    const-string v0, "KEY_INTENT_PUBLISH_IMAGE_ONLY"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o000O000:Ljava/lang/String;
 
-    const-string v0, "IzYzLzshNTU+PCwpPyc9MjU="
+    const-string v0, "KEY_INTENT_COURSE"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o000OoO:Ljava/lang/String;
 
-    const-string v0, "IzYzLzshNTU+PCwnNEc="
+    const-string v0, "KEY_INTENT_MD5"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o000O0o:Ljava/lang/String;
 
-    const-string v0, "IzYzLzouMi8jJyYkNA=="
+    const-string v0, "KEY_HAS_SOUND"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o000Ooo:Ljava/lang/String;
 
-    const-string v0, "DRcDBBcLNh8CAw=="
+    const-string v0, "editedWork"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o000O0O:Ljava/lang/String;
 
-    const-string v0, "AhwDHjMMFRkGDQ=="
+    const-string v0, "joinActive"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o000Oo0:Ljava/lang/String;
 
-    const-string v0, "HBINAw=="
+    const-string v0, "tags"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o000O00:Ljava/lang/String;
 
-    const-string v0, "ABIZLwEWEi8ECRQZ"
+    const-string v0, "has_sys_tags"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o000O00O:Ljava/lang/String;
 
@@ -1138,12 +1084,10 @@
 
     if-nez p1, :cond_0
 
-    const-string p1, "jM72leHuhc/RjvLFmeb2id/f"
+    const-string p1, "作品信息错误"
 
     .line 5
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -1161,11 +1105,9 @@
     .line 8
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/PublishActivity;->OooOooO:Landroid/widget/TextView;
 
-    const-string v0, "j8/8mMz+"
+    const-string v0, "编辑"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -1928,33 +1870,27 @@
 
     move-result-object v0
 
-    const-string v1, "jvz6l9bV"
+    const-string v1, "提示"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 3
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->Oooo0O0(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 
     move-result-object v0
 
-    const-string v1, "gMzzmfHHhc3sjeDrl+7kicXHju7Pl977h+XAjc3ilcL+hOHSh8/ml9PBhN7qgNXrmfLmh/vZjvrqlu7mhcrKjfzFmNXuhODnh8/1l8n3huTLjuTKlffchur0jM72leHuhP/hjcvplf3AifPNjM/wmNDEht7Rj+PsleP3hPjQgerOleHJjszx"
+    const-string v1, "这部作品看起来笔数很少呢，确定要选择所有人可见吗？绘画无关的作品发布可能会被管理员删除哦！"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 4
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOoo(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 
     move-result-object v0
 
-    const-string v1, "j9LEldz1"
+    const-string v1, "确定"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v2, Lnet/huanci/hsjpro/activities/PublishActivity$OooOO0;
 
@@ -1965,11 +1901,9 @@
 
     move-result-object v0
 
-    const-string v1, "jfXnlubWh+TJ"
+    const-string v1, "再改改"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -2421,12 +2355,10 @@
 
     if-nez v0, :cond_1
 
-    const-string v0, "gNzdmfLmh/vZjMvqlMrFhPj2j8LRltLoht3Oh8/r"
+    const-string v0, "请选择一个分类标签！"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_WARNING:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -2673,11 +2605,9 @@
 
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "RA=="
+    const-string v2, ","
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2777,11 +2707,10 @@
 
     move-result-object v1
 
-    const-string v2, "RA=="
+    const-string v2, ","
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
     invoke-virtual {v1, v3}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -2792,9 +2721,7 @@
 
     move-result-object p1
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p1, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -2959,16 +2886,15 @@
 
     move-result v0
 
-    const-string v2, "jc3imdn3hPXEjM7KmPHShP/hj/3amM32iPf8h8/mmN3bhvLJjMjqlMvnhODX"
+    const-string v2, "很高兴你能发现这里，说点什么吧"
 
     if-nez v0, :cond_3
 
     .line 11
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/PublishActivity;->OooOoOO:Lnet/huanci/hsjpro/views/AtEditText;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
     invoke-virtual {v0, v3}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
@@ -3019,9 +2945,7 @@
     .line 17
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/PublishActivity;->OooOoOO:Lnet/huanci/hsjpro/views/AtEditText;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
@@ -3443,11 +3367,9 @@
     .line 68
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/PublishActivity;->Oooo0o0:Landroid/widget/TextView;
 
-    const-string v1, "j+fRmdD3h/rlj9vVn87nhM/1gfPjn87m"
+    const-string v1, "画题投稿（必选）"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -3516,11 +3438,9 @@
     goto :goto_7
 
     :cond_f
-    const-string v1, "gPTAmP//"
+    const-string v1, "自荐"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 77
     :goto_7
@@ -3541,11 +3461,9 @@
 
     invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "SF5K"
+    const-string v1, " - "
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3575,11 +3493,9 @@
     .line 1
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/PublishActivity;->OooOooO:Landroid/widget/TextView;
 
-    const-string v1, "jfz7lcrs"
+    const-string v1, "发布"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -3706,11 +3622,9 @@
     .line 19
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/PublishActivity;->OooOoOO:Lnet/huanci/hsjpro/views/AtEditText;
 
-    const-string v4, "jc3imdn3hPXEjM7KmPHShP/hj/3amM32iPf8h8/mmN3bhvLJjMjqlMvnhODX"
+    const-string v4, "很高兴你能发现这里，说点什么吧"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
@@ -3807,11 +3721,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "DhoGFUhATg=="
+    const-string v3, "file://"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3892,14 +3804,12 @@
     return-void
 
     :cond_0
-    const-string v3, "KR0OAh0GBVA="
+    const-string v3, "Android "
 
     .line 2
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    const-string v3, "EA=="
+    const-string v3, "x"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
     .line 3
     iget-wide v5, v0, Lnet/huanci/hsjpro/activities/PublishActivity;->OooOOO0:J
@@ -4043,12 +3953,10 @@
     .line 12
     invoke-virtual {v7}, Lnet/huanci/hsjpro/watermark/WaterMarkParams;->calAliParams()V
 
-    const-string v7, "HxIeFQAiAAIbIRc="
+    const-string v7, "waterMarkId"
 
     .line 13
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     iget-object v9, v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0OOO0o:Lnet/huanci/hsjpro/watermark/WaterMarkParams;
 
@@ -4060,12 +3968,10 @@
 
     invoke-virtual {v10, v7, v9}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v7, "HA=="
+    const-string v7, "t"
 
     .line 14
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     iget-object v9, v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0OOO0o:Lnet/huanci/hsjpro/watermark/WaterMarkParams;
 
@@ -4079,25 +3985,19 @@
 
     invoke-virtual {v10, v7, v9}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v7, "Dw=="
+    const-string v7, "g"
 
     .line 15
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
-    const-string v9, "BgQ="
+    const-string v9, "nw"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-virtual {v10, v7, v9}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 16
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     iget-object v7, v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0OOO0o:Lnet/huanci/hsjpro/watermark/WaterMarkParams;
 
@@ -4109,12 +4009,10 @@
 
     invoke-virtual {v10, v3, v7}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v3, "EQ=="
+    const-string v3, "y"
 
     .line 17
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     iget-object v7, v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0OOO0o:Lnet/huanci/hsjpro/watermark/WaterMarkParams;
 
@@ -4126,12 +4024,10 @@
 
     invoke-virtual {v10, v3, v7}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v3, "GA=="
+    const-string v3, "p"
 
     .line 18
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     iget-object v7, v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0OOO0o:Lnet/huanci/hsjpro/watermark/WaterMarkParams;
 
@@ -4145,12 +4041,10 @@
 
     invoke-virtual {v10, v3, v7}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v3, "HhwMFgEKFQ=="
+    const-string v3, "voffset"
 
     .line 19
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -4158,12 +4052,10 @@
 
     invoke-virtual {v10, v3, v7}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v3, "Hx44HwYOFRU="
+    const-string v3, "wmRotate"
 
     .line 20
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     iget-object v7, v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0OOO0o:Lnet/huanci/hsjpro/watermark/WaterMarkParams;
 
@@ -4196,12 +4088,10 @@
 
     if-eq v10, v12, :cond_8
 
-    const-string v7, "CwYeKA=="
+    const-string v7, "cutX"
 
     .line 25
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     iget v9, v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o00000oo:I
 
@@ -4211,12 +4101,10 @@
 
     invoke-virtual {v3, v7, v9}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v7, "CwYeKQ=="
+    const-string v7, "cutY"
 
     .line 26
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     iget v9, v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0000:I
 
@@ -4226,12 +4114,10 @@
 
     invoke-virtual {v3, v7, v9}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v7, "CwYeJxsLFRg="
+    const-string v7, "cutWidth"
 
     .line 27
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     iget v9, v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0000O00:I
 
@@ -4241,12 +4127,10 @@
 
     invoke-virtual {v3, v7, v9}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v7, "CwYeOBcGBhgE"
+    const-string v7, "cutHeight"
 
     .line 28
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     iget v9, v0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0000oo:I
 
@@ -5362,12 +5246,10 @@
 
     if-eqz v0, :cond_1
 
-    const-string v0, "jvHClsDOh+z5jfLwlMnUhc3ljMzElubW"
+    const-string v0, "您没有做任何修改"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_INFO:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -5381,12 +5263,10 @@
 
     if-eqz v0, :cond_2
 
-    const-string v0, "jt7Jle7HhP/hjcvpn87jid/Hj9vnlfL2"
+    const-string v0, "正在发布，请稍候"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_WARNING:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -5417,11 +5297,9 @@
 
     move-result-object v1
 
-    const-string v2, "jt7Jle7Hhc/ejufTlM/zhOPxjMzLlvPA"
+    const-string v2, "正在修改作品信息"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 14
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/utils/DialogHelper$o0000O0;->OooO0OO(Ljava/lang/String;)Lnet/huanci/hsjpro/utils/DialogHelper$o0000O0;
@@ -5474,11 +5352,9 @@
 
     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v3, "RA=="
+    const-string v3, ","
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5566,12 +5442,10 @@
 
     if-eqz v0, :cond_1
 
-    const-string v0, "jt7Jle7HhP/hjcvpn87jid/Hj9vnlfL2"
+    const-string v0, "正在发布，请稍候"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_WARNING:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -5603,12 +5477,10 @@
 
     invoke-virtual {v2}, Ljava/util/HashMap;->clear()V
 
-    const-string v2, "jt7Jle7Hhcj6jM/KlM/zhOPx"
+    const-string v2, "正在上传作品"
 
     .line 10
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 11
     iget v3, p0, Lnet/huanci/hsjpro/activities/PublishActivity;->Ooooo00:I
@@ -5620,12 +5492,10 @@
     if-ne v3, v4, :cond_3
 
     :cond_2
-    const-string v2, "jt7Jle7Hhcj6jM/KlenRhvn3"
+    const-string v2, "正在上传图片"
 
     .line 12
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 13
     :cond_3
@@ -6998,42 +6868,34 @@
     goto :goto_0
 
     :cond_0
-    const-string v0, "jMn4lffchP/fgNTr"
+    const-string v0, "互关可见"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     goto :goto_0
 
     :cond_1
-    const-string v0, "jMjvmPXFhMfBjfzFmNXu"
+    const-string v0, "仅自己可见"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     goto :goto_0
 
     :cond_2
-    const-string v0, "j8HjlMryhP/fgNTr"
+    const-string v0, "粉丝可见"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     goto :goto_0
 
     :cond_3
-    const-string v0, "jvrqlu7mhcrKjfzFmNXu"
+    const-string v0, "所有人可见"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 6
     :goto_0
@@ -7052,11 +6914,9 @@
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "RZTB+5fn2pX/+ZbS8w=="
+    const-string v0, "-立刻发布"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -7074,11 +6934,9 @@
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "RZbE6pT415X/+ZbS8w=="
+    const-string v0, "-定时发布"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -7186,12 +7044,10 @@
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
 
-    const-string v2, "RA=="
+    const-string v2, ","
 
     .line 8
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
 
@@ -7358,11 +7214,11 @@
 
     move-result-object v3
 
-    const-string v4, "VBEYTg=="
+    const-string v4, "<br>"
 
     const v5, 0x7f1109ad
 
-    const-string v6, "VFwMHxwbX0wSGk0="
+    const-string v6, "</font><br>"
 
     const/4 v7, 0x1
 
@@ -7422,16 +7278,14 @@
     if-eqz v9, :cond_0
 
     .line 11
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v4
 
     invoke-virtual {v11, v9}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
 
     .line 12
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v6
 
     invoke-virtual {v2, v9}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
 
@@ -7471,22 +7325,18 @@
     invoke-virtual {v2, v9}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
 
     :cond_0
-    const-string v9, "VBUFHgZPAh8cBwFXUlFaUUlBLDBITg=="
+    const-string v9, "<font color=\"#5091DC\">"
 
     .line 14
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-virtual {v11, v9}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
 
     :cond_1
-    const-string v9, "Sw=="
+    const-string v9, "#"
 
     .line 15
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-virtual {v11, v9}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
 
@@ -7533,12 +7383,10 @@
     goto/16 :goto_0
 
     :cond_2
-    const-string p1, "jvHCmfLmh/vZj+nulu3/hcrrj+fRmdD3hcj9jsjLmMTcht35j8nNlvj6htjPgNXrlsPtjsz8juTKlsH6h/rlj9vVk/Ltid/HjfvKmevLhcj9jsjLmMTcidbxjsLol+jrhuTLgdHyleLhiPf9juXalv3/hcrUi/Po"
+    const-string p1, "您选择的某些画题不满足等级投稿要求，无法投稿。请删除不满足要求的画题后重新提交。"
 
     .line 22
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     .line 23
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -7548,9 +7396,8 @@
     if-lez v3, :cond_3
 
     .line 24
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v6
 
     invoke-virtual {v2, p1}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
 
@@ -7590,9 +7437,8 @@
     invoke-virtual {v2, p1}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
 
     .line 26
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v4
 
     invoke-virtual {v2, p1}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
 
@@ -7938,12 +7784,10 @@
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v1, "GBIeGA=="
+    const-string v1, "path"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget-object v2, p0, Lnet/huanci/hsjpro/activities/PublishActivity;->OooooOo:Ljava/lang/String;
 
@@ -8001,12 +7845,10 @@
 
     if-ne p1, p2, :cond_0
 
-    const-string p1, "AR4NIBMbCQ=="
+    const-string p1, "imgPath"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p3, p1}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -8035,12 +7877,10 @@
 
     iput-boolean p1, p0, Lnet/huanci/hsjpro/activities/PublishActivity;->OooOO0o:Z
 
-    const-string p1, "DAELBzsLBBE="
+    const-string p1, "drawIdea"
 
     .line 5
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p3, p1}, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;
 
@@ -8050,12 +7890,10 @@
 
     iput-object p1, p0, Lnet/huanci/hsjpro/activities/PublishActivity;->o00000:Lnet/huanci/hsjpro/model/result/idea/DrawIdea;
 
-    const-string p1, "CxwfAgEKLB8UDR86EQAMBBwRCh8P"
+    const-string p1, "courseModelParcelable"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p3, p1}, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;
 
@@ -8209,12 +8047,10 @@
 
     if-ne p1, p2, :cond_8
 
-    const-string p1, "OhYJHx8CBB4UPAoaFTkKGA=="
+    const-string p1, "RecommendTypeKey"
 
     .line 28
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p3, p1, v0}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
@@ -8222,12 +8058,10 @@
 
     iput p1, p0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0ooOO0:I
 
-    const-string p1, "OhYJHx8CBB4UOwcTHBckBAk="
+    const-string p1, "RecommendStyleKey"
 
     .line 29
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p3, p1, v0}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
@@ -8235,12 +8069,10 @@
 
     iput p1, p0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0ooOOo:I
 
-    const-string p1, "OhYJHx8CBB4UPAoaFTwODBU="
+    const-string p1, "RecommendTypeName"
 
     .line 30
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p3, p1}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -8270,11 +8102,9 @@
 
     invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "gPTAmP//QV1Q"
+    const-string v0, "自荐 - "
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -8304,11 +8134,9 @@
 
     invoke-virtual {p3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "SF5K"
+    const-string v0, " - "
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -8354,12 +8182,10 @@
 
     if-eq p1, p2, :cond_9
 
-    const-string p1, "jcTYlf3+hMjzjM72leHuhcj9jfzFlM3Bh+TJjd3wluXZhP/hjcvpn87u"
+    const-string p1, "已发布作品不可修改定时发布！"
 
     .line 38
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -8413,12 +8239,10 @@
 
     if-ne p1, p2, :cond_b
 
-    const-string p1, "HxIeFQAiAAIbOBIYER8c"
+    const-string p1, "waterMarkParams"
 
     .line 45
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p3, p1}, Landroid/content/Intent;->getSerializableExtra(Ljava/lang/String;)Ljava/io/Serializable;
 
@@ -8428,23 +8252,19 @@
 
     iput-object p1, p0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0OOO0o:Lnet/huanci/hsjpro/watermark/WaterMarkParams;
 
-    const-string p1, "GBoJJxsLFRg="
+    const-string p1, "picWidth"
 
     .line 46
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p3, p1, v2}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
     move-result p1
 
-    const-string p2, "GBoJOBcGBhgE"
+    const-string p2, "picHeight"
 
     .line 47
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p3, p2, v2}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
@@ -8466,12 +8286,10 @@
 
     if-ne p1, p2, :cond_c
 
-    const-string p1, "KzslPyEqPjE8KiYnLyAqMiU8PA=="
+    const-string p1, "CHOOSE_ALBUM_RESULT"
 
     .line 49
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p3, p1}, Landroid/content/Intent;->getParcelableArrayListExtra(Ljava/lang/String;)Ljava/util/ArrayList;
 
@@ -8485,7 +8303,7 @@
     :cond_c
     const/16 p2, 0x2716
 
-    const-string p3, "HQMGHxMLTBkdD0FEABwI"
+    const-string p3, "upload-img2.png"
 
     const/16 v0, 0x2717
 
@@ -8500,11 +8318,9 @@
 
     move-result-object p2
 
-    const-string v4, "HQMGHxMLTBkdD10aHhU="
+    const-string v4, "upload-img.png"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-direct {p1, p2, v4}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -8515,9 +8331,7 @@
 
     move-result-object v4
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-direct {p2, v4, p3}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -8563,12 +8377,10 @@
 
     if-lez v3, :cond_d
 
-    const-string v3, "ju/qldbIhN7Ngdjylt37hcjKWUlY"
+    const-string v3, "最大宽高比为1:2"
 
     .line 57
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v3}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -8676,9 +8488,7 @@
 
     move-result-object p2
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-direct {p1, p2, p3}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -8783,12 +8593,10 @@
 
     if-ne p1, v1, :cond_2
 
-    const-string p1, "junolMrih+Tfjv/rlM3Bh+TJjv3CmP//h/T/jeP7"
+    const-string p1, "暂不支持修改推荐意向"
 
     .line 8
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_WARNING:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -8861,12 +8669,10 @@
 
     if-ne p1, v0, :cond_5
 
-    const-string p1, "jd3wluXZhP/hjcvplM/zhOPxjunolMrihPXxgN3Sl875ic7hjfz7lcrsid7Oj87E"
+    const-string p1, "定时发布作品暂不允许编辑发布设置"
 
     .line 13
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -8987,22 +8793,18 @@
 
     if-eq v1, v2, :cond_8
 
-    const-string v1, "GxsFBy0ICBY="
+    const-string v1, "show_gif"
 
     .line 28
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
     :cond_8
-    const-string v0, "IzYzLyIqMz05PDolPiY2MTU="
+    const-string v0, "KEY_PERMITIONTYPE"
 
     .line 29
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x5
 
@@ -9029,12 +8831,10 @@
 
     invoke-direct {p1, p0, v0}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v0, "PDItLyYgMTkzNz8jIyY="
+    const-string v0, "TAG_TOPIC_LIST"
 
     .line 33
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lnet/huanci/hsjpro/activities/PublishActivity;->o0ooOoO:Ljava/util/ArrayList;
 
@@ -9045,12 +8845,10 @@
 
     if-eqz v0, :cond_a
 
-    const-string v0, "DAELBzsLBBE="
+    const-string v0, "drawIdea"
 
     .line 35
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lnet/huanci/hsjpro/activities/PublishActivity;->o00000:Lnet/huanci/hsjpro/model/result/idea/DrawIdea;
 
@@ -9062,24 +8860,20 @@
 
     if-eqz v0, :cond_b
 
-    const-string v0, "CxwfAgEKLB8UDR86EQAMBBwRCh8P"
+    const-string v0, "courseModelParcelable"
 
     .line 37
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lnet/huanci/hsjpro/activities/PublishActivity;->o00000OO:Lnet/huanci/paintlib/model/CourseModelParcelable;
 
     invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
 
     :cond_b
-    const-string v0, "HBIYBBUKFSQJGBY="
+    const-string v0, "tartgetType"
 
     .line 38
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget v1, p0, Lnet/huanci/hsjpro/activities/PublishActivity;->Ooooo00:I
 
@@ -9141,11 +8935,9 @@
 
     move-result-object v3
 
-    const-string v4, "HQMGHxMLTBkdD10aHhU="
+    const-string v4, "upload-img.png"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-direct {v1, v3, v4}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -9405,12 +9197,10 @@
 
     if-eqz v0, :cond_0
 
-    const-string p1, "jcTYlcLpif35j9vVlv3/hcrUh8/mmN3YiPDqj+zPlc7vhP/hgPPvlf3lh+fGjtDqlu3Kjszx"
+    const-string p1, "已将草稿提交，请通知开发者及时检查！"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_INFO:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

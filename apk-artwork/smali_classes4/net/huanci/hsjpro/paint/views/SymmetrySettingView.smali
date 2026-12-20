@@ -799,11 +799,10 @@
     .line 35
     iget-object v2, p0, Lnet/huanci/hsjpro/paint/views/SymmetrySettingView;->seekbar:Lnet/huanci/hsjpro/paint/views/AppSettingSeekbar;
 
-    const-string v0, "jvvAme/N"
+    const-string v0, "截面"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v0
 
     const/high16 v4, 0x40000000    # 2.0f
 

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:background="#00ffffff" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ProgressBar android:id="@id/wm_act_wmad_pro" android:visibility="gone" android:layout_width="match_parent" android:layout_height="10.0px" android:max="100" style="?android:progressBarStyleHorizontal" />
+    <FrameLayout android:id="@id/wm_custom_web_container" android:background="#00ffffff" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@id/wm_act_wmad_pro">
+        <com.wangmai.common.view.CustomWebView android:id="@id/wm_custom_web" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </FrameLayout>
+    <ImageView android:id="@id/wm_image_clear" android:background="@drawable/wm_close_icon" android:visibility="visible" android:layout_width="25.0dp" android:layout_height="25.0dp" android:layout_margin="15.0dp" android:scaleType="centerInside" android:layout_alignParentTop="true" android:layout_alignParentRight="true" />
+</RelativeLayout>

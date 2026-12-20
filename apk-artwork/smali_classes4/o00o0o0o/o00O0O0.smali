@@ -365,15 +365,14 @@
 .method public OooOo(III)I
     .locals 4
 
-    const-string v0, "HhoOFR1AAAYT"
+    const-string v0, "video/avc"
 
     const/4 v1, 0x0
 
     .line 1
     :try_start_0
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v0
 
     invoke-static {v2}, Landroid/media/MediaCodec;->createEncoderByType(Ljava/lang/String;)Landroid/media/MediaCodec;
 
@@ -385,9 +384,7 @@
     move-result-object v2
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v2, v0}, Landroid/media/MediaCodecInfo;->getCapabilitiesForType(Ljava/lang/String;)Landroid/media/MediaCodecInfo$CodecCapabilities;
 
@@ -1156,7 +1153,7 @@
 
     move v0, p3
 
-    const-string v2, "HhoOFR1AAAYT"
+    const-string v2, "video/avc"
 
     move-object v3, p5
 
@@ -1180,9 +1177,8 @@
 
     .line 5
     :try_start_0
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
     invoke-static {v3}, Landroid/media/MediaCodec;->createEncoderByType(Ljava/lang/String;)Landroid/media/MediaCodec;
 
@@ -1196,9 +1192,8 @@
     move-result-object v3
 
     .line 7
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v2
 
     invoke-virtual {v3, v4}, Landroid/media/MediaCodecInfo;->getCapabilitiesForType(Ljava/lang/String;)Landroid/media/MediaCodecInfo$CodecCapabilities;
 
@@ -1233,9 +1228,8 @@
     aget v3, v3, v8
 
     .line 12
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v2
 
     invoke-static {v8}, Landroid/media/MediaCodec;->createEncoderByType(Ljava/lang/String;)Landroid/media/MediaCodec;
 
@@ -1244,49 +1238,39 @@
     iput-object v8, v1, Lo00o0o0o/o00O0O0;->OooOO0:Landroid/media/MediaCodec;
 
     .line 13
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v2, v5, v7}, Landroid/media/MediaFormat;->createVideoFormat(Ljava/lang/String;II)Landroid/media/MediaFormat;
 
     move-result-object v2
 
-    const-string v8, "CxwGHwBCBx8CBRIe"
+    const-string v8, "color-format"
 
     .line 14
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     const v9, 0x7f000789
 
     invoke-virtual {v2, v8, v9}, Landroid/media/MediaFormat;->setInteger(Ljava/lang/String;I)V
 
-    const-string v8, "ChoeAhMbBA=="
+    const-string v8, "bitrate"
 
     .line 15
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v2, v8, v3}, Landroid/media/MediaFormat;->setInteger(Ljava/lang/String;I)V
 
-    const-string v3, "DgELHRdCExEEDQ=="
+    const-string v3, "frame-rate"
 
     .line 16
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3, p3}, Landroid/media/MediaFormat;->setInteger(Ljava/lang/String;I)V
 
-    const-string v3, "AV4MAhMCBF0ZBgcPAgQODQ=="
+    const-string v3, "i-frame-interval"
 
     .line 17
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3, p3}, Landroid/media/MediaFormat;->setInteger(Ljava/lang/String;I)V
 
@@ -1318,11 +1302,9 @@
     .line 21
     new-instance v0, Landroid/os/HandlerThread;
 
-    const-string v2, "DR8NMx0LBBM="
+    const-string v2, "elgCodec"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v0, v2}, Landroid/os/HandlerThread;-><init>(Ljava/lang/String;)V
 

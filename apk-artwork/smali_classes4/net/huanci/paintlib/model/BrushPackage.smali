@@ -258,11 +258,9 @@
 
     if-eqz v0, :cond_0
 
-    const-string v1, "ABoZLw=="
+    const-string v1, "his_"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -339,44 +337,36 @@
     .line 8
     iget-object v0, p0, Lnet/huanci/paintlib/model/BrushPackage;->mBuildInEraserIds:Ljava/util/ArrayList;
 
-    const-string v1, "GBorGxYIKCMkWDgcOBA+KAEDMgZbIQ=="
+    const-string v1, "piAkdgIST0KvHbQIqsZu1Q"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 9
     iget-object v0, p0, Lnet/huanci/paintlib/model/BrushPackage;->mBuildInEraserIds:Ljava/util/ArrayList;
 
-    const-string v1, "HAkoFz83BxUjATgtJkMONCldDjxaBw=="
+    const-string v1, "tzBgMXfeSiKGV1aUY-fO0w"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 10
     iget-object v0, p0, Lnet/huanci/paintlib/model/BrushPackage;->mBuildInEraserIds:Ljava/util/ArrayList;
 
-    const-string v1, "D0I5HT8MJBUkLTwGISY7KCEbMhQcIQ=="
+    const-string v1, "g1SmMcEeTEOlQTTIQkZgvQ"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 11
     iget-object v0, p0, Lnet/huanci/paintlib/model/BrushPackage;->mBuildInEraserIds:Ljava/util/ArrayList;
 
-    const-string v1, "LTIuJSI+DTMjWjQoEgAmACoTUSZfMQ=="
+    const-string v1, "EADUPQlCS2GBbrIaZc9U5A"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 

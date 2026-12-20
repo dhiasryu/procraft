@@ -374,9 +374,9 @@
 .method public clearAllTables()V
     .locals 4
 
-    const-string v0, "PjIpJSci"
+    const-string v0, "VACUUM"
 
-    const-string v1, "OCErNz8uQQcRBCwJGBcMCgAfAR0eWDQ6LTxZ"
+    const-string v1, "PRAGMA wal_checkpoint(FULL)"
 
     .line 1
     invoke-super {p0}, Landroidx/room/RoomDatabase;->assertNotMainThread()V
@@ -394,48 +394,38 @@
     :try_start_0
     invoke-super {p0}, Landroidx/room/RoomDatabase;->beginTransaction()V
 
-    const-string v3, "LDYmNSYqQTYiJz5KEBEDDgUUNxcYERQbPhYZBBY1BBMcChA="
+    const-string v3, "DELETE FROM `cloud_draft_file_task`"
 
     .line 4
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroidx/sqlite/db/SupportSQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v3, "LDYmNSYqQTYiJz5KEBEDDgUUNxcYERQbPhYZBBYK"
+    const-string v3, "DELETE FROM `cloud_draft_file`"
 
     .line 5
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroidx/sqlite/db/SupportSQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v3, "LDYmNSYqQTYiJz5KEBEDDgUUNxcYERQbAQ=="
+    const-string v3, "DELETE FROM `cloud_draft`"
 
     .line 6
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroidx/sqlite/db/SupportSQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v3, "LDYmNSYqQTYiJz5KEBEDDgUUNxcYERQbPhYfBBcPAhI="
+    const-string v3, "DELETE FROM `cloud_draft_folder`"
 
     .line 7
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroidx/sqlite/db/SupportSQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v3, "LDYmNSYqQTYiJz5KEBYdABYENxIEFC0JDhwUDQE1HR0LCBYJNwEPEx0dBRA="
+    const-string v3, "DELETE FROM `draft_and_folder_modify_record`"
 
     .line 8
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroidx/sqlite/db/SupportSQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
@@ -448,9 +438,7 @@
     invoke-super {p0}, Landroidx/room/RoomDatabase;->endTransaction()V
 
     .line 11
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v2, v1}, Landroidx/sqlite/db/SupportSQLiteDatabase;->query(Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -466,9 +454,7 @@
     if-nez v1, :cond_0
 
     .line 13
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-interface {v2, v0}, Landroidx/sqlite/db/SupportSQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
@@ -482,9 +468,7 @@
     invoke-super {p0}, Landroidx/room/RoomDatabase;->endTransaction()V
 
     .line 15
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v2, v1}, Landroidx/sqlite/db/SupportSQLiteDatabase;->query(Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -500,9 +484,7 @@
     if-nez v1, :cond_1
 
     .line 17
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-interface {v2, v0}, Landroidx/sqlite/db/SupportSQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
@@ -533,49 +515,39 @@
 
     new-array v4, v4, [Ljava/lang/String;
 
-    const-string v5, "Cx8FBRYwBQIRDgc1FhsDBC8ECQAB"
+    const-string v5, "cloud_draft_file_task"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     aput-object v5, v4, v1
 
-    const-string v1, "Cx8FBRYwBQIRDgc1FhsDBA=="
+    const-string v1, "cloud_draft_file"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v5, 0x1
 
     aput-object v1, v4, v5
 
-    const-string v1, "Cx8FBRYwBQIRDgc="
+    const-string v1, "cloud_draft"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v5, 0x2
 
     aput-object v1, v4, v5
 
-    const-string v1, "Cx8FBRYwBQIRDgc1Fh0DBRUC"
+    const-string v1, "cloud_draft_folder"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v5, 0x3
 
     aput-object v1, v4, v5
 
-    const-string v1, "DAELFgYwAB4UNxUFHBYKEy8dBxcDFgswExUTBwEO"
+    const-string v1, "draft_and_folder_modify_record"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v5, 0x4
 
@@ -598,17 +570,13 @@
 
     invoke-direct {v1, p0, v2}, Lnet/huanci/hsjpro/app/AppDatabase_Impl$OooO00o;-><init>(Lnet/huanci/hsjpro/app/AppDatabase_Impl;I)V
 
-    const-string v2, "X0oLQ0BYUhJHDEEJREdYAhFDXBIPQhdeVkETW0JdQRY="
+    const-string v2, "79a3273b7d2c457ca34ae2e171c3171d"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v3, "C0IPFRcJVkJCXkUPQ0tYBxNAChFfSUpYABRCCUpaEks="
+    const-string v3, "c1eeef72266e397fc0bb5987ad2a90b9"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-direct {v0, p1, v1, v2, v3}, Landroidx/room/RoomOpenHelper;-><init>(Landroidx/room/DatabaseConfiguration;Landroidx/room/RoomOpenHelper$Delegate;Ljava/lang/String;Ljava/lang/String;)V
 

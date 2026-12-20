@@ -42,22 +42,18 @@
 .method public onViewAttachedToWindow(Landroid/view/View;)V
     .locals 3
 
-    const-string v0, "DxoMIxEdDhwcOwoEEw=="
+    const-string v0, "gifScrollSync"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "Bx08GRcYIAQECRACFRY7DicZBhcFB1IbExETAzoOUE9P"
+    const-string v2, "onViewAttachedToWindow trackId = "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

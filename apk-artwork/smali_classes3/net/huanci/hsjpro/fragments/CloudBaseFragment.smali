@@ -2107,24 +2107,20 @@
     :cond_0
     if-ne v3, v5, :cond_1
 
-    const-string v9, "jMzElubWhOvOj/rtleLihtfA"
+    const-string v9, "修改图片名称"
 
     .line 4
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-virtual {v2, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     goto :goto_1
 
     :cond_1
-    const-string v9, "jMzElubWh9jRj/rileLihtfA"
+    const-string v9, "修改模版名称"
 
     .line 5
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-virtual {v2, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -2132,12 +2128,10 @@
 
     :cond_2
     :goto_0
-    const-string v9, "jMzElubWhtzkjfvdleLihtfA"
+    const-string v9, "修改笔刷名称"
 
     .line 6
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-virtual {v2, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 

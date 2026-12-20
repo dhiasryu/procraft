@@ -58,7 +58,7 @@
 
     move-result p1
 
-    const-string v0, "DxoMLwUC"
+    const-string v0, "gif_wm"
 
     const/4 v1, 0x1
 
@@ -74,9 +74,8 @@
     if-eqz p1, :cond_0
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
     const/4 p2, 0x0
 
@@ -95,9 +94,8 @@
     invoke-virtual {p1, v1}, Landroidx/appcompat/widget/SwitchCompat;->setChecked(Z)V
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
     invoke-static {p1, v1}, Lo00Oo00/o00OO0OO;->o000(Ljava/lang/String;Z)V
 
@@ -129,9 +127,8 @@
     invoke-virtual {p1, v1}, Landroidx/appcompat/widget/SwitchCompat;->setChecked(Z)V
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
     invoke-static {p1, v1}, Lo00Oo00/o00OO0OO;->o000(Ljava/lang/String;Z)V
 

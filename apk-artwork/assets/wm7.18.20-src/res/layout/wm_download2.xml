@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:background="#ffffff" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/ll_download" android:background="@drawable/wm_shap_radius" android:layout_width="match_parent" android:layout_height="48.0dp" android:layout_marginLeft="15.0dp" android:layout_marginTop="15.0dp" android:layout_marginRight="15.0dp" android:layout_marginBottom="15.0dp" android:layout_alignParentBottom="true">
+        <ImageView android:layout_width="30.0dp" android:layout_height="30.0dp" android:src="@drawable/wm_ic_download" android:scaleType="fitXY" />
+        <TextView android:textSize="20.0sp" android:textColor="#ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dp" android:text="立即下载" />
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@id/ll_download">
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="40.0dp">
+            <ImageView android:id="@id/iv_back" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_marginLeft="5.0dp" android:src="@drawable/wm_ic_back" android:layout_centerVertical="true" />
+            <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="#000000" android:id="@id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:layout_centerInParent="true" />
+        </RelativeLayout>
+        <com.wangmai.common.view.CustomWebView android:id="@id/webview" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </LinearLayout>
+</RelativeLayout>

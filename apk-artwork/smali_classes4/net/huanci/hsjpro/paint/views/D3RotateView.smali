@@ -773,12 +773,10 @@
     return p1
 
     :cond_2
-    const-string v0, "WxdKFxcbMgAVCxoLHDMBBhwVSBIEFx4KXFA="
+    const-string v0, "3d getSpecialAngle angle= "
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -1967,12 +1965,10 @@
 
     if-eqz v0, :cond_5
 
-    const-string v0, "WxdKCU9P"
+    const-string v0, "3d y= "
 
     .line 30
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v2, Ljava/lang/StringBuilder;
 

@@ -47,12 +47,10 @@
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    const-string p1, "GQYDBC0LExEWHCwCGRwb"
+    const-string p1, "quit_draft_hint"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     const/4 v0, 0x1
 

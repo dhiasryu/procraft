@@ -123,461 +123,347 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "Dh8LAxowEREXDSweAhMMCg=="
+    const-string v0, "flash_page_track"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->flash_page_track:Ljava/lang/String;
 
-    const-string v0, "Dh8LAxowABQvGhYbBRccFS8EGhIJGw=="
+    const-string v0, "flash_ad_request_track"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->flash_ad_request_track:Ljava/lang/String;
 
-    const-string v0, "Dh8LAxowABQvGxsFBy0bExETAw=="
+    const-string v0, "flash_ad_show_track"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->flash_ad_show_track:Ljava/lang/String;
 
-    const-string v0, "Dh8LAxowABQvGhYLHC0cCR8HNwcYEREE"
+    const-string v0, "flash_ad_real_show_track"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->flash_ad_real_show_track:Ljava/lang/String;
 
-    const-string v0, "Dh8LAxowEREXDSwZGxsfPhMcARAB"
+    const-string v0, "flash_page_skip_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->flash_page_skip_click:Ljava/lang/String;
 
-    const-string v0, "Dh8LAxowBRkTNwEPAQcKEgQvHAELExk="
+    const-string v0, "flash_dic_request_track"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->flash_dic_request_track:Ljava/lang/String;
 
-    const-string v0, "Dh8LAxowBRkTNwEPAQcKEgQvGwYJExccEi8EGhIJGw=="
+    const-string v0, "flash_dic_request_success_track"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->flash_dic_request_success_track:Ljava/lang/String;
 
-    const-string v0, "BRIDHi0fABcVNwcYEREE"
+    const-string v0, "main_page_track"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->main_page_track:Ljava/lang/String;
 
-    const-string v0, "BRIDHi0CDgIVNxAGGREE"
+    const-string v0, "main_more_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->main_more_click:Ljava/lang/String;
 
-    const-string v0, "HBIILx8OCB4vCx8DExk="
+    const-string v0, "tab_main_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->tab_main_click:Ljava/lang/String;
 
-    const-string v0, "HBIILxQGDxQvCx8DExk="
+    const-string v0, "tab_find_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->tab_find_click:Ljava/lang/String;
 
-    const-string v0, "HBIILxwKFi8TBBoJGw=="
+    const-string v0, "tab_new_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->tab_new_click:Ljava/lang/String;
 
-    const-string v0, "BRIDHi0MDR8FDCwJHBsMCg=="
+    const-string v0, "main_cloud_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->main_cloud_click:Ljava/lang/String;
 
-    const-string v0, "GBIDHgYwAhwfHRc1Ex4GAhs="
+    const-string v0, "paint_cloud_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->paint_cloud_click:Ljava/lang/String;
 
-    const-string v0, "BRIDHi0LExEWHCwJHBsMCg=="
+    const-string v0, "main_draft_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->main_draft_click:Ljava/lang/String;
 
-    const-string v0, "BRIDHi0LExEWHCwYFQIDAAkvCx8DExk="
+    const-string v0, "main_draft_replay_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->main_draft_replay_click:Ljava/lang/String;
 
-    const-string v0, "BRoLHi0fEx8WAR8PLxEDCBMb"
+    const-string v0, "mian_profile_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->mian_profile_click:Ljava/lang/String;
 
-    const-string v0, "BRIDHi0fEx8WAR8PLx8OES8bDQo="
+    const-string v0, "main_profile_map_key"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->mian_profile_map_key:Ljava/lang/String;
 
-    const-string v0, "CwEPEQYKPgACDRULEi0MDRkTAw=="
+    const-string v0, "create_prefab_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->create_prefab_click:Ljava/lang/String;
 
-    const-string v0, "GhIeGR0="
+    const-string v0, "ratio"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->create_prefab_click_map_key:Ljava/lang/String;
 
-    const-string v0, "CwEPEQYKPhMFGwcFHS0MDRkTAw=="
+    const-string v0, "create_custom_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->create_custom_click:Ljava/lang/String;
 
-    const-string v0, "CwEPEQYKPhMFGwcFHS0JCB4ZGxs1Ex4GAhs="
+    const-string v0, "create_custom_finish_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->create_custom_finish_click:Ljava/lang/String;
 
-    const-string v0, "CwEPEQYKPgAZEBYGLxEDCBMb"
+    const-string v0, "create_pixel_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->create_pixel_click:Ljava/lang/String;
 
-    const-string v0, "CwEPEQYKPhEeAR4LBBsADy8TBBoJGw=="
+    const-string v0, "create_animation_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->create_animation_click:Ljava/lang/String;
 
-    const-string v0, "CwEPEQYKPhIJGBoJBAcdBC8TBBoJGw=="
+    const-string v0, "create_bypicture_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->create_bypicture_click:Ljava/lang/String;
 
-    const-string v0, "CwEPEQYKPgQVBQMGEQYKPhMcARAB"
+    const-string v0, "create_template_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->create_template_click:Ljava/lang/String;
 
-    const-string v0, "BBIILwEHABsVNxAGGREE"
+    const-string v0, "lab_shake_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->lab_shake_click:Ljava/lang/String;
 
-    const-string v0, "DhoEFC0CDgIVNxAFBQAcBC8TBBoJGw=="
+    const-string v0, "find_more_course_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->find_more_course_click:Ljava/lang/String;
 
-    const-string v0, "DhoEFC0CDgIVNx4LAgYKFS8TBBoJGw=="
+    const-string v0, "find_more_martet_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->find_more_martet_click:Ljava/lang/String;
 
-    const-string v0, "GBIDHgYwEREXDSweAhMMCg=="
+    const-string v0, "paint_page_track"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->paint_page_track:Ljava/lang/String;
 
-    const-string v0, "GBIDHgYwAhwfGxY1Ex4GAhs="
+    const-string v0, "paint_close_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->paint_close_click:Ljava/lang/String;
 
-    const-string v0, "GBIDHgYwAhwfGxY1FBsODR8XNwALBhcwAhwZCxg="
+    const-string v0, "paint_close_dialog_save_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->paint_close_dialog_save_click:Ljava/lang/String;
 
-    const-string v0, "GBIDHgYwAhwfGxY1FBsODR8XNwALBhcwAhwZCxg1GxcW"
+    const-string v0, "paint_close_dialog_save_click_key"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->paint_close_dialog_save_click_key:Ljava/lang/String;
 
-    const-string v0, "GBIDHgYwAhwfGxY1FBsODR8XNxcDAxEOExQvCx8DExk="
+    const-string v0, "paint_close_dialog_discard_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->paint_close_dialog_discard_click:Ljava/lang/String;
 
-    const-string v0, "GBIDHgYwAhwfGxY1FBsODR8XNxcDAxEOExQvCx8DExkwChUJ"
+    const-string v0, "paint_close_dialog_discard_click_key"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->paint_close_dialog_discard_click_key:Ljava/lang/String;
 
-    const-string v0, "GBIDHgYwDB8CDSwJHBsMCg=="
+    const-string v0, "paint_more_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->paint_more_click:Ljava/lang/String;
 
-    const-string v0, "GBIDHgYwEhEGDSwJHBsMCg=="
+    const-string v0, "paint_save_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->paint_save_click:Ljava/lang/String;
 
-    const-string v0, "GBIDHgYwEhEGDSwLAy0MDRkTAw=="
+    const-string v0, "paint_save_as_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->paint_save_as_click:Ljava/lang/String;
 
-    const-string v0, "GBIDHgYwBAgABwEeLxEDCBMb"
+    const-string v0, "paint_export_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->paint_export_click:Ljava/lang/String;
 
-    const-string v0, "DhwYHRMb"
+    const-string v0, "format"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->paint_export_click_map_key:Ljava/lang/String;
 
-    const-string v0, "GBIDHgYwDgYVGixbQC0bExETAw=="
+    const-string v0, "paint_over_10_track"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->paint_over_10_track:Ljava/lang/String;
 
-    const-string v0, "GBIDHgYwDgYVGixbQEIwFQIRCxg="
+    const-string v0, "paint_over_100_track"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->paint_over_100_track:Ljava/lang/String;
 
-    const-string v0, "GBIDHgYwDgYVGixbQEJfPgQCCRAB"
+    const-string v0, "paint_over_1000_track"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->paint_over_1000_track:Ljava/lang/String;
 
-    const-string v0, "BRIBFS0MDgUCGxY1Ex4GAhs="
+    const-string v0, "make_course_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->make_course_click:Ljava/lang/String;
 
-    const-string v0, "CxwfAgEKPh0RAR01ABMIBC8EGhIJGw=="
+    const-string v0, "course_main_page_track"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->course_main_page_track:Ljava/lang/String;
 
-    const-string v0, "CxwfAgEKPgQJGBY1Ex4GAhs="
+    const-string v0, "course_type_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->course_type_click:Ljava/lang/String;
 
-    const-string v0, "CxwfAgEKPgQJGBY1HRMfPhsVEQ=="
+    const-string v0, "course_type_map_key"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->course_type_map_key:Ljava/lang/String;
 
-    const-string v0, "CxwfAgEKPhQVHBIDHC0fABcVNwcYEREE"
+    const-string v0, "course_detail_page_track"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->course_detail_page_track:Ljava/lang/String;
 
-    const-string v0, "CxsFHwEKPgQVBQMGEQYKPgARDxY1BAAOAhs="
+    const-string v0, "choose_template_page_track"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->choose_template_page_track:Ljava/lang/String;
 
-    const-string v0, "HBYHAB4OFRUvAQcPHS0MDRkTAw=="
+    const-string v0, "template_item_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->template_item_click:Ljava/lang/String;
 
-    const-string v0, "HBYHAB4OFRUvAQcPHS0LDS8TBBoJGw=="
+    const-string v0, "template_item_dl_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->template_item_dl_click:Ljava/lang/String;
 
-    const-string v0, "HBYHAB4OFRUvABYGAC0MDRkTAw=="
+    const-string v0, "template_help_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->template_help_click:Ljava/lang/String;
 
-    const-string v0, "Gx4ZLxEABRUvCx8DExk="
+    const-string v0, "sms_code_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->sms_code_click:Ljava/lang/String;
 
-    const-string v0, "DhoEFC0NAB4eDQE1Ex4GAhs="
+    const-string v0, "find_banner_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->find_banner_click:Ljava/lang/String;
 
-    const-string v0, "GBIDHgYwBhUEBRwYFRAdFAMYNxAGGREE"
+    const-string v0, "paint_getmorebrush_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->paint_getmorebrush_click:Ljava/lang/String;
 
-    const-string v0, "GwYIAxEdCAAEARwELxsbBB0vCx8DExk="
+    const-string v0, "subscription_item_click"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->subscription_item_click:Ljava/lang/String;
 
-    const-string v0, "HBwaGREwCB4UDQs1BAAOAhs="
+    const-string v0, "topic_index_track"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/model/StatisticsData;->topic_index_track:Ljava/lang/String;
 

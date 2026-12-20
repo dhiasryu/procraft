@@ -47,11 +47,9 @@
 
     if-nez v0, :cond_0
 
-    const-string v0, "WQ=="
+    const-string v0, "1"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -59,11 +57,9 @@
 
     if-nez v0, :cond_0
 
-    const-string v0, "Wg=="
+    const-string v0, "2"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -71,11 +67,9 @@
 
     if-nez v0, :cond_0
 
-    const-string v0, "Ww=="
+    const-string v0, "3"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -83,11 +77,9 @@
 
     if-nez v0, :cond_0
 
-    const-string v0, "XA=="
+    const-string v0, "4"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 

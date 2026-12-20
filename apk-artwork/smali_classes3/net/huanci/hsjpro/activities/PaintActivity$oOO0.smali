@@ -215,12 +215,10 @@
 
     const/4 v2, 0x0
 
-    const-string v5, "WA=="
+    const-string v5, "0"
 
     .line 8
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v2, v5}, Ljava/lang/StringBuilder;->insert(ILjava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -236,17 +234,15 @@
 
     if-ne v2, v7, :cond_2
 
-    const-string v2, "RhkaFw=="
+    const-string v2, ".jpg"
 
     goto :goto_2
 
     :cond_2
-    const-string v2, "RgMEFw=="
+    const-string v2, ".png"
 
     :goto_2
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/16 v5, 0x64
 

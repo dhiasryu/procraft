@@ -232,18 +232,14 @@
     invoke-virtual {p1, p2}, Lo00oo000/oo000o;->OooOO0O(Ljava/lang/Object;)V
 
     :cond_4
-    const-string p1, "GBIT"
+    const-string p1, "pay"
 
     .line 14
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
-    const-string p2, "gMfHlMvfhczqjeLylvr/hPrvh8/ml+bHh/jHjMzLlvPAhMfCjujeluTf"
+    const-string p2, "购买会员成功，用户信息已更新"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p1, p2}, Lnet/huanci/log/OooOO0;->OooO0Oo(Ljava/lang/String;Ljava/lang/String;)V
 

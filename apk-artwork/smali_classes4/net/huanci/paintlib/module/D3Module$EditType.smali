@@ -49,11 +49,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/module/D3Module$EditType;
 
-    const-string v1, "JhwEFQ=="
+    const-string v1, "None"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -64,11 +62,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/module/D3Module$EditType;
 
-    const-string v3, "JRwcFQ=="
+    const-string v3, "Move"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -79,11 +75,9 @@
     .line 3
     new-instance v3, Lnet/huanci/paintlib/module/D3Module$EditType;
 
-    const-string v5, "JRwcFT49"
+    const-string v5, "MoveLR"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -94,11 +88,9 @@
     .line 4
     new-instance v5, Lnet/huanci/paintlib/module/D3Module$EditType;
 
-    const-string v7, "JRwcFScr"
+    const-string v7, "MoveUD"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -109,11 +101,9 @@
     .line 5
     new-instance v7, Lnet/huanci/paintlib/module/D3Module$EditType;
 
-    const-string v9, "JRwcFTQt"
+    const-string v9, "MoveFB"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -124,11 +114,9 @@
     .line 6
     new-instance v9, Lnet/huanci/paintlib/module/D3Module$EditType;
 
-    const-string v11, "OhweEQYK"
+    const-string v11, "Rotate"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 
@@ -139,11 +127,9 @@
     .line 7
     new-instance v11, Lnet/huanci/paintlib/module/D3Module$EditType;
 
-    const-string v13, "OhweEQYKIAIfHR0OKA=="
+    const-string v13, "RotateAroundX"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/4 v14, 0x6
 
@@ -154,11 +140,9 @@
     .line 8
     new-instance v13, Lnet/huanci/paintlib/module/D3Module$EditType;
 
-    const-string v15, "OhweEQYKIAIfHR0OKQ=="
+    const-string v15, "RotateAroundY"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/4 v14, 0x7
 

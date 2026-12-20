@@ -23,27 +23,21 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "BQUaPRMbExkI"
+    const-string v0, "mvpMatrix"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000O0;->OooOO0O:Ljava/lang/String;
 
-    const-string v0, "AR06HwEGFRkfBg=="
+    const-string v0, "inPosition"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000O0;->OooOO0o:Ljava/lang/String;
 
-    const-string v0, "HjAFHB0d"
+    const-string v0, "vColor"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000O0;->OooOOO0:Ljava/lang/String;
 
@@ -132,21 +126,17 @@
 .method public OooOOo0()V
     .locals 1
 
-    const-string v0, "GxsLFBcdEl8TBx8FAlwZEhg="
+    const-string v0, "shaders/color.vsh"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0O0O/o000O;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "GxsLFBcdEl8TBx8FAlwJEhg="
+    const-string v0, "shaders/color.fsh"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0O0O/o000O;->OooO0OO:Ljava/lang/String;
 

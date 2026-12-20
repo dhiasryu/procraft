@@ -359,12 +359,10 @@
 
     check-cast v0, Ljava/lang/String;
 
-    const-string v1, "CR0OAh0GBV4ADQEHGQEcCB8eRiQ4OSYqPjUoPDY4PjMjPiMkJyErNzc="
+    const-string v1, "android.permission.WRITE_EXTERNAL_STORAGE"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
@@ -372,11 +370,9 @@
 
     if-nez v1, :cond_3
 
-    const-string v1, "CR0OAh0GBV4ADQEHGQEcCB8eRiEvMTYwJCgkLSEkMT4wMiQ/OjItNQ=="
+    const-string v1, "android.permission.READ_EXTERNAL_STORAGE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 3
     invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -388,12 +384,10 @@
     goto :goto_0
 
     :cond_1
-    const-string v1, "CR0OAh0GBV4ADQEHGQEcCB8eRjArPTc9IA=="
+    const-string v1, "android.permission.CAMERA"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
@@ -407,12 +401,10 @@
     goto :goto_1
 
     :cond_2
-    const-string v1, "CR0OAh0GBV4ADQEHGQEcCB8eRiEvMz09JS8xPTcjPw=="
+    const-string v1, "android.permission.RECORD_AUDIO"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 

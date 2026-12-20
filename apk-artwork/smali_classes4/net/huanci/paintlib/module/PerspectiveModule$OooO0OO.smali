@@ -42,12 +42,10 @@
     .line 2
     iput v0, p0, Lnet/huanci/paintlib/module/PerspectiveModule$OooO0OO;->OooO00o:I
 
-    const-string v0, "GAs="
+    const-string v0, "px"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/paintlib/module/PerspectiveModule$OooO0OO;->OooO0O0:Ljava/lang/String;
 

@@ -48,12 +48,10 @@
 
     if-lt v0, v1, :cond_1
 
-    const-string v0, "LBoZAB4OGFAgWw=="
+    const-string v0, "Display P3"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 

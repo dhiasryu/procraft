@@ -43,11 +43,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "GAEFExccElAcBwAeXFIcAAYVSBYYAh0dWw=="
+    const-string v1, "process lost, save error:"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -103,12 +101,10 @@
 .method public OooO0O0()V
     .locals 2
 
-    const-string v0, "GAEFExccElAcBwAeXFIcAAYVSAAfExEKEgM="
+    const-string v0, "process lost, save success"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lnet/huanci/paintlib/manager/oo0o0Oo;->Oooo00O(Ljava/lang/String;)V
 

@@ -85,12 +85,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/JSModel$JSVerInfo;->setVerName(Ljava/lang/String;)V
 
-    const-string v1, "AhIcEQEMExkAHEkNFQYuEQAmDQEjHhQAMgUTCxYZA1pIREFUG1RD"
+    const-string v1, "javascript:getAppVerInfoSuccess('%1$s')"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 

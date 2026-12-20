@@ -38,12 +38,10 @@
 .method public run()V
     .locals 1
 
-    const-string v0, "jdftlMnSh/HSjdfnlvr/hPrvh8/r"
+    const-string v0, "备份恢复成功！"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

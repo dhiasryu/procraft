@@ -173,11 +173,9 @@
 
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v2, "CxIGHFIbDlBXGhYZBR8KRlASDRUFAhdPRhkeHhwBFVVPFhkEAFMJHwAAFAQZBhY="
+    const-string v2, "call to 'resume' before 'invoke' with coroutine"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v0, v2}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
@@ -359,11 +357,9 @@
 
     move-result-object v0
 
-    const-string v8, "DxYeMx4AFBQ0GhIMBDMBBTYfBBcPAgE="
+    const-string v8, "getCloudDraftAndFolders"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-static {v0, v8}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1465,11 +1461,9 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "DxYeMx4AFBQ0GhIMBDMBBTYfBBcPAgFPBAICBwFKTVI="
+    const-string v4, "getCloudDraftAndFolders error = "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

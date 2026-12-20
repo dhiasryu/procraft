@@ -26,12 +26,10 @@
         .end annotation
     .end param
 
-    const-string v0, "KT8+NSBPNTEyJDZKEBEDDgUUNxcYERQbAVAxLDdKMz0jND0+SBMOAhMJFSQJGBYKUDshNTU3LSFKPj07QT4lJD9KNDcpICU8PFNa"
+    const-string v0, "ALTER TABLE `cloud_draft` ADD COLUMN `draftType` INTEGER NOT NULL DEFAULT 0"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-interface {p1, v0}, Landroidx/sqlite/db/SupportSQLiteDatabase;->execSQL(Ljava/lang/String;)V
 

@@ -17,35 +17,27 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "KTY5XzEtIl8gIzA5RyIOBRQZBhQ="
+    const-string v0, "AES/CBC/PKCS7Padding"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/OooO00o;->OooO00o:Ljava/lang/String;
 
-    const-string v0, "PScsXUo="
+    const-string v0, "UTF-8"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/OooO00o;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "XERdEkVaVhETUBVbE0NZV0AVCUoLExdZB0VJWhZfFUo="
+    const-string v0, "477b757ac8f1c1660ea9ace6f592e5e8"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/OooO00o;->OooO0OO:Ljava/lang/String;
 
-    const-string v0, "DUtdEkEJVhREXhEOQxdWAA=="
+    const-string v0, "e87b3f7d46bd3e9a"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/OooO00o;->OooO0Oo:Ljava/lang/String;
 
@@ -69,11 +61,9 @@
 
     move-result-object v1
 
-    const-string v2, "KTY5"
+    const-string v2, "AES"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v0, v1, v2}, Ljavax/crypto/spec/SecretKeySpec;-><init>([BLjava/lang/String;)V
 

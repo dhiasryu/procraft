@@ -18,24 +18,20 @@
 
     if-eqz v0, :cond_0
 
-    const-string p0, "jfvclM/zifD1jMvnmPHShcjKj9rQn87u"
+    const-string p0, "制作者不能为空！"
 
     .line 2
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-interface {p2, p0}, Lo00OO0oO/OooOOO;->onError(Ljava/lang/String;)V
 
     return-void
 
     :cond_0
-    const-string v0, "NigLXQguTCpARUo1LAdcVUBARS8fSRQLVCwFW0JZQF8zFENBUDU2BTMsUUBdNAYuRzNcPQVDWEdaXS4aUkA2Li5BVA=="
+    const-string v0, "^[a-zA-Z0-9_\\u3400-\\u9fd5\\u3130-\\u318F\\uAC00-\\uD7A3\\u3040-\\u30FF]+$"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 4
     invoke-virtual {p0, v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
@@ -63,12 +59,10 @@
 
     if-le p0, p1, :cond_2
 
-    const-string p0, "gebVlcjJicb1jfTQmev/hPjGjebM"
+    const-string p0, "长度超出限制啦"
 
     .line 7
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-interface {p2, p0}, Lo00OO0oO/OooOOO;->onError(Ljava/lang/String;)V
 
@@ -101,30 +95,26 @@
 
     if-ne p0, v1, :cond_0
 
-    const-string p0, "juvfl9Xfhcj9gPDXlMrVhtnKh8/r"
+    const-string p0, "昵称不能为空！"
 
     goto :goto_0
 
     :cond_0
-    const-string p0, "jdftlsHHhOD9jMvnmPHShcjKj9rQn87u"
+    const-string p0, "备注名不能为空！"
 
     .line 2
     :goto_0
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {p2, p0}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setError(Ljava/lang/String;)V
 
     return v2
 
     :cond_1
-    const-string p0, "NigLXQguTCpARUo1LAdcVUBARS8fSRQLVCwFW0JZQF8zFENBUDU2BTMsUUBdNAYuRzNcPQVDWEdaXS4aUkA2Li5BVA=="
+    const-string p0, "^[a-zA-Z0-9_\\u3400-\\u9fd5\\u3130-\\u318F\\uAC00-\\uD7A3\\u3040-\\u30FF]+$"
 
     .line 3
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     .line 4
     invoke-virtual {p1, p0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
@@ -154,12 +144,10 @@
 
     if-le p0, p1, :cond_3
 
-    const-string p0, "gebVlcjJicb1jfTQmev/hPjGjebM"
+    const-string p0, "长度超出限制啦"
 
     .line 7
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {p2, p0}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setError(Ljava/lang/String;)V
 

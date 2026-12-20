@@ -79,11 +79,9 @@
     :try_start_0
     const-class v5, Lo000o0o/OooOO0O;
 
-    const-string v6, "GBIDHgY="
+    const-string v6, "paint"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 

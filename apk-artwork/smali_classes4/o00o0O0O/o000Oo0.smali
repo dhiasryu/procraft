@@ -87,107 +87,81 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "BQUaPRMbExkI"
+    const-string v0, "mvpMatrix"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000Oo0;->OooOoo:Ljava/lang/String;
 
-    const-string v0, "AR06HwEGFRkfBg=="
+    const-string v0, "inPosition"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000Oo0;->OooOooO:Ljava/lang/String;
 
-    const-string v0, "AR0+FQoMDh8CDA=="
+    const-string v0, "inTexcoord"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000Oo0;->OooOooo:Ljava/lang/String;
 
-    const-string v0, "GwEJOR8OBhU="
+    const-string v0, "srcImage"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000Oo0;->Oooo000:Ljava/lang/String;
 
-    const-string v0, "GxYGPRMcCg=="
+    const-string v0, "selMask"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000Oo0;->Oooo00O:Ljava/lang/String;
 
-    const-string v0, "HQAPIxcDLBEDAw=="
+    const-string v0, "useSelMask"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000Oo0;->Oooo00o:Ljava/lang/String;
 
-    const-string v0, "GhYcFQAcBD0RGxg="
+    const-string v0, "reverseMask"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000Oo0;->Oooo0:Ljava/lang/String;
 
-    const-string v0, "BwMLExsbGA=="
+    const-string v0, "opacity"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000Oo0;->Oooo0O0:Ljava/lang/String;
 
-    const-string v0, "ChweMx0DDgI="
+    const-string v0, "botColor"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000Oo0;->Oooo0OO:Ljava/lang/String;
 
-    const-string v0, "HQAPMh0bIh8cBwE="
+    const-string v0, "useBotColor"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000Oo0;->Oooo0o0:Ljava/lang/String;
 
-    const-string v0, "GwEJOR8IMhkKDQ=="
+    const-string v0, "srcImgSize"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000Oo0;->Oooo0o:Ljava/lang/String;
 
-    const-string v0, "BBobJQQ7BAg="
+    const-string v0, "liqUvTex"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000Oo0;->Oooo0oO:Ljava/lang/String;
 
-    const-string v0, "GBYYExcBFQ=="
+    const-string v0, "percent"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000Oo0;->Oooo0oo:Ljava/lang/String;
 
@@ -354,11 +328,9 @@
     .line 14
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "BBITFQAiAAMbPBYS"
+    const-string v1, "layerMaskTex"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -369,11 +341,9 @@
     .line 15
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "HQAPPBMWBAI9CQAB"
+    const-string v1, "useLayerMask"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -384,11 +354,9 @@
     .line 16
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "Bx0GCT4OGBUCJRIZGw=="
+    const-string v1, "onlyLayerMask"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -399,11 +367,9 @@
     .line 17
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "CxAJ"
+    const-string v1, "ccc"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -414,11 +380,9 @@
     .line 18
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "BBobJBcXMg=="
+    const-string v1, "liqTexS"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -429,11 +393,9 @@
     .line 19
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "HBYSPxQJ"
+    const-string v1, "texOff"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -444,11 +406,9 @@
     .line 20
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "GxsLAgIGDxc="
+    const-string v1, "sharping"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -462,12 +422,10 @@
 .method public OooOO0()Ljava/lang/String;
     .locals 2
 
-    const-string v0, "SwUPAgEGDh5QW0NaUBccaw=="
+    const-string v0, "#version 300 es\n"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 2
     iget-object v1, p0, Lo00o0O0O/o000Oo0;->OooOoo0:Lo00o0O0O/o000Oo0$OooO00o;
@@ -483,11 +441,9 @@
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "SxcPFhsBBFA/JDc1PDs+NDU2MVNbeg=="
+    const-string v0, "#define OLD_LIQUEFY 1\n"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -510,11 +466,9 @@
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "SxcPFhsBBFAjIDI4IDshJi88ISI/NTQ2QUF6"
+    const-string v0, "#define SHARPING_LIQUEFY 1\n"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -611,21 +565,17 @@
 .method public OooOOo0()V
     .locals 1
 
-    const-string v0, "GxsLFBcdEl8SBBoeHBs5U14GGxs="
+    const-string v0, "shaders/blitliV2.vsh"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0O0O/o000O;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "GxsLFBcdEl8SBBoeHBs5U14WGxs="
+    const-string v0, "shaders/blitliV2.fsh"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0O0O/o000O;->OooO0OO:Ljava/lang/String;
 

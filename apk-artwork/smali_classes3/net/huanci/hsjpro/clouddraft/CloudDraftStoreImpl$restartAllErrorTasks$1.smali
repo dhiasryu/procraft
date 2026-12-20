@@ -348,9 +348,9 @@
 
     move-result v3
 
-    const-string v16, "jfvxlcnVhcvLjfnLlfXViOTp"
+    const-string v16, "创建任务出错"
 
-    const-string v17, "gfTnmN36hPjrjcjQlMnUhPrRgefzmN3A"
+    const-string v17, "重试创建任务错误"
 
     const/16 v14, 0x2b
 
@@ -365,11 +365,9 @@
 
     invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v10, "GhYZBBMdFTEcBDYYAh0dNREDAwBKBQIDDhEUSAATHhFP"
+    const-string v10, "restartAllErrorTasks upload sync "
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -423,11 +421,9 @@
 
     move-result-object v9
 
-    const-string v10, "BBwJER4rExEWHF0MHx4LBAI+CR4P"
+    const-string v10, "localDraft.folderName"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     invoke-static {v9, v10}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -440,11 +436,10 @@
 
     const/4 v9, 0x1
 
-    const-string v7, "gfTnmN36hcj6jM/KlMnUhPrRjc/qldXk"
+    const-string v7, "重试上传任务开始"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v7
 
     const/4 v11, 0x0
 
@@ -495,18 +490,16 @@
 
     move-result-object v8
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v17
 
     invoke-direct {v7, v8, v9}, Lkotlin/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
     invoke-interface {v3, v2, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 25
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v16
 
     invoke-static {v15, v2, v4, v3}, Lnet/huanci/hsjpro/clouddraft/CloudDraftStoreImpl;->Oooo(Lnet/huanci/hsjpro/clouddraft/CloudDraftStoreImpl;Ljava/lang/String;ILjava/lang/String;)V
 
@@ -524,22 +517,18 @@
 
     move-result-object v8
 
-    const-string v9, "gfTnmN36hMzwjdThlMrlhczQgefzmN3A"
+    const-string v9, "重试开始上传错误"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-direct {v7, v8, v9}, Lkotlin/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
     invoke-interface {v3, v2, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v3, "jc/qldXkhcvLjfnLlfXViOTp"
+    const-string v3, "开始任务出错"
 
     .line 27
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v15, v2, v4, v3}, Lnet/huanci/hsjpro/clouddraft/CloudDraftStoreImpl;->Oooo(Lnet/huanci/hsjpro/clouddraft/CloudDraftStoreImpl;Ljava/lang/String;ILjava/lang/String;)V
 
@@ -559,18 +548,16 @@
 
     move-result-object v8
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v17
 
     invoke-direct {v7, v8, v9}, Lkotlin/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
     invoke-interface {v3, v2, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 29
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v16
 
     invoke-static {v15, v2, v4, v3}, Lnet/huanci/hsjpro/clouddraft/CloudDraftStoreImpl;->Oooo(Lnet/huanci/hsjpro/clouddraft/CloudDraftStoreImpl;Ljava/lang/String;ILjava/lang/String;)V
 
@@ -590,18 +577,16 @@
 
     move-result-object v8
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v17
 
     invoke-direct {v7, v8, v9}, Lkotlin/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
     invoke-interface {v3, v2, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 31
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v16
 
     invoke-static {v15, v2, v4, v3}, Lnet/huanci/hsjpro/clouddraft/CloudDraftStoreImpl;->Oooo(Lnet/huanci/hsjpro/clouddraft/CloudDraftStoreImpl;Ljava/lang/String;ILjava/lang/String;)V
 
@@ -656,11 +641,9 @@
     :cond_b
     new-instance v1, Ljava/lang/IllegalStateException;
 
-    const-string v2, "CxIGHFIbDlBXGhYZBR8KRlASDRUFAhdPRhkeHhwBFVVPFhkEAFMJHwAAFAQZBhY="
+    const-string v2, "call to 'resume' before 'invoke' with coroutine"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

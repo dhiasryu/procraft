@@ -34,12 +34,10 @@
     .line 1
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    const-string v0, "BwAZPB0I"
+    const-string v0, "ossLog"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00OO0o0/o00Oo0;->OooO00o:Ljava/lang/String;
 
@@ -140,7 +138,7 @@
 .method public OooO0o0(Ljava/lang/String;Ljava/lang/String;IILo00OO0o0/o00Oo0$OooOo00;)Lo00OO0o0/o00Oo0$OooOo;
     .locals 6
 
-    const-string v0, "ju/Gle7fh+b3jMjcmeb2id/fh8/r"
+    const-string v0, "本地文件错误！"
 
     .line 1
     iget-boolean v1, p0, Lo00OO0o0/o00Oo0;->OooO0OO:Z
@@ -177,9 +175,8 @@
     if-gtz v4, :cond_1
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
     invoke-interface {p5, p1}, Lo00OO0o0/o00Oo0$OooOo00;->OooO00o(Ljava/lang/String;)V
     :try_end_0
@@ -203,12 +200,10 @@
 
     invoke-direct {p1}, Ljava/util/HashMap;-><init>()V
 
-    const-string v0, "HAoaFQ=="
+    const-string v0, "type"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p4}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
@@ -216,12 +211,10 @@
 
     invoke-interface {p1, v0, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v0, "HQAPAjsL"
+    const-string v0, "userId"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v4, Lo00OO0o0/o00O0O;->OooO0oO:Lnet/huanci/hsjpro/model/LoginUser;
 
@@ -235,12 +228,10 @@
 
     invoke-interface {p1, v0, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v0, "GxoQFSYWERU="
+    const-string v0, "sizeType"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-wide/32 v4, 0x10000
 
@@ -248,26 +239,22 @@
 
     if-lez v2, :cond_2
 
-    const-string v2, "WQ=="
+    const-string v2, "1"
 
     goto :goto_0
 
     :cond_2
-    const-string v2, "Wg=="
+    const-string v2, "2"
 
     :goto_0
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v0, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v0, "PScsXUo="
+    const-string v0, "UTF-8"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lcom/alibaba/sdk/android/oss/common/utils/OSSUtils;->paramToQueryString(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/String;
 
@@ -278,12 +265,10 @@
 
     invoke-direct {v0}, Lcom/alibaba/sdk/android/oss/model/ObjectMetadata;-><init>()V
 
-    const-string v2, "EF4FAwFCFREXDxoEFw=="
+    const-string v2, "x-oss-tagging"
 
     .line 14
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2, p1}, Lcom/alibaba/sdk/android/oss/model/ObjectMetadata;->setHeader(Ljava/lang/String;Ljava/lang/Object;)V
 
@@ -300,11 +285,9 @@
     .line 17
     iget-object p1, p0, Lo00OO0o0/o00Oo0;->OooO00o:Ljava/lang/String;
 
-    const-string v0, "Yl5HXRMcGB4TOAYePxAFBBMELgEFHT4AAhEcLhoGFV9C"
+    const-string v0, "\n---asyncPutObjectFromLocalFile--"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -315,31 +298,25 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "HBIYFxcbMREEAE5K"
+    const-string v2, "targetPath= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p2, "RBEfExkKFSQJGBZXUA=="
+    const-string p2, ",bucketType= "
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0, p3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string p2, "SF8IBREEBARNSA=="
+    const-string p2, " ,bucket= "
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -349,11 +326,9 @@
 
     invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p2, "SF8eCQIKXFA="
+    const-string p2, " ,type= "
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -396,9 +371,8 @@
     invoke-virtual {p1}, Ljava/lang/Exception;->printStackTrace()V
 
     .line 24
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
     invoke-interface {p5, p1}, Lo00OO0o0/o00Oo0$OooOo00;->OooO00o(Ljava/lang/String;)V
 
@@ -447,11 +421,9 @@
     :cond_0
     iget-object v0, v8, Lo00OO0o0/o00Oo0;->OooO00o:Ljava/lang/String;
 
-    const-string v1, "VU5XTU8MCRUTAzwIGhcMFTUIAQAeTU9SXE16"
+    const-string v1, "=====checkObjectExist=====\n"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -462,11 +434,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "HBIYFxcbMREEACcTABdSQQ=="
+    const-string v2, "targetPathType= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -474,11 +444,9 @@
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v3, "RBEfExkKFSQJGBZXUA=="
+    const-string v3, ",bucketType= "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -579,11 +547,9 @@
     :cond_0
     iget-object v0, p0, Lo00OO0o0/o00Oo0;->OooO00o:Ljava/lang/String;
 
-    const-string v1, "VU5XTU8MCRUTAzwIGhcMFTUIAQAeJxsbCT0fDBYGTU9SXE16"
+    const-string v1, "=====checkObjectExistWithModel=====\n"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -594,21 +560,17 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "HBIYFxcbMREEACcTABdSQQ=="
+    const-string v2, "targetPathType= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    const-string v2, "RBEfExkKFSQJGBZXUA=="
+    const-string v2, ",bucketType= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -714,23 +676,20 @@
 .method public final OooOO0o(I)Ljava/lang/String;
     .locals 2
 
-    const-string v0, "HAcCGA=="
+    const-string v0, "tthh"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x1
 
     if-ne p1, v1, :cond_0
 
-    const-string p1, "AAAAFhcKBRIRCxg="
+    const-string p1, "hsjfeedback"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, p1
 
     goto :goto_0
 
@@ -739,12 +698,11 @@
 
     if-ne p1, v1, :cond_1
 
-    const-string p1, "AAAAEx4AFBQ="
+    const-string p1, "hsjcloud"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, p1
 
     goto :goto_0
 
@@ -753,12 +711,11 @@
 
     if-ne p1, v1, :cond_2
 
-    const-string p1, "Cx8FBRYLExEWHA=="
+    const-string p1, "clouddraft"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, p1
 
     :cond_2
     :goto_0
@@ -936,11 +893,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "AR0DBD0cElADCxYEFU9P"
+    const-string v2, "initOss scene= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -991,19 +946,15 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "CQMDXwEbEl8XDQc/AxcdIBMTDQAZORY="
+    const-string v1, "api/sts/getUserAccessId"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "VwYZFQAmBU0="
+    const-string v1, "?userId="
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1016,11 +967,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v1, "ThACERwBBBxN"
+    const-string v1, "&channel="
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1031,21 +980,17 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "TgcFGxcBXA=="
+    const-string v1, "&token="
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p2, "TgAJFRwKXA=="
+    const-string p2, "&scene="
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1100,17 +1045,15 @@
 
     if-eqz p1, :cond_2
 
-    const-string p1, "AAceAAFVTl8fGwBHEREMBBwVGhIeFVwODRkJHR0JA1wMDh0="
+    const-string p1, "https://oss-accelerate.aliyuncs.com"
 
     goto :goto_1
 
     :cond_2
-    const-string p1, "AAceAAFVTl8fGwBHExxCEBkeDxcLH1wODRkJHR0JA1wMDh0="
+    const-string p1, "https://oss-cn-qingdao.aliyuncs.com"
 
     :goto_1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-direct {v1, v2, p1, v0, p2}, Lcom/alibaba/sdk/android/oss/OSSClient;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/alibaba/sdk/android/oss/common/auth/OSSCredentialProvider;Lcom/alibaba/sdk/android/oss/ClientConfiguration;)V
 
@@ -1159,12 +1102,10 @@
 
     if-eqz v2, :cond_0
 
-    const-string v2, "jt7OmMXAhM70juXtlMnZhMfCjd7yle7Hjszx"
+    const-string v2, "此路径文件已存在！"
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iput-object v2, p4, Lo00OO0o0/o00Oo0$Oooo000;->OooO0OO:Ljava/lang/String;
 
@@ -1175,11 +1116,9 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "BxEAFREbQRgRG1MPCBsbQFBQABIZMxoKCjMfHR0eTVI="
+    const-string v4, "object has exit!  hasChekCount= "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1238,11 +1177,9 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "GhYLHDEHBBMbJxEAFREqGRkDHCQDBBoiDhQVBFMZBBMbFAMzBxcPTVI="
+    const-string v5, "realCheckObjecExistWithModel statusCode= "
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1252,11 +1189,9 @@
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v5, "SF8vAgAAEzMfDBZXUA=="
+    const-string v5, " ,ErrorCode= "
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1266,11 +1201,9 @@
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v5, "SF84FQMaBAMEIRdXUA=="
+    const-string v5, " ,RequestId= "
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1280,11 +1213,9 @@
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v5, "SF8iHwEbKBRNSA=="
+    const-string v5, " ,HostId= "
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1294,11 +1225,9 @@
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v5, "SF84EQUiBAMDCRQPTVI="
+    const-string v5, " ,RawMessage= "
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1308,21 +1237,17 @@
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v5, "SF8eEQAIBAQgCQcCTVI="
+    const-string v5, " ,targetPath= "
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "SF8IBREEBARNSA=="
+    const-string v0, " ,bucket= "
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1351,12 +1276,10 @@
 
     if-ne v0, v3, :cond_2
 
-    const-string v0, "ju7pmev/hP/nger6n87u"
+    const-string v0, "权限受限！"
 
     .line 13
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p4, Lo00OO0o0/o00Oo0$Oooo000;->OooO0OO:Ljava/lang/String;
 
@@ -1371,11 +1294,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "DQEYHwAsDhQVh8/w"
+    const-string v1, "errorCode："
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1385,11 +1306,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "h8/mHQEIjszq"
+    const-string v1, "，msg："
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1431,11 +1350,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "GhYLHDEHBBMbJxEAFREqGRkDHCQDBBoiDhQVBFMPTVI="
+    const-string v3, "realCheckObjecExistWithModel e= "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1466,11 +1383,9 @@
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "GhYLHDEHBBMbJxEAFREqGRkDHCQDBBoiDhQVBFMFHjQOCBwFGhZKTVI="
+    const-string v0, "realCheckObjecExistWithModel onFailure = "
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1550,12 +1465,10 @@
 
     if-eqz v2, :cond_0
 
-    const-string v2, "jt7OmMXAhM70juXtlMnZhMfCjd7yle7Hjszx"
+    const-string v2, "此路径文件已存在！"
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iput-object v2, p6, Lo00OO0o0/o00Oo0$Oooo000;->OooO0OO:Ljava/lang/String;
 
@@ -1566,11 +1479,9 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "BxEAFREbQRgRG1MPCBsbQFBQABIZMxoKCjMfHR0eTVI="
+    const-string v4, "object has exit!  hasChekCount= "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1625,11 +1536,9 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "GhYLHDEHBBMbJxEAFREqGRkDHFMZBBMbFAMzBxcPTVI="
+    const-string v5, "realCheckObjecExist statusCode= "
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1639,11 +1548,9 @@
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v5, "SF8vAgAAEzMfDBZXUA=="
+    const-string v5, " ,ErrorCode= "
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1653,11 +1560,9 @@
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v5, "SF84FQMaBAMEIRdXUA=="
+    const-string v5, " ,RequestId= "
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1667,11 +1572,9 @@
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v5, "SF8iHwEbKBRNSA=="
+    const-string v5, " ,HostId= "
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1682,11 +1585,9 @@
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v5, "SF84EQUiBAMDCRQPTVI="
+    const-string v5, " ,RawMessage= "
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1696,21 +1597,17 @@
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v5, "SF8eEQAIBAQgCQcCTVI="
+    const-string v5, " ,targetPath= "
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "SF8IBREEBARNSA=="
+    const-string v0, " ,bucket= "
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1737,12 +1634,10 @@
 
     if-ne v0, v3, :cond_2
 
-    const-string v0, "ju7pmev/hP/nger6n87u"
+    const-string v0, "权限受限！"
 
     .line 16
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p6, Lo00OO0o0/o00Oo0$Oooo000;->OooO0OO:Ljava/lang/String;
 
@@ -1757,11 +1652,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "DQEYHwAsDhQVh8/w"
+    const-string v1, "errorCode："
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1771,11 +1664,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "h8/mHQEIjszq"
+    const-string v1, "，msg："
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1817,11 +1708,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "GhYLHDEHBBMbJxEAFREqGRkDHFMPTVI="
+    const-string v3, "realCheckObjecExist e= "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1852,11 +1741,9 @@
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string p3, "GhYLHDEHBBMbJxEAFREqGRkDHFMFHjQOCBwFGhZKTVI="
+    const-string p3, "realCheckObjecExist onFailure = "
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1987,12 +1874,10 @@
 
     invoke-direct {p1}, Ljava/util/HashMap;-><init>()V
 
-    const-string p3, "HAoaFQ=="
+    const-string p3, "type"
 
     .line 8
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-static {p2}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
@@ -2000,12 +1885,10 @@
 
     invoke-interface {p1, p3, p2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string p2, "HQAPAjsL"
+    const-string p2, "userId"
 
     .line 9
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     sget-object p3, Lo00OO0o0/o00O0O;->OooO0oO:Lnet/huanci/hsjpro/model/LoginUser;
 
@@ -2019,12 +1902,10 @@
 
     invoke-interface {p1, p2, p3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string p2, "GxoQFSYWERU="
+    const-string p2, "sizeType"
 
     .line 10
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     const-wide/32 p3, 0x10000
 
@@ -2032,26 +1913,22 @@
 
     if-lez p3, :cond_2
 
-    const-string p3, "WQ=="
+    const-string p3, "1"
 
     goto :goto_0
 
     :cond_2
-    const-string p3, "Wg=="
+    const-string p3, "2"
 
     :goto_0
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-interface {p1, p2, p3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string p2, "PScsXUo="
+    const-string p2, "UTF-8"
 
     .line 11
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p1, p2}, Lcom/alibaba/sdk/android/oss/common/utils/OSSUtils;->paramToQueryString(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/String;
 
@@ -2062,12 +1939,10 @@
 
     invoke-direct {p2}, Lcom/alibaba/sdk/android/oss/model/ObjectMetadata;-><init>()V
 
-    const-string p3, "EF4FAwFCFREXDxoEFw=="
+    const-string p3, "x-oss-tagging"
 
     .line 13
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3, p1}, Lcom/alibaba/sdk/android/oss/model/ObjectMetadata;->setHeader(Ljava/lang/String;Ljava/lang/Object;)V
 

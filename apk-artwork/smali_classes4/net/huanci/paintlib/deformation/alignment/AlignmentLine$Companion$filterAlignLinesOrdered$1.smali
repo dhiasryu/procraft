@@ -53,11 +53,9 @@
 .method public final invoke(Lnet/huanci/paintlib/deformation/alignment/AlignmentLine;)Ljava/lang/Boolean;
     .locals 4
 
-    const-string v0, "CR8DFxwCBB4EJBoEFQ=="
+    const-string v0, "alignmentLine"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 

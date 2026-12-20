@@ -32,11 +32,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/enums/FastKeyType;
 
-    const-string v1, "LCErJw=="
+    const-string v1, "DRAW"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -47,11 +45,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/enums/FastKeyType;
 
-    const-string v3, "PDwlPA=="
+    const-string v3, "TOOL"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -62,11 +58,9 @@
     .line 3
     new-instance v3, Lnet/huanci/paintlib/enums/FastKeyType;
 
-    const-string v5, "LjomJDc9"
+    const-string v5, "FILTER"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -77,11 +71,9 @@
     .line 4
     new-instance v5, Lnet/huanci/paintlib/enums/FastKeyType;
 
-    const-string v7, "JDIzNSA="
+    const-string v7, "LAYER"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 

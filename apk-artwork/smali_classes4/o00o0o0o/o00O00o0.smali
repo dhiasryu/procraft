@@ -852,18 +852,14 @@
 .method public OooO0oo()V
     .locals 11
 
-    const-string v0, "CxwEBhcdFSAZEBYGAzUNDQ=="
+    const-string v0, "convertPixelsGbl"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "RV5HXV8="
+    const-string v1, "-----"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -1865,12 +1861,10 @@
     iput-object p1, p0, Lo00o0o0o/o00O00o0;->OooOOoo:Ljava/io/OutputStream;
 
     :try_start_0
-    const-string p1, "LzosSEsO"
+    const-string p1, "GIF89a"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p0, p1}, Lo00o0o0o/o00O00o0;->Oooo0O0(Ljava/lang/String;)V
     :try_end_0
@@ -1956,22 +1950,18 @@
 
     invoke-virtual {v3, v0}, Ljava/io/OutputStream;->write(I)V
 
-    const-string v0, "HAELHgEmDxQVEA=="
+    const-string v0, "transIndex"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "HAELHgEmDxQVEFNXUA=="
+    const-string v3, "transIndex = "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2198,12 +2188,10 @@
 
     invoke-virtual {v0, v1}, Ljava/io/OutputStream;->write(I)V
 
-    const-string v0, "JjY+IzEuMTVCRkM="
+    const-string v0, "NETSCAPE2.0"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Lo00o0o0o/o00O00o0;->Oooo0O0(Ljava/lang/String;)V
 

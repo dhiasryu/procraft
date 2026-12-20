@@ -22,12 +22,10 @@
     .line 2
     iput-object p1, p0, Lnet/huanci/hsjpro/activities/EditTagsActivity_ViewBinding;->OooO0O0:Lnet/huanci/hsjpro/activities/EditTagsActivity;
 
-    const-string v0, "DhoPHBZPRgQfGDELAlU="
+    const-string v0, "field 'topBar'"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/TopBar;
 
@@ -41,12 +39,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/EditTagsActivity;->topBar:Lnet/huanci/hsjpro/views/TopBar;
 
-    const-string v0, "DhoPHBZPRhMcARABLx4AABQvCRQLGRxI"
+    const-string v0, "field 'click_load_again'"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -60,12 +56,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/EditTagsActivity;->click_load_again:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRhwRERwfBC0OBRQvHBwaGRFI"
+    const-string v0, "field 'layout_add_topic'"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f0906bd
 
@@ -75,12 +69,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/EditTagsActivity;->layout_add_topic:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRhwRERwfBC0OBRQvDAELBy0GBRURTw=="
+    const-string v0, "field 'layout_add_draw_idea'"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f0906bc
 
@@ -90,12 +82,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/EditTagsActivity;->layout_add_draw_idea:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRhQCCQQ1GRYKAC8GARYdVw=="
+    const-string v0, "field 'draw_idea_view'"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f090414
 
@@ -105,12 +95,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/EditTagsActivity;->draw_idea_view:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRhQCCQQ1GRYKAC8cAR0PVw=="
+    const-string v0, "field 'draw_idea_line'"
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f090413
 
@@ -120,12 +108,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/EditTagsActivity;->draw_idea_line:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRh4VGwcPFCEMEx8cBCUDFQVI"
+    const-string v0, "field 'nestedScrollView'"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f090930
 
@@ -135,12 +121,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/EditTagsActivity;->nestedScrollView:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRhkdCRQPJhsKFkFETw=="
+    const-string v0, "field 'imageView14'"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f090567
 
@@ -150,12 +134,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/EditTagsActivity;->imageView14:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRhkdCRQPJhsKFkFCTw=="
+    const-string v0, "field 'imageView12'"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f090565
 
@@ -165,12 +147,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/EditTagsActivity;->imageView12:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRgQVEAc8GRcYPgMEBwEPFFU="
+    const-string v0, "field 'textView_stored'"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -184,12 +164,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/EditTagsActivity;->textView_stored:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRhkdCRQPJhsKFkFDTw=="
+    const-string v0, "field 'imageView13'"
 
     .line 13
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f090566
 
@@ -199,12 +177,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/EditTagsActivity;->imageView13:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRhkdCRQPJhsKFkFFTw=="
+    const-string v0, "field 'imageView15'"
 
     .line 14
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f090568
 
@@ -214,12 +190,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/EditTagsActivity;->imageView15:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRhkdCRQPJhsKFkFGTw=="
+    const-string v0, "field 'imageView16'"
 
     .line 15
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f090569
 
@@ -229,12 +203,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/EditTagsActivity;->imageView16:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRhIfHAcFHS0bCAADTw=="
+    const-string v0, "field 'bottom_tips'"
 
     .line 16
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f09022d
 
@@ -312,11 +284,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "KhoEFBsBBgNQCR8YFRMLGFATBBYLAhcLTw=="
+    const-string v1, "Bindings already cleared."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

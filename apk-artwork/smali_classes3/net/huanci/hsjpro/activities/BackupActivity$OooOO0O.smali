@@ -41,11 +41,9 @@
     .line 1
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/BackupActivity$OooOO0O;->OooO0o:Lnet/huanci/hsjpro/activities/BackupActivity;
 
-    const-string v0, "jt7Jle7HhPjQgerO"
+    const-string v0, "正在删除"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x0
 
@@ -62,12 +60,10 @@
 
     move-result-object p1
 
-    const-string v0, "NF0="
+    const-string v0, "\\."
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -118,12 +114,10 @@
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/activities/BaseActivity;->dismissBaseLoadingDialog()V
 
-    const-string p1, "jubalv/BiOTpgNzFn87u"
+    const-string p1, "数据错误！"
 
     .line 9
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

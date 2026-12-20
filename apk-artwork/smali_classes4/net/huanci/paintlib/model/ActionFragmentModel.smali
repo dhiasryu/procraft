@@ -40,12 +40,10 @@
 
     new-array v1, v0, [Ljava/lang/String;
 
-    const-string v2, "YmcrEwYGDh42GhINHRcBFV4AGhweH2h2Bh8fDx8PXwIdDgQfCgYMXxMBGF4AGhweH1Ata3YxLiEPEwZ9bXp0BBYMBGpuQXFYbWFhenEbDgBoalNrWHd9bHp1GhoNGAZ3YlBxQHZ4fnhpAx8EHBwHaHZPYFh1SrD1c3h8IBMEARwENgAOBh0VBgc6Ah0bDmJUYnULEwYGDh5oaVNrWHlddV4XBxwNHBdBEQIfHBwIBRRBIB4JekNgYgEaAzETHBoFHjQdABcdDR0eA2ptQXNYY0F+XjMMFRkfBjUYERUCBB4EOAEFBB19dHp9AQAuFR4OGDETHBoFHmpsQXFYYGF/enYdBBMEcHdKcVpkU3deKTU4FREbc216ZAMYFTAAFB4UOhYJBGpqQXFYY0FtXjMpMxUTHGF1enwOBwQVGjEFBRwLMxUTHGtsUHNHakJ3RjIsIhcMFWJRYmMaAhctDgUeDCEPEwYjCAMEcHRKc1pkU3deKTU4FREbc1N6ehIMBBcdIx8FBhc4FREbLRkDHGtiUHFHakJ3RjIsIhcMFWJ+YnUEBR8NBAJoYVNrWHd9dHp9GBsFBB0pCBwVJhIHFWplQXFYYWF+en4fExU0CQcLMx0aDwRoY1NrWHd9d3p+CRUeFQArAAQRKxwfHgZ3bVBxQHZ4YXhmCREDLBYGFQYKeX1QaVtiYmZlbQIVDBw/HhYANQkADWtkUHNHZGJmYn0eAhMBEhYVGj0fHRAKE2h/SHJCdWB+a3kTCRACFSEGGxVoeFNrWHF9cHp5Bx8OPgcCAxUCcGJKcVpqQ7PzaXlIMREbCB8eLgELFx8KDwQgGhweHycBBR8iDRcFRCAKDgAVBmFGenwMAB4lBhcFMREbCB8eG2trUHFHakJkRjIJBBsADzYCCRQHFRwbMQIfHBx4WXhkFB4UBzIJBBsADwNoalNpWHlddV4xCwcDHxwpExEXBRYEBCIdDgQfelxgYRwAFTMRBiYEFB0uAgQZBx0ZaHFPYlh7WmdEMREbCB8eLgELFx8KDwQgGhweH2B8a3sRCwcDHxwmDxQVEGtuUHNHZDJCYmoEFQZBCQURBhADXgIOCB4EBBoIXh8ABRUcKmArEwYGDh42GhINHRcBFT0fDBYGOHMNZwACBwcFQw=="
+    const-string v2, "\n\u0014ActionFragment.proto\u001a\u0019google/protobuf/any.proto\"B\n\u0006AFRect\u0012\u000c\n\u0004left\u0018\u0001 \u0001(\u0005\u0012\u000b\n\u0003top\u0018\u0002 \u0001(\u0005\u0012\r\n\u0005right\u0018\u0003 \u0001(\u0005\u0012\u000e\n\u0006bottom\u0018\u0004 \u0001(\u0005\"ß\u0003\n\u0013ActionFragmentProto\u0012$\n\u0006action\u0018\u0001 \u0001(\u000b2\u0014.google.protobuf.Any\u00120\n\u0012subActionFragments\u0018\u0002 \u0003(\u000b2\u0014.ActionFragmentProto\u0012\u0015\n\risDelayAction\u0018\u0003 \u0001(\u0008\u0012\u0015\n\u0004rect\u0018\u0004 \u0001(\u000b2\u0007.AFRect\u0012\u001d\n\u000cpreBoundRect\u0018\u0005 \u0001(\u000b2\u0007.AFRect\u0012\u001f\n\u000eafterBoundRect\u0018\u0006 \u0001(\u000b2\u0007.AFRect\u0012!\n\u0010preBoundRectList\u0018\u0007 \u0003(\u000b2\u0007.AFRect\u0012#\n\u0012afterBoundRectList\u0018\u0008 \u0003(\u000b2\u0007.AFRect\u0012\u000e\n\u0006number\u0018\t \u0001(\u0005\u0012\u0015\n\rphotoFileName\u0018\n \u0001(\t\u0012\u0014\n\u000cpreDataCount\u0018\u000b \u0001(\u0005\u0012\u0016\n\u000eafterDataCount\u0018\u000c \u0001(\u0005\u0012\u0011\n\thasDelete\u0018\r \u0001(\u0008\u0012\u0014\n\u000credoUndoType\u0018\u000e \u0001(\u0005\u0012\u0016\n\u000etransferNumber\u0018\u000f \u0001(\u0005\u0012\u0011\n\tcacheSize\u0018\u0010 \u0001(\u0003\u0012\u0011\n\toldNumber\u0018\u0011 \u0001(\u0005\"Ã\u0001\n\"ActionFragmentProtoUndoRedo4Reopen\u0012,\n\u000ecanUndoActions\u0018\u0001 \u0003(\u000b2\u0014.ActionFragmentProto\u0012)\n\u000bundoActions\u0018\u0002 \u0003(\u000b2\u0014.ActionFragmentProto\u0012/\n\u0011notCanUndoActions\u0018\u0003 \u0003(\u000b2\u0014.ActionFragmentProto\u0012\u0013\n\u000bactionIndex\u0018\u0004 \u0001(\u0005B2\n\u0019net.huanci.paintlib.modelB\u0013ActionFragmentModelH\u0001b\u0006proto3"
 
     .line 1
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -91,37 +89,29 @@
 
     new-array v5, v4, [Ljava/lang/String;
 
-    const-string v6, "JBYMBA=="
+    const-string v6, "Left"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v5, v3
 
-    const-string v6, "PBwa"
+    const-string v6, "Top"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v5, v0
 
-    const-string v6, "OhoNGAY="
+    const-string v6, "Right"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/4 v7, 0x2
 
     aput-object v6, v5, v7
 
-    const-string v6, "KhweBB0C"
+    const-string v6, "Bottom"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/4 v8, 0x3
 
@@ -155,161 +145,127 @@
 
     new-array v5, v5, [Ljava/lang/String;
 
-    const-string v6, "KRAeGR0B"
+    const-string v6, "Action"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v5, v3
 
-    const-string v6, "OwYIMREbCB8eLgELFx8KDwQD"
+    const-string v6, "SubActionFragments"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v5, v0
 
-    const-string v6, "IQAuFR4OGDETHBoFHg=="
+    const-string v6, "IsDelayAction"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v5, v7
 
-    const-string v6, "OhYJBA=="
+    const-string v6, "Rect"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v5, v8
 
-    const-string v6, "OAEPMh0aDxQiDRAe"
+    const-string v6, "PreBoundRect"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v5, v4
 
-    const-string v6, "KRUeFQAtDgUeDCEPEwY="
+    const-string v6, "AfterBoundRect"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/4 v9, 0x5
 
     aput-object v6, v5, v9
 
-    const-string v6, "OAEPMh0aDxQiDRAePBscFQ=="
+    const-string v6, "PreBoundRectList"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/4 v9, 0x6
 
     aput-object v6, v5, v9
 
-    const-string v6, "KRUeFQAtDgUeDCEPEwYjCAME"
+    const-string v6, "AfterBoundRectList"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/4 v9, 0x7
 
     aput-object v6, v5, v9
 
-    const-string v6, "JgYHEhcd"
+    const-string v6, "Number"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/16 v9, 0x8
 
     aput-object v6, v5, v9
 
-    const-string v6, "OBsFBB0pCBwVJhIHFQ=="
+    const-string v6, "PhotoFileName"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/16 v9, 0x9
 
     aput-object v6, v5, v9
 
-    const-string v6, "OAEPNBMbADMfHR0e"
+    const-string v6, "PreDataCount"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/16 v9, 0xa
 
     aput-object v6, v5, v9
 
-    const-string v6, "KRUeFQArAAQRKxwfHgY="
+    const-string v6, "AfterDataCount"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/16 v9, 0xb
 
     aput-object v6, v5, v9
 
-    const-string v6, "IBIZNBcDBAQV"
+    const-string v6, "HasDelete"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/16 v9, 0xc
 
     aput-object v6, v5, v9
 
-    const-string v6, "OhYOHycBBR8kEQMP"
+    const-string v6, "RedoUndoType"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/16 v9, 0xd
 
     aput-object v6, v5, v9
 
-    const-string v6, "PAELHgEJBAI+HR4IFQA="
+    const-string v6, "TransferNumber"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/16 v9, 0xe
 
     aput-object v6, v5, v9
 
-    const-string v6, "KxIJGBc8CAoV"
+    const-string v6, "CacheSize"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/16 v9, 0xf
 
     aput-object v6, v5, v9
 
-    const-string v6, "Jx8OPgcCAxUC"
+    const-string v6, "OldNumber"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/16 v9, 0x10
 
@@ -341,35 +297,27 @@
 
     new-array v4, v4, [Ljava/lang/String;
 
-    const-string v5, "KxIEJRwLDjETHBoFHgE="
+    const-string v5, "CanUndoActions"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     aput-object v5, v4, v3
 
-    const-string v3, "PR0OHzMMFRkfBgA="
+    const-string v3, "UndoActions"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     aput-object v3, v4, v0
 
-    const-string v0, "JhweMxMBNB4UBzIJBBsADwM="
+    const-string v0, "NotCanUndoActions"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     aput-object v0, v4, v7
 
-    const-string v0, "KRAeGR0BKB4UDQs="
+    const-string v0, "ActionIndex"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     aput-object v0, v4, v8
 

@@ -34,19 +34,15 @@
 .method public final OooO00o(Lnet/huanci/hsjpro/adapter/DraftAdapter2$FolderViewHolder;Lnet/huanci/hsjpro/clouddraft/model/DraftFolder;)V
     .locals 7
 
-    const-string v0, "ABwGFBcd"
+    const-string v0, "holder"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "DhwGFBcdLB8UDR8="
+    const-string v0, "folderModel"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -90,19 +86,15 @@
 .method public final OooO0O0(Lnet/huanci/hsjpro/adapter/DraftAdapter$FolderViewHolder;Lnet/huanci/paintlib/model/DraftFolderModel;)V
     .locals 7
 
-    const-string v0, "ABwGFBcd"
+    const-string v0, "holder"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "DhwGFBcdLB8UDR8="
+    const-string v0, "folderModel"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 

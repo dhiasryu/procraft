@@ -40,11 +40,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "OhYJHwALIAUUARw="
+    const-string v0, "RecordAudio"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsj/paint/anim/audio/RecordAudio;->OooOO0:Ljava/lang/String;
 
@@ -215,11 +213,9 @@
 
     invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v5, "RhILEw=="
+    const-string v5, ".aac"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

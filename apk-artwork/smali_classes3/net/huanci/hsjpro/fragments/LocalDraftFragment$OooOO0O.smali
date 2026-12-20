@@ -158,12 +158,10 @@
 
     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
 
-    const-string v1, "DhoGFSIOFRg="
+    const-string v1, "filePath"
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -255,11 +253,9 @@
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v8, "gP7jl9rQ"
+    const-string v8, "草稿"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -290,39 +286,31 @@
     goto :goto_0
 
     :cond_4
-    const-string v4, "DAELFgYhAB0VGw=="
+    const-string v4, "draftNames"
 
     .line 16
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4, v1}, Landroid/content/Intent;->putStringArrayListExtra(Ljava/lang/String;Ljava/util/ArrayList;)Landroid/content/Intent;
 
-    const-string v1, "DAELFgYmBQM="
+    const-string v1, "draftIds"
 
     .line 17
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putStringArrayListExtra(Ljava/lang/String;Ljava/util/ArrayList;)Landroid/content/Intent;
 
-    const-string v1, "DAELFgY8CAoV"
+    const-string v1, "draftSize"
 
     .line 18
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;[J)Landroid/content/Intent;
 
-    const-string v1, "CgYJGxcbNQkADQ=="
+    const-string v1, "bucketType"
 
     .line 19
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget-object v2, p0, Lnet/huanci/hsjpro/fragments/LocalDraftFragment$OooOO0O;->OooO0o:Lnet/huanci/hsjpro/fragments/LocalDraftFragment;
 

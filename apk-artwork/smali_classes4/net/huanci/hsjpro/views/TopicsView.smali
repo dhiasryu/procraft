@@ -776,11 +776,9 @@
     :cond_8
     new-instance v1, Ljava/lang/RuntimeException;
 
-    const-string v2, "jc/olcrXh9D3j97U"
+    const-string v2, "异常标签"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 

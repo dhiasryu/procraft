@@ -22,12 +22,10 @@
     .line 2
     iput-object p1, p0, Lnet/huanci/hsjpro/activities/BindPhoneActivity_ViewBinding;->OooO0O0:Lnet/huanci/hsjpro/activities/BindPhoneActivity;
 
-    const-string v0, "DhoPHBZPRgQfGDELAlU="
+    const-string v0, "field 'topBar'"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/TopBar;
 
@@ -41,12 +39,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/BindPhoneActivity;->topBar:Lnet/huanci/hsjpro/views/TopBar;
 
-    const-string v0, "DhoPHBZPRhkeGAYePBMWDgUENwMCHxwKRg=="
+    const-string v0, "field 'inputLayout_phone'"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
@@ -60,12 +56,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/BindPhoneActivity;->inputLayout_phone:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    const-string v0, "DhoPHBZPRhkeGAYePBMWDgUENwoLHggHBB4XBRJN"
+    const-string v0, "field 'inputLayout_yanzhengma'"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
@@ -79,12 +73,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/BindPhoneActivity;->inputLayout_yanzhengma:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    const-string v0, "DhoPHBZPRhIFHAcFHi0dBAMVBhdN"
+    const-string v0, "field 'button_resend'"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -98,12 +90,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/BindPhoneActivity;->button_resend:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRhIFHAcFHi0BBAgETw=="
+    const-string v0, "field 'button_next'"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/Button;
 
@@ -117,12 +107,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/BindPhoneActivity;->button_next:Landroid/widget/Button;
 
-    const-string v0, "DhoPHBZPRgofBhY8GRcYRg=="
+    const-string v0, "field 'zoneView'"
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/ZoneView;
 
@@ -136,12 +124,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/BindPhoneActivity;->zoneView:Lnet/huanci/hsjpro/views/ZoneView;
 
-    const-string v0, "DhoPHBZPRgQGNx0FBC0NCB4UTw=="
+    const-string v0, "field 'tv_not_bind'"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -202,11 +188,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "KhoEFBsBBgNQCR8YFRMLGFATBBYLAhcLTw=="
+    const-string v1, "Bindings already cleared."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

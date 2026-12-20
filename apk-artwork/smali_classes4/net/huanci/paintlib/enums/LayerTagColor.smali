@@ -118,11 +118,10 @@
     .line 1
     new-instance v12, Lnet/huanci/paintlib/enums/LayerTagColor;
 
-    const-string v0, "Jjw1Mz0jLiI="
+    const-string v0, "NO_COLOR"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     sget v3, Lnet/huanci/paintlib/R$string;->no_color:I
 
@@ -145,11 +144,10 @@
     .line 2
     new-instance v0, Lnet/huanci/paintlib/enums/LayerTagColor;
 
-    const-string v1, "OjYu"
+    const-string v1, "RED"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v1
 
     sget v16, Lnet/huanci/paintlib/R$string;->red:I
 
@@ -172,11 +170,10 @@
     .line 3
     new-instance v0, Lnet/huanci/paintlib/enums/LayerTagColor;
 
-    const-string v1, "JyErPjUq"
+    const-string v1, "ORANGE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     sget v4, Lnet/huanci/paintlib/R$string;->orange:I
 
@@ -199,11 +196,10 @@
     .line 4
     new-instance v0, Lnet/huanci/paintlib/enums/LayerTagColor;
 
-    const-string v1, "MTYmPD04"
+    const-string v1, "YELLOW"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v1
 
     sget v16, Lnet/huanci/paintlib/R$string;->yellow:I
 
@@ -226,11 +222,10 @@
     .line 5
     new-instance v0, Lnet/huanci/paintlib/enums/LayerTagColor;
 
-    const-string v1, "LyEvNTw="
+    const-string v1, "GREEN"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     sget v4, Lnet/huanci/paintlib/R$string;->green:I
 
@@ -253,11 +248,10 @@
     .line 6
     new-instance v0, Lnet/huanci/paintlib/enums/LayerTagColor;
 
-    const-string v1, "KyorPg=="
+    const-string v1, "CYAN"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v1
 
     sget v16, Lnet/huanci/paintlib/R$string;->cyan:I
 
@@ -280,11 +274,10 @@
     .line 7
     new-instance v0, Lnet/huanci/paintlib/enums/LayerTagColor;
 
-    const-string v1, "Kj8/NQ=="
+    const-string v1, "BLUE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     sget v4, Lnet/huanci/paintlib/R$string;->blue:I
 
@@ -307,11 +300,10 @@
     .line 8
     new-instance v0, Lnet/huanci/paintlib/enums/LayerTagColor;
 
-    const-string v1, "OCY4ID4q"
+    const-string v1, "PURPLE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v1
 
     sget v16, Lnet/huanci/paintlib/R$string;->purple:I
 

@@ -69,11 +69,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "KQYOGR0="
+    const-string v0, "Audio"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsj/paint/anim/audio/OooO00o;->OooOo00:Ljava/lang/String;
 
@@ -710,11 +708,9 @@
 
     new-instance v3, Ljava/io/RandomAccessFile;
 
-    const-string v4, "Gg=="
+    const-string v4, "r"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-direct {v3, v1, v4}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
 

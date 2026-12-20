@@ -40,11 +40,9 @@
 .method public static constructor <clinit>()V
     .locals 13
 
-    const-string v0, "GBIaFQBACBMfBgBF"
+    const-string v0, "paper/icons/"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/BackgroundPaper;->iconPathPrefix:Ljava/lang/String;
 
@@ -70,23 +68,18 @@
 
     new-instance v1, Lnet/huanci/paintlib/model/BackgroundPaper;
 
-    const-string v3, "GBIaFQBAEREADQE1BxMbBAITBx8FAi0dDgUXAF0AABU="
+    const-string v3, "paper/paper_watercolor_rough.jpg"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
-    const-string v4, "GBIaFQBAEREADQE1BxMbBAITBx8FAi0dDgUXACwJHx4AE14aGBQ="
+    const-string v4, "paper/paper_watercolor_rough_color.jpg"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v4
 
-    const-string v6, "GBIaFQBACBMfBgBFABMfBAIvHxIeFQAMDhwfGiwYHwcICS8ZCxwE"
+    const-string v6, "paper/icons/paper_watercolor_rough_icon"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/4 v7, 0x1
 
@@ -127,21 +120,16 @@
 
     new-instance v1, Lnet/huanci/paintlib/model/BackgroundPaper;
 
-    const-string v8, "GBIaFQBAEREADQE1BxMbBAITBx8FAi0HABwWNwEFBRUHTxoADw=="
+    const-string v8, "paper/paper_watercolor_half_rough.jpg"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v4
 
-    const-string v10, "GBIaFQBACBMfBgBFABMfBAIvHxIeFQAMDhwfGiwCER4JPgIfHRQCLxsMDh4="
+    const-string v10, "paper/icons/paper_watercolor_half_rough_icon"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/4 v11, 0x2
 
@@ -178,21 +166,15 @@
 
     new-instance v1, Lnet/huanci/paintlib/model/BackgroundPaper;
 
-    const-string v8, "GBIaFQBAEREADQE1BxMbBAITBx8FAi0JCB4VRhkaFw=="
+    const-string v8, "paper/paper_watercolor_fine.jpg"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
-    const-string v9, "GBIaFQBACBMfBgBFABMfBAIvHxIeFQAMDhwfGiwMGRwKPhkTBx0="
+    const-string v9, "paper/icons/paper_watercolor_fine_icon"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x3
 
@@ -231,23 +213,18 @@
 
     new-instance v1, Lnet/huanci/paintlib/model/BackgroundPaper;
 
-    const-string v2, "GBIaFQBAEREADQE1GRwETxoADw=="
+    const-string v2, "paper/paper_ink.jpg"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v6, "GBIaFQBAEREADQE1GRwEPhMfBBwYXhgfBg=="
+    const-string v6, "paper/paper_ink_color.jpg"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v6
 
-    const-string v9, "GBIaFQBACBMfBgBFABMfBAIvAR0BLxsMDh4="
+    const-string v9, "paper/icons/paper_ink_icon"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -288,21 +265,15 @@
 
     new-instance v1, Lnet/huanci/paintlib/model/BackgroundPaper;
 
-    const-string v9, "GBIaFQBAEREADQE1ExMDDRkXGhIaGAtBCwAX"
+    const-string v9, "paper/paper_calligraphy.jpg"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
-    const-string v10, "GBIaFQBACBMfBgBFABMfBAIvCxIGHBsIExEAAAo1GREADw=="
+    const-string v10, "paper/icons/paper_calligraphy_icon"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/4 v12, 0x6
 
@@ -341,23 +312,17 @@
 
     new-instance v1, Lnet/huanci/paintlib/model/BackgroundPaper;
 
-    const-string v6, "GBIaFQBAEREADQE1HxsDTxoADw=="
+    const-string v6, "paper/paper_oil.jpg"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
-    const-string v7, "GBIaFQBAEREADQE1HxsDPhwZDxseXhgfBg=="
+    const-string v7, "paper/paper_oil_light.jpg"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
-    const-string v9, "GBIaFQBACBMfBgBFABMfBAIvBxoGLxsMDh4="
+    const-string v9, "paper/icons/paper_oil_icon"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-direct {v1, v5, v6, v7, v9}, Lnet/huanci/paintlib/model/BackgroundPaper;-><init>(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1109,11 +1074,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "DhoGFUhATl8RBhcYHxsLPhEDGxYeXw=="
+    const-string v1, "file:///android_asset/"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

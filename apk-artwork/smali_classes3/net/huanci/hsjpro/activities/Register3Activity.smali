@@ -91,12 +91,10 @@
 
     if-eqz p1, :cond_0
 
-    const-string v0, "Gx4ZLxEABRU="
+    const-string v0, "sms_code"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -104,12 +102,10 @@
 
     iput-object v0, p0, Lnet/huanci/hsjpro/activities/Register3Activity;->OooOOOO:Ljava/lang/String;
 
-    const-string v0, "MjwkNS0sLjQ1"
+    const-string v0, "ZONE_CODE"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -117,12 +113,10 @@
 
     iput-object v0, p0, Lnet/huanci/hsjpro/activities/Register3Activity;->OooOOOo:Ljava/lang/String;
 
-    const-string v0, "OBsFHhchFB0="
+    const-string v0, "PhoneNum"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -143,20 +137,17 @@
     .line 6
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/Register3Activity;->OooO0oO:Lnet/huanci/hsjpro/views/TopBar;
 
-    const-string v0, "jsDClfTj"
+    const-string v0, "注册"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v0
 
     invoke-virtual {p1, v2}, Lnet/huanci/hsjpro/views/TopBar;->setTitle(Ljava/lang/String;)V
 
     .line 7
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/Register3Activity;->OooOO0O:Landroid/widget/Button;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
@@ -283,11 +274,9 @@
     .line 10
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/Register3Activity;->OooO0oo:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    const-string v2, "jdzsl9Lu"
+    const-string v2, "密码"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setHint(Ljava/lang/String;)V
 
@@ -308,11 +297,9 @@
     .line 13
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/Register3Activity;->OooOO0:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    const-string v1, "j9LEmNzLhN/2j9Pr"
+    const-string v1, "确认密码"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setHint(Ljava/lang/String;)V
 
@@ -424,11 +411,9 @@
     .line 1
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/Register3Activity;->OooOOO:Landroid/app/ProgressDialog;
 
-    const-string v1, "jt7Jle7HiPf9j87Eld3phtDxRl1E"
+    const-string v1, "正在重置密码..."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/app/ProgressDialog;->setMessage(Ljava/lang/CharSequence;)V
 
@@ -489,11 +474,9 @@
     .line 1
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/Register3Activity;->OooOOO:Landroid/app/ProgressDialog;
 
-    const-string v1, "jt7Jle7HhN78jvv6lsHHhPb8Rl1E"
+    const-string v1, "正在完成注册..."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/app/ProgressDialog;->setMessage(Ljava/lang/CharSequence;)V
 
@@ -513,11 +496,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "Nw=="
+    const-string v1, "_"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -794,11 +775,9 @@
     .line 19
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/Register3Activity;->OooO0oo:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    const-string v0, "jdzsl9Luhcj9gPDXlcLghcr+XpfX/Q=="
+    const-string v0, "密码不能小于6位"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setError(Ljava/lang/String;)V
 
@@ -816,12 +795,10 @@
 
     if-nez v1, :cond_3
 
-    const-string p1, "jMvOlt7OhN/2j9PrmMz8hPXVjMvnlMrviffEh8/r"
+    const-string p1, "两次密码输入不一致！"
 
     .line 21
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

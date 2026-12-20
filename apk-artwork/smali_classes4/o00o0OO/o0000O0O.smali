@@ -57,11 +57,9 @@
     .line 1
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "BQUaPRMbExkI"
+    const-string v1, "mvpMatrix"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -72,11 +70,9 @@
     .line 2
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "AR06HwEGFRkfBg=="
+    const-string v1, "inPosition"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetAttribLocation(ILjava/lang/String;)I
 
@@ -87,11 +83,9 @@
     .line 3
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "AR0+FQoMDh8CDA=="
+    const-string v1, "inTexcoord"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetAttribLocation(ILjava/lang/String;)I
 
@@ -102,11 +96,9 @@
     .line 4
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "HBYS"
+    const-string v1, "tex"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -117,11 +109,9 @@
     .line 5
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "GhIOGRMB"
+    const-string v1, "radian"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -132,11 +122,9 @@
     .line 6
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "GwcYFRwIFRg="
+    const-string v1, "strength"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -147,11 +135,9 @@
     .line 7
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "CxIEBhMcMhkKDQ=="
+    const-string v1, "canvasSize"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -162,11 +148,9 @@
     .line 8
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "GxYGPRMcCg=="
+    const-string v1, "selMask"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -177,11 +161,9 @@
     .line 9
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "HQAPIxcDLBEDAw=="
+    const-string v1, "useSelMask"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -192,11 +174,9 @@
     .line 10
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "GBYEPR0LBA=="
+    const-string v1, "penMode"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -207,11 +187,9 @@
     .line 11
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "HQAPPRMcCjE="
+    const-string v1, "useMaskA"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -222,11 +200,9 @@
     .line 12
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "GBYEPR0LBD0RGxgr"
+    const-string v1, "penModeMaskA"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -237,11 +213,9 @@
     .line 13
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "GBYEPR0LBD0RGxha"
+    const-string v1, "penModeMask0"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -252,11 +226,9 @@
     .line 14
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "GBYEPR0LBD0RGxhb"
+    const-string v1, "penModeMask1"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -267,11 +239,9 @@
     .line 15
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "CgEfPwIO"
+    const-string v1, "bruOpa"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -282,11 +252,9 @@
     .line 16
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "HQAPMgAaLgAR"
+    const-string v1, "useBruOpa"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -297,11 +265,9 @@
     .line 17
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "HQAPIxoOERUzBx8FAg=="
+    const-string v1, "useShapeColor"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -391,21 +357,17 @@
 .method public OooOOo0()V
     .locals 1
 
-    const-string v0, "GxsLFBcdEl8SBBoeXgQcCQ=="
+    const-string v0, "shaders/blit.vsh"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0O0O/o000O;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "GxsLFBcdEl8WAR8eFQAcTh0fHBoFHjADFAJeDgAC"
+    const-string v0, "shaders/filters/motionBlur.fsh"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0O0O/o000O;->OooO0OO:Ljava/lang/String;
 

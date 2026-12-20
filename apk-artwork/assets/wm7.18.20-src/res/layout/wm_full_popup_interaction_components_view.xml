@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:gravity="center" android:layout_gravity="center" android:id="@id/rl_interactive" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerHorizontal="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/wm_click_region_full_popup_view_new" />
+    <include layout="@layout/wm_full_popup_swipe_click_view_horizontal_new" />
+    <include layout="@layout/wm_full_popup_swipe_click_view_vertical_new" />
+    <include layout="@layout/wm_full_popup_shake_click_view_new" />
+    <include layout="@layout/wm_full_popup_twist_click_view_new" />
+</FrameLayout>

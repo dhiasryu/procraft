@@ -53,11 +53,9 @@
     .line 1
     new-instance v0, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;
 
-    const-string v1, "OxYeBBsBBiQJGBY1Ph0dDBEc"
+    const-string v1, "SettingType_Normal"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -68,11 +66,9 @@
     .line 2
     new-instance v1, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;
 
-    const-string v3, "OxYeBBsBBiQJGBY1IBcdEhUeHA=="
+    const-string v3, "SettingType_Persent"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -83,11 +79,9 @@
     .line 3
     new-instance v3, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;
 
-    const-string v5, "OxYeBBsBBiQJGBY1NBcIExUV"
+    const-string v5, "SettingType_Degree"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -98,11 +92,9 @@
     .line 4
     new-instance v5, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;
 
-    const-string v7, "OxYeBBsBBiQJGBY1NgAODBUgDQE5FREADxQ="
+    const-string v7, "SettingType_FramePerSecond"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -113,11 +105,9 @@
     .line 5
     new-instance v7, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;
 
-    const-string v9, "OxYeBBsBBiQJGBY1IAo="
+    const-string v9, "SettingType_Px"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -128,11 +118,9 @@
     .line 6
     new-instance v9, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;
 
-    const-string v11, "OxYeBBsBBiQJGBY1IxcMDh4U"
+    const-string v11, "SettingType_Second"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 
@@ -143,11 +131,9 @@
     .line 7
     new-instance v11, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;
 
-    const-string v13, "OxYeBBsBBiQJGBY1PR8="
+    const-string v13, "SettingType_Mm"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/4 v14, 0x6
 
@@ -158,11 +144,9 @@
     .line 8
     new-instance v13, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;
 
-    const-string v15, "OxYeBBsBBiQJGBY1Mx8="
+    const-string v15, "SettingType_Cm"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/4 v14, 0x7
 
@@ -173,11 +157,10 @@
     .line 9
     new-instance v15, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;
 
-    const-string v16, "OxYeBBsBBiQJGBY1JBsCBA=="
+    const-string v16, "SettingType_Time"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v16
 
     const/16 v12, 0x8
 
@@ -188,11 +171,10 @@
     .line 10
     new-instance v14, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;
 
-    const-string v17, "OxYeBBsBBiQJGBY1MRwGDC8kAR4P"
+    const-string v17, "SettingType_Anim_Time"
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v17
 
     const/16 v10, 0x9
 

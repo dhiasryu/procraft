@@ -51,11 +51,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/manager/GestureManager$Gesture;
 
-    const-string v1, "PCQlLzQmLzc1OiwpPDssKg=="
+    const-string v1, "TWO_FINGER_CLICK"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     sget v2, Lnet/huanci/paintlib/R$string;->two_finger_click:I
 
@@ -68,11 +66,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/manager/GestureManager$Gesture;
 
-    const-string v2, "PDs4NTcwJzk+LzY4LzEjKDM7"
+    const-string v2, "THREE_FINGER_CLICK"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     sget v4, Lnet/huanci/paintlib/R$string;->three_finger_click:I
 
@@ -85,11 +81,9 @@
     .line 3
     new-instance v2, Lnet/huanci/paintlib/manager/GestureManager$Gesture;
 
-    const-string v4, "JDwkNy0/MzUjOyw+ODcwMjMiLTYk"
+    const-string v4, "LONG_PRESS_THE_SCREEN"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     sget v6, Lnet/huanci/paintlib/R$string;->long_press_the_screen:I
 
@@ -102,11 +96,9 @@
     .line 4
     new-instance v4, Lnet/huanci/paintlib/manager/GestureManager$Gesture;
 
-    const-string v6, "LDw/Mj4qPiQxOCw+ODcwMjMiLTYk"
+    const-string v6, "DOUBLE_TAP_THE_SCREEN"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     sget v8, Lnet/huanci/paintlib/R$string;->double_tap_the_screen:I
 
@@ -119,11 +111,9 @@
     .line 5
     new-instance v6, Lnet/huanci/paintlib/manager/GestureManager$Gesture;
 
-    const-string v8, "OyQjIDcwLTU2PCwlIi09KDc4PCw9OSYnPiQnJywsOTwoJCIj"
+    const-string v8, "SWIPE_LEFT_OR_RIGHT_WITH_TWO_FINGERS"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     sget v10, Lnet/huanci/paintlib/R$string;->swipe_left_or_right_with_two_fingers:I
 
@@ -136,11 +126,9 @@
     .line 6
     new-instance v8, Lnet/huanci/paintlib/manager/GestureManager$Gesture;
 
-    const-string v10, "OyQjIDcwLTU2PCwlIi09KDc4PCw9OSYnPiQ4OjYvLzQmLzc1OiA="
+    const-string v10, "SWIPE_LEFT_OR_RIGHT_WITH_THREE_FINGERS"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     sget v12, Lnet/huanci/paintlib/R$string;->swipe_left_or_right_with_three_fingers:I
 
@@ -153,11 +141,9 @@
     .line 7
     new-instance v10, Lnet/huanci/paintlib/manager/GestureManager$Gesture;
 
-    const-string v12, "Ljw/Ii0pKD43LSE1Mz4mIjs="
+    const-string v12, "FOUR_FINGER_CLICK"
 
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
 
     sget v14, Lnet/huanci/paintlib/R$string;->four_finger_click:I
 

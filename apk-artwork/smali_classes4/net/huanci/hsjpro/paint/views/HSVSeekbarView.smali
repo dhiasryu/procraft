@@ -251,12 +251,10 @@
     .line 13
     iput p3, p0, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView;->toValueTimes:F
 
-    const-string p3, "IA=="
+    const-string p3, "H"
 
     .line 14
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     iput-object p3, p0, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView;->title:Ljava/lang/String;
 

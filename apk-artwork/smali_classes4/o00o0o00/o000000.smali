@@ -32,12 +32,10 @@
 .method public static OooO00o(Landroid/content/Context;)[I
     .locals 3
 
-    const-string v0, "CRAeGQQGFQk="
+    const-string v0, "activity"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 

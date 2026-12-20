@@ -62,12 +62,10 @@
     return-void
 
     :cond_0
-    const-string v0, "CR8DABMWW19f"
+    const-string v0, "alipay://"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lo00Oo00/o000O0Oo$o0Oo0oo;->OooO0o:Ljava/lang/String;
 

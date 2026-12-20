@@ -38,12 +38,10 @@
 .method public OooO00o()V
     .locals 4
 
-    const-string v0, "DAELFgYwEh8CHCweCQIK"
+    const-string v0, "draft_sort_type"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lnet/huanci/hsjpro/activities/DraftActivity$DRAFT_SORT_TYPE;->BY_TIME:Lnet/huanci/hsjpro/activities/DraftActivity$DRAFT_SORT_TYPE;
 
@@ -85,12 +83,10 @@
 .method public OooO0O0()V
     .locals 4
 
-    const-string v0, "DAELFgYwEh8CHCweCQIK"
+    const-string v0, "draft_sort_type"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lnet/huanci/hsjpro/activities/DraftActivity$DRAFT_SORT_TYPE;->BY_TIME:Lnet/huanci/hsjpro/activities/DraftActivity$DRAFT_SORT_TYPE;
 

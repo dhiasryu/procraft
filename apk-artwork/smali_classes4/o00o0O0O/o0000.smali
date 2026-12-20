@@ -195,283 +195,213 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "BQUaPRMbExkI"
+    const-string v0, "mvpMatrix"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->OoooooO:Ljava/lang/String;
 
-    const-string v0, "AR06HwEGFRkfBg=="
+    const-string v0, "inPosition"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->Ooooooo:Ljava/lang/String;
 
-    const-string v0, "AR0+FQoMDh8CDA=="
+    const-string v0, "inTexcoord"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o0OoOo0:Ljava/lang/String;
 
-    const-string v0, "ABIGFj4GDxUnARceGA=="
+    const-string v0, "halfLineWidth"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->ooOO:Ljava/lang/String;
 
-    const-string v0, "AR0lABMMCAQJ"
+    const-string v0, "inOpacity"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o00O0O:Ljava/lang/String;
 
-    const-string v0, "ChIZFTsCABcV"
+    const-string v0, "baseImage"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o00Oo0:Ljava/lang/String;
 
-    const-string v0, "GhwfHhYBBAMD"
+    const-string v0, "roundness"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o00Ooo:Ljava/lang/String;
 
-    const-string v0, "HBYSJxsLFRg="
+    const-string v0, "texWidth"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o00o0O:Ljava/lang/String;
 
-    const-string v0, "ABIYFBwKEgM="
+    const-string v0, "hardness"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o00ooo:Ljava/lang/String;
 
-    const-string v0, "HBYSIxEODRU="
+    const-string v0, "texScale"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->oo000o:Ljava/lang/String;
 
-    const-string v0, "AR0+FQogBxYDDQc="
+    const-string v0, "inTexOffset"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o00oO0o:Ljava/lang/String;
 
-    const-string v0, "GxsLABc7BAg="
+    const-string v0, "shapeTex"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o00oO0O:Ljava/lang/String;
 
-    const-string v0, "CxwEBAAOEgQ="
+    const-string v0, "contrast"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o0ooOO0:Ljava/lang/String;
 
-    const-string v0, "DBYaBBpd"
+    const-string v0, "depth2"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o0ooOOo:Ljava/lang/String;
 
-    const-string v0, "HhYY"
+    const-string v0, "ver"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o0ooOoO:Ljava/lang/String;
 
-    const-string v0, "BBoEFSQKEw=="
+    const-string v0, "lineVer"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o0OOO0o:Ljava/lang/String;
 
-    const-string v0, "CgEfAxosDhwfGg=="
+    const-string v0, "brushColor"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o0Oo0oo:Ljava/lang/String;
 
-    const-string v0, "ABwGHB0YNxEc"
+    const-string v0, "hollowVal"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o0OO00O:Ljava/lang/String;
 
-    const-string v0, "ABwGHB0YIh8c"
+    const-string v0, "hollowCol"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->oo0o0Oo:Ljava/lang/String;
 
-    const-string v0, "AR0lAhssBB4E"
+    const-string v0, "inOriCent"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o0O0O00:Ljava/lang/String;
 
-    const-string v0, "AR0lAhssBB4EWg=="
+    const-string v0, "inOriCent2"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o000OOo:Ljava/lang/String;
 
-    const-string v0, "AR0pFRwb"
+    const-string v0, "inCent"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o000000:Ljava/lang/String;
 
-    const-string v0, "HQU+FQo="
+    const-string v0, "uvTex"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o000000O:Ljava/lang/String;
 
-    const-string v0, "HB4IPBcB"
+    const-string v0, "tmbLen"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o000000o:Ljava/lang/String;
 
-    const-string v0, "HB4IJBMfBAI="
+    const-string v0, "tmbTaper"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o00000:Ljava/lang/String;
 
-    const-string v0, "Ch8fAiAOBRk="
+    const-string v0, "blurRadi"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o00000O0:Ljava/lang/String;
 
-    const-string v0, "HBYSIxsV"
+    const-string v0, "texSiz"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o00000O:Ljava/lang/String;
 
-    const-string v0, "AR0+FQoMDh8CDEI="
+    const-string v0, "inTexcoord1"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o00000OO:Ljava/lang/String;
 
-    const-string v0, "BwMLExsbGA=="
+    const-string v0, "opacity"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o00000Oo:Ljava/lang/String;
 
-    const-string v0, "HB4IIwYdBB4EAA=="
+    const-string v0, "tmbStrenth"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o00000o0:Ljava/lang/String;
 
-    const-string v0, "CxwGHwA9AB4U"
+    const-string v0, "colorRand"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o0000Ooo:Ljava/lang/String;
 
-    const-string v0, "AR0pHx4AEzgjPiELHhY="
+    const-string v0, "inColorHSVRand"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o00000oO:Ljava/lang/String;
 
-    const-string v0, "AR05IyE="
+    const-string v0, "inSSS"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o00000oo:Ljava/lang/String;
 
-    const-string v0, "GxYGPRMcCg=="
+    const-string v0, "selMask"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o0000:Ljava/lang/String;
 
-    const-string v0, "Ch8PHhY8FQIVBjIr"
+    const-string v0, "blendStrenAA"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o0000;->o0000O00:Ljava/lang/String;
 
@@ -616,11 +546,9 @@
     .line 12
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "GAEPAwEa"
+    const-string v1, "pressu"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetAttribLocation(ILjava/lang/String;)I
 
@@ -829,11 +757,9 @@
     .line 31
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "HB4IJAsfBA=="
+    const-string v1, "tmbType"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -844,11 +770,9 @@
     .line 32
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "BRoSMx0DMgQCDR0="
+    const-string v1, "mixColStren"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -859,11 +783,9 @@
     .line 33
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "BRoSMx0D"
+    const-string v1, "mixCol"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -874,11 +796,9 @@
     .line 34
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "BhYPFCAKFQUCBg=="
+    const-string v1, "needReturn"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -900,11 +820,9 @@
     .line 36
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "CxwGHwA/ExUDGw=="
+    const-string v1, "colorPress"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -959,11 +877,9 @@
     .line 41
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "HhYYBCAKFxUCGxY+FQo="
+    const-string v1, "vertReverseTex"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -974,11 +890,9 @@
     .line 42
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "BRoEMx0DDgIg"
+    const-string v1, "minColorP"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -989,11 +903,9 @@
     .line 43
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "HBYSPxQJEhUEPkE="
+    const-string v1, "texOffsetV2"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -1004,11 +916,9 @@
     .line 44
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "HBYSNAAOBj8WDgA="
+    const-string v1, "texDragOffs"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -1019,11 +929,9 @@
     .line 45
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "GhIEFDMDEQ=="
+    const-string v1, "randAlp"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -1034,11 +942,9 @@
     .line 46
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "GhQIMQEcCDMfBCAJER4="
+    const-string v1, "rgbAssiColScal"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -1049,11 +955,9 @@
     .line 47
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "HAELHSAKFyMYCScPCA=="
+    const-string v1, "tramRevShaTex"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -1064,11 +968,9 @@
     .line 48
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "GxsLABc8CAoV"
+    const-string v1, "shapeSize"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -1079,11 +981,9 @@
     .line 49
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "AR04HwcBBR4VGwA="
+    const-string v1, "inRoundness"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetAttribLocation(ILjava/lang/String;)I
 
@@ -1097,12 +997,10 @@
 .method public OooOO0()Ljava/lang/String;
     .locals 4
 
-    const-string v0, "SwUPAgEGDh5QW0NaUBccaw=="
+    const-string v0, "#version 300 es\n"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 2
     invoke-static {}, Lo00OoOOo/Oooo0;->OooO0o0()Lo00OoOOo/Oooo0;
@@ -1151,11 +1049,9 @@
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "SxcPFhsBBFAjPSM6PyA7PiYkLlNbeg=="
+    const-string v0, "#define SUPPORT_VTF 1\n"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1249,12 +1145,10 @@
 .method public OooOOO0()Ljava/lang/String;
     .locals 3
 
-    const-string v0, "SwUPAgEGDh5QW0NaUBccaw=="
+    const-string v0, "#version 300 es\n"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 2
     sget-boolean v1, Lo00OoOOo/Oooo0;->OooOO0o:Z
@@ -1268,11 +1162,9 @@
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "SxcPFhsBBFAjPSM6PyA7PiYkLlNbeg=="
+    const-string v0, "#define SUPPORT_VTF 1\n"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1298,11 +1190,9 @@
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "SxcPFhsBBFAlOzY1Mz0jPjQ5PDsvIlJeaw=="
+    const-string v0, "#define USE_COL_DITHER 1\n"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1325,11 +1215,9 @@
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "SxcPFhsBBFA1JjQjPjcwUVBBYg=="
+    const-string v0, "#define ENGINE_0 1\n"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1356,11 +1244,9 @@
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "SxcPFhsBBFAkOjIkIz8mNVBBYg=="
+    const-string v0, "#define TRANSMIT 1\n"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1383,11 +1269,9 @@
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "SxcPFhsBBFAlOzY1PTs/Pj0xOCwmPzZfQUF6"
+    const-string v0, "#define USE_MIP_MAP_LOD0 1\n"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1410,11 +1294,9 @@
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "SxcPFhsBBFAlOzY1IzouMTVQWXk="
+    const-string v0, "#define USE_SHAPE 1\n"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1691,21 +1573,17 @@
 .method public OooOOo0()V
     .locals 1
 
-    const-string v0, "GxsLFBcdEl8SGgYZGCRdTwYDAA=="
+    const-string v0, "shaders/brushV2.vsh"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0O0O/o000O;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "GxsLFBcdEl8SGgYZGCRdTxYDAA=="
+    const-string v0, "shaders/brushV2.fsh"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0O0O/o000O;->OooO0OO:Ljava/lang/String;
 
@@ -2833,11 +2711,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "SxcPFhsBBFAzJz4nPzwwIj89ODomNVJeaw=="
+    const-string v1, "#define COMMON_COMPILE 1\n"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2852,11 +2728,9 @@
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "SxcPFhsBBFAkJTE1MiA6QUF6"
+    const-string v0, "#define TMB_BRU 1\n"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2871,11 +2745,9 @@
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "SxcPFhsBBFA+LTYuLyAqNSUiJiwoIidPUHo="
+    const-string v0, "#define NEED_RETURN_BRU 1\n"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

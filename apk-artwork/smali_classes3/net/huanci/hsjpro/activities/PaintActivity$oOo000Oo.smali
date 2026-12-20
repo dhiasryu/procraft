@@ -297,12 +297,10 @@
 
     if-eq p1, v0, :cond_3
 
-    const-string p1, "gNzPltrOh+3PjcTYlc7vhODfj/rilu/shc/tjvnOn87jhcj9jufFlv7uhOD8jt7Plfrfhcrhj9jFleHJHw=="
+    const-string p1, "该模板已开启版权保护，不支持同步到云端哦~"
 
     .line 17
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -330,11 +328,9 @@
 
     iget-object p1, p1, Lnet/huanci/hsjpro/activities/BaseActivity;->mActivity:Landroid/app/Activity;
 
-    const-string v3, "GBIDHgYwEhEGDSwLAy0MDRkTAw=="
+    const-string v3, "paint_save_as_click"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {p1, v3, v0, v1, v4}, Lcom/tendcloud/tenddata/TalkingDataSDK;->onEvent(Landroid/content/Context;Ljava/lang/String;DLjava/util/Map;)V
 
@@ -356,11 +352,9 @@
 
     iget-object p1, p1, Lnet/huanci/hsjpro/activities/BaseActivity;->mActivity:Landroid/app/Activity;
 
-    const-string v2, "GBIDHgYwEhEGDSwJHBsMCg=="
+    const-string v2, "paint_save_click"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {p1, v2, v0, v1, v4}, Lcom/tendcloud/tenddata/TalkingDataSDK;->onEvent(Landroid/content/Context;Ljava/lang/String;DLjava/util/Map;)V
 

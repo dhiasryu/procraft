@@ -65,11 +65,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "jMvglM7Ph9jRju7VldbeicTVUlM="
+    const-string v1, "上传模板失败: "
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -122,12 +120,10 @@
 
     invoke-virtual {v0}, Lnet/huanci/hsjpro/activities/WebViewActivity;->o000oo0()V
 
-    const-string v0, "jMvglM7Ph9jRju7Vlvr/hPrv"
+    const-string v0, "上传模板成功"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -219,12 +215,10 @@
     :cond_1
     invoke-virtual {v0, p1}, Lnet/huanci/hsjpro/model/JSModel$UploadTemplateInfo;->setTemplateSize(Ljava/util/ArrayList;)V
 
-    const-string p1, "AhIcEQEMExkAHEkZFR4KAgQkDR4aHBMbBCMFCxAPAwFHRlVBTABNWQ=="
+    const-string p1, "javascript:selectTemplateSuccess('%1$s')"
 
     .line 13
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     new-array v2, v2, [Ljava/lang/Object;
 
@@ -267,12 +261,10 @@
     .line 18
     invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    const-string v0, "AhIcEQEMExkAHEkfAB4AABQkDR4aHBMbBCMFCxAPAwFHRlVBTABNWQ=="
+    const-string v0, "javascript:uploadTemplateSuccess('%1$s')"
 
     .line 19
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-array v2, v2, [Ljava/lang/Object;
 

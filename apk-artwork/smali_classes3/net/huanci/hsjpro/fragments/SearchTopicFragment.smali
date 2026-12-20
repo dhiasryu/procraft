@@ -59,12 +59,10 @@
     .line 2
     iput v0, p0, Lnet/huanci/hsjpro/fragments/SearchTopicFragment;->OooOO0:I
 
-    const-string v1, "RUI="
+    const-string v1, "-1"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iput-object v1, p0, Lnet/huanci/hsjpro/fragments/SearchTopicFragment;->OooOO0O:Ljava/lang/String;
 
@@ -129,12 +127,10 @@
 
     invoke-direct {v1}, Landroid/os/Bundle;-><init>()V
 
-    const-string v2, "GxYLAhEHNQkADQ=="
+    const-string v2, "searchType"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2, p0}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
@@ -213,11 +209,9 @@
 
     if-eqz v0, :cond_0
 
-    const-string p2, "jfnKmM/ShNTBgMfPn87u"
+    const-string p2, "加载失败！"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     goto :goto_0
 
@@ -615,12 +609,10 @@
     .line 3
     iput v0, p0, Lnet/huanci/hsjpro/fragments/SearchTopicFragment;->OooOO0:I
 
-    const-string v0, "RUI="
+    const-string v0, "-1"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/hsjpro/fragments/SearchTopicFragment;->OooOO0O:Ljava/lang/String;
 
@@ -719,11 +711,9 @@
 
     move-result-object p2
 
-    const-string p3, "GxYLAhEHNQkADQ=="
+    const-string p3, "searchType"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
 

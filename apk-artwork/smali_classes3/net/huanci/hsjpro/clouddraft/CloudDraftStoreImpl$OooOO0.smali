@@ -46,11 +46,9 @@
 
     move-result-object p1
 
-    const-string v0, "GhYEER8KIhwfHRcuAhMJFVADHRAJFQEc"
+    const-string v0, "renameCloudDraft success"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -65,11 +63,9 @@
 
     move-result-object p1
 
-    const-string p2, "GhYEER8KIhwfHRcuAhMJFVAWCR8ZFQ=="
+    const-string p2, "renameCloudDraft false"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p1, p2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 

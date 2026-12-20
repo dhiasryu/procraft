@@ -28,19 +28,15 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "LTQmLzc3NS8XBCwJHx4AEwMACRAPLxYGEgAcCQo1AEEwEREDGwcCAh0aBhg="
+    const-string v0, "EGL_EXT_gl_colorspace_display_p3_passthrough"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/views/OooOO0O;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "LTQmLzknMy8XBCwJHx4AEwMACRAP"
+    const-string v0, "EGL_KHR_gl_colorspace"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/views/OooOO0O;->OooO0OO:Ljava/lang/String;
 

@@ -22,12 +22,10 @@
     .line 2
     iput-object p1, p0, Lnet/huanci/hsjpro/activities/VerifyTipActivity_ViewBinding;->OooO0O0:Lnet/huanci/hsjpro/activities/VerifyTipActivity;
 
-    const-string v0, "DhoPHBZPRgQGNwMCHxwKRg=="
+    const-string v0, "field 'tv_phone'"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -41,12 +39,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/VerifyTipActivity;->tv_phone:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRgQGNwAPHhYwEh0DTw=="
+    const-string v0, "field 'tv_send_sms'"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -60,12 +56,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/VerifyTipActivity;->tv_send_sms:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRgQGNwUPAhsJGC8EEQMPLx0bCRUCTw=="
+    const-string v0, "field 'tv_verify_type_other'"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -79,12 +73,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/VerifyTipActivity;->tv_verify_type_other:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRgQGNwkFHhdI"
+    const-string v0, "field 'tv_zone'"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -98,12 +90,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/VerifyTipActivity;->tv_zone:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRgQfGDELAlU="
+    const-string v0, "field 'topBar'"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/TopBar;
 
@@ -158,11 +148,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "KhoEFBsBBgNQCR8YFRMLGFATBBYLAhcLTw=="
+    const-string v1, "Bindings already cleared."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

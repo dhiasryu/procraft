@@ -284,12 +284,10 @@
 
     const/16 v2, 0x3e8
 
-    const-string v3, "BhwYHRMDQRMcBwAP"
+    const-string v3, "normal close"
 
     .line 4
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v0, v2, v3}, Lokhttp3/WebSocket;->close(ILjava/lang/String;)Z
 
@@ -307,11 +305,9 @@
 
     const/16 v3, 0x3e9
 
-    const-string v4, "CREEHwACABxQCx8FAxc="
+    const-string v4, "abnormal close"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v2, v3, v4}, Lo00OOOOo/OooO00o$OooO0OO;->onClosed(Lokhttp3/WebSocket;ILjava/lang/String;)V
 

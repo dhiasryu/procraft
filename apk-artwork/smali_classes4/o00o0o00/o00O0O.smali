@@ -21,27 +21,21 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "LT01"
+    const-string v0, "EN_"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0o00/o00O0O;->OooO00o:Ljava/lang/String;
 
-    const-string v0, "LDY1"
+    const-string v0, "DE_"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0o00/o00O0O;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "KTY5XzEtIl8gIzA5RSIOBRQZBhQ="
+    const-string v0, "AES/CBC/PKCS5Padding"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0o00/o00O0O;->OooO0OO:Ljava/lang/String;
 
@@ -236,11 +230,9 @@
 
     move-result-object v1
 
-    const-string v3, "KTY5"
+    const-string v3, "AES"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-direct {v2, v1, v3}, Ljavax/crypto/spec/SecretKeySpec;-><init>([BLjava/lang/String;)V
 

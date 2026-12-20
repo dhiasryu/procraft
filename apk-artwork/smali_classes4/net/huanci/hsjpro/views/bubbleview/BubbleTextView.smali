@@ -550,18 +550,14 @@
 
     if-nez v0, :cond_0
 
-    const-string v0, "KgYIEh4KNxkVHw=="
+    const-string v0, "BubbleView"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "BTEfEhADBDkdGB9KTU9PDwUcBFMFHlIADRRQKR0OAh0GBVAABBIeFh0dDA=="
+    const-string v1, "mBubbleImpl == null on old Android platform"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 

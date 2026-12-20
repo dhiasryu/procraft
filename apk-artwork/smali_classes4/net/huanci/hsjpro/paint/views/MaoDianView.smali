@@ -100,12 +100,11 @@
 
     iput v1, p0, Lnet/huanci/hsjpro/paint/views/MaoDianView;->bgCorner:F
 
-    const-string v1, "SzApMzEsIg=="
+    const-string v1, "#CCCCCC"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     invoke-static {v2}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -113,12 +112,10 @@
 
     iput v2, p0, Lnet/huanci/hsjpro/paint/views/MaoDianView;->itemColor:I
 
-    const-string v2, "S0NaR0opJw=="
+    const-string v2, "#0078FF"
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v2}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -132,9 +129,7 @@
     iput v2, p0, Lnet/huanci/hsjpro/paint/views/MaoDianView;->itemBgColor:I
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -289,12 +284,11 @@
 
     iput v1, p0, Lnet/huanci/hsjpro/paint/views/MaoDianView;->bgCorner:F
 
-    const-string v1, "SzApMzEsIg=="
+    const-string v1, "#CCCCCC"
 
     .line 27
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     invoke-static {v2}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -302,12 +296,10 @@
 
     iput v2, p0, Lnet/huanci/hsjpro/paint/views/MaoDianView;->itemColor:I
 
-    const-string v2, "S0NaR0opJw=="
+    const-string v2, "#0078FF"
 
     .line 28
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v2}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -321,9 +313,7 @@
     iput v2, p0, Lnet/huanci/hsjpro/paint/views/MaoDianView;->itemBgColor:I
 
     .line 30
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -476,12 +466,11 @@
 
     iput v0, p0, Lnet/huanci/hsjpro/paint/views/MaoDianView;->bgCorner:F
 
-    const-string v0, "SzApMzEsIg=="
+    const-string v0, "#CCCCCC"
 
     .line 50
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     invoke-static {v1}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -489,12 +478,10 @@
 
     iput v1, p0, Lnet/huanci/hsjpro/paint/views/MaoDianView;->itemColor:I
 
-    const-string v1, "S0NaR0opJw=="
+    const-string v1, "#0078FF"
 
     .line 51
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -508,9 +495,7 @@
     iput v1, p0, Lnet/huanci/hsjpro/paint/views/MaoDianView;->itemBgColor:I
 
     .line 53
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -666,12 +651,11 @@
 
     iput p4, p0, Lnet/huanci/hsjpro/paint/views/MaoDianView;->bgCorner:F
 
-    const-string p4, "SzApMzEsIg=="
+    const-string p4, "#CCCCCC"
 
     .line 73
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, p4
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -679,12 +663,10 @@
 
     iput v0, p0, Lnet/huanci/hsjpro/paint/views/MaoDianView;->itemColor:I
 
-    const-string v0, "S0NaR0opJw=="
+    const-string v0, "#0078FF"
 
     .line 74
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -698,9 +680,7 @@
     iput v0, p0, Lnet/huanci/hsjpro/paint/views/MaoDianView;->itemBgColor:I
 
     .line 76
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p4}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -922,12 +902,11 @@
 
     iput p2, p0, Lnet/huanci/hsjpro/paint/views/MaoDianView;->bgCorner:F
 
-    const-string p2, "SzApMzEsIg=="
+    const-string p2, "#CCCCCC"
 
     .line 4
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, p2
 
     invoke-static {v2}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -943,12 +922,10 @@
 
     const/4 v2, 0x4
 
-    const-string v4, "S0NaR0opJw=="
+    const-string v4, "#0078FF"
 
     .line 5
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 6
     invoke-static {v4}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
@@ -1080,9 +1057,7 @@
     const/4 v1, 0x5
 
     .line 17
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p2}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 

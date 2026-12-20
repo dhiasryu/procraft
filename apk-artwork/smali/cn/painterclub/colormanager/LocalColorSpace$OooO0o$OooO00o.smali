@@ -154,11 +154,9 @@
     :cond_0
     new-instance v1, Ljava/lang/IllegalArgumentException;
 
-    const-string v2, "OBIYER8KFRUCSBJKHwBPBlAZG1MQFQAATVAEABZKBAAODwMWDQFKFgcBAgQZBx1KGQFPAh8eGwcLHgY="
+    const-string v2, "Parameter a or g is zero, the transfer function is constant"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -182,11 +180,9 @@
     :cond_2
     new-instance v1, Ljava/lang/IllegalArgumentException;
 
-    const-string v2, "OBIYER8KFRUCSBBKGQFPGxUCB19KBBoKQQQCCR0ZFhcdQRYFBhAeGR0BQRkDSBAFHgEbAB4E"
+    const-string v2, "Parameter c is zero, the transfer function is constant"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -253,11 +249,9 @@
     :cond_6
     new-instance v1, Ljava/lang/IllegalArgumentException;
 
-    const-string v2, "PBsPUAYdAB4DDhYYUBQaDxMEARwEUB8aEgRQChZKAB0cCAQZHhZKHwBPCB4TGhYLAxsBBg=="
+    const-string v2, "The transfer function must be positive or increasing"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -267,11 +261,9 @@
     :cond_7
     new-instance v1, Ljava/lang/IllegalArgumentException;
 
-    const-string v2, "PBsPUAYdAB4DDhYYUBQaDxMEARwEUB8aEgRQChZKGRwMExURGxoEFw=="
+    const-string v2, "The transfer function must be increasing"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -281,11 +273,9 @@
     :cond_8
     new-instance v1, Ljava/lang/IllegalArgumentException;
 
-    const-string v2, "OBIYER8KFRUCSBJKHwBPBlAZG1MQFQAATVARBhdKE1IGElAKDQEFXFIbCRVQHAELHgEJBAJQDgYEEwYGDh5QAQBKEx0BEgQRBgc="
+    const-string v2, "Parameter a or g is zero, and c is zero, the transfer function is constant"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -299,11 +289,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "OBIYER8KFRUCSBdKHQccFVASDVMDHlIbCRVQGhIEFxdPOkBeRkI3XFIYAANQ"
+    const-string v3, "Parameter d must be in the range [0..1], was "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -321,11 +309,9 @@
     :cond_a
     new-instance v1, Ljava/lang/IllegalArgumentException;
 
-    const-string v2, "OBIYER8KFRUCG1MJERwBDgRQChZKPhMh"
+    const-string v2, "Parameters cannot be NaN"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 

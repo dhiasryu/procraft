@@ -46,21 +46,17 @@
     .line 1
     invoke-direct {p0}, Lnet/huanci/hsjpro/activities/BaseActivity;-><init>()V
 
-    const-string v0, "OBsFHhchFB0="
+    const-string v0, "PhoneNum"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/hsjpro/activities/Register2Activity;->OooO0o:Ljava/lang/String;
 
-    const-string v0, "UEU="
+    const-string v0, "86"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/hsjpro/activities/Register2Activity;->OooOOO:Ljava/lang/String;
 
@@ -224,12 +220,10 @@
 
     if-eqz p1, :cond_0
 
-    const-string v1, "MjwkNS0sLjQ1"
+    const-string v1, "ZONE_CODE"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -237,12 +231,10 @@
 
     iput-object v1, p0, Lnet/huanci/hsjpro/activities/Register2Activity;->OooOOO:Ljava/lang/String;
 
-    const-string v1, "AQAmHxUGDw=="
+    const-string v1, "isLogin"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1, v0}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
 
@@ -265,17 +257,13 @@
 
     iget-object v1, p0, Lnet/huanci/hsjpro/activities/Register2Activity;->OooOOo0:Ljava/lang/String;
 
-    const-string v2, "QC8OC0ESSCwUE0YXWC4LGkMNQQ=="
+    const-string v2, "(\\d{3})\\d{5}(\\d{3})"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v3, "TEJAWlhFS1RC"
+    const-string v3, "$1*****$2"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v2, v3}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -291,11 +279,9 @@
     .line 8
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/Register2Activity;->OooO0oo:Lnet/huanci/hsjpro/views/TopBar;
 
-    const-string v0, "jsDClfTj"
+    const-string v0, "注册"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Lnet/huanci/hsjpro/views/TopBar;->setTitle(Ljava/lang/String;)V
 
@@ -345,11 +331,9 @@
     .line 11
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/Register2Activity;->OooO0oo:Lnet/huanci/hsjpro/views/TopBar;
 
-    const-string v0, "jujelubWh/n7ju/Qlf3Y"
+    const-string v0, "更改手机号"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Lnet/huanci/hsjpro/views/TopBar;->setTitle(Ljava/lang/String;)V
 
@@ -363,11 +347,9 @@
     .line 12
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/Register2Activity;->OooO0oo:Lnet/huanci/hsjpro/views/TopBar;
 
-    const-string v0, "jvrhlu7VhP/HgdnmmN3u"
+    const-string v0, "手机号验证"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Lnet/huanci/hsjpro/views/TopBar;->setTitle(Ljava/lang/String;)V
 
@@ -711,20 +693,17 @@
 
     const/4 v1, 0x1
 
-    const-string v2, "Gx4ZLxEABRUvCx8DExk="
+    const-string v2, "sms_code_click"
 
     if-ne v0, v1, :cond_1
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
-    const-string v1, "jsDClfTjicTWjfzdmfXihP/h"
+    const-string v1, "注册账号重发"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -741,15 +720,12 @@
     if-eqz v0, :cond_2
 
     .line 7
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
-    const-string v1, "gfTnl8/BhN/2j9PrmfXihP/h"
+    const-string v1, "重置密码重发"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -757,15 +733,12 @@
 
     .line 8
     :cond_2
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
-    const-string v1, "jczymNzfhN/2j9PrmfXihP/h"
+    const-string v1, "忘记密码重发"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -777,15 +750,12 @@
     if-ne v0, v1, :cond_4
 
     .line 9
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
-    const-string v1, "gN3Ul8/Bh+TfjMjyld3phtDxgfTnlf3+"
+    const-string v1, "设置支付密码重发"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -797,15 +767,12 @@
     if-ne v0, v1, :cond_5
 
     .line 10
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
-    const-string v1, "jMzElubWh/n7ju/Qlf3YiPf9jfz7"
+    const-string v1, "修改手机号重发"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -817,24 +784,20 @@
     if-ne v0, v1, :cond_6
 
     .line 11
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
-    const-string v1, "ge74lcL+hMnEjtvLlc7giPf9jfz7"
+    const-string v1, "青少年模式重发"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 12
     :cond_6
     :goto_0
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
     const-wide/16 v1, 0x0
 

@@ -48,12 +48,10 @@
     .line 2
     check-cast p0, Ljava/util/LinkedHashMap;
 
-    const-string v1, "GBIDHgYsDh4EDR0e"
+    const-string v1, "paintContent"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p0, v1}, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -63,12 +61,10 @@
 
     iput-object v1, v0, Lnet/huanci/paintlib/model/WebSocketDataEntity$PaintData;->paintContent:Ljava/lang/String;
 
-    const-string v1, "GBIDHgY8BAE="
+    const-string v1, "paintSeq"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p0, v1}, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -82,12 +78,10 @@
 
     iput v1, v0, Lnet/huanci/paintlib/model/WebSocketDataEntity$PaintData;->paintSeq:I
 
-    const-string v1, "GxYEFBcdKBQ="
+    const-string v1, "senderId"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p0, v1}, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 

@@ -81,22 +81,18 @@
 
     if-eqz v0, :cond_0
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "jfnKmM/SQZfbyJrbzF9CTA=="
+    const-string v3, "加载 章鱼---"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -149,27 +145,22 @@
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    const-string v1, "Dh8LAxowABQvGhYbBRccFS8EGhIJGw=="
+    const-string v1, "flash_ad_request_track"
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
-    const-string v3, "j9jKmcPT"
+    const-string v3, "章鱼"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v0, v2, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 8
     iget-object v2, p0, Lo00Oo0O0/oo000o;->OooO:Landroid/content/Context;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-wide/16 v3, 0x0
 
@@ -277,11 +268,9 @@
 
     move-result-object v1
 
-    const-string v2, "WkNYREJWUEhBXUZZRUY="
+    const-string v2, "20240918155354"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     new-instance v3, Lo00Oo0O0/oo0o0Oo$OooO0O0;
 

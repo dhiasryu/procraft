@@ -378,11 +378,9 @@
 
     const/4 v1, 0x0
 
-    const-string v2, "j+fRl977hNTXjcPl"
+    const-string v2, "画笔大小"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -423,11 +421,9 @@
 
     const/4 v1, 0x0
 
-    const-string v2, "jdLBlffqhcj9gfPllurhhMrW"
+    const-string v2, "填充不透明度"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 

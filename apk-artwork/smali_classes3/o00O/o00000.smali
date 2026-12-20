@@ -27,19 +27,15 @@
 .method public constructor <init>(Lnet/huanci/hsj/paint/anim2/GifScrollLinearLayout;Lnet/huanci/paintlib/anim/model/frame/OooOOO;III)V
     .locals 1
 
-    const-string v0, "DxoMIxEdDhwcJBoEFRMdLREJBwYe"
+    const-string v0, "gifScrollLinearLayout"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "GxwfHhYpExEdDTAFHgYKDwQ8AQAe"
+    const-string v0, "soundFrameContentList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -675,11 +671,9 @@
 .method public draw(Landroid/graphics/Canvas;)V
     .locals 3
 
-    const-string v0, "CxIEBhMc"
+    const-string v0, "canvas"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 

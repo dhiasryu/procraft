@@ -471,12 +471,10 @@
     .line 7
     iput v1, p1, Lnet/huanci/hsjpro/utils/OooO00o$OooO0OO;->OooO0OO:I
 
-    const-string v1, "HQAPAl8OFxEECQFEABwI"
+    const-string v1, "user-avatar.png"
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iput-object v1, p1, Lnet/huanci/hsjpro/utils/OooO00o$OooO0OO;->OooO0Oo:Ljava/lang/String;
 
@@ -654,12 +652,10 @@
 
     invoke-direct {v0}, Landroid/content/IntentFilter;-><init>()V
 
-    const-string v1, "CgEFERYMAAMENxIJBBsADw=="
+    const-string v1, "broadcast_action"
 
     .line 10
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
@@ -811,12 +807,10 @@
 
     if-eqz v0, :cond_0
 
-    const-string p1, "j/LBlurw"
+    const-string p1, "火星"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     .line 3
     :cond_0
@@ -945,11 +939,9 @@
     :cond_4
     new-instance p1, Ljava/text/SimpleDateFormat;
 
-    const-string v0, "EQoTCV8iLF0UDFMiOEgCDEoDGw=="
+    const-string v0, "yyyy-MM-dd HH:mm:ss"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p1, v0}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;)V
 
@@ -1347,17 +1339,15 @@
 
     if-eqz v4, :cond_5
 
-    const-string v1, "RgMEFw=="
+    const-string v1, ".png"
 
     goto :goto_3
 
     :cond_5
-    const-string v1, "RhkaFw=="
+    const-string v1, ".jpg"
 
     :goto_3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1415,12 +1405,10 @@
 
     check-cast v1, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    const-string v3, "gM35lffKh+jFj9Ta"
+    const-string v3, "输入昵称"
 
     .line 3
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v3}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setHint(Ljava/lang/String;)V
 
@@ -1480,12 +1468,10 @@
 
     invoke-direct {v4, p0}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v5, "jMzElubWh+jFj9Ta"
+    const-string v5, "修改昵称"
 
     .line 13
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->Oooo0O0(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 
@@ -1493,12 +1479,10 @@
 
     invoke-virtual {v5, v0}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOo(Landroid/view/View;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 
-    const-string v0, "j9LEldz1"
+    const-string v0, "确定"
 
     .line 14
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v4, v0, v2}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOooO(Ljava/lang/String;Landroid/view/View$OnClickListener;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 
@@ -1577,12 +1561,10 @@
     goto :goto_0
 
     :cond_1
-    const-string v0, "jvHClsDOh+z5jfLwlMnUhc3ljMzElubW"
+    const-string v0, "您没有做任何修改"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_WARNING:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -1684,11 +1666,9 @@
     .line 8
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/ProfileActivity;->OooOo0:Landroid/widget/TextView;
 
-    const-string v1, "SzUsMUtfUw=="
+    const-string v1, "#FFA902"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -1713,11 +1693,9 @@
     .line 10
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/ProfileActivity;->OooOo0:Landroid/widget/TextView;
 
-    const-string v1, "SzUvREBfUQ=="
+    const-string v1, "#FE4200"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -1911,12 +1889,10 @@
 
     check-cast v1, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    const-string v2, "jMjhl8nihcj7jM7KmPXFhMfB"
+    const-string v2, "介绍下你自己"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setHint(Ljava/lang/String;)V
 
@@ -1976,11 +1952,9 @@
 
     invoke-direct {v3, p0}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v4, "jMzElubWht3OjePn"
+    const-string v4, "修改签名"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 13
     invoke-virtual {v3, v4}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->Oooo0O0(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
@@ -1992,11 +1966,9 @@
 
     move-result-object v0
 
-    const-string v3, "j9LEldz1"
+    const-string v3, "确定"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     new-instance v4, Lnet/huanci/hsjpro/activities/ProfileActivity$OooO0OO;
 
@@ -2044,11 +2016,9 @@
     .line 1
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/ProfileActivity;->OooOOo0:Landroid/widget/TextView;
 
-    const-string v1, "j+fd"
+    const-string v1, "男"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -2062,11 +2032,9 @@
     .line 2
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/ProfileActivity;->OooOOo0:Landroid/widget/TextView;
 
-    const-string v1, "jdbZ"
+    const-string v1, "女"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -2076,11 +2044,9 @@
     :cond_1
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/ProfileActivity;->OooOOo0:Landroid/widget/TextView;
 
-    const-string v1, "jMz3ld3p"
+    const-string v1, "保密"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -2201,11 +2167,9 @@
 
     move-result-object v0
 
-    const-string v1, "j9LEldz1"
+    const-string v1, "确定"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v3, Lnet/huanci/hsjpro/activities/ProfileActivity$OooO00o;
 
@@ -2246,12 +2210,10 @@
 
     if-eqz v0, :cond_0
 
-    const-string p1, "jMjqlMvniPPNjsHLlu7mid/E"
+    const-string p1, "什么都没有说"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     goto :goto_0
 
@@ -2279,11 +2241,9 @@
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p1, "Rl1E"
+    const-string p1, "..."
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2323,12 +2283,10 @@
 
     invoke-direct {v0}, Lnet/huanci/hsjpro/utils/DialogHelper$o0000O0;-><init>()V
 
-    const-string v1, "jt7Jle7Hh+vEjufTlMrFhcrKgMbuluT2"
+    const-string v1, "正在更改个人资料"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/utils/DialogHelper$o0000O0;->OooO0OO(Ljava/lang/String;)Lnet/huanci/hsjpro/utils/DialogHelper$o0000O0;
 
@@ -2368,12 +2326,10 @@
 
     invoke-direct {v1}, Ljava/util/HashMap;-><init>()V
 
-    const-string v2, "HQAPAjsL"
+    const-string v2, "userId"
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -2381,12 +2337,10 @@
 
     invoke-virtual {v1, v2, v0}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v0, "GxYS"
+    const-string v0, "sex"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget v2, p0, Lnet/huanci/hsjpro/activities/ProfileActivity;->Oooo000:I
 
@@ -2401,45 +2355,37 @@
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    const-string v2, "CRcOAg=="
+    const-string v2, "addr"
 
     .line 7
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, p0, Lnet/huanci/hsjpro/activities/ProfileActivity;->Oooo0:Ljava/lang/String;
 
     invoke-virtual {v0, v2, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v2, "BhoJGw=="
+    const-string v2, "nick"
 
     .line 8
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, p0, Lnet/huanci/hsjpro/activities/ProfileActivity;->Oooo00O:Ljava/lang/String;
 
     invoke-virtual {v0, v2, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v2, "CQULBBMd"
+    const-string v2, "avatar"
 
     .line 9
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, p0, Lnet/huanci/hsjpro/activities/ProfileActivity;->OooOooo:Ljava/lang/String;
 
     invoke-virtual {v0, v2, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v2, "AR0ZBAAaAgQZBx0="
+    const-string v2, "instruction"
 
     .line 10
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, p0, Lnet/huanci/hsjpro/activities/ProfileActivity;->Oooo0O0:Ljava/lang/String;
 
@@ -2650,33 +2596,27 @@
 
     invoke-direct {v0, p0}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "jvz6l9bV"
+    const-string v1, "提示"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 5
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->Oooo0O0(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 
     move-result-object v0
 
-    const-string v1, "jvHClu7mhMDqju/AlM3yhN3oj+nulM3Bh+TJh8/ml9PBhN7qgNXrmfLvhPfKjeP9n87w"
+    const-string v1, "您有尚未保存的修改，确定要退出吗？"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 6
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOoo(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 
     move-result-object v0
 
-    const-string v1, "jMjnmNTuiPDwjfTQ"
+    const-string v1, "仍要退出"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v2, Lnet/huanci/hsjpro/activities/ProfileActivity$OooOo00;
 
@@ -2687,11 +2627,9 @@
 
     move-result-object v0
 
-    const-string v1, "jfXnl+7khuz7"
+    const-string v1, "再看看"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 

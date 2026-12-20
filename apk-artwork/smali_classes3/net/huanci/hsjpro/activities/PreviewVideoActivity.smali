@@ -88,11 +88,9 @@
     .line 6
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/PreviewVideoActivity;->OooO0o:Lo0000Ooo/OooOo;
 
-    const-string v1, "CxwEBAAADRwVGiweHwIwBB4RCh8P"
+    const-string v1, "controller_top_enable"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     sget-object v2, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
 
@@ -105,11 +103,9 @@
 
     move-result-object p1
 
-    const-string v1, "BhYeBx0dCi8CDQAFBQAMBA=="
+    const-string v1, "network_resource"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1, v0}, Lo0000O/OooOO0O;->OooO0oo(Ljava/lang/String;Z)V
 
@@ -136,12 +132,10 @@
 
     if-eqz p1, :cond_1
 
-    const-string v1, "GBIeGA=="
+    const-string v1, "path"
 
     .line 11
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 

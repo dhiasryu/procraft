@@ -126,75 +126,59 @@
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v1, "DhoGFSIOFRg="
+    const-string v1, "filePath"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    const-string p1, "GBIeGCYWERU="
+    const-string p1, "pathType"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string p1, "GBoJJxsLFRg="
+    const-string p1, "picWidth"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string p1, "GBoJOBcGBhgE"
+    const-string p1, "picHeight"
 
     .line 5
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p4}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string p1, "HxIeFQAiAAIbOBIeGA=="
+    const-string p1, "waterMarkPath"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p5}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    const-string p1, "HxIeFQAiAAIbPw=="
+    const-string p1, "waterMarkW"
 
     .line 7
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p6}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string p1, "HxIeFQAiAAIbIA=="
+    const-string p1, "waterMarkH"
 
     .line 8
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p7}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string p1, "HxIeFQACAAIbOBIYER8c"
+    const-string p1, "watermarkParams"
 
     .line 9
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p8}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/io/Serializable;)Landroid/content/Intent;
 
@@ -276,12 +260,10 @@
 
     move-result-object v0
 
-    const-string v1, "DhoGFSIOFRg="
+    const-string v1, "filePath"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -289,12 +271,10 @@
 
     iput-object v1, p0, Lnet/huanci/hsjpro/watermark/WaterMarkPosSettingActivity;->OooO0oO:Ljava/lang/String;
 
-    const-string v1, "HxIeFQAiAAIbOBIeGA=="
+    const-string v1, "waterMarkPath"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -302,12 +282,10 @@
 
     iput-object v1, p0, Lnet/huanci/hsjpro/watermark/WaterMarkPosSettingActivity;->OooO0oo:Ljava/lang/String;
 
-    const-string v1, "GBIeGCYWERU="
+    const-string v1, "pathType"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -317,12 +295,10 @@
 
     iput v1, p0, Lnet/huanci/hsjpro/watermark/WaterMarkPosSettingActivity;->OooO:I
 
-    const-string v1, "GBoJJxsLFRg="
+    const-string v1, "picWidth"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
@@ -330,12 +306,10 @@
 
     iput v1, p0, Lnet/huanci/hsjpro/watermark/WaterMarkPosSettingActivity;->OooOO0:I
 
-    const-string v1, "GBoJOBcGBhgE"
+    const-string v1, "picHeight"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
@@ -343,12 +317,10 @@
 
     iput v1, p0, Lnet/huanci/hsjpro/watermark/WaterMarkPosSettingActivity;->OooOO0O:I
 
-    const-string v1, "HxIeFQAiAAIbPw=="
+    const-string v1, "waterMarkW"
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
@@ -356,12 +328,10 @@
 
     iput v1, p0, Lnet/huanci/hsjpro/watermark/WaterMarkPosSettingActivity;->OooOO0o:I
 
-    const-string v1, "HxIeFQAiAAIbIA=="
+    const-string v1, "waterMarkH"
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
@@ -369,12 +339,10 @@
 
     iput v1, p0, Lnet/huanci/hsjpro/watermark/WaterMarkPosSettingActivity;->OooOOO0:I
 
-    const-string v1, "HxIeFQACAAIbOBIYER8c"
+    const-string v1, "watermarkParams"
 
     .line 9
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->getSerializableExtra(Ljava/lang/String;)Ljava/io/Serializable;
 

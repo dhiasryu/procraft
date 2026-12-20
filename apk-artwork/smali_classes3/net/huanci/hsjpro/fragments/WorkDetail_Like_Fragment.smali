@@ -41,27 +41,21 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "KSEtLzE6My8nJyEh"
+    const-string v0, "ARG_CUR_WORK"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/fragments/WorkDetail_Like_Fragment;->OooOOo:Ljava/lang/String;
 
-    const-string v0, "KSEtLz4uOykvJDwrNA=="
+    const-string v0, "ARG_LAZY_LOAD"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/fragments/WorkDetail_Like_Fragment;->OooOOoo:Ljava/lang/String;
 
-    const-string v0, "KSEtLyY2MTU="
+    const-string v0, "ARG_TYPE"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/fragments/WorkDetail_Like_Fragment;->OooOo00:Ljava/lang/String;
 

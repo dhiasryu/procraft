@@ -11,11 +11,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "GxsLAhcwEQIVDgEPHhEK"
+    const-string v0, "share_prefrence"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00OO0OO;->OooO00o:Ljava/lang/String;
 
@@ -30,11 +28,9 @@
 
     move-result-object v0
 
-    const-string v1, "LBICBRMFCBEmAQMuHBUhDj0fGhYiGRwb"
+    const-string v1, "DahuajiaVipDlgNoMoreHint"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -53,11 +49,9 @@
 
     move-result-object v0
 
-    const-string v1, "KQMaNh0BFSMTCR8P"
+    const-string v1, "AppFontScale"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/high16 v2, 0x3f800000    # 1.0f
 
@@ -76,11 +70,9 @@
 
     move-result-object v0
 
-    const-string v1, "KQYeHyEHDgc8AR0HHyQGBAc="
+    const-string v1, "AutoShowLinmoView"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -114,11 +106,9 @@
 
     move-result-object v0
 
-    const-string v1, "KgYIGxcbJxkcBA=="
+    const-string v1, "BubketFill"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
@@ -137,11 +127,9 @@
 
     move-result-object v0
 
-    const-string v1, "KgYJGxcbMxUWDQE="
+    const-string v1, "BucketRefer"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -160,11 +148,9 @@
 
     move-result-object v0
 
-    const-string v1, "KgYJGxcbJx8CKR8G"
+    const-string v1, "BucketForAll"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -183,11 +169,9 @@
 
     move-result-object v0
 
-    const-string v1, "KxIaBBEHAD0fDBY="
+    const-string v1, "CaptchaMode"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-string v2, ""
 
@@ -210,11 +194,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "Kx8FBRYrBAMbOwMLHjEAFB4E"
+    const-string v2, "CloudDeskSpanCount"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -241,11 +223,9 @@
 
     move-result-object v0
 
-    const-string v1, "LBoJBDcBAgIJGAcPFCEKAgIVHA=="
+    const-string v1, "DictEncryptedSecret"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-string v2, ""
 
@@ -264,11 +244,9 @@
 
     move-result-object v0
 
-    const-string v1, "LBoJBCEbAAQZCzAFHhQGBgM="
+    const-string v1, "DictStaticConfigs"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-string v2, ""
 
@@ -317,11 +295,9 @@
 
     move-result-object v0
 
-    const-string v1, "LhYZBBsZABwxCwcDBhsbGDkUGw=="
+    const-string v1, "FestivalActivityIds"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-string v2, ""
 
@@ -340,11 +316,9 @@
 
     move-result-object v0
 
-    const-string v1, "LwELFBsKDwQ2AR8GPwAGBB4ECQcDHxw="
+    const-string v1, "GradientFillOrientation"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -363,11 +337,9 @@
 
     move-result-object v0
 
-    const-string v1, "IBIZPR0ZBDMfBR4FHjQGDRUDPBwjHiEbDgIRDxY="
+    const-string v1, "HasMoveCommonFilesToInStorage"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -386,11 +358,9 @@
 
     move-result-object v0
 
-    const-string v1, "IBIZIhceFBUDHCEPEx0dBSAVGh4DAwEGDh4="
+    const-string v1, "HasRequestRecordPermission"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -409,11 +379,9 @@
 
     move-result-object v0
 
-    const-string v1, "IBIZIhceFBUDHDALHRcdACAVGh4DAwEGDh4="
+    const-string v1, "HasRequestCameraPermission"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -432,11 +400,9 @@
 
     move-result-object v0
 
-    const-string v1, "IBIZIhceFBUDHCAeHwAOBhUgDQEHGQEcCB8e"
+    const-string v1, "HasRequestStoragePermission"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -455,11 +421,9 @@
 
     move-result-object v0
 
-    const-string v1, "AQA5BxsbAhgzLD0="
+    const-string v1, "isSwitchCDN"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -497,11 +461,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "GxsFBzQKEgQZHhIG"
+    const-string v2, "showFestival"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -528,11 +490,9 @@
 
     move-result-object v0
 
-    const-string v1, "IAQnEQYKEREUOAEFNAAOFg=="
+    const-string v1, "HwMatepadProDraw"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
@@ -551,11 +511,9 @@
 
     move-result-object v0
 
-    const-string v1, "OxsFBz4OGBUCPTonHwQKNR8iARQCBA=="
+    const-string v1, "ShowLayerUIMoveToRight"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
@@ -580,11 +538,9 @@
 
     move-result-object p0
 
-    const-string v1, "BBIZBC0MDhwfGg=="
+    const-string v1, "last_color"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p0, v1, v0}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
 
@@ -602,11 +558,9 @@
 
     move-result-object p0
 
-    const-string v1, "BBIZBC0YDgIUGywJHx4AEw=="
+    const-string v1, "last_words_color"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p0, v1, v0}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
 
@@ -626,17 +580,13 @@
 
     move-result-object v0
 
-    const-string v1, "BBIZBC0NEwUDACwDFA=="
+    const-string v1, "last_brush_id"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "W0E7NQZYPgUjPQInHzY1NRoaECcEMQ=="
+    const-string v2, "32QEt7_uSUqMoDZTjjxTnA"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -653,11 +603,9 @@
 
     move-result-object v0
 
-    const-string v1, "BBIZBC0MDhwfGiwGHQ=="
+    const-string v1, "last_color_lm"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/high16 v2, -0x1000000
 
@@ -676,17 +624,13 @@
 
     move-result-object v0
 
-    const-string v1, "BBIZBC0KExEDDQE1GRY="
+    const-string v1, "last_eraser_id"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "HAkoFz83BxUjATgtJkMONCldDjxaBw=="
+    const-string v2, "tzBgMXfeSiKGV1aUY-fO0w"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -703,11 +647,9 @@
 
     move-result-object v0
 
-    const-string v1, "JBIZBDcLCAQ0GhIMBA=="
+    const-string v1, "LastEditDraft"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-string v2, ""
 
@@ -726,17 +668,13 @@
 
     move-result-object v0
 
-    const-string v1, "BBIZBC0KExEDDQE1AxMDCAgcDRIMLxsL"
+    const-string v1, "last_eraser_salixleaf_id"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "PTdeCBEKOxMiWQI7Qko7E106HSADMQ=="
+    const-string v2, "UD4xceZcR1qQ28Tr-JuSiA"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -777,11 +715,9 @@
 
     move-result-object p0
 
-    const-string v2, "BRYHHwAWPhMfBBwYAw=="
+    const-string v2, "memory_colors"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p0, v2, v1}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -799,11 +735,9 @@
 
     move-result-object p0
 
-    const-string v2, "HxwYFAEwDBUdBwETLxEADR8CGw=="
+    const-string v2, "words_memory_colors"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p0, v2, v1}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -821,11 +755,9 @@
 
     move-result-object p0
 
-    const-string v2, "CxIEBhMcPhIXNx4PHR0dGC8TBx8FAgE="
+    const-string v2, "canvas_bg_memory_colors"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p0, v2, v1}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -843,11 +775,9 @@
 
     move-result-object p0
 
-    const-string v2, "BRYHHwAWPhMfBBwYAy0DAAkVGj4LAxk="
+    const-string v2, "memory_colors_layerMask"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p0, v2, v1}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -869,12 +799,10 @@
     return-object v0
 
     :cond_4
-    const-string v1, "RA=="
+    const-string v1, ","
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -929,11 +857,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "JQYeGR4jCB4VGzAFBRwb"
+    const-string v2, "MutilLinesCount"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -974,11 +900,9 @@
 
     move-result-object v0
 
-    const-string v1, "JBIZBCEHAAAVPAoaFQ=="
+    const-string v1, "LastShapeType"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x4
 
@@ -997,17 +921,13 @@
 
     move-result-object v0
 
-    const-string v1, "BBIZBC0cABwZEB8PERQwCBQ="
+    const-string v1, "last_salixleaf_id"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "PTdeCBEKOxMiWQI7Qko7E106HSADMQ=="
+    const-string v2, "UD4xceZcR1qQ28Tr-JuSiA"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -1024,11 +944,9 @@
 
     move-result-object v0
 
-    const-string v1, "BBIZBC0cBBMfBhcLAgswAh8cBwE="
+    const-string v1, "last_secondary_color"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, -0x1
 
@@ -1047,11 +965,9 @@
 
     move-result-object v0
 
-    const-string v1, "BBIZBC0cBBMfBhcLAgswAh8cBwE1HB8="
+    const-string v1, "last_secondary_color_lm"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, -0x1
 
@@ -1070,17 +986,13 @@
 
     move-result-object v0
 
-    const-string v1, "BBIZBC0bFB0fNxoO"
+    const-string v1, "last_tumo_id"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "BF4LKihcDUgiJUUPSQQaM0IzPhw6Bw=="
+    const-string v2, "l-aZZ3l8RM6e9vuR2CVoPw"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -1097,17 +1009,13 @@
 
     move-result-object v0
 
-    const-string v1, "BBIZBC0JDh4ENxoO"
+    const-string v1, "last_font_id"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "RUI="
+    const-string v2, "-1"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -1139,11 +1047,9 @@
 
     move-result-object v0
 
-    const-string v1, "JBYEHwQANxkALB8NPh0iDgIVIBoEBA=="
+    const-string v1, "LenovoVipDlgNoMoreHint"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -1162,11 +1068,9 @@
 
     move-result-object v0
 
-    const-string v1, "BRIDHi0MDhwfGiwGFRQb"
+    const-string v1, "main_color_left"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
@@ -1185,11 +1089,9 @@
 
     move-result-object v0
 
-    const-string v1, "BRIDHi0MDhwfGiwGFRQbPhwd"
+    const-string v1, "main_color_left_lm"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
@@ -1208,11 +1110,9 @@
 
     move-result-object v0
 
-    const-string v1, "OhYJHwQKEwkxBB8uAhMJFQ=="
+    const-string v1, "RecoveryAllDraft"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -1231,11 +1131,9 @@
 
     move-result-object v0
 
-    const-string v1, "OBIDHgY5BAI="
+    const-string v1, "PaintVer"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-string v2, ""
 
@@ -1254,11 +1152,9 @@
 
     move-result-object v0
 
-    const-string v1, "JwMaHyQGETQcDz0FPR0dBDgZBgc="
+    const-string v1, "OppoVipDlgNoMoreHint"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -1277,11 +1173,9 @@
 
     move-result-object v0
 
-    const-string v1, "OBYYAx0BABwxDA=="
+    const-string v1, "PersonalAd"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
@@ -1304,21 +1198,17 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "GhYJHwQKEwk0GhIMBA=="
+    const-string v2, "recoveryDraft"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string p0, "Nw=="
+    const-string p0, "_"
 
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1345,11 +1235,9 @@
 
     move-result-object v0
 
-    const-string v1, "OhYJHwQKEwk0GhIMBDQAEzkeAQc="
+    const-string v1, "RecoveryDraftForInit"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
@@ -1368,11 +1256,9 @@
 
     move-result-object v0
 
-    const-string v1, "GxYGLxAdFC8HARceGA=="
+    const-string v1, "sel_bru_width"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/high16 v2, 0x42c80000    # 100.0f
 
@@ -1391,11 +1277,9 @@
 
     move-result-object v0
 
-    const-string v1, "OxsLABcpCBwc"
+    const-string v1, "ShapeFill"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -1414,11 +1298,9 @@
 
     move-result-object v0
 
-    const-string v1, "DhwYEhsLMhMCDRYEIxoAFSQZGA=="
+    const-string v1, "forbidScreenShotTip"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -1471,11 +1353,9 @@
 
     move-result-object v0
 
-    const-string v1, "GwoZBBcCPgQRDwA1AwYd"
+    const-string v1, "system_tags_str"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-string v2, ""
 
@@ -1494,11 +1374,9 @@
 
     move-result-object v0
 
-    const-string v1, "PRQPFSQGETQcDz0FPR0dBDgZBgc="
+    const-string v1, "UgeeVipDlgNoMoreHint"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -1517,11 +1395,9 @@
 
     move-result-object v0
 
-    const-string v1, "HRonHxYKTEE="
+    const-string v1, "uiMode-1"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     sget-object v2, Lnet/huanci/hsjpro/theme/UiMode;->Night:Lnet/huanci/hsjpro/theme/UiMode;
 
@@ -1544,11 +1420,9 @@
 
     move-result-object v0
 
-    const-string v1, "PQAPMhMMCgUAOxYYBhcd"
+    const-string v1, "UseBackupServer"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -1567,11 +1441,9 @@
 
     move-result-object v0
 
-    const-string v1, "IAQ8GQIrDRc+Bz4FAhcnCB4E"
+    const-string v1, "HwVipDlgNoMoreHint"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -1590,11 +1462,9 @@
 
     move-result-object v0
 
-    const-string v1, "PQAPMhMMCgUAOxYYBhcdMgQRGgc+GR8K"
+    const-string v1, "UseBackupServerStartTime"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-wide/16 v2, 0x0
 
@@ -1613,11 +1483,9 @@
 
     move-result-object v0
 
-    const-string v1, "HxYIPB0IMgcZHBAC"
+    const-string v1, "webLogSwitch"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -1636,11 +1504,9 @@
 
     move-result-object v0
 
-    const-string v1, "MBoLHx8GNxkALB8NPh0iDgIVIBoEBA=="
+    const-string v1, "XiaomiVipDlgNoMoreHint"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -1676,11 +1542,9 @@
 
     move-result-object v0
 
-    const-string v1, "BRIDHi0MDhwfGiwGFRQb"
+    const-string v1, "main_color_left"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -1699,11 +1563,9 @@
 
     move-result-object v0
 
-    const-string v1, "BBIZBC0KExEDDQE1AxMDCAgcDRIMLxsL"
+    const-string v1, "last_eraser_salixleaf_id"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
@@ -1726,11 +1588,9 @@
 
     move-result-object p1
 
-    const-string v0, "BBIZBC0MDhwfGg=="
+    const-string v0, "last_color"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-interface {p1, v0, p0}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 
@@ -1750,11 +1610,9 @@
 
     move-result-object p1
 
-    const-string v0, "BBIZBC0YDgIUGywJHx4AEw=="
+    const-string v0, "last_words_color"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-interface {p1, v0, p0}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 
@@ -1775,11 +1633,9 @@
 
     move-result-object v0
 
-    const-string v1, "BBIZBC0MDhwfGiwGHQ=="
+    const-string v1, "last_color_lm"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 
@@ -1798,11 +1654,9 @@
 
     move-result-object v0
 
-    const-string v1, "BBIZBC0KExEDDQE1GRY="
+    const-string v1, "last_eraser_id"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
@@ -1821,11 +1675,9 @@
 
     move-result-object v0
 
-    const-string v1, "BBIZBC0cABwZEB8PERQwCBQ="
+    const-string v1, "last_salixleaf_id"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
@@ -1906,11 +1758,9 @@
 
     invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "RA=="
+    const-string v1, ","
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1931,11 +1781,9 @@
 
     move-result-object p0
 
-    const-string p1, "BRYHHwAWPhMfBBwYAw=="
+    const-string p1, "memory_colors"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-interface {p0, p1, v1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
@@ -1955,11 +1803,9 @@
 
     move-result-object p0
 
-    const-string p1, "HxwYFAEwDBUdBwETLxEADR8CGw=="
+    const-string p1, "words_memory_colors"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-interface {p0, p1, v1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
@@ -1979,11 +1825,9 @@
 
     move-result-object p0
 
-    const-string p1, "CxIEBhMcPhIXNx4PHR0dGC8TBx8FAgE="
+    const-string p1, "canvas_bg_memory_colors"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-interface {p0, p1, v1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
@@ -2003,11 +1847,9 @@
 
     move-result-object p0
 
-    const-string p1, "BRYHHwAWPhMfBBwYAy0DAAkVGj4LAxk="
+    const-string p1, "memory_colors_layerMask"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-interface {p0, p1, v1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
@@ -2028,11 +1870,9 @@
 
     move-result-object v0
 
-    const-string v1, "BBIZBC0cBBMfBhcLAgswAh8cBwE="
+    const-string v1, "last_secondary_color"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 
@@ -2051,11 +1891,9 @@
 
     move-result-object v0
 
-    const-string v1, "BBIZBC0cBBMfBhcLAgswAh8cBwE1HB8="
+    const-string v1, "last_secondary_color_lm"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 
@@ -2074,11 +1912,9 @@
 
     move-result-object v0
 
-    const-string v1, "JBIZBCEHAAAVPAoaFQ=="
+    const-string v1, "LastShapeType"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 
@@ -2097,11 +1933,9 @@
 
     move-result-object v0
 
-    const-string v1, "BBIZBC0JDh4ENxoO"
+    const-string v1, "last_font_id"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
@@ -2120,11 +1954,9 @@
 
     move-result-object v0
 
-    const-string v1, "JBYEHwQANxkALB8NPh0iDgIVIBoEBA=="
+    const-string v1, "LenovoVipDlgNoMoreHint"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2147,11 +1979,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "GhYJHwQKEwk0GhIMBC0="
+    const-string v2, "recoveryDraft_"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2178,11 +2008,9 @@
 
     move-result-object v0
 
-    const-string v1, "OBIDHgY5BAI="
+    const-string v1, "PaintVer"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     if-nez p0, :cond_0
 
@@ -2206,11 +2034,9 @@
 
     move-result-object v0
 
-    const-string v1, "BRIDHi0MDhwfGiwGFRQbPhwd"
+    const-string v1, "main_color_left_lm"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2229,11 +2055,9 @@
 
     move-result-object v0
 
-    const-string v1, "OBYYAx0BABwxDA=="
+    const-string v1, "PersonalAd"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2252,11 +2076,9 @@
 
     move-result-object v0
 
-    const-string v1, "GxYGLxAdFC8HARceGA=="
+    const-string v1, "sel_bru_width"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putFloat(Ljava/lang/String;F)Landroid/content/SharedPreferences$Editor;
 
@@ -2275,11 +2097,9 @@
 
     move-result-object v0
 
-    const-string v1, "OhYMBQEKMxURDCQYGQYKMjQgDQEHGQEcCB8eGw=="
+    const-string v1, "RefuseReadWriteSDPermissions"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2298,11 +2118,9 @@
 
     move-result-object v0
 
-    const-string v1, "OxsLABcpCBwc"
+    const-string v1, "ShapeFill"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2321,11 +2139,9 @@
 
     move-result-object v0
 
-    const-string v1, "AQA5GB0YIhwfHRcuFQEEKB4WB0I="
+    const-string v1, "isShowCloudDeskInfo1"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2344,11 +2160,9 @@
 
     move-result-object v0
 
-    const-string v1, "OxsFBzoYMhUbCTAYFRMbBDIEBg=="
+    const-string v1, "ShowHwSekaCreateBtn"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2367,11 +2181,9 @@
 
     move-result-object v0
 
-    const-string v1, "IAQnEQYKEREUOAEFNAAOFg=="
+    const-string v1, "HwMatepadProDraw"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2390,11 +2202,9 @@
 
     move-result-object v0
 
-    const-string v1, "OxsFBz4OGBUCPTonHwQKNR8iARQCBA=="
+    const-string v1, "ShowLayerUIMoveToRight"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2413,11 +2223,9 @@
 
     move-result-object v0
 
-    const-string v1, "BBIZBC0bFB0fNxoO"
+    const-string v1, "last_tumo_id"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
@@ -2436,11 +2244,9 @@
 
     move-result-object v0
 
-    const-string v1, "HRonHxYKTEE="
+    const-string v1, "uiMode-1"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p0}, Ljava/lang/Enum;->ordinal()I
 
@@ -2463,11 +2269,9 @@
 
     move-result-object v0
 
-    const-string v1, "DhwYEhsLMhMCDRYEIxoAFSQZGA=="
+    const-string v1, "forbidScreenShotTip"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2486,11 +2290,9 @@
 
     move-result-object v0
 
-    const-string v1, "GwoZBBcCPgQRDwA1AwYd"
+    const-string v1, "system_tags_str"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
@@ -2509,11 +2311,9 @@
 
     move-result-object v0
 
-    const-string v1, "PRQPFSQGETQcDz0FPR0dBDgZBgc="
+    const-string v1, "UgeeVipDlgNoMoreHint"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2532,11 +2332,9 @@
 
     move-result-object v0
 
-    const-string v1, "JwMaHyQGETQcDz0FPR0dBDgZBgc="
+    const-string v1, "OppoVipDlgNoMoreHint"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2555,11 +2353,9 @@
 
     move-result-object v0
 
-    const-string v1, "PQAPMhMMCgUAOxYYBhcd"
+    const-string v1, "UseBackupServer"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2578,11 +2374,9 @@
 
     move-result-object v0
 
-    const-string v1, "PQAPMhMMCgUAOxYYBhcdMgQRGgc+GR8K"
+    const-string v1, "UseBackupServerStartTime"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0, p1}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
 
@@ -2601,11 +2395,9 @@
 
     move-result-object v0
 
-    const-string v1, "IAQ8GQIrDRc+Bz4FAhcnCB4E"
+    const-string v1, "HwVipDlgNoMoreHint"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2628,11 +2420,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "JQYeGR4jCB4VGzAFBRwb"
+    const-string v2, "MutilLinesCount"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2673,11 +2463,9 @@
 
     move-result-object v0
 
-    const-string v1, "MBoLHx8GNxkALB8NPh0iDgIVIBoEBA=="
+    const-string v1, "XiaomiVipDlgNoMoreHint"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2696,11 +2484,9 @@
 
     move-result-object v0
 
-    const-string v1, "MAMaFRw5CAA0BBQkHz8AExU4AR0e"
+    const-string v1, "XppenVipDlgNoMoreHint"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2753,11 +2539,9 @@
 
     move-result-object v0
 
-    const-string v1, "DhoYAwYwDgAVBiwCAxg="
+    const-string v1, "first_open_hsj"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2778,11 +2562,9 @@
 
     move-result-object v0
 
-    const-string v1, "JBIZBDcLCAQ0GhIMBA=="
+    const-string v1, "LastEditDraft"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
@@ -2801,11 +2583,9 @@
 
     move-result-object v0
 
-    const-string v1, "IBIZIhceFBUDHCEPEx0dBSAVGh4DAwEGDh4="
+    const-string v1, "HasRequestRecordPermission"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2841,11 +2621,9 @@
 
     move-result-object v0
 
-    const-string v1, "OhYJHwQKEwk0GhIMBDQAEzkeAQc="
+    const-string v1, "RecoveryDraftForInit"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2864,11 +2642,9 @@
 
     move-result-object v0
 
-    const-string v1, "DhwYExcwFAAUCQcPLxAdFA=="
+    const-string v1, "force_update_bru"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2889,11 +2665,9 @@
 
     move-result-object v0
 
-    const-string v1, "OhYJHwQKEwkxBB8uAhMJFQ=="
+    const-string v1, "RecoveryAllDraft"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2929,11 +2703,9 @@
 
     move-result-object v0
 
-    const-string v1, "BBIZBC0NEwUDACwDFA=="
+    const-string v1, "last_brush_id"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
@@ -2952,11 +2724,9 @@
 
     move-result-object v0
 
-    const-string v1, "IBIZIhceFBUDHCAeHwAOBhUgDQEHGQEcCB8e"
+    const-string v1, "HasRequestStoragePermission"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -2992,11 +2762,9 @@
 
     move-result-object v0
 
-    const-string v1, "IBIZIhceFBUDHDALHRcdACAVGh4DAwEGDh4="
+    const-string v1, "HasRequestCameraPermission"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -3019,11 +2787,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "GhYJHwQKEwk0GhIMBC0="
+    const-string v2, "recoveryDraft_"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3050,11 +2816,9 @@
 
     move-result-object v0
 
-    const-string v1, "DhwYExcwFAAUCQcPLxAdFA=="
+    const-string v1, "force_update_bru"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -3073,11 +2837,10 @@
 
     move-result-object v0
 
-    const-string v1, "AQA5GB0YIhwfHRcuFQEEKB4WBw=="
+    const-string v1, "isShowCloudDeskInfo"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     invoke-interface {v0, v2}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
 
@@ -3090,9 +2853,7 @@
 
     move-result-object v0
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
@@ -3106,11 +2867,9 @@
 
     move-result-object v0
 
-    const-string v1, "AQA5GB0YIhwfHRcuFQEEKB4WB0I="
+    const-string v1, "isShowCloudDeskInfo1"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
@@ -3129,11 +2888,9 @@
 
     move-result-object v0
 
-    const-string v1, "KQMaNh0BFSMTCR8P"
+    const-string v1, "AppFontScale"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putFloat(Ljava/lang/String;F)Landroid/content/SharedPreferences$Editor;
 
@@ -3152,11 +2909,9 @@
 
     move-result-object v0
 
-    const-string v1, "KQYeHyEHDgc8AR0HHyQGBAc="
+    const-string v1, "AutoShowLinmoView"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -3175,11 +2930,9 @@
 
     move-result-object v0
 
-    const-string v1, "KxIaBBEHAD0fDBY="
+    const-string v1, "CaptchaMode"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     if-nez p0, :cond_0
 
@@ -3203,11 +2956,9 @@
 
     move-result-object v0
 
-    const-string v1, "KgYJGxcbMxUWDQE="
+    const-string v1, "BucketRefer"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -3226,11 +2977,9 @@
 
     move-result-object v0
 
-    const-string v1, "KgYIGxcbJxkcBA=="
+    const-string v1, "BubketFill"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -3253,11 +3002,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "GxsFBzQKEgQZHhIG"
+    const-string v2, "showFestival"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3284,11 +3031,9 @@
 
     move-result-object v0
 
-    const-string v1, "LwELFBsKDwQ2AR8GPwAGBB4ECQcDHxw="
+    const-string v1, "GradientFillOrientation"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 
@@ -3307,11 +3052,9 @@
 
     move-result-object v0
 
-    const-string v1, "LBoJBCEbAAQZCzAFHhQGBgM="
+    const-string v1, "DictStaticConfigs"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     if-nez p0, :cond_0
 
@@ -3335,11 +3078,9 @@
 
     move-result-object v0
 
-    const-string v1, "LhYZBBsZABwxCwcDBhsbGDkUGw=="
+    const-string v1, "FestivalActivityIds"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
@@ -3358,11 +3099,9 @@
 
     move-result-object v0
 
-    const-string v1, "MAMaFRw5CAA0BBQkHz8AExU4AR0e"
+    const-string v1, "XppenVipDlgNoMoreHint"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -3385,11 +3124,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "Kx8FBRYrBAMbOwMLHjEAFB4E"
+    const-string v2, "CloudDeskSpanCount"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3416,11 +3153,9 @@
 
     move-result-object v0
 
-    const-string v1, "LBICBRMFCBEmAQMuHBUhDj0fGhYiGRwb"
+    const-string v1, "DahuajiaVipDlgNoMoreHint"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -3439,11 +3174,9 @@
 
     move-result-object v0
 
-    const-string v1, "LBoJBDcBAgIJGAcPFCEKAgIVHA=="
+    const-string v1, "DictEncryptedSecret"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     if-nez p0, :cond_0
 
@@ -3467,11 +3200,9 @@
 
     move-result-object v0
 
-    const-string v1, "KgYJGxcbJx8CKR8G"
+    const-string v1, "BucketForAll"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -3490,11 +3221,9 @@
 
     move-result-object v0
 
-    const-string v1, "IBIZPR0ZBDMfBR4FHjQGDRUDPBwjHiEbDgIRDxY="
+    const-string v1, "HasMoveCommonFilesToInStorage"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
@@ -3513,11 +3242,9 @@
 
     move-result-object v0
 
-    const-string v1, "DhoYAwYwDgAVBiwCAxg="
+    const-string v1, "first_open_hsj"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 

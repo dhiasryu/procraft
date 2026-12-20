@@ -40,18 +40,14 @@
 
     new-array p2, p2, [Ljava/lang/String;
 
-    const-string p3, "ThIHAEk="
+    const-string p3, "&amp;"
 
     .line 1
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
-    const-string v0, "Tg=="
+    const-string v0, "&"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, p3, v0}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
@@ -69,12 +65,10 @@
 .method public OooO0OO()Z
     .locals 3
 
-    const-string v0, "CR8DABMWEkpfRwMGEQYJDgIdCQMDXwEbAAIEKQMa"
+    const-string v0, "alipays://platformapi/startApp"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
 
@@ -83,11 +77,9 @@
     .line 2
     new-instance v1, Landroid/content/Intent;
 
-    const-string v2, "CR0OAh0GBV4ZBgcPHgZBABMEARwEXiQmJCc="
+    const-string v2, "android.intent.action.VIEW"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v1, v2, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 

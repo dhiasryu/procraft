@@ -353,12 +353,10 @@
 .method public createQuery()Ljava/lang/String;
     .locals 1
 
-    const-string v0, "IT05NSA7QT8iSCEvID4uIjVQIT0+P1IPAhwfHRc1FAAOBwQQSFsKFAAOBwQ5DBNGEAAKDB8EDTcYERQbKBQQRBMYFR8AFRUgCQEPHgYmBRBcCAYZFQAmBRBcCAUPAgEGDh4QRBMCFRsICQQQRBMdGRYbCRBcCAcDBB4KAVwQCxwcFQAPTRAWAR8PIxsVBBBcCAMLAhcBFTkUCF8KEwAKAAQVPBoHFRJDAR0fDBoMCSYGDBUQRBMfABYOFRUkAR4PEF4PExUTERAGFSYGDBUQRBMYFREWAhwVIRcKXBIDDhMRBCUPAgEGDh4QRBMfAB4AABQmDQEZGR0BAVwQDBwdHh4AABQmDQEZGR0BAVwQDBwdHh4AABQzBBwfFDQGDRU8AQAeEF4PCAM0DR8PBBcPTRAUGhIMBCYWERUQQVM8MT46JCNQQExGT15QTU9cV19VXE1DXlxPRExGT15QTU9cV19VXE1DXlxPRExGT15QTU9Z"
+    const-string v0, "INSERT OR REPLACE INTO `cloud_draft` (`draftId`,`remoteDraftId`,`remoteParentId`,`userId`,`version`,`height`,`width`,`title`,`cover`,`fileSize`,`parentId`,`createTime`,`modifyTime`,`updateTime`,`recycleTime`,`recycleId`,`localVersion`,`uploadVersion`,`downloadVersion`,`downloadCloudFileList`,`isDelete`,`draftType`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     return-object v0
 .end method

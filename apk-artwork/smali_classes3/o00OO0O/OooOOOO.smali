@@ -119,15 +119,12 @@
         }
     .end annotation
 
-    const-string v0, "OzYmNTE7QVpQLiElPVILExEWHCwLHhYwBx8cDBYYLx8ABRkWESwYFREAExRQPzsvIjdPFAMVGjoOUE9PXlA/OjcvIlItOFAEAR4PUDM8Ig=="
+    const-string v0, "SELECT * FROM draft_and_folder_modify_record WHERE userId = ? ORDER BY time ASC"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x1
 

@@ -353,22 +353,18 @@
     move-result-object v1
 
     :cond_1
-    const-string p2, "EBoE"
+    const-string p2, "xin"
 
     .line 9
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     new-instance p5, Ljava/lang/StringBuilder;
 
     invoke-direct {p5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "ABYLFCIKDxQRBgc5BABSQQ=="
+    const-string v0, "headPendantStr= "
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p5, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

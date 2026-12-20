@@ -81,12 +81,10 @@
         }
     .end annotation
 
-    const-string v0, "Rh4FBg=="
+    const-string v0, ".mov"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p3, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 

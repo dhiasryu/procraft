@@ -117,12 +117,10 @@
     .line 8
     iput p1, p0, Lnet/huanci/hsjpro/paint/views/PerspectiveSettingView;->thickness:F
 
-    const-string p1, "GAs="
+    const-string p1, "px"
 
     .line 9
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/paint/views/PerspectiveSettingView;->unit:Ljava/lang/String;
 
@@ -172,12 +170,10 @@
     .line 17
     iput p1, p0, Lnet/huanci/hsjpro/paint/views/PerspectiveSettingView;->thickness:F
 
-    const-string p1, "GAs="
+    const-string p1, "px"
 
     .line 18
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/paint/views/PerspectiveSettingView;->unit:Ljava/lang/String;
 
@@ -227,12 +223,10 @@
     .line 26
     iput p1, p0, Lnet/huanci/hsjpro/paint/views/PerspectiveSettingView;->thickness:F
 
-    const-string p1, "GAs="
+    const-string p1, "px"
 
     .line 27
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/paint/views/PerspectiveSettingView;->unit:Ljava/lang/String;
 
@@ -510,12 +504,10 @@
     .line 1
     iput p1, p0, Lnet/huanci/hsjpro/paint/views/PerspectiveSettingView;->perspColor:I
 
-    const-string v0, "S0BTQ0tcIw=="
+    const-string v0, "#39393B"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -570,12 +562,10 @@
 
     if-lez v1, :cond_0
 
-    const-string v0, "SzYvNTcqJA=="
+    const-string v0, "#EEEEEE"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 

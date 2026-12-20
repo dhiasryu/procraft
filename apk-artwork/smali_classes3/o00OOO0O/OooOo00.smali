@@ -45,12 +45,10 @@
 
     move-result-object v1
 
-    const-string v2, "AAceAA=="
+    const-string v2, "http"
 
     .line 2
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -60,11 +58,9 @@
 
     if-nez v2, :cond_10
 
-    const-string v2, "AAceAAE="
+    const-string v2, "https"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -75,12 +71,10 @@
     goto/16 :goto_3
 
     :cond_1
-    const-string p2, "AAYLAxoGCxkVGAEF"
+    const-string p2, "huashijiepro"
 
     .line 3
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -88,11 +82,9 @@
 
     if-nez p2, :cond_2
 
-    const-string p2, "AAYLAxoGCxkV"
+    const-string p2, "huashijie"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -101,11 +93,9 @@
     if-eqz p2, :cond_f
 
     :cond_2
-    const-string p2, "AAYLHhEGTxEAGA=="
+    const-string p2, "huanci.app"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1}, Landroid/net/Uri;->getHost()Ljava/lang/String;
 
@@ -122,12 +112,10 @@
 
     move-result-object p2
 
-    const-string p3, "RxwaFRw="
+    const-string p3, "/open"
 
     .line 5
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -135,34 +123,28 @@
 
     if-eqz p3, :cond_e
 
-    const-string p2, "HAoaFQ=="
+    const-string p2, "type"
 
     .line 6
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Landroid/net/Uri;->getQueryParameter(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p2
 
-    const-string p3, "DBIeEQ=="
+    const-string p3, "data"
 
     .line 7
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1, p3}, Landroid/net/Uri;->getQueryParameter(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p3
 
-    const-string v1, "HxwYGw=="
+    const-string v1, "work"
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -173,12 +155,10 @@
     return v0
 
     :cond_3
-    const-string v1, "HBwaGRE="
+    const-string v1, "topic"
 
     .line 9
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -189,12 +169,10 @@
     return v0
 
     :cond_4
-    const-string v1, "HxYI"
+    const-string v1, "web"
 
     .line 10
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -203,12 +181,10 @@
     if-eqz v1, :cond_5
 
     :try_start_0
-    const-string p2, "HBoeHBc="
+    const-string p2, "title"
 
     .line 11
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Landroid/net/Uri;->getQueryParameter(Ljava/lang/String;)Ljava/lang/String;
 
@@ -227,12 +203,10 @@
     return v3
 
     :cond_5
-    const-string v1, "CR8IBR8="
+    const-string v1, "album"
 
     .line 14
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -246,12 +220,10 @@
     return v0
 
     :cond_6
-    const-string v1, "BQYGBBs/ABkeHA=="
+    const-string v1, "multiPaint"
 
     .line 16
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -268,12 +240,10 @@
     return v0
 
     :cond_7
-    const-string v1, "DAELBzsLBBE="
+    const-string v1, "drawIdea"
 
     .line 18
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -284,12 +254,10 @@
     return v0
 
     :cond_8
-    const-string v1, "CxwfAgEK"
+    const-string v1, "course"
 
     .line 19
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -298,12 +266,10 @@
     if-eqz v1, :cond_b
 
     :try_start_2
-    const-string p2, "Cx8PEQA7DgA="
+    const-string p2, "clearTop"
 
     .line 20
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Landroid/net/Uri;->getQueryParameter(Ljava/lang/String;)Ljava/lang/String;
 
@@ -353,12 +319,10 @@
     return v3
 
     :cond_b
-    const-string p1, "HRQPFQ=="
+    const-string p1, "ugee"
 
     .line 24
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -366,12 +330,10 @@
 
     if-eqz p1, :cond_f
 
-    const-string p1, "WQ=="
+    const-string p1, "1"
 
     .line 25
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p1, p3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -451,12 +413,10 @@
     goto :goto_2
 
     :cond_c
-    const-string p1, "Wg=="
+    const-string p1, "2"
 
     .line 37
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p1, p3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -472,24 +432,20 @@
     goto :goto_2
 
     :cond_d
-    const-string p0, "Ww=="
+    const-string p0, "3"
 
     .line 39
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {p0, p3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     goto :goto_2
 
     :cond_e
-    const-string p1, "RxsdBhsf"
+    const-string p1, "/hwvip"
 
     .line 40
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -511,12 +467,10 @@
 
     :cond_10
     :goto_3
-    const-string v1, "AAAAEQIfTxgFCR0JGVwBBAQ="
+    const-string v1, "hsjapp.huanci.net"
 
     .line 42
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Landroid/net/Uri;->getHost()Ljava/lang/String;
 
@@ -526,15 +480,13 @@
 
     move-result v1
 
-    const-string v2, "HwQdXhoaAAMYARkDFVwOEwQ="
+    const-string v2, "www.huashijie.art"
 
     if-nez v1, :cond_13
 
-    const-string v1, "GwcLBBsMTwARBhcLABMGDwReBhYe"
+    const-string v1, "static.pandapaint.net"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Landroid/net/Uri;->getHost()Ljava/lang/String;
 
@@ -546,11 +498,9 @@
 
     if-nez v1, :cond_13
 
-    const-string v1, "GwcLBBsMTxgFCR0JGVwBBAQ="
+    const-string v1, "static.huanci.net"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 43
     invoke-virtual {p1}, Landroid/net/Uri;->getHost()Ljava/lang/String;
@@ -563,11 +513,9 @@
 
     if-nez v1, :cond_13
 
-    const-string v1, "GwcLBBsMTxgFCQACGRgGBF4RGgc="
+    const-string v1, "static.huashijie.art"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Landroid/net/Uri;->getHost()Ljava/lang/String;
 
@@ -579,9 +527,8 @@
 
     if-nez v1, :cond_13
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v2
 
     .line 44
     invoke-virtual {p1}, Landroid/net/Uri;->getHost()Ljava/lang/String;
@@ -613,12 +560,10 @@
 
     :cond_13
     :goto_4
-    const-string v1, "RwACHwVCFh8CA10CBB8D"
+    const-string v1, "/show-work.html"
 
     .line 46
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Landroid/net/Uri;->getPath()Ljava/lang/String;
 
@@ -630,12 +575,10 @@
 
     if-eqz v1, :cond_14
 
-    const-string v1, "HxwYGzsL"
+    const-string v1, "workId"
 
     .line 47
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Landroid/net/Uri;->getQueryParameter(Ljava/lang/String;)Ljava/lang/String;
 
@@ -646,9 +589,8 @@
 
     .line 48
     :cond_14
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v2
 
     invoke-virtual {p1}, Landroid/net/Uri;->getHost()Ljava/lang/String;
 
@@ -674,12 +616,10 @@
 
     if-nez v4, :cond_16
 
-    const-string v4, "Rw=="
+    const-string v4, "/"
 
     .line 51
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v1, v4}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -692,11 +632,9 @@
 
     if-lt v5, v2, :cond_16
 
-    const-string v2, "HxwYG10LBAQRAR8="
+    const-string v2, "work/detail"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -726,11 +664,9 @@
 
     if-nez v4, :cond_16
 
-    const-string v4, "RxcPBBMGDU8HBwEBORZS"
+    const-string v4, "/detail?workId="
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v1, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -738,12 +674,10 @@
 
     if-eqz v4, :cond_16
 
-    const-string v4, "HxwYGzsLXA=="
+    const-string v4, "workId="
 
     .line 56
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v1, v4}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -818,11 +752,9 @@
 
     move-result-object v1
 
-    const-string v2, "BwMPHg=="
+    const-string v2, "open"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -834,11 +766,9 @@
 
     move-result-object p0
 
-    const-string v1, "AAQcGQI="
+    const-string v1, "hwvip"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 

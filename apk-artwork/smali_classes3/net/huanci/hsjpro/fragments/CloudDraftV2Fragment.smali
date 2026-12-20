@@ -201,11 +201,9 @@
     .line 8
     new-instance p1, Ljava/lang/StringBuilder;
 
-    const-string v0, "junoluXPhcrhgP7jl9rQ"
+    const-string v0, "暂无云草稿"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 

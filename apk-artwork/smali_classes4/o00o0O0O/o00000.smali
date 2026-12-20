@@ -85,131 +85,99 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "BQUaPRMbExkI"
+    const-string v0, "mvpMatrix"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00000;->OooOoo:Ljava/lang/String;
 
-    const-string v0, "AR06HwEGFRkfBg=="
+    const-string v0, "inPosition"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00000;->OooOooO:Ljava/lang/String;
 
-    const-string v0, "AR0+FQoMDh8CDA=="
+    const-string v0, "inTexcoord"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00000;->OooOooo:Ljava/lang/String;
 
-    const-string v0, "HQAPMRM7BAg="
+    const-string v0, "useAaTex"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00000;->Oooo000:Ljava/lang/String;
 
-    const-string v0, "CRI+FQo="
+    const-string v0, "aaTex"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00000;->Oooo00O:Ljava/lang/String;
 
-    const-string v0, "BScPCA=="
+    const-string v0, "mTex"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00000;->Oooo00o:Ljava/lang/String;
 
-    const-string v0, "BRIZGw=="
+    const-string v0, "mask"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00000;->Oooo0:Ljava/lang/String;
 
-    const-string v0, "GxYGPRMcCg=="
+    const-string v0, "selMask"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00000;->Oooo0O0:Ljava/lang/String;
 
-    const-string v0, "HQAPIxcDLBEDAw=="
+    const-string v0, "useSelMask"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00000;->Oooo0OO:Ljava/lang/String;
 
-    const-string v0, "BwMLExsbGA=="
+    const-string v0, "opacity"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00000;->Oooo0o0:Ljava/lang/String;
 
-    const-string v0, "CgEfAxogERETAQcT"
+    const-string v0, "brushOpacity"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00000;->Oooo0o:Ljava/lang/String;
 
-    const-string v0, "AQApHx4AEz0RGxg="
+    const-string v0, "isColorMask"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00000;->Oooo0oO:Ljava/lang/String;
 
-    const-string v0, "BRIZGzEADR8C"
+    const-string v0, "maskColor"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00000;->Oooo0oo:Ljava/lang/String;
 
-    const-string v0, "Cx8DAD8OEhs5BRQ="
+    const-string v0, "clipMaskImg"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00000;->Oooo:Ljava/lang/String;
 
-    const-string v0, "HQAPMx4GET0RGxg="
+    const-string v0, "useClipMask"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00000;->OoooO00:Ljava/lang/String;
 
-    const-string v0, "HQAPMgAaEhg/GBI="
+    const-string v0, "useBrushOpa"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o00000;->OoooO0:Ljava/lang/String;
 
@@ -332,11 +300,9 @@
     .line 10
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "Ch8PHhY7GAAV"
+    const-string v1, "blendType"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -424,11 +390,9 @@
     .line 18
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "DAYLHDAdFA=="
+    const-string v1, "dualBru"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -439,11 +403,9 @@
     .line 19
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "BBITFQAiAAMb"
+    const-string v1, "layerMask"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -454,11 +416,9 @@
     .line 20
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "HQAPPBMWBAI9CQAB"
+    const-string v1, "useLayerMask"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -469,11 +429,9 @@
     .line 21
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "DAELBz8OEhs8CQoPAg=="
+    const-string v1, "drawMaskLayer"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -591,21 +549,17 @@
 .method public OooOOo0()V
     .locals 1
 
-    const-string v0, "GxsLFBcdEl8SBBoeXgQcCQ=="
+    const-string v0, "shaders/blit.vsh"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0O0O/o000O;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "GxsLFBcdEl8SBBoeJxsbCTUCCQAPAjEODwYRG10MAxo="
+    const-string v0, "shaders/blitWithEraserCanvas.fsh"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0O0O/o000O;->OooO0OO:Ljava/lang/String;
 

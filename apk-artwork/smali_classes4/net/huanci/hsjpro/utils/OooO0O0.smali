@@ -206,11 +206,9 @@
     .line 2
     new-instance v0, Ljava/text/SimpleDateFormat;
 
-    const-string v1, "EQoTCV8iLF0UDFMiOEgCDEoDGw=="
+    const-string v1, "yyyy-MM-dd HH:mm:ss"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;)V
 
@@ -388,11 +386,9 @@
     .line 46
     new-instance v0, Ljava/text/SimpleDateFormat;
 
-    const-string v1, "EQoTCV8iLF0UDA=="
+    const-string v1, "yyyy-MM-dd"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;)V
 
@@ -1365,11 +1361,11 @@
 
     move-object/from16 v11, p3
 
-    const-string v12, "Cx8FBRY="
+    const-string v12, "cloud"
 
-    const-string v13, "BRIYGxcb"
+    const-string v13, "market"
 
-    const-string v14, "BhYeBx0dCg=="
+    const-string v14, "network"
 
     const-string v2, ""
 
@@ -1416,9 +1412,9 @@
     :try_end_1
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_8
 
-    const-string v4, "SJXj+5flyZX//pXc+J3T4A=="
+    const-string v4, " 手动取消！"
 
-    const-string v5, "YpXj+5flyZX//pXc+J3T4A=="
+    const-string v5, "\n手动取消！"
 
     if-eqz v3, :cond_1
 
@@ -1435,16 +1431,14 @@
     if-ge v0, v3, :cond_0
 
     .line 5
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v5
 
     invoke-virtual {v1, v0}, Lnet/huanci/hsjpro/utils/OooO0O0;->o000o0OO(Ljava/lang/String;)V
 
     .line 6
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v4
 
     invoke-virtual {v1, v0, v9}, Lnet/huanci/hsjpro/utils/OooO0O0;->o0000oOo(Ljava/lang/String;Z)V
 
@@ -1487,21 +1481,17 @@
     goto :goto_0
 
     :cond_2
-    const-string v0, "YpfS+5rS3JXe5JXi4J3T7RIfDAqOyMiIyMo="
+    const-string v0, "\n下载完成，body为空"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Lnet/huanci/hsjpro/utils/OooO0O0;->o000o0OO(Ljava/lang/String;)V
 
-    const-string v0, "SJfS+5rS3JXe5JXi4J3T7RIfDAqOyMiIyMo="
+    const-string v0, " 下载完成，body为空"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0, v9}, Lnet/huanci/hsjpro/utils/OooO0O0;->o0000oOo(Ljava/lang/String;Z)V
 
@@ -1526,12 +1516,10 @@
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v7, "SJfS+5rS3JXU2Zve1Z3T7RUCGjAFFBdV"
+    const-string v7, " 下载失败，errCode:"
 
     .line 16
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1557,24 +1545,20 @@
 
     if-nez v3, :cond_4
 
-    const-string v3, "VD4PAwEOBhVO"
+    const-string v3, "<Message>"
 
     .line 21
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 22
     invoke-virtual {v0, v3}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
     move-result v7
 
-    const-string v8, "VFwnFQEcABcVVg=="
+    const-string v8, "</Message>"
 
     .line 23
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v0, v8}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
@@ -1616,12 +1600,10 @@
 
     if-le v8, v9, :cond_4
 
-    const-string v9, "h8/mFQAdLAMXUg=="
+    const-string v9, "，errMsg:"
 
     .line 27
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-virtual {v6, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1682,9 +1664,8 @@
 
     move-result-object v20
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v21
+    move-object/16 v21, v14
 
     .line 33
     iget v0, v1, Lnet/huanci/hsjpro/utils/OooO0O0;->OooOo:I
@@ -1694,9 +1675,8 @@
     if-ne v0, v15, :cond_5
 
     :try_start_6
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v12
     :try_end_6
     .catch Ljava/lang/Exception; {:try_start_6 .. :try_end_6} :catch_1
 
@@ -1711,9 +1691,8 @@
 
     :cond_5
     :try_start_7
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v13
 
     :goto_1
     move-object/from16 v22, v0
@@ -1795,16 +1774,14 @@
     if-ge v0, v2, :cond_6
 
     .line 40
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v5
 
     invoke-virtual {v1, v0}, Lnet/huanci/hsjpro/utils/OooO0O0;->o000o0OO(Ljava/lang/String;)V
 
     .line 41
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v4
     :try_end_a
     .catch Ljava/lang/Exception; {:try_start_a .. :try_end_a} :catch_2
 
@@ -1896,11 +1873,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "YpfS+5rS3Jfq7JX/wJTiz5TP9ZbH6Jfn0ZbsxJb2wJfL0JjEzZzW6g=="
+    const-string v2, "\n下载的数据保存到本地失败："
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1921,11 +1896,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "SJfS+5rS3Jfq7JX/wJTiz5TP9ZbH6Jfn0ZbsxJb2wJfL0JjEzZzW8Q=="
+    const-string v2, " 下载的数据保存到本地失败！"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2052,9 +2025,8 @@
 
     move-result-object v5
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v14
 
     .line 54
     iget v2, v1, Lnet/huanci/hsjpro/utils/OooO0O0;->OooOo:I
@@ -2063,16 +2035,14 @@
 
     if-ne v2, v7, :cond_9
 
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v12
 
     goto :goto_8
 
     :cond_9
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v13
 
     :goto_8
     move-object v7, v2
@@ -2097,11 +2067,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "YpbE+ZrM5Jj94ZTCz5fT45XI0JzW6g=="
+    const-string v3, "\n安装草稿异常："
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2122,11 +2090,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "SJbE+ZrM5Jj94ZTCz5fT45XI0JzW8Q=="
+    const-string v3, " 安装草稿异常！"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2156,13 +2122,13 @@
 
     move-object/from16 v2, p2
 
-    const-string v0, "RFOCz+aK+u6V9MOP7fKA3eo="
+    const-string v0, ", 返回地址："
 
-    const-string v3, "Cx8FBRY="
+    const-string v3, "cloud"
 
-    const-string v4, "BRIYGxcb"
+    const-string v4, "market"
 
-    const-string v5, "BhYeBx0dCg=="
+    const-string v5, "network"
 
     const-string v6, ""
 
@@ -2204,9 +2170,9 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_4
 
-    const-string v13, "SJXj+5flyZX//pXc+J3T4A=="
+    const-string v13, " 手动取消！"
 
-    const-string v14, "YpXj+5flyZX//pXc+J3T4A=="
+    const-string v14, "\n手动取消！"
 
     if-eqz v12, :cond_1
 
@@ -2223,16 +2189,14 @@
     if-ge v0, v11, :cond_0
 
     .line 5
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v14
 
     invoke-virtual {v1, v0}, Lnet/huanci/hsjpro/utils/OooO0O0;->o000o0OO(Ljava/lang/String;)V
 
     .line 6
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v13
 
     invoke-virtual {v1, v0, v9}, Lnet/huanci/hsjpro/utils/OooO0O0;->o0000oOo(Ljava/lang/String;Z)V
 
@@ -2286,21 +2250,17 @@
     goto/16 :goto_3
 
     :cond_2
-    const-string v11, "YpfS+5rS3JXe5JXi4J3T7RIfDAqOyMiIyMo="
+    const-string v11, "\n下载完成，body为空"
 
     .line 11
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     invoke-virtual {v1, v11}, Lnet/huanci/hsjpro/utils/OooO0O0;->o000o0OO(Ljava/lang/String;)V
 
-    const-string v11, "SJfS+5rS3JXe5JXi4J3T7RIfDAqOyMiIyMo="
+    const-string v11, " 下载完成，body为空"
 
     .line 12
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     invoke-virtual {v1, v11, v9}, Lnet/huanci/hsjpro/utils/OooO0O0;->o0000oOo(Ljava/lang/String;Z)V
     :try_end_3
@@ -2325,12 +2285,11 @@
 
     invoke-direct {v15}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v16, "SJfS+5rS3JXU2Zve1Z3T7RUCGjAFFBdV"
+    const-string v16, " 下载失败，errCode:"
 
     .line 16
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v16
 
     invoke-virtual {v15, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2356,24 +2315,21 @@
 
     if-nez v11, :cond_4
 
-    const-string v11, "VD4PAwEOBhVO"
+    const-string v11, "<Message>"
 
     .line 21
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     .line 22
     invoke-virtual {v8, v11}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
     move-result v12
 
-    const-string v16, "VFwnFQEcABcVVg=="
+    const-string v16, "</Message>"
 
     .line 23
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v16
 
     invoke-virtual {v8, v9}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
@@ -2417,12 +2373,10 @@
 
     if-le v9, v6, :cond_5
 
-    const-string v6, "h8/mFQAdLAMXUg=="
+    const-string v6, "，errMsg:"
 
     .line 27
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v15, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2501,9 +2455,8 @@
 
     move-result-object v19
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v5
 
     .line 33
     iget v7, v1, Lnet/huanci/hsjpro/utils/OooO0O0;->OooOo:I
@@ -2512,16 +2465,14 @@
 
     if-ne v7, v8, :cond_6
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v3
 
     goto :goto_2
 
     :cond_6
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v4
 
     :goto_2
     move-object/from16 v21, v7
@@ -2592,16 +2543,14 @@
     if-ge v0, v7, :cond_7
 
     .line 40
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v14
 
     invoke-virtual {v1, v0}, Lnet/huanci/hsjpro/utils/OooO0O0;->o000o0OO(Ljava/lang/String;)V
 
     .line 41
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v13
 
     const/4 v7, 0x0
 
@@ -2661,11 +2610,9 @@
 
     invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v9, "YpbxzpXm5pTP9ZbH6JfL0JjEzZzW/FKL3u2VxeuP7MKK/PCf1Ok="
+    const-string v9, "\n图片保存失败， 保存地址："
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2673,9 +2620,8 @@
 
     invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v0
 
     invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2692,11 +2638,9 @@
 
     invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v9, "SJbxzpXm5pTP9ZbH6JfL0JjEzZzW/FKL3u2VxeuP7MKK/PCf1Ok="
+    const-string v9, " 图片保存失败， 保存地址："
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2704,9 +2648,7 @@
 
     invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v8, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2763,11 +2705,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v7, "YpfS+5rS3Jfq7JX/wJTiz5TP9ZbH6Jfn0ZbsxJb2wJfL0JjEzZzW6g=="
+    const-string v7, "\n下载的数据保存到本地失败："
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2788,11 +2728,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v7, "SJX895bU15TP9ZbH6Jfn0ZbsxJb2wJfL0JjEzZzW6g=="
+    const-string v7, " 文件保存到本地失败："
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2876,9 +2814,8 @@
 
     move-result-object v9
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v5
 
     .line 63
     iget v5, v1, Lnet/huanci/hsjpro/utils/OooO0O0;->OooOo:I
@@ -2887,16 +2824,13 @@
 
     if-ne v5, v6, :cond_c
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     goto :goto_7
 
     :cond_c
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v4
 
     :goto_7
     move-object v11, v3
@@ -2921,11 +2855,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "YpbE+ZrM5JXr1pTj95fT45XI0JzW6g=="
+    const-string v3, "\n安装图片异常："
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2946,11 +2878,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "SJbE+ZrM5JXr1pTj95fT45XI0JzW8Q=="
+    const-string v3, " 安装图片异常！"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3162,11 +3092,11 @@
 
     move-object/from16 v14, p4
 
-    const-string v19, "Cx8FBRY="
+    const-string v19, "cloud"
 
-    const-string v20, "BRIYGxcb"
+    const-string v20, "market"
 
-    const-string v21, "BhYeBx0dCg=="
+    const-string v21, "network"
 
     const-string v1, ""
 
@@ -3213,7 +3143,7 @@
     :try_end_1
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_3
 
-    const-string v3, "YpXj+5flyZX//pXc+J3T4A=="
+    const-string v3, "\n手动取消！"
 
     if-eqz v2, :cond_1
 
@@ -3230,18 +3160,15 @@
     if-ge v0, v2, :cond_0
 
     .line 5
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v3
 
     invoke-virtual {v7, v0}, Lnet/huanci/hsjpro/utils/OooO0O0;->o000o0OO(Ljava/lang/String;)V
 
-    const-string v0, "jvrhlfjHhP/mjsXin87u"
+    const-string v0, "手动取消！"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v7, v0, v11}, Lnet/huanci/hsjpro/utils/OooO0O0;->o0000oOo(Ljava/lang/String;Z)V
 
@@ -3284,21 +3211,17 @@
     goto :goto_0
 
     :cond_2
-    const-string v0, "YpfS+5rS3JXe5JXi4J3T7RIfDAqOyMiIyMo="
+    const-string v0, "\n下载完成，body为空"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v7, v0}, Lnet/huanci/hsjpro/utils/OooO0O0;->o000o0OO(Ljava/lang/String;)V
 
-    const-string v0, "SJfS+5rS3JXe5JXi4J3T7RIfDAqOyMiIyMo="
+    const-string v0, " 下载完成，body为空"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v7, v0, v11}, Lnet/huanci/hsjpro/utils/OooO0O0;->o0000oOo(Ljava/lang/String;Z)V
 
@@ -3323,12 +3246,10 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "SJfS+5rS3JXU2Zve1Z3T7RUCGjAFFBdV"
+    const-string v5, " 下载失败，errCode:"
 
     .line 16
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3354,24 +3275,20 @@
 
     if-nez v2, :cond_4
 
-    const-string v2, "VD4PAwEOBhVO"
+    const-string v2, "<Message>"
 
     .line 21
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 22
     invoke-virtual {v0, v2}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
     move-result v5
 
-    const-string v6, "VFwnFQEcABcVVg=="
+    const-string v6, "</Message>"
 
     .line 23
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v0, v6}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
@@ -3410,12 +3327,10 @@
 
     if-le v6, v8, :cond_4
 
-    const-string v8, "h8/mFQAdLAMXUg=="
+    const-string v8, "，errMsg:"
 
     .line 27
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3476,25 +3391,22 @@
 
     move-result-object v25
 
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v26
+    move-object/16 v26, v21
 
     .line 33
     iget v0, v7, Lnet/huanci/hsjpro/utils/OooO0O0;->OooOo:I
 
     if-ne v0, v13, :cond_5
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v19
 
     goto :goto_1
 
     :cond_5
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v20
 
     :goto_1
     move-object/from16 v27, v0
@@ -3568,18 +3480,15 @@
     if-ge v0, v1, :cond_6
 
     .line 40
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v3
 
     invoke-virtual {v7, v0}, Lnet/huanci/hsjpro/utils/OooO0O0;->o000o0OO(Ljava/lang/String;)V
 
-    const-string v0, "SJXj+5flyZX//pXc+FM="
+    const-string v0, " 手动取消!"
 
     .line 41
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v7, v0, v11}, Lnet/huanci/hsjpro/utils/OooO0O0;->o0000oOo(Ljava/lang/String;Z)V
 
@@ -3679,11 +3588,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "YpfS+5rS3JXe5JXi4J3T7ZTP9ZbH6JfL0JjEzUlK"
+    const-string v1, "\n下载完成，保存失败: "
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3704,11 +3611,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "SJX895bU15TP9ZbH6Jfn0ZbsxJb2wJfL0JjEzUlK"
+    const-string v1, " 文件保存到本地失败: "
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3839,25 +3744,22 @@
 
     move-result-object v11
 
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v21
 
     .line 54
     iget v1, v7, Lnet/huanci/hsjpro/utils/OooO0O0;->OooOo:I
 
     if-ne v1, v5, :cond_9
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v19
 
     goto :goto_5
 
     :cond_9
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v20
 
     :goto_5
     move-object v13, v1
@@ -3882,11 +3784,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "YpbE+ZrM5Jfc/Jbix5fT45XI0JzW6g=="
+    const-string v2, "\n安装笔刷异常："
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3907,11 +3807,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "SJbE+ZrM5Jfc/Jbix5fT45XI0ElK"
+    const-string v2, " 安装笔刷异常: "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4229,12 +4127,10 @@
 
     if-nez p1, :cond_0
 
-    const-string p1, "AgCP//CJ9MCZ/OqC392A3fyW/cOM/dyL2f2Y686OyMiIyMqf1PI="
+    const-string p1, "js参数错误，数据不能为空！"
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -4252,12 +4148,10 @@
 
     if-eqz v1, :cond_1
 
-    const-string p1, "DhwGFBcdLxEdDZfS/Zrs3JTI0pTDyp3T4A=="
+    const-string p1, "folderName不能为空！"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -4275,12 +4169,10 @@
 
     if-eqz v1, :cond_2
 
-    const-string p1, "juXtlMnZh9DMjc/llMriifPNjMvQl9vVjszx"
+    const-string p1, "文件格式不能为空！"
 
     .line 5
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -4324,12 +4216,10 @@
 
     if-nez p1, :cond_4
 
-    const-string p1, "jcPrme/NhP/yjubameb2id/fh8/mluffh/3ejMvnmPHShcjKj9rQn87u"
+    const-string p1, "封面参数错误，数据不能为空！"
 
     .line 8
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -4347,12 +4237,10 @@
 
     if-eqz v1, :cond_5
 
-    const-string p1, "jcPrme/NBx8cDBYYPhMCBJTI5ZvpzZbX25fZ0pzW8Q=="
+    const-string p1, "封面folderName不能为空！"
 
     .line 10
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -4370,12 +4258,10 @@
 
     if-eqz v1, :cond_6
 
-    const-string p1, "jcPrme/Nh+b3jMjcltLThMz/jMvnmPHShcjKj9rQn87u"
+    const-string p1, "封面文件格式不能为空！"
 
     .line 12
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -4416,12 +4302,10 @@
 
     :cond_8
     :goto_0
-    const-string p1, "jcPrme/Nh+b3jMjclMrlhczQgMTFlczrhcj9gPDXlMrVhtnKh8/r"
+    const-string p1, "封面文件上传路径不能为空！"
 
     .line 14
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -4429,12 +4313,10 @@
 
     :cond_9
     :goto_1
-    const-string p1, "juXtlMnZhcj6jM/KmMXAhM70jMvnmPHShcjKj9rQn87u"
+    const-string p1, "文件上传路径不能为空！"
 
     .line 15
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -4490,21 +4372,17 @@
 
     if-ge v0, v1, :cond_0
 
-    const-string v0, "YpXj+5flyZX//pXc+J3T4A=="
+    const-string v0, "\n手动取消！"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Lnet/huanci/hsjpro/utils/OooO0O0;->o000o0OO(Ljava/lang/String;)V
 
-    const-string v0, "SJXj+5flyZX//pXc+J3T4A=="
+    const-string v0, " 手动取消！"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x0
 
@@ -4551,21 +4429,17 @@
 
     if-ge p1, p2, :cond_0
 
-    const-string p1, "YpXj+5flyZX//pXc+J3T4A=="
+    const-string p1, "\n手动取消！"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p0, p1}, Lnet/huanci/hsjpro/utils/OooO0O0;->o000o0OO(Ljava/lang/String;)V
 
-    const-string p1, "SJXj+5flyZX//pXc+J3T4A=="
+    const-string p1, " 手动取消！"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     const/4 p2, 0x0
 
@@ -4692,21 +4566,17 @@
 
     if-ge p1, v0, :cond_0
 
-    const-string p1, "YpXj+5flyZX//pXc+J3T4A=="
+    const-string p1, "\n手动取消！"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p0, p1}, Lnet/huanci/hsjpro/utils/OooO0O0;->o000o0OO(Ljava/lang/String;)V
 
-    const-string p1, "SJXj+5flyZX//pXc+J3T4A=="
+    const-string p1, " 手动取消！"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     const/4 v0, 0x0
 
@@ -4870,11 +4740,9 @@
 
     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v3, "Rw=="
+    const-string v3, "/"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5081,12 +4949,10 @@
 
     if-eqz v2, :cond_2
 
-    const-string v0, "jc75lfviif35j9vVlMrVhtnK"
+    const-string v0, "当前草稿为空"
 
     .line 22
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0, v3}, Lnet/huanci/hsjpro/utils/OooO0O0;->o0000oOo(Ljava/lang/String;Z)V
 
@@ -5140,11 +5006,9 @@
 
     invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v7, "Nw=="
+    const-string v7, "_"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5722,11 +5586,9 @@
 
     iget-object v0, p0, Lnet/huanci/hsjpro/utils/OooO0O0;->Ooooo00:Ljava/lang/String;
 
-    const-string v2, "CxIJGBc="
+    const-string v2, "cache"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -6761,20 +6623,16 @@
     .line 19
     new-instance p1, Ljava/lang/StringBuffer;
 
-    const-string p2, "YnmP3vuHwvWY5fqN2M2A3eo="
+    const-string p2, "\n\n安装草稿："
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-direct {p1, p2}, Ljava/lang/StringBuffer;-><init>(Ljava/lang/String;)V
 
-    const-string p2, "HBweER4sDgUeHE5K"
+    const-string p2, "totalCount= "
 
     .line 20
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
 
@@ -6999,20 +6857,16 @@
     .line 21
     new-instance p1, Ljava/lang/StringBuffer;
 
-    const-string p2, "YnmOyPmH3M2V882N+fWA3eo="
+    const-string p2, "\n\n下载图片："
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-direct {p1, p2}, Ljava/lang/StringBuffer;-><init>(Ljava/lang/String;)V
 
-    const-string p2, "HBweER4sDgUeHE5K"
+    const-string p2, "totalCount= "
 
     .line 22
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
 
@@ -7359,12 +7213,10 @@
 
     if-nez v1, :cond_3
 
-    const-string v0, "jejUl/vohMDxge7IlMrihN3oje/Cn87u"
+    const-string v0, "图片封面不存在！"
 
     .line 13
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0, v2}, Lnet/huanci/hsjpro/utils/OooO0O0;->o0000oOo(Ljava/lang/String;Z)V
 
@@ -7500,12 +7352,10 @@
 
     :cond_6
     :goto_1
-    const-string v0, "jejUl/voh+XAjv7Emeb2id/f"
+    const-string v0, "图片数据错误"
 
     .line 25
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -7866,11 +7716,9 @@
 
     iget-object v1, p0, Lnet/huanci/hsjpro/utils/OooO0O0;->Ooooo00:Ljava/lang/String;
 
-    const-string v2, "CxIJGBc="
+    const-string v2, "cache"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -8176,11 +8024,9 @@
     goto :goto_0
 
     :cond_0
-    const-string p1, "j8jHmMbWhczqjeLy"
+    const-string p1, "续费会员"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     :goto_0
     new-instance v1, Lnet/huanci/hsjpro/utils/OooO0O0$o0OoOo0;

@@ -101,11 +101,9 @@
 
     move-result-object p1
 
-    const-string v0, "HxwYGzsL"
+    const-string v0, "workId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, -0x1
 
@@ -120,11 +118,9 @@
 
     move-result-object p1
 
-    const-string v0, "HAoaFQ=="
+    const-string v0, "type"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v2, 0x0
 
@@ -265,12 +261,10 @@
 
     move-result-object v0
 
-    const-string v1, "BBoBFTEAFB4E"
+    const-string v1, "likeCount"
 
     .line 9
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v3, 0x0
 
@@ -278,12 +272,10 @@
 
     move-result v1
 
-    const-string v4, "DxoMBDEAFB4E"
+    const-string v4, "giftCount"
 
     .line 10
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4, v3}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 

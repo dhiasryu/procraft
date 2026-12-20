@@ -28,11 +28,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "AAAAEgAa"
+    const-string v0, "hsjbru"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/manager/OooOo00;->OooO0OO:Ljava/lang/String;
 
@@ -129,12 +127,10 @@
 
     if-eq v4, v5, :cond_0
 
-    const-string v5, "i/Pr"
+    const-string v5, "、"
 
     .line 6
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -144,12 +140,10 @@
     goto :goto_0
 
     :cond_1
-    const-string p0, "ju/Al+3KiOTpgNzF"
+    const-string p0, "未知错误"
 
     .line 7
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -355,12 +349,10 @@
 
     if-eqz v12, :cond_0
 
-    const-string v1, "j+jEltLohtzkjfvdl8nrhcjKj9rQn87u"
+    const-string v1, "目标笔刷组为空！"
 
     .line 1
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v12, v1}, Lo00o00o0/OooOO0;->onError(Ljava/lang/String;)V
 
@@ -440,12 +432,10 @@
     goto :goto_0
 
     :cond_6
-    const-string v3, "ju/Alvznh+3zgNzRlfT2h+3zger6"
+    const-string v3, "未授权读写权限"
 
     .line 7
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     move-object/from16 v20, v3
 
@@ -744,21 +734,21 @@
 
     if-gt v9, v2, :cond_51
 
-    const-string v26, "j+fRl977hOvOjtPtlMrNhNTB"
+    const-string v26, "画笔图标丢失"
 
-    const-string v27, "CgEfGR8I"
+    const-string v27, "bruimg"
 
-    const-string v28, "KREYMxMMCRU="
+    const-string v28, "AbrCache"
 
-    const-string v29, "j+fRl977hsrJj+PslMrNhNTB"
+    const-string v29, "画笔纹理丢失"
 
-    const-string v30, "j+fRl977hM3Sj/nclMrNhNTB"
+    const-string v30, "画笔形状丢失"
 
-    const-string v31, "jfvxlcnVhNTBgMfP"
+    const-string v31, "创建失败"
 
-    const-string v32, "j+fRl977hMfCjc/qleLAhvn4ju7plM3yh/rUh8/mlMnqiOnggMfHlMvfifD1gMfMlf3YhN/MjfbP"
+    const-string v32, "画笔已开启版权保护，仅限购买者账号导入"
 
-    const-string v33, "juXtlMnZh/3vje7llvr5ifD1jtPWlc7giOTpgNzF"
+    const-string v33, "文件损坏或者格式错误"
 
     const/4 v14, 0x1
 
@@ -790,17 +780,15 @@
 
     invoke-virtual {v15, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v28 .. v28}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v28
 
     invoke-virtual {v15, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v15, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v27 .. v27}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v27
 
     invoke-virtual {v15, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -996,17 +984,15 @@
     if-eqz v13, :cond_b
 
     .line 63
-    invoke-static/range {v33 .. v33}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v33
 
     invoke-static {v1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
     .line 64
     :cond_b
-    invoke-static/range {v33 .. v33}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v33
 
     iput-object v1, v8, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
 
@@ -1111,17 +1097,15 @@
     if-eqz v13, :cond_e
 
     .line 72
-    invoke-static/range {v32 .. v32}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v32
 
     invoke-static {v1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
     .line 73
     :cond_e
-    invoke-static/range {v32 .. v32}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v32
 
     iput-object v1, v8, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
 
@@ -1287,9 +1271,8 @@
 
     .line 82
     :cond_11
-    invoke-static/range {v26 .. v26}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v26
 
     goto :goto_3
 
@@ -1452,9 +1435,8 @@
 
     .line 93
     :cond_16
-    invoke-static/range {v30 .. v30}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v30
 
     goto :goto_6
 
@@ -1587,9 +1569,8 @@
 
     .line 104
     :cond_1b
-    invoke-static/range {v29 .. v29}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v29
 
     goto :goto_8
 
@@ -1874,17 +1855,15 @@
     if-eqz p9, :cond_27
 
     .line 129
-    invoke-static/range {v31 .. v31}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v31
 
     invoke-static {v3}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
     .line 130
     :cond_27
-    invoke-static/range {v31 .. v31}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v31
 
     iput-object v3, v8, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
 
@@ -2272,17 +2251,15 @@
 
     move/from16 v21, v4
 
-    invoke-static/range {v28 .. v28}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v28
 
     invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v5, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v27 .. v27}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v27
 
     invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2712,9 +2689,8 @@
     if-nez v4, :cond_2f
 
     .line 180
-    invoke-static/range {v33 .. v33}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v33
     :try_end_2c
     .catch Ljava/lang/Exception; {:try_start_2c .. :try_end_2c} :catch_16
     .catchall {:try_start_2c .. :try_end_2c} :catchall_7
@@ -2725,9 +2701,8 @@
     invoke-interface {v2, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
     .line 181
-    invoke-static/range {v33 .. v33}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v33
 
     iput-object v1, v8, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
 
@@ -2786,16 +2761,14 @@
     if-nez v1, :cond_31
 
     .line 184
-    invoke-static/range {v32 .. v32}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v32
 
     invoke-interface {v2, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
     .line 185
-    invoke-static/range {v32 .. v32}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v32
 
     iput-object v1, v8, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
 
@@ -2910,9 +2883,8 @@
 
     .line 189
     :cond_32
-    invoke-static/range {v26 .. v26}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v26
 
     :goto_21
     iput-object v1, v8, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
@@ -3009,9 +2981,8 @@
 
     .line 195
     :cond_35
-    invoke-static/range {v30 .. v30}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v30
 
     :goto_24
     iput-object v1, v8, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
@@ -3069,9 +3040,8 @@
 
     .line 201
     :cond_38
-    invoke-static/range {v29 .. v29}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v29
 
     :goto_25
     iput-object v1, v8, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
@@ -3278,9 +3248,8 @@
 
     .line 219
     :cond_3d
-    invoke-static/range {v30 .. v30}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v30
 
     :goto_27
     iput-object v1, v8, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
@@ -3341,9 +3310,8 @@
 
     .line 225
     :cond_40
-    invoke-static/range {v29 .. v29}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v29
 
     :goto_29
     iput-object v1, v8, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
@@ -3692,16 +3660,14 @@
     move/from16 v11, v39
 
     .line 247
-    invoke-static/range {v31 .. v31}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v31
 
     invoke-interface {v9, v13}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
     .line 248
-    invoke-static/range {v31 .. v31}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v31
 
     iput-object v13, v8, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
 
@@ -4074,15 +4040,14 @@
 
     const/4 v7, 0x1
 
-    const-string v3, "jc75lfviICAgj/rilu7Dic/3jM7kn87jid/Hjf7tl8jIiffDju/qluTfhvn4ju/GleLhiPf9gNz/"
+    const-string v3, "当前APP版本过低，请升级至最新版本后重试"
 
     if-eqz p9, :cond_52
 
     .line 257
     :try_start_42
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v3
 
     invoke-static {v4}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -4090,9 +4055,7 @@
     if-eqz v12, :cond_55
 
     .line 258
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v12, v3}, Lo00o00o0/OooOO0;->onError(Ljava/lang/String;)V
     :try_end_42
@@ -4111,15 +4074,14 @@
 
     const/4 v7, 0x1
 
-    const-string v3, "juXtlMnZh9DMjc/lmeb2id/f"
+    const-string v3, "文件格式错误"
 
     if-eqz p9, :cond_54
 
     .line 259
     :try_start_43
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v3
 
     sget-object v5, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -4162,9 +4124,7 @@
     if-eqz v12, :cond_55
 
     .line 260
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v12, v3}, Lo00o00o0/OooOO0;->onError(Ljava/lang/String;)V
     :try_end_43
@@ -4616,12 +4576,10 @@
     :cond_5e
     if-eqz v12, :cond_60
 
-    const-string v1, "juXtlMnZhcj9jd7yle7H"
+    const-string v1, "文件不存在"
 
     .line 285
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 286
     invoke-virtual {v2}, Ljava/io/File;->isDirectory()Z
@@ -4630,12 +4588,10 @@
 
     if-eqz v2, :cond_5f
 
-    const-string v1, "jt7OmMXAhM70jMvQluTohcvGjdfT"
+    const-string v1, "此路径为文件夹"
 
     .line 287
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 288
     :cond_5f
@@ -4651,11 +4607,9 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v3, "RQ=="
+    const-string v3, "-"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4750,12 +4704,10 @@
 
     if-eqz v12, :cond_0
 
-    const-string v1, "j+jEltLohtzkjfvdl8nrhcjKj9rQn87u"
+    const-string v1, "目标笔刷组为空！"
 
     .line 1
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v12, v1}, Lo00o00o0/OooOO0;->onError(Ljava/lang/String;)V
 
@@ -4814,12 +4766,10 @@
     goto :goto_0
 
     :cond_5
-    const-string v3, "ju/Alvznh+3zgNzRlfT2h+3zger6"
+    const-string v3, "未授权读写权限"
 
     .line 5
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     move-object/from16 v20, v3
 
@@ -4887,18 +4837,16 @@
 
     move-result-object v6
 
-    const-string v5, "RhIIAg=="
+    const-string v5, ".abr"
 
     .line 12
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v1, v5}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
     move-result v5
 
-    const-string v21, "KREYMxMMCRU="
+    const-string v21, "AbrCache"
 
     if-eqz v5, :cond_23
 
@@ -4917,9 +4865,8 @@
 
     invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v21
 
     invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4935,11 +4882,9 @@
 
     invoke-direct {v9, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    const-string v1, "Gg=="
+    const-string v1, "r"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v5, v9, v1}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
@@ -6108,11 +6053,9 @@
     :try_start_d
     new-instance v1, Ljava/io/RandomAccessFile;
 
-    const-string v2, "GgQ="
+    const-string v2, "rw"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v1, v3, v2}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
     :try_end_d
@@ -6237,21 +6180,21 @@
 
     if-gt v5, v3, :cond_6b
 
-    const-string v25, "j+fRl977hOvOjtPtlMrNhNTB"
+    const-string v25, "画笔图标丢失"
 
-    const-string v26, "CgEfGR8I"
+    const-string v26, "bruimg"
 
     move/from16 p3, v4
 
-    const-string v27, "j+fRl977hsrJj+PslMrNhNTB"
+    const-string v27, "画笔纹理丢失"
 
-    const-string v28, "j+fRl977hM3Sj/nclMrNhNTB"
+    const-string v28, "画笔形状丢失"
 
-    const-string v29, "jfvxlcnVhNTBgMfP"
+    const-string v29, "创建失败"
 
-    const-string v30, "j+fRl977hMfCjc/qleLAhvn4ju7plM3yh/rUh8/mlMnqiOnggMfHlMvfifD1gMfMlf3YhN/MjfbP"
+    const-string v30, "画笔已开启版权保护，仅限购买者账号导入"
 
-    const-string v31, "juXtlMnZh/3vje7llvr5ifD1jtPWlc7giOTpgNzF"
+    const-string v31, "文件损坏或者格式错误"
 
     const/4 v14, 0x1
 
@@ -6283,17 +6226,15 @@
 
     invoke-virtual {v14, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v21
 
     invoke-virtual {v14, v15}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v14, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v26 .. v26}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v26
 
     invoke-virtual {v14, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -6476,17 +6417,15 @@
     if-eqz v13, :cond_26
 
     .line 148
-    invoke-static/range {v31 .. v31}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v31
 
     invoke-static {v1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
     .line 149
     :cond_26
-    invoke-static/range {v31 .. v31}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v31
 
     iput-object v1, v12, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
 
@@ -6534,17 +6473,15 @@
     if-eqz v13, :cond_28
 
     .line 154
-    invoke-static/range {v30 .. v30}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v30
 
     invoke-static {v1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
     .line 155
     :cond_28
-    invoke-static/range {v30 .. v30}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v30
 
     iput-object v1, v12, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
 
@@ -6610,9 +6547,8 @@
 
     .line 159
     :cond_2a
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v25
 
     goto :goto_1d
 
@@ -6689,9 +6625,8 @@
 
     .line 165
     :cond_2e
-    invoke-static/range {v28 .. v28}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v28
 
     goto :goto_20
 
@@ -6786,9 +6721,8 @@
 
     .line 171
     :cond_32
-    invoke-static/range {v27 .. v27}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v27
 
     goto :goto_23
 
@@ -7018,17 +6952,15 @@
     if-eqz p9, :cond_3d
 
     .line 191
-    invoke-static/range {v29 .. v29}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v29
 
     invoke-static {v1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
     .line 192
     :cond_3d
-    invoke-static/range {v29 .. v29}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v29
 
     iput-object v1, v8, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
 
@@ -7285,17 +7217,15 @@
     move-object/from16 v34, v6
 
     :try_start_26
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v21
 
     invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v26 .. v26}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v26
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -7563,16 +7493,14 @@
     if-nez v5, :cond_44
 
     .line 231
-    invoke-static/range {v31 .. v31}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v31
 
     invoke-interface {v7, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
     .line 232
-    invoke-static/range {v31 .. v31}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v31
 
     iput-object v1, v8, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
 
@@ -7623,16 +7551,14 @@
     if-nez v1, :cond_45
 
     .line 235
-    invoke-static/range {v30 .. v30}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v30
 
     invoke-interface {v7, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
     .line 236
-    invoke-static/range {v30 .. v30}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v30
 
     iput-object v1, v8, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
 
@@ -7708,9 +7634,8 @@
 
     .line 240
     :cond_46
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v25
 
     :goto_32
     iput-object v1, v8, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
@@ -7814,9 +7739,8 @@
 
     .line 246
     :cond_49
-    invoke-static/range {v28 .. v28}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v28
 
     :goto_36
     iput-object v1, v8, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
@@ -7889,9 +7813,8 @@
 
     .line 252
     :cond_4c
-    invoke-static/range {v27 .. v27}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v27
 
     :goto_39
     iput-object v1, v8, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
@@ -8068,9 +7991,8 @@
 
     .line 270
     :cond_51
-    invoke-static/range {v28 .. v28}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v28
 
     :goto_3b
     iput-object v1, v8, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
@@ -8131,9 +8053,8 @@
 
     .line 276
     :cond_54
-    invoke-static/range {v27 .. v27}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v27
 
     :goto_3d
     iput-object v1, v8, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
@@ -8431,16 +8352,14 @@
     move-object/from16 v4, p10
 
     .line 298
-    invoke-static/range {v29 .. v29}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v29
 
     invoke-interface {v2, v9}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
     .line 299
-    invoke-static/range {v29 .. v29}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v29
 
     iput-object v9, v8, Lnet/huanci/paintlib/manager/OooOo00;->OooO0O0:Ljava/lang/String;
 
@@ -8654,12 +8573,10 @@
 
     if-eq v11, v6, :cond_64
 
-    const-string v6, "i/Pr"
+    const-string v6, "、"
 
     .line 309
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -8669,12 +8586,10 @@
     goto :goto_48
 
     :cond_65
-    const-string v2, "ju/Al+3KiOTpgNzF"
+    const-string v2, "未知错误"
 
     .line 310
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -8864,15 +8779,14 @@
 
     move-object/from16 v23, v33
 
-    const-string v1, "jc75lfviICAgj/rilu7Dic/3jM7kn87jid/Hjf7tl8jIiffDju/qluTfhvn4ju/GleLhiPf9gNz/"
+    const-string v1, "当前APP版本过低，请升级至最新版本后重试"
 
     if-eqz p9, :cond_6c
 
     .line 321
     :try_start_40
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     invoke-static {v2}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -8880,9 +8794,7 @@
     if-eqz v4, :cond_71
 
     .line 322
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v4, v1}, Lo00o00o0/OooOO0;->onError(Ljava/lang/String;)V
 
@@ -8953,15 +8865,14 @@
 
     move-object/from16 v23, v33
 
-    const-string v1, "juXtlMnZh9DMjc/lmeb2id/f"
+    const-string v1, "文件格式错误"
 
     if-eqz p9, :cond_70
 
     .line 325
     :try_start_41
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     sget-object v3, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -8984,9 +8895,7 @@
     if-eqz v4, :cond_71
 
     .line 326
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v4, v1}, Lo00o00o0/OooOO0;->onError(Ljava/lang/String;)V
     :try_end_41
@@ -9142,12 +9051,10 @@
     :cond_73
     if-eqz v4, :cond_75
 
-    const-string v1, "juXtlMnZhcj9jd7yle7H"
+    const-string v1, "文件不存在"
 
     .line 337
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 338
     invoke-virtual {v3}, Ljava/io/File;->isDirectory()Z
@@ -9156,12 +9063,10 @@
 
     if-eqz v2, :cond_74
 
-    const-string v1, "jt7OmMXAhM70jMvQluTohcvGjdfT"
+    const-string v1, "此路径为文件夹"
 
     .line 339
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 340
     :cond_74
@@ -9177,11 +9082,9 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v3, "RQ=="
+    const-string v3, "-"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -9311,12 +9214,10 @@
     goto/16 :goto_5
 
     :cond_1
-    const-string v2, "RhIIAg=="
+    const-string v2, ".abr"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p2, v2}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
@@ -9488,11 +9389,9 @@
     :try_start_7
     new-instance p1, Ljava/io/RandomAccessFile;
 
-    const-string p2, "GgQ="
+    const-string p2, "rw"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-direct {p1, v1, p2}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
     :try_end_7
@@ -9770,20 +9669,16 @@
 
     if-eqz p2, :cond_3
 
-    const-string v1, "RA=="
+    const-string v1, ","
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "i/Pm"
+    const-string v1, "「"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -9793,11 +9688,9 @@
 
     invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p2, "i/Pn"
+    const-string p2, "」"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -9929,7 +9822,7 @@
 
     move-object/from16 v1, p4
 
-    const-string v2, "HBYSBAcdBAM="
+    const-string v2, "textures"
 
     .line 1
     new-instance v3, Ljava/io/File;
@@ -9951,11 +9844,9 @@
     :try_start_0
     new-instance v4, Ljava/io/RandomAccessFile;
 
-    const-string v5, "GgQ="
+    const-string v5, "rw"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-direct {v4, v3, v5}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
@@ -10080,20 +9971,16 @@
 
     if-eqz v13, :cond_3
 
-    const-string v12, "ARAFHgFAEBI="
+    const-string v12, "icons/qb"
 
     .line 15
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
 
     :cond_3
-    const-string v13, "ARAFHgE="
+    const-string v13, "icons"
 
     .line 16
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v12, v13}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -10152,9 +10039,8 @@
     move-result-object v13
 
     .line 19
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v2
 
     invoke-virtual {v13, v14}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -10164,16 +10050,15 @@
     .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_0
     .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
-    const-string v15, "GAc="
+    const-string v15, "pt"
 
-    const-string v16, "GAA="
+    const-string v16, "ps"
 
     if-nez v14, :cond_7
 
     :try_start_3
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v16
 
     invoke-virtual {v13, v14}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -10181,9 +10066,8 @@
 
     if-nez v14, :cond_7
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v15
 
     .line 20
     invoke-virtual {v13, v14}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -10292,19 +10176,8 @@
     move-result-object v13
 
     .line 26
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
-
-    invoke-virtual {v13, v14}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v14
-
-    if-nez v14, :cond_b
-
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v14
+    move-object/16 v14, v2
 
     invoke-virtual {v13, v14}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -10312,9 +10185,17 @@
 
     if-nez v14, :cond_b
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v16
+
+    invoke-virtual {v13, v14}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v14
+
+    if-nez v14, :cond_b
+
+
+    move-object/16 v14, v15
 
     .line 27
     invoke-virtual {v13, v14}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -10473,19 +10354,8 @@
     move/from16 v19, v14
 
     .line 38
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
-
-    invoke-virtual {v4, v14}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v14
-
-    if-nez v14, :cond_11
-
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v14
+    move-object/16 v14, v2
 
     invoke-virtual {v4, v14}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -10493,9 +10363,17 @@
 
     if-nez v14, :cond_11
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v16
+
+    invoke-virtual {v4, v14}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v14
+
+    if-nez v14, :cond_11
+
+
+    move-object/16 v14, v15
 
     .line 39
     invoke-virtual {v4, v14}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -10616,19 +10494,8 @@
     move-result-object v6
 
     .line 45
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
-
-    invoke-virtual {v6, v13}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v13
-
-    if-nez v13, :cond_15
-
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v13
+    move-object/16 v13, v2
 
     invoke-virtual {v6, v13}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -10636,9 +10503,17 @@
 
     if-nez v13, :cond_15
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v16
+
+    invoke-virtual {v6, v13}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v13
+
+    if-nez v13, :cond_15
+
+
+    move-object/16 v13, v15
 
     .line 46
     invoke-virtual {v6, v13}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z

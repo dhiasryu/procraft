@@ -63,11 +63,9 @@
     .line 2
     const-class v2, Landroid/view/WindowManager$LayoutParams;
 
-    const-string v3, "JTYjKicwJzwxLywuMSAkPiMkKSc/Iy0tICIvITAlPg=="
+    const-string v3, "MEIZU_FLAG_DARK_STATUS_BAR_ICON"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 3
     invoke-virtual {v2, v3}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -77,11 +75,9 @@
     .line 4
     const-class v3, Landroid/view/WindowManager$LayoutParams;
 
-    const-string v4, "BRYDCgcpDREXGw=="
+    const-string v4, "meizuFlags"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 5
     invoke-virtual {v3, v4}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -197,23 +193,19 @@
     const/4 v1, 0x0
 
     :try_start_0
-    const-string v2, "CR0OAh0GBV4GARYdXj8GFBknAR0OHwUiAB4RDxYYVD4OGB8FHCMLAhMCEg=="
+    const-string v2, "android.view.MiuiWindowManager$LayoutParams"
 
     .line 2
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v2}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v2
 
-    const-string v3, "LSs+IjMwJzwxLyw5JDM7NCMvKjI4LzYuMzsvJTwuNQ=="
+    const-string v3, "EXTRA_FLAG_STATUS_BAR_DARK_MODE"
 
     .line 3
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
@@ -224,12 +216,10 @@
 
     move-result v2
 
-    const-string v3, "GxYeNQobExE2BBINAw=="
+    const-string v3, "setExtraFlags"
 
     .line 5
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x2
 

@@ -30,11 +30,9 @@
     .line 1
     new-instance v0, Lnet/huanci/hsjpro/activities/CourseDetailActivity$AppBarStateChangeListener$State;
 
-    const-string v1, "LSs6MTwrJDQ="
+    const-string v1, "EXPANDED"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -44,11 +42,9 @@
 
     new-instance v1, Lnet/huanci/hsjpro/activities/CourseDetailActivity$AppBarStateChangeListener$State;
 
-    const-string v3, "KzwmPDM/MjU0"
+    const-string v3, "COLLAPSED"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -58,11 +54,9 @@
 
     new-instance v3, Lnet/huanci/hsjpro/activities/CourseDetailActivity$AppBarStateChangeListener$State;
 
-    const-string v5, "ITcmNQ=="
+    const-string v5, "IDLE"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 

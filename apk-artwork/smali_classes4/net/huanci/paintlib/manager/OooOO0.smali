@@ -30,12 +30,10 @@
 
     if-eqz p1, :cond_0
 
-    const-string p1, "LiYmPA=="
+    const-string p1, "FULL"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {v0, p1}, Lnet/huanci/paintlib/manager/OooOO0;->OooO0Oo(Landroid/database/sqlite/SQLiteDatabase;Ljava/lang/String;)Z
 
@@ -51,11 +49,9 @@
 
     invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "RhcIBB8f"
+    const-string v1, ".dbtmp"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -90,20 +86,16 @@
 
     new-array v2, v2, [Ljava/lang/String;
 
-    const-string v3, "HBE1EgAaEhgAAxQ="
+    const-string v3, "tb_brushpkg"
 
     .line 7
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     aput-object v3, v2, v1
 
-    const-string v1, "HBE1EgAaEhglGxYY"
+    const-string v1, "tb_brushUser"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v3, 0x1
 
@@ -111,11 +103,9 @@
 
     const/4 v1, 0x2
 
-    const-string v4, "HBE1EgAaEhg0DRULBR4b"
+    const-string v4, "tb_brushDefault"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     aput-object v4, v2, v1
 
@@ -384,7 +374,7 @@
 .method public static OooO0Oo(Landroid/database/sqlite/SQLiteDatabase;Ljava/lang/String;)Z
     .locals 6
 
-    const-string v0, "Tw=="
+    const-string v0, "'"
 
     const/4 v1, 0x0
 
@@ -396,11 +386,9 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "OCErNz8uQQcRBCwJGBcMCgAfAR0eWA=="
+    const-string v4, "PRAGMA wal_checkpoint("
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -410,17 +398,15 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v0
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v4, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
     invoke-virtual {v4, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -431,20 +417,16 @@
     goto :goto_0
 
     :cond_0
-    const-string p1, "JiYmPA=="
+    const-string p1, "NULL"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     :goto_0
     invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p1, "QUg="
+    const-string p1, ");"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -512,12 +494,10 @@
 .method public static OooO0o(Landroid/database/sqlite/SQLiteDatabase;[Ljava/lang/String;)Z
     .locals 7
 
-    const-string v0, "OzYmNTE7QR4RBRZKNiAgLFADGR8DBBcwDBEDHBYYUCUnJCI1SAcTABdSRgQRCh8PVw=="
+    const-string v0, "SELECT name FROM sqlite_master WHERE type='table'"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x0
 
@@ -577,12 +557,10 @@
     :goto_2
     if-nez v3, :cond_0
 
-    const-string v3, "CR0OAh0GBS8dDQcLFBMbAA=="
+    const-string v3, "android_metadata"
 
     .line 7
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -590,11 +568,9 @@
 
     if-nez v3, :cond_0
 
-    const-string v3, "GwIGGQYKPgMVGQYPHhEK"
+    const-string v3, "sqlite_sequence"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -607,11 +583,9 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "LCElIFI7IDI8LVMjNlIqOTkjPCBK"
+    const-string v4, "DROP TABLE IF EXISTS "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -694,11 +668,9 @@
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p1, "RhcIBB8fUw=="
+    const-string p1, ".dbtmp2"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:gravity="center" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/wm_splash_twist_view" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true">
+        <RelativeLayout android:id="@id/rl_twist_bg" android:background="@drawable/wm_circle_view" android:layout_width="68.0dp" android:layout_height="68.0dp" android:layout_centerHorizontal="true">
+            <ImageView android:id="@id/wm_splash_twist_hand" android:layout_width="55.0dp" android:layout_height="55.0dp" android:src="@mipmap/wm_twist_hand" android:layout_centerInParent="true" android:layout_centerHorizontal="true" />
+            <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="14.0dp" android:layout_marginRight="14.0dp" android:src="@mipmap/wm_twist_arrows" android:layout_centerInParent="true" />
+        </RelativeLayout>
+        <TextView android:textSize="17.0sp" android:textColor="#fff" android:gravity="center" android:id="@id/wm_splash_shake_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dp" android:text="扭一扭" android:layout_below="@id/rl_twist_bg" android:layout_centerHorizontal="true" android:textAlignment="center" />
+        <TextView android:textSize="15.0sp" android:textColor="#ffffff" android:gravity="center" android:id="@id/wm_twist_no_region_tv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:text="或点击了解更多" android:layout_below="@id/wm_splash_shake_text" android:layout_centerHorizontal="true" />
+    </RelativeLayout>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/wm_twist_click_region" android:background="@drawable/wm_btn_corner_4" android:paddingTop="2.0dp" android:paddingBottom="2.0dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:minWidth="280.0dp" android:layout_below="@id/wm_splash_twist_view">
+        <TextView android:textSize="17.0sp" android:textColor="#f0eeeeee" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="20.0dp" android:text="点击按钮了解更多" />
+        <ImageView android:padding="15.0dp" android:layout_width="50.0dp" android:layout_height="50.0dp" android:src="@drawable/wm_arrow_right" />
+    </LinearLayout>
+</RelativeLayout>

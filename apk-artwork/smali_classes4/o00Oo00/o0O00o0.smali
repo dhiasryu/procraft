@@ -243,12 +243,10 @@
 
     if-nez p1, :cond_0
 
-    const-string p1, "AgCP//CJ9MCZ/OqC392A3fyW/cOM/dyL2f2Y686OyMiIyMqf1PI="
+    const-string p1, "js参数错误，数据不能为空！"
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -274,12 +272,10 @@
 
     if-gt v1, v2, :cond_1
 
-    const-string p1, "DhwGFBcdLxEdDZfS/Zrs3JTI0pTDyp3T4A=="
+    const-string p1, "folderName不能为空！"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -297,12 +293,10 @@
 
     if-eqz v1, :cond_2
 
-    const-string p1, "juXtlMnZh9DMjc/llMriifPNjMvQl9vVjszx"
+    const-string p1, "文件格式不能为空！"
 
     .line 5
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -345,12 +339,10 @@
 
     :cond_4
     :goto_0
-    const-string p1, "juXtlMnZhcj6jM/KmMXAhM70jMvnmPHShcjKj9rQn87u"
+    const-string p1, "文件上传路径不能为空！"
 
     .line 7
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -423,12 +415,10 @@
 
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
 
-    const-string v2, "HQEG"
+    const-string v2, "url"
 
     .line 8
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p3}, Lnet/huanci/hsjpro/model/JSModel$UploadImgModel;->getUrl()Ljava/lang/String;
 
@@ -436,12 +426,10 @@
 
     invoke-virtual {v0, v2, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    const-string v2, "AR4NJxsLFRg="
+    const-string v2, "imgWidth"
 
     .line 9
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p3}, Lnet/huanci/hsjpro/model/JSModel$UploadImgModel;->getImgWidth()I
 
@@ -449,12 +437,10 @@
 
     invoke-virtual {v0, v2, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    const-string v2, "AR4NOBcGBhgE"
+    const-string v2, "imgHeight"
 
     .line 10
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p3}, Lnet/huanci/hsjpro/model/JSModel$UploadImgModel;->getImgHeight()I
 
@@ -470,12 +456,10 @@
     goto :goto_0
 
     :cond_0
-    const-string p2, "AhIcEQEMExkAHEkfAB4AABQ5BRQ5BREMBAMDQFRPQVYcRlk="
+    const-string p2, "javascript:uploadImgSuccess('%1$s')"
 
     .line 12
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     new-array p3, v1, [Ljava/lang/Object;
 
@@ -798,12 +782,10 @@
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
-    const-string p1, "AhIcEQEMExkAHEkfAB4AABQyGgYZGCEaAhMVGwBCV1deRQNXQQ=="
+    const-string p1, "javascript:uploadBrushSuccess('%1$s')"
 
     .line 17
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     new-array p2, v1, [Ljava/lang/Object;
 
@@ -1034,11 +1016,9 @@
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v6, "Nw=="
+    const-string v6, "_"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1101,12 +1081,10 @@
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
-    const-string p1, "AhIcEQEMExkAHEkfAB4AABQkDR4aHBMbBCMFCxAPAwFHRlVBTABNWQ=="
+    const-string p1, "javascript:uploadTemplateSuccess('%1$s')"
 
     .line 21
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     new-array p2, v1, [Ljava/lang/Object;
 

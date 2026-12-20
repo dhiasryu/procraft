@@ -212,12 +212,10 @@
     .line 5
     iput v0, p0, Lnet/huanci/hsjpro/activities/CourseDetailActivity;->OooO:I
 
-    const-string v0, "DBoJBDQdABcdDR0e"
+    const-string v0, "dictFragment"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/hsjpro/activities/CourseDetailActivity;->OooOO0:Ljava/lang/String;
 
@@ -612,11 +610,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "h8/m"
+    const-string v2, "，"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -673,18 +669,14 @@
 .method public OooOO0O()V
     .locals 4
 
-    const-string v0, "EBoE"
+    const-string v0, "xin"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "HBwNFx4KMhMCDRYE"
+    const-string v1, "toggleScreen"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -985,11 +977,9 @@
 
     move-result-object p1
 
-    const-string v1, "CxwfAgEKKBQ="
+    const-string v1, "courseId"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1, v0}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
@@ -1003,12 +993,10 @@
 
     if-gtz p1, :cond_1
 
-    const-string p1, "jubzl9rkh+zajvrUlfrf"
+    const-string p1, "教程未找到"
 
     .line 5
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -1060,11 +1048,9 @@
     .line 5
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/BaseActivity;->mActivity:Landroid/app/Activity;
 
-    const-string v1, "CxwfAgEKPhQVHBIDHC0fABcVNwcYEREE"
+    const-string v1, "course_detail_page_track"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-wide/16 v2, 0x0
 
@@ -1657,11 +1643,9 @@
     :goto_0
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/CourseDetailActivity;->OoooO0O:Lo00OOO0O/Oooo000;
 
-    const-string v0, "AQAmERwLEhMRGBY="
+    const-string v0, "isLandscape"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-boolean v1, p0, Lnet/huanci/hsjpro/activities/CourseDetailActivity;->OoooO:Z
 
@@ -1943,12 +1927,10 @@
     move-result-object v0
 
     :try_start_0
-    const-string v2, "BTIOFBcL"
+    const-string v2, "mAdded"
 
     .line 10
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
@@ -1971,12 +1953,10 @@
     .line 13
     invoke-virtual {v2}, Ljava/util/ArrayList;->clear()V
 
-    const-string v2, "BTIJBBsZBA=="
+    const-string v2, "mActive"
 
     .line 14
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
@@ -2092,11 +2072,9 @@
 
     move-result-object v0
 
-    const-string v1, "CRAJFR4KEx8dDQcPAi0dDgQRHBoFHg=="
+    const-string v1, "accelerometer_rotation"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -2446,7 +2424,7 @@
 
     const/4 v5, 0x2
 
-    const-string v6, "HAELHgEDAAQZBx0z"
+    const-string v6, "translationY"
 
     const/4 v7, 0x0
 
@@ -2460,9 +2438,7 @@
     .line 3
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/CourseDetailActivity;->OooOo0O:Landroid/view/View;
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     new-array v5, v5, [F
 
@@ -2514,9 +2490,7 @@
     :cond_1
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/CourseDetailActivity;->OooOo0O:Landroid/view/View;
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     new-array v5, v5, [F
 
@@ -3085,12 +3059,10 @@
 
     if-nez v0, :cond_0
 
-    const-string v0, "gNzUl9rkid/WjvDvlfjPic3NjdfbmMbKjszx"
+    const-string v0, "课程详情加载失败！"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -3126,12 +3098,10 @@
 
     if-eqz v3, :cond_1
 
-    const-string v2, "gM7Rlu/Rh/78jvzLl8n3huTLjvnqlcXIjszx"
+    const-string v2, "轻松掌握绘画技巧！"
 
     .line 8
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 9
     :cond_1
@@ -3162,12 +3132,10 @@
 
     move-result-object v4
 
-    const-string v5, "jdfnlfrZiOPOjv3P"
+    const-string v5, "复制链接"
 
     .line 11
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     .line 12
     new-instance v6, Lnet/huanci/hsjpro/activities/CourseDetailActivity$OooOOO;
@@ -3390,12 +3358,10 @@
 
     invoke-direct {p1}, Landroid/os/Bundle;-><init>()V
 
-    const-string v0, "GxsFByEYCAQTAA=="
+    const-string v0, "showSwitch"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v3, p0, Lnet/huanci/hsjpro/activities/CourseDetailActivity;->Oooo0o:Lnet/huanci/hsjpro/model/course/CourseModel;
 
@@ -3415,11 +3381,10 @@
 
     move-result-object v0
 
-    const-string v1, "GAYIHBscCS8HBwEBLxQdABcdDR0e"
+    const-string v1, "publish_work_fragment"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     invoke-static {v0, v2}, Lnet/huanci/hsjpro/fragments/BaseDialogFragment;->OooOOo0(Landroidx/fragment/app/FragmentManager;Ljava/lang/String;)V
 
@@ -3439,9 +3404,7 @@
 
     move-result-object p1
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, p1, v1}, Lnet/huanci/hsjpro/fragments/BaseDialogFragment;->show(Landroidx/fragment/app/FragmentManager;Ljava/lang/String;)V
 
@@ -3582,12 +3545,11 @@
     :cond_1
     if-eqz p1, :cond_4
 
-    const-string v0, "CxwfAgEKKBQ="
+    const-string v0, "courseId"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     const/4 v2, 0x0
 
@@ -3624,28 +3586,22 @@
 
     :cond_3
     :goto_0
-    const-string v1, "EBoE"
+    const-string v1, "xin"
 
     .line 13
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "Bx0kFQUmDwQVBgdKUBsLXFA="
+    const-string v4, "onNewIntent  id= "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0, v2}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 

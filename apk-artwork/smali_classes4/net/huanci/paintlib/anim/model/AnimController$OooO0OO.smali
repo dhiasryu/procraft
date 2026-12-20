@@ -37,19 +37,15 @@
 .method public final OooO00o(Lnet/huanci/paintlib/views/PaintView;Lnet/huanci/paintlib/model/protobuf/AnimData;)Lnet/huanci/paintlib/anim/model/AnimController;
     .locals 8
 
-    const-string v0, "GBIDHgY5CBUH"
+    const-string v0, "paintView"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "CR0DHTYOFRE="
+    const-string v0, "animData"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -95,11 +91,9 @@
 
     move-result-object v1
 
-    const-string v2, "CR0DHTYOFRFeDhoYAwY7ExETAzoO"
+    const-string v2, "animData.firstTrackId"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -137,11 +131,9 @@
 
     sget-object v4, Lo00OooO/Oooo000;->OooOO0o:Lo00OooO/Oooo000$OooO00o;
 
-    const-string v5, "AQc="
+    const-string v5, "it"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-static {v2, v5}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -182,11 +174,9 @@
 
     move-result-object v1
 
-    const-string v2, "CR0DHTYOFRFeBBITFQAuDxQiBxweORYiAAA9CQM="
+    const-string v2, "animData.layerAndRootIdMapMap"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -244,19 +234,15 @@
 .method public final OooO0O0(Lnet/huanci/paintlib/views/PaintView;Lnet/huanci/paintlib/model/protobuf/AnimData;)Lnet/huanci/paintlib/anim/model/AnimController;
     .locals 5
 
-    const-string v0, "GBIDHgY5CBUH"
+    const-string v0, "paintView"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "CR0DHTYOFRE="
+    const-string v0, "animData"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -295,11 +281,9 @@
 
     move-result-object v2
 
-    const-string v3, "CR0DHTYOFRFeBBITFQAuDxQiBxweORYiAAA9CQM="
+    const-string v3, "animData.layerAndRootIdMapMap"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v2, v3}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -321,11 +305,9 @@
 
     move-result-object v1
 
-    const-string v2, "CR0DHTYOFRFeDhoYAwY7ExETAzoO"
+    const-string v2, "animData.firstTrackId"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -387,11 +369,9 @@
     .line 14
     sget-object v2, Lo00OooO/Oooo000;->OooOO0o:Lo00OooO/Oooo000$OooO00o;
 
-    const-string v3, "AQc="
+    const-string v3, "it"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v1, v3}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -445,11 +425,9 @@
 
     move-result-object v0
 
-    const-string v1, "GhIEFB0CNCU5LFtDXgYAMgQCAR0NWFs="
+    const-string v1, "randomUUID().toString()"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -503,11 +481,9 @@
 
     move-result-object p3
 
-    const-string v0, "CwYeLxEOAhgVNwcYEREE"
+    const-string v0, "cut_cache_track"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p3, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO00o(Ljava/lang/Object;Ljava/lang/Object;)Z
 
@@ -559,11 +535,9 @@
         }
     .end annotation
 
-    const-string v0, "CR0DHTYOFRE="
+    const-string v0, "animData"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -577,11 +551,9 @@
 
     move-result-object p1
 
-    const-string v1, "CR0DHTYOFRFeBBITFQAuDxQiBxweORYiAAA9CQM="
+    const-string v1, "animData.layerAndRootIdMapMap"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {p1, v1}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 

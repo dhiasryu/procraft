@@ -133,17 +133,15 @@
 
     if-eqz p1, :cond_2
 
-    const-string p1, "Rh8IAgc="
+    const-string p1, ".lbru"
 
     goto :goto_0
 
     :cond_2
-    const-string p1, "RhEYBQ=="
+    const-string p1, ".bru"
 
     :goto_0
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -251,11 +249,9 @@
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "CgEfLxYOFRE="
+    const-string v0, "bru_data"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

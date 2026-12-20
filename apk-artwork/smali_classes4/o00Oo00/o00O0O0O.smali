@@ -45,12 +45,10 @@
 
     sput-object v0, Lo00Oo00/o00O0O0O;->OooO00o:Landroidx/collection/SimpleArrayMap;
 
-    const-string v1, "CxwHXhMBBQIfARdEBh0GAhUdCRoGXgIKEx0ZGwADHxxBIDQ0NyUlOTEqLDE5JA=="
+    const-string v1, "com.android.voicemail.permission.ADD_VOICEMAIL"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0xe
 
@@ -60,12 +58,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroidx/collection/SimpleArrayMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v1, "CR0OAh0GBV4ADQEHGQEcCB8eRjElNCswMjU+Ozw4Iw=="
+    const-string v1, "android.permission.BODY_SENSORS"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0x14
 
@@ -75,12 +71,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroidx/collection/SimpleArrayMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v1, "CR0OAh0GBV4ADQEHGQEcCB8eRiEvMTYwIjE8JCwmPzU="
+    const-string v1, "android.permission.READ_CALL_LOG"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0x10
 
@@ -90,21 +84,18 @@
 
     invoke-virtual {v0, v1, v2}, Landroidx/collection/SimpleArrayMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v1, "CR0OAh0GBV4ADQEHGQEcCB8eRiEvMTYwJCgkLSEkMT4wMiQ/OjItNQ=="
+    const-string v1, "android.permission.READ_EXTERNAL_STORAGE"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v1
 
     invoke-virtual {v0, v3, v2}, Landroidx/collection/SimpleArrayMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v3, "CR0OAh0GBV4ADQEHGQEcCB8eRiY5NS08KCA="
+    const-string v3, "android.permission.USE_SIP"
 
     .line 6
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/16 v4, 0x9
 
@@ -114,21 +105,17 @@
 
     invoke-virtual {v0, v3, v4}, Landroidx/collection/SimpleArrayMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v3, "CR0OAh0GBV4ADQEHGQEcCB8eRiQ4OSYqPjMxJD81PD0o"
+    const-string v3, "android.permission.WRITE_CALL_LOG"
 
     .line 7
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v3, v2}, Landroidx/collection/SimpleArrayMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v2, "CR0OAh0GBV4ADQEHGQEcCB8eRiAzIyYqLC8xJDY4JC04KD40JyQ="
+    const-string v2, "android.permission.SYSTEM_ALERT_WINDOW"
 
     .line 8
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/16 v3, 0x17
 
@@ -138,12 +125,10 @@
 
     invoke-virtual {v0, v2, v3}, Landroidx/collection/SimpleArrayMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v2, "CR0OAh0GBV4ADQEHGQEcCB8eRiQ4OSYqPiM1PCcjPjU8"
+    const-string v2, "android.permission.WRITE_SETTINGS"
 
     .line 9
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2, v3}, Landroidx/collection/SimpleArrayMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -151,20 +136,16 @@
 
     new-array v0, v0, [Ljava/lang/String;
 
-    const-string v2, "CR0OAh0GBV4ADQEHGQEcCB8eRiQ4OSYqPjUoPDY4PjMjPiMkJyErNzc="
+    const-string v2, "android.permission.WRITE_EXTERNAL_STORAGE"
 
     .line 10
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
     aput-object v2, v0, v3
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
@@ -174,12 +155,10 @@
 
     new-array v0, v2, [Ljava/lang/String;
 
-    const-string v1, "CR0OAh0GBV4ADQEHGQEcCB8eRjArPTc9IA=="
+    const-string v1, "android.permission.CAMERA"
 
     .line 11
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     aput-object v1, v0, v3
 
@@ -187,12 +166,10 @@
 
     new-array v0, v2, [Ljava/lang/String;
 
-    const-string v1, "CR0OAh0GBV4ADQEHGQEcCB8eRiEvMz09JS8xPTcjPw=="
+    const-string v1, "android.permission.RECORD_AUDIO"
 
     .line 12
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     aput-object v1, v0, v3
 
@@ -200,12 +177,10 @@
 
     new-array v0, v2, [Ljava/lang/String;
 
-    const-string v1, "CR0OAh0GBV4ADQEHGQEcCB8eRiEvMTYwMTg/JjY1IyYuNTU="
+    const-string v1, "android.permission.READ_PHONE_STATE"
 
     .line 13
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     aput-object v1, v0, v3
 
@@ -440,21 +415,19 @@
 .method public static OooO0oO(Landroid/app/Activity;)Z
     .locals 4
 
-    const-string v0, "CR0OAh0GBV4ADQEHGQEcCB8eRjArPTc9IA=="
+    const-string v0, "android.permission.CAMERA"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     invoke-static {p0, v1}, Landroidx/core/content/ContextCompat;->checkSelfPermission(Landroid/content/Context;Ljava/lang/String;)I
 
     move-result v1
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v0
 
     invoke-static {v2}, Lo00Oo00/o00O0O0O;->OooO(Ljava/lang/String;)Z
 
@@ -464,18 +437,14 @@
 
     if-nez v2, :cond_0
 
-    const-string p0, "GBYYHRscEhkfBg=="
+    const-string p0, "permission"
 
     .line 3
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
-    const-string v0, "ERwfAlIcGAMEDR5KFB0KElAeBwdKAwcfEQAfGgcLHhYdDhkURgMPAh8GEgMZBx1EMzMiJCIxSAMPAh8GEgMZBx0="
+    const-string v0, "your system does not suppportandroid.permission.CAMERA permission"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -489,9 +458,7 @@
     new-array v1, v2, [Ljava/lang/String;
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     aput-object v0, v1, v3
 
@@ -525,11 +492,9 @@
 
     move-result-object v0
 
-    const-string v1, "G0Q="
+    const-string v1, "s7"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
 

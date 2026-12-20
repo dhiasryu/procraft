@@ -22,12 +22,10 @@
     .line 2
     iput-object p1, p0, Lnet/huanci/hsjpro/activities/IdeaSearchActivity_ViewBinding;->OooO0O0:Lnet/huanci/hsjpro/activities/IdeaSearchActivity;
 
-    const-string v0, "DhoPHBZPRgMVCQEJGC0NABMbTw=="
+    const-string v0, "field 'search_back'"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatImageView;
 
@@ -41,12 +39,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/IdeaSearchActivity;->search_back:Landroidx/appcompat/widget/AppCompatImageView;
 
-    const-string v0, "DhoPHBZPRgMVCQEJGC0KBRkEHBYSBFU="
+    const-string v0, "field 'search_edittext'"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/ClearEditText;
 
@@ -60,12 +56,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/IdeaSearchActivity;->search_edittext:Lnet/huanci/hsjpro/views/ClearEditText;
 
-    const-string v0, "DhoPHBZPRhIVDxoEIxcOExMYTw=="
+    const-string v0, "field 'beginSearch'"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatImageView;
 
@@ -79,12 +73,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/IdeaSearchActivity;->beginSearch:Landroidx/appcompat/widget/AppCompatImageView;
 
-    const-string v0, "DhoPHBZPRh0RDxoJORwLCBMRHBwYVw=="
+    const-string v0, "field 'magicIndicator'"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/lucode/hackware/magicindicator/MagicIndicator;
 
@@ -98,12 +90,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/IdeaSearchActivity;->magicIndicator:Lnet/lucode/hackware/magicindicator/MagicIndicator;
 
-    const-string v0, "DhoPHBZPRgYZDQQ6ERUKE1c="
+    const-string v0, "field 'viewPager'"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/viewpager/widget/ViewPager;
 
@@ -158,11 +148,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "KhoEFBsBBgNQCR8YFRMLGFATBBYLAhcLTw=="
+    const-string v1, "Bindings already cleared."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

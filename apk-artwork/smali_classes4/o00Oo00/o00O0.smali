@@ -23,21 +23,17 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "AxYTOxcWAx8CCRc5FQYbCB4X"
+    const-string v0, "keyKeyboradSetting"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00O0;->OooO0o0:Ljava/lang/String;
 
-    const-string v0, "DxYZBAcdBCMVHAcDHhU="
+    const-string v0, "gestureSetting"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00O0;->OooO0o:Ljava/lang/String;
 

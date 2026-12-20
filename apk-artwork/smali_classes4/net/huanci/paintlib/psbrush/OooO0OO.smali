@@ -288,21 +288,21 @@
 
     const/16 v18, 0x4
 
-    const-string v19, "ABIYFD8GGQ=="
+    const-string v19, "hardMix"
 
-    const-string v20, "BBoEFRMdIwUCBg=="
+    const-string v20, "linearBurn"
 
-    const-string v21, "JwUYHA=="
+    const-string v21, "Ovrl"
 
-    const-string v22, "JR8eAA=="
+    const-string v22, "Mltp"
 
-    const-string v23, "LAEBHg=="
+    const-string v23, "Drkn"
 
-    const-string v24, "KzcOFw=="
+    const-string v24, "CDdg"
 
-    const-string v25, "KzEYHg=="
+    const-string v25, "CBrn"
 
-    const-string v28, "RQ=="
+    const-string v28, "-"
 
     if-eqz v13, :cond_11
 
@@ -324,9 +324,8 @@
 
     move-result-object v5
 
-    invoke-static/range {v28 .. v28}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v28
 
     invoke-virtual {v5, v10, v9}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -387,9 +386,8 @@
 
     move-result-object v5
 
-    invoke-static/range {v28 .. v28}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v28
 
     invoke-virtual {v5, v10, v9}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -472,11 +470,9 @@
     goto/16 :goto_c
 
     :sswitch_0
-    const-string v14, "BBoEFRMdKRUZDxse"
+    const-string v14, "linearHeight"
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
 
     invoke-virtual {v13, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -489,9 +485,8 @@
     goto/16 :goto_d
 
     :sswitch_1
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v19
 
     invoke-virtual {v13, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -504,9 +499,8 @@
     goto/16 :goto_d
 
     :sswitch_2
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v20
 
     invoke-virtual {v13, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -519,11 +513,9 @@
     goto :goto_d
 
     :sswitch_3
-    const-string v14, "OxEeAg=="
+    const-string v14, "Sbtr"
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
 
     invoke-virtual {v13, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -536,9 +528,8 @@
     goto :goto_d
 
     :sswitch_4
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v21
 
     invoke-virtual {v13, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -551,9 +542,8 @@
     goto :goto_d
 
     :sswitch_5
-    invoke-static/range {v22 .. v22}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v22
 
     invoke-virtual {v13, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -566,11 +556,9 @@
     goto :goto_d
 
     :sswitch_6
-    const-string v14, "IBQCBA=="
+    const-string v14, "Hght"
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
 
     invoke-virtual {v13, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -583,9 +571,8 @@
     goto :goto_d
 
     :sswitch_7
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v23
 
     invoke-virtual {v13, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -598,9 +585,8 @@
     goto :goto_d
 
     :sswitch_8
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v24
 
     invoke-virtual {v13, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -613,9 +599,8 @@
     goto :goto_d
 
     :sswitch_9
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v25
 
     invoke-virtual {v13, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -743,9 +728,8 @@
 
     move-result-object v13
 
-    invoke-static/range {v28 .. v28}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v28
 
     invoke-virtual {v13, v14, v9}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -1085,11 +1069,9 @@
     goto/16 :goto_15
 
     :sswitch_a
-    const-string v13, "Ch8PHhYrCAYZDBY="
+    const-string v13, "blendDivide"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1102,9 +1084,8 @@
     goto/16 :goto_16
 
     :sswitch_b
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v19
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1117,9 +1098,8 @@
     goto/16 :goto_16
 
     :sswitch_c
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v20
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1132,11 +1112,9 @@
     goto/16 :goto_16
 
     :sswitch_d
-    const-string v13, "MBAGBQ=="
+    const-string v13, "Xclu"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1149,11 +1127,9 @@
     goto/16 :goto_16
 
     :sswitch_e
-    const-string v13, "OwcYBA=="
+    const-string v13, "Strt"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1166,11 +1142,9 @@
     goto/16 :goto_16
 
     :sswitch_f
-    const-string v13, "OxUePA=="
+    const-string v13, "SftL"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1183,11 +1157,9 @@
     goto/16 :goto_16
 
     :sswitch_10
-    const-string v13, "OxAYHg=="
+    const-string v13, "Scrn"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1200,9 +1172,8 @@
     goto/16 :goto_16
 
     :sswitch_11
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v21
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1215,11 +1186,9 @@
     goto/16 :goto_16
 
     :sswitch_12
-    const-string v13, "JgEHHA=="
+    const-string v13, "Nrml"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1232,9 +1201,8 @@
     goto/16 :goto_16
 
     :sswitch_13
-    invoke-static/range {v22 .. v22}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v22
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1247,11 +1215,9 @@
     goto/16 :goto_16
 
     :sswitch_14
-    const-string v13, "JB4EAw=="
+    const-string v13, "Lmns"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1264,11 +1230,9 @@
     goto/16 :goto_16
 
     :sswitch_15
-    const-string v13, "JBQCHg=="
+    const-string v13, "Lghn"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1281,11 +1245,9 @@
     goto/16 :goto_16
 
     :sswitch_16
-    const-string v13, "IAEOPA=="
+    const-string v13, "HrdL"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1298,11 +1260,9 @@
     goto/16 :goto_16
 
     :sswitch_17
-    const-string v13, "IFNKUA=="
+    const-string v13, "H   "
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1315,11 +1275,9 @@
     goto/16 :goto_16
 
     :sswitch_18
-    const-string v13, "LAAGBg=="
+    const-string v13, "Dslv"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1332,9 +1290,8 @@
     goto/16 :goto_16
 
     :sswitch_19
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v23
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1347,11 +1304,9 @@
     goto/16 :goto_16
 
     :sswitch_1a
-    const-string v13, "LBUYHg=="
+    const-string v13, "Dfrn"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1364,11 +1319,9 @@
     goto/16 :goto_16
 
     :sswitch_1b
-    const-string v13, "Kx8YUA=="
+    const-string v13, "Clr "
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1381,9 +1334,8 @@
     goto/16 :goto_16
 
     :sswitch_1c
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v24
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1396,9 +1348,8 @@
     goto/16 :goto_16
 
     :sswitch_1d
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v25
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1411,11 +1362,9 @@
     goto/16 :goto_16
 
     :sswitch_1e
-    const-string v13, "GBoEPBsICQQ="
+    const-string v13, "pinLight"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1428,11 +1377,9 @@
     goto :goto_16
 
     :sswitch_1f
-    const-string v13, "Ch8PHhY8FBIEGhIJBBsADw=="
+    const-string v13, "blendSubtraction"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1445,11 +1392,9 @@
     goto :goto_16
 
     :sswitch_20
-    const-string v13, "DBIYGxcdIh8cBwE="
+    const-string v13, "darkerColor"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1462,11 +1407,9 @@
     goto :goto_16
 
     :sswitch_21
-    const-string v13, "HhocGRYjCBcYHA=="
+    const-string v13, "vividLight"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1479,11 +1422,9 @@
     goto :goto_16
 
     :sswitch_22
-    const-string v13, "BBoNGAYKEzMfBBwY"
+    const-string v13, "lighterColor"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1496,11 +1437,9 @@
     goto :goto_16
 
     :sswitch_23
-    const-string v13, "BBoEFRMdLRkXAAc="
+    const-string v13, "linearLight"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1513,11 +1452,9 @@
     goto :goto_16
 
     :sswitch_24
-    const-string v13, "BBoEFRMdJR8UDxY="
+    const-string v13, "linearDodge"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3104,9 +3041,8 @@
 
     move-result-object v0
 
-    invoke-static/range {v28 .. v28}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v28
 
     invoke-virtual {v0, v3, v9}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -3189,11 +3125,9 @@
     goto/16 :goto_2a
 
     :sswitch_25
-    const-string v3, "BBoEFRMdKRUZDxse"
+    const-string v3, "linearHeight"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3204,9 +3138,8 @@
     goto :goto_2b
 
     :sswitch_26
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v19
 
     invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3219,9 +3152,8 @@
     goto :goto_2b
 
     :sswitch_27
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v20
 
     invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3234,9 +3166,8 @@
     goto :goto_2b
 
     :sswitch_28
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v21
 
     invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3249,9 +3180,8 @@
     goto :goto_2b
 
     :sswitch_29
-    invoke-static/range {v22 .. v22}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v22
 
     invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3264,9 +3194,8 @@
     goto :goto_2b
 
     :sswitch_2a
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v23
 
     invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3279,9 +3208,8 @@
     goto :goto_2b
 
     :sswitch_2b
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v24
 
     invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3294,9 +3222,8 @@
     goto :goto_2b
 
     :sswitch_2c
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v25
 
     invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 

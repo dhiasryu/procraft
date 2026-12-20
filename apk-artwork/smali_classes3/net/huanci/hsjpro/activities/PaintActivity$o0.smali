@@ -66,11 +66,9 @@
     .line 2
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/PaintActivity$o0;->OooO0o:Landroid/content/Intent;
 
-    const-string v1, "AR4NIBMbCQ=="
+    const-string v1, "imgPath"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -79,11 +77,9 @@
     .line 3
     iget-object v1, p0, Lnet/huanci/hsjpro/activities/PaintActivity$o0;->OooO0o:Landroid/content/Intent;
 
-    const-string v2, "AR0eFRwbMRkTJRwOFR4jCAME"
+    const-string v2, "intentPicModelList"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Landroid/content/Intent;->getParcelableArrayListExtra(Ljava/lang/String;)Ljava/util/ArrayList;
 

@@ -130,12 +130,10 @@
 
     invoke-static {p1, v0}, Lnet/huanci/hsjpro/activities/PublishActivity;->o000OO00(Lnet/huanci/hsjpro/activities/PublishActivity;Z)Z
 
-    const-string p1, "jfz8lsTnhP/hjcvp"
+    const-string p1, "取消发布"
 
     .line 9
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_INFO:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

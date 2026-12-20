@@ -45,11 +45,9 @@
 .method public static constructor <clinit>()V
     .locals 2
 
-    const-string v0, "KR8DFxwCBB4EKR0NHBc="
+    const-string v0, "AlignmentAngle"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/deformation/alignment/OooO0O0;->OooOO0O:Ljava/lang/String;
 
@@ -77,19 +75,15 @@
 .method public constructor <init>(Landroid/graphics/PointF;Landroid/graphics/PointF;FFF)V
     .locals 1
 
-    const-string v0, "CxYEBBcdMR8ZBgc5EwAKBB4="
+    const-string v0, "centerPointScreen"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "CxYEBBcdMR8ZBgcpERwZAAM="
+    const-string v0, "centerPointCanvas"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -144,11 +138,9 @@
 
     move-object/from16 v2, p2
 
-    const-string v3, "HA=="
+    const-string v3, "t"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v2, v3}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -796,11 +788,9 @@
 
     move-object/from16 v1, p1
 
-    const-string v2, "HA=="
+    const-string v2, "t"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 

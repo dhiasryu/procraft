@@ -326,11 +326,9 @@
 
     if-eqz v9, :cond_3
 
-    const-string v9, "WQ=="
+    const-string v9, "1"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-virtual {v8}, Landroid/view/View;->getId()I
 
@@ -614,11 +612,9 @@
 
     move-result-object p2
 
-    const-string v1, "AQcPHSQGBAc="
+    const-string v1, "itemView"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p2, v1}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 

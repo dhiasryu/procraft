@@ -165,12 +165,10 @@
 
     invoke-direct {v1}, Landroid/os/Bundle;-><init>()V
 
-    const-string v2, "PhoaOAcOFhUZJRwOFR4="
+    const-string v2, "VipHuaweiModel"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2, p0}, Landroid/os/Bundle;->putParcelable(Ljava/lang/String;Landroid/os/Parcelable;)V
 
@@ -296,11 +294,9 @@
 
     move-result-object v0
 
-    const-string v1, "PhoaOAcOFhUZJRwOFR4="
+    const-string v1, "VipHuaweiModel"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/os/Bundle;->getParcelable(Ljava/lang/String;)Landroid/os/Parcelable;
 
@@ -1529,12 +1525,10 @@
 
     if-eqz p1, :cond_1
 
-    const-string p1, "jt7Jle7HiNL2jfz8XlxB"
+    const-string p1, "正在领取..."
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

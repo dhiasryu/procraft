@@ -22,12 +22,10 @@
     .line 2
     iput-object p1, p0, Lnet/huanci/hsjpro/activities/MemberPayActivity_ViewBinding;->OooO0O0:Lnet/huanci/hsjpro/activities/MemberPayActivity;
 
-    const-string v0, "DhoPHBZPRgQfGBELAlU="
+    const-string v0, "field 'topbar'"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/TopBar;
 
@@ -41,12 +39,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->topbar:Lnet/huanci/hsjpro/views/TopBar;
 
-    const-string v0, "DhoPHBZPRhMfBgcPHgYwFxkVH1Q="
+    const-string v0, "field 'content_view'"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f09034c
 
@@ -56,12 +52,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->content_view:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRgMYARkDFRAGPhMfHR0eLwYZRg=="
+    const-string v0, "field 'shijiebi_count_tv'"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -75,12 +69,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->shijiebi_count_tv:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRhwfCRcDHhU5CBUHWVQ="
+    const-string v0, "field 'loadingView1'"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/LoadingView;
 
@@ -94,12 +86,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->loadingView1:Lnet/huanci/hsjpro/views/LoadingView;
 
-    const-string v0, "DhoPHBZPRgIVCwoJHBcdNxkVH1Q="
+    const-string v0, "field 'recyclerView'"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/emptyview/EmptyRecyclerView;
 
@@ -113,12 +103,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->recyclerView:Lnet/huanci/hsjpro/views/emptyview/EmptyRecyclerView;
 
-    const-string v0, "DhoPHBZPRhwfCRcDHhU5CBUHWlQ="
+    const-string v0, "field 'loadingView2'"
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/LoadingView;
 
@@ -132,12 +120,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->loadingView2:Lnet/huanci/hsjpro/views/LoadingView;
 
-    const-string v0, "DhoPHBZPRgARESweCQIKPhwRERwfBFU="
+    const-string v0, "field 'pay_type_layout'"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f09099e
 
@@ -147,12 +133,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->pay_type_layout:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRhIFHAcFHi0fAAlX"
+    const-string v0, "field 'button_pay'"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -166,12 +150,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->button_pay:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRhMYCQENFS0MDhkeTw=="
+    const-string v0, "field 'charge_coin'"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -185,12 +167,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->charge_coin:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRgMaCiwYFR4OFRkGDT8LCR0aFVc="
+    const-string v0, "field 'sjb_relativeLayout'"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/RelativeLayout;
 
@@ -204,12 +184,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->sjb_relativeLayout:Landroid/widget/RelativeLayout;
 
-    const-string v0, "DhoPHBZPRgMYARkDFRAGPhMfHR0eLwANRg=="
+    const-string v0, "field 'shijiebi_count_rb'"
 
     .line 13
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatRadioButton;
 
@@ -223,12 +201,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->shijiebi_count_rb:Landroidx/appcompat/widget/AppCompatRadioButton;
 
-    const-string v0, "DhoPHBZPRhEcAQMLCS0dBBwRHBocFT4OGB8FHFQ="
+    const-string v0, "field 'alipay_relativeLayout'"
 
     .line 14
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/RelativeLayout;
 
@@ -242,12 +218,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->alipay_relativeLayout:Landroid/widget/RelativeLayout;
 
-    const-string v0, "DhoPHBZPRhEcAQMLCS0MDgUeHCwYElU="
+    const-string v0, "field 'alipay_count_rb'"
 
     .line 15
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatRadioButton;
 
@@ -261,12 +235,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->alipay_count_rb:Landroidx/appcompat/widget/AppCompatRadioButton;
 
-    const-string v0, "DhoPHBZPRgcVChACEQYwExUcCQcDBhcjAAkfHQdN"
+    const-string v0, "field 'webchat_relativeLayout'"
 
     .line 16
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/RelativeLayout;
 
@@ -280,12 +252,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->webchat_relativeLayout:Landroid/widget/RelativeLayout;
 
-    const-string v0, "DhoPHBZPRgcVChACEQYwAh8FBgc1AhBI"
+    const-string v0, "field 'webchat_count_rb'"
 
     .line 17
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatRadioButton;
 
@@ -299,12 +269,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->webchat_count_rb:Landroidx/appcompat/widget/AppCompatRadioButton;
 
-    const-string v0, "DhoPHBZPRhMYDRABMh0XRg=="
+    const-string v0, "field 'checkBox'"
 
     .line 18
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatCheckBox;
 
@@ -318,12 +286,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->checkBox:Landroidx/appcompat/widget/AppCompatCheckBox;
 
-    const-string v0, "DhoPHBZPRgQGNwUDAC0fEx8EBxAFHFU="
+    const-string v0, "field 'tv_vip_protocol'"
 
     .line 19
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -337,12 +303,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->tv_vip_protocol:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRgQGNwMLCS0bCAQcDVQ="
+    const-string v0, "field 'tv_pay_title'"
 
     .line 20
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -356,12 +320,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->tv_pay_title:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRhIXNx8PEQABPhQVHhoJFVU="
+    const-string v0, "field 'bg_learn_device'"
 
     .line 21
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f0901db
 
@@ -371,12 +333,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->bg_learn_device:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRhIXNwAJERweE1c="
+    const-string v0, "field 'bg_scanqr'"
 
     .line 22
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f0901f9
 
@@ -386,12 +346,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->bg_scanqr:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRhIXNx8FFxsBPhEAGFQ="
+    const-string v0, "field 'bg_login_app'"
 
     .line 23
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f0901df
 
@@ -401,12 +359,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->bg_login_app:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRhkeDBoJEQYAEy8DCxIEAQBI"
+    const-string v0, "field 'indicator_scanqr'"
 
     .line 24
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f090599
 
@@ -416,12 +372,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/MemberPayActivity;->indicator_scanqr:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRhkeDBoJEQYAEy8RGANN"
+    const-string v0, "field 'indicator_app'"
 
     .line 25
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f090597
 
@@ -526,11 +480,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "KhoEFBsBBgNQCR8YFRMLGFATBBYLAhcLTw=="
+    const-string v1, "Bindings already cleared."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

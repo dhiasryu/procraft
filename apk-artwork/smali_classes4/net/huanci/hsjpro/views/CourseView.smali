@@ -115,11 +115,9 @@
 
     move-result v3
 
-    const-string v5, "S0NaQEJfUUBA"
+    const-string v5, "#00000000"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     .line 6
     invoke-static {v5}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
@@ -232,12 +230,10 @@
     .line 22
     invoke-virtual {v6, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    const-string v2, "jubzl9rk"
+    const-string v2, "教程"
 
     .line 23
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v6, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -400,12 +396,10 @@
     .line 50
     invoke-virtual {v2, p2}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    const-string p2, "jd7MlMvP"
+    const-string p2, "学习"
 
     .line 51
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {v2, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 

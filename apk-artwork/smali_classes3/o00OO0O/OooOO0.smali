@@ -119,15 +119,12 @@
         }
     .end annotation
 
-    const-string v0, "OzYmNTE7QVpQLiElPVIMDR8FDCwOAhMJFS8WBx8OFQBPNjg1OjZKBQEKEzkUSE5KT1IuLzRQAQAuFR4KFRVQVVNb"
+    const-string v0, "SELECT * FROM cloud_draft_folder WHERE userId = ? AND isDelete = 1"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x1
 
@@ -239,15 +236,12 @@
         }
     .end annotation
 
-    const-string v0, "OzYmNTE7QVpQLiElPVIMDR8FDCwOAhMJFS8WBx8OFQBPNjg1OjZKBQEKEzkUSE5KT1IuLzRQARdKTVJQQTE+LFMDAzYKDRUEDVNXUENPLTk9ISdKQQ=="
+    const-string v0, "SELECT * FROM cloud_draft_folder WHERE userId = ? AND id = ? AND isDelete = 1 LIMIT 1"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x2
 
@@ -307,15 +301,12 @@
         }
     .end annotation
 
-    const-string v0, "OzYmNTE7QVpQLiElPVIMDR8FDCwOAhMJFS8WBx8OFQBPNjg1OjZKBQEKEzkUSE5KT1IuLzRQAQAuFR4KFRVQVVNa"
+    const-string v0, "SELECT * FROM cloud_draft_folder WHERE userId = ? AND isDelete = 0"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x1
 
@@ -337,11 +328,9 @@
 
     new-array v1, v1, [Ljava/lang/String;
 
-    const-string v2, "Cx8FBRYwBQIRDgc1Fh0DBRUC"
+    const-string v2, "cloud_draft_folder"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -372,15 +361,12 @@
         }
     .end annotation
 
-    const-string v0, "OzYmNTE7QVpQLiElPVIMDR8FDCwOAhMJFS8WBx8OFQBPNjg1OjZKBQEKEzkUSE5KT1IuLzRQAQAuFR4KFRVQVVNa"
+    const-string v0, "SELECT * FROM cloud_draft_folder WHERE userId = ? AND isDelete = 0"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x1
 
@@ -428,15 +414,12 @@
         }
     .end annotation
 
-    const-string v0, "OzYmNTE7QVpQLiElPVIMDR8FDCwOAhMJFS8WBx8OFQBPNjg1OjZKBQEKEzkUSE5KT1IuLzRQARdKTVJQQTE+LFMDAzYKDRUEDVNXUEJPLTk9ISdKQQ=="
+    const-string v0, "SELECT * FROM cloud_draft_folder WHERE userId = ? AND id = ? AND isDelete = 0 LIMIT 1"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x2
 

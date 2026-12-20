@@ -71,11 +71,9 @@
 .method public static constructor <clinit>()V
     .locals 2
 
-    const-string v0, "EBoEXRAaAxIcDQ=="
+    const-string v0, "xin-bubble"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/views/bubbleview/OooO0OO;->OooOOO0:Ljava/lang/String;
 
@@ -191,11 +189,9 @@
     :cond_0
     new-instance p1, Ljava/lang/NullPointerException;
 
-    const-string p2, "KgYIEh4KQRMRBlMEHwZPAxVQBgYGHA=="
+    const-string p2, "Bubble can not be null"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-direct {p1, p2}, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
 
@@ -1750,11 +1746,9 @@
 
     move-result-object v2
 
-    const-string v3, "HxoEFB0Y"
+    const-string v3, "window"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 

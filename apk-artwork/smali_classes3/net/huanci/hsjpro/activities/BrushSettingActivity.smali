@@ -144,43 +144,35 @@
 
     invoke-direct {p1, p0, p2}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string p2, "GBIDHgY5CBUHPxoOBBo="
+    const-string p2, "paintViewWidth"
 
     .line 2
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     const/16 v0, 0xf0
 
     invoke-virtual {p1, p2, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string p2, "GBIDHgY5CBUHIBYDFxob"
+    const-string p2, "paintViewHeight"
 
     .line 3
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     const/16 v0, 0x41
 
     invoke-virtual {p1, p2, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string p2, "AQA6GQoKDTMRBgULAw=="
+    const-string p2, "isPixelCanvas"
 
     .line 4
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2, p3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
-    const-string p2, "CgEfAxo7GAAV"
+    const-string p2, "brushType"
 
     .line 5
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2, p4}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
@@ -280,12 +272,10 @@
 
     invoke-direct {v1}, Landroid/content/Intent;-><init>()V
 
-    const-string v2, "CgEfAxosCREeDxYO"
+    const-string v2, "brushChanged"
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
@@ -338,11 +328,9 @@
 
     invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    const-string v1, "RgMEFw=="
+    const-string v1, ".png"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -385,12 +373,10 @@
 
     move-result-object v0
 
-    const-string v1, "GBIDHgY5CBUHPxoOBBo="
+    const-string v1, "paintViewWidth"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0xf0
 
@@ -398,12 +384,10 @@
 
     move-result v5
 
-    const-string v1, "GBIDHgY5CBUHIBYDFxob"
+    const-string v1, "paintViewHeight"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0x41
 
@@ -411,12 +395,10 @@
 
     move-result v6
 
-    const-string v1, "AQA6GQoKDTMRBgULAw=="
+    const-string v1, "isPixelCanvas"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -424,12 +406,10 @@
 
     move-result v10
 
-    const-string v1, "CgEfAxo7GAAV"
+    const-string v1, "brushType"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 

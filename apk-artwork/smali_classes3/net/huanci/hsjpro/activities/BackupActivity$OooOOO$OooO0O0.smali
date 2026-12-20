@@ -45,12 +45,10 @@
     .line 1
     iget v0, p0, Lnet/huanci/hsjpro/activities/BackupActivity$OooOOO$OooO0O0;->OooO0o:F
 
-    const-string v1, "IzE="
+    const-string v1, "KB"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 3
     new-instance v2, Ljava/lang/StringBuilder;
@@ -80,19 +78,16 @@
 
     div-float/2addr v2, v3
 
-    const-string v0, "JTE="
+    const-string v0, "MB"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
-    const-string v0, "TV1YFg=="
+    const-string v0, "%.2f"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v3, 0x1
 
@@ -139,11 +134,9 @@
 
     invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "RyA="
+    const-string v0, "/S"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

@@ -148,11 +148,9 @@
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "jufcmOXghNTBgMfPn87u"
+    const-string v0, "收藏失败！"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -199,11 +197,9 @@
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "jfz8lsTnh+TGgOTlldbeicTVh8/r"
+    const-string v0, "取消收藏失败！"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -721,12 +717,10 @@
 
     if-ne v0, p2, :cond_0
 
-    const-string p1, "jufcmOXgh/jgjfn1n87u"
+    const-string p1, "收藏成功！"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -760,12 +754,10 @@
 
     if-ne p2, p1, :cond_1
 
-    const-string p1, "jfz8lsTnh+TGgOTllvr/hPrvh8/r"
+    const-string p1, "取消收藏成功！"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -960,11 +952,9 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "jMnQld/JhcnQ"
+    const-string v2, "人学习"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1230,11 +1220,9 @@
     .line 5
     iget-object p1, p0, Lnet/huanci/hsjpro/fragments/CourseIntroFragment;->OooOooo:Landroid/widget/Button;
 
-    const-string v0, "jcTYlffch8PY"
+    const-string v0, "已关注"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
@@ -1248,11 +1236,9 @@
     .line 6
     iget-object p1, p0, Lnet/huanci/hsjpro/fragments/CourseIntroFragment;->OooOooo:Landroid/widget/Button;
 
-    const-string v0, "jMn4l+nXhPXDjsDC"
+    const-string v0, "互相关注"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
@@ -1267,11 +1253,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "Q1M="
+    const-string v2, "+ "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1414,12 +1398,10 @@
 
     if-nez v1, :cond_1
 
-    const-string v0, "gNzUl9rkid/WjvDvlfjPic3NjdfbmMbKjszx"
+    const-string v0, "课程详情加载失败！"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -1455,12 +1437,10 @@
 
     if-eqz v4, :cond_2
 
-    const-string v3, "gM7Rlu/Rh/78jvzLl8n3huTLjvnqlcXIjszx"
+    const-string v3, "轻松掌握绘画技巧！"
 
     .line 9
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 10
     :cond_2
@@ -1491,12 +1471,10 @@
 
     move-result-object v5
 
-    const-string v6, "jdfnlfrZiOPOjv3P"
+    const-string v6, "复制链接"
 
     .line 12
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     .line 13
     new-instance v7, Lnet/huanci/hsjpro/fragments/CourseIntroFragment$OooO0OO;
@@ -1659,11 +1637,9 @@
 
     if-eqz v2, :cond_0
 
-    const-string v0, "jvz4l+bUhMj4"
+    const-string v0, "插画师"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     goto :goto_1
 

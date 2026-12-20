@@ -141,11 +141,9 @@
     .line 4
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/RegisterActivity;->OooO0oO:Lnet/huanci/hsjpro/views/TopBar;
 
-    const-string v0, "jsDClfTj"
+    const-string v0, "注册"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Lnet/huanci/hsjpro/views/TopBar;->setTitle(Ljava/lang/String;)V
 
@@ -200,11 +198,9 @@
     .line 9
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/RegisterActivity;->OooOO0o:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    const-string v0, "gM35lffKhsvhjd3wl+jrh/n7ju/Qlf3Y"
+    const-string v0, "输入绑定的手机号"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setHint(Ljava/lang/String;)V
 
@@ -263,12 +259,10 @@
 
     iput-object v0, p0, Lnet/huanci/hsjpro/activities/RegisterActivity;->OooOO0o:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    const-string v1, "jvrhlu7VhP/H"
+    const-string v1, "手机号"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setHint(Ljava/lang/String;)V
 
@@ -361,11 +355,9 @@
     .line 18
     iget-object v1, p0, Lnet/huanci/hsjpro/activities/RegisterActivity;->OooOO0O:Landroid/widget/TextView;
 
-    const-string v2, "Rw=="
+    const-string v2, "/"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Lo00Oo00/o00O0OO0;->OooO0o(Ljava/lang/String;)Landroid/text/SpannableStringBuilder;
 
@@ -468,14 +460,13 @@
 
     if-ne p2, v0, :cond_1
 
-    const-string p2, "KzslPyEqPiI1OyYmJA=="
+    const-string p2, "CHOOSE_RESULT"
 
     if-nez p1, :cond_0
 
     .line 2
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, p2
 
     invoke-virtual {p3, p1}, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;
 
@@ -499,9 +490,7 @@
     invoke-direct {p1}, Landroid/content/Intent;-><init>()V
 
     .line 5
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     iget-object p3, p0, Lnet/huanci/hsjpro/activities/RegisterActivity;->OooO:Lnet/huanci/hsjpro/views/ZoneView;
 
@@ -565,11 +554,9 @@
 
     move-result-object v0
 
-    const-string v1, "EhwEFTQdABcdDR0e"
+    const-string v1, "zoneFragment"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v0, v1}, Lnet/huanci/hsjpro/fragments/BaseDialogFragment;->show(Landroidx/fragment/app/FragmentManager;Ljava/lang/String;)V
 
@@ -649,11 +636,9 @@
     :cond_3
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/RegisterActivity;->OooOOO0:Landroid/app/ProgressDialog;
 
-    const-string v0, "jt7Jle7HiNr8gNzrlM3Oh/Hf"
+    const-string v0, "正在验证信息"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/app/ProgressDialog;->setMessage(Ljava/lang/CharSequence;)V
 
@@ -683,20 +668,17 @@
 
     const/4 v1, 0x1
 
-    const-string v2, "Gx4ZLxEABRUvCx8DExk="
+    const-string v2, "sms_code_click"
 
     if-ne v0, v1, :cond_4
 
     .line 17
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
-    const-string v1, "jsDClfTjicTWjfzd"
+    const-string v1, "注册账号"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -708,15 +690,12 @@
     if-ne v0, v1, :cond_5
 
     .line 18
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
-    const-string v1, "jczymNzfhN/2j9Pr"
+    const-string v1, "忘记密码"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -728,24 +707,20 @@
     if-ne v0, v1, :cond_6
 
     .line 19
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
-    const-string v1, "gN3Ul8/Bh+TfjMjyld3phtDx"
+    const-string v1, "设置支付密码"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 20
     :cond_6
     :goto_0
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
     const-wide/16 v1, 0x0
 
@@ -757,11 +732,9 @@
     :cond_7
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/RegisterActivity;->OooOO0o:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    const-string v0, "gNzdmMz8hPXVjt7Jl9PBhur0jvrhlu7VhP/Hj9Pr"
+    const-string v0, "请输入正确的手机号码"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setError(Ljava/lang/String;)V
 

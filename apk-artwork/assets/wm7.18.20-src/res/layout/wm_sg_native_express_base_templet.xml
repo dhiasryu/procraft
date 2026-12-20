@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/sg_rl_media" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/sg_layout_pic" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerInParent="true">
+        <ImageView android:id="@id/sg_iv_pic_one" android:layout_width="0.0dp" android:layout_height="match_parent" android:scaleType="fitXY" android:layout_weight="1.0" />
+        <ImageView android:id="@id/sg_iv_pic_two" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_marginLeft="2.0dp" android:layout_marginRight="2.0dp" android:scaleType="fitXY" android:layout_weight="1.0" />
+        <ImageView android:id="@id/sg_iv_pic_three" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="match_parent" android:scaleType="fitXY" android:layout_weight="1.0" />
+    </LinearLayout>
+</RelativeLayout>

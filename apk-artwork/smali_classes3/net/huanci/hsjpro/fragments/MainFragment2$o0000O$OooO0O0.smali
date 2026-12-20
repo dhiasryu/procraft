@@ -54,12 +54,11 @@
 .method public onClick(Landroid/view/View;)V
     .locals 4
 
-    const-string v0, "DAELFgYwEh8CHCweCQIK"
+    const-string v0, "draft_sort_type"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     sget-object v2, Lnet/huanci/hsjpro/fragments/MainFragment2$DRAFT_SORT_TYPE;->BY_TIME:Lnet/huanci/hsjpro/fragments/MainFragment2$DRAFT_SORT_TYPE;
 
@@ -107,9 +106,7 @@
     if-eq v3, v1, :cond_4
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1}, Ljava/lang/Enum;->ordinal()I
 

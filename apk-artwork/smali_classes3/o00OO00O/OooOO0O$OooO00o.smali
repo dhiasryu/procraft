@@ -62,12 +62,10 @@
 
     if-eqz p1, :cond_0
 
-    const-string p2, "j/HTmMfxhNTBgMfPn87jid/HjtDqlu3Khs3hj8j2mM3xh/7Vh8/r"
+    const-string p2, "点赞失败，请检查网络连接！"
 
     .line 2
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-interface {p1, p2}, Lo00OO00O/OooOO0O$OooO0OO;->onFailed(Ljava/lang/String;)V
 
@@ -141,11 +139,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "j/HTmMfxhNTBgMfPn87j"
+    const-string v1, "点赞失败，"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

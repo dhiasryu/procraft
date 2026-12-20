@@ -100,27 +100,21 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "GxsFByYWERU="
+    const-string v0, "showType"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/TopicListNewActivity;->OooOo0o:Ljava/lang/String;
 
-    const-string v0, "GxYGFREbIxURBj8DAwY="
+    const-string v0, "selectBeanList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/TopicListNewActivity;->OooOo:Ljava/lang/String;
 
-    const-string v0, "IzYzLyEqLTUzPCw6PyEmNTk/Jg=="
+    const-string v0, "KEY_SELECT_POSITION"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/TopicListNewActivity;->OooOoO0:Ljava/lang/String;
 
@@ -969,12 +963,10 @@
 
     if-nez v0, :cond_0
 
-    const-string v0, "ju/AmfLmhcjdjMjRlM/6iPD5gdLT"
+    const-string v0, "未选中任何选项"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_WARNING:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -1090,12 +1082,10 @@
 
     if-le v0, v1, :cond_6
 
-    const-string v0, "ju/qldb1hOD8juTcmfLmh/vZWUOOyNiI9cuZyus="
+    const-string v0, "最多同时选择10个画题"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_WARNING:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -1115,12 +1105,10 @@
 
     if-le v0, v1, :cond_6
 
-    const-string v0, "ju/qldb1hOD8juTcmfLmh/vZUZfS2pvy/5Xe8JX8yZX72pnS8A=="
+    const-string v0, "最多同时选择9个非官方画题"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_WARNING:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -1134,12 +1122,10 @@
 
     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
 
-    const-string v1, "DBIeETAKAB48AQAe"
+    const-string v1, "dataBeanList"
 
     .line 14
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget-object v2, p0, Lnet/huanci/hsjpro/activities/TopicListNewActivity;->OooOOo0:Ljava/util/ArrayList;
 
@@ -1194,12 +1180,10 @@
 
     if-ne p1, p2, :cond_1
 
-    const-string p1, "HBwaGRE="
+    const-string p1, "topic"
 
     .line 5
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p3, p1}, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;
 
@@ -1414,12 +1398,10 @@
 
     invoke-direct {p1}, Landroid/content/Intent;-><init>()V
 
-    const-string v0, "DBIeETAKAB48AQAe"
+    const-string v0, "dataBeanList"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lnet/huanci/hsjpro/activities/TopicListNewActivity;->OooOOo0:Ljava/util/ArrayList;
 

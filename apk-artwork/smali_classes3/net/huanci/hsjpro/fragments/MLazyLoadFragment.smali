@@ -28,12 +28,10 @@
     .line 3
     iput-boolean v0, p0, Lnet/huanci/hsjpro/fragments/MLazyLoadFragment;->OooOOo0:Z
 
-    const-string v0, "JBIQCT4AABQ2GhINHRcBFQ=="
+    const-string v0, "LazyLoadFragment"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/hsjpro/fragments/MLazyLoadFragment;->OooOOo:Ljava/lang/String;
 

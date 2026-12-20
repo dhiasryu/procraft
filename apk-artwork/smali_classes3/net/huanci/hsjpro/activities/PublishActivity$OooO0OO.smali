@@ -209,11 +209,9 @@
 
     move-result-object p1
 
-    const-string v0, "j+fRmdD3h/rlj9vVn87nhM/1gfPjn87m"
+    const-string v0, "画题投稿（必选）"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 

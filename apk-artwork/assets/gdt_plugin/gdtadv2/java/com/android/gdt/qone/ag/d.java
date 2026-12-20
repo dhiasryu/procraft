@@ -1,0 +1,14 @@
+package com.android.gdt.qone.ag;
+
+
+
+public final class d implements r {
+    @Override // com.android.gdt.qone.ag.r
+    public final String a() {
+        com.android.gdt.qone.w.c cVar;
+        synchronized (com.android.gdt.qone.w.c.class) {
+            cVar = com.android.gdt.qone.w.c.p;
+        }
+        return cVar.p();
+    }
+}

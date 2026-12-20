@@ -82,19 +82,15 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "GxsFByYWERU="
+    const-string v0, "showType"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/TopicListActivity;->OooOOo0:Ljava/lang/String;
 
-    const-string v0, "BhYPFD4AABQ2CRAPJhcdCBYJ"
+    const-string v0, "needLoadFaceVerify"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/TopicListActivity;->OooOOo:Ljava/lang/String;
 
@@ -122,12 +118,10 @@
     .line 2
     iput v0, p0, Lnet/huanci/hsjpro/activities/TopicListActivity;->OooOO0:I
 
-    const-string v0, "RUI="
+    const-string v0, "-1"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/hsjpro/activities/TopicListActivity;->OooOO0O:Ljava/lang/String;
 
@@ -186,12 +180,10 @@
     .line 2
     iput p1, p0, Lnet/huanci/hsjpro/activities/TopicListActivity;->OooOO0:I
 
-    const-string v0, "RUI="
+    const-string v0, "-1"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/hsjpro/activities/TopicListActivity;->OooOO0O:Ljava/lang/String;
 
@@ -739,12 +731,10 @@
 
     if-ne p1, p2, :cond_1
 
-    const-string p1, "HBwaGRE="
+    const-string p1, "topic"
 
     .line 5
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p3, p1}, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;
 
@@ -795,12 +785,10 @@
     .line 1
     iput p2, p0, Lnet/huanci/hsjpro/activities/TopicListActivity;->OooOO0:I
 
-    const-string p2, "RUI="
+    const-string p2, "-1"
 
     .line 2
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     iput-object p2, p0, Lnet/huanci/hsjpro/activities/TopicListActivity;->OooOO0O:Ljava/lang/String;
 

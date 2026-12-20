@@ -41,11 +41,9 @@
     .line 1
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/MyCloudDeskActivity$OooOo00;->OooO0o:Lnet/huanci/hsjpro/activities/MyCloudDeskActivity;
 
-    const-string v1, "jt7Jle7Hhc/ejufTXlxB"
+    const-string v1, "正在修改..."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 

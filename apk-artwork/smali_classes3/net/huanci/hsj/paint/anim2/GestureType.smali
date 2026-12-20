@@ -82,11 +82,9 @@
     .line 1
     new-instance v0, Lnet/huanci/hsj/paint/anim2/GestureType;
 
-    const-string v1, "JjwkNQ=="
+    const-string v1, "NONE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -97,11 +95,9 @@
     .line 2
     new-instance v0, Lnet/huanci/hsj/paint/anim2/GestureType;
 
-    const-string v1, "Kz8jMzk="
+    const-string v1, "CLICK"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
@@ -112,11 +108,9 @@
     .line 3
     new-instance v0, Lnet/huanci/hsj/paint/anim2/GestureType;
 
-    const-string v1, "JDwkNy0/MzUjOw=="
+    const-string v1, "LONG_PRESS"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x2
 
@@ -127,11 +121,9 @@
     .line 4
     new-instance v0, Lnet/huanci/hsj/paint/anim2/GestureType;
 
-    const-string v1, "OzA4Pz4j"
+    const-string v1, "SCROLL"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x3
 
@@ -142,11 +134,9 @@
     .line 5
     new-instance v0, Lnet/huanci/hsj/paint/anim2/GestureType;
 
-    const-string v1, "LDw/Mj4qPiQxOA=="
+    const-string v1, "DOUBLE_TAP"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x4
 
@@ -157,11 +147,9 @@
     .line 6
     new-instance v0, Lnet/huanci/hsj/paint/anim2/GestureType;
 
-    const-string v1, "JSYmJDswNT8lKzs="
+    const-string v1, "MULTI_TOUCH"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x5
 

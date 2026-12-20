@@ -85,147 +85,111 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "BQUaPRMbExkI"
+    const-string v0, "mvpMatrix"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0OO/o0O0O00;->OooOoOO:Ljava/lang/String;
 
-    const-string v0, "AR06HwEGFRkfBg=="
+    const-string v0, "inPosition"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0OO/o0O0O00;->OooOoo0:Ljava/lang/String;
 
-    const-string v0, "AR0+FQoMDh8CDA=="
+    const-string v0, "inTexcoord"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0OO/o0O0O00;->OooOoo:Ljava/lang/String;
 
-    const-string v0, "GwEJJBcX"
+    const-string v0, "srcTex"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0OO/o0O0O00;->OooOooO:Ljava/lang/String;
 
-    const-string v0, "CgEDFxobDxUDGw=="
+    const-string v0, "brightness"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0OO/o0O0O00;->OooOooo:Ljava/lang/String;
 
-    const-string v0, "CxwEBAAOEgQ="
+    const-string v0, "contrast"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0OO/o0O0O00;->Oooo000:Ljava/lang/String;
 
-    const-string v0, "GxIeBQAOFRkfBg=="
+    const-string v0, "saturation"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0OO/o0O0O00;->Oooo00O:Ljava/lang/String;
 
-    const-string v0, "AAYP"
+    const-string v0, "hue"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0OO/o0O0O00;->Oooo00o:Ljava/lang/String;
 
-    const-string v0, "GxYGPRMcCg=="
+    const-string v0, "selMask"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0OO/o0O0O00;->Oooo0:Ljava/lang/String;
 
-    const-string v0, "HQAPIxcDLBEDAw=="
+    const-string v0, "useSelMask"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0OO/o0O0O00;->Oooo0O0:Ljava/lang/String;
 
-    const-string v0, "HQAPPRMcCjE="
+    const-string v0, "useMaskA"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0OO/o0O0O00;->Oooo0OO:Ljava/lang/String;
 
-    const-string v0, "GBYEPR0LBD0RGxgr"
+    const-string v0, "penModeMaskA"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0OO/o0O0O00;->Oooo0o0:Ljava/lang/String;
 
-    const-string v0, "GBYEPR0LBD0RGxha"
+    const-string v0, "penModeMask0"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0OO/o0O0O00;->Oooo0o:Ljava/lang/String;
 
-    const-string v0, "GBYEPR0LBD0RGxhb"
+    const-string v0, "penModeMask1"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0OO/o0O0O00;->Oooo0oO:Ljava/lang/String;
 
-    const-string v0, "GBYEPR0LBA=="
+    const-string v0, "penMode"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0OO/o0O0O00;->Oooo0oo:Ljava/lang/String;
 
-    const-string v0, "CgEfPwIO"
+    const-string v0, "bruOpa"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0OO/o0O0O00;->Oooo:Ljava/lang/String;
 
-    const-string v0, "HQAPMgAaLgAR"
+    const-string v0, "useBruOpa"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0OO/o0O0O00;->OoooO00:Ljava/lang/String;
 
-    const-string v0, "HQAPIxoOERUzBx8FAg=="
+    const-string v0, "useShapeColor"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0OO/o0O0O00;->OoooO0:Ljava/lang/String;
 
@@ -447,11 +411,9 @@
     .line 19
     iget v0, p0, Lo00o0O0O/o000O;->OooO00o:I
 
-    const-string v1, "HhYY"
+    const-string v1, "ver"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
 
@@ -541,21 +503,17 @@
 .method public OooOOo0()V
     .locals 1
 
-    const-string v0, "GxsLFBcdEl8SBBoeXgQcCQ=="
+    const-string v0, "shaders/blit.vsh"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0O0O/o000O;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "GxsLFBcdEl8WAR8eFQAcThMfBBwYFR4KDBUeHABEFgEH"
+    const-string v0, "shaders/filters/colorelements.fsh"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0O0O/o000O;->OooO0OO:Ljava/lang/String;
 

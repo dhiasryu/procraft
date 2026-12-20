@@ -45,11 +45,9 @@
         }
     .end annotation
 
-    const-string v0, "DhoGFSIOFRg="
+    const-string v0, "filePath"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -85,11 +83,9 @@
     .line 5
     sget-object v0, Lnet/huanci/paintlib/anim/model/AnimController;->OoooO0:Lnet/huanci/paintlib/anim/model/AnimController$OooO0OO;
 
-    const-string v2, "CR0DHTYOFRE="
+    const-string v2, "animData"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {p1, v2}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -200,19 +196,15 @@
 .method public final OooO0O0(Ljava/lang/String;Lnet/huanci/paintlib/views/PaintView;)Lnet/huanci/paintlib/anim/model/AnimController;
     .locals 4
 
-    const-string v0, "DhoGFSIOFRg="
+    const-string v0, "filePath"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "GBIDHgY5CBUH"
+    const-string v0, "paintView"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -248,11 +240,9 @@
     .line 5
     sget-object v2, Lnet/huanci/paintlib/anim/model/AnimController;->OoooO0:Lnet/huanci/paintlib/anim/model/AnimController$OooO0OO;
 
-    const-string v3, "CR0DHTYOFRE="
+    const-string v3, "animData"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v0, v3}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -354,19 +344,15 @@
 .method public final OooO0OO(Ljava/lang/String;Lnet/huanci/paintlib/views/PaintView;)Lnet/huanci/paintlib/anim/model/AnimController;
     .locals 4
 
-    const-string v0, "DhoGFSIOFRg="
+    const-string v0, "filePath"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "GBIDHgY5CBUH"
+    const-string v0, "paintView"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -402,11 +388,9 @@
     .line 5
     sget-object v2, Lnet/huanci/paintlib/anim/model/AnimController;->OoooO0:Lnet/huanci/paintlib/anim/model/AnimController$OooO0OO;
 
-    const-string v3, "CR0DHTYOFRE="
+    const-string v3, "animData"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v0, v3}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -508,19 +492,15 @@
 .method public final OooO0Oo(Landroid/content/Context;Lnet/huanci/paintlib/anim/model/AnimController;Ljava/lang/String;)Z
     .locals 1
 
-    const-string v0, "CxwEBBcXFQ=="
+    const-string v0, "context"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "DhoGFSIOFRg="
+    const-string v0, "filePath"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p3, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 

@@ -45,12 +45,10 @@
 
     invoke-virtual {p1, p2}, Lo00OO0o0/o00Ooo;->o00OO0(Z)V
 
-    const-string p1, "jcTYlfroh/3Sh8/mmfLvhPfKKSM6mfXiic/rjePkl+bwh+X4"
+    const-string p1, "已切换，退出APP重进后生效"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

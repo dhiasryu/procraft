@@ -48,12 +48,10 @@
     return-void
 
     :cond_0
-    const-string v0, "BhYeBx0dCi8DHBIeFQ=="
+    const-string v0, "network_state"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 

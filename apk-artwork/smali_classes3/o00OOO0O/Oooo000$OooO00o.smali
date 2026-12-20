@@ -52,18 +52,15 @@
 
     if-ne p1, v0, :cond_2
 
-    const-string p1, "EBoE"
+    const-string p1, "xin"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, p1
 
-    const-string v0, "DQUPHgYsDhQVSE5XUCIjICk1OiwvJjchNS8/Jiw6Ijc/ICI1LFM="
+    const-string v0, "eventCode == PLAYER_EVENT_ON_PREPARED "
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -77,19 +74,15 @@
     if-lez p2, :cond_1
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     new-instance p2, Ljava/lang/StringBuilder;
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "GxYPGwYAQU1Q"
+    const-string v0, "seekto = "
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -168,11 +161,9 @@
     .line 10
     iget-object p1, p0, Lo00OOO0O/Oooo000$OooO00o;->OooO00o:Lo00OOO0O/Oooo000;
 
-    const-string v0, "AR0eLxMdBkE="
+    const-string v0, "int_arg1"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p2, v0}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
 
@@ -183,11 +174,9 @@
     .line 11
     iget-object p1, p0, Lo00OOO0O/Oooo000$OooO00o;->OooO00o:Lo00OOO0O/Oooo000;
 
-    const-string v0, "AR0eLxMdBkI="
+    const-string v0, "int_arg2"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p2, v0}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
 

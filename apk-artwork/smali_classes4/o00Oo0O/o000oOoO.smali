@@ -25,19 +25,15 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "JhYeBx0dCiIVGQYPAwYuEgkeCycLAxk="
+    const-string v0, "NetworkRequestAsyncTask"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo0O/o000oOoO;->OooO00o:Ljava/lang/String;
 
-    const-string v0, "LzY+"
+    const-string v0, "GET"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo0O/o000oOoO;->OooO0O0:Ljava/lang/String;
 
@@ -82,11 +78,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "jc/qldXkid/HjsLolcj7huTYjMzLlvPAWw=="
+    const-string v3, "开始请求应用信息:"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -182,11 +176,9 @@
     .line 19
     sget-object v0, Lo00Oo0O/o000oOoO;->OooO00o:Ljava/lang/String;
 
-    const-string v2, "gNzdlsPthMrkj+fClM3Oh/HfgefzmN3A"
+    const-string v2, "请求应用信息错误"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v0, v2, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 

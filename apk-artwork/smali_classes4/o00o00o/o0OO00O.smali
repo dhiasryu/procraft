@@ -18,19 +18,15 @@
 .method public OooO0O0(Lnet/huanci/paintlib/views/PaintView;Lcom/google/protobuf/Any;IZZLnet/huanci/paintlib/model/ActionFragment;)Lo00o00o/o0000O0O;
     .locals 0
 
-    const-string p3, "GBIDHgYsDh4EDQse"
+    const-string p3, "paintContext"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-static {p1, p3}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string p3, "CRAeGR0B"
+    const-string p3, "action"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-static {p2, p3}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -56,11 +52,9 @@
 
     move-result-object p2
 
-    const-string p3, "CRAeGR0BTwUeGBIJG04rBBwVHBY+AhMMg/DWARwESkgMDREDG10AEQQOa1BQSFNKUFJPSA=="
+    const-string p3, "action.unpack<DeleteTrac…ion::class.java\n        )"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-static {p2, p3}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -97,19 +91,15 @@
 .method public OooO0OO(Lnet/huanci/paintlib/views/PaintView;Lcom/google/protobuf/Any;IZZLnet/huanci/paintlib/model/ActionFragment;)Lo00o00o/o0000O0O;
     .locals 0
 
-    const-string p3, "GBIDHgYsDh4EDQse"
+    const-string p3, "paintContext"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-static {p1, p3}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string p3, "CRAeGR0B"
+    const-string p3, "action"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-static {p2, p3}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -135,11 +125,9 @@
 
     move-result-object p2
 
-    const-string p3, "CRAeGR0BTwUeGBIJG04rBBwVHBY+AhMMg/DWARwESkgMDREDG10AEQQOa1BQSFNKUFJPSA=="
+    const-string p3, "action.unpack<DeleteTrac…ion::class.java\n        )"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-static {p2, p3}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 

@@ -28,12 +28,10 @@
 
     new-array v1, v0, [Ljava/lang/String;
 
-    const-string v2, "YmIrBRYGDjETHBoFHlwfEx8EB2lzFx0ABhwVRwMYHwYAAwUWRxIECVwfEx8EB1FeengtAAMVKRAeGR0Bc2J6YhIJBBsADyQJGBZyclJuSXVienlgEREbCB8eIgAFHmpuQXFYYTFAemsBBAReAAYLHhEGTwARAR0eHBsNTx0fDBYGMnkuFBQZBzIJBBsADzhxCnUaAh0bDkM="
+    const-string v2, "\n\u0011AudioAction.proto\u001a\u0019google/protobuf/any.proto\"4\n\nBaseAction\u0012\u0012\n\nactionType\u0018\u0002 \u0001(\u0005\u0012\u0012\n\nactionJson\u0018\u0001 \u0001(\tB*\n\u0019net.huanci.paintlib.modelB\u000bAudioActionH\u0001b\u0006proto3"
 
     .line 1
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -79,19 +77,15 @@
 
     new-array v4, v4, [Ljava/lang/String;
 
-    const-string v5, "KRAeGR0BNQkADQ=="
+    const-string v5, "ActionType"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     aput-object v5, v4, v3
 
-    const-string v3, "KRAeGR0BKwMfBg=="
+    const-string v3, "ActionJson"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     aput-object v3, v4, v0
 

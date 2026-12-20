@@ -28,11 +28,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/enums/RenderTarget;
 
-    const-string v1, "KhweBB0CIhEeHhIZ"
+    const-string v1, "BottomCanvas"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -43,11 +41,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/enums/RenderTarget;
 
-    const-string v3, "KQAZGQEbIhEeHhIZ"
+    const-string v3, "AssistCanvas"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 

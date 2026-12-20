@@ -43,11 +43,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/module/PerspectiveModule$WorkState;
 
-    const-string v1, "Kx8FAxcL"
+    const-string v1, "Closed"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -58,11 +56,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/module/PerspectiveModule$WorkState;
 
-    const-string v3, "LRcDBA=="
+    const-string v3, "Edit"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -73,11 +69,9 @@
     .line 3
     new-instance v3, Lnet/huanci/paintlib/module/PerspectiveModule$WorkState;
 
-    const-string v5, "LBYMHwAC"
+    const-string v5, "Deform"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -88,11 +82,9 @@
     .line 4
     new-instance v5, Lnet/huanci/paintlib/module/PerspectiveModule$WorkState;
 
-    const-string v7, "Ohwe"
+    const-string v7, "Rot"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -103,11 +95,9 @@
     .line 5
     new-instance v7, Lnet/huanci/paintlib/module/PerspectiveModule$WorkState;
 
-    const-string v9, "LBoZAB4OGA=="
+    const-string v9, "Display"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 

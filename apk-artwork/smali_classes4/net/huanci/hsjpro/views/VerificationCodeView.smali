@@ -60,43 +60,33 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "BgYHEhcd"
+    const-string v0, "number"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/views/VerificationCodeView;->TYPE_NUMBER:Ljava/lang/String;
 
-    const-string v0, "HBYSBA=="
+    const-string v0, "text"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/views/VerificationCodeView;->TYPE_TEXT:Ljava/lang/String;
 
-    const-string v0, "GBIZAwUAExQ="
+    const-string v0, "password"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/views/VerificationCodeView;->TYPE_PASSWORD:Ljava/lang/String;
 
-    const-string v0, "GBsFHhc="
+    const-string v0, "phone"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/views/VerificationCodeView;->TYPE_PHONE:Ljava/lang/String;
 
-    const-string v0, "PhYYGRQGAhEEARwEMx0LBDkeGAYe"
+    const-string v0, "VerificationCodeInput"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/views/VerificationCodeView;->TAG:Ljava/lang/String;
 
@@ -138,12 +128,10 @@
     .line 6
     iput v1, p0, Lnet/huanci/hsjpro/views/VerificationCodeView;->childVPadding:I
 
-    const-string v1, "GBIZAwUAExQ="
+    const-string v1, "password"
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iput-object v1, p0, Lnet/huanci/hsjpro/views/VerificationCodeView;->inputType:Ljava/lang/String;
 
@@ -771,11 +759,9 @@
 
     move-result-object v0
 
-    const-string v2, "AR0aBQYwDBUEABwO"
+    const-string v2, "input_method"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -1268,11 +1254,9 @@
 
     move-result-object v1
 
-    const-string v2, "AR0aBQYwDBUEABwO"
+    const-string v2, "input_method"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 

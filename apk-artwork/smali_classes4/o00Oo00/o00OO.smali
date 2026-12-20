@@ -35,12 +35,10 @@
 
     if-eqz v1, :cond_0
 
-    const-string v2, "PDc1MzouLz41JCwjNA=="
+    const-string v2, "TD_CHANNEL_ID"
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
 
@@ -63,20 +61,16 @@
     .line 6
     invoke-static {v1}, Lcom/tendcloud/tenddata/TalkingDataSDK;->setConfigurationDisable(I)V
 
-    const-string v1, "WTdZSEVWIkI2KkBTREpeWTJDWUVeQzQpJUQzUUdZMUs="
+    const-string v1, "1D3879C2FB394818B31643FFD4C943A9"
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     if-nez v0, :cond_1
 
-    const-string v0, "ChYeEQ=="
+    const-string v0, "beta"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     :cond_1
     const-string v2, ""

@@ -95,12 +95,10 @@
     .line 2
     iput p1, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->mNotSupportCount:I
 
-    const-string p1, "BhYPFCAKDB8GDQ=="
+    const-string p1, "needRemove"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->needRemove:Ljava/lang/String;
 
@@ -118,12 +116,10 @@
     .line 5
     iput p1, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->mNotSupportCount:I
 
-    const-string p1, "BhYPFCAKDB8GDQ=="
+    const-string p1, "needRemove"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->needRemove:Ljava/lang/String;
 
@@ -141,12 +137,10 @@
     .line 8
     iput p1, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->mNotSupportCount:I
 
-    const-string p1, "BhYPFCAKDB8GDQ=="
+    const-string p1, "needRemove"
 
     .line 9
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->needRemove:Ljava/lang/String;
 
@@ -538,19 +532,19 @@
 
     const-string v1, ""
 
-    const-string v2, "juvUl9bViNLsgPrYme/Nh+3P"
+    const-string v2, "显示颜色面板"
 
-    const-string v3, "jc75lfvihMfVjfbdlMrhh9nRj+nElfroh/3S"
+    const-string v3, "当前工具与橡皮切换"
 
-    const-string v4, "j8zRmM/DhuTLjcvp"
+    const-string v4, "翻转画布"
 
-    const-string v5, "jejUlcPtiO3Sju7V"
+    const-string v5, "图层面板"
 
-    const-string v6, "jePSl9zOhMfVjfbd"
+    const-string v6, "吸管工具"
 
-    const-string v7, "jc75lfvihMfVjfbdlMrhhcj6jt/LlM/QhuTYjcTPlffYhPj3jv7I"
+    const-string v7, "当前工具与上次使用工具切换"
 
-    const-string v8, "jfbZmeXC"
+    const-string v8, "关闭"
 
     if-eqz v0, :cond_2
 
@@ -574,9 +568,8 @@
 
     if-eqz v10, :cond_0
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v8
 
     :cond_0
     invoke-virtual {v9, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -601,9 +594,8 @@
 
     if-eqz v10, :cond_1
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v8
 
     :cond_1
     invoke-virtual {v9, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -631,9 +623,8 @@
     :pswitch_0
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v2
 
     invoke-virtual {v0, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -643,9 +634,8 @@
     :pswitch_1
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v3
 
     invoke-virtual {v0, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -655,9 +645,8 @@
     :pswitch_2
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v4
 
     invoke-virtual {v0, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -667,9 +656,8 @@
     :pswitch_3
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v5
 
     invoke-virtual {v0, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -679,9 +667,8 @@
     :pswitch_4
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v6
 
     invoke-virtual {v0, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -691,9 +678,8 @@
     :pswitch_5
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v7
 
     invoke-virtual {v0, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -703,9 +689,8 @@
     :pswitch_6
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v8
 
     invoke-virtual {v0, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -730,9 +715,8 @@
     :pswitch_7
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->long_click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v2
 
     invoke-virtual {v0, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -742,9 +726,8 @@
     :pswitch_8
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->long_click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v3
 
     invoke-virtual {v0, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -754,9 +737,8 @@
     :pswitch_9
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->long_click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v4
 
     invoke-virtual {v0, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -766,9 +748,8 @@
     :pswitch_a
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->long_click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v5
 
     invoke-virtual {v0, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -778,9 +759,8 @@
     :pswitch_b
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->long_click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v6
 
     invoke-virtual {v0, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -790,9 +770,8 @@
     :pswitch_c
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->long_click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v7
 
     invoke-virtual {v0, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -802,9 +781,8 @@
     :pswitch_d
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->long_click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v8
 
     invoke-virtual {v0, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -829,9 +807,8 @@
     :pswitch_e
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->db_click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v2
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -841,9 +818,8 @@
     :pswitch_f
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->db_click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v3
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -853,9 +829,8 @@
     :pswitch_10
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->db_click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v4
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -865,9 +840,8 @@
     :pswitch_11
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->db_click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v5
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -877,9 +851,8 @@
     :pswitch_12
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->db_click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v6
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -889,9 +862,8 @@
     :pswitch_13
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->db_click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v7
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -901,9 +873,8 @@
     :pswitch_14
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->db_click_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v8
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -915,13 +886,13 @@
 
     move-result v0
 
-    const-string v1, "j8jyl+bUhOL8jvHGl9vVh+jOj9fQ"
+    const-string v1, "绘画和悬空显示"
 
-    const-string v2, "jvHGl9vVh+jOj9fQ"
+    const-string v2, "悬空显示"
 
-    const-string v3, "j8jyl+bUh+jOj9fQ"
+    const-string v3, "绘画显示"
 
-    const-string v4, "jMvnlurRhtTK"
+    const-string v4, "不显示"
 
     const/4 v5, 0x2
 
@@ -936,9 +907,8 @@
     .line 37
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->pen_cursor_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v1
 
     invoke-virtual {v0, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -948,9 +918,8 @@
     :cond_3
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->pen_cursor_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v2
 
     invoke-virtual {v0, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -960,9 +929,8 @@
     :cond_4
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->pen_cursor_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v3
 
     invoke-virtual {v0, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -972,9 +940,8 @@
     :cond_5
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->pen_cursor_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v4
 
     invoke-virtual {v0, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -995,9 +962,7 @@
     .line 42
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->eraser_cursor_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -1007,9 +972,8 @@
     :cond_6
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->eraser_cursor_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v2
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -1019,9 +983,8 @@
     :cond_7
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->eraser_cursor_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v3
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -1031,9 +994,8 @@
     :cond_8
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->eraser_cursor_sel_type_name_tv:Landroid/widget/TextView;
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v4
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -1054,11 +1016,9 @@
     .line 47
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->cursor_style_sel_type_name_tv:Landroid/widget/TextView;
 
-    const-string v1, "j+fRl977iffajd3wlMvm"
+    const-string v1, "画笔自定义"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -1068,11 +1028,9 @@
     :cond_9
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->cursor_style_sel_type_name_tv:Landroid/widget/TextView;
 
-    const-string v1, "jc7Il/jZiNLsgPrY"
+    const-string v1, "形状颜色"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -1082,11 +1040,9 @@
     :cond_a
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->cursor_style_sel_type_name_tv:Landroid/widget/TextView;
 
-    const-string v1, "gM7Elcn8"
+    const-string v1, "轮廓"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -1096,11 +1052,9 @@
     :cond_b
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/UiBrushSettingView;->cursor_style_sel_type_name_tv:Landroid/widget/TextView;
 
-    const-string v1, "je/slc/N"
+    const-string v1, "圆形"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -1844,23 +1798,19 @@
 
     move-result-object v4
 
-    const-string v6, "AAYLBxcGPhIENwMPHhEGDS8UBwYIHBcwAhwZCxg1AwYOFRU="
+    const-string v6, "huawei_bt_pencil_double_click_state"
 
     .line 67
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-static {v4, v6, v2}, Landroid/provider/Settings$Global;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v6
 
-    const-string v8, "AQMPLwIKDxMZBCwOHwcNDRUvCx8DExk="
+    const-string v8, "ipe_pencil_double_click"
 
     .line 68
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     const/4 v9, -0x1
 
@@ -1868,12 +1818,10 @@
 
     move-result v4
 
-    const-string v8, "BBYEHwQA"
+    const-string v8, "lenovo"
 
     .line 69
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-static {v8}, Lo00Oo00/o00OOOOo;->OooOOo0(Ljava/lang/String;)Z
 
@@ -2892,12 +2840,10 @@
 
     invoke-virtual {p1, p2}, Lo00OO0o0/o00Ooo;->o00O00(Z)V
 
-    const-string p1, "GwQDBBEHPh8eBAo1ABcBAhkcNwcDAA=="
+    const-string p1, "switch_only_pencil_tip"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     const/4 v0, 0x1
 

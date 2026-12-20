@@ -79,12 +79,10 @@
 
     invoke-direct {v3, v2}, Ljava/lang/String;-><init>([B)V
 
-    const-string v4, "UDEjPQ=="
+    const-string v4, "8BIM"
 
     .line 3
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v4, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -92,11 +90,9 @@
 
     if-nez v4, :cond_0
 
-    const-string v4, "UDFcRA=="
+    const-string v4, "8B64"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v4, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -131,12 +127,10 @@
     return v3
 
     :cond_1
-    const-string v2, "PAseQg=="
+    const-string v2, "Txt2"
 
     .line 7
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v4, p0, Lo00o0O00/OooOo00;->OooO00o:Ljava/lang/String;
 
@@ -146,11 +140,9 @@
 
     if-nez v2, :cond_4
 
-    const-string v2, "CxoEFg=="
+    const-string v2, "cinf"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v4, p0, Lo00o0O00/OooOo00;->OooO00o:Ljava/lang/String;
 

@@ -95,11 +95,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "DBYGFQYKPhwRERYYXFIGBUo="
+    const-string v3, "delete_layer, id:"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -201,11 +199,9 @@
 
     move-result-object v1
 
-    const-string v2, "DBYGFQYKPhwRERYYXFIJABkcDRc="
+    const-string v2, "delete_layer, failed"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Lnet/huanci/paintlib/manager/o00Oo0;->OooO(Ljava/lang/String;)V
 
@@ -217,11 +213,9 @@
 
     move-result-object v1
 
-    const-string v2, "DBYGFQYKPhwRERYYXFIcFBMTDRYO"
+    const-string v2, "delete_layer, succeed"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Lnet/huanci/paintlib/manager/o00Oo0;->OooO(Ljava/lang/String;)V
 

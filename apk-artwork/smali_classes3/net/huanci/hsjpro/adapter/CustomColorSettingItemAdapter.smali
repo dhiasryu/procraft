@@ -291,12 +291,10 @@
     if-eqz v2, :cond_1
 
     :cond_0
-    const-string v1, "gPTAldz1hcn5gPrYlf/O"
+    const-string v1, "自定义色卡"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 5
     :cond_1
@@ -314,11 +312,9 @@
 
     move-result-object v2
 
-    const-string v5, "RUI="
+    const-string v5, "-1"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v2, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -817,7 +813,7 @@
 
     move-result v0
 
-    const-string v4, "RUI="
+    const-string v4, "-1"
 
     if-nez v0, :cond_0
 
@@ -831,9 +827,8 @@
 
     move-result-object v0
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v4
 
     invoke-virtual {v0, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -858,9 +853,8 @@
 
     move-result-object p1
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v4
 
     invoke-virtual {p1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 

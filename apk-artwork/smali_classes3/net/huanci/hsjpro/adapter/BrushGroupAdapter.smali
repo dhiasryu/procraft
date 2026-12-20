@@ -155,12 +155,10 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "LhwGFBcdLx8yGgYZGBcc"
+    const-string v0, "FolderNoBrushes"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/adapter/BrushGroupAdapter;->Oooo:Ljava/lang/String;
 
@@ -741,12 +739,10 @@
 
     if-le v3, v0, :cond_3
 
-    const-string p1, "UUpTWw=="
+    const-string p1, "999+"
 
     .line 15
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     .line 16
     :cond_3
@@ -4049,15 +4045,14 @@
 
     iget-boolean v11, v0, Lnet/huanci/hsjpro/adapter/BrushGroupAdapter;->OooOoo:Z
 
-    const-string v12, "ABoZLxA="
+    const-string v12, "his_b"
 
     const/4 v14, 0x0
 
     if-eqz v11, :cond_f
 
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
+    move-object/16 v11, v12
 
     goto :goto_6
 
@@ -4086,9 +4081,8 @@
 
     if-eqz v11, :cond_10
 
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v12
 
     :cond_10
     invoke-virtual {v1, v15, v14}, Landroid/view/View;->setTag(ILjava/lang/Object;)V

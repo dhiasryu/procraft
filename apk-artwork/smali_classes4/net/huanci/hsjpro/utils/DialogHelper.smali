@@ -201,21 +201,17 @@
 
     invoke-direct {p2}, Ljava/lang/StringBuffer;-><init>()V
 
-    const-string p3, "VBUFHgZPAh8cBwFXUlFaUUlBLDBITg=="
+    const-string p3, "<font color=\"#5091DC\">"
 
     .line 4
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
 
-    const-string p3, "Sw=="
+    const-string p3, "#"
 
     .line 5
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
 
@@ -226,12 +222,10 @@
 
     invoke-virtual {p2, p3}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
 
-    const-string p3, "VFwMHxwbX0wSGk0="
+    const-string p3, "</font><br>"
 
     .line 7
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
 
@@ -447,20 +441,16 @@
     .line 2
     new-instance v0, Landroid/content/Intent;
 
-    const-string v1, "CR0OAh0GBV4DDQceGRwIEl49KT0rNzcwICAgNzImPC0pKDw1OywrMzEqMiMvODY4PTs8Mjk/Jg=="
+    const-string v1, "android.settings.MANAGE_APP_ALL_FILES_ACCESS_PERMISSION"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    const-string v1, "CR0OAh0GBV4ZBgcPHgZBAhEEDRQFAgtBJTU2KSYmJA=="
+    const-string v1, "android.intent.category.DEFAULT"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -469,11 +459,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "GBIJGxMIBEo="
+    const-string v2, "package:"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -984,12 +972,10 @@
 
     move-object/from16 v4, p6
 
-    const-string v5, "jMvhmM/S"
+    const-string v5, "下载"
 
     .line 1
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x5
 
@@ -1041,12 +1027,10 @@
 
     move-result-object v9
 
-    const-string v5, "jd3jmNHq"
+    const-string v5, "安装"
 
     .line 6
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     .line 7
     :goto_1
@@ -1184,12 +1168,10 @@
 
     if-eqz p5, :cond_6
 
-    const-string v0, "QJbl35ff/Jjf/Zbi95Tiw5fN+ZTR7Jf/75n35ZvF5Vs="
+    const-string v0, "(可尝试切换网络后重试)"
 
     .line 15
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 16
     invoke-virtual {v10, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -1718,7 +1700,7 @@
 
     move-result v4
 
-    const-string v5, "juXalcnVhuTLj9/+l8nr"
+    const-string v5, "新建画笔组"
 
     const/16 v8, 0x10
 
@@ -1763,9 +1745,8 @@
 
     .line 8
     :cond_1
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v5
 
     invoke-virtual {v6, v2, v7, v14}, Lnet/huanci/paintlib/manager/OooOOO0;->OooOo(Ljava/lang/String;ZZ)Lnet/huanci/paintlib/model/BrushPackage;
 
@@ -1788,9 +1769,8 @@
     if-ne v10, v12, :cond_5
 
     .line 11
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v5
 
     .line 12
     invoke-static/range {p3 .. p3}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
@@ -2247,12 +2227,11 @@
 
     :cond_17
     :goto_9
-    const-string v3, "BRYYFxc7Dj8eDTQYHwcf"
+    const-string v3, "mergeToOneGroup"
 
     .line 57
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
+    move-object/16 v11, v3
 
     .line 58
     new-instance v12, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
@@ -3335,9 +3314,9 @@
 
     const/16 v2, 0x28f
 
-    const-string v3, "GBIJGxMIBA=="
+    const-string v3, "package"
 
-    const-string v4, "CR0OAh0GBV4DDQceGRwIEl4xOCMmOTEuNTk/JiwuNSYuKDwjNyAvJCYmLzcj"
+    const-string v4, "android.settings.APPLICATION_DETAILS_SETTINGS"
 
     const/4 v5, 0x1
 
@@ -3363,16 +3342,12 @@
     .line 8
     new-instance v5, Landroid/content/Intent;
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-direct {v5, v4}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
     .line 9
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
 
@@ -3411,16 +3386,12 @@
     .line 14
     new-instance v5, Landroid/content/Intent;
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-direct {v5, v4}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
     .line 15
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
 

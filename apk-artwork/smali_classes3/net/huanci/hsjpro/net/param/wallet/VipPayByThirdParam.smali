@@ -90,12 +90,10 @@
 .method public url()Ljava/lang/String;
     .locals 1
 
-    const-string v0, "CQMDXwQGEV8SHQo8GQI7CRkCDCVY"
+    const-string v0, "api/vip/buyVipThirdV2"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     return-object v0
 .end method

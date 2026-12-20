@@ -278,12 +278,10 @@
     monitor-enter v0
 
     :try_start_0
-    const-string v3, "GxIcFS0NBBcZBg=="
+    const-string v3, "save_begin"
 
     .line 10
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v3}, Lnet/huanci/paintlib/manager/oo0o0Oo;->Oooo00O(Ljava/lang/String;)V
 
@@ -372,12 +370,10 @@
 
     invoke-virtual {v5, v6}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    const-string v4, "Dx8DHgQODRkU"
+    const-string v4, "glinvalid"
 
     .line 16
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-static {v4}, Lnet/huanci/paintlib/manager/oo0o0Oo;->Oooo00O(Ljava/lang/String;)V
     :try_end_1
@@ -647,11 +643,9 @@
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "GBIDHgYLAAQvDhIDHA=="
+    const-string v6, "paintdat_fail"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1005,12 +999,10 @@
 
     if-nez v4, :cond_16
 
-    const-string v4, "jMz3ld/3hMDxge7IlenRhNTBgMfPn87jid/HjtDqlu3KhN3ojfHCl9vViOfEjuvFleLJicbDjdf1n87u"
+    const-string v4, "保存封面图失败，请检查存储空间是否足够！"
 
     .line 66
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     goto :goto_5
 
@@ -1121,23 +1113,19 @@
 
     if-ne v5, v2, :cond_19
 
-    const-string v4, "jejUlcPth+XAjv7ElM3yhN3ojdfbmMbKjsz8jejKlMrVic/ggNLmlfTqhN3ojMvnmMTcgvDyjfzFlMnKhtj9jePkmfXih+bAjcP3mN36gvDy"
+    const-string v4, "图层数据保存失败，因为运行内存不足。可以稍后重新尝试。"
 
     .line 73
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 74
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v7, "BBITFQAcPhYRAR8="
+    const-string v7, "layers_fail"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1201,12 +1189,10 @@
     .line 77
     invoke-interface {v5}, Lnet/huanci/paintlib/views/PaintView$o0O0o;->Oooo()V
 
-    const-string v5, "GhYZBB0dBAAfAR0eLxQOCBw="
+    const-string v5, "restorepoint_fail"
 
     .line 78
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-static {v5}, Lnet/huanci/paintlib/manager/oo0o0Oo;->Oooo00O(Ljava/lang/String;)V
 
@@ -1260,11 +1246,9 @@
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v6, "UlM="
+    const-string v6, ": "
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1284,11 +1268,9 @@
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v7, "HVMZEQQKQRQCCRUeUBQOCBwVDF9K"
+    const-string v7, "u save draft failed, "
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1378,11 +1360,9 @@
 
     move-result-object v4
 
-    const-string v5, "HVMZEQQKQRQCCRUeUBEADAAcDQcP"
+    const-string v5, "u save draft complete"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Lnet/huanci/paintlib/manager/o00Oo0;->OooO(Ljava/lang/String;)V
 
@@ -1603,11 +1583,9 @@
 
     move-result-object v5
 
-    const-string v6, "HVMZEQQKQRQCCRUeUBcXAhUAHBoFHg=="
+    const-string v6, "u save draft exception"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Lnet/huanci/paintlib/manager/o00Oo0;->OooO(Ljava/lang/String;)V
 
@@ -1631,11 +1609,9 @@
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "DQEYHwBV"
+    const-string v6, "error:"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

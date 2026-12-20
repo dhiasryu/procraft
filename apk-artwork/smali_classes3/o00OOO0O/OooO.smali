@@ -89,17 +89,13 @@
     :try_start_0
     iget-object v0, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v1, "HBE1AxcOExMYIBoZBB0dGA=="
+    const-string v1, "tb_searchHistory"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "GxYLAhEHNRUIHE5V"
+    const-string v2, "searchText=?"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x1
 
@@ -128,7 +124,7 @@
 .method public OooO00o(Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;Z)V
     .locals 8
 
-    const-string v0, "DBwdHh4AABQjHBIeFQ=="
+    const-string v0, "downloadState"
 
     const/4 v1, 0x0
 
@@ -138,12 +134,10 @@
 
     invoke-direct {v2}, Landroid/content/ContentValues;-><init>()V
 
-    const-string v3, "ARc="
+    const-string v3, "id"
 
     .line 2
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->getId()Ljava/lang/String;
 
@@ -151,12 +145,10 @@
 
     invoke-virtual {v2, v3, v4}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v3, "BhIHFQ=="
+    const-string v3, "name"
 
     .line 3
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->getName()Ljava/lang/String;
 
@@ -164,12 +156,10 @@
 
     invoke-virtual {v2, v3, v4}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v3, "DhoGFSIOFRg="
+    const-string v3, "filePath"
 
     .line 4
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->getFilePath()Ljava/lang/String;
 
@@ -177,12 +167,10 @@
 
     invoke-virtual {v2, v3, v4}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v3, "DhoGFSEGGxU="
+    const-string v3, "fileSize"
 
     .line 5
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->getFileSize()Ljava/lang/String;
 
@@ -191,9 +179,8 @@
     invoke-virtual {v2, v3, v4}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v0
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->getDownloadState()I
 
@@ -205,12 +192,10 @@
 
     invoke-virtual {v2, v3, v4}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v3, "BBwJER4/AAQY"
+    const-string v3, "localPath"
 
     .line 7
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->getLocalPath()Ljava/lang/String;
 
@@ -234,11 +219,9 @@
     .line 9
     iget-object v4, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v6, "GxYGFREbQVpQDgEFHVIbAy8WBx0eA1IYCRUCDVMDFFJSQU8="
+    const-string v6, "select * from tb_fonts where id = ?"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v4, v6, v3}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -247,7 +230,7 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_1
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    const-string v6, "HBE1Fh0BFQM="
+    const-string v6, "tb_fonts"
 
     if-eqz v4, :cond_0
 
@@ -264,15 +247,12 @@
     .line 11
     iget-object p1, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v6
 
-    const-string v0, "ARdKTVJQ"
+    const-string v0, "id = ?"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, p2, v2, v0, v3}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -300,11 +280,9 @@
 
     move-result-object p1
 
-    const-string p2, "RUI="
+    const-string p2, "-1"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -313,9 +291,8 @@
     if-nez p1, :cond_1
 
     .line 13
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
     invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -327,9 +304,8 @@
     :cond_1
     iget-object p1, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v6
 
     invoke-virtual {p1, p2, v1, v2}, Landroid/database/sqlite/SQLiteDatabase;->insert(Ljava/lang/String;Ljava/lang/String;Landroid/content/ContentValues;)J
     :try_end_1
@@ -418,11 +394,9 @@
     :try_start_0
     iget-object v1, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v2, "GxYGFREbQVpQDgEFHVIbAy8CDQMGEQsrDgceBBwLFFIYCRUCDVMaEQYHXE8="
+    const-string v2, "select * from tb_replayDownload where path=?"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x1
 
@@ -449,12 +423,10 @@
 
     invoke-direct {v2}, Landroid/content/ContentValues;-><init>()V
 
-    const-string v4, "CwEPEQYKNRkdDQ=="
+    const-string v4, "createTime"
 
     .line 3
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {p1}, Lo00Oo0o/o00000OO;->OooO00o()Ljava/lang/String;
 
@@ -462,12 +434,10 @@
 
     invoke-virtual {v2, v4, v5}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v4, "GBIeGA=="
+    const-string v4, "path"
 
     .line 4
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {p1}, Lo00Oo0o/o00000OO;->OooO0OO()Ljava/lang/String;
 
@@ -475,12 +445,10 @@
 
     invoke-virtual {v2, v4, v5}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v4, "BBYEFwYH"
+    const-string v4, "length"
 
     .line 5
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {p1}, Lo00Oo0o/o00000OO;->OooO0O0()J
 
@@ -495,7 +463,7 @@
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    const-string v4, "HBE1AhcfDREJLBwdHh4AABQ="
+    const-string v4, "tb_replayDownload"
 
     if-eqz v1, :cond_0
 
@@ -510,15 +478,11 @@
     .line 7
     iget-object v0, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
-    const-string v5, "GBIeGE9Q"
+    const-string v5, "path=?"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     new-array v3, v3, [Ljava/lang/String;
 
@@ -536,9 +500,8 @@
     :cond_0
     iget-object p1, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v4
 
     invoke-virtual {p1, v3, v0, v2}, Landroid/database/sqlite/SQLiteDatabase;->insert(Ljava/lang/String;Ljava/lang/String;Landroid/content/ContentValues;)J
     :try_end_2
@@ -615,11 +578,9 @@
     .line 2
     iget-object v2, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v4, "GxYGFREbQVpQDgEFHVIbAy8DDRIYExonCAMEBwETUAUHBAIVSAAPEQAMCSQVEAdXTw=="
+    const-string v4, "select * from tb_searchHistory where searchText=?"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v2, v4, v0}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -634,12 +595,10 @@
 
     invoke-direct {v4}, Landroid/content/ContentValues;-><init>()V
 
-    const-string v5, "GxYLAhEHJREEDQ=="
+    const-string v5, "searchDate"
 
     .line 4
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/SearchHistoryItem;->getSearchDate()Ljava/lang/String;
 
@@ -647,12 +606,10 @@
 
     invoke-virtual {v4, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v5, "GxYLAhEHNRUIHA=="
+    const-string v5, "searchText"
 
     .line 5
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/SearchHistoryItem;->getSearchText()Ljava/lang/String;
 
@@ -663,7 +620,7 @@
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    const-string p1, "HBE1AxcOExMYIBoZBB0dGA=="
+    const-string p1, "tb_searchHistory"
 
     if-eqz v2, :cond_0
 
@@ -678,15 +635,11 @@
     .line 7
     iget-object v3, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
-    const-string v5, "GxYLAhEHNRUIHE5V"
+    const-string v5, "searchText=?"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v3, p1, v4, v5, v0}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -696,20 +649,17 @@
     :cond_0
     iget-object v0, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, p1
 
     invoke-virtual {v0, v5, v1, v4}, Landroid/database/sqlite/SQLiteDatabase;->insert(Ljava/lang/String;Ljava/lang/String;Landroid/content/ContentValues;)J
 
     .line 9
     iget-object v0, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v4, "GxYGFREbQRMfHR0eWFhGQRYCBx5KBBAwEhURGhACOBscFR8CEQ=="
+    const-string v4, "select count(*) from tb_searchHistory"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4, v1}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -745,15 +695,11 @@
     .line 13
     iget-object v3, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
-    const-string v4, "GxYLAhEHJREEDU5CAxcDBBMESB4DHlocBBECCxsuEQYKSFAWGhwHUAYNPgMVCQEJGDoGEgQfGgpD"
+    const-string v4, "searchDate=(select min(searchDate) from tb_searchHistory)"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, p1, v4, v1}, Landroid/database/sqlite/SQLiteDatabase;->delete(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
     :try_end_3
@@ -875,11 +821,9 @@
     :try_start_0
     iget-object v1, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v2, "GxYGFREbQVpQDgEFHVIbAy8FGxYYUAUHBAIVSBoOTU0="
+    const-string v2, "select * from tb_user where id=?"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x1
 
@@ -915,7 +859,7 @@
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    const-string v2, "HBE1BQEKEw=="
+    const-string v2, "tb_user"
 
     if-eqz v1, :cond_0
 
@@ -933,15 +877,11 @@
     .line 7
     iget-object v0, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v4, "ARdXTw=="
+    const-string v4, "id=?"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     new-array v3, v3, [Ljava/lang/String;
 
@@ -967,9 +907,7 @@
     :cond_0
     iget-object p1, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p1, v2, v0, p2}, Landroid/database/sqlite/SQLiteDatabase;->insert(Ljava/lang/String;Ljava/lang/String;Landroid/content/ContentValues;)J
 
@@ -1037,21 +975,17 @@
     :try_start_0
     iget-object v1, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v2, "HBE1Fh0BFQM="
+    const-string v2, "tb_fonts"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "ARdX"
+    const-string v4, "id="
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1095,17 +1029,13 @@
     :try_start_0
     iget-object v0, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v1, "HBE1AhcfDREJLBwdHh4AABQ="
+    const-string v1, "tb_replayDownload"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "GBIeGE9Q"
+    const-string v2, "path=?"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x1
 
@@ -1157,11 +1087,9 @@
     :try_start_0
     iget-object v2, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v3, "GxYGFREbQVpQDgEFHVIbAy8CDQMGEQsrDgceBBwLFFIAExQVGlMICVIMExURHBY+GR8K"
+    const-string v3, "select * from tb_replayDownload order by createTime"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3, v1}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -1189,12 +1117,10 @@
 
     invoke-direct {v2}, Lo00Oo0o/o00000OO;-><init>()V
 
-    const-string v3, "CwEPEQYKNRkdDQ=="
+    const-string v3, "createTime"
 
     .line 6
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -1206,12 +1132,10 @@
 
     invoke-virtual {v2, v3}, Lo00Oo0o/o00000OO;->OooO0Oo(Ljava/lang/String;)V
 
-    const-string v3, "GBIeGA=="
+    const-string v3, "path"
 
     .line 7
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -1223,12 +1147,10 @@
 
     invoke-virtual {v2, v3}, Lo00Oo0o/o00000OO;->OooO0o(Ljava/lang/String;)V
 
-    const-string v3, "BBYEFwYH"
+    const-string v3, "length"
 
     .line 8
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -1292,11 +1214,9 @@
     :try_start_0
     iget-object v1, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v2, "GxYGFREbQVpQDgEFHVIbAy8DDRIYExonCAMEBwETUB0dBRUCSBETUAEKAAITADcLBBdPBRUDCw=="
+    const-string v2, "select * from tb_searchHistory order by searchDate desc"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2, v0}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -1337,12 +1257,10 @@
 
     invoke-direct {v0}, Lnet/huanci/hsjpro/model/SearchHistoryItem;-><init>()V
 
-    const-string v3, "GxYLAhEHJREEDQ=="
+    const-string v3, "searchDate"
 
     .line 6
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -1354,12 +1272,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/SearchHistoryItem;->setSearchDate(Ljava/lang/String;)V
 
-    const-string v3, "GxYLAhEHNRUIHA=="
+    const-string v3, "searchText"
 
     .line 7
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -1460,12 +1376,10 @@
 
     invoke-direct {v0}, Landroid/content/ContentValues;-><init>()V
 
-    const-string v1, "ARc="
+    const-string v1, "id"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/BaseUser;->getId()I
 
@@ -1477,12 +1391,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v1, "GwEJJAsfBA=="
+    const-string v1, "srcType"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/LoginUser;->getSrcType()I
 
@@ -1494,12 +1406,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v1, "BhoJGw=="
+    const-string v1, "nick"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/BaseUser;->getNick()Ljava/lang/String;
 
@@ -1507,12 +1417,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v1, "GhYLHDwODBU="
+    const-string v1, "realName"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/BaseUser;->getRealName()Ljava/lang/String;
 
@@ -1520,12 +1428,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v1, "CwEPEQYKNRkdDQ=="
+    const-string v1, "createTime"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/HHUser;->getCreateTime()Ljava/lang/String;
 
@@ -1533,12 +1439,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v1, "HBwBFRw="
+    const-string v1, "token"
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/LoginUser;->getTokeninfo()Lnet/huanci/hsjpro/model/TokenInfo;
 
@@ -1550,12 +1454,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v1, "CQULBBMd"
+    const-string v1, "avatar"
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/BaseUser;->getAvatar()Ljava/lang/String;
 
@@ -1563,12 +1465,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v1, "GxYS"
+    const-string v1, "sex"
 
     .line 9
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/BaseUser;->getSex()I
 
@@ -1580,12 +1480,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v1, "AR0ZBAAaAgQZBx0="
+    const-string v1, "instruction"
 
     .line 10
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/HHUser;->getInstruction()Ljava/lang/String;
 
@@ -1593,12 +1491,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v1, "CRcOAg=="
+    const-string v1, "addr"
 
     .line 11
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/HHUser;->getAddr()Ljava/lang/String;
 
@@ -1606,12 +1502,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v1, "GBsFHhc="
+    const-string v1, "phone"
 
     .line 12
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/HHUser;->getPhone()Ljava/lang/String;
 
@@ -1619,12 +1513,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v1, "CQceFRwbCB8eKxwfHgY="
+    const-string v1, "attentionCount"
 
     .line 13
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/HHUser;->getAttentionCount()I
 
@@ -1636,12 +1528,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v1, "DhIEAzEAFB4E"
+    const-string v1, "fansCount"
 
     .line 14
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/HHUser;->getFansCount()I
 
@@ -1653,12 +1543,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v1, "HxwYGwEsDgUeHA=="
+    const-string v1, "worksCount"
 
     .line 15
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/HHUser;->getWorksCount()I
 
@@ -1670,12 +1558,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v1, "DhIJBBsADzMfHR0e"
+    const-string v1, "factionCount"
 
     .line 16
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/HHUser;->getFactionCount()I
 
@@ -1687,12 +1573,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v1, "GwcLBAcc"
+    const-string v1, "status"
 
     .line 17
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -1700,12 +1584,10 @@
 
     invoke-virtual {v0, v1, p2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string p2, "CR8IBR8sDgUeHA=="
+    const-string p2, "albumCount"
 
     .line 18
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/HHUser;->getPaintAlbumCount()I
 
@@ -1717,12 +1599,10 @@
 
     invoke-virtual {v0, p2, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string p2, "HhoaORY="
+    const-string p2, "vipId"
 
     .line 19
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/BaseUser;->getVipId()I
 
@@ -1734,12 +1614,10 @@
 
     invoke-virtual {v0, p2, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string p2, "HhoaPBcZBBw="
+    const-string p2, "vipLevel"
 
     .line 20
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/BaseUser;->getVipLevel()I
 
@@ -1751,12 +1629,10 @@
 
     invoke-virtual {v0, p2, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string p2, "HhoaIwYOEwQkAR4P"
+    const-string p2, "vipStartTime"
 
     .line 21
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/HHUser;->getVipStartTime()Ljava/lang/String;
 
@@ -1764,12 +1640,10 @@
 
     invoke-virtual {v0, p2, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string p2, "HhoaNQofCAIVPBoHFQ=="
+    const-string p2, "vipExpireTime"
 
     .line 22
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/HHUser;->getVipExpireTime()Ljava/lang/String;
 
@@ -1777,12 +1651,10 @@
 
     invoke-virtual {v0, p2, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string p2, "ChIJGxUdDgUeDCYYHA=="
+    const-string p2, "backgroundUrl"
 
     .line 23
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/HHUser;->getBackgroundUrl()Ljava/lang/String;
 
@@ -1806,12 +1678,10 @@
     :goto_0
     invoke-virtual {v0, p2, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string p2, "BBwNGRw7GAAV"
+    const-string p2, "loginType"
 
     .line 24
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/LoginUser;->getTokeninfo()Lnet/huanci/hsjpro/model/TokenInfo;
 
@@ -1827,12 +1697,10 @@
 
     invoke-virtual {v0, p2, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string p2, "EhwEFQ=="
+    const-string p2, "zone"
 
     .line 25
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/HHUser;->getZone()Ljava/lang/String;
 
@@ -1840,12 +1708,10 @@
 
     invoke-virtual {v0, p2, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string p2, "BBYcFR4="
+    const-string p2, "level"
 
     .line 26
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/BaseUser;->getLevel()I
 
@@ -1857,12 +1723,10 @@
 
     invoke-virtual {v0, p2, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string p2, "ABYLFDAAGQ=="
+    const-string p2, "headBox"
 
     .line 27
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/user/BaseUser;->getHeadBox()I
 
@@ -1911,12 +1775,10 @@
 
     if-ne v1, v2, :cond_1
 
-    const-string v1, "ERwfBBoiDhQV"
+    const-string v1, "youthMode"
 
     .line 31
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p2}, Lnet/huanci/hsjpro/model/result/user/HHUser$UserPrivateItem;->getVal()Ljava/lang/String;
 
@@ -1970,11 +1832,9 @@
     :try_start_0
     iget-object v4, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v5, "GxYGFREbQVpQDgEFHVIbAy8WBx0eAw=="
+    const-string v5, "select * from tb_fonts"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5, v3}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -2002,12 +1862,10 @@
 
     invoke-direct {v4}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;-><init>()V
 
-    const-string v5, "ARc="
+    const-string v5, "id"
 
     .line 8
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-interface {v3, v5}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2019,12 +1877,10 @@
 
     invoke-virtual {v4, v5}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->setId(Ljava/lang/String;)V
 
-    const-string v5, "BhIHFQ=="
+    const-string v5, "name"
 
     .line 9
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-interface {v3, v5}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2036,12 +1892,10 @@
 
     invoke-virtual {v4, v5}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->setName(Ljava/lang/String;)V
 
-    const-string v5, "DhoGFSIOFRg="
+    const-string v5, "filePath"
 
     .line 10
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-interface {v3, v5}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2053,12 +1907,10 @@
 
     invoke-virtual {v4, v5}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->setFilePath(Ljava/lang/String;)V
 
-    const-string v5, "DhoGFSEGGxU="
+    const-string v5, "fileSize"
 
     .line 11
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-interface {v3, v5}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2070,12 +1922,10 @@
 
     invoke-virtual {v4, v5}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->setFileSize(Ljava/lang/String;)V
 
-    const-string v5, "DBwdHh4AABQjHBIeFQ=="
+    const-string v5, "downloadState"
 
     .line 12
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-interface {v3, v5}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2087,12 +1937,10 @@
 
     invoke-virtual {v4, v5}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->setDownloadState(I)V
 
-    const-string v5, "BBwJER4/AAQY"
+    const-string v5, "localPath"
 
     .line 13
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-interface {v3, v5}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2104,12 +1952,10 @@
 
     invoke-virtual {v4, v5}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->setLocalPath(Ljava/lang/String;)V
 
-    const-string v5, "RUI="
+    const-string v5, "-1"
 
     .line 14
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->getId()Ljava/lang/String;
 
@@ -2181,11 +2027,9 @@
     :try_start_0
     iget-object v1, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v2, "GxYGFREbQVpQDgEFHVIbAy8WBx0eA1IYCRUCDVMDFFJSQU8="
+    const-string v2, "select * from tb_fonts where id = ?"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x1
 
@@ -2220,12 +2064,10 @@
 
     invoke-direct {v1}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;-><init>()V
 
-    const-string v2, "ARc="
+    const-string v2, "id"
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2237,12 +2079,10 @@
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->setId(Ljava/lang/String;)V
 
-    const-string v2, "BhIHFQ=="
+    const-string v2, "name"
 
     .line 6
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2254,12 +2094,10 @@
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->setName(Ljava/lang/String;)V
 
-    const-string v2, "DhoGFSIOFRg="
+    const-string v2, "filePath"
 
     .line 7
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2271,12 +2109,10 @@
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->setFilePath(Ljava/lang/String;)V
 
-    const-string v2, "DhoGFSEGGxU="
+    const-string v2, "fileSize"
 
     .line 8
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2288,12 +2124,10 @@
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->setFileSize(Ljava/lang/String;)V
 
-    const-string v2, "DBwdHh4AABQjHBIeFQ=="
+    const-string v2, "downloadState"
 
     .line 9
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2305,12 +2139,10 @@
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->setDownloadState(I)V
 
-    const-string v2, "BBwJER4/AAQY"
+    const-string v2, "localPath"
 
     .line 10
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2388,11 +2220,9 @@
     :try_start_0
     iget-object v2, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v3, "GxYGFREbQVpQDgEFHVIbAy8FGxYYUAUHBAIVSAAeEQYaEk1BSBIEFFIGBU5A"
+    const-string v3, "select * from tb_user where status=1 and id>0"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3, v1}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -2414,12 +2244,10 @@
     .line 4
     invoke-interface {v2}, Landroid/database/Cursor;->moveToFirst()Z
 
-    const-string v3, "ARc="
+    const-string v3, "id"
 
     .line 5
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2431,12 +2259,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/BaseUser;->setId(I)V
 
-    const-string v3, "GwEJJAsfBA=="
+    const-string v3, "srcType"
 
     .line 6
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2448,12 +2274,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/LoginUser;->setSrcType(I)V
 
-    const-string v3, "BhoJGw=="
+    const-string v3, "nick"
 
     .line 7
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2465,12 +2289,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/BaseUser;->setNick(Ljava/lang/String;)V
 
-    const-string v3, "GhYLHDwODBU="
+    const-string v3, "realName"
 
     .line 8
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2482,12 +2304,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/BaseUser;->setRealName(Ljava/lang/String;)V
 
-    const-string v3, "CwEPEQYKNRkdDQ=="
+    const-string v3, "createTime"
 
     .line 9
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2499,12 +2319,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/HHUser;->setCreateTime(Ljava/lang/String;)V
 
-    const-string v3, "CQULBBMd"
+    const-string v3, "avatar"
 
     .line 10
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2516,12 +2334,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/BaseUser;->setAvatar(Ljava/lang/String;)V
 
-    const-string v3, "GxYS"
+    const-string v3, "sex"
 
     .line 11
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2533,12 +2349,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/BaseUser;->setSex(I)V
 
-    const-string v3, "CRcOAg=="
+    const-string v3, "addr"
 
     .line 12
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2550,12 +2364,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/HHUser;->setAddr(Ljava/lang/String;)V
 
-    const-string v3, "AR0ZBAAaAgQZBx0="
+    const-string v3, "instruction"
 
     .line 13
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2567,12 +2379,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/HHUser;->setInstruction(Ljava/lang/String;)V
 
-    const-string v3, "DhIEAzEAFB4E"
+    const-string v3, "fansCount"
 
     .line 14
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2584,12 +2394,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/HHUser;->setFansCount(I)V
 
-    const-string v3, "CQceFRwbCB8eKxwfHgY="
+    const-string v3, "attentionCount"
 
     .line 15
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2601,12 +2409,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/HHUser;->setAttentionCount(I)V
 
-    const-string v3, "HxwYGwEsDgUeHA=="
+    const-string v3, "worksCount"
 
     .line 16
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2618,12 +2424,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/HHUser;->setWorksCount(I)V
 
-    const-string v3, "DhIJBBsADzMfHR0e"
+    const-string v3, "factionCount"
 
     .line 17
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2635,12 +2439,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/HHUser;->setFactionCount(I)V
 
-    const-string v3, "GBsFHhc="
+    const-string v3, "phone"
 
     .line 18
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2652,12 +2454,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/HHUser;->setPhone(Ljava/lang/String;)V
 
-    const-string v3, "CR8IBR8sDgUeHA=="
+    const-string v3, "albumCount"
 
     .line 19
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2669,12 +2469,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/HHUser;->setPaintAlbumCount(I)V
 
-    const-string v3, "HhoaORY="
+    const-string v3, "vipId"
 
     .line 20
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2686,12 +2484,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/BaseUser;->setVipId(I)V
 
-    const-string v3, "HhoaPBcZBBw="
+    const-string v3, "vipLevel"
 
     .line 21
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2703,12 +2499,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/BaseUser;->setVipLevel(I)V
 
-    const-string v3, "HhoaIwYOEwQkAR4P"
+    const-string v3, "vipStartTime"
 
     .line 22
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2720,12 +2514,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/HHUser;->setVipStartTime(Ljava/lang/String;)V
 
-    const-string v3, "HhoaNQofCAIVPBoHFQ=="
+    const-string v3, "vipExpireTime"
 
     .line 23
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2737,12 +2529,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/HHUser;->setVipExpireTime(Ljava/lang/String;)V
 
-    const-string v3, "ChIJGxUdDgUeDCYYHA=="
+    const-string v3, "backgroundUrl"
 
     .line 24
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2754,12 +2544,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/HHUser;->setBackgroundUrl(Ljava/lang/String;)V
 
-    const-string v3, "EhwEFQ=="
+    const-string v3, "zone"
 
     .line 25
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2771,12 +2559,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/HHUser;->setZone(Ljava/lang/String;)V
 
-    const-string v3, "BBYcFR4="
+    const-string v3, "level"
 
     .line 26
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2788,12 +2574,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/result/user/BaseUser;->setLevel(I)V
 
-    const-string v3, "ABYLFDAAGQ=="
+    const-string v3, "headBox"
 
     .line 27
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2810,12 +2594,10 @@
 
     invoke-direct {v3}, Lnet/huanci/hsjpro/model/TokenInfo;-><init>()V
 
-    const-string v4, "HBwBFRw="
+    const-string v4, "token"
 
     .line 29
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-interface {v2, v4}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2827,12 +2609,10 @@
 
     invoke-virtual {v3, v4}, Lnet/huanci/hsjpro/model/TokenInfo;->setToken(Ljava/lang/String;)V
 
-    const-string v4, "BBwNGRw7GAAV"
+    const-string v4, "loginType"
 
     .line 30
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-interface {v2, v4}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2862,12 +2642,10 @@
     .line 34
     invoke-virtual {v4, v5}, Lnet/huanci/hsjpro/model/result/user/HHUser$UserPrivateItem;->setType(I)V
 
-    const-string v5, "ERwfBBoiDhQV"
+    const-string v5, "youthMode"
 
     .line 35
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-interface {v2, v5}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -2972,11 +2750,9 @@
     :try_start_0
     iget-object v1, p0, Lo00OOO0O/OooO;->OooO0O0:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v2, "GxYGFREbQVpQDgEFHVIbAy8CDQMGEQsrDgceBBwLFFIYCRUCDVMaEQYHXE8="
+    const-string v2, "select * from tb_replayDownload where path=?"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x1
 
@@ -3015,12 +2791,10 @@
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
     :try_start_2
-    const-string v0, "CwEPEQYKNRkdDQ=="
+    const-string v0, "createTime"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-interface {p1, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -3032,12 +2806,10 @@
 
     invoke-virtual {v1, v0}, Lo00Oo0o/o00000OO;->OooO0Oo(Ljava/lang/String;)V
 
-    const-string v0, "GBIeGA=="
+    const-string v0, "path"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-interface {p1, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -3049,12 +2821,10 @@
 
     invoke-virtual {v1, v0}, Lo00Oo0o/o00000OO;->OooO0o(Ljava/lang/String;)V
 
-    const-string v0, "BBYEFwYH"
+    const-string v0, "length"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-interface {p1, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 

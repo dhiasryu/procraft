@@ -178,33 +178,29 @@
     .line 6
     sget-object v16, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;->K:Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
 
-    const-string v2, "IA=="
+    const-string v2, "H"
 
     .line 7
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v2
 
-    const-string v2, "Ow=="
+    const-string v2, "S"
 
     .line 8
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
+    move-object/16 v11, v2
 
-    const-string v2, "Pg=="
+    const-string v2, "V"
 
     .line 9
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v2
 
-    const-string v2, "Iw=="
+    const-string v2, "K"
 
     .line 10
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v17
+    move-object/16 v17, v2
 
     const/16 v15, 0x8
 
@@ -285,26 +281,21 @@
 
     if-ne v1, v2, :cond_1
 
-    const-string v1, "Og=="
+    const-string v1, "R"
 
     .line 15
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v1
 
-    const-string v1, "Lw=="
+    const-string v1, "G"
 
     .line 16
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "Kg=="
+    const-string v2, "B"
 
     .line 17
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 18
     sget-object v6, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;->R_CMYK:Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
@@ -384,26 +375,22 @@
     goto :goto_0
 
     :cond_1
-    const-string v1, "Kw=="
+    const-string v1, "C"
 
     .line 25
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v1
 
-    const-string v1, "JQ=="
+    const-string v1, "M"
 
     .line 26
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "MQ=="
+    const-string v2, "Y"
 
     .line 27
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v2
 
     const/16 v2, 0x64
 

@@ -42,18 +42,14 @@
 .method public OooO00o()V
     .locals 4
 
-    const-string v0, "DAELByYKGQQkBz8LCRcd"
+    const-string v0, "drawTextToLayer"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "ChYNGRw/DRETDSMCHwYAQR8eOhYLFAs7DiAcCRAPIBoAFR8="
+    const-string v1, "beginPlacePhoto onReadyToPlacePhoto"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 

@@ -43,11 +43,9 @@
 
     iget-object p1, p1, Lnet/huanci/hsjpro/activities/BaseActivity;->mActivity:Landroid/app/Activity;
 
-    const-string v0, "HBYHAB4OFRUvABYGAC0MDRkTAw=="
+    const-string v0, "template_help_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-wide/16 v1, 0x0
 
@@ -55,12 +53,10 @@
 
     invoke-static {p1, v0, v1, v2, v3}, Lcom/tendcloud/tenddata/TalkingDataSDK;->onEvent(Landroid/content/Context;Ljava/lang/String;DLjava/util/Map;)V
 
-    const-string p1, "AAYLAxoGCxkVUlxFGAcODxMZRhIaAF0AERUeVwcTABdSAh8FGgAPVhYOFRFNWUZSVhEDBBECPBwaTUM="
+    const-string p1, "huashijie://huanci.app/open?type=course&data=158&clearTop=1"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     .line 3
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/SelectDraftActivity$OooO00o;->OooO0o:Lnet/huanci/hsjpro/activities/SelectDraftActivity;

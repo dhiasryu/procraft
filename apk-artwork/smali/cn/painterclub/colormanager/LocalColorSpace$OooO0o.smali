@@ -454,31 +454,25 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "KxwGHwA8ERETDVNC"
+    const-string v3, "ColorSpace ("
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    const-string v3, "QVMJERwBDgRQCwEPEQYKQR4RHBocFVIAAxoVCwdLUB84CRkEDSMFGRwbW1A="
+    const-string v3, ") cannot create native object! mWhitePoint: "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v2, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    const-string v3, "SB4+AhMBEhYfGh5QUA=="
+    const-string v3, " mTransform: "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -506,11 +500,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "PAELHgEJDgIdSB4fAwZPCREGDVNTUBcBFQIZDQBLUDoOElA="
+    const-string v4, "Transform must have 9 entries! Has "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -534,31 +526,25 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "IR0cER4GBVACCR0NFUhPDBkeVQ=="
+    const-string v3, "Invalid range: min="
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
 
-    const-string v3, "RFMHEQpS"
+    const-string v3, ", max="
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v2, v7}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
 
-    const-string v3, "U1MHGRxPDAUDHFMIFVIcFQIZCwcGCVJTQR0REA=="
+    const-string v3, "; min must be strictly < max"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -574,11 +560,9 @@
     :cond_7
     new-instance v1, Ljava/lang/IllegalArgumentException;
 
-    const-string v2, "PBsPUAYdAB4DDhYYUBQaDxMEARwEA1IAB1ARSBAFHB0dQQMACRAPUBEODx4fHFMIFVIBFBwc"
+    const-string v2, "The transfer functions of a color space cannot be null"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -588,11 +572,9 @@
     :cond_8
     new-instance v1, Ljava/lang/IllegalArgumentException;
 
-    const-string v2, "PBsPUBEADR8CSAAaEREKRgNQHxsDBBdPER8ZBgdKHQccFVASDVMOFRQGDxUUSBIZUBMBQRECGhITUB0JQUJQDh8FEQYcQRkeSAsTKVIAE1BDSBUGHxMbQRkeSCszKg=="
+    const-string v2, "The color space's white point must be defined as an array of 2 floats in xyY or 3 float in XYZ"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -602,11 +584,9 @@
     :cond_9
     new-instance v1, Ljava/lang/IllegalArgumentException;
 
-    const-string v2, "PBsPUBEADR8CSAAaEREKRgNQGAEDHRMdCBUDSB4fAwZPAxVQDBYMGRwKBVARG1MLHlIOEwIREVMFFlJZQRYcBxIeA1IGD1AIESpKHwBPWFAWBBwLBAFPCB5QMCow"
+    const-string v2, "The color space's primaries must be defined as an array of 6 floats in xyY or 9 floats in XYZ"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 

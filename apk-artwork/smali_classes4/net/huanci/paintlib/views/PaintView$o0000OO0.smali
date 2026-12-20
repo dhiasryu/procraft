@@ -1054,12 +1054,10 @@
 
     if-eqz v0, :cond_1f
 
-    const-string v2, "gP3dlf35hMDxge7IldbeicTV"
+    const-string v2, "获取封面失败"
 
     .line 57
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {v0, v2}, Lnet/huanci/paintlib/views/PaintView$o00Oo00;->OooO00o(Ljava/lang/String;)V
 
@@ -1150,12 +1148,10 @@
 
     if-eqz v0, :cond_23
 
-    const-string v2, "jfXvld/3hcj9gMXZ"
+    const-string v2, "内存不足"
 
     .line 64
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {v0, v2}, Lnet/huanci/paintlib/views/PaintView$o00Oo00;->OooO00o(Ljava/lang/String;)V
 

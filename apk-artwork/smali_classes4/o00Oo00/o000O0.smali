@@ -29,12 +29,10 @@
     return-void
 
     :cond_0
-    const-string v0, "AR0aBQYwDBUEABwO"
+    const-string v0, "input_method"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -51,12 +49,10 @@
 
     new-array v1, v0, [Ljava/lang/String;
 
-    const-string v2, "BT8LAwY8EwYmARYd"
+    const-string v2, "mLastSrvView"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 

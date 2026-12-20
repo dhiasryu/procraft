@@ -7,12 +7,10 @@
 .method public static OooO00o(J)Ljava/lang/String;
     .locals 2
 
-    const-string v0, "EQoTCV8iLF0UDA=="
+    const-string v0, "yyyy-MM-dd"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 2
     new-instance v1, Ljava/text/SimpleDateFormat;

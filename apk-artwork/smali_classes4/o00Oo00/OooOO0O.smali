@@ -24,12 +24,10 @@
 
     aget-byte v4, p0, v3
 
-    const-string v5, "TUNYKA=="
+    const-string v5, "%02X"
 
     .line 3
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x1
 
@@ -70,12 +68,11 @@
 
     move-result-object v0
 
-    const-string v1, "HR0BHh0YDw=="
+    const-string v1, "unknown"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -94,9 +91,8 @@
     move-result-object v0
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-object/16 p0, v1
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -168,7 +164,7 @@
 .method public static OooO0Oo(Ljava/lang/String;)Ljava/lang/String;
     .locals 3
 
-    const-string v0, "HR0BHh0YDw=="
+    const-string v0, "unknown"
 
     .line 1
     new-instance v1, Landroid/media/MediaMetadataRetriever;
@@ -232,9 +228,8 @@
 
     .line 11
     :goto_1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-object/16 p0, v0
 
     return-object p0
 
@@ -246,9 +241,8 @@
     .line 12
     :catch_0
     :try_start_1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-object/16 p0, v0
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
@@ -303,7 +297,7 @@
 .method public static OooO0o0(Ljava/lang/String;)Ljava/lang/String;
     .locals 4
 
-    const-string v0, "HR0BHh0YDw=="
+    const-string v0, "unknown"
 
     .line 1
     :try_start_0
@@ -328,9 +322,8 @@
     if-ge v2, v3, :cond_0
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-object/16 p0, v0
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
@@ -353,12 +346,10 @@
 
     move-result-object p0
 
-    const-string v2, "XEpeREFc"
+    const-string v2, "494433"
 
     .line 6
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -366,15 +357,14 @@
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
-    const-string v3, "BQNZ"
+    const-string v3, "mp3"
 
     if-eqz v2, :cond_1
 
     .line 7
     :try_start_4
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-object/16 p0, v3
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_0
 
@@ -388,12 +378,10 @@
 
     :cond_1
     :try_start_6
-    const-string v2, "LjUsMg=="
+    const-string v2, "FFFB"
 
     .line 9
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -401,11 +389,9 @@
 
     if-nez v2, :cond_d
 
-    const-string v2, "LjUsQw=="
+    const-string v2, "FFF3"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -413,11 +399,9 @@
 
     if-nez v2, :cond_d
 
-    const-string v2, "LjUsQg=="
+    const-string v2, "FFF2"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -428,12 +412,10 @@
     goto/16 :goto_1
 
     :cond_2
-    const-string v2, "XUFeSUZZVUY="
+    const-string v2, "52494646"
 
     .line 10
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -449,11 +431,9 @@
 
     move-result-object v2
 
-    const-string v3, "XUReQUdZVUU="
+    const-string v3, "57415645"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -461,12 +441,10 @@
 
     if-eqz v2, :cond_3
 
-    const-string p0, "HxIc"
+    const-string p0, "wav"
 
     .line 11
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
     :try_end_6
     .catchall {:try_start_6 .. :try_end_6} :catchall_0
 
@@ -480,12 +458,10 @@
 
     :cond_3
     :try_start_8
-    const-string v2, "XkVeM0ReVUM="
+    const-string v2, "664C6143"
 
     .line 13
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -493,12 +469,10 @@
 
     if-eqz v2, :cond_4
 
-    const-string p0, "Dh8LEw=="
+    const-string p0, "flac"
 
     .line 14
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
     :try_end_8
     .catchall {:try_start_8 .. :try_end_8} :catchall_0
 
@@ -512,12 +486,10 @@
 
     :cond_4
     :try_start_a
-    const-string v2, "XDVcR0RYVEM="
+    const-string v2, "4F676753"
 
     .line 16
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -525,12 +497,10 @@
 
     if-eqz v2, :cond_5
 
-    const-string p0, "BxQN"
+    const-string p0, "ogg"
 
     .line 17
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
     :try_end_a
     .catchall {:try_start_a .. :try_end_a} :catchall_0
 
@@ -544,12 +514,10 @@
 
     :cond_5
     :try_start_c
-    const-string v2, "XkVdREVWVkA="
+    const-string v2, "66747970"
 
     .line 19
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -557,12 +525,10 @@
 
     if-eqz v2, :cond_6
 
-    const-string p0, "CRIJ"
+    const-string p0, "aac"
 
     .line 20
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
     :try_end_c
     .catchall {:try_start_c .. :try_end_c} :catchall_0
 
@@ -576,12 +542,10 @@
 
     :cond_6
     :try_start_e
-    const-string v2, "WjZfQkYrVUY="
+    const-string v2, "2E524D46"
 
     .line 22
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -589,12 +553,10 @@
 
     if-eqz v2, :cond_7
 
-    const-string p0, "Gh4="
+    const-string p0, "rm"
 
     .line 23
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
     :try_end_e
     .catchall {:try_start_e .. :try_end_e} :catchall_0
 
@@ -608,12 +570,10 @@
 
     :cond_7
     :try_start_10
-    const-string v2, "XDdfRERXV0Q="
+    const-string v2, "4D546864"
 
     .line 25
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -621,12 +581,10 @@
 
     if-eqz v2, :cond_8
 
-    const-string p0, "BRoO"
+    const-string p0, "mid"
 
     .line 26
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
     :try_end_10
     .catchall {:try_start_10 .. :try_end_10} :catchall_0
 
@@ -640,12 +598,10 @@
 
     :cond_8
     :try_start_12
-    const-string v2, "XEBfR0dc"
+    const-string v2, "435753"
 
     .line 28
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -653,11 +609,9 @@
 
     if-nez v2, :cond_c
 
-    const-string v2, "XEVfR0dc"
+    const-string v2, "465753"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -668,12 +622,10 @@
     goto :goto_0
 
     :cond_9
-    const-string v2, "WTJeRTYpIEM="
+    const-string v2, "1A45DFA3"
 
     .line 29
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -681,12 +633,10 @@
 
     if-eqz v2, :cond_a
 
-    const-string p0, "BRgL"
+    const-string p0, "mka"
 
     .line 30
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
     :try_end_12
     .catchall {:try_start_12 .. :try_end_12} :catchall_0
 
@@ -700,12 +650,10 @@
 
     :cond_a
     :try_start_14
-    const-string v2, "W0NYRjBdVkVILUVcMzReUA=="
+    const-string v2, "3026B2758E66CF11"
 
     .line 32
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -713,12 +661,10 @@
 
     if-eqz p0, :cond_b
 
-    const-string p0, "Hx4L"
+    const-string p0, "wma"
 
     .line 33
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
     :try_end_14
     .catchall {:try_start_14 .. :try_end_14} :catchall_0
 
@@ -738,12 +684,10 @@
     :cond_c
     :goto_0
     :try_start_16
-    const-string p0, "GwQM"
+    const-string p0, "swf"
 
     .line 35
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
     :try_end_16
     .catchall {:try_start_16 .. :try_end_16} :catchall_0
 
@@ -759,9 +703,8 @@
     :cond_d
     :goto_1
     :try_start_18
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-object/16 p0, v3
     :try_end_18
     .catchall {:try_start_18 .. :try_end_18} :catchall_0
 
@@ -803,9 +746,8 @@
 
     .line 41
     :goto_3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-object/16 p0, v0
 
     return-object p0
 .end method
@@ -825,11 +767,9 @@
     goto/16 :goto_0
 
     :sswitch_0
-    const-string v0, "CQYOGR1ADgAFGw=="
+    const-string v0, "audio/opus"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -842,11 +782,9 @@
     goto/16 :goto_1
 
     :sswitch_1
-    const-string v0, "CQYOGR1ADAAVDw=="
+    const-string v0, "audio/mpeg"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -859,11 +797,9 @@
     goto/16 :goto_1
 
     :sswitch_2
-    const-string v0, "CQYOGR1ABxwRCw=="
+    const-string v0, "audio/flac"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -876,11 +812,9 @@
     goto/16 :goto_1
 
     :sswitch_3
-    const-string v0, "CQYOGR1AFhEG"
+    const-string v0, "audio/wav"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -893,11 +827,9 @@
     goto/16 :goto_1
 
     :sswitch_4
-    const-string v0, "CQYOGR1ADhcX"
+    const-string v0, "audio/ogg"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -910,11 +842,9 @@
     goto/16 :goto_1
 
     :sswitch_5
-    const-string v0, "CQYOGR1ADABE"
+    const-string v0, "audio/mp4"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -927,11 +857,9 @@
     goto/16 :goto_1
 
     :sswitch_6
-    const-string v0, "CQYOGR1ADABD"
+    const-string v0, "audio/mp3"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -944,11 +872,9 @@
     goto :goto_1
 
     :sswitch_7
-    const-string v0, "CQYOGR1AAB0C"
+    const-string v0, "audio/amr"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -961,11 +887,9 @@
     goto :goto_1
 
     :sswitch_8
-    const-string v0, "CQYOGR1AABET"
+    const-string v0, "audio/aac"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -978,11 +902,9 @@
     goto :goto_1
 
     :sswitch_9
-    const-string v0, "CQYOGR1AABETRRIOBAE="
+    const-string v0, "audio/aac-adts"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -995,11 +917,9 @@
     goto :goto_1
 
     :sswitch_a
-    const-string v0, "CQYOGR1AGV0HCQU="
+    const-string v0, "audio/x-wav"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1012,11 +932,9 @@
     goto :goto_1
 
     :sswitch_b
-    const-string v0, "CQYOGR1AAB0CRQQI"
+    const-string v0, "audio/amr-wb"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1029,11 +947,9 @@
     goto :goto_1
 
     :sswitch_c
-    const-string v0, "CQYOGR1AGV0dG14dHRM="
+    const-string v0, "audio/x-ms-wma"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1052,12 +968,10 @@
     :goto_1
     packed-switch v0, :pswitch_data_0
 
-    const-string v0, "CQYOGR1A"
+    const-string v0, "audio/"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -1065,12 +979,10 @@
 
     if-eqz v0, :cond_1
 
-    const-string v0, "Rw=="
+    const-string v0, "/"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -1084,11 +996,9 @@
     .line 5
     aget-object p0, p0, v1
 
-    const-string v0, "EF4="
+    const-string v0, "x-"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-string v1, ""
 
@@ -1099,82 +1009,66 @@
     return-object p0
 
     :pswitch_0
-    const-string p0, "CR4Y"
+    const-string p0, "amr"
 
     .line 6
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     return-object p0
 
     :pswitch_1
-    const-string p0, "Hx4L"
+    const-string p0, "wma"
 
     .line 7
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     return-object p0
 
     :pswitch_2
-    const-string p0, "CRIJ"
+    const-string p0, "aac"
 
     .line 8
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     return-object p0
 
     :pswitch_3
-    const-string p0, "BxQN"
+    const-string p0, "ogg"
 
     .line 9
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     return-object p0
 
     :pswitch_4
-    const-string p0, "Dh8LEw=="
+    const-string p0, "flac"
 
     .line 10
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     return-object p0
 
     :pswitch_5
-    const-string p0, "HxIc"
+    const-string p0, "wav"
 
     .line 11
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     return-object p0
 
     :pswitch_6
-    const-string p0, "BQNZ"
+    const-string p0, "mp3"
 
     .line 12
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     return-object p0
 
     :cond_1
-    const-string p0, "HR0BHh0YDw=="
+    const-string p0, "unknown"
 
     .line 13
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     return-object p0
 

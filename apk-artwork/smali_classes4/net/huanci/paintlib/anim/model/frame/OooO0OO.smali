@@ -25,11 +25,9 @@
 .method public constructor <init>(Lnet/huanci/paintlib/anim/model/frame/OooO0o;IILnet/huanci/paintlib/anim/model/AnimController;)V
     .locals 1
 
-    const-string v0, "CR0DHTEADwQCBx8GFQA="
+    const-string v0, "animController"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p4, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 

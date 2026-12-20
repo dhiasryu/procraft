@@ -462,11 +462,9 @@
     .line 16
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/LoginActivity;->OooO0oO:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    const-string v1, "jvrhlu7VhP/H"
+    const-string v1, "手机号"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setHint(Ljava/lang/String;)V
 
@@ -584,11 +582,9 @@
     .line 31
     iget-object v1, p0, Lnet/huanci/hsjpro/activities/LoginActivity;->OooOo:Landroid/widget/TextView;
 
-    const-string v2, "Rw=="
+    const-string v2, "/"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Lo00Oo00/o00O0OO0;->OooO0o(Ljava/lang/String;)Landroid/text/SpannableStringBuilder;
 
@@ -662,12 +658,10 @@
 .method public final o000(Landroid/widget/TextView;)V
     .locals 9
 
-    const-string v0, "j+rRlc/6"
+    const-string v0, "登录"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 2
     iget v1, p0, Lnet/huanci/hsjpro/activities/LoginActivity;->OooOOo:I
@@ -676,12 +670,10 @@
 
     if-ne v1, v2, :cond_0
 
-    const-string v0, "jtPLmdjj"
+    const-string v0, "校验"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 4
     :cond_0
@@ -700,7 +692,7 @@
 
     const v6, 0x7f110812
 
-    const-string v7, "jdzsl9Lu"
+    const-string v7, "密码"
 
     const/4 v8, 0x0
 
@@ -735,9 +727,8 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v7
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -783,9 +774,8 @@
     .line 15
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/LoginActivity;->OooO0oo:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v7
 
     invoke-virtual {p1, v0}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setHint(Ljava/lang/String;)V
 
@@ -820,9 +810,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {v1, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -945,11 +933,9 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "Nw=="
+    const-string v2, "_"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1099,12 +1085,10 @@
 
     if-eqz v0, :cond_0
 
-    const-string v1, "GAYIHBscCSQJGBY="
+    const-string v1, "publishType"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, -0x1
 
@@ -1114,12 +1098,10 @@
 
     iput v1, p0, Lnet/huanci/hsjpro/activities/LoginActivity;->Oooo00O:I
 
-    const-string v1, "AQAyHT4ABhke"
+    const-string v1, "isXmLogin"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -1214,12 +1196,10 @@
 
     invoke-direct {p1}, Landroid/content/Intent;-><init>()V
 
-    const-string v1, "GAYIHBscCSQJGBY="
+    const-string v1, "publishType"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget v2, p0, Lnet/huanci/hsjpro/activities/LoginActivity;->Oooo00O:I
 
@@ -1350,11 +1330,9 @@
     :cond_0
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/LoginActivity;->OooOoOO:Landroid/app/ProgressDialog;
 
-    const-string v0, "jt7Jle7HhunLjc7/"
+    const-string v0, "正在登录"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/app/ProgressDialog;->setMessage(Ljava/lang/CharSequence;)V
 
@@ -1429,14 +1407,13 @@
 
     if-ne p2, v0, :cond_8
 
-    const-string p2, "KzslPyEqPiI1OyYmJA=="
+    const-string p2, "CHOOSE_RESULT"
 
     if-nez p1, :cond_0
 
     .line 2
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, p2
 
     invoke-virtual {p3, p1}, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;
 
@@ -1490,9 +1467,8 @@
     invoke-virtual {p1, v0}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
     .line 8
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, p2
 
     invoke-virtual {p3, p1}, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;
 
@@ -1544,12 +1520,10 @@
 
     if-eqz p3, :cond_7
 
-    const-string p1, "AQAmHxUgFAQ="
+    const-string p1, "isLogOut"
 
     .line 14
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     const/4 p2, 0x0
 
@@ -1609,7 +1583,7 @@
 
     move-result p1
 
-    const-string v0, "jvrhlu7VhP/Hj9PrltLThMz/jMvnlt/MhtHe"
+    const-string v0, "手机号码格式不正确"
 
     const-string v1, ""
 
@@ -1646,11 +1620,9 @@
 
     move-result-object v0
 
-    const-string v1, "EhwEFTQdABcdDR0e"
+    const-string v1, "zoneFragment"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v0, v1}, Lnet/huanci/hsjpro/fragments/BaseDialogFragment;->show(Landroidx/fragment/app/FragmentManager;Ljava/lang/String;)V
 
@@ -1673,11 +1645,9 @@
     :sswitch_1
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/BaseActivity;->mActivity:Landroid/app/Activity;
 
-    const-string v0, "j+fRlMr5huX8"
+    const-string v0, "画世界"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lo00OO0o0/OooOo;->OooOO0o:Ljava/lang/String;
 
@@ -1851,25 +1821,20 @@
 
     invoke-direct {p1}, Ljava/util/HashMap;-><init>()V
 
-    const-string v2, "Gx4ZLxEABRUvCx8DExk="
+    const-string v2, "sms_code_click"
 
     .line 28
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v2
 
-    const-string v5, "j+rRlc/6iNHFge7I"
+    const-string v5, "登录页面"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-interface {p1, v4, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 29
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const-wide/16 v4, 0x0
 
@@ -1906,9 +1871,7 @@
     .line 32
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/LoginActivity;->OooO0oO:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setError(Ljava/lang/String;)V
 
@@ -1992,9 +1955,7 @@
     .line 40
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/LoginActivity;->OooO0oO:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setError(Ljava/lang/String;)V
 
@@ -2073,21 +2034,17 @@
     goto :goto_1
 
     :sswitch_7
-    const-string p1, "BQIbBwIOW19fAR5FExoOFU8TABIeLwYWERVNHwMLVgcGD01CXUNaQURcVEdI"
+    const-string p1, "mqqwpa://im/chat?chat_type=wpa&uin=2500163578"
 
     .line 50
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     .line 51
     new-instance v0, Landroid/content/Intent;
 
-    const-string v1, "CR0OAh0GBV4ZBgcPHgZBABMEARwEXiQmJCc="
+    const-string v1, "android.intent.action.VIEW"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {p1}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
 
@@ -2114,12 +2071,10 @@
     goto :goto_1
 
     :cond_6
-    const-string p1, "gNzdlffnhN75gNDvlvvkh+zKOSI="
+    const-string p1, "请先安装手机QQ"
 
     .line 54
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_WARNING:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

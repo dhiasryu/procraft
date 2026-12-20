@@ -111,219 +111,165 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "GBIDHgZBAwIfCRcJEQEb"
+    const-string v0, "paint.broadcast"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_PAINT_BROADCAST:Ljava/lang/String;
 
-    const-string v0, "GwoZBBcCTxkeDhw="
+    const-string v0, "system.info"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_SYSTEM_INFO:Ljava/lang/String;
 
-    const-string v0, "GwoZBBcCTwIVGwcLAgY="
+    const-string v0, "system.restart"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_SYSTEM_RESTART:Ljava/lang/String;
 
-    const-string v0, "GhwFHVwGDxkELBIeEQ=="
+    const-string v0, "room.initData"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_INIT_DATA:Ljava/lang/String;
 
-    const-string v0, "GhwFHVwMCREeDxYlBxwKEw=="
+    const-string v0, "room.changeOwner"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_OWNER_CHANGE:Ljava/lang/String;
 
-    const-string v0, "GhwFHVwDAAkVGjACERwIBA=="
+    const-string v0, "room.layerChange"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_LAYER_CHANGE:Ljava/lang/String;
 
-    const-string v0, "GhwFHVwADxwZBhY="
+    const-string v0, "room.online"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_NEW_JOIN:Ljava/lang/String;
 
-    const-string v0, "GhwFHVwABxYcAR0P"
+    const-string v0, "room.offline"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_USER_OFFLINE:Ljava/lang/String;
 
-    const-string v0, "GhwFHVwKGQAZGhY="
+    const-string v0, "room.expire"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_ROOM_EXPIRE:Ljava/lang/String;
 
-    const-string v0, "GhwFHVwKEwIfGg=="
+    const-string v0, "room.error"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_ROOM_ERROR:Ljava/lang/String;
 
-    const-string v0, "GwoZBBcCTxIFGwo="
+    const-string v0, "system.busy"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_SYSTEM_BUSY:Ljava/lang/String;
 
-    const-string v0, "GhwFHVwKGQQVBhdEFBMbBA=="
+    const-string v0, "room.extend.date"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_EXTEND_DATE:Ljava/lang/String;
 
-    const-string v0, "GwoZBBcCTwMfCxgOBQIDCBMRHBY="
+    const-string v0, "system.sockduplicate"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_SYSTEM_SOCKDUP:Ljava/lang/String;
 
-    const-string v0, "GhwFHVwCBB0SDQFEFQofCAIV"
+    const-string v0, "room.member.expire"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_MEMBER_EXPIRE:Ljava/lang/String;
 
-    const-string v0, "GwoZBBcCTwAZBhQ="
+    const-string v0, "system.ping"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_SYSTEM_PING:Ljava/lang/String;
 
-    const-string v0, "GhwFHVwECBMb"
+    const-string v0, "room.kick"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_KICK:Ljava/lang/String;
 
-    const-string v0, "CxwEBAAADV4RGAMGCQ=="
+    const-string v0, "control.apply"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_CONTROL_APPLY:Ljava/lang/String;
 
-    const-string v0, "CxwEBAAADV4DHRAJFQEc"
+    const-string v0, "control.success"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_CONTROL_SUCCESS:Ljava/lang/String;
 
-    const-string v0, "CxwEBAAADV4CDRUfAxc="
+    const-string v0, "control.refuse"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_CONTROL_REFUSE:Ljava/lang/String;
 
-    const-string v0, "CxwEBAAADV4CDR8PEQEK"
+    const-string v0, "control.release"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_CONTROL_RELEASE:Ljava/lang/String;
 
-    const-string v0, "CxwEBAAADV4bDRYa"
+    const-string v0, "control.keep"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->ACTION_CONTROL_KEEP:Ljava/lang/String;
 
-    const-string v0, "GhYbBRccFQ=="
+    const-string v0, "request"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->MSG_TYPE_REQUEST:Ljava/lang/String;
 
-    const-string v0, "CgEFERYMAAME"
+    const-string v0, "broadcast"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->MSG_TYPE_BROADCAST:Ljava/lang/String;
 
-    const-string v0, "GhYZAB0BEhU="
+    const-string v0, "response"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->MSG_TYPE_RESPONSE:Ljava/lang/String;
 
-    const-string v0, "BhweGREK"
+    const-string v0, "notice"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->MSG_TYPE_NOTICE:Ljava/lang/String;
 
-    const-string v0, "C0EZ"
+    const-string v0, "c2s"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->DIRECTION_CLIENT_2_SERVER:Ljava/lang/String;
 
-    const-string v0, "G0EJ"
+    const-string v0, "s2c"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->DIRECTION_SERVER_2_CLIENT:Ljava/lang/String;
 
@@ -341,12 +287,10 @@
     .line 2
     iput v0, p0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->status:I
 
-    const-string v0, "G0EJ"
+    const-string v0, "s2c"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->direction:Ljava/lang/String;
 
@@ -366,12 +310,10 @@
 
     invoke-direct {p1}, Lorg/json/JSONObject;-><init>()V
 
-    const-string v0, "jvvVlMrUhP/ojuje"
+    const-string v0, "房主变更"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->msg:Ljava/lang/String;
 
@@ -457,12 +399,10 @@
 
     invoke-direct {v0}, Lnet/huanci/paintlib/model/WebSocketDataEntity;-><init>()V
 
-    const-string v1, "jvvVmeXbid/Wj8jslM3Oh/Hf"
+    const-string v1, "房间详细信息"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iput-object v1, v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->msg:Ljava/lang/String;
 
@@ -514,12 +454,10 @@
 
     invoke-direct {p1}, Lorg/json/JSONObject;-><init>()V
 
-    const-string v0, "jejUlcPtiNHKjcnllf33h+vE"
+    const-string v0, "图层顺序变更"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->msg:Ljava/lang/String;
 
@@ -557,12 +495,10 @@
 
     invoke-direct {v0}, Lnet/huanci/paintlib/model/WebSocketDataEntity;-><init>()V
 
-    const-string v1, "gNzdlfnQhOzYjMvqlMrFh/jPgeTelfTqhPjrjcjQldb1hcjaGxwJGxcb"
+    const-string v1, "请勿在一个房间内创建多个socket"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iput-object v1, v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->msg:Ljava/lang/String;
 
@@ -602,12 +538,10 @@
 
     invoke-direct {p1}, Lorg/json/JSONObject;-><init>()V
 
-    const-string v0, "j+fClvrYhcj7j8nV"
+    const-string v0, "用户下线"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->msg:Ljava/lang/String;
 
@@ -645,12 +579,10 @@
 
     invoke-direct {v0}, Lnet/huanci/paintlib/model/WebSocketDataEntity;-><init>()V
 
-    const-string v1, "j+fRl977hMnPjuHH"
+    const-string v1, "画笔广播"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iput-object v1, v0, Lnet/huanci/paintlib/model/WebSocketDataEntity;->msg:Ljava/lang/String;
 
@@ -941,11 +873,9 @@
 
     invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v4, "Ug=="
+    const-string v4, ":"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

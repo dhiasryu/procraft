@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@id/wm_click_region" android:background="@drawable/wm_btn_corner_4" android:paddingTop="2.0dp" android:paddingBottom="2.0dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="280.0dp" android:layout_centerHorizontal="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="17.0sp" android:textColor="#ffffff" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="20.0dp" android:text="点击按钮了解更多" />
+    <ImageView android:paddingTop="15.0dp" android:paddingBottom="15.0dp" android:layout_width="50.0dp" android:layout_height="50.0dp" android:src="@drawable/wm_arrow_right" />
+</LinearLayout>

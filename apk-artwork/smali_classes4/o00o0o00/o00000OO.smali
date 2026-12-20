@@ -101,11 +101,9 @@
     :cond_0
     new-instance p1, Ljava/lang/IllegalArgumentException;
 
-    const-string v0, "BRISJBodBBEUKxwfHgZPDAUDHFMIFVIfDgMZHBocFQ=="
+    const-string v0, "maxThreadCount must be positive"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p1, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 

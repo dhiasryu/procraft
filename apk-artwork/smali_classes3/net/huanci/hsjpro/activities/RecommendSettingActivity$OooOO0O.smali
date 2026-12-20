@@ -65,12 +65,10 @@
         }
     .end annotation
 
-    const-string p1, "jv3CmP//hNTBgMfPn87jid/HjtDqlu3Khs3hj8j2"
+    const-string p1, "推荐失败，请检查网络"
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -112,7 +110,7 @@
 
     check-cast p1, Lnet/huanci/hsjpro/model/result/ResultBase;
 
-    const-string p2, "jv3CmP//hNTBgMfP"
+    const-string p2, "推荐失败"
 
     if-eqz p1, :cond_3
 
@@ -142,9 +140,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -173,12 +169,10 @@
 
     if-ne v0, v1, :cond_2
 
-    const-string p1, "jv3CmP//h/jgjfn1"
+    const-string p1, "推荐成功"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_SUCCESS:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -189,23 +183,19 @@
 
     invoke-direct {p1}, Landroid/content/Intent;-><init>()V
 
-    const-string p2, "OhYJHx8CBB4UOwcTHBckBAk="
+    const-string p2, "RecommendStyleKey"
 
     .line 8
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     iget v0, p0, Lnet/huanci/hsjpro/activities/RecommendSettingActivity$OooOO0O;->OooO0o:I
 
     invoke-virtual {p1, p2, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string p2, "OhYJHx8CBB4UPAoaFTkKGA=="
+    const-string p2, "RecommendTypeKey"
 
     .line 9
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     iget v0, p0, Lnet/huanci/hsjpro/activities/RecommendSettingActivity$OooOO0O;->OooO0oO:I
 
@@ -231,9 +221,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -255,9 +243,8 @@
 
     .line 13
     :cond_3
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, p2
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

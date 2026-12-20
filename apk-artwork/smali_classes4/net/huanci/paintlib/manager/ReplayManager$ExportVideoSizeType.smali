@@ -37,11 +37,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/manager/ReplayManager$ExportVideoSizeType;
 
-    const-string v1, "KjorPyMmLzc="
+    const-string v1, "BIAOQING"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -52,11 +50,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/manager/ReplayManager$ExportVideoSizeType;
 
-    const-string v3, "LzIlITshJg=="
+    const-string v3, "GAOQING"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 

@@ -371,11 +371,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v1, "jMvAl977hPjHjejKlc7vhODfjMnsl/vnh+3zjMz3lvjLjsz8juTKlsH6h/HSjdfn"
+    const-string v1, "个笔刷因开启了版权保护，无法恢复"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

@@ -1072,11 +1072,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "ARdQ"
+    const-string v3, "id:"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1147,11 +1145,9 @@
     .line 20
     new-instance p1, Ljava/text/SimpleDateFormat;
 
-    const-string v0, "EQoTCV8iLF0UDFMiOEgCDEoDGw=="
+    const-string v0, "yyyy-MM-dd HH:mm:ss"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
 
@@ -1174,11 +1170,9 @@
     .line 22
     new-instance v0, Ljava/text/SimpleDateFormat;
 
-    const-string v3, "EQoTCV8iLF0UDA=="
+    const-string v3, "yyyy-MM-dd"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
 

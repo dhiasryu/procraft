@@ -188,12 +188,10 @@
 .method private synthetic lambda$setPreviewCameraPos$0(Landroid/animation/ValueAnimator;)V
     .locals 2
 
-    const-string v0, "GxALHBc="
+    const-string v0, "scale"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/animation/ValueAnimator;->getAnimatedValue(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -626,12 +624,10 @@
     iput-object p1, p0, Lnet/huanci/paintlib/views/D3NavigatorView;->mAnimator:Landroid/animation/ValueAnimator;
 
     :cond_0
-    const-string p1, "GxALHBc="
+    const-string p1, "scale"
 
     .line 7
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     const/4 v1, 0x2
 

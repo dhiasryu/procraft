@@ -66,12 +66,10 @@
 
     if-nez p1, :cond_0
 
-    const-string p1, "jfz7lcrshNTBgMfPn87jid/HjtDqlu3Khs3hj8j2mM3xh/7Vh8/r"
+    const-string p1, "发布失败，请检查网络连接！"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -232,11 +230,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "jfz7lcrsh/jgjfn1n87jiffagP76ldbeicTV"
+    const-string v1, "发布成功，自荐失败"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -271,12 +267,10 @@
     goto :goto_2
 
     :cond_3
-    const-string p1, "jfz7lcrsh/jgjfn1n87u"
+    const-string p1, "发布成功！"
 
     .line 13
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_SUCCESS:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -329,11 +323,9 @@
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "jfz7lcrshNTBgMfPn87u"
+    const-string v0, "发布失败！"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

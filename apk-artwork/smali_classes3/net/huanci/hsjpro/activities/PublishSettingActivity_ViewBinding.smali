@@ -22,12 +22,10 @@
     .line 2
     iput-object p1, p0, Lnet/huanci/hsjpro/activities/PublishSettingActivity_ViewBinding;->OooO0O0:Lnet/huanci/hsjpro/activities/PublishSettingActivity;
 
-    const-string v0, "DhoPHBZPRgIRDBoFMgcbFR8eNwMfEh4GAlc="
+    const-string v0, "field 'radioButton_public'"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatRadioButton;
 
@@ -41,12 +39,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/PublishSettingActivity;->radioButton_public:Landroidx/appcompat/widget/AppCompatRadioButton;
 
-    const-string v0, "DhoPHBZPRgIRDBoFMgcbFR8eNwMYGQQOFRVX"
+    const-string v0, "field 'radioButton_private'"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatRadioButton;
 
@@ -60,12 +56,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/PublishSettingActivity;->radioButton_private:Landroidx/appcompat/widget/AppCompatRadioButton;
 
-    const-string v0, "DhoPHBZPRgIRDBoFMgcbFR8eNxULHgFI"
+    const-string v0, "field 'radioButton_fans'"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatRadioButton;
 
@@ -79,12 +73,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/PublishSettingActivity;->radioButton_fans:Landroidx/appcompat/widget/AppCompatRadioButton;
 
-    const-string v0, "DhoPHBZPRgIRDBoFMgcbFR8eNxcFBRADBFc="
+    const-string v0, "field 'radioButton_double'"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatRadioButton;
 
@@ -98,12 +90,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/PublishSettingActivity;->radioButton_double:Landroidx/appcompat/widget/AppCompatRadioButton;
 
-    const-string v0, "DhoPHBZPRgISNwMfEh4GEhgvBhwdVw=="
+    const-string v0, "field 'rb_publish_now'"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatRadioButton;
 
@@ -117,12 +107,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/PublishSettingActivity;->rb_publish_now:Landroidx/appcompat/widget/AppCompatRadioButton;
 
-    const-string v0, "DhoPHBZPRgISNwMfEh4GEhgvGxACFRYaDRVX"
+    const-string v0, "field 'rb_publish_schedule'"
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatRadioButton;
 
@@ -136,12 +124,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/PublishSettingActivity;->rb_publish_schedule:Landroidx/appcompat/widget/AppCompatRadioButton;
 
-    const-string v0, "DhoPHBZPRgQGNwcDHRdI"
+    const-string v0, "field 'tv_time'"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -155,12 +141,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/PublishSettingActivity;->tv_time:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRgQGNwAJGBYaDRUvHBoaA1U="
+    const-string v0, "field 'tv_schdule_tips'"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -174,12 +158,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/PublishSettingActivity;->tv_schdule_tips:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRhwcNwcDHRdI"
+    const-string v0, "field 'll_time'"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/LinearLayout;
 
@@ -193,12 +175,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/PublishSettingActivity;->ll_time:Landroid/widget/LinearLayout;
 
-    const-string v0, "DhoPHBZPRhwcNwMfEh4GEhgvGxACFRYaDRVX"
+    const-string v0, "field 'll_publish_schedule'"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/LinearLayout;
 
@@ -212,12 +192,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/PublishSettingActivity;->ll_publish_schedule:Landroid/widget/LinearLayout;
 
-    const-string v0, "DhoPHBZPRgQfGBELAlU="
+    const-string v0, "field 'topbar'"
 
     .line 13
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/TopBar;
 
@@ -231,12 +209,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/PublishSettingActivity;->topbar:Lnet/huanci/hsjpro/views/TopBar;
 
-    const-string v0, "DhoPHBZPRhMfBgcPHgY5CBUHTw=="
+    const-string v0, "field 'contentView'"
 
     .line 14
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/LinearLayout;
 
@@ -312,11 +288,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "KhoEFBsBBgNQCR8YFRMLGFATBBYLAhcLTw=="
+    const-string v1, "Bindings already cleared."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

@@ -134,21 +134,17 @@
 
     invoke-direct {p1}, Lcom/ishumei/sdk/captcha/SmCaptchaWebView$SmOption;-><init>()V
 
-    const-string v1, "IjALKSULLUI+CR8aIx9ZGwAeDR0="
+    const-string v1, "JCaYWdL2NalpSm6zpnen"
 
     .line 9
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Lcom/ishumei/sdk/captcha/SmCaptchaWebView$SmOption;->setOrganization(Ljava/lang/String;)V
 
-    const-string v1, "DBYMEQcDFQ=="
+    const-string v1, "default"
 
     .line 10
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Lcom/ishumei/sdk/captcha/SmCaptchaWebView$SmOption;->setAppId(Ljava/lang/String;)V
 
@@ -161,12 +157,10 @@
 
     if-eqz v1, :cond_0
 
-    const-string v1, "Gx8DFBc="
+    const-string v1, "slide"
 
     .line 12
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Lcom/ishumei/sdk/captcha/SmCaptchaWebView$SmOption;->setMode(Ljava/lang/String;)V
 
@@ -191,22 +185,18 @@
 
     if-eq v0, p1, :cond_1
 
-    const-string v0, "EBoE"
+    const-string v0, "xin"
 
     .line 16
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "AR0DBFIJABkcDRdQ"
+    const-string v2, "init failed:"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

@@ -38,12 +38,10 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    const-string p1, "BwMaHy0BDgQTACwCGRwb"
+    const-string p1, "oppo_notch_hint"
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     const/4 v0, 0x1
 

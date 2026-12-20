@@ -64,11 +64,9 @@
     :sswitch_0
     const-class p1, Lnet/huanci/paintlib/model/gradientMap/GradientMapSaveModel;
 
-    const-string v0, "DwELFBsKDwQ="
+    const-string v0, "gradient"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lnet/huanci/hsjpro/views/GradientMapSettingView$OooOO0O;->OooO0oo:Lnet/huanci/hsjpro/views/GradientMapSettingView;
 

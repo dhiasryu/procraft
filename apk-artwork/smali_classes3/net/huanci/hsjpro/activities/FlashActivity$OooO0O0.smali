@@ -89,22 +89,19 @@
     return-void
 
     :cond_0
-    const-string p2, "EBoEXRMLTCACBzIO"
+    const-string p2, "xin-ad-ProAd"
 
     .line 2
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, p2
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "AR0DBCQGBAdQSJvt2pfY0Jfq7JbTz5f+65X6yJvXzZTn8ZX691M="
+    const-string v2, "initView  自己的广告加载成功 "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -149,27 +146,22 @@
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    const-string v2, "Dh8LAxowABQvGxsFBy0bExETAw=="
+    const-string v2, "flash_ad_show_track"
 
     .line 6
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
-    const-string v4, "gPTAmOLKhMnPjeLg"
+    const-string v4, "自营广告"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-interface {v0, v3, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 7
     iget-object v3, p0, Lnet/huanci/hsjpro/activities/FlashActivity$OooO0O0;->OooOO0o:Lnet/huanci/hsjpro/activities/FlashActivity;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const-wide/16 v4, 0x0
 
@@ -272,29 +264,23 @@
 
     move-result-object v0
 
-    const-string v1, "CRc5EQQKLB8UDR8="
+    const-string v1, "adSaveModel"
 
     .line 16
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1, v0}, Lo00Oo00/o00OO0OO;->o000OO0O(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 17
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "KTc1IzM5JC89JzcvPFKL3u2VxeuPzeGK6P2W/cOM/dxSQQ=="
+    const-string v2, "AD_SAVE_MODEL 保存当前数据= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -340,22 +326,18 @@
     return-void
 
     :cond_0
-    const-string p1, "EBoEXRMLTCACBzIO"
+    const-string p1, "xin-ad-ProAd"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "AR0DBCQGBAdQSJvt2pfY0Jfq7JbTz5f+65X6yJvXzZfL0JjEzQ=="
+    const-string v1, "initView  自己的广告加载失败"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

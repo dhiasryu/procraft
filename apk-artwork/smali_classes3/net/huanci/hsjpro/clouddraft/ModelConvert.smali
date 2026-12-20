@@ -34,11 +34,9 @@
 .method public final OooO00o(Lnet/huanci/hsjpro/clouddraft/model/RemoteCloudDraft;)Lnet/huanci/hsjpro/clouddraft/model/CloudDraft;
     .locals 41
 
-    const-string v0, "VAcCGQFR"
+    const-string v0, "<this>"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     move-object/from16 v1, p1
 
@@ -239,11 +237,9 @@
 
     move-object/from16 v0, p1
 
-    const-string v1, "VAcCGQFR"
+    const-string v1, "<this>"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -287,11 +283,9 @@
 
     move-result-object v4
 
-    const-string v2, "DhwGFBcdLxEdDQ=="
+    const-string v2, "folderName"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v4, v2}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -333,11 +327,9 @@
 
     move-result-object v14
 
-    const-string v2, "DQsaHwAbJQIRDgcjHhQATwQZHB8P"
+    const-string v2, "exportDraftInfo.title"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v14, v2}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -352,11 +344,9 @@
 
     move-result-object v2
 
-    const-string v3, "DQsaHwAbJQIRDgcjHhQATwARGhYEBDQADRQVGjoO"
+    const-string v3, "exportDraftInfo.parentFolderId"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v2, v3}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -369,11 +359,9 @@
 
     move-result-object v3
 
-    const-string v15, "DQsaHwAbJQIRDgcjHhQATxMCDRIeFSYGDBU="
+    const-string v15, "exportDraftInfo.createTime"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-static {v3, v15}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -442,21 +430,17 @@
 .method public final OooO0OO(Lnet/huanci/hsjpro/clouddraft/model/RemoteCloudDraftFile;Ljava/lang/String;J)Lnet/huanci/hsjpro/clouddraft/model/CloudDraftFile;
     .locals 12
 
-    const-string v0, "VAcCGQFR"
+    const-string v0, "<this>"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     move-object v1, p1
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "DAELFgYmBQ=="
+    const-string v0, "draftId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     move-object v4, p2
 
@@ -504,11 +488,9 @@
 .method public final OooO0Oo(Lnet/huanci/hsjpro/clouddraft/model/RemoteCloudDraftFolder;)Lnet/huanci/hsjpro/clouddraft/model/CloudDraftFolder;
     .locals 22
 
-    const-string v0, "VAcCGQFR"
+    const-string v0, "<this>"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     move-object/from16 v1, p1
 
@@ -632,11 +614,9 @@
 .method public final OooO0o(Lnet/huanci/hsjpro/clouddraft/model/CloudDraftFolder;)Lnet/huanci/paintlib/model/DraftFolderModel;
     .locals 3
 
-    const-string v0, "VAcCGQFR"
+    const-string v0, "<this>"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -700,11 +680,9 @@
 .method public final OooO0o0(Lnet/huanci/paintlib/model/DraftFolderModel;)Lnet/huanci/hsjpro/clouddraft/model/CloudDraftFolder;
     .locals 3
 
-    const-string v0, "VAcCGQFR"
+    const-string v0, "<this>"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -718,11 +696,9 @@
 
     move-result-object v1
 
-    const-string v2, "DAELFgYpDhwUDQEnHxYKDV4ZDA=="
+    const-string v2, "draftFolderModel.id"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -733,11 +709,9 @@
 
     move-result-object v1
 
-    const-string v2, "DAELFgYpDhwUDQEnHxYKDV4ACQEPHgYmBQ=="
+    const-string v2, "draftFolderModel.parentId"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -748,11 +722,9 @@
 
     move-result-object v1
 
-    const-string v2, "DAELFgYpDhwUDQEnHxYKDV4eCR4P"
+    const-string v2, "draftFolderModel.name"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 

@@ -60,11 +60,9 @@
     .line 1
     iget-object p1, p0, Lo00Oo00/o00OOOOo$OooO00o;->OooO0o:Lo00OO0oO/OooO0OO;
 
-    const-string p2, "jMvUlvjKhNTBgMfPn87jid/HjtDqlu3Khs3hj8j2n87u"
+    const-string p2, "举报失败，请检查网络！"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-interface {p1, p2}, Lo00OO0oO/OooO0OO;->OooO00o(Ljava/lang/Object;)V
 
@@ -117,12 +115,10 @@
     goto :goto_0
 
     :cond_0
-    const-string p2, "jdfbmMbKjszx"
+    const-string p2, "失败！"
 
     .line 4
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     if-eqz p1, :cond_1
 

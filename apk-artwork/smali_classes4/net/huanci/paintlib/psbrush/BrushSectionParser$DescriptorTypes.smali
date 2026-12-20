@@ -65,11 +65,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/psbrush/BrushSectionParser$DescriptorTypes;
 
-    const-string v1, "KR8DEQE="
+    const-string v1, "Alias"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -82,11 +80,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/psbrush/BrushSectionParser$DescriptorTypes;
 
-    const-string v3, "KhwFHBcODw=="
+    const-string v3, "Boolean"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -99,11 +95,9 @@
     .line 3
     new-instance v3, Lnet/huanci/paintlib/psbrush/BrushSectionParser$DescriptorTypes;
 
-    const-string v5, "OwcYGRwI"
+    const-string v5, "String"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -116,11 +110,9 @@
     .line 4
     new-instance v5, Lnet/huanci/paintlib/psbrush/BrushSectionParser$DescriptorTypes;
 
-    const-string v7, "Kx8LAwE="
+    const-string v7, "Class"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -133,11 +125,9 @@
     .line 5
     new-instance v7, Lnet/huanci/paintlib/psbrush/BrushSectionParser$DescriptorTypes;
 
-    const-string v9, "LBYZEwAGEQQfGg=="
+    const-string v9, "Descriptor"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -150,11 +140,9 @@
     .line 6
     new-instance v9, Lnet/huanci/paintlib/psbrush/BrushSectionParser$DescriptorTypes;
 
-    const-string v11, "LR0fHRcdAAQVDA=="
+    const-string v11, "Enumerated"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 
@@ -167,11 +155,9 @@
     .line 7
     new-instance v11, Lnet/huanci/paintlib/psbrush/BrushSectionParser$DescriptorTypes;
 
-    const-string v13, "Lh8FEQY="
+    const-string v13, "Float"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/4 v14, 0x6
 
@@ -186,11 +172,9 @@
     .line 8
     new-instance v8, Lnet/huanci/paintlib/psbrush/BrushSectionParser$DescriptorTypes;
 
-    const-string v9, "IR0eFRUKEw=="
+    const-string v9, "Integer"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v13, 0x7
 
@@ -203,11 +187,9 @@
     .line 9
     new-instance v9, Lnet/huanci/paintlib/psbrush/BrushSectionParser$DescriptorTypes;
 
-    const-string v14, "JBoZBA=="
+    const-string v14, "List"
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
 
     const/16 v15, 0x8
 
@@ -220,11 +202,9 @@
     .line 10
     new-instance v12, Lnet/huanci/paintlib/psbrush/BrushSectionParser$DescriptorTypes;
 
-    const-string v13, "JgYGHA=="
+    const-string v13, "Null"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/16 v14, 0x9
 
@@ -239,11 +219,9 @@
     .line 11
     new-instance v10, Lnet/huanci/paintlib/psbrush/BrushSectionParser$DescriptorTypes;
 
-    const-string v11, "JxEAFREbMxUWGhYEExc="
+    const-string v11, "ObjectRefrence"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/16 v13, 0xa
 
@@ -256,11 +234,9 @@
     .line 12
     new-instance v11, Lnet/huanci/paintlib/psbrush/BrushSectionParser$DescriptorTypes;
 
-    const-string v14, "OBIeGA=="
+    const-string v14, "Path"
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
 
     const/16 v15, 0xb
 
@@ -275,11 +251,9 @@
     .line 13
     new-instance v6, Lnet/huanci/paintlib/psbrush/BrushSectionParser$DescriptorTypes;
 
-    const-string v7, "PR0DBDQDDhEE"
+    const-string v7, "UnitFloat"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/16 v14, 0xc
 
@@ -294,11 +268,9 @@
     .line 14
     new-instance v4, Lnet/huanci/paintlib/psbrush/BrushSectionParser$DescriptorTypes;
 
-    const-string v5, "PDc+MQ=="
+    const-string v5, "TDTA"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v7, 0xd
 

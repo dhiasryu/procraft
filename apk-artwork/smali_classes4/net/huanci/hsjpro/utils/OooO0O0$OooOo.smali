@@ -140,12 +140,10 @@
 
     if-nez v0, :cond_3
 
-    const-string v0, "gP3dlf35hP/yjubaldbeicTVh8/r"
+    const-string v0, "获取参数失败！"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -234,12 +232,10 @@
 
     if-ne v0, v3, :cond_5
 
-    const-string v0, "AhIcEQEMExkAHEkfAB4AABQkDR4aHBMbBCMFCxAPAwFHRlVBTABNWQ=="
+    const-string v0, "javascript:uploadTemplateSuccess('%1$s')"
 
     .line 16
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-array v1, v1, [Ljava/lang/Object;
 
@@ -262,12 +258,10 @@
     goto :goto_1
 
     :cond_5
-    const-string v0, "AhIcEQEMExkAHEkfAB4AABQ9HQcDOR8IMgUTCxYZA1pIREFUG1RD"
+    const-string v0, "javascript:uploadMutiImgSuccess('%1$s')"
 
     .line 17
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-array v1, v1, [Ljava/lang/Object;
 
@@ -291,12 +285,10 @@
 
     :cond_6
     :goto_0
-    const-string v0, "AhIcEQEMExkAHEkfAB4AABQyGgYZGCEaAhMVGwBCV1deRQNXQQ=="
+    const-string v0, "javascript:uploadBrushSuccess('%1$s')"
 
     .line 18
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-array v1, v1, [Ljava/lang/Object;
 

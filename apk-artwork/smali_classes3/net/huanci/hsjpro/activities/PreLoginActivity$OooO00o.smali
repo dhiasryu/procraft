@@ -71,12 +71,10 @@
 
     invoke-direct {p1, v0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v0, "GAYIHBscCSQJGBY="
+    const-string v0, "publishType"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lnet/huanci/hsjpro/activities/PreLoginActivity$OooO00o;->OooO0oO:Lnet/huanci/hsjpro/activities/PreLoginActivity;
 
@@ -86,12 +84,10 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string v0, "AQAyHT4ABhke"
+    const-string v0, "isXmLogin"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x1
 

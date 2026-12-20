@@ -45,12 +45,10 @@
 
     invoke-static {p1, v0}, Lnet/huanci/hsjpro/activities/BackupActivity;->o000ooOO(Lnet/huanci/hsjpro/activities/BackupActivity;Lnet/huanci/hsjpro/model/baidu/BaiduTokenModel;)Lnet/huanci/hsjpro/model/baidu/BaiduTokenModel;
 
-    const-string p1, "HBwBFRwwDB8UDR8="
+    const-string p1, "token_model"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     const-string v0, ""
 

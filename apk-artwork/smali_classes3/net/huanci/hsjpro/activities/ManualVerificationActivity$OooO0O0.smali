@@ -69,12 +69,10 @@
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/activities/BaseActivity;->dismissBaseLoadingDialog()V
 
-    const-string p1, "jvz6lMjLhNTBgMfP"
+    const-string p1, "提交失败"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -143,12 +141,10 @@
 
     invoke-direct {p1, p2}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string p2, "jvHCl+jrhuTDgNzdlcXdhsv/jvv6lfjwh//gjMnOn87jhN7ojuXTlcLphOzYXEuPwP2J9saV7vaP3v6J6eCVxtKM0MqA3fyYx8SP7NqJ1/iW6dxHldz3h+bJgfPwl+3Kh+/Vjufck/Lt"
+    const-string p2, "您的申请已经成功提交，官方将在48小时内完成审核，请在消息-官方通知查收。"
 
     .line 7
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOoo(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 
@@ -184,7 +180,7 @@
     goto :goto_1
 
     :cond_0
-    const-string p2, "jvz6lMjLhNTBgMfP"
+    const-string p2, "提交失败"
 
     if-eqz p1, :cond_2
 
@@ -195,9 +191,8 @@
 
     if-nez v0, :cond_1
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, p2
 
     goto :goto_0
 
@@ -215,9 +210,8 @@
 
     .line 14
     :cond_2
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, p2
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

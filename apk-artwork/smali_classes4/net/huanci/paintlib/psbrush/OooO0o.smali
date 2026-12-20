@@ -111,11 +111,9 @@
     :cond_1
     new-instance p1, Landroid/nfc/FormatException;
 
-    const-string v0, "DBYaBBpPBAICBwE="
+    const-string v0, "depth error"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p1, v0}, Landroid/nfc/FormatException;-><init>(Ljava/lang/String;)V
 

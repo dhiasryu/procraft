@@ -55,12 +55,10 @@
     .line 3
     invoke-interface {v1}, Ljava/lang/Runnable;->run()V
 
-    const-string v0, "jePmlt/Kif35j9vVldbeicTV"
+    const-string v0, "同步草稿失败"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

@@ -49,11 +49,9 @@
     .line 1
     new-instance v0, Lnet/huanci/hsj/paint/anim2/NewAnimAudioActionsManager$AudioActionType;
 
-    const-string v1, "JjwkNQ=="
+    const-string v1, "NONE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -64,11 +62,9 @@
     .line 2
     new-instance v1, Lnet/huanci/hsj/paint/anim2/NewAnimAudioActionsManager$AudioActionType;
 
-    const-string v3, "KTcu"
+    const-string v3, "ADD"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -79,11 +75,9 @@
     .line 3
     new-instance v3, Lnet/huanci/hsj/paint/anim2/NewAnimAudioActionsManager$AudioActionType;
 
-    const-string v5, "KzsrPjUqPiY/JCYnNQ=="
+    const-string v5, "CHANGE_VOLUME"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -94,11 +88,9 @@
     .line 4
     new-instance v5, Lnet/huanci/hsj/paint/anim2/NewAnimAudioActionsManager$AudioActionType;
 
-    const-string v7, "LDYmNSYq"
+    const-string v7, "DELETE"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -109,11 +101,9 @@
     .line 5
     new-instance v7, Lnet/huanci/hsj/paint/anim2/NewAnimAudioActionsManager$AudioActionType;
 
-    const-string v9, "Kz8jIA=="
+    const-string v9, "CLIP"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -124,11 +114,9 @@
     .line 6
     new-instance v9, Lnet/huanci/hsj/paint/anim2/NewAnimAudioActionsManager$AudioActionType;
 
-    const-string v11, "Kzw6KQ=="
+    const-string v11, "COPY"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 
@@ -139,11 +127,9 @@
     .line 7
     new-instance v11, Lnet/huanci/hsj/paint/anim2/NewAnimAudioActionsManager$AudioActionType;
 
-    const-string v13, "JTw8NQ=="
+    const-string v13, "MOVE"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/4 v14, 0x6
 
@@ -154,11 +140,9 @@
     .line 8
     new-instance v13, Lnet/huanci/hsj/paint/anim2/NewAnimAudioActionsManager$AudioActionType;
 
-    const-string v15, "KzsrPjUqPiM5MjY="
+    const-string v15, "CHANGE_SIZE"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/4 v14, 0x7
 

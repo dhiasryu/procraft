@@ -66,11 +66,9 @@
     .line 1
     new-instance v0, Lnet/huanci/hsj/paint/anim2/GestureHandleItemType;
 
-    const-string v1, "JjwkNQ=="
+    const-string v1, "NONE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -81,11 +79,9 @@
     .line 2
     new-instance v0, Lnet/huanci/hsj/paint/anim2/GestureHandleItemType;
 
-    const-string v1, "LiErPTcwLTkjPA=="
+    const-string v1, "FRAME_LIST"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
@@ -96,11 +92,9 @@
     .line 3
     new-instance v0, Lnet/huanci/hsj/paint/anim2/GestureHandleItemType;
 
-    const-string v1, "PCErMzk="
+    const-string v1, "TRACK"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x2
 
@@ -111,11 +105,9 @@
     .line 4
     new-instance v0, Lnet/huanci/hsj/paint/anim2/GestureHandleItemType;
 
-    const-string v1, "KT0jPQ=="
+    const-string v1, "ANIM"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x3
 

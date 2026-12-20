@@ -61,11 +61,9 @@
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p1, "RJfV7ZfC+ZXA6Zr30pf035XU2Zve1Z3T4A=="
+    const-string p1, ",保存封面图失败！"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -82,20 +80,16 @@
 
     move-result-object p1
 
-    const-string v0, "HVMZEQQKQRQCCRUeUBEOEQQFGhZKEx0ZBAJQDhIDHBcL"
+    const-string v0, "u save draft capture cover failed"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Lnet/huanci/paintlib/manager/o00Oo0;->OooO(Ljava/lang/String;)V
 
-    const-string p1, "CxwcFQBPBxEZBA=="
+    const-string p1, "cover fail"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lnet/huanci/paintlib/manager/oo0o0Oo;->Oooo00O(Ljava/lang/String;)V
 

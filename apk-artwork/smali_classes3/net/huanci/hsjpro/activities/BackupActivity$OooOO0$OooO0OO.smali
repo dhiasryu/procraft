@@ -52,12 +52,10 @@
     .line 2
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0Oo(I)V
 
-    const-string v0, "ChIDFAcwBxkcDSwfAB4AABQvDhIDHA=="
+    const-string v0, "baidu_file_upload_fail"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-string v1, ""
 

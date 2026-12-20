@@ -50,11 +50,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "PDItLyIuJjUvPCo6NQ=="
+    const-string v0, "TAG_PAGE_TYPE"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/VerifyTipActivity;->OooOO0:Ljava/lang/String;
 
@@ -187,11 +185,9 @@
     .line 5
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/VerifyTipActivity;->tv_verify_type_other:Landroid/widget/TextView;
 
-    const-string v0, "jfbcldzsiNr8gNzrluTWhMz/"
+    const-string v0, "其它验证方式"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -201,11 +197,9 @@
     :cond_1
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/VerifyTipActivity;->tv_verify_type_other:Landroid/widget/TextView;
 
-    const-string v0, "jujelv/Nh/n7ju/Qlf3Y"
+    const-string v0, "更换手机号"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -235,11 +229,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "Qw=="
+    const-string v2, "+"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -306,17 +298,13 @@
 
     iget-object v1, p0, Lnet/huanci/hsjpro/activities/VerifyTipActivity;->OooO0oO:Ljava/lang/String;
 
-    const-string v2, "QC8OC0ESSCwUE0YXWC4LGkMNQQ=="
+    const-string v2, "(\\d{3})\\d{5}(\\d{3})"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v3, "TEJAWlhFS1RC"
+    const-string v3, "$1*****$2"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v2, v3}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -327,12 +315,10 @@
     goto :goto_0
 
     :cond_0
-    const-string v0, "ju/AltHvh8X7jfvalcXdhsvhjd3wl+jrh/n7ju/Qlf3Yjszx"
+    const-string v0, "未检测到已绑定的手机号！"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -415,12 +401,10 @@
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v1, "MjwkNS0sLjQ1"
+    const-string v1, "ZONE_CODE"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     sget-object v2, Lo00OO0o0/o00O0O;->OooO0oO:Lnet/huanci/hsjpro/model/LoginUser;
 
@@ -430,12 +414,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    const-string v1, "OBsFHhchFB0="
+    const-string v1, "PhoneNum"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget-object v2, p0, Lnet/huanci/hsjpro/activities/VerifyTipActivity;->OooO0oO:Ljava/lang/String;
 
@@ -581,20 +563,17 @@
 
     const/4 v1, 0x2
 
-    const-string v2, "Gx4ZLxEABRUvCx8DExk="
+    const-string v2, "sms_code_click"
 
     if-ne v0, v1, :cond_2
 
     .line 6
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
-    const-string v1, "gfTnl8/BhN/2j9Pr"
+    const-string v1, "重置密码"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -606,15 +585,12 @@
     if-ne v0, v1, :cond_3
 
     .line 7
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
-    const-string v1, "gN3Ul8/Bh+TfjMjyld3phtDx"
+    const-string v1, "设置支付密码"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -626,15 +602,12 @@
     if-ne v0, v1, :cond_4
 
     .line 8
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
-    const-string v1, "jMzElubWh/n7ju/Qlf3Y"
+    const-string v1, "修改手机号"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -646,24 +619,20 @@
     if-ne v0, v1, :cond_5
 
     .line 9
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
-    const-string v1, "ge74lcL+hMnEjtvLlc7g"
+    const-string v1, "青少年模式"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 10
     :cond_5
     :goto_0
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
     const-wide/16 v1, 0x0
 

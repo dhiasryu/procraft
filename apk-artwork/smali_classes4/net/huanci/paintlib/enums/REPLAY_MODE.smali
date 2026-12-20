@@ -28,11 +28,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/enums/REPLAY_MODE;
 
-    const-string v1, "OjY6PDM2Pj0/LDY1Pj09LDE8"
+    const-string v1, "REPLAY_MODE_NORMAL"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -43,11 +41,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/enums/REPLAY_MODE;
 
-    const-string v3, "OjY6PDM2Pj0/LDY1IyY9JD43PDsvPg=="
+    const-string v3, "REPLAY_MODE_STRENGTHEN"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 

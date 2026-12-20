@@ -33,12 +33,10 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "CQMaHBsMAAQZBx1FGgEAD0tQCxsLAgEKFU0lPDVHSA=="
+    const-string v0, "application/json; charset=UTF-8"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lokhttp3/MediaType;->parse(Ljava/lang/String;)Lokhttp3/MediaType;
 

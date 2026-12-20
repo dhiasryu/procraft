@@ -50,11 +50,9 @@
 .method public constructor <init>(Lo00Ooo0/OooOO0$OooO0O0;Landroid/graphics/Bitmap;)V
     .locals 1
 
-    const-string v0, "BBITFQAgEzcCBwYaIAAAFxkUDQE="
+    const-string v0, "layerOrGroupProvider"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 

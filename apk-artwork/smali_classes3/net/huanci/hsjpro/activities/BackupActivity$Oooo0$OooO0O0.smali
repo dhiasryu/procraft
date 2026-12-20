@@ -56,11 +56,9 @@
 
     invoke-direct {v0, v1}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "j+fblMjhhtPxj+jylc7thMjIh8/mlvPNhNT9jdftlMnSh+b3jMjcldbeicTVh8/mmN3Yh+ryjuTclMriidbxjuDnlM/zh+b3jMjcn87jifHkj8DRldzNh+z9jf7llfjGidfTjfXZ"
+    const-string v1, "由于磁盘异常，恢复备份文件失败，请暂时不要操作文件，联系客服协助解决"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 3
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOoo(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;

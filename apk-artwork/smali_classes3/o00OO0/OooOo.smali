@@ -40,11 +40,9 @@
 .method public static final OooO0OO(ZLkotlin/jvm/internal/Ref$IntRef;Landroid/view/View;Landroid/view/View;)V
     .locals 7
 
-    const-string v0, "TBsPGRUHFQ=="
+    const-string v0, "$height"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -72,12 +70,11 @@
     move v2, v0
 
     :goto_1
-    const-string v3, "GxAYHx4DOA=="
+    const-string v3, "scrollY"
 
     .line 3
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v3
 
     const/4 v5, 0x2
 
@@ -96,12 +93,11 @@
     .line 4
     invoke-virtual {v2, v0}, Landroid/animation/ObjectAnimator;->setRepeatCount(I)V
 
-    const-string v4, "GxsLAhcuDxkdCQcDHxw="
+    const-string v4, "shareAnimation"
 
     .line 5
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v4
 
     invoke-static {v2, v6}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -114,9 +110,7 @@
     invoke-virtual {v2, v6}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
     .line 8
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-static {v2, v4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -155,9 +149,7 @@
 
     .line 13
     :goto_3
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     new-array v4, v5, [I
 
@@ -172,12 +164,11 @@
     .line 14
     invoke-virtual {p1, v0}, Landroid/animation/ObjectAnimator;->setRepeatCount(I)V
 
-    const-string p2, "HQMGHxMLIB4ZBRIeGR0B"
+    const-string p2, "uploadAnimation"
 
     .line 15
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, p2
 
     invoke-static {p1, v3}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -190,9 +181,7 @@
     invoke-virtual {p1, v3}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
     .line 18
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p1, p2}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -235,11 +224,9 @@
 .method public final OooO0O0(Lnet/huanci/hsjpro/activities/PaintActivity;Landroid/view/View;Landroid/view/View;Z)V
     .locals 2
 
-    const-string v0, "GBIDHgYuAgQZHhoeCQ=="
+    const-string v0, "paintActivity"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 

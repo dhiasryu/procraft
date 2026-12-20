@@ -67,12 +67,10 @@
 
     invoke-direct {p1}, Landroid/content/Intent;-><init>()V
 
-    const-string v0, "HAoaFQ=="
+    const-string v0, "type"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x1
 

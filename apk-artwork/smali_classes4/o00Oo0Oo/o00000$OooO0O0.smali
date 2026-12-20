@@ -60,11 +60,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "jMvhmM/ShNTBgMfPn87jif7Hjfz8luTohcvGjMzLlvPAhNTBgMfPn87j"
+    const-string v1, "下载失败，获取文件信息失败，"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -97,12 +95,10 @@
 
     move-result-object p1
 
-    const-string p2, "juXtlMnZhc/RjvLFmPzYhP/mjdfbmMbKjszx"
+    const-string p2, "文件信息获取失败！"
 
     .line 2
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     const/4 v0, 0x1
 
@@ -211,12 +207,11 @@
 
     if-ne v1, v2, :cond_3
 
-    const-string p1, "jejUl/void/Wj8jslM3Oh/HfjuzPmN3NhNTBgMfPn87u"
+    const-string p1, "图片详细信息查询失败！"
 
     .line 12
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, p1
 
     goto :goto_1
 
@@ -230,12 +225,11 @@
 
     if-ne v1, v2, :cond_4
 
-    const-string p1, "jfbblMjEhuvejc7/luTohcvGjMvglM7PifD1jMzLlvPAh+/VgNzIldbeicTVh8/mmN3Yhtj9jePkmfXiid/lh8/r"
+    const-string p1, "共享目录文件上传者信息查询失败，请稍后重试！"
 
     .line 14
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, p1
 
     goto :goto_1
 
@@ -249,12 +243,11 @@
 
     if-ne v1, v2, :cond_5
 
-    const-string p1, "jfbblMjEhuvejc7/mfvbh+3zjdfbmMbKjsz8gNzdmfLvhPfKj+rUlcjJhcrhj+jymfXih+bAj+rRlc/6jszx"
+    const-string p1, "共享目录鉴权失败，请退出百度云盘重新登录！"
 
     .line 16
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, p1
 
     goto :goto_1
 
@@ -268,12 +261,11 @@
 
     if-ne v1, v2, :cond_6
 
-    const-string p1, "juXtlMnZhO/Kj9LqlM3Oh/HfjuzPmN3NhNTBgMfPn87u"
+    const-string p1, "文件基础信息查询失败！"
 
     .line 18
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, p1
 
     goto :goto_1
 

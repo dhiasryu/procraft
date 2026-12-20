@@ -51,11 +51,9 @@
     monitor-enter p0
 
     :try_start_0
-    const-string v0, "HhoOFR0/AAIEOBIeGA=="
+    const-string v0, "videoPartPath"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 

@@ -49,11 +49,9 @@
 
     iget-object p1, p1, Lnet/huanci/hsjpro/views/MutilsBanner;->tag:Ljava/lang/String;
 
-    const-string v0, "jM7Klt/MhOzYjM7Vl+bHh+fXj/ril/DWhPfLjMnhlMnZh/7VjfzJn87jhcj7jtPtlurAhcv+WZbW8JfI6p/M5JfSypbV55TN+5rA/JrA1pbr3JXn0pbX2wMVHDwEMhMBDxUCJBoZBBcBBAKf1P+OyPmJwfeU0/1alc7vhNf7gN3Ll9z4"
+    const-string v0, "你正在使用旧版点击事件接口，下标是从1开始，为了体验请更换为setOnBannerListener，下标从0开始计算"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 

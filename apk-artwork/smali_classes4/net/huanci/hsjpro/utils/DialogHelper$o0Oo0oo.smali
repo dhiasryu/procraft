@@ -47,11 +47,9 @@
 
     move-result-object v0
 
-    const-string v1, "Cx8DABAAAAIU"
+    const-string v1, "clipboard"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/app/Application;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -59,12 +57,10 @@
 
     check-cast v0, Landroid/content/ClipboardManager;
 
-    const-string v1, "HQMGHxMLJAICBwE="
+    const-string v1, "uploadError"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget-object v2, p0, Lnet/huanci/hsjpro/utils/DialogHelper$o0Oo0oo;->OooO0o:Ljava/lang/StringBuilder;
 

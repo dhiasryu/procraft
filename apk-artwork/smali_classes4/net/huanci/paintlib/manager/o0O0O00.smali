@@ -40,27 +40,21 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "OxIcFSAKEgQfGhYiFR4fBAI="
+    const-string v0, "SaveRestoreHelper"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "GxIcFS0dBAMEBwEPLxAdFAMY"
+    const-string v0, "save_restore_brush"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0OO:Ljava/lang/String;
 
-    const-string v0, "NxEB"
+    const-string v0, "_bk"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0Oo:Ljava/lang/String;
 
@@ -355,7 +349,7 @@
 .method public final OooO0O0(Lnet/huanci/paintlib/manager/o0O0O00$OooO00o;)Z
     .locals 6
 
-    const-string v0, "RA=="
+    const-string v0, ","
 
     const/4 v1, 0x1
 
@@ -389,9 +383,8 @@
 
     .line 4
     :cond_0
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v0
 
     invoke-virtual {v2, v3}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -408,9 +401,7 @@
 
     .line 6
     :cond_1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -519,11 +510,9 @@
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p1, "NwALBhcwExUDHR8e"
+    const-string p1, "_save_result"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -537,12 +526,10 @@
 .method public OooO0oO(Lnet/huanci/paintlib/manager/o0O0O00$OooO00o;Landroid/content/Context;)V
     .locals 1
 
-    const-string v0, "GhYZFQY9BAMEBwEPIwYOFRU="
+    const-string v0, "resetRestoreState"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0o(Ljava/lang/String;)V
 
@@ -575,12 +562,10 @@
     monitor-enter p0
 
     :try_start_0
-    const-string v0, "GhYZBB0dBA=="
+    const-string v0, "restore"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0o(Ljava/lang/String;)V
 
@@ -626,12 +611,10 @@
     goto :goto_0
 
     :cond_2
-    const-string p4, "GhYZBB0dBFBG"
+    const-string p4, "restore 6"
 
     .line 6
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p4}, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0o(Ljava/lang/String;)V
 
@@ -649,12 +632,10 @@
 
     move-result v3
 
-    const-string v4, "GhYZBB0dBFBB"
+    const-string v4, "restore 1"
 
     .line 9
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-static {v4}, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0o(Ljava/lang/String;)V
 
@@ -687,12 +668,10 @@
 
     move-result v3
 
-    const-string p4, "GhYZBB0dBFBC"
+    const-string p4, "restore 2"
 
     .line 13
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p4}, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0o(Ljava/lang/String;)V
 
@@ -709,12 +688,10 @@
 
     invoke-static {p4, v2}, Lo00o0o00/o0000Ooo;->OooO0oo(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string p4, "GhYZBB0dBFBD"
+    const-string p4, "restore 3"
 
     .line 15
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p4}, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0o(Ljava/lang/String;)V
 
@@ -734,11 +711,9 @@
 
     invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v5, "Nw=="
+    const-string v5, "_"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -756,12 +731,10 @@
 
     invoke-static {p2, p4, v2}, LOooOOO0/OooO0O0;->OooOOO0(Landroid/content/Context;Ljava/io/File;Ljava/io/File;)Z
 
-    const-string p4, "GhYZBB0dBFBE"
+    const-string p4, "restore 4"
 
     .line 17
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p4}, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0o(Ljava/lang/String;)V
 
@@ -779,12 +752,10 @@
 
     invoke-static {p4, v2}, Lo00o0o00/o0000Ooo;->OooO0oo(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string p4, "GhYZBB0dBFBF"
+    const-string p4, "restore 5"
 
     .line 19
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p4}, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0o(Ljava/lang/String;)V
     :try_end_1
@@ -800,12 +771,10 @@
     const/4 v3, 0x0
 
     :try_start_2
-    const-string p4, "GhYZBB0dBFBH"
+    const-string p4, "restore 7"
 
     .line 20
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p4}, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0o(Ljava/lang/String;)V
 
@@ -824,12 +793,10 @@
 
     invoke-interface {p4, v2, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string p4, "GhYZBB0dBC8RGywIAgccCS8IBQ=="
+    const-string p4, "restore_as_brush_xm"
 
     .line 22
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p4, v3}, Lo00o0o00/o0000Ooo;->OooO0o(Ljava/lang/String;Z)V
 
@@ -892,12 +859,10 @@
     monitor-enter p0
 
     :try_start_0
-    const-string v0, "GxIcFQ=="
+    const-string v0, "save"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0o(Ljava/lang/String;)V
 
@@ -981,12 +946,10 @@
 
     move-result v0
 
-    const-string v1, "GxIcFVJe"
+    const-string v1, "save 1"
 
     .line 11
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1}, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0o(Ljava/lang/String;)V
 
@@ -1018,12 +981,10 @@
 
     move-result v0
 
-    const-string p3, "GxIcFVJd"
+    const-string p3, "save 2"
 
     .line 15
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-static {p3}, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0o(Ljava/lang/String;)V
 
@@ -1040,12 +1001,10 @@
     .line 17
     invoke-virtual {p0, p1, p2}, Lnet/huanci/paintlib/manager/o0O0O00;->OooO(Lnet/huanci/paintlib/manager/o0O0O00$OooO00o;Landroid/content/Context;)Z
 
-    const-string p1, "GxIcFVJc"
+    const-string p1, "save 3"
 
     .line 18
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0o(Ljava/lang/String;)V
 
@@ -1055,12 +1014,10 @@
     :cond_4
     invoke-virtual {p0, p1, p2}, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0OO(Lnet/huanci/paintlib/manager/o0O0O00$OooO00o;Landroid/content/Context;)V
 
-    const-string p1, "GxIcFVJb"
+    const-string p1, "save 4"
 
     .line 20
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0o(Ljava/lang/String;)V
 
@@ -1085,12 +1042,10 @@
     .line 22
     invoke-virtual {p0, p1, p2, p3, v0}, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0oo(Lnet/huanci/paintlib/manager/o0O0O00$OooO00o;Landroid/content/Context;ZLo00o00o0/OooOO0;)V
 
-    const-string p3, "GxIcFVJa"
+    const-string p3, "save 5"
 
     .line 23
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-static {p3}, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0o(Ljava/lang/String;)V
 
@@ -1119,12 +1074,10 @@
     .line 26
     invoke-virtual {p0, p1, p2, v2, p4}, Lnet/huanci/paintlib/manager/o0O0O00;->OooOO0(Lnet/huanci/paintlib/manager/o0O0O00$OooO00o;Landroid/content/Context;ZZ)V
 
-    const-string p1, "GxIcFVJZ"
+    const-string p1, "save 6"
 
     .line 27
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0o(Ljava/lang/String;)V
     :try_end_1
@@ -1135,12 +1088,10 @@
 
     :catch_0
     :try_start_2
-    const-string p1, "GxIcFVJY"
+    const-string p1, "save 7"
 
     .line 28
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lnet/huanci/paintlib/manager/o0O0O00;->OooO0o(Ljava/lang/String;)V
     :try_end_2

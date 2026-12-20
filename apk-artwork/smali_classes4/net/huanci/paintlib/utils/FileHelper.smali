@@ -535,12 +535,10 @@
 .method public static OooO0o0(Ljava/lang/String;)Z
     .locals 1
 
-    const-string v0, "My02Ay4zTkpaV1FWTg4zEQszBgcYHA8ySlhPUi9EKywzEiwAEzAEBAADHC1bQVk="
+    const-string v0, "[^\\s\\\\/:*?\"<>|\\p{Cntrl}]+(?:\\.[^\\s\\p{Cntrl}]+)*"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 2
     invoke-virtual {p0, v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z

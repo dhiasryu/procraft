@@ -58,11 +58,9 @@
 
     move-result-object p1
 
-    const-string v0, "jejUl/vo"
+    const-string v0, "图片"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -70,12 +68,10 @@
 
     if-eqz p1, :cond_3
 
-    const-string p1, "jc75lfvihc3sjeDrlf7qhODbjejUl/vojsz8jMvnmPHSh+vEjufTltLoht3O"
+    const-string p1, "当前作品包含图片，不能更改标签"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_INFO:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

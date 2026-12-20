@@ -942,7 +942,7 @@
 
     move-result v0
 
-    const-string v2, "gNzPl+bUhtzkjcTYlc7vhODfj/rilu/shc/tjvnOn87jhcj9jufFlv7uhczQjuHHleHJHw=="
+    const-string v2, "该画笔已开启版权保护，不支持传播哦~"
 
     if-ne v0, v5, :cond_2
 
@@ -954,9 +954,8 @@
     if-eqz v0, :cond_4
 
     .line 11
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v2
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -1000,12 +999,10 @@
 
     if-ne p1, v3, :cond_3
 
-    const-string p1, "gNzPl+bUhtzkjcTYlc7vhODfj/rilu/shc/tjvnOn87jhcv1jfzFlMrlhczQgPTZmMbChcnAgPPvlu7DhcrKj8jyl+bUhcrhj+jyDg=="
+    const-string p1, "该画笔已开启版权保护，仅可上传至购买者本人绘画云盘~"
 
     .line 15
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -1013,9 +1010,8 @@
 
     .line 16
     :cond_3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v2
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -1454,11 +1450,9 @@
 
     invoke-virtual {v2, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v9, "Rw=="
+    const-string v9, "/"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-virtual {v2, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1511,21 +1505,17 @@
 
     invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p1, "SJTH+Q=="
+    const-string p1, " 等"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v2, v8}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string p1, "jMvAl977hPjH"
+    const-string p1, "个笔刷"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1543,11 +1533,9 @@
 
     invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p1, "SJTG5Jfn1g=="
+    const-string p1, " 笔刷"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1581,11 +1569,9 @@
 
     invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p1, "jcTYlc7vhODfj/rilu/shc/tjvnOn87jhcj9jufFlv7uhcj6jM/KmenphMjyjeDMDg=="
+    const-string p1, "已开启版权保护，不支持上传集市哦~"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1612,11 +1598,9 @@
 
     invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p1, "jcTYlc7vhODfj/rilu/shc/tjvnOn87jhcv1jfzFlMrlhczQgPTZmMbChcnAgPPvlu7DhcrKj8jyl+bUhcrhj+jyDg=="
+    const-string p1, "已开启版权保护，仅可上传至购买者本人绘画云盘~"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1634,11 +1618,9 @@
 
     invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p1, "jcTYlc7vhODfj/rilu/shc/tjvnOn87jhcj9jufFlv7uhczQjuHHleHJHw=="
+    const-string p1, "已开启版权保护，不支持传播哦~"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1674,12 +1656,10 @@
     :cond_15
     if-lez v8, :cond_16
 
-    const-string p1, "gfPjlMrChuTLj9/+lcXdhMzwjePFl/vnh+3zjMz3lvjLjsz8jMvnlubAh/zxjM/KluDChOPWFg=="
+    const-string p1, "选中画笔已开启版权保护，不支持传播哦~"
 
     .line 71
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

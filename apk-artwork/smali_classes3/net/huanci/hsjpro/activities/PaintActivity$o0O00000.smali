@@ -84,12 +84,10 @@
 
     if-eqz v0, :cond_b
 
-    const-string v2, "CxIEBhMcPgMZEhY1ExoODxcVNwEPBA=="
+    const-string v2, "canvas_size_change_ret"
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Landroid/content/Intent;->getSerializableExtra(Ljava/lang/String;)Ljava/io/Serializable;
 
@@ -186,11 +184,9 @@
     .line 13
     iget-object v2, p0, Lnet/huanci/hsjpro/activities/PaintActivity$o0O00000;->OooO:Lnet/huanci/hsjpro/activities/PaintActivity;
 
-    const-string v3, "GxYGFREbKB4UDQs="
+    const-string v3, "selectIndex"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v3, v1}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
@@ -210,12 +206,10 @@
 
     if-eqz v0, :cond_b
 
-    const-string v2, "HAoaFQ=="
+    const-string v2, "type"
 
     .line 15
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2, v3}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
@@ -228,11 +222,9 @@
     .line 16
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/PaintActivity$o0O00000;->OooO0oo:Landroid/content/Intent;
 
-    const-string v2, "AR4NIBMbCQ=="
+    const-string v2, "imgPath"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -326,12 +318,10 @@
     goto :goto_0
 
     :cond_9
-    const-string v0, "gNTsmdD+h+LdjufUme7vidbxjv3ilu/sh/LcjsbEltPph+3zger6n87jid/Hjfrnlczvid7Oj87EXZTy4pnp+JvV65rO7Zje1pTX3g=="
+    const-string v0, "视频播放需要授权悬浮框权限，请前往设置-权限进行设置"
 
     .line 27
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

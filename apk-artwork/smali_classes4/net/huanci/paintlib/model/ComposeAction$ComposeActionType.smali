@@ -103,11 +103,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/model/ComposeAction$ComposeActionType;
 
-    const-string v1, "KRcOPhcYNQIRCxg="
+    const-string v1, "AddNewTrack"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -118,11 +116,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/model/ComposeAction$ComposeActionType;
 
-    const-string v3, "LBYGFQYKNQIRCxg="
+    const-string v3, "DeleteTrack"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -133,11 +129,9 @@
     .line 3
     new-instance v3, Lnet/huanci/paintlib/model/ComposeAction$ComposeActionType;
 
-    const-string v5, "KxwaCTMBBSARGwcPJAAOAhs="
+    const-string v5, "CopyAndPasteTrack"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -148,11 +142,9 @@
     .line 4
     new-instance v5, Lnet/huanci/paintlib/model/ComposeAction$ComposeActionType;
 
-    const-string v7, "KRcOPhcYIB4ZBTUYER8K"
+    const-string v7, "AddNewAnimFrame"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -163,11 +155,9 @@
     .line 5
     new-instance v7, Lnet/huanci/paintlib/model/ComposeAction$ComposeActionType;
 
-    const-string v9, "LBYGFQYKLREJDQErHhsCJwIRBRYZ"
+    const-string v9, "DeleteLayerAnimFrames"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -178,11 +168,9 @@
     .line 6
     new-instance v9, Lnet/huanci/paintlib/model/ComposeAction$ComposeActionType;
 
-    const-string v11, "KxwaCTMBBSARGwcPNgAODBUzBx0eFRwbLRkDHAA="
+    const-string v11, "CopyAndPasteFrameContentLists"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 
@@ -193,11 +181,9 @@
     .line 7
     new-instance v11, Lnet/huanci/paintlib/model/ComposeAction$ComposeActionType;
 
-    const-string v13, "OBIZBBcsDh4EDR0e"
+    const-string v13, "PasteContent"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/4 v14, 0x6
 
@@ -208,11 +194,9 @@
     .line 8
     new-instance v13, Lnet/huanci/paintlib/model/ComposeAction$ComposeActionType;
 
-    const-string v15, "OxYaFQAOFRUjBwYEFDQdAB0VKRAeGR0B"
+    const-string v15, "SeperateSoundFrameAction"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/4 v14, 0x7
 
@@ -223,11 +207,10 @@
     .line 9
     new-instance v15, Lnet/huanci/paintlib/model/ComposeAction$ComposeActionType;
 
-    const-string v16, "KwEPEQYKIB4ZBSMFAxccIBMEARwE"
+    const-string v16, "CreateAnimPosesAction"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v16
 
     const/16 v12, 0x8
 
@@ -238,11 +221,10 @@
     .line 10
     new-instance v14, Lnet/huanci/paintlib/model/ComposeAction$ComposeActionType;
 
-    const-string v17, "LBYGFQYKIB4ZBSMFAxccIBMEARwE"
+    const-string v17, "DeleteAnimPosesAction"
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v17
 
     const/16 v10, 0x9
 
@@ -253,11 +235,10 @@
     .line 11
     new-instance v12, Lnet/huanci/paintlib/model/ComposeAction$ComposeActionType;
 
-    const-string v18, "LhoGHCYdABMbKRAeGR0B"
+    const-string v18, "FillTrackAction"
 
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v18
 
     const/16 v8, 0xa
 
@@ -268,11 +249,10 @@
     .line 12
     new-instance v10, Lnet/huanci/paintlib/model/ComposeAction$ComposeActionType;
 
-    const-string v19, "OBweNhsDDTETHBoFHg=="
+    const-string v19, "PotFillAction"
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v19
 
     const/16 v6, 0xb
 
@@ -283,11 +263,10 @@
     .line 13
     new-instance v8, Lnet/huanci/paintlib/model/ComposeAction$ComposeActionType;
 
-    const-string v20, "PT04NTEgJj45MjYu"
+    const-string v20, "UNRECOGNIZED"
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v20
 
     const/16 v4, 0xc
 
@@ -585,11 +564,9 @@
     :cond_1
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string v0, "LR0fHSQODQUVLBYZEwAGEQQfGlMDA1IBDgRQDhwYUAYHCANQHAoaFVw="
+    const-string v0, "EnumValueDescriptor is not for this type."
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p0, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -656,11 +633,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "KxIEVwZPBhUESAcCFVIBFB0SDQFKHxRPAB5QHR0BHh0YD1AVBgYHUAQODQUVRg=="
+    const-string v1, "Can't get the number of an unknown enum value."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -700,11 +675,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "KxIEVwZPBhUESAcCFVILBAMTGhoaBB0dQR8WSBIEUAcBExUTBxQEGQgKBVAVBgYHUAQODQUVRg=="
+    const-string v1, "Can't get the descriptor of an unrecognized enum value."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

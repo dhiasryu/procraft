@@ -275,12 +275,10 @@
 
     if-ne v1, v2, :cond_2
 
-    const-string v1, "QJr/z5Tj6Fk="
+    const-string v1, "(长按)"
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -296,12 +294,10 @@
 
     if-eq v0, v1, :cond_3
 
-    const-string v1, "SFhK"
+    const-string v1, " + "
 
     .line 10
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

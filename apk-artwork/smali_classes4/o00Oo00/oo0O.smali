@@ -13,11 +13,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "QBseBAIcXgwWHAMWFhsDBFlKR1wxXTNCOxFdEkNHSVlJIVNfTUxXDi0TQEpcRkg3WylCIF0qCV4QQF9WSlYwS1xPTQwwHS0="
+    const-string v0, "(https?|ftp|file)://[-A-Za-z0-9+&@#/%?=~_|!:,.;]+[-A-Za-z0-9+&@#/%=~_|]"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/oo0O;->OooO00o:Ljava/lang/String;
 
@@ -81,12 +79,10 @@
 
     move-result-object v1
 
-    const-string v2, "AAceAA=="
+    const-string v2, "http"
 
     .line 9
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -101,11 +97,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "AAceAEhATg=="
+    const-string v3, "http://"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

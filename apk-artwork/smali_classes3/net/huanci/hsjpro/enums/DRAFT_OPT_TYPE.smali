@@ -54,11 +54,9 @@
     .line 1
     new-instance v0, Lnet/huanci/hsjpro/enums/DRAFT_OPT_TYPE;
 
-    const-string v1, "KzsrJC08JD40Nzc4MTQ7"
+    const-string v1, "CHAT_SEND_DRAFT"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -69,11 +67,9 @@
     .line 2
     new-instance v1, Lnet/huanci/hsjpro/enums/DRAFT_OPT_TYPE;
 
-    const-string v3, "PSMmPzMrPjQiKTU+"
+    const-string v3, "UPLOAD_DRAFT"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -84,11 +80,9 @@
     .line 3
     new-instance v3, Lnet/huanci/hsjpro/enums/DRAFT_OPT_TYPE;
 
-    const-string v5, "LDYmNSYqPjM8JyYuLzY9IDYk"
+    const-string v5, "DELETE_CLOUD_DRAFT"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -99,11 +93,9 @@
     .line 4
     new-instance v5, Lnet/huanci/hsjpro/enums/DRAFT_OPT_TYPE;
 
-    const-string v7, "PSMmPzMrPjQiKSQ1OTYqIA=="
+    const-string v7, "UPLOAD_DRAW_IDEA"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -114,11 +106,9 @@
     .line 5
     new-instance v7, Lnet/huanci/hsjpro/enums/DRAFT_OPT_TYPE;
 
-    const-string v9, "PSMmPzMrPjM/JT4lNDs7OA=="
+    const-string v9, "UPLOAD_COMMODITY"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -129,11 +119,9 @@
     .line 6
     new-instance v9, Lnet/huanci/hsjpro/enums/DRAFT_OPT_TYPE;
 
-    const-string v11, "PSMmPzMrPjM8JyYuLzYqMjs="
+    const-string v11, "UPLOAD_CLOUD_DESK"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 
@@ -144,11 +132,9 @@
     .line 7
     new-instance v11, Lnet/huanci/hsjpro/enums/DRAFT_OPT_TYPE;
 
-    const-string v13, "PSMmPzMrPjM/JT4lNDs7OC88ISA+"
+    const-string v13, "UPLOAD_COMMODITY_LIST"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/4 v14, 0x6
 
@@ -159,11 +145,9 @@
     .line 8
     new-instance v13, Lnet/huanci/hsjpro/enums/DRAFT_OPT_TYPE;
 
-    const-string v15, "PSMmPzMrPjM/JT4lNDs7OC8kJywpIjM8KS88JzQ="
+    const-string v15, "UPLOAD_COMMODITY_TO_CRASH_LOG"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/4 v14, 0x7
 
@@ -174,11 +158,10 @@
     .line 9
     new-instance v15, Lnet/huanci/hsjpro/enums/DRAFT_OPT_TYPE;
 
-    const-string v16, "JDwpMT4wJSIxLic1PyI7"
+    const-string v16, "LOCAL_DRAFT_OPT"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v16
 
     const/16 v12, 0x8
 
@@ -189,11 +172,10 @@
     .line 10
     new-instance v14, Lnet/huanci/hsjpro/enums/DRAFT_OPT_TYPE;
 
-    const-string v17, "JTw8NS0rMzE2PCw+Pw=="
+    const-string v17, "MOVE_DRAFT_TO"
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v17
 
     const/16 v10, 0x9
 
@@ -204,11 +186,10 @@
     .line 11
     new-instance v12, Lnet/huanci/hsjpro/enums/DRAFT_OPT_TYPE;
 
-    const-string v18, "OjY5JD09JC80OjIsJA=="
+    const-string v18, "RESTORE_DRAFT"
 
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v18
 
     const/16 v8, 0xa
 
@@ -219,11 +200,10 @@
     .line 12
     new-instance v10, Lnet/huanci/hsjpro/enums/DRAFT_OPT_TYPE;
 
-    const-string v19, "OD8rKS0uLzQvLCErJw=="
+    const-string v19, "PLAY_AND_DRAW"
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v19
 
     const/16 v6, 0xb
 
@@ -234,11 +214,10 @@
     .line 13
     new-instance v8, Lnet/huanci/hsjpro/enums/DRAFT_OPT_TYPE;
 
-    const-string v20, "JTI4Ozc7PjM4LTAhOTw="
+    const-string v20, "MARKET_CHECKIN"
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v20
 
     const/16 v4, 0xc
 
@@ -249,11 +228,10 @@
     .line 14
     new-instance v6, Lnet/huanci/hsjpro/enums/DRAFT_OPT_TYPE;
 
-    const-string v21, "PSMmPzMrPjM8JyYuLzY9IDYkNyVY"
+    const-string v21, "UPLOAD_CLOUD_DRAFT_V2"
 
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v21
 
     const/16 v2, 0xd
 
@@ -264,11 +242,10 @@
     .line 15
     new-instance v4, Lnet/huanci/hsjpro/enums/DRAFT_OPT_TYPE;
 
-    const-string v22, "JjwkNQ=="
+    const-string v22, "NONE"
 
-    invoke-static/range {v22 .. v22}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v22
 
     move-object/from16 v22, v6
 

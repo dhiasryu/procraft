@@ -42,12 +42,10 @@
 .method public OooO00o()V
     .locals 1
 
-    const-string v0, "juDnlM/zhNTBgMfPn87jid/HgfTnmN36jszx"
+    const-string v0, "操作失败，请重试！"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -77,12 +75,10 @@
     goto :goto_0
 
     :cond_0
-    const-string p1, "juDnlM/zhNTBgMfPn87jid/HgfTnmN36jszx"
+    const-string p1, "操作失败，请重试！"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

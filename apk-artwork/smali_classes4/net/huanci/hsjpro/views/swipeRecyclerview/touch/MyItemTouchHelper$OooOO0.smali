@@ -218,18 +218,14 @@
 
     move-object v0, p1
 
-    const-string v1, "JQojBBcCNR8FCxsiFR4fBAI="
+    const-string v1, "MyItemTouchHelper"
 
     .line 1
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "CxsFHwEKJQIfGCcLAhUKFQ=="
+    const-string v2, "chooseDropTarget"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 

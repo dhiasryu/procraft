@@ -999,11 +999,10 @@
 
     const/4 v3, 0x0
 
-    const-string v0, "gM3Tluff"
+    const-string v0, "边数"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v0
 
     const/high16 v5, 0x40400000    # 3.0f
 

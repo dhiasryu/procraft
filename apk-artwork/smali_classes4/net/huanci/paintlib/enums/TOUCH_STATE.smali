@@ -40,11 +40,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/enums/TOUCH_STATE;
 
-    const-string v1, "OycrJDcwLz8+LQ=="
+    const-string v1, "STATE_NONE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -55,11 +53,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/enums/TOUCH_STATE;
 
-    const-string v3, "OycrJDcwJSIxPw=="
+    const-string v3, "STATE_DRAW"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -70,11 +66,9 @@
     .line 3
     new-instance v3, Lnet/huanci/paintlib/enums/TOUCH_STATE;
 
-    const-string v5, "OycrJDcwLDkiOjw4Lz8gNzU="
+    const-string v5, "STATE_MIRROR_MOVE"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -85,11 +79,9 @@
     .line 4
     new-instance v5, Lnet/huanci/paintlib/enums/TOUCH_STATE;
 
-    const-string v7, "OycrJDcwMjMxJDY="
+    const-string v7, "STATE_SCALE"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -100,11 +92,9 @@
     .line 5
     new-instance v7, Lnet/huanci/paintlib/enums/TOUCH_STATE;
 
-    const-string v9, "OycrJDcwMTkzIywpPz4gMw=="
+    const-string v9, "STATE_PICK_COLOR"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -115,11 +105,9 @@
     .line 6
     new-instance v9, Lnet/huanci/paintlib/enums/TOUCH_STATE;
 
-    const-string v11, "OycrJDcwMTwxKzY1IDogNT8="
+    const-string v11, "STATE_PLACE_PHOTO"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 
@@ -130,11 +118,9 @@
     .line 7
     new-instance v11, Lnet/huanci/paintlib/enums/TOUCH_STATE;
 
-    const-string v13, "OycrJDcwJDQ5PCw6NSA8MTUzPDo8NQ=="
+    const-string v13, "STATE_EDIT_PERSPECTIVE"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/4 v14, 0x6
 
@@ -145,11 +131,9 @@
     .line 8
     new-instance v13, Lnet/huanci/paintlib/enums/TOUCH_STATE;
 
-    const-string v15, "OycrJDcwJDQ5PCwnOSA9LiI="
+    const-string v15, "STATE_EDIT_MIRROR"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/4 v14, 0x7
 

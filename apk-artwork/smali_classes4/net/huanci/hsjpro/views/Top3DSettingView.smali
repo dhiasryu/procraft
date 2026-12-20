@@ -316,11 +316,9 @@
 
     const/4 v1, 0x1
 
-    const-string v2, "gdLcmNXphOvO"
+    const-string v2, "顶视图"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v0, v1, v2}, Lnet/huanci/hsjpro/model/Paint3DViewModel;-><init>(ILjava/lang/String;)V
 
@@ -329,11 +327,9 @@
 
     const/4 v2, 0x2
 
-    const-string v3, "jcn/mNXphOvO"
+    const-string v3, "底视图"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-direct {v1, v2, v3}, Lnet/huanci/hsjpro/model/Paint3DViewModel;-><init>(ILjava/lang/String;)V
 
@@ -342,11 +338,9 @@
 
     const/4 v3, 0x3
 
-    const-string v4, "jt7JmNXphOvO"
+    const-string v4, "正视图"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-direct {v2, v3, v4}, Lnet/huanci/hsjpro/model/Paint3DViewModel;-><init>(ILjava/lang/String;)V
 
@@ -355,11 +349,9 @@
 
     const/4 v4, 0x4
 
-    const-string v5, "jePkmNXphOvO"
+    const-string v5, "后视图"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-direct {v3, v4, v5}, Lnet/huanci/hsjpro/model/Paint3DViewModel;-><init>(ILjava/lang/String;)V
 
@@ -368,11 +360,9 @@
 
     const/4 v5, 0x5
 
-    const-string v6, "jcTMmNXphOvO"
+    const-string v6, "左视图"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-direct {v4, v5, v6}, Lnet/huanci/hsjpro/model/Paint3DViewModel;-><init>(ILjava/lang/String;)V
 
@@ -381,11 +371,9 @@
 
     const/4 v6, 0x6
 
-    const-string v7, "jfzZmNXphOvO"
+    const-string v7, "右视图"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-direct {v5, v6, v7}, Lnet/huanci/hsjpro/model/Paint3DViewModel;-><init>(ILjava/lang/String;)V
 

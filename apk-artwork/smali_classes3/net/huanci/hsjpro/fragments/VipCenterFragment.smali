@@ -99,30 +99,24 @@
 
     invoke-direct {v1}, Landroid/os/Bundle;-><init>()V
 
-    const-string v2, "CgYYCRsBBiAfAR0e"
+    const-string v2, "buryingPoint"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2, p0}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
-    const-string p0, "DhwYIhccFBwE"
+    const-string p0, "forResult"
 
     .line 4
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {v1, p0, p1}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 
-    const-string p0, "GxsFBzoaAAcVAScLEg=="
+    const-string p0, "showHuaweiTab"
 
     .line 5
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {v1, p0, p2}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 
@@ -234,11 +228,9 @@
     .line 2
     iget-object v0, p0, Lnet/huanci/hsjpro/fragments/VipCenterFragment;->OooOOo:Landroid/widget/TextView;
 
-    const-string v1, "j8jHmMbWhczqjeLy"
+    const-string v1, "续费会员"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -248,11 +240,9 @@
     :cond_0
     iget-object v0, p0, Lnet/huanci/hsjpro/fragments/VipCenterFragment;->OooOOo:Landroid/widget/TextView;
 
-    const-string v1, "jc/qmfL1hczqjeLy"
+    const-string v1, "开通会员"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -271,11 +261,9 @@
 
     move-result-object v0
 
-    const-string v2, "CgYYCRsBBiAfAR0e"
+    const-string v2, "buryingPoint"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2, v1}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
 
@@ -288,11 +276,9 @@
 
     move-result-object v0
 
-    const-string v2, "DhwYIhccFBwE"
+    const-string v2, "forResult"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2, v1}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;Z)Z
 
@@ -305,11 +291,9 @@
 
     move-result-object v0
 
-    const-string v2, "GxsFBzoaAAcVAScLEg=="
+    const-string v2, "showHuaweiTab"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2, v1}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;Z)Z
 
@@ -481,12 +465,10 @@
 
     invoke-direct {v1}, Lnet/huanci/hsjpro/model/VipItem;-><init>()V
 
-    const-string v2, "jM/wleP3htzkjfvdltrOh+3Pj8fKlu//hPX9gMfTl+bH"
+    const-string v2, "会员笔刷模板素材免费用"
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/model/VipItem;->setTitle(Ljava/lang/String;)V
 
@@ -517,12 +499,10 @@
 
     invoke-direct {v1}, Lnet/huanci/hsjpro/model/VipItem;-><init>()V
 
-    const-string v2, "jM/wleP3h+Xpj9vhlffiicTJj+/h"
+    const-string v2, "会员教程免费看"
 
     .line 9
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/model/VipItem;->setTitle(Ljava/lang/String;)V
 
@@ -770,12 +750,10 @@
 
     invoke-direct {v1}, Lnet/huanci/hsjpro/model/VipItem;-><init>()V
 
-    const-string v2, "jdzWlfXVMTQ2jtPWlc7g"
+    const-string v2, "导出PDF格式"
 
     .line 39
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/model/VipItem;->setTitle(Ljava/lang/String;)V
 
@@ -803,12 +781,10 @@
 
     invoke-direct {v1}, Lnet/huanci/hsjpro/model/VipItem;-><init>()V
 
-    const-string v2, "gdjyl8jIiffajd3wlMvmhtzkjfvd"
+    const-string v2, "高级自定义笔刷"
 
     .line 44
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/model/VipItem;->setTitle(Ljava/lang/String;)V
 
@@ -836,12 +812,10 @@
 
     invoke-direct {v1}, Lnet/huanci/hsjpro/model/VipItem;-><init>()V
 
-    const-string v2, "jMjklenRhvn3jfvxlcnVifnCjf7L"
+    const-string v2, "从图片创建色卡"
 
     .line 49
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/model/VipItem;->setTitle(Ljava/lang/String;)V
 
@@ -871,12 +845,10 @@
 
     invoke-direct {v0}, Lnet/huanci/hsjpro/model/VipItem;-><init>()V
 
-    const-string v1, "jcPgmMbah9D3gNzs"
+    const-string v1, "尊贵标识"
 
     .line 54
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/VipItem;->setTitle(Ljava/lang/String;)V
 
@@ -904,12 +876,10 @@
 
     invoke-direct {v0}, Lnet/huanci/hsjpro/model/VipItem;-><init>()V
 
-    const-string v1, "jfz7lcrshc3sjeDrmPXFhN7qjMrjlcLuiO3S"
+    const-string v1, "发布作品自定义封面"
 
     .line 59
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/VipItem;->setTitle(Ljava/lang/String;)V
 
@@ -937,12 +907,10 @@
 
     invoke-direct {v0}, Lnet/huanci/hsjpro/model/VipItem;-><init>()V
 
-    const-string v1, "jd3wluXZhP/hjcvp"
+    const-string v1, "定时发布"
 
     .line 64
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/VipItem;->setTitle(Ljava/lang/String;)V
 
@@ -970,12 +938,10 @@
 
     invoke-direct {v0}, Lnet/huanci/hsjpro/model/VipItem;-><init>()V
 
-    const-string v1, "gPTAldz1hcn5jM72leHuh8DEjf7a"
+    const-string v1, "自定义作品水印"
 
     .line 69
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/VipItem;->setTitle(Ljava/lang/String;)V
 
@@ -1003,12 +969,10 @@
 
     invoke-direct {v0}, Lnet/huanci/hsjpro/model/VipItem;-><init>()V
 
-    const-string v1, "jdfwlc7PhOvOj/rtlv39hPXV"
+    const-string v1, "多张图片插入"
 
     .line 74
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/VipItem;->setTitle(Ljava/lang/String;)V
 

@@ -17,11 +17,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "MjwkNS0sLjQ1"
+    const-string v0, "ZONE_CODE"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/views/ZoneView;->ZONE_CODE:Ljava/lang/String;
 
@@ -93,45 +91,37 @@
 
     iput-object p1, p0, Lnet/huanci/hsjpro/views/ZoneView;->mZone:Lnet/huanci/hsjpro/model/ZoneBean;
 
-    const-string p2, "UEU="
+    const-string p2, "86"
 
     .line 4
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Lnet/huanci/hsjpro/model/ZoneBean;->setCode(Ljava/lang/String;)V
 
     .line 5
     iget-object p1, p0, Lnet/huanci/hsjpro/views/ZoneView;->mZone:Lnet/huanci/hsjpro/model/ZoneBean;
 
-    const-string p2, "jMvHlenShNTXgers"
+    const-string p2, "中国大陆"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Lnet/huanci/hsjpro/model/ZoneBean;->setName(Ljava/lang/String;)V
 
     .line 6
     iget-object p1, p0, Lnet/huanci/hsjpro/views/ZoneView;->mZone:Lnet/huanci/hsjpro/model/ZoneBean;
 
-    const-string p2, "Kz0="
+    const-string p2, "CN"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Lnet/huanci/hsjpro/model/ZoneBean;->setSubName(Ljava/lang/String;)V
 
     .line 7
     iget-object p1, p0, Lnet/huanci/hsjpro/views/ZoneView;->mZone:Lnet/huanci/hsjpro/model/ZoneBean;
 
-    const-string p2, "Eg=="
+    const-string p2, "z"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Lnet/huanci/hsjpro/model/ZoneBean;->setGroup(Ljava/lang/String;)V
 
@@ -188,11 +178,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "QFg="
+    const-string v1, "(+"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -204,11 +192,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "QQ=="
+    const-string v1, ")"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

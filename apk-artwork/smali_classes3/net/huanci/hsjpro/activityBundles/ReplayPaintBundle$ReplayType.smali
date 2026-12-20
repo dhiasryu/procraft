@@ -39,11 +39,9 @@
     .line 1
     new-instance v0, Lnet/huanci/hsjpro/activityBundles/ReplayPaintBundle$ReplayType;
 
-    const-string v1, "OjY6PDM2PiQpODY1Pj0hJA=="
+    const-string v1, "REPLAY_TYPE_NONE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -54,11 +52,9 @@
     .line 2
     new-instance v1, Lnet/huanci/hsjpro/activityBundles/ReplayPaintBundle$ReplayType;
 
-    const-string v3, "OjY6PDM2PiQpODY1PD0sIDw="
+    const-string v3, "REPLAY_TYPE_LOCAL"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -69,11 +65,9 @@
     .line 3
     new-instance v3, Lnet/huanci/hsjpro/activityBundles/ReplayPaintBundle$ReplayType;
 
-    const-string v5, "OjY6PDM2PiQpODY1NSo7JCI+KT8="
+    const-string v5, "REPLAY_TYPE_EXTERNAL"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 

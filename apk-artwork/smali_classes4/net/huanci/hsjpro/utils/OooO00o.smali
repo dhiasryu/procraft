@@ -271,20 +271,16 @@
     .line 1
     new-instance v0, Landroid/content/Intent;
 
-    const-string v1, "CR0OAh0GBV4ZBgcPHgZBABMEARwEXiImIjs="
+    const-string v1, "android.intent.action.PICK"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    const-string v1, "AR4LFxdASw=="
+    const-string v1, "image/*"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -327,11 +323,9 @@
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
-    const-string v1, "CR0OAh0GBV4dDRcDEVwOAgQZBx1EOT8uJjUvKzI6JCc9JA=="
+    const-string v1, "android.media.action.IMAGE_CAPTURE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
@@ -340,23 +334,19 @@
     .line 2
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    const-string v1, "BwEDFRwbAAQZBx0="
+    const-string v1, "orientation"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string v1, "BwYeAAcb"
+    const-string v1, "output"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget-object v2, p0, Lnet/huanci/hsjpro/utils/OooO00o;->OooO0o0:Landroid/net/Uri;
 
@@ -442,18 +432,16 @@
 
     move-result v3
 
-    const-string v4, "GB0N"
+    const-string v4, "png"
 
     const/4 v5, 0x0
 
     if-eqz v3, :cond_0
 
-    const-string v2, "Rg=="
+    const-string v2, "."
 
     .line 6
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p1, v2}, Ljava/lang/String;->lastIndexOf(Ljava/lang/String;)I
 
@@ -480,9 +468,8 @@
     if-eqz v2, :cond_1
 
     .line 9
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v4
 
     invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -494,9 +481,8 @@
 
     .line 10
     :cond_0
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v4
 
     invoke-virtual {v2, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -578,7 +564,7 @@
     :cond_0
     const/16 p2, 0x1eb
 
-    const-string v0, "jsHLlu7mhM7njfval+nXhPb8jejUl/vo"
+    const-string v0, "没有得到相册图片"
 
     const/4 v1, 0x0
 
@@ -622,11 +608,9 @@
 
     if-lez v0, :cond_1
 
-    const-string v0, "AR4LFxdACwAVDw=="
+    const-string v0, "image/jpeg"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object p2, p2, Lnet/huanci/hsjpro/utils/ImageUtils$OooO00o;->OooO0OO:Ljava/lang/String;
 
@@ -652,9 +636,8 @@
 
     .line 6
     :cond_4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_INFO:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -709,12 +692,10 @@
     goto :goto_0
 
     :cond_7
-    const-string p1, "jejUl/voidPxjfrAlM3yhN3ojdfbmMbK"
+    const-string p1, "图片裁剪保存失败"
 
     .line 11
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -755,9 +736,8 @@
 
     .line 16
     :cond_9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_INFO:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -904,12 +884,10 @@
     goto :goto_0
 
     :cond_1
-    const-string p1, "ju/AmPzYhP/mjuLulfHghNTEju7pmev/"
+    const-string p1, "未获取摄像头权限"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object p3, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_INFO:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

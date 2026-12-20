@@ -38,12 +38,10 @@
 .method public run()V
     .locals 1
 
-    const-string v0, "juXtlMnZhPjngNLCmPzYhP/mjdfbmMbKjszx"
+    const-string v0, "文件列表获取失败！"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

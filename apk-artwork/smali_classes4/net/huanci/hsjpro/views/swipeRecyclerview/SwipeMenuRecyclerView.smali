@@ -1267,12 +1267,10 @@
     return-void
 
     :cond_0
-    const-string v0, "KxIEHh0bQQMVHFMDBBcCQRMcARABUB4GEgQVBhYYXFIcBAQxDBIaBBcdQRgRG1MLHAAKABQJSBEPFRxPAhEcBBYOXg=="
+    const-string v0, "Cannot set item click listener, setAdapter has already been called."
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p0, v0}, Lnet/huanci/hsjpro/views/swipeRecyclerview/SwipeMenuRecyclerView;->checkAdapterExist(Ljava/lang/String;)V
 
@@ -1294,12 +1292,10 @@
     return-void
 
     :cond_0
-    const-string v0, "KxIEHh0bQQMVHFMHFRwaQRMCDRIeHwBDQQMVHDIOEQIbBAJQABIZUBMDExURDApKEhcKD1ATCR8GFRZB"
+    const-string v0, "Cannot set menu creator, setAdapter has already been called."
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p0, v0}, Lnet/huanci/hsjpro/views/swipeRecyclerview/SwipeMenuRecyclerView;->checkAdapterExist(Ljava/lang/String;)V
 
@@ -1317,12 +1313,10 @@
     return-void
 
     :cond_0
-    const-string v0, "KxIEHh0bQQMVHFMHFRwaQRkEDR5KEx4GAhtQBBoZBBcBBAJcSAAPBDMLAAAEDQFKGBMcQREcGhYLFAtPAxUVBlMJER4DBBRe"
+    const-string v0, "Cannot set menu item click listener, setAdapter has already been called."
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p0, v0}, Lnet/huanci/hsjpro/views/swipeRecyclerview/SwipeMenuRecyclerView;->checkAdapterExist(Ljava/lang/String;)V
 

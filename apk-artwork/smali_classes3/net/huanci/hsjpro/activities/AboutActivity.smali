@@ -176,11 +176,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "PhYYUA=="
+    const-string v2, "Ver "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -559,12 +557,10 @@
     .line 12
     iput v1, p0, Lnet/huanci/hsjpro/activities/AboutActivity;->OooOo:I
 
-    const-string p1, "jcTYl8ngh+jfjcTPl9rkh9jRjc/l"
+    const-string p1, "已经是工程模式"
 
     .line 13
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_NORMAL:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -590,12 +586,10 @@
 
     invoke-virtual {p1, v0}, Lo00oo000/oo000o;->OooOO0O(Ljava/lang/Object;)V
 
-    const-string p1, "Spbd1ZXH6pbYyZbW/1CK1sKV1POP4N2A3fyYx8SCz+aK+u5SgM7FlMnZid7Oj87EUpTwxJfs4w=="
+    const-string p1, "\"工程模式\"已开启，请返回\"软件设置\"查看"
 
     .line 17
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_NORMAL:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

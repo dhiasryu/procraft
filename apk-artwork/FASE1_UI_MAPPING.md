@@ -1,14 +1,14 @@
-# FASE 1 — Identifikasi Aplikasi & Pemetaan UI/Tombol (Rinci)
+# Peta Identifikasi Aplikasi & Pemetaan UI/Tombol (Rinci)
 
-Dokumen ini adalah hasil Fase 1 untuk `artpro_3.4.3.apk` (画世界Pro). Sumber kebenaran: folder `apk-decompile/`. Referensi baca lokal `jadx_output/` tidak di-push ke GitHub.
+Dokumen ini memetakan isi folder `apk-artwork/` (bahan adaptasi UI dari APK referensi 画世界Pro). Semua path relatif dari root repo dan berada di `apk-artwork/`. Hasil dekompilasi penuh ada di `native-code/`, `assets/gdt_plugin/gdtadv2/`, `assets/wm7.18.20-src/`, dan `assets/area.tsv`; ringkasannya ada di `Mapping.md`.
 
 **Cara membaca dokumen ini**
-- Semua path relatif dari root repo. `res/layout/x.xml` = `apk-decompile/res/layout/x.xml`; `smali_classes3/...` = `apk-decompile/smali_classes3/...`.
+- Semua path relatif dari root repo. `res/layout/x.xml` = `apk-artwork/res/layout/x.xml`; `smali_classes3/...` = `apk-artwork/smali_classes3/...`.
 - `baris N` = nomor baris di file smali yang disebut di baris/tabel yang sama.
 - `Activity$Xxx.smali` = file kelas dalam (inner/anonymous class) milik activity, hasil kompilasi Java/Kotlin.
 - `ViewStub#nama` = wadah kosong di layout yang diisi layout lain saat runtime; `layout_*.xml` adalah panel/popup yang di-inflate.
-- ID resource: `apk-decompile/res/values/public.xml` (format `0x7f0cxxxx` = layout, `0x7f09xxxx` = id view).
-- Sebagian besar nama kelas/metode diobfuscate. String penting dienkripsi dan didekode lewat helper `Lo00OO000/OooO0o;->OooO00o(String)String` (dipakai di 735 file kode aplikasi).
+- ID resource: `apk-artwork/res/values/public.xml` (format `0x7f0cxxxx` = layout, `0x7f09xxxx` = id view).
+- Sebagian besar nama kelas/metode diobfuscate/disamarkan. String penting sudah didekripsi inline ke teks biasa di seluruh smali; helper lama `Lo00OO000/OooO0o` masih ada tetapi tidak dipanggil lagi oleh kode aplikasi.
 
 ## 1. Ringkasan angka kunci
 
@@ -24,13 +24,13 @@ Dokumen ini adalah hasil Fase 1 untuk `artpro_3.4.3.apk` (画世界Pro). Sumber 
 | Kode aplikasi | `hsjpro` 2.283 file; `paintlib` 1.517 file |
 | Layout XML | 724 |
 | Drawable | 393 (`drawable`) + 251 (`xxhdpi`) + 115 (`xhdpi`) + 64 (`hdpi`) |
-| Assets | 448 file |
+| Assets | 6.735 file (termasuk hasil urai plugin, Wangmai, dan `area.tsv`) |
 | Native `.so` | 29 arm64-v8a + 26 armeabi-v7a = 55 |
-| Total file `apk-decompile/` | 31.851 file, 316 MB |
+| Total file `apk-artwork/` | 38.186 file, 423 MB |
 
 ## 2. Manifest: izin, komponen, titik masuk
 
-- Package: `net.huanci.hsjpro`; versi `3.4.3` (293); `minSdk 23`, `targetSdk 31`, `compileSdk 31` (`apk-decompile/apktool.yml`).
+- Package: `net.huanci.hsjpro`; versi `3.4.3` (293); `minSdk 23`, `targetSdk 31`, `compileSdk 31` (`apk-artwork/apktool.yml`).
 - Application: `net.huanci.hsjpro.DrawApplication`; theme `@style/AppTheme`; `largeHeap=true`, `extractNativeLibs=false`, `usesCleartextTraffic=true`, `networkSecurityConfig=@xml/network_security_config`.
 - Launcher: `net.huanci.hsjpro.activities.FlashActivity`.
 - Deep link: scheme `huashijiepro://huanci.app/open`.
@@ -232,7 +232,7 @@ cn.sharesdk.wechat.utils.WechatHandlerActivity
 
 ## 3. Inventaris resource, assets, dan library native
 
-### 3.1 Resource (`apk-decompile/res/`)
+### 3.1 Resource (`apk-artwork/res/`)
 
 - Layout: 724 file. `activity_*` 93, `layout_*` 116, `item_*` 70, `fragment_*` 37, `view_*` 26, `brush_*` 20, `dialog_*` 12, `anim_*` 14, `gif_*` 8, sisanya layout SDK (`ms_*`, `beizi_*`, `mtrl_*`, `abc_*`, `oct_*`, `asnp_*`, dll).
 - Value: `res/values/` (12 file: `strings.xml`, `colors.xml`, `styles.xml`, `public.xml`, dll) + lokalisasi `values-*`.
@@ -240,18 +240,18 @@ cn.sharesdk.wechat.utils.WechatHandlerActivity
 - Lain: `res/xml/` 15 file (termasuk `network_security_config`), `res/raw/` 2, `res/anim/` 81.
 - Lampiran A berisi daftar lengkap 724 nama layout.
 
-### 3.2 Assets (`apk-decompile/assets/`, 448 file)
+### 3.2 Assets (`apk-artwork/assets/`, 6.735 file)
 
 | Asset | Ukuran | Isi/fungsi |
 |---|---|---|
 | `assets/tex/` | 14.9 MB | Tekstur kuas/kertas (15 MB) |
 | `assets/paper/` | 4.8 MB | Preset kertas (4,8 MB) |
 | `assets/brushpkgs/` | 3.1 MB | Paket kuas bawaan |
-| `assets/gdt_plugin/` | 2.1 MB | Plugin iklan GDT (`gdtadv2.jar`) |
+| `assets/gdt_plugin/` | 31 MB | Plugin iklan GDT: `gdtadv2.jar` utuh + hasil urai `gdtadv2/` |
 | `assets/cms/` | 1.9 MB | Profil warna ICC/CMYK |
 | `assets/shaders/` | 647 KB | Shader OpenGL |
-| `assets/wm7.18.20` | 599 KB | SDK Wangmai/iklan |
-| `assets/area.db` | 133 KB | Database wilayah (login/verifikasi) |
+| `assets/wm7.18.20` | 599 KB | SDK Wangmai/iklan (APK utuh); sumber urai di `assets/wm7.18.20-src/` (13 MB) |
+| `assets/area.db` | 133 KB | Database wilayah (login/verifikasi); hasil decode: `assets/area.tsv` (6.891 data + header, 148 KB) |
 | `assets/org/` | 90 KB | folder aset |
 | `assets/predict/` | 86 KB | Model prediksi kuas |
 | `assets/zlsioh.dat` | 55 KB | Data aplikasi (nama asli terobfuscate) |
@@ -264,18 +264,20 @@ cn.sharesdk.wechat.utils.WechatHandlerActivity
 | `assets/ShareSDK.xml` | 1 KB | data aplikasi |
 
 - File SDK lain: `ShareSDK.xml` (ShareSDK/Mob), `supplierconfig.json`, `output.json`, `optparam*.cfg` (parameter tuning), `org/` (resource SDK).
+- Sumber plugin: `assets/gdt_plugin/gdtadv2/{smali,java,assets,lib}` (smali 3.041 file, java 1.669 file), `assets/gdt_plugin/gdtadv2/yaq3_0/{smali,java}` (smali 109, java 107; dari `assets/yaq3_0.sec`), dan `assets/wm7.18.20-src/{smali,java,res,AndroidManifest.xml}` (smali 947, java 257).
 
-### 3.3 Native library (`apk-decompile/lib/`)
+### 3.3 Native library (`apk-artwork/lib/`)
 
 - **arm64-v8a (29):** `libAudioLib.so`, `libCtaApiLib.so`, `libPaintLib.so`, `libavcodec.so`, `libavfilter.so`, `libavformat.so`, `libavutil.so`, `libc++_shared.so`, `libcolormanager.so`, `libcommonV2DevInfo.so`, `libestimate_interface.so`, `libfntvcrash.so`, `libforecast.so`, `libglide-webp.so`, `libjpeg.so`, `liblcms2.so`, `libmarsxlog.so`, `liboctopus.so`, `libpng.so`, `libsecsdk.so`, `libswresample.so`, `libswscale.so`, `libtiff.so`, `libtiffsaver.so`, `libtrack_prediction.so`, `libwmAliAgainstId.so`, `libxcrash.so`, `libxcrash_dumper.so`, `libzstd-jni-1.5.7-4.so`
 - **armeabi-v7a (26):** `libAudioLib.so`, `libCtaApiLib.so`, `libPaintLib.so`, `libavcodec.so`, `libavfilter.so`, `libavformat.so`, `libavutil.so`, `libc++_shared.so`, `libcolormanager.so`, `libcommonV2DevInfo.so`, `libestimate_interface.so`, `libglide-webp.so`, `libjpeg.so`, `liblcms2.so`, `libmarsxlog.so`, `liboctopus.so`, `libpng.so`, `libsecsdk.so`, `libswresample.so`, `libswscale.so`, `libtiff.so`, `libtiffsaver.so`, `libwmAliAgainstId.so`, `libxcrash.so`, `libxcrash_dumper.so`, `libzstd-jni-1.5.7-4.so`
-- Hanya arm64-v8a: `libfntvcrash.so`, `libestimate_interface.so`, `libforecast.so`, `libtrack_prediction.so`.
+- Hanya arm64-v8a: `libfntvcrash.so`, `libforecast.so`, `libtrack_prediction.so` (26 library sama tersedia di kedua ABI).
 - Kelompok fungsi:
   - Mesin gambar: `libPaintLib.so`, `libcolormanager.so`, `liblcms2.so`, `libAudioLib.so`.
   - Media: ffmpeg (`libavcodec`, `libavfilter`, `libavformat`, `libavutil`, `libswresample`, `libswscale`), `libjpeg`, `libpng`, `libtiff`, `libtiffsaver`.
   - Utilitas: `libzstd-jni-1.5.7-4.so`, `libglide-webp.so`, `libc++_shared.so`, `libxcrash.so`, `libxcrash_dumper.so`, `libmarsxlog.so`, `libsecsdk.so`.
   - SDK iklan/tracking/verifikasi: `liboctopus.so`, `libCtaApiLib.so`, `libwmAliAgainstId.so`, `libcommonV2DevInfo.so`, `libestimate_interface.so`, `libforecast.so`, `libtrack_prediction.so`.
 - Tidak ada `libflutter.so`, `libhermes.so`, atau `index.android.bundle` (bukan aplikasi Flutter/RN).
+- Pseudocode native: 63 `.c` + 63 `.functions.tsv` di `native-code/` (29 arm64-v8a, 26 armeabi-v7a, 6 plugin GDT, 2 dylib); 11 rutin ditandai `no` (1 di `libyaqpro` arm64).
 
 ## 4. Arsitektur kode
 
@@ -337,8 +339,8 @@ cn.sharesdk.wechat.utils.WechatHandlerActivity
 
 ### 4.4 Teknik obfuscation & cara membaca
 
-- Nama kelas/metode acak (`OooO00o`, `o000Oo0`), tetapi struktur kode tetap Java normal dalam bentuk smali. `jadx_output/` (lokal) memberi padanan Java untuk 12.288 file; 176 kelas gagal di-decompile jadx, termasuk `MainActivity` dan `PaintActivity`, jadi pakai smali untuk keduanya.
-- String penting dienkripsi: 735 file memanggil `Lo00OO000/OooO0o;->OooO00o(String)String`, contoh `const-string v1, "Bx0uFQEbEx8J"` lalu `invoke-static` helper. Untuk mengubah teks yang tampil, lebih mudah lewat `res/values/strings.xml` atau layout XML; untuk mengubah logika yang bergantung string terenkripsi, cari pemanggilan helper di method terkait.
+- Nama kelas/metode acak (`OooO00o`, `o000Oo0`), tetapi struktur kode tetap Java normal dalam bentuk smali. String yang sebelumnya terenkripsi sudah didekripsi inline. Untuk kode aplikasi utama, pakai smali; Java hanya tersedia untuk plugin tertanam (`gdtadv2`, `wm7.18.20`, `yaq3_0`).
+- String penting sudah didekripsi inline: 14.076 panggilan `Lo00OO000/OooO0o;->OooO00o(String)String` di 1.336 file smali diganti menjadi `const-string` berisi teks biasa (karakter kontrol descriptor memakai escape `\uXXXX`). Tidak ada lagi `invoke-static` ke helper itu di kode aplikasi; file helper `smali_classes3/o00OO000/OooO0o.smali` hanya dipertahankan sebagai sisa internal (2 akses `sget/sput`). Untuk mengubah teks tampilan, tetap utamakan `res/values/strings.xml` atau layout XML.
 - Listener klik sering berupa synthetic lambda: kelas `Activity$$ExternalSyntheticLambda...` atau kelas `Lo00OO00o/o0000O` yang hanya memanggil method activity (`FlashActivity.o000OO`). Telusuri nama method yang dipanggil untuk sampai ke logika sebenarnya.
 
 ### 4.5 File smali terbesar (titik berat modifikasi)
@@ -471,7 +473,7 @@ Tabel per kategori. Kolom **Klik** hanya berisi binding `setOnClickListener` yan
 | HonorRecMsgActivity | `activity_honor_rec_msg.xml` | `smali_classes3/net/huanci/hsjpro/activities/HonorRecMsgActivity.smali` | 6 | — (klik di inner/adapter) |
 | ChooserActivity | `activity_chooser.xml` | `smali_classes3/net/huanci/hsj/addresspicker/ChooserActivity.smali` | 2 | — (klik di inner/adapter) |
 
-- **Catatan:** `net.huanci.hsjpro.activities.FaceVerifyActivity` dan `FaceVerifyResultActivity` ada di `AndroidManifest.xml` tetapi file smalinya tidak ditemukan di `apk-decompile/smali*` (tidak ada di dump dex ini).
+- **Catatan:** `net.huanci.hsjpro.activities.FaceVerifyActivity` dan `FaceVerifyResultActivity` ada di `AndroidManifest.xml` tetapi file smalinya tidak ditemukan di `apk-artwork/smali*` (tidak ada di dump dex ini).
 
 ## 6. Peta rinci layar inti
 
@@ -480,7 +482,7 @@ Bagian ini memuat kontrol di layout utama dan tabel klik. Kontrol tanpa ID tidak
 ### FlashActivity
 
 - Smali: `smali_classes3/net/huanci/hsjpro/activities/FlashActivity.smali` (+31 file inner `FlashActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_flash.xml`.
+- Layout utama: `apk-artwork/res/layout/activity_flash.xml`.
 - Layout `activity_flash.xml`: `bgView`, `image_flash_bg` (latar), `imageView_flash` (splash), `adsFl` (FrameLayout iklan, `visibility=gone`), `imageView_skip` (teks "点击跳过", `visibility=gone`).
 - `o000oo(View, FirstScreenResult)` memasang listener `Lo00OO00o/o0000OO0` (`smali_classes4/o00OO00o/o0000OO0.smali`) pada view yang dikirim; `o000ooO` memasang listener `Lo00OO00o/o0000O` (`smali_classes4/o00OO00o/o0000O.smali`) pada `imageView_skip`; keduanya synthetic class yang memanggil method `FlashActivity`.
 - Lompat ke `MainActivity` lewat `const-class Lnet/huanci/hsjpro/activities/MainActivity;` di baris 1988, 2159, 2212, 3186, 3233.
@@ -495,7 +497,7 @@ Bagian ini memuat kontrol di layout utama dan tabel klik. Kontrol tanpa ID tidak
 ### MainActivity
 
 - Smali: `smali_classes3/net/huanci/hsjpro/activities/MainActivity.smali` (+19 file inner `MainActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_main_content.xml`, `apk-decompile/res/layout/activity_main.xml`.
+- Layout utama: `apk-artwork/res/layout/activity_main_content.xml`, `apk-artwork/res/layout/activity_main.xml`.
 - Layout lain yang direferensikan file utama (1): `layout_brush_setting.xml`
 - Layout root `activity_main.xml` (hanya `rootView`), lalu `setActiContentView()` (baris ~3720) meng-inflate `activity_main_content.xml` ke `rootView`; isinya `drawerLayout`, `viewPager`, `bottom_view`, `draft_view`, `found_view`, `create_draft_parent`, dll.
 - `bindListener()` baris 583 memasang listener untuk `draft_view`, `found_view`, `viewPager`; `viewPager` memakai `addOnPageChangeListener` (`MainActivity$OooOo`); `drawerLayout` memakai `MainActivity$Oooo000`; tombol drawer lewat `MainDrawerLayout.setViewClickListener(this)` (baris 624).
@@ -536,12 +538,12 @@ Bagian ini memuat kontrol di layout utama dan tabel klik. Kontrol tanpa ID tidak
 ### 6.3 PaintActivity (editor utama) — rinci
 
 - Smali utama: `smali_classes3/net/huanci/hsjpro/activities/PaintActivity.smali` (1,4 MB, 397 file `PaintActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_paint.xml`.
-- Kode engine: `apk-decompile/smali_classes4/net/huanci/paintlib/views/PaintView.smali` (3,6 MB), `PaintParentView`, `OutCloseView`, `PaintColorIndicatorView`, `layer/`, `manager/`, `filter/`, `module/D3/`, `video/`.
+- Layout utama: `apk-artwork/res/layout/activity_paint.xml`.
+- Kode engine: `apk-artwork/smali_classes4/net/huanci/paintlib/views/PaintView.smali` (3,6 MB), `PaintParentView`, `OutCloseView`, `PaintColorIndicatorView`, `layer/`, `manager/`, `filter/`, `module/D3/`, `video/`.
 - Kontrol di `activity_paint.xml`:
   `bg_view` [FrameLayout]; `flVideoContainer_parent` [FrameLayout]; `flVideoContainer` [FrameLayout]; `course_list_view` [RelativeLayout]; `recyclerView_course_list` [RecyclerView]; `course_close` [AppCompatImageView]; `paint_root_view` [RelativeLayout]; `paint_parent_view` [PaintParentView]; `paintView` [PaintView]; `outCloseView` [OutCloseView]; `gif_parent_view` [FrameLayout]; `gif_stub` [ViewStub]; `anim_stub` [ViewStub]; `liquid_parent_view` [RelativeLayout]; `liquid_stub` [ViewStub]; `liuyebi_setting` [include]; `shape_setting` [include]; `xuanqu_viewStub` [ViewStub]; `perspective_viewStub` [ViewStub]; `quse_type_viewStub` [ViewStub]; `symmetry_viewStub` [ViewStub]; `filter_setting_viewStub` [ViewStub]; `bg_facsimile_view` [View]; `xuanqu_move_viewstub` [ViewStub]; `colorIndicatorView` [PaintColorIndicatorView]; `facsimile_viewStub` [ViewStub]; `quse_viewStub` [ViewStub]; `iv_color_arrow_view` [AppCompatImageView]; `select_pen_parent` [FrameLayout]; `select_pen_viewStub` [ViewStub]; `setting_pen_parent` [FrameLayout]; `setting_pen_viewStub` [ViewStub]; `bg_status_view` [View]; `top_setting_view` [ViewStub]; `viewstub_3d` [ViewStub]; `viewstub_3d_edit` [ViewStub]; `viewstub_3d_preview` [ViewStub]; `viewstub_3d_camera_settingview` [ViewStub]; `viewstub_3d_moveparentview` [ViewStub]; `moveView` [include]; `words_tv` [include]; `brush_fast_setting_bg_view` [include]; `font_stub` [ViewStub]; `layer_manager_stub` [ViewStub]; `loading_view` [FrameLayout]; `loading_pb` [ProgressBar]; `flVideoContainerLandScape` [FrameLayout]; `viewstub_3d_edit_phone` [ViewStub]; `viewstub_3d_preview_phone` [ViewStub]; `cant_click_view` [View]
 
-#### Panel/popup yang terkait PaintActivity (di `apk-decompile/res/layout/`)
+#### Panel/popup yang terkait PaintActivity (di `apk-artwork/res/layout/`)
 - **Top bar / navigasi:** `layout_paint_top_setting.xml`, `layout_paint_all_setting.xml`, `layout_setting_popwindow.xml`, `layout_left_tool_popwindow.xml`, `select_pen_view_1.xml`, `layout_brush_setting.xml`, `fragment_brush_params_setting.xml`, `layout_select_brush_width.xml`, `layout_select_brush_opacity.xml`
 - **Layer & riwayat:** `layout_layer_manager.xml`, `layout_filter_pattern.xml`, `layout_export_popwindow.xml`, `save_draft_dialog_layout.xml`, `layout_publish_popwindow.xml`, `layout_cloud_sync_error.xml`, `view_edit_nick.xml`
 - **Warna & filter:** `view_palette_quse.xml`, `layout_select_filter_item_popwindow.xml`, `layout_filter_setting.xml`, `dialog_gradient_fill_guide.xml`, `layout_linmo_setting.xml`
@@ -637,7 +639,7 @@ Cara pakai: cari ID tombol di layout/popup (mis. `tv_png`), cocokkan dengan tabe
 ### CreateCanvasActivity
 
 - Smali: `smali_classes3/net/huanci/hsjpro/activities/CreateCanvasActivity.smali` (+26 file inner `CreateCanvasActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_create_canvas_2.xml`.
+- Layout utama: `apk-artwork/res/layout/activity_create_canvas_2.xml`.
 - Layout lain yang direferensikan file utama (6): `create_brush_folder_layout.xml`, `item_maodian.xml`, `item_paper.xml`, `mp_players_dialog_layout.xml`, `spinner_title_layout1.xml`, `view_palette_quse.xml`
 - Layout utama `activity_create_canvas_2.xml`. Layar detail lanjutan: `CreateCanvasDetailFragment` (`smali_classes3/net/huanci/hsjpro/activities/CreateCanvasDetailFragment.smali`, +25 inner) memakai `activity_create_canvas_detail_2.xml`.
 - Tombol: `sure_btn` (@string/create), `save_canvas` (@string/save_this_canvas), `iv_back`, `custom_canvas`, `create_px_canvas`, `create_canvas_by_pic`, `create_canvas_draft`, `iv_create_from_template`, `tv_pre_size`, `tv_user_size`.
@@ -668,7 +670,7 @@ Cara pakai: cari ID tombol di layout/popup (mis. `tv_png`), cocokkan dengan tabe
 ### ChooseBrushActivity
 
 - Smali: `smali_classes3/net/huanci/hsjpro/activities/ChooseBrushActivity.smali` (+6 file inner `ChooseBrushActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_choose_brush.xml`.
+- Layout utama: `apk-artwork/res/layout/activity_choose_brush.xml`.
 - Layout `activity_choose_brush.xml`: `topbar`, `magic_indicator`, `viewpager`. Daftar kuas diisi adapter; klik di `ChooseBrushActivity$OooO0O0.smali` baris 193.
 - Kontrol di `activity_choose_brush.xml` (4 view ber-ID/teks): `tmp` [FrameLayout]; `topbar` [TopBar]; `magic_indicator` [MagicIndicator]; `viewpager` [ViewPager]
 
@@ -677,7 +679,7 @@ Cara pakai: cari ID tombol di layout/popup (mis. `tv_png`), cocokkan dengan tabe
 ### BrushSettingActivity
 
 - Smali: `smali_classes3/net/huanci/hsjpro/activities/BrushSettingActivity.smali` (+4 file inner `BrushSettingActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_brush_setting.xml`.
+- Layout utama: `apk-artwork/res/layout/activity_brush_setting.xml`.
 - Layout lain yang direferensikan file utama (1): `dialog_choose_head.xml`
 - Layout `activity_brush_setting.xml` (root `contentView`) + `dialog_choose_head.xml`. Kontrol setting kuas ada di `layout_brush_setting.xml`, `fragment_brush_params_setting.xml`, `layout_select_brush_width.xml`, `layout_select_brush_opacity.xml`.
 - Kontrol di `activity_brush_setting.xml` (1 view ber-ID/teks): `contentView` [FrameLayout]
@@ -691,7 +693,7 @@ Cara pakai: cari ID tombol di layout/popup (mis. `tv_png`), cocokkan dengan tabe
 ### DraftActivity
 
 - Smali: `smali_classes3/net/huanci/hsjpro/activities/DraftActivity.smali` (+8 file inner `DraftActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_draft.xml`.
+- Layout utama: `apk-artwork/res/layout/activity_draft.xml`.
 - Layout `activity_draft.xml`: `iv_back`, `tv_folder_name`, `top_sel_all`, `top_cancel`, `viewPager`.
 - Kontrol di `activity_draft.xml` (10 view ber-ID/teks): `rootView` [RelativeLayout]; `topbar_layout` [FrameLayout];  [TextView, "@string/activity_draft"]; `back_view` [LinearLayout]; `iv_back` [AppCompatImageView]; `tv_folder_name` [TextView]; `top_right_opt` [LinearLayout]; `top_sel_all` [TextView, "@string/select_all"]; `top_cancel` [TextView, "@string/cancel"]; `viewPager` [ViewPager]
 
@@ -704,7 +706,7 @@ Cara pakai: cari ID tombol di layout/popup (mis. `tv_png`), cocokkan dengan tabe
 ### SelectDraftActivity
 
 - Smali: `smali_classes3/net/huanci/hsjpro/activities/SelectDraftActivity.smali` (+5 file inner `SelectDraftActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_select_draft.xml`.
+- Layout utama: `apk-artwork/res/layout/activity_select_draft.xml`.
 - Layout `activity_select_draft.xml`; klik di `SelectDraftActivity$OooO0O0.smali` baris 170.
 - Kontrol di `activity_select_draft.xml` (3 view ber-ID/teks): `topbar` [TopBar]; `magicIndicator` [MagicIndicator]; `viewPager` [ViewPager]
 
@@ -713,7 +715,7 @@ Cara pakai: cari ID tombol di layout/popup (mis. `tv_png`), cocokkan dengan tabe
 ### RecentDelDraftActivity
 
 - Smali: `smali_classes3/net/huanci/hsjpro/activities/RecentDelDraftActivity.smali` (+12 file inner `RecentDelDraftActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_recent_del_draft.xml`.
+- Layout utama: `apk-artwork/res/layout/activity_recent_del_draft.xml`.
 - Layout lain yang direferensikan file utama (1): `recycle_bin_more_layout.xml`
 - Layout `activity_recent_del_draft.xml` + `recycle_bin_more_layout.xml`; tombol `restore_draft`, `top_sel_all`, `top_cancel`.
 - Kontrol di `activity_recent_del_draft.xml` (9 view ber-ID/teks): `topbar_layout` [FrameLayout]; `topbar` [TopBar]; `top_right_opt` [LinearLayout]; `top_sel_all` [TextView, "@string/select_all"]; `top_cancel` [TextView, "@string/cancel"]; `opt_layout` [LinearLayout]; `restore_draft` [TextView, "@string/restore"]; `swipe_refresh_layout` [SmartRefreshLayout]; `recylerview` [EmptyRecyclerView]
@@ -729,7 +731,7 @@ Cara pakai: cari ID tombol di layout/popup (mis. `tv_png`), cocokkan dengan tabe
 ### LoginActivity
 
 - Smali: `smali_classes3/net/huanci/hsjpro/activities/LoginActivity.smali` (+7 file inner `LoginActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_login.xml`.
+- Layout utama: `apk-artwork/res/layout/activity_login.xml`.
 - Layout `activity_login.xml`; 8 klik baris 237-296: `zone_view`, `button_resend`, `button_login`, `button_feedback`, `tv_no_hsj_account`, `textView_register`, `textView_reset_password`, `show_psw`.
 - Input: `inputLayout_phone`, `inputLayout_yanzhengma`, `cb_privacy`, `tv_privacy`.
 - Kontrol di `activity_login.xml` (18 view ber-ID/teks): `ll_root` [RelativeLayout]; `topBar` [TopBar]; `content_view` [LinearLayout]; `iv_logo` [AppCompatImageView]; `zone_view` [ZoneView]; `inputLayout_phone` [CompatibalTextInputLayut]; `inputLayout_yanzhengma` [CompatibalTextInputLayut]; `button_resend` [TextView, "@string/get_sms1"]; `show_psw` [AppCompatImageView]; `privacy_view` [LinearLayout]; `cb_privacy` [AppCompatCheckBox]; `tv_privacy` [TextView]; `button_login` [Button, "@string/login"]; `button_feedback` [TextView, "@string/cannot_get_sms"]; `layout_register` [RelativeLayout]; `textView_register` [TextView, "注册"]; `textView_reset_password` [TextView, "找回密码"]; `tv_no_hsj_account` [AppCompatTextView, "@string/no_hsj_account"]
@@ -748,7 +750,7 @@ Cara pakai: cari ID tombol di layout/popup (mis. `tv_png`), cocokkan dengan tabe
 ### VipCenterActivity
 
 - Smali: `smali_classes3/net/huanci/hsjpro/activities/VipCenterActivity.smali` (+5 file inner `VipCenterActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_vip_center.xml`.
+- Layout utama: `apk-artwork/res/layout/activity_vip_center.xml`.
 - Layout `activity_vip_center.xml`; klik di `VipCenterActivity$OooO00o.smali` baris 164.
 - Kontrol di `activity_vip_center.xml` (8 view ber-ID/teks): `topbar` [TopBar]; `header_view` [RelativeLayout]; `iv_bg_head_view` [RImageView]; `member_head` [MaskImageView]; `member_nick` [TextView, "@string/not_login"]; `member_type` [TextView, "未开通会员"]; `magic_indicator` [MagicIndicator]; `viewPager` [ViewPager]
 
@@ -757,7 +759,7 @@ Cara pakai: cari ID tombol di layout/popup (mis. `tv_png`), cocokkan dengan tabe
 ### MemberPayActivity
 
 - Smali: `smali_classes3/net/huanci/hsjpro/activities/MemberPayActivity.smali` (+20 file inner `MemberPayActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_member_pay.xml`.
+- Layout utama: `apk-artwork/res/layout/activity_member_pay.xml`.
 - Layout lain yang direferensikan file utama (1): `layout_qr_code.xml`
 - Layout `activity_member_pay.xml` + `layout_qr_code.xml`; 9 klik baris 755-790: `button_pay`, `charge_coin`, `sjb_relativeLayout`, `alipay_relativeLayout`, `webchat_relativeLayout`, `tv_vip_protocol`, `bg_scanqr`, `bg_login_app`; klik lain di `MemberPayActivity$OooO0O0.smali` baris 2676.
 - Kontrol di `activity_member_pay.xml` (30 view ber-ID/teks): `topbar` [TopBar]; `content_view` [RelativeLayout];  [TextView, "充值"]; `recyclerView` [EmptyRecyclerView]; `loading_layout1` [include]; `pay_type_layout` [LinearLayout]; `tv_pay_title` [TextView, "@string/pay_type"]; `bg_learn_device` [RelativeLayout]; `bg_scanqr` [RelativeLayout]; `tv_scanqr` [TextView, "@string/vip_pay_scanqr"]; `indicator_scanqr` [View]; `bg_login_app` [RelativeLayout]; `tv_app` [TextView, "@string/vip_pay_third"]; `indicator_app` [View]; `charge_coin` [AppCompatTextView, "@string/charge_coin"]; `sjb_relativeLayout` [RelativeLayout]; `shijiebi_count_tv` [RTextView, "@string/coin_remain"]; `shijiebi_count_rb` [AppCompatRadioButton]; `webchat_relativeLayout` [RelativeLayout]; `webchat_count_tv` [RTextView, "@string/wallet_wechat"]; `webchat_count_rb` [AppCompatRadioButton]; `alipay_relativeLayout` [RelativeLayout]; `zhifubao_count_tv` [RTextView, "@string/wallet_draw_des_alipay"]; `zhifubao_count_rb` [AppCompatRadioButton]; `loading_layout2` [include]; `button_pay` [TextView, "支付"]; `privacy_view` [LinearLayout]; `cb_privacy` [AppCompatCheckBox];  [TextView, "@string/vip_policy_title_pre"]; `tv_vip_protocol` [TextView, "@string/vip_policy_title"]
@@ -777,7 +779,7 @@ Cara pakai: cari ID tombol di layout/popup (mis. `tv_png`), cocokkan dengan tabe
 ### PublishActivity
 
 - Smali: `smali_classes3/net/huanci/hsjpro/activities/PublishActivity.smali` (+23 file inner `PublishActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_publish.xml`.
+- Layout utama: `apk-artwork/res/layout/activity_publish.xml`.
 - Layout `activity_publish.xml`; klik baris 1021-1065: `layout_tag`, `draw_idea_view`, `layout_album`, `layout_fabu`, `layout_tuijian`, `waterMark_setting`, `imageView_publish`, `courseView`, `bg_set_cover`.
 - Kontrol di `activity_publish.xml` (49 view ber-ID/teks): `rootview` [RelativeLayout]; `topbar` [TopBar]; `contentView` [LinearLayout]; `layout_image` [LinearLayout]; `et_makecomplete_content` [AtEditText, hint "添加作品说明"]; `imageView_publish_parent` [RFrameLayout]; `imageView_publish` [AppCompatImageView]; `tv_camera` [TextView, "照片/相册"]; `longTypeIcon` [AppCompatImageView]; `video_flag_iv` [AppCompatImageView]; `bg_set_cover` [RLinearLayout];  [TextView, "@string/publish_set_cover"]; `iv_cover_vip` [AppCompatImageView]; `txt_content_number` [TextView, "1000"]; `layout_tag` [LinearLayout]; `imageView_tag` [AppCompatImageView]; `textView_tags` [TagsView]; `textView_tags_hint` [TextView, "画题投稿（必选）"]; `draw_idea_view` [DrawIdeaView]; `courseView` [CourseView]; `view_divider2` [View]; `layout_album` [RelativeLayout]; `album_icon` [AppCompatImageView]; `textView_album` [TextView, "@string/add_to_album"]; `textView_selected_album` [TextView]; `view_divider_album` [View]; `layout_fabu` [RelativeLayout]; `fabu_icon` [AppCompatImageView]; `textView_fabu` [TextView, "发布设置"]; `textView_fabu_method` [TextView, "所有人可见"]; `view_divider1` [View]; `layout_tuijian` [RelativeLayout]; `setting_icon` [AppCompatImageView]; `textView_tuijian` [TextView, "推荐意向"]; `textView_tuijian_type` [TextView, "@string/publish_setting_none_recommend"]; `view_divider3` [View]; `waterMark_setting` [RelativeLayout]; `waterMark_setting_icon` [AppCompatImageView]; `waterMark_setting_txt` [TextView, "@string/water_mark_setting"]; `view_divider4` [View]; `layout_activity` [LinearLayout]; `imageView_activity` [AppCompatImageView]; `textView_activity` [TextView, "参加活动 - xxxxxx"]; `view_divider5` [View]; `layout_forbid_screenshot` [RelativeLayout]; `imageView_forbid_screenshot` [AppCompatImageView]; `text_forbid_screenshot` [TextView, "@string/fobid_screenshot"]; `forbid_screenshot_switch` [SwitchCompat]; `view_divider6` [View]
 
@@ -796,7 +798,7 @@ Cara pakai: cari ID tombol di layout/popup (mis. `tv_png`), cocokkan dengan tabe
 ### ProfileActivity
 
 - Smali: `smali_classes3/net/huanci/hsjpro/activities/ProfileActivity.smali` (+22 file inner `ProfileActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_profile.xml`.
+- Layout utama: `apk-artwork/res/layout/activity_profile.xml`.
 - Layout lain yang direferensikan file utama (3): `layout_profile_sex.xml`, `view_edit_nick.xml`, `view_edit_sig.xml`
 - Layout `activity_profile.xml` + `layout_profile_sex.xml`, `view_edit_nick.xml`, `view_edit_sig.xml`; klik baris 414-434: `layout_head`, `layout_sex`, `layout_area`, `layout_nick`, `layout_sig` (semuanya view `clickable=true` di XML).
 - Kontrol di `activity_profile.xml` (27 view ber-ID/teks): `topBar` [TopBar]; `content_view` [LinearLayout]; `tv_status` [TextView]; `layout_head` [RRelativeLayout];  [TextView, "@string/Profile_photo"]; `imageView_right11` [AppCompatImageView]; `imageView_head` [MaskImageView]; `layout_nick` [RRelativeLayout];  [TextView, "@string/nick"]; `imageView_right` [AppCompatImageView]; `textView_nick` [TextView]; `line1` [View]; `layout_sex` [RelativeLayout];  [TextView, "@string/Gender"]; `imageView_right2` [AppCompatImageView]; `textView_sex` [TextView, "男"]; `line2` [View]; `layout_area` [RRelativeLayout];  [TextView, "@string/Place"]; `imageView_right3` [AppCompatImageView]; `textView_location` [TextView, "北京"]; `line3` [View]; `layout_sig` [RelativeLayout];  [TextView, "@string/Signature"]; `imageView_right4` [AppCompatImageView]; `textView_sig` [TextView, "什么都没有说"]; `tv_last_time` [TextView]
@@ -813,7 +815,7 @@ Cara pakai: cari ID tombol di layout/popup (mis. `tv_png`), cocokkan dengan tabe
 ### GeneralSettingActivity
 
 - Smali: `smali_classes3/net/huanci/hsjpro/activities/GeneralSettingActivity.smali` (+6 file inner `GeneralSettingActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_general_setting_content.xml`, `apk-decompile/res/layout/activity_general_setting.xml`.
+- Layout utama: `apk-artwork/res/layout/activity_general_setting_content.xml`, `apk-artwork/res/layout/activity_general_setting.xml`.
 - Layout `activity_general_setting.xml` + `activity_general_setting_content.xml`; klik baris 135-160: `ad_setting_view`, `restore_pre_drafts_setting_view`, `font_size_view`, `net_check`, `draft_storage_setting`, `open_gif_setting`.
 - Kontrol di `activity_general_setting_content.xml` (20 view ber-ID/teks): `rl_top_content` [TopBar]; `sub_contentView` [RLinearLayout]; `ad_setting_view` [RelativeLayout]; `ad_setting` [TextView, "@string/ad_setting"]; `iv_general_setting` [AppCompatImageView]; `line` [View]; `restore_pre_drafts_setting_view` [RelativeLayout]; `restore_pre_drafts_setting` [TextView, "@string/restore_pre_drafts"]; `line2` [View]; `font_size_view` [RelativeLayout];  [TextView, "@string/font_size"]; `line_net_check` [View]; `net_check` [RelativeLayout];  [TextView, "@string/setting_check_net"]; `line_draft_storage_setting` [View]; `draft_storage_setting` [RelativeLayout];  [TextView, "@string/setting_draft_storage"]; `line_open_gif_setting` [View]; `open_gif_setting` [RelativeLayout];  [TextView, "@string/file_compatibility_settings"]
 - Kontrol di `activity_general_setting.xml` (1 view ber-ID/teks): `rootView` [RelativeLayout]
@@ -830,7 +832,7 @@ Cara pakai: cari ID tombol di layout/popup (mis. `tv_png`), cocokkan dengan tabe
 ### AppSettingActivity
 
 - Smali: `smali_classes3/net/huanci/hsjpro/activities/AppSettingActivity.smali` (+2 file inner `AppSettingActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_app_setting.xml`.
+- Layout utama: `apk-artwork/res/layout/activity_app_setting.xml`.
 - Layout `activity_app_setting.xml`; klik di `initData()` baris 92.
 - Kontrol di `activity_app_setting.xml` (2 view ber-ID/teks): `rootView` [RelativeLayout]; `layout_app_setting_popwindow` [include]
 
@@ -841,19 +843,19 @@ Cara pakai: cari ID tombol di layout/popup (mis. `tv_png`), cocokkan dengan tabe
 ### UiSettingActivity
 
 - Smali: `smali_classes3/net/huanci/hsjpro/activities/UiSettingActivity.smali` (+2 file inner `UiSettingActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_ui_setting.xml`.
+- Layout utama: `apk-artwork/res/layout/activity_ui_setting.xml`.
 - Layout `activity_ui_setting.xml`; tanpa klik langsung; kontrol ditangani view/anak.
 
 ### UiBrushSettingActivity
 
 - Smali: `smali_classes3/net/huanci/hsjpro/activities/UiBrushSettingActivity.smali` (+1 file inner `UiBrushSettingActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_ui_brush_setting.xml`.
+- Layout utama: `apk-artwork/res/layout/activity_ui_brush_setting.xml`.
 - Layout `activity_ui_brush_setting.xml`; tanpa klik langsung.
 
 ### PublishSettingActivity
 
 - Smali: `smali_classes3/net/huanci/hsjpro/activities/PublishSettingActivity.smali` (+11 file inner `PublishSettingActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_publish_setting.xml`.
+- Layout utama: `apk-artwork/res/layout/activity_publish_setting.xml`.
 - Layout `activity_publish_setting.xml`; 3 klik di file utama.
 - Kontrol di `activity_publish_setting.xml` (14 view ber-ID/teks): `topbar` [TopBar]; `contentView` [LinearLayout];  [TextView, "可见性"]; `radioButton_public` [AppCompatRadioButton, "所有人可见"]; `radioButton_fans` [AppCompatRadioButton, "粉丝可见"]; `radioButton_double` [AppCompatRadioButton, "互关可见"]; `radioButton_private` [AppCompatRadioButton, "仅自己可见"];  [TextView, "发布时间"]; `rb_publish_now` [AppCompatRadioButton, "立刻发布"]; `ll_publish_schedule` [LinearLayout]; `rb_publish_schedule` [AppCompatRadioButton, "定时"]; `tv_schdule_tips` [TextView, " (会员可选)"]; `ll_time` [LinearLayout]; `tv_time` [AppCompatTextView]
 
@@ -866,7 +868,7 @@ Cara pakai: cari ID tombol di layout/popup (mis. `tv_png`), cocokkan dengan tabe
 ### BackupActivity
 
 - Smali: `smali_classes3/net/huanci/hsjpro/activities/BackupActivity.smali` (+63 file inner `BackupActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_backup.xml`.
+- Layout utama: `apk-artwork/res/layout/activity_backup.xml`.
 - Layout lain yang direferensikan file utama (1): `layout_bd_upload.xml`
 - Layout `activity_backup.xml` + `layout_bd_upload.xml`; 5 klik di file utama (63 inner).
 - Kontrol di `activity_backup.xml` (21 view ber-ID/teks): `rootView` [RelativeLayout]; `topbar` [TopBar]; `notlogin_view` [LinearLayout]; `tv_third_cloud` [TextView, "@string/third_cloud"]; `tv_login` [RTextView, "@string/login_baidu_clouddesk"]; `tv_desc_title` [TextView, "@string/backup_desc_title"]; `tv_desc_detail` [TextView, "@string/backup_desc_detail"]; `login_view` [LinearLayout];  [TextView, "@string/baidu_clouddesk"]; `tv_logout` [TextView, "@string/clouddesk_logout"]; `tv_used_space` [TextView, "0KB"]; `line` [TextView, "/"]; `tv_all_space` [TextView, "0KB"]; `progressBar` [ProgressBar]; `btn_backup` [AppCompatButton, "@string/backup_start"];  [TextView, "@string/backup_history"]; `swipe_refresh_layout` [SmartRefreshLayout]; `recylerview` [EmptyRecyclerView]; `bg_net_error` [FrameLayout];  [TextView, "@string/net_error"]; `tv_retry` [TextView, "@string/click_retry"]
@@ -882,7 +884,7 @@ Cara pakai: cari ID tombol di layout/popup (mis. `tv_png`), cocokkan dengan tabe
 ### MyCloudDeskActivity
 
 - Smali: `smali_classes3/net/huanci/hsjpro/activities/MyCloudDeskActivity.smali` (+34 file inner `MyCloudDeskActivity$*.smali`).
-- Layout utama: `apk-decompile/res/layout/activity_my_cloud_desk.xml`.
+- Layout utama: `apk-artwork/res/layout/activity_my_cloud_desk.xml`.
 - Layout lain yang direferensikan file utama (3): `create_brush_folder_layout.xml`, `layout_cloud_info.xml`, `layout_cloud_view.xml`
 - Layout `activity_my_cloud_desk.xml` + `layout_cloud_view.xml`, `layout_cloud_info.xml`, `create_brush_folder_layout.xml`; 19 klik di file utama.
 - Kontrol di `activity_my_cloud_desk.xml` (41 view ber-ID/teks): `rootView` [RelativeLayout]; `head_view` [LinearLayout]; `iv_close` [AppCompatImageView]; `tv_title` [TextView, "@string/my_cloud_desk"]; `iv_more` [AppCompatImageView]; `tv_market` [AppCompatTextView, "@string/fetch_material"]; `switchView` [ToggleSwitchView]; `bg_search` [LinearLayout]; `iv_search` [AppCompatImageView]; `searchEt` [ClearEditText, hint "@string/search_hint"]; `line_left` [View]; `view_filter` [LinearLayout]; `tv_filter` [TextView, "@string/all"]; `arrow` [AppCompatImageView]; `view_sort` [LinearLayout]; `tv_sort` [TextView, "@string/time"]; `arrow_sort` [AppCompatImageView]; `span_view` [LinearLayout]; `line_right` [View]; `iv_span_count` [AppCompatImageView]; `line` [View]; `viewPager` [NoScrollViewPager]; `detail_info_view` [RelativeLayout]; `iv_detail_cover` [AppCompatImageView]; `tv_detail_name` [TextView, "草稿"]; `tv_detail_from` [TextView, "草稿"]; `tv_detail_author` [TextView]; `tv_detail_size` [TextView, "草稿"]; `tv_detail_time` [TextView, "草稿"]; `iv_detail_close` [AppCompatImageView]; `bottom_view` [RelativeLayout]; `function_view` [RelativeLayout]; `s_left` [Space]; `tv_install` [AppCompatTextView, "@string/install"]; `tv_upload` [AppCompatTextView, "@string/upload"]; `iv_folder` [AppCompatImageView]; `iv_info` [AppCompatImageView]; `iv_setting` [AppCompatImageView]; `iv_delete` [AppCompatImageView]; `bottom_confirm` [RelativeLayout]; `tv_confirm` [TextView, "@string/finish"]
@@ -943,26 +945,28 @@ Cara pakai: cari ID tombol di layout/popup (mis. `tv_png`), cocokkan dengan tabe
 - Kuas: `paintlib/psbrush/`, `paintlib/model/BrushModel*.smali`, `assets/brushpkgs/`, `assets/tex/`, `assets/shaders/`.
 - Stylus: `paintlib/huaweipencilengine/`, receiver di manifest (Huawei/Honor/Lenovo/Samsung/Xiaomi double-click).
 - Kandidat fitur offline: gambar, layer, kuas, filter, kanvas, ekspor lokal (PNG/JPG/PSD/TIFF/HSJ/GIF/MP4) — ada di kode `PaintActivity`/`PaintView`; belum diuji runtime.
+- Pseudocode native pendukung engine/fitur: `native-code/arm64-v8a/` dan `native-code/armeabi-v7a/` (lihat `Mapping.md`).
 
 ## 8. Resep modifikasi (untuk Fase 2)
-1. **Teks/tampilan**: edit `apk-decompile/res/values/strings.xml` (bahasa lain `res/values-*/strings.xml`) atau `android:text` di `res/layout/*.xml`.
-2. **Ikon/nama aplikasi**: `apk-decompile/res/mipmap-*/ic_launcher*`; label `@string/xm_app_name` di `res/values/strings.xml`; manifest `apk-decompile/AndroidManifest.xml`.
+1. **Teks/tampilan**: edit `apk-artwork/res/values/strings.xml` (bahasa lain `res/values-*/strings.xml`) atau `android:text` di `res/layout/*.xml`.
+2. **Ikon/nama aplikasi**: `apk-artwork/res/mipmap-*/ic_launcher*`; label `@string/xm_app_name` di `res/values/strings.xml`; manifest `apk-artwork/AndroidManifest.xml`.
 3. **Sembunyikan/matikan tombol**: ubah `android:visibility="gone"` di layout; atau ubah/hapus pemanggilan `setOnClickListener` di smali (cari baris di tabel bagian 5/6).
 4. **Matikan iklan**: hapus izin `INTERNET` (total), lalu matikan pemanggil SDK di `FlashActivity.smali` (`onCreate`/`o000oo`), `AdsSettingActivity.smali`, `DrawApplication.smali`; baru bersihkan layout/komponen SDK setelah pemanggil mati.
 5. **Putus server total**: hapus `INTERNET` (dan `ACCESS_NETWORK_STATE`) di manifest; alternatif selektif: ubah method `NetPresenter`/`CloudDraftV2NetPresenter`/`LoginHelper` agar langsung no-op/return error.
 6. **Matikan VIP/bayar**: sembunyikan `vip_view`; cegah pemanggilan `VipCenterActivity`/`MemberPayActivity`; telusuri cek VIP di method terobfuscate mulai dari layout/`strings.xml` dan `net/param/wallet/`.
 7. **Ganti package (sebagian)**: ubah `package="..."` di manifest (mengubah applicationId); periksa authority provider (`net.huanci.hsjpro.fileprovider` dll), deep link, permission internal, konfigurasi SDK. Ganti total nama package kelas: rename path smali + semua referensi `Lnet/huanci/...;` + XML + manifest; risiko tinggi, belum diuji.
-8. **Build**: `tools/apktool b ./apk-decompile -o artpro-rebuilt.apk`; hapus `apk-decompile/build/` bila muncul; jangan commit `*.apk`/`jadx_output/`; push via `cloud_git` branch `app-paint`.
+8. **Build**: `tools/apktool b ./apk-artwork -o /tmp/apk-artwork-rebuilt.apk`; hapus `apk-artwork/build/` bila muncul; jangan commit `*.apk`; push hanya folder `apk-artwork/` ke branch `Philia-kanvas-New-UI`.
 
 ## 9. Batas, keandalan, dan yang belum diverifikasi
-- **Terverifikasi dari file**: komponen/izin/layout/smali, peta ID-layout, baris handler, switch MainActivity, daftar `.so`, build apktool sukses (exit 0, `unzip -t` OK).
+- **Terverifikasi dari file**: komponen/izin/layout/smali, peta ID-layout, baris handler, switch MainActivity, daftar `.so`, build apktool sukses (exit 0, `unzip -t` OK) setelah `original/` dan `unknown/` dihapus.
 - **Belum diverifikasi runtime**: perilaku klik, splash/iklan, login, VIP/pay, cloud, publikasi, kestabilan setelah SDK/jaringan dimatikan (APK tidak dijalankan sesuai aturan).
-- **Native `.so`**: biner; tanpa source C/C++; perubahan mendalam mesin gambar hanya lewat patching biner (Ghidra lokal).
-- **Obfuscation/enkripsi**: sebagian cek VIP/iklan/URL ada di method acak dan string terenkripsi; perlu telusur saat fitur itu disentuh.
-- **Jadx**: `MainActivity.java`/`PaintActivity.java` gagal ter-decompile; pakai smali.
+- **Native `.so`**: seluruh biner aplikasi, library plugin, dan dylib pendukung diekspor ke `native-code/` (`.c` + `.functions.tsv`). Itu pseudocode editable untuk analisis/patching, bukan source C yang langsung bisa dikompilasi ulang; biner asli tetap di `lib/` dan `assets/gdt_plugin/gdtadv2/lib/`.
+- **Obfuscation/enkripsi**: nama kelas/metode masih acak; string aplikasi utama sudah didekripsi inline. Payload SDK yang tetap tidak terbaca (`yaq.sec`, `yaq2.sec`, `zlsioh.dat`, `estimate.hdb`) dijelaskan di `Mapping.md`.
+- **Kode Java**: kode aplikasi utama hanya dalam smali; Java plugin tertanam tersedia di folder plugin masing-masing, dengan fallback smali untuk metode yang tidak terbaca di Java.
+- **Tanpa jejak lama**: folder `original/` dan `unknown/` dihapus; komentar/header alat dekompilasi dibersihkan dan nama file APK di `apktool.yml` dinetralkan.
 
 ## 10. Lampiran
-### Lampiran A - Semua layout di `apk-decompile/res/layout/` (724)
+### Lampiran A - Semua layout di `apk-artwork/res/layout/` (724)
 
 ```
 abc_action_bar_title_item  abc_action_bar_up_container  abc_action_menu_item_layout  abc_action_menu_layout
@@ -1156,7 +1160,7 @@ water_mark_item  water_mark_pos_setting_view  wm_view_act  words_font_item
 - `VipCenterActivity`: `VipCenterActivity$OooO00o.smali` (b~164)
 
 ### Lampiran C - Catatan sumber data
-- Dokumen dihasilkan dari file repo: `AndroidManifest.xml`, `apk-decompile/res/values/public.xml`, `apk-decompile/res/layout/*.xml`, dan seluruh file smali di `apk-decompile/smali*`.
+- Dokumen dihasilkan dari file repo: `AndroidManifest.xml`, `apk-artwork/res/values/public.xml`, `apk-artwork/res/layout/*.xml`, dan seluruh file smali di `apk-artwork/smali*`.
 - Pencocokan klik memakai pola: `const 0x7f09xxxx` -> `findViewById` -> `iput-object ... field` -> `setOnClickListener` pada field. Klik yang view-nya dari parameter method/daftar dinamis ditulis `—`; buka baris yang disebut.
-- Salinan laporan ini juga ada di root repo (`FASE1_UI_MAPPING.md`).
+- Ringkasan hasil dekompilasi penuh dan status file opaque ada di `apk-artwork/Mapping.md`.
 

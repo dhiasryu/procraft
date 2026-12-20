@@ -204,11 +204,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "JBYMBCEHCBYE"
+    const-string v5, "LeftShift"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v6, 0x3b
 
@@ -221,11 +219,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "JBYMBDMDFQ=="
+    const-string v5, "LeftAlt"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v6, 0x39
 
@@ -238,11 +234,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "JBYMBDEbExw="
+    const-string v5, "LeftCtrl"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v6, 0x71
 
@@ -255,11 +249,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "OwMLExc="
+    const-string v5, "Space"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v6, 0x3e
 
@@ -272,11 +264,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "JgYHWw=="
+    const-string v5, "Num+"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v6, 0x9d
 
@@ -289,11 +279,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "JgYHXQ=="
+    const-string v5, "Num-"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v6, 0x9c
 
@@ -306,11 +294,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "NQ=="
+    const-string v5, "]"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v6, 0x48
 
@@ -323,11 +309,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "Mw=="
+    const-string v5, "["
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v6, 0x47
 
@@ -340,11 +324,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "PBII"
+    const-string v5, "Tab"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v6, 0x3d
 
@@ -357,11 +339,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "KhIJGw=="
+    const-string v5, "Back"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-direct {v4, v0, v5}, Lnet/huanci/paintlib/model/KeyFuncs$Key;-><init>(ILjava/lang/String;)V
 
@@ -372,11 +352,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "JgYHNRwbBAI="
+    const-string v5, "NumEnter"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v6, 0xa0
 
@@ -389,11 +367,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "OBINFScf"
+    const-string v5, "PageUp"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v6, 0x5c
 
@@ -406,11 +382,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "OBINFTYAFh4="
+    const-string v5, "PageDown"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v6, 0x5d
 
@@ -423,11 +397,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "LR0O"
+    const-string v5, "End"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x6
 
@@ -440,11 +412,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "IBwHFQ=="
+    const-string v5, "Home"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v7, 0x3
 
@@ -457,11 +427,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "IR0ZFQAb"
+    const-string v5, "Insert"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v8, 0x7c
 
@@ -474,11 +442,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "KhIJGyEfABMV"
+    const-string v5, "BackSpace"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v8, 0x43
 
@@ -491,11 +457,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "KxIaAz4AAhs="
+    const-string v5, "CapsLock"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v8, 0x73
 
@@ -508,11 +472,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "RA=="
+    const-string v5, ","
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v8, 0x37
 
@@ -525,11 +487,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "Rg=="
+    const-string v5, "."
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v8, 0x38
 
@@ -544,11 +504,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "RQ=="
+    const-string v5, "-"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v8, 0x45
 
@@ -563,11 +521,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "VQ=="
+    const-string v5, "="
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v8, 0x46
 
@@ -582,11 +538,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "NA=="
+    const-string v5, "\\"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v8, 0x49
 
@@ -601,11 +555,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "Uw=="
+    const-string v5, ";"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v8, 0x4a
 
@@ -620,11 +572,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "Tw=="
+    const-string v5, "'"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v8, 0x4b
 
@@ -639,11 +589,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "Rw=="
+    const-string v5, "/"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v8, 0x4c
 
@@ -658,11 +606,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "LkY="
+    const-string v5, "F5"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v8, 0x87
 
@@ -677,11 +623,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "LkU="
+    const-string v5, "F6"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v8, 0x88
 
@@ -696,11 +640,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "LkQ="
+    const-string v5, "F7"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v8, 0x89
 
@@ -715,11 +657,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "Lks="
+    const-string v5, "F8"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v8, 0x8a
 
@@ -734,11 +674,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "OBYELyEHDgIEOAEPAwE="
+    const-string v5, "Pen_ShortPress"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v8, 0x13f
 
@@ -753,11 +691,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "OBYELyIdCB0RGgo="
+    const-string v5, "Pen_Primary"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v8, 0x134
 
@@ -772,11 +708,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "OBYELyEKAh8eDBIYCQ=="
+    const-string v5, "Pen_Secondary"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v8, 0x135
 
@@ -791,11 +725,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "LBYGFQYK"
+    const-string v5, "Delete"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v8, 0x70
 
@@ -1042,11 +974,9 @@
 
     new-instance v3, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v4, "jfzmmebBhP3ljfTR"
+    const-string v4, "双键单击"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-direct {v3, v2, v4}, Lnet/huanci/paintlib/model/KeyFuncs$Key;-><init>(ILjava/lang/String;)V
 
@@ -1059,11 +989,9 @@
 
     new-instance v3, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v4, "jfzmmebBiOXPjv/j"
+    const-string v4, "双键长按"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-direct {v3, v2, v4}, Lnet/huanci/paintlib/model/KeyFuncs$Key;-><init>(ILjava/lang/String;)V
 
@@ -1092,11 +1020,9 @@
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "AxYTA0A="
+    const-string v2, "keys2"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1180,11 +1106,9 @@
 
     sget v1, Lnet/huanci/paintlib/manager/KeyManager;->OooOo0:I
 
-    const-string v2, "jMvRmebBhP3ljfTR"
+    const-string v2, "主键单击"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v0, v1, v2}, Lnet/huanci/paintlib/model/KeyFuncs$Key;-><init>(ILjava/lang/String;)V
 
@@ -1199,11 +1123,9 @@
 
     sget v1, Lnet/huanci/paintlib/manager/KeyManager;->OooOo0o:I
 
-    const-string v2, "jMvRmebBiOXPjv/j"
+    const-string v2, "主键长按"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v0, v1, v2}, Lnet/huanci/paintlib/model/KeyFuncs$Key;-><init>(ILjava/lang/String;)V
 
@@ -1218,11 +1140,9 @@
 
     sget v1, Lnet/huanci/paintlib/manager/KeyManager;->OooOo:I
 
-    const-string v2, "jfrFmebBiOXPjv/j"
+    const-string v2, "副键长按"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v0, v1, v2}, Lnet/huanci/paintlib/model/KeyFuncs$Key;-><init>(ILjava/lang/String;)V
 
@@ -1237,11 +1157,9 @@
 
     sget v1, Lnet/huanci/paintlib/manager/KeyManager;->OooOo0O:I
 
-    const-string v2, "jfrFmebBhP3ljfTR"
+    const-string v2, "副键单击"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v0, v1, v2}, Lnet/huanci/paintlib/model/KeyFuncs$Key;-><init>(ILjava/lang/String;)V
 
@@ -2719,11 +2637,9 @@
 
     new-instance v8, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v11, "OBINFTYAFh4="
+    const-string v11, "PageDown"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     invoke-direct {v8, v13, v11}, Lnet/huanci/paintlib/model/KeyFuncs$Key;-><init>(ILjava/lang/String;)V
 
@@ -2772,12 +2688,10 @@
     .line 24
     invoke-virtual {v3, v12}, Lnet/huanci/paintlib/model/KeyFuncs$Key;->setKeyCode(I)V
 
-    const-string v4, "OBINFScf"
+    const-string v4, "PageUp"
 
     .line 25
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Lnet/huanci/paintlib/model/KeyFuncs$Key;->setKeyName(Ljava/lang/String;)V
 
@@ -2924,7 +2838,7 @@
     :cond_f
     const/4 v7, 0x3
 
-    const-string v8, "JBYMBDEbExw="
+    const-string v8, "LeftCtrl"
 
     if-ne v1, v7, :cond_1e
 
@@ -3204,9 +3118,8 @@
     invoke-virtual {v3, v4}, Lnet/huanci/paintlib/model/KeyFuncs$Key;->setKeyCode(I)V
 
     .line 50
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v8
 
     invoke-virtual {v3, v4}, Lnet/huanci/paintlib/model/KeyFuncs$Key;->setKeyName(Ljava/lang/String;)V
 
@@ -3223,12 +3136,10 @@
     .line 53
     invoke-virtual {v3, v4}, Lnet/huanci/paintlib/model/KeyFuncs$Key;->setKeyCode(I)V
 
-    const-string v4, "VQ=="
+    const-string v4, "="
 
     .line 54
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Lnet/huanci/paintlib/model/KeyFuncs$Key;->setKeyName(Ljava/lang/String;)V
 
@@ -3261,9 +3172,8 @@
     invoke-virtual {v3, v4}, Lnet/huanci/paintlib/model/KeyFuncs$Key;->setKeyCode(I)V
 
     .line 60
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v8
 
     invoke-virtual {v3, v4}, Lnet/huanci/paintlib/model/KeyFuncs$Key;->setKeyName(Ljava/lang/String;)V
 
@@ -3280,12 +3190,10 @@
     .line 63
     invoke-virtual {v3, v4}, Lnet/huanci/paintlib/model/KeyFuncs$Key;->setKeyCode(I)V
 
-    const-string v4, "RQ=="
+    const-string v4, "-"
 
     .line 64
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Lnet/huanci/paintlib/model/KeyFuncs$Key;->setKeyName(Ljava/lang/String;)V
 
@@ -3673,9 +3581,8 @@
     invoke-virtual {v5, v6}, Lnet/huanci/paintlib/model/KeyFuncs$Key;->setKeyCode(I)V
 
     .line 87
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v8
 
     invoke-virtual {v5, v6}, Lnet/huanci/paintlib/model/KeyFuncs$Key;->setKeyName(Ljava/lang/String;)V
 
@@ -3692,12 +3599,10 @@
     .line 90
     invoke-virtual {v5, v6}, Lnet/huanci/paintlib/model/KeyFuncs$Key;->setKeyCode(I)V
 
-    const-string v6, "Iw=="
+    const-string v6, "K"
 
     .line 91
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Lnet/huanci/paintlib/model/KeyFuncs$Key;->setKeyName(Ljava/lang/String;)V
 
@@ -3730,9 +3635,8 @@
     invoke-virtual {v3, v5}, Lnet/huanci/paintlib/model/KeyFuncs$Key;->setKeyCode(I)V
 
     .line 97
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v8
 
     invoke-virtual {v3, v5}, Lnet/huanci/paintlib/model/KeyFuncs$Key;->setKeyName(Ljava/lang/String;)V
 
@@ -3749,12 +3653,10 @@
     .line 100
     invoke-virtual {v3, v5}, Lnet/huanci/paintlib/model/KeyFuncs$Key;->setKeyCode(I)V
 
-    const-string v5, "JBYMBDMDFQ=="
+    const-string v5, "LeftAlt"
 
     .line 101
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v3, v5}, Lnet/huanci/paintlib/model/KeyFuncs$Key;->setKeyName(Ljava/lang/String;)V
 
@@ -3771,12 +3673,10 @@
     .line 104
     invoke-virtual {v3, v5}, Lnet/huanci/paintlib/model/KeyFuncs$Key;->setKeyCode(I)V
 
-    const-string v5, "OA=="
+    const-string v5, "P"
 
     .line 105
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v3, v5}, Lnet/huanci/paintlib/model/KeyFuncs$Key;->setKeyName(Ljava/lang/String;)V
 
@@ -4335,11 +4235,10 @@
 
     new-instance v8, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v9, "Kg=="
+    const-string v9, "B"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v9
 
     const/16 v11, 0x1e
 
@@ -4366,11 +4265,10 @@
 
     new-instance v8, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v10, "NQ=="
+    const-string v10, "]"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v10
 
     const/16 v13, 0x48
 
@@ -4397,11 +4295,9 @@
 
     new-instance v8, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v12, "Mw=="
+    const-string v12, "["
 
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
 
     const/16 v14, 0x47
 
@@ -4430,11 +4326,10 @@
 
     new-instance v12, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v14, "JBYMBDEbExw="
+    const-string v14, "LeftCtrl"
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v14
 
     const/16 v11, 0x71
 
@@ -4444,9 +4339,7 @@
 
     new-instance v12, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     invoke-direct {v12, v13, v10}, Lnet/huanci/paintlib/model/KeyFuncs$Key;-><init>(ILjava/lang/String;)V
 
@@ -4471,9 +4364,8 @@
 
     new-instance v10, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v14
 
     invoke-direct {v10, v11, v12}, Lnet/huanci/paintlib/model/KeyFuncs$Key;-><init>(ILjava/lang/String;)V
 
@@ -4481,11 +4373,9 @@
 
     new-instance v10, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v12, "Mw=="
+    const-string v12, "["
 
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
 
     const/16 v13, 0x47
 
@@ -4512,11 +4402,10 @@
 
     new-instance v10, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v12, "LQ=="
+    const-string v12, "E"
 
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v12
 
     const/16 v15, 0x21
 
@@ -4543,11 +4432,9 @@
 
     new-instance v10, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v13, "Ow=="
+    const-string v13, "S"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/16 v15, 0x2f
 
@@ -4574,11 +4461,9 @@
 
     new-instance v10, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v13, "OBINFScf"
+    const-string v13, "PageUp"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/16 v15, 0x5c
 
@@ -4605,11 +4490,9 @@
 
     new-instance v10, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v13, "MA=="
+    const-string v13, "X"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/16 v15, 0x34
 
@@ -4636,11 +4519,9 @@
 
     new-instance v10, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v13, "OwMLExc="
+    const-string v13, "Space"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/16 v15, 0x3e
 
@@ -4667,9 +4548,8 @@
 
     new-instance v10, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v14
 
     invoke-direct {v10, v11, v13}, Lnet/huanci/paintlib/model/KeyFuncs$Key;-><init>(ILjava/lang/String;)V
 
@@ -4677,11 +4557,9 @@
 
     new-instance v10, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v13, "VQ=="
+    const-string v13, "="
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/16 v15, 0x46
 
@@ -4708,9 +4586,8 @@
 
     new-instance v10, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v14
 
     invoke-direct {v10, v11, v13}, Lnet/huanci/paintlib/model/KeyFuncs$Key;-><init>(ILjava/lang/String;)V
 
@@ -4718,11 +4595,9 @@
 
     new-instance v10, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v13, "RQ=="
+    const-string v13, "-"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/16 v15, 0x45
 
@@ -4749,11 +4624,10 @@
 
     new-instance v10, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v13, "IA=="
+    const-string v13, "H"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v13
 
     const/16 v11, 0x24
 
@@ -4780,11 +4654,9 @@
 
     new-instance v10, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v15, "Og=="
+    const-string v15, "R"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/16 v11, 0x2e
 
@@ -4811,9 +4683,8 @@
 
     new-instance v10, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
+    move-object/16 v11, v14
 
     const/16 v15, 0x71
 
@@ -4823,11 +4694,9 @@
 
     new-instance v10, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v11, "Ow=="
+    const-string v11, "S"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/16 v15, 0x2f
 
@@ -4854,9 +4723,8 @@
 
     new-instance v10, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
+    move-object/16 v11, v14
 
     const/16 v15, 0x71
 
@@ -4866,11 +4734,9 @@
 
     new-instance v10, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v11, "Mg=="
+    const-string v11, "Z"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/16 v15, 0x36
 
@@ -4899,9 +4765,8 @@
 
     new-instance v11, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v14
 
     const/16 v8, 0x71
 
@@ -4911,11 +4776,10 @@
 
     new-instance v8, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v11, "JBYMBCEHCBYE"
+    const-string v11, "LeftShift"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v11
 
     const/16 v4, 0x3b
 
@@ -4925,11 +4789,9 @@
 
     new-instance v8, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v15, "Mg=="
+    const-string v15, "Z"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/16 v4, 0x36
 
@@ -4956,11 +4818,9 @@
 
     new-instance v8, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v10, "OBINFTYAFh4="
+    const-string v10, "PageDown"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x5d
 
@@ -5006,9 +4866,8 @@
 
     new-instance v8, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v14
 
     const/16 v7, 0x71
 
@@ -5018,11 +4877,9 @@
 
     new-instance v7, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v8, "LA=="
+    const-string v8, "D"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     const/16 v10, 0x20
 
@@ -5051,9 +4908,8 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v14
 
     const/16 v10, 0x71
 
@@ -5065,9 +4921,8 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v11
 
     const/16 v10, 0x3b
 
@@ -5077,11 +4932,10 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v8, "IQ=="
+    const-string v8, "I"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v8
 
     const/16 v15, 0x25
 
@@ -5132,9 +4986,8 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v14
 
     const/16 v15, 0x71
 
@@ -5146,11 +4999,9 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v10, "Iw=="
+    const-string v10, "K"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x27
 
@@ -5177,11 +5028,9 @@
 
     new-instance v7, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v10, "Jg=="
+    const-string v10, "N"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x2a
 
@@ -5210,11 +5059,9 @@
 
     new-instance v7, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v10, "OQ=="
+    const-string v10, "Q"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x2d
 
@@ -5277,11 +5124,9 @@
 
     new-instance v7, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v10, "Pg=="
+    const-string v10, "V"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x32
 
@@ -5310,11 +5155,9 @@
 
     new-instance v7, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v10, "JA=="
+    const-string v10, "L"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x28
 
@@ -5343,11 +5186,10 @@
 
     new-instance v7, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v10, "Lw=="
+    const-string v10, "G"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v10
 
     const/16 v6, 0x23
 
@@ -5412,11 +5254,9 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v15, "Pw=="
+    const-string v15, "W"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/16 v6, 0x33
 
@@ -5447,9 +5287,8 @@
 
     new-instance v15, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v8
 
     move-object/from16 v16, v10
 
@@ -5480,11 +5319,9 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v7, "PQ=="
+    const-string v7, "U"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/16 v10, 0x31
 
@@ -5515,11 +5352,9 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v7, "PA=="
+    const-string v7, "T"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/16 v10, 0x30
 
@@ -5550,9 +5385,8 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v14
 
     const/16 v15, 0x71
 
@@ -5562,9 +5396,8 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v11
 
     const/16 v10, 0x3b
 
@@ -5576,11 +5409,9 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v7, "JA=="
+    const-string v7, "L"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/16 v10, 0x28
 
@@ -5611,11 +5442,9 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v7, "LA=="
+    const-string v7, "D"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/16 v10, 0x20
 
@@ -5646,11 +5475,9 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v7, "Ig=="
+    const-string v7, "J"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/16 v10, 0x26
 
@@ -5681,11 +5508,9 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v7, "Iw=="
+    const-string v7, "K"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/16 v10, 0x27
 
@@ -5716,11 +5541,9 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v7, "MQ=="
+    const-string v7, "Y"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/16 v10, 0x35
 
@@ -5751,9 +5574,8 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v14
 
     const/16 v15, 0x71
 
@@ -5763,11 +5585,10 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v7, "JBYMBDMDFQ=="
+    const-string v7, "LeftAlt"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v7
 
     const/16 v15, 0x39
 
@@ -5779,11 +5600,9 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v10, "Kw=="
+    const-string v10, "C"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x1f
 
@@ -5814,9 +5633,8 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v14
 
     const/16 v15, 0x71
 
@@ -5828,9 +5646,8 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v7
 
     const/16 v15, 0x39
 
@@ -5842,9 +5659,7 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     const/16 v10, 0x25
 
@@ -5895,9 +5710,8 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v14
 
     const/16 v10, 0x71
 
@@ -5909,9 +5723,8 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v7
 
     const/16 v10, 0x39
 
@@ -5923,11 +5736,9 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v8, "OA=="
+    const-string v8, "P"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     const/16 v10, 0x2c
 
@@ -5956,9 +5767,8 @@
 
     new-instance v6, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v14
 
     const/16 v10, 0x71
 
@@ -5970,11 +5780,9 @@
 
     new-instance v6, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v8, "PQ=="
+    const-string v8, "U"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     const/16 v10, 0x31
 
@@ -6005,9 +5813,8 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v14
 
     const/16 v10, 0x71
 
@@ -6019,9 +5826,8 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v9
 
     const/16 v9, 0x1e
 
@@ -6052,9 +5858,8 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v14
 
     const/16 v9, 0x71
 
@@ -6066,11 +5871,9 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v8, "JQ=="
+    const-string v8, "M"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     const/16 v9, 0x29
 
@@ -6427,11 +6230,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v6, "LkQ="
+    const-string v6, "F7"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/16 v8, 0x89
 
@@ -6462,9 +6263,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v14
 
     const/16 v9, 0x71
 
@@ -6474,11 +6274,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v6, "Ig=="
+    const-string v6, "J"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/16 v8, 0x26
 
@@ -6509,9 +6307,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v14
 
     const/16 v8, 0x71
 
@@ -6523,11 +6320,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v6, "OQ=="
+    const-string v6, "Q"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/16 v8, 0x2d
 
@@ -6556,11 +6351,9 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v6, "LBYGFQYK"
+    const-string v6, "Delete"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/16 v8, 0x70
 
@@ -6642,9 +6435,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v14
 
     const/16 v9, 0x71
 
@@ -6654,9 +6446,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v13
 
     const/16 v8, 0x24
 
@@ -6687,9 +6478,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v14
 
     const/16 v8, 0x71
 
@@ -6701,9 +6491,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v11
 
     const/16 v8, 0x3b
 
@@ -6715,9 +6504,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v13
 
     const/16 v8, 0x24
 
@@ -6748,9 +6536,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v14
 
     const/16 v8, 0x71
 
@@ -6762,9 +6549,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v7
 
     const/16 v8, 0x39
 
@@ -6776,9 +6562,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v12
 
     const/16 v8, 0x21
 
@@ -6807,9 +6592,8 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v14
 
     const/16 v8, 0x71
 
@@ -6821,11 +6605,9 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v6, "OA=="
+    const-string v6, "P"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/16 v8, 0x2c
 
@@ -6875,9 +6657,8 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v14
 
     const/16 v9, 0x71
 
@@ -6887,9 +6668,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v11
 
     const/16 v8, 0x3b
 
@@ -6901,11 +6681,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v5, "Jg=="
+    const-string v5, "N"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v8, 0x2a
 
@@ -6936,9 +6714,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v14
 
     const/16 v8, 0x71
 
@@ -6950,9 +6727,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v11
 
     const/16 v8, 0x3b
 
@@ -6964,11 +6740,9 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    const-string v6, "JQ=="
+    const-string v6, "M"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/16 v8, 0x29
 
@@ -6997,9 +6771,8 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v14
 
     const/16 v8, 0x71
 
@@ -7011,9 +6784,8 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v12
 
     const/16 v8, 0x21
 
@@ -7044,9 +6816,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v14
 
     const/16 v8, 0x71
 
@@ -7058,9 +6829,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v16
 
     const/16 v8, 0x23
 
@@ -7091,9 +6861,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v14
 
     const/16 v8, 0x71
 
@@ -7105,9 +6874,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v11
 
     const/16 v8, 0x3b
 
@@ -7119,9 +6887,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v16
 
     const/16 v8, 0x23
 
@@ -7152,9 +6919,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v14
 
     const/16 v8, 0x71
 
@@ -7166,9 +6932,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v7
 
     const/16 v8, 0x39
 
@@ -7180,9 +6945,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v13
 
     const/16 v8, 0x24
 
@@ -7213,9 +6977,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v14
 
     const/16 v8, 0x71
 
@@ -7227,9 +6990,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v11
 
     const/16 v8, 0x3b
 
@@ -7241,9 +7003,8 @@
 
     new-instance v4, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v12
 
     const/16 v8, 0x21
 
@@ -7274,9 +7035,8 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v14
 
     const/16 v8, 0x71
 
@@ -7288,9 +7048,8 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v7
 
     const/16 v7, 0x39
 
@@ -7302,9 +7061,8 @@
 
     new-instance v5, Lnet/huanci/paintlib/model/KeyFuncs$Key;
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v16
 
     const/16 v7, 0x23
 

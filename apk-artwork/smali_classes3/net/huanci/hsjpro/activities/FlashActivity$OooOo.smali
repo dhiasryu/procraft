@@ -42,22 +42,18 @@
 .method public onOAIDGetComplete(Ljava/lang/String;)V
     .locals 3
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "Dh9KHxwgIDk0LxYeMx0CERwVHBZKHxMGBU1Q"
+    const-string v2, "fl onOAIDGetComplete oaid= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -103,22 +99,18 @@
 .method public onOAIDGetError(Ljava/lang/Exception;)V
     .locals 3
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "Dh9KHxwgIDk0LxYeNQAdDgJQDU5K"
+    const-string v2, "fl onOAIDGetError e= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -146,11 +138,9 @@
     .line 3
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/FlashActivity$OooOo;->OooO0O0:Lnet/huanci/hsjpro/activities/FlashActivity;
 
-    const-string v0, "DQEYHwA="
+    const-string v0, "error"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lnet/huanci/hsjpro/activities/FlashActivity;->o000O00(Lnet/huanci/hsjpro/activities/FlashActivity;Ljava/lang/String;)Ljava/lang/String;
 

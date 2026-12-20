@@ -27,19 +27,15 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "PSYjNC08MS87LSo="
+    const-string v0, "UUID_SP_KEY"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o000OO;->OooO00o:Ljava/lang/String;
 
-    const-string v0, "RhcLBBM="
+    const-string v0, ".data"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o000OO;->OooO0O0:Ljava/lang/String;
 
@@ -139,11 +135,9 @@
 
     if-nez v1, :cond_0
 
-    const-string v1, "UURdRBZaVxRGUEEPRUZWAg=="
+    const-string v1, "9774d56d682e549c"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -163,11 +157,9 @@
 
     move-result-object v0
 
-    const-string v1, "RQ=="
+    const-string v1, "-"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-string v2, ""
 
@@ -364,12 +356,10 @@
     const/4 v2, 0x0
 
     :try_start_0
-    const-string v3, "HxoEFB0Y"
+    const-string v3, "window"
 
     .line 4
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p0, v3}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -513,24 +503,18 @@
 
     move-result-object p0
 
-    const-string v1, "CxwEFhsIPh4RHjELAjsBFRUCCRAeGR0BLB8UDQ=="
+    const-string v1, "config_navBarInteractionMode"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "AR0eFRUKEw=="
+    const-string v2, "integer"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v3, "CR0OAh0GBQ=="
+    const-string v3, "android"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p0, v1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 

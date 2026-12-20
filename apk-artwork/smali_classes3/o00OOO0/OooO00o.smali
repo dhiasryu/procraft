@@ -124,11 +124,10 @@
     .line 1
     iget-object v0, p0, Lo00OOO0/OooO00o;->OooO00o:Landroid/content/Context;
 
-    const-string v1, "HwsPEhNWURJEWEcOEUFWVxEW"
+    const-string v1, "wxeba90b404da396af"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     const/4 v3, 0x1
 
@@ -137,9 +136,7 @@
     move-result-object v0
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1}, Lcom/tencent/mm/opensdk/openapi/IWXAPI;->registerApp(Ljava/lang/String;)Z
 
@@ -152,21 +149,17 @@
 
     invoke-direct {v1}, Lcom/tencent/mm/opensdk/modelmsg/SendAuth$Req;-><init>()V
 
-    const-string v2, "Gx0ZEQIGPgUDDQEDHhQA"
+    const-string v2, "snsapi_userinfo"
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iput-object v2, v1, Lcom/tencent/mm/opensdk/modelmsg/SendAuth$Req;->scope:Ljava/lang/String;
 
-    const-string v2, "AAAALwUXPhwfDxoE"
+    const-string v2, "hsj_wx_login"
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iput-object v2, v1, Lcom/tencent/mm/opensdk/modelmsg/SendAuth$Req;->state:Ljava/lang/String;
 
@@ -176,12 +169,10 @@
     goto :goto_0
 
     :cond_0
-    const-string v0, "jvHCmM33h+zajd3jmNHqhM7ejMzLldzNh/jHj9jF"
+    const-string v0, "您还未安装微信客户端"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_INFO:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

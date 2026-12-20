@@ -134,83 +134,63 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "IzYzLz8uOS8jLT81Mz06LyQ="
+    const-string v0, "KEY_MAX_SEL_COUNT"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/LocalImageActivity;->Oooo0o0:Ljava/lang/String;
 
-    const-string v0, "GxsFBy0ICBY="
+    const-string v0, "show_gif"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/LocalImageActivity;->Oooo0o:Ljava/lang/String;
 
-    const-string v0, "DhYPFBAOAhs="
+    const-string v0, "feedback"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/LocalImageActivity;->Oooo0oO:Ljava/lang/String;
 
-    const-string v0, "GBoJPR0LBBw8AQAe"
+    const-string v0, "picModelList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/LocalImageActivity;->Oooo0oo:Ljava/lang/String;
 
-    const-string v0, "IzYzLyIqMz05PDolPiY2MTU="
+    const-string v0, "KEY_PERMITIONTYPE"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/LocalImageActivity;->Oooo:Ljava/lang/String;
 
-    const-string v0, "AR4NIBMbCQ=="
+    const-string v0, "imgPath"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/LocalImageActivity;->OoooO00:Ljava/lang/String;
 
-    const-string v0, "AR0eFRwbMRkTJRwOFR4jCAME"
+    const-string v0, "intentPicModelList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/LocalImageActivity;->OoooO0:Ljava/lang/String;
 
-    const-string v0, "OzslJy0sLT8lLCw6OTE8"
+    const-string v0, "SHOW_CLOUD_PICS"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/LocalImageActivity;->OoooO0O:Ljava/lang/String;
 
-    const-string v0, "OzslJy08JDw1KycvNC0/KDMjNyUjNSU="
+    const-string v0, "SHOW_SELECTED_PICS_VIEW"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/LocalImageActivity;->OoooO:Ljava/lang/String;
 
-    const-string v0, "ISA1JjsrJD8="
+    const-string v0, "IS_VIDEO"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/LocalImageActivity;->OoooOO0:Ljava/lang/String;
 
@@ -1689,12 +1669,10 @@
     goto :goto_0
 
     :cond_2
-    const-string v0, "gNzdmfLmh/vZjMvqlc7PhOvOj/rt"
+    const-string v0, "请选择一张图片"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_WARNING:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -1766,11 +1744,9 @@
     .line 2
     new-instance v1, Ljava/text/SimpleDateFormat;
 
-    const-string v2, "EQoTCT8iBRQ4IB4HAwE="
+    const-string v2, "yyyyMMddHHmmss"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;)V
 
@@ -1794,17 +1770,15 @@
 
     if-eqz v1, :cond_0
 
-    const-string v1, "Rh4aRA=="
+    const-string v1, ".mp4"
 
     goto :goto_0
 
     :cond_0
-    const-string v1, "RhkaFw=="
+    const-string v1, ".jpg"
 
     :goto_0
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1910,22 +1884,20 @@
 
     move-result v3
 
-    const-string v4, "HxYIAA=="
+    const-string v4, "webp"
 
-    const-string v5, "AgMPFw=="
+    const-string v5, "jpeg"
 
-    const-string v6, "AgMN"
+    const-string v6, "jpg"
 
-    const-string v7, "GB0N"
+    const-string v7, "png"
 
     if-eqz v3, :cond_3
 
-    const-string v0, "Rg=="
+    const-string v0, "."
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->lastIndexOf(Ljava/lang/String;)I
 
@@ -1950,9 +1922,8 @@
     move-result-object p1
 
     .line 10
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v7
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1970,9 +1941,8 @@
 
     .line 12
     :cond_0
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v6
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1980,9 +1950,8 @@
 
     if-nez v0, :cond_2
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v5
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1994,9 +1963,8 @@
 
     .line 13
     :cond_1
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v4
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2018,9 +1986,8 @@
 
     .line 16
     :cond_3
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v7
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -2035,9 +2002,8 @@
 
     .line 18
     :cond_4
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v6
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -2045,9 +2011,8 @@
 
     if-nez p1, :cond_6
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v5
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -2059,9 +2024,8 @@
 
     .line 19
     :cond_5
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v4
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -2235,11 +2199,10 @@
 
     invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v5, "Nw=="
+    const-string v5, "_"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v5
 
     invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2270,9 +2233,7 @@
 
     move-result-object v6
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v6, v5}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -2787,11 +2748,9 @@
 
     if-nez v0, :cond_0
 
-    const-string v0, "AAceAA=="
+    const-string v0, "http"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -3498,7 +3457,7 @@
 
     move-result v10
 
-    const-string v11, "AAceAA=="
+    const-string v11, "http"
 
     if-lez v10, :cond_4
 
@@ -3536,9 +3495,7 @@
     iput-object v7, v9, Lnet/huanci/hsjpro/views/commonImagepre/ImageData;->auther:Ljava/lang/String;
 
     .line 37
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     invoke-virtual {v10, v11}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -3635,9 +3592,8 @@
     .line 45
     iget-object v5, v9, Lnet/huanci/hsjpro/views/commonImagepre/ImageData;->imageUrl:Ljava/lang/String;
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v11
 
     invoke-virtual {v5, v10}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -3834,34 +3790,28 @@
     goto/16 :goto_1
 
     :cond_0
-    const-string p1, "ODopLz8gJTU8Nz8jIyY="
+    const-string p1, "PIC_MODEL_LIST"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p3, p1}, Landroid/content/Intent;->getParcelableArrayListExtra(Ljava/lang/String;)Ljava/util/ArrayList;
 
     move-result-object p1
 
-    const-string p2, "DRcDBC0GDBcD"
+    const-string p2, "edit_imgs"
 
     .line 3
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p3, p2}, Landroid/content/Intent;->getParcelableArrayListExtra(Ljava/lang/String;)Ljava/util/ArrayList;
 
     move-result-object p2
 
-    const-string v0, "Dh0D"
+    const-string v0, "fni"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x0
 
@@ -4040,12 +3990,10 @@
     goto :goto_1
 
     :cond_9
-    const-string p1, "jejUl/voif7Hjfz8ldbeicTV"
+    const-string p1, "图片获取失败"
 
     .line 28
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -4149,12 +4097,10 @@
     .line 1
     invoke-virtual {p0, p2, v0}, Lnet/huanci/hsjpro/activities/BaseActivity;->setHasRequestStoragePermission(Ljava/util/List;Z)V
 
-    const-string p1, "j/bNl+nXh+zKju7pmev/hMfCgNHBl9Tuh93S"
+    const-string p1, "照相机权限已被禁止"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -4380,12 +4326,10 @@
 
     if-eqz v0, :cond_0
 
-    const-string v2, "GwYaAB0dFS8TBx8FAi0cERETDQ=="
+    const-string v2, "support_color_space"
 
     .line 2
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2, v1}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
 

@@ -90,11 +90,9 @@
 .method static constructor <clinit>()V
     .locals 2
 
-    const-string v0, "Lz8+FQobFAIVPhoPB0A="
+    const-string v0, "GLTextureView2"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/views/GLTextureView2;->TAG:Ljava/lang/String;
 
@@ -243,11 +241,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "GxYeIhcBBRUCDQFKGBMcQREcGhYLFAtPAxUVBlMJER4DBBRQDhwYUAYHCANQAR0ZBBMBAhVe"
+    const-string v1, "setRenderer has already been called for this instance."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
@@ -715,11 +711,9 @@
     .line 1
     sget-object p1, Lnet/huanci/paintlib/views/GLTextureView2;->TAG:Ljava/lang/String;
 
-    const-string v0, "GxYeIwcdBxETDScPCAYaExU8AQAeFRwKE1AAGhYZFQAZBBRcSAAPBCAKDxQVGhYYWFtPCB4DHBYLFE0="
+    const-string v0, "setSurfaceTextureListener preserved, setRenderer() instead?"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 

@@ -171,12 +171,10 @@
 
     invoke-direct {p1, p0, v0}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v0, "HAoaFQ=="
+    const-string v0, "type"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0, p3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
@@ -595,11 +593,9 @@
 
     move-result-object v0
 
-    const-string v1, "HAoaFQ=="
+    const-string v1, "type"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -1551,12 +1547,10 @@
     :cond_1
     iput-boolean v0, v4, Lnet/huanci/paintlib/model/CanvasSizeChangeRet;->image:Z
 
-    const-string p1, "CxIEBhMcPgMZEhY1ExoODxcVNwEPBA=="
+    const-string p1, "canvas_size_change_ret"
 
     .line 24
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v3, p1, v4}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/io/Serializable;)Landroid/content/Intent;
 

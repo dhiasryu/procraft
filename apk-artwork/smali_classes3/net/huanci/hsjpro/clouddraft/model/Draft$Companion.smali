@@ -294,11 +294,9 @@
 .method public final getLocalFolderPath(Lnet/huanci/hsjpro/clouddraft/model/Draft;)Ljava/lang/String;
     .locals 7
 
-    const-string v0, "DAELFgY="
+    const-string v0, "draft"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -392,12 +390,10 @@
 
     invoke-virtual {v0, v5, v1}, Ljava/lang/StringBuilder;->insert(ILjava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "SE1K"
+    const-string v1, " > "
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v5, v1}, Ljava/lang/StringBuilder;->insert(ILjava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -449,11 +445,9 @@
 
     move-result-object p1
 
-    const-string v0, "CgYDHBYKE14ZBgAPAgZHUVxQKQAZFQYcg/DWHBocGQYWPhQCCRUeWVtBFR8jHAEDHhVHSA=="
+    const-string v0, "builder.insert(0, Assets…tivity_draft)).toString()"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 

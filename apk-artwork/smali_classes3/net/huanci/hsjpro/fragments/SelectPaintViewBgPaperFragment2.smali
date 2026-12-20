@@ -59,11 +59,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "Bx8OLwIOERUC"
+    const-string v0, "old_paper"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/fragments/SelectPaintViewBgPaperFragment2;->Oooo000:Ljava/lang/String;
 
@@ -843,12 +841,10 @@
     iput v1, p0, Lnet/huanci/hsjpro/fragments/SelectPaintViewBgPaperFragment2;->OooOoo:I
 
     :cond_0
-    const-string v1, "Bx8OLxEADR8C"
+    const-string v1, "old_color"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/high16 v2, -0x1000000
 

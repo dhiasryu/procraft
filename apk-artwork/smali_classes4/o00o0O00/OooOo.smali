@@ -100,12 +100,10 @@
 
     iput-object v2, p0, Lo00o0O00/OooOo;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "UDEjPQ=="
+    const-string v0, "8BIM"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v2, p0, Lo00o0O00/OooOo;->OooO0O0:Ljava/lang/String;
 
@@ -115,12 +113,10 @@
 
     if-nez v0, :cond_0
 
-    const-string p1, "OhYZHwcdAhVQKh8FExlPht3OjePnmeb2id/fh8/r"
+    const-string p1, "Resource Block 签名错误！"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lo00o0O00/OooOo;->OooO00o:Ljava/lang/String;
 

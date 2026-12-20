@@ -62,11 +62,9 @@
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "jMzElubWhNTBgMfPUQ=="
+    const-string v0, "修改失败!"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -131,13 +129,13 @@
 
     move-result-object p1
 
-    const-string p2, "WQ=="
+    const-string p2, "1"
 
     const/16 v1, 0x19
 
     const/16 v2, 0x18
 
-    const-string v3, "EQoTCV8iLF0UDFMiOEgCDEoDGw=="
+    const-string v3, "yyyy-MM-dd HH:mm:ss"
 
     const/4 v4, 0x0
 
@@ -181,9 +179,8 @@
     .line 8
     new-instance v6, Ljava/text/SimpleDateFormat;
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v3
 
     invoke-direct {v6, v9}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;)V
 
@@ -227,9 +224,8 @@
 
     check-cast v7, Lnet/huanci/hsjpro/model/result/user/HHUser$UserPrivateItem;
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, p2
 
     invoke-virtual {v7, v8}, Lnet/huanci/hsjpro/model/result/user/HHUser$UserPrivateItem;->setVal(Ljava/lang/String;)V
 
@@ -251,9 +247,7 @@
     .line 14
     new-instance v0, Ljava/text/SimpleDateFormat;
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-direct {v0, v3}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;)V
 
@@ -305,9 +299,7 @@
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/result/user/HHUser$UserPrivateItem;->setType(I)V
 
     .line 24
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {v0, p2}, Lnet/huanci/hsjpro/model/result/user/HHUser$UserPrivateItem;->setVal(Ljava/lang/String;)V
 
@@ -361,11 +353,9 @@
 
     move-result-object p1
 
-    const-string p2, "jt7Jle7HhN7RjtPSlMrCjsz8gNzdmPL/hM/zj97jlczqiPDqgMztleLhhuTvjubileHJHw=="
+    const-string p2, "正在审核中，请耐心等待通过后生效哦~"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     .line 33
     invoke-virtual {p1, p2}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOoo(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
@@ -395,12 +385,10 @@
     :cond_8
     if-nez p1, :cond_9
 
-    const-string p1, "jMzElubWhNTBgMfP"
+    const-string p1, "修改失败"
 
     .line 36
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -510,11 +498,9 @@
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "jMzElubWhNTBgMfPXA=="
+    const-string v0, "修改失败,"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

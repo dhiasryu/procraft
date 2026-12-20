@@ -1,0 +1,8 @@
+address	name	size	recovered	prototype
+0x1009e0	FUN_001009e0	20	yes	undefined FUN_001009e0()
+0x100a20	entry	12	yes	undefined entry()
+0x100a2c	_INIT_0	64	yes	undefined _INIT_0()
+0x100a6c	FUN_00100a6c	32	yes	undefined FUN_00100a6c()
+0x100a8c	FUN_00100a8c	32	yes	undefined FUN_00100a8c()
+0x100aac	FUN_00100aac	32	yes	undefined FUN_00100aac()
+0x100c30	JNI_OnLoad	688	yes	undefined JNI_OnLoad()

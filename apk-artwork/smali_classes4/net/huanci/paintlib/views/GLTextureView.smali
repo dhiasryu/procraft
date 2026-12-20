@@ -278,11 +278,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "GxYeIhcBBRUCDQFKGBMcQREcGhYLFAtPAxUVBlMJER4DBBRQDhwYUAYHCANQAR0ZBBMBAhVe"
+    const-string v1, "setRenderer has already been called for this instance."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

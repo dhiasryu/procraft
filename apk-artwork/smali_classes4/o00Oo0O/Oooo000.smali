@@ -40,27 +40,21 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "KxwEFhsdDDQZCR8FFw=="
+    const-string v0, "ConfirmDialog"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo0O/Oooo000;->OooOOOo:Ljava/lang/String;
 
-    const-string v0, "gfTnluTfhPrQgM7X"
+    const-string v0, "重新加载"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo0O/Oooo000;->OooOOo0:Ljava/lang/String;
 
-    const-string v0, "jvnblt/mjsz8jcn+l+bHhc/RjvLFmPzYhP/mjdfbmMbK"
+    const-string v0, "抱歉，应用信息获取失败"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo0O/Oooo000;->OooOOo:Ljava/lang/String;
 
@@ -176,12 +170,10 @@
 
     if-gtz v0, :cond_0
 
-    const-string p0, "WA=="
+    const-string p0, "0"
 
     .line 1
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     return-object p0
 
@@ -192,52 +184,42 @@
 
     const/4 v1, 0x0
 
-    const-string v2, "Kg=="
+    const-string v2, "B"
 
     .line 2
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     aput-object v2, v0, v1
 
     const/4 v1, 0x1
 
-    const-string v2, "AzE="
+    const-string v2, "kB"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     aput-object v2, v0, v1
 
     const/4 v1, 0x2
 
-    const-string v2, "JTE="
+    const-string v2, "MB"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     aput-object v2, v0, v1
 
     const/4 v1, 0x3
 
-    const-string v2, "LzE="
+    const-string v2, "GB"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     aput-object v2, v0, v1
 
     const/4 v1, 0x4
 
-    const-string v2, "PDE="
+    const-string v2, "TB"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     aput-object v2, v0, v1
 
@@ -265,11 +247,9 @@
 
     new-instance v5, Ljava/text/DecimalFormat;
 
-    const-string v6, "S19JU0JBQlM="
+    const-string v6, "#,##0.##"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-direct {v5, v6}, Ljava/text/DecimalFormat;-><init>(Ljava/lang/String;)V
 
@@ -447,11 +427,9 @@
     .line 1
     iget-object v0, p0, Lo00Oo0O/Oooo000;->OooOO0:Landroid/widget/Button;
 
-    const-string v1, "j9jhlf/chN75gNDv"
+    const-string v1, "立即安装"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
@@ -653,11 +631,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "BBwLFFIKEwIfGlMfAh5V"
+    const-string v3, "load error url:"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

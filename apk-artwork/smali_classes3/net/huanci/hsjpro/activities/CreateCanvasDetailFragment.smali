@@ -823,12 +823,11 @@
 .method public static o0000O0(Landroidx/fragment/app/FragmentManager;ILnet/huanci/hsjpro/model/UserCustomCanvases;ZZ)Lnet/huanci/hsjpro/activities/CreateCanvasDetailFragment;
     .locals 2
 
-    const-string v0, "KwEPEQYKIhEeHhIZNBcbABkcLgELFx8KDwQ="
+    const-string v0, "CreateCanvasDetailFragment"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     invoke-static {p0, v1}, Lnet/huanci/hsjpro/fragments/BaseDialogFragment;->OooOOo0(Landroidx/fragment/app/FragmentManager;Ljava/lang/String;)V
 
@@ -854,9 +853,8 @@
     if-eqz p2, :cond_0
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
     invoke-virtual {v1, p0, p1}, Lnet/huanci/hsjpro/fragments/BaseDialogFragment;->show(Landroidx/fragment/app/FragmentManager;Ljava/lang/String;)V
 
@@ -898,18 +896,14 @@
 .method private synthetic o0000o(IZ)V
     .locals 5
 
-    const-string v0, "GxYeMhUsDhwfGg=="
+    const-string v0, "setBgColor"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "CxwGHwBPXFBVEA=="
+    const-string v1, "color = %x"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
@@ -989,12 +983,11 @@
     return-object v0
 
     :cond_0
-    const-string v1, "KwEPEQYKIhEeHhIZNBcbABkcLgELFx8KDwQ="
+    const-string v1, "CreateCanvasDetailFragment"
 
     .line 1
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     invoke-static {p0, v2}, Lnet/huanci/hsjpro/fragments/BaseDialogFragment;->OooOOo0(Landroidx/fragment/app/FragmentManager;Ljava/lang/String;)V
 
@@ -1029,9 +1022,8 @@
     if-eqz p2, :cond_1
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v1
 
     invoke-virtual {v2, p0, p1}, Lnet/huanci/hsjpro/fragments/BaseDialogFragment;->show(Landroidx/fragment/app/FragmentManager;Ljava/lang/String;)V
 
@@ -1307,30 +1299,24 @@
 
     if-eqz p3, :cond_0
 
-    const-string p3, "CR0DHS0fCAgVBCwJERwZPhwRGwc1Bw=="
+    const-string p3, "anim_pixel_canv_last_w"
 
     .line 3
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-static {p3, p1}, Lo00Oo00/o00OO0OO;->o000OoO(Ljava/lang/String;F)V
 
-    const-string p1, "CR0DHS0fCAgVBCwJERwZPhwRGwc1GA=="
+    const-string p1, "anim_pixel_canv_last_h"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, p2}, Lo00Oo00/o00OO0OO;->o000OoO(Ljava/lang/String;F)V
 
-    const-string p1, "CR0DHS0fCAgVBCwJERwZPhwRGwc1ABMf"
+    const-string p1, "anim_pixel_canv_last_pap"
 
     .line 5
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p0}, Lnet/huanci/hsjpro/activities/CreateCanvasDetailFragment;->o000OO()I
 
@@ -1338,51 +1324,41 @@
 
     invoke-static {p1, p2}, Lo00Oo00/o00OO0OO;->o000O00(Ljava/lang/String;I)V
 
-    const-string p1, "CR0DHS0fCAgVBCwJERwZPhwRGwc1FgAODBUvGhIeFQ=="
+    const-string p1, "anim_pixel_canv_last_frame_rate"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, p5}, Lo00Oo00/o00OO0OO;->o000O00(Ljava/lang/String;I)V
 
-    const-string p1, "CR0DHS0fCAgVBCwJERwZPhwRGwc1BBsCBC8HAQcCLxQdAB0V"
+    const-string p1, "anim_pixel_canv_last_time_with_frame"
 
     .line 7
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, p6}, Lo00Oo00/o00OO0OO;->o000OoO(Ljava/lang/String;F)V
 
     goto/16 :goto_0
 
     :cond_0
-    const-string p3, "CR0DHS0MAB4GNx8LAwYwFg=="
+    const-string p3, "anim_canv_last_w"
 
     .line 8
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-static {p3, p1}, Lo00Oo00/o00OO0OO;->o000OoO(Ljava/lang/String;F)V
 
-    const-string p1, "CR0DHS0MAB4GNx8LAwYwCQ=="
+    const-string p1, "anim_canv_last_h"
 
     .line 9
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, p2}, Lo00Oo00/o00OO0OO;->o000OoO(Ljava/lang/String;F)V
 
-    const-string p1, "CR0DHS0MAB4GNx8LAwYwEREA"
+    const-string p1, "anim_canv_last_pap"
 
     .line 10
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p0}, Lnet/huanci/hsjpro/activities/CreateCanvasDetailFragment;->o000OO()I
 
@@ -1390,21 +1366,17 @@
 
     invoke-static {p1, p2}, Lo00Oo00/o00OO0OO;->o000O00(Ljava/lang/String;I)V
 
-    const-string p1, "CR0DHS0MAB4GNx8LAwYwBwIRBRY1AhMbBA=="
+    const-string p1, "anim_canv_last_frame_rate"
 
     .line 11
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, p5}, Lo00Oo00/o00OO0OO;->o000O00(Ljava/lang/String;I)V
 
-    const-string p1, "CR0DHS0MAB4GNx8LAwYwFRkdDSwdGQYHPhYCCR4P"
+    const-string p1, "anim_canv_last_time_with_frame"
 
     .line 12
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, p6}, Lo00Oo00/o00OO0OO;->o000OoO(Ljava/lang/String;F)V
 
@@ -1416,48 +1388,38 @@
 
     if-eqz p5, :cond_2
 
-    const-string p5, "GBoSFR4wAhEeHiwGEQEbPgc="
+    const-string p5, "pixel_canv_last_w"
 
     .line 14
-    invoke-static {p5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p5
 
     invoke-static {p5, p1}, Lo00Oo00/o00OO0OO;->o000OoO(Ljava/lang/String;F)V
 
-    const-string p1, "GBoSFR4wAhEeHiwGEQEbPhg="
+    const-string p1, "pixel_canv_last_h"
 
     .line 15
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, p2}, Lo00Oo00/o00OO0OO;->o000OoO(Ljava/lang/String;F)V
 
-    const-string p1, "GBoSFR4wAhEeHiwGEQEbPgA="
+    const-string p1, "pixel_canv_last_p"
 
     .line 16
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, p3}, Lo00Oo00/o00OO0OO;->o000O00(Ljava/lang/String;I)V
 
-    const-string p1, "GBoSFR4wAhEeHiwGEQEbPgQ="
+    const-string p1, "pixel_canv_last_t"
 
     .line 17
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, p4}, Lo00Oo00/o00OO0OO;->o000O00(Ljava/lang/String;I)V
 
-    const-string p1, "GBoSFR4wAhEeHiwGEQEbPgARGA=="
+    const-string p1, "pixel_canv_last_pap"
 
     .line 18
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p0}, Lnet/huanci/hsjpro/activities/CreateCanvasDetailFragment;->o000OO()I
 
@@ -1468,48 +1430,38 @@
     goto :goto_0
 
     :cond_2
-    const-string p5, "CxIEBi0DAAMENwQ="
+    const-string p5, "canv_last_w"
 
     .line 19
-    invoke-static {p5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p5
 
     invoke-static {p5, p1}, Lo00Oo00/o00OO0OO;->o000OoO(Ljava/lang/String;F)V
 
-    const-string p1, "CxIEBi0DAAMENxs="
+    const-string p1, "canv_last_h"
 
     .line 20
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, p2}, Lo00Oo00/o00OO0OO;->o000OoO(Ljava/lang/String;F)V
 
-    const-string p1, "CxIEBi0DAAMENwM="
+    const-string p1, "canv_last_p"
 
     .line 21
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, p3}, Lo00Oo00/o00OO0OO;->o000O00(Ljava/lang/String;I)V
 
-    const-string p1, "CxIEBi0DAAMENwc="
+    const-string p1, "canv_last_t"
 
     .line 22
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, p4}, Lo00Oo00/o00OO0OO;->o000O00(Ljava/lang/String;I)V
 
-    const-string p1, "CxIEBi0DAAMENwMLAA=="
+    const-string p1, "canv_last_pap"
 
     .line 23
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p0}, Lnet/huanci/hsjpro/activities/CreateCanvasDetailFragment;->o000OO()I
 
@@ -2276,11 +2228,9 @@
     .line 3
     new-instance v1, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$oo000o;
 
-    const-string v3, "W0FKWlJcUw=="
+    const-string v3, "32 * 32"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/16 v4, 0x20
 
@@ -2291,11 +2241,9 @@
     .line 4
     new-instance v1, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$oo000o;
 
-    const-string v3, "XkdKWlJZVQ=="
+    const-string v3, "64 * 64"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/16 v4, 0x40
 
@@ -2306,11 +2254,9 @@
     .line 5
     new-instance v1, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$oo000o;
 
-    const-string v3, "WUFSUFhPUEJI"
+    const-string v3, "128 * 128"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/16 v4, 0x80
 
@@ -2321,11 +2267,9 @@
     .line 6
     new-instance v1, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$oo000o;
 
-    const-string v3, "WkZcUFhPU0VG"
+    const-string v3, "256 * 256"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/16 v4, 0x100
 
@@ -2336,11 +2280,9 @@
     .line 7
     new-instance v1, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$oo000o;
 
-    const-string v3, "XUJYUFhPVEFC"
+    const-string v3, "512 * 512"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/16 v4, 0x200
 
@@ -2354,11 +2296,9 @@
     :cond_0
     new-instance v1, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$oo000o;
 
-    const-string v3, "j9j8lcPg"
+    const-string v3, "竖屏"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/16 v4, 0x2d0
 
@@ -2371,11 +2311,9 @@
     .line 9
     new-instance v1, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$oo000o;
 
-    const-string v3, "juXTlcPg"
+    const-string v3, "方屏"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-direct {v1, v3, v4, v4, v2}, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$oo000o;-><init>(Ljava/lang/String;III)V
 
@@ -2384,11 +2322,9 @@
     .line 10
     new-instance v1, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$oo000o;
 
-    const-string v3, "jtPtlfXp"
+    const-string v3, "标准"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/16 v6, 0x21c
 
@@ -2399,11 +2335,9 @@
     .line 11
     new-instance v1, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$oo000o;
 
-    const-string v3, "jd3XlcPg"
+    const-string v3, "宽屏"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-direct {v1, v3, v5, v4, v2}, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$oo000o;-><init>(Ljava/lang/String;III)V
 
@@ -2412,11 +2346,9 @@
     .line 12
     new-instance v1, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$oo000o;
 
-    const-string v3, "jd3XmeHZhMnl"
+    const-string v3, "宽银幕"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/16 v5, 0x630
 
@@ -2664,11 +2596,10 @@
     .line 15
     iget-object v11, v0, Lnet/huanci/hsjpro/activities/CreateCanvasDetailFragment;->Oooo0oO:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    const-string v4, "OCMj"
+    const-string v4, "PPI"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v4
 
     const/high16 v14, 0x41200000    # 10.0f
 
@@ -3519,36 +3450,28 @@
 
     new-array v0, v12, [Ljava/lang/String;
 
-    const-string v1, "jfDll8bP"
+    const-string v1, "像素"
 
     .line 65
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     aput-object v1, v0, v8
 
-    const-string v1, "jtzBl8Pc"
+    const-string v1, "毫米"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     aput-object v1, v0, v10
 
-    const-string v1, "jf3yl8Pc"
+    const-string v1, "厘米"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     aput-object v1, v0, v11
 
-    const-string v1, "gPjbld3X"
+    const-string v1, "英寸"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     aput-object v1, v0, v9
 
@@ -3586,54 +3509,42 @@
 
     new-array v4, v0, [Ljava/lang/String;
 
-    const-string v1, "UDU6Iw=="
+    const-string v1, "8FPS"
 
     .line 70
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     aput-object v1, v4, v8
 
-    const-string v1, "WUMsICE="
+    const-string v1, "10FPS"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     aput-object v1, v4, v10
 
-    const-string v1, "WUEsICE="
+    const-string v1, "12FPS"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     aput-object v1, v4, v11
 
-    const-string v1, "WUYsICE="
+    const-string v1, "15FPS"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     aput-object v1, v4, v9
 
-    const-string v1, "WkcsICE="
+    const-string v1, "24FPS"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     aput-object v1, v4, v12
 
     const/4 v1, 0x5
 
-    const-string v2, "W0MsICE="
+    const-string v2, "30FPS"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     aput-object v2, v4, v1
 
@@ -4796,12 +4707,10 @@
 
     if-eqz p1, :cond_2
 
-    const-string v1, "CR0DHS0fCAgVBCwJERwZPhwRGwc1FgAODBUvGhIeFQ=="
+    const-string v1, "anim_pixel_canv_last_frame_rate"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1, v0}, Lo00Oo00/o00OO0OO;->OooOo0(Ljava/lang/String;I)I
 
@@ -4810,12 +4719,10 @@
     goto :goto_0
 
     :cond_2
-    const-string v1, "CR0DHS0MAB4GNx8LAwYwBwIRBRY1AhMbBA=="
+    const-string v1, "anim_canv_last_frame_rate"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1, v0}, Lo00Oo00/o00OO0OO;->OooOo0(Ljava/lang/String;I)I
 
@@ -4826,12 +4733,10 @@
 
     if-eqz p1, :cond_3
 
-    const-string p1, "CR0DHS0fCAgVBCwJERwZPhwRGwc1BBsCBC8HAQcCLxQdAB0V"
+    const-string p1, "anim_pixel_canv_last_time_with_frame"
 
     .line 7
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, v1}, Lo00Oo00/o00OO0OO;->OooOOO(Ljava/lang/String;F)F
 
@@ -4840,12 +4745,10 @@
     goto :goto_1
 
     :cond_3
-    const-string p1, "CR0DHS0MAB4GNx8LAwYwFRkdDSwdGQYHPhYCCR4P"
+    const-string p1, "anim_canv_last_time_with_frame"
 
     .line 8
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, v1}, Lo00Oo00/o00OO0OO;->OooOOO(Ljava/lang/String;F)F
 
@@ -5019,12 +4922,10 @@
 
     if-eqz p1, :cond_0
 
-    const-string p1, "CR0DHS0fCAgVBCwJERwZPhwRGwc1ABMf"
+    const-string p1, "anim_pixel_canv_last_pap"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, v1}, Lo00Oo00/o00OO0OO;->OooOo0(Ljava/lang/String;I)I
 
@@ -5033,12 +4934,10 @@
     goto :goto_0
 
     :cond_0
-    const-string p1, "CR0DHS0MAB4GNx8LAwYwEREA"
+    const-string p1, "anim_canv_last_pap"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, v1}, Lo00Oo00/o00OO0OO;->OooOo0(Ljava/lang/String;I)I
 
@@ -5052,12 +4951,10 @@
     goto :goto_0
 
     :cond_2
-    const-string p1, "CxIEBi0DAAMENwMLAA=="
+    const-string p1, "canv_last_pap"
 
     .line 5
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, v1}, Lo00Oo00/o00OO0OO;->OooOo0(Ljava/lang/String;I)I
 
@@ -5246,12 +5143,10 @@
 
     move-result-object p1
 
-    const-string p2, "CxwGHwAwEgARCxY1HhMCBA=="
+    const-string p2, "color_space_name"
 
     .line 4
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p2, p1}, Lo00Oo00/o00OO0OO;->o000OO0O(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -5269,12 +5164,10 @@
     .line 6
     invoke-virtual {p0}, Lnet/huanci/hsjpro/activities/CreateCanvasDetailFragment;->o0000ooO()V
 
-    const-string p1, "CxwGHwAwEgARCxY1EhU="
+    const-string p1, "color_space_bg"
 
     .line 7
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     const/4 p2, -0x1
 
@@ -5563,12 +5456,10 @@
 
     if-eqz p1, :cond_4
 
-    const-string p1, "CR0DHS0fCAgVBCwJERwZPhwRGwc1Bw=="
+    const-string p1, "anim_pixel_canv_last_w"
 
     .line 10
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iget v0, p0, Lnet/huanci/hsjpro/activities/CreateCanvasDetailFragment;->o000000O:I
 
@@ -5578,12 +5469,10 @@
 
     move-result v4
 
-    const-string p1, "CR0DHS0fCAgVBCwJERwZPhwRGwc1GA=="
+    const-string p1, "anim_pixel_canv_last_h"
 
     .line 11
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iget v0, p0, Lnet/huanci/hsjpro/activities/CreateCanvasDetailFragment;->o000000o:I
 
@@ -5596,12 +5485,10 @@
     goto :goto_3
 
     :cond_4
-    const-string p1, "CR0DHS0MAB4GNx8LAwYwFg=="
+    const-string p1, "anim_canv_last_w"
 
     .line 12
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iget v0, p0, Lnet/huanci/hsjpro/activities/CreateCanvasDetailFragment;->o000OOo:I
 
@@ -5611,12 +5498,10 @@
 
     move-result v4
 
-    const-string p1, "CR0DHS0MAB4GNx8LAwYwCQ=="
+    const-string p1, "anim_canv_last_h"
 
     .line 13
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iget v0, p0, Lnet/huanci/hsjpro/activities/CreateCanvasDetailFragment;->o000000:I
 
@@ -5634,23 +5519,19 @@
     :cond_5
     if-eqz p1, :cond_6
 
-    const-string p1, "GBoSFR4wAhEeHiwGEQEbPgQ="
+    const-string p1, "pixel_canv_last_t"
 
     .line 14
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, v2}, Lo00Oo00/o00OO0OO;->OooOo0(Ljava/lang/String;I)I
 
     move-result p1
 
-    const-string v0, "GBoSFR4wAhEeHiwGEQEbPgc="
+    const-string v0, "pixel_canv_last_w"
 
     .line 15
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget v4, p0, Lnet/huanci/hsjpro/activities/CreateCanvasDetailFragment;->oo0o0Oo:I
 
@@ -5660,12 +5541,10 @@
 
     move-result v4
 
-    const-string v0, "GBoSFR4wAhEeHiwGEQEbPhg="
+    const-string v0, "pixel_canv_last_h"
 
     .line 16
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget v5, p0, Lnet/huanci/hsjpro/activities/CreateCanvasDetailFragment;->o0O0O00:I
 
@@ -5675,12 +5554,10 @@
 
     move-result v5
 
-    const-string v0, "GBoSFR4wAhEeHiwGEQEbPgA="
+    const-string v0, "pixel_canv_last_p"
 
     .line 17
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0, v1}, Lo00Oo00/o00OO0OO;->OooOo0(Ljava/lang/String;I)I
 
@@ -5689,23 +5566,19 @@
     goto :goto_4
 
     :cond_6
-    const-string p1, "CxIEBi0DAAMENwc="
+    const-string p1, "canv_last_t"
 
     .line 18
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, v2}, Lo00Oo00/o00OO0OO;->OooOo0(Ljava/lang/String;I)I
 
     move-result p1
 
-    const-string v0, "CxIEBi0DAAMENwQ="
+    const-string v0, "canv_last_w"
 
     .line 19
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget v4, p0, Lnet/huanci/hsjpro/activities/CreateCanvasDetailFragment;->o0Oo0oo:I
 
@@ -5715,12 +5588,10 @@
 
     move-result v4
 
-    const-string v0, "CxIEBi0DAAMENxs="
+    const-string v0, "canv_last_h"
 
     .line 20
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget v5, p0, Lnet/huanci/hsjpro/activities/CreateCanvasDetailFragment;->o0OO00O:I
 
@@ -5730,12 +5601,10 @@
 
     move-result v5
 
-    const-string v0, "CxIEBi0DAAMENwM="
+    const-string v0, "canv_last_p"
 
     .line 21
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0, v1}, Lo00Oo00/o00OO0OO;->OooOo0(Ljava/lang/String;I)I
 
@@ -7220,66 +7089,52 @@
 
     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
 
-    const-string v1, "HxoOBBo="
+    const-string v1, "width"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string p2, "ABYDFxob"
+    const-string p2, "height"
 
     .line 3
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {v0, p2, p3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string p2, "GAMD"
+    const-string p2, "ppi"
 
     .line 4
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {v0, p2, p4}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string p2, "DgEFHSIGAg=="
+    const-string p2, "fromPic"
 
     .line 5
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {v0, p2, p5}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
-    const-string p2, "GBoJIBMbCQ=="
+    const-string p2, "picPath"
 
     .line 6
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {v0, p2, p6}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    const-string p2, "GBoSFR4sAB4GCQA="
+    const-string p2, "pixelCanvas"
 
     .line 7
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {v0, p2, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
-    const-string p1, "ChQpHx4AEw=="
+    const-string p1, "bgColor"
 
     .line 8
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iget-object p2, p0, Lnet/huanci/hsjpro/activities/CreateCanvasDetailFragment;->OooOOOo:Landroid/view/View;
 
@@ -7305,41 +7160,33 @@
     :goto_0
     invoke-virtual {v0, p1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string p1, "ChQ6EQIKEw=="
+    const-string p1, "bgPaper"
 
     .line 9
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p7}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/io/Serializable;)Landroid/content/Intent;
 
-    const-string p1, "AQArHhsC"
+    const-string p1, "isAnim"
 
     .line 10
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iget-boolean p2, p0, Lnet/huanci/hsjpro/activities/CreateCanvasDetailFragment;->o0000o0:Z
 
     invoke-virtual {v0, p1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
-    const-string p1, "DgELHRc9AAQV"
+    const-string p1, "frameRate"
 
     .line 11
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p8}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string p1, "CR0DHSYGDBUjDRA="
+    const-string p1, "animTimeSec"
 
     .line 12
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p9}, Landroid/content/Intent;->putExtra(Ljava/lang/String;F)Landroid/content/Intent;
 
@@ -7488,11 +7335,9 @@
     .line 12
     iget-object v0, v9, Lnet/huanci/hsjpro/activities/CreateCanvasDetailFragment;->OooOOO0:Lnet/huanci/hsjpro/activities/BaseActivity;
 
-    const-string v1, "CwEPEQYKPgAZEBYGLxEDCBMb"
+    const-string v1, "create_pixel_click"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1, v2, v3, v6}, Lcom/tendcloud/tenddata/TalkingDataSDK;->onEvent(Landroid/content/Context;Ljava/lang/String;DLjava/util/Map;)V
 
@@ -7609,11 +7454,9 @@
     .line 27
     iget-object v0, v9, Lnet/huanci/hsjpro/activities/CreateCanvasDetailFragment;->OooOOO0:Lnet/huanci/hsjpro/activities/BaseActivity;
 
-    const-string v1, "CwEPEQYKPhMFGwcFHS0MDRkTAw=="
+    const-string v1, "create_custom_click"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1, v2, v3, v6}, Lcom/tendcloud/tenddata/TalkingDataSDK;->onEvent(Landroid/content/Context;Ljava/lang/String;DLjava/util/Map;)V
 
@@ -7644,11 +7487,9 @@
     :sswitch_2
     iget-object v0, v9, Lnet/huanci/hsjpro/activities/CreateCanvasDetailFragment;->OooOOO0:Lnet/huanci/hsjpro/activities/BaseActivity;
 
-    const-string v10, "CwEPEQYKPhMFGwcFHS0JCB4ZGxs1Ex4GAhs="
+    const-string v10, "create_custom_finish_click"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     invoke-static {v0, v10, v2, v3, v6}, Lcom/tendcloud/tenddata/TalkingDataSDK;->onEvent(Landroid/content/Context;Ljava/lang/String;DLjava/util/Map;)V
 

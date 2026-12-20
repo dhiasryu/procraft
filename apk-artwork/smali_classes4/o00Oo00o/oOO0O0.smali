@@ -126,12 +126,10 @@
 
     if-eqz p2, :cond_2
 
-    const-string v0, "KxsLGRxPFxEcARcLBBsAD1AWCRoGFRY="
+    const-string v0, "Chain validation failed"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p2, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -139,11 +137,9 @@
 
     if-nez v0, :cond_1
 
-    const-string v0, "PR0LExEKEQQRCh8PUBEKEwQZDhoJEQYK"
+    const-string v0, "Unacceptable certificate"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p2, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 

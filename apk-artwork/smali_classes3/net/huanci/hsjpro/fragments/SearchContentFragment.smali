@@ -198,11 +198,9 @@
 
     move-result-object p2
 
-    const-string p3, "GxYLAhEHNQkADQ=="
+    const-string p3, "searchType"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
 

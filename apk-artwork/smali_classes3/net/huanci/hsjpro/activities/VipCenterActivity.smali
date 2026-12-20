@@ -95,35 +95,27 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "CgYYCRsBBiAfAR0e"
+    const-string v0, "buryingPoint"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/VipCenterActivity;->OooOOOo:Ljava/lang/String;
 
-    const-string v0, "DhwYIhccFBwE"
+    const-string v0, "forResult"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/VipCenterActivity;->OooOOo0:Ljava/lang/String;
 
-    const-string v0, "GxsFBzoaAAcVAScLEg=="
+    const-string v0, "showHuaweiTab"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/VipCenterActivity;->OooOOo:Ljava/lang/String;
 
-    const-string v0, "CQYeHyEYCAQTADoMPhcKBQ=="
+    const-string v0, "autoSwitchIfNeed"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/VipCenterActivity;->OooOOoo:Ljava/lang/String;
 
@@ -361,11 +353,9 @@
 
     move-result-object v0
 
-    const-string v1, "AAceAAFVTl8DHBIeGREfEx9eBRkDHhVBAAIERxsZGl0HBBwAR1BFEx0BFRETHFwDHhYKGU8EEQMPTUFJFxkVHz4FFBdSUA=="
+    const-string v1, "https://staticpro.mjing.art/hsj/help/#/contact/index?type=3&viewMode=1"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
@@ -808,11 +798,9 @@
     .line 6
     iget-object v1, p0, Lnet/huanci/hsjpro/activities/VipCenterActivity;->member_type:Landroid/widget/TextView;
 
-    const-string v2, "ju/Alc7viPDqjM/wleP3"
+    const-string v2, "未开通会员"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -897,11 +885,9 @@
     :try_start_0
     new-instance v0, Ljava/text/SimpleDateFormat;
 
-    const-string v1, "EQoTCV8iLF0UDFMiOEgCDEoDGw=="
+    const-string v1, "yyyy-MM-dd HH:mm:ss"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
 
@@ -919,11 +905,9 @@
     .line 3
     new-instance v0, Ljava/text/SimpleDateFormat;
 
-    const-string v1, "EQoTCZfW1T09ju/iFBaJ9tWV4MOM7O0="
+    const-string v1, "yyyy年MM月dd日到期"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
 
@@ -1004,11 +988,9 @@
 
     move-result v1
 
-    const-string v2, "S0BcQ0dYUA=="
+    const-string v2, "#363571"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v2}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -1470,12 +1452,10 @@
 
     if-eqz v0, :cond_a
 
-    const-string v1, "PhoaOAcOFhUZJRwOFR4="
+    const-string v1, "VipHuaweiModel"
 
     .line 33
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget-object v3, p0, Lnet/huanci/hsjpro/activities/VipCenterActivity;->OooOOOO:Lnet/huanci/hsjpro/model/VipHuaweiModel;
 

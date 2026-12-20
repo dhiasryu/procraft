@@ -22,11 +22,9 @@
 
     move-result-object p1
 
-    const-string v1, "CQEPEVwLAw=="
+    const-string v1, "area.db"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
 

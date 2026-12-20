@@ -51,12 +51,11 @@
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    const-string v1, "DhoEFC0NAB4eDQE1Ex4GAhs="
+    const-string v1, "find_banner_click"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -89,9 +88,7 @@
 
     move-result-object v2
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-wide/16 v3, 0x0
 
@@ -141,12 +138,10 @@
 
     if-nez p1, :cond_0
 
-    const-string p1, "j/rilu7Dic/3jM7kn87jid/HjcP3mN36hP33j8nNl/vnh+zch8/r"
+    const-string p1, "版本过低，请尝试升级版本！"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

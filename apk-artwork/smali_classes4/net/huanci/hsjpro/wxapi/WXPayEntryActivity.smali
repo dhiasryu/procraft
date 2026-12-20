@@ -18,11 +18,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "JRoJAh0iEhdeOzchIxMCERwVRiQyIBMWJB4EGgorEwYGFxkEEQ=="
+    const-string v0, "MicroMsg.SDKSample.WXPayEntryActivity"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/wxapi/WXPayEntryActivity;->OooO0oO:Ljava/lang/String;
 
@@ -46,12 +44,10 @@
     .line 1
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
-    const-string p1, "CQMaLxsL"
+    const-string p1, "app_id"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p0, p1}, Lcom/tencent/mm/opensdk/openapi/WXAPIFactory;->createWXAPI(Landroid/content/Context;Ljava/lang/String;)Lcom/tencent/mm/opensdk/openapi/IWXAPI;
 
@@ -89,12 +85,10 @@
 .method public onReq(Lcom/tencent/mm/opensdk/modelbase/BaseReq;)V
     .locals 1
 
-    const-string p1, "VU5XTSU3MREJLR0eAgsuAgQZHhoeCU9SXA=="
+    const-string p1, "====WXPayEntryActivity==="
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_INFO:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -124,12 +118,10 @@
 
     if-eqz v0, :cond_1
 
-    const-string v0, "jufFlMn3hNTBgMfP"
+    const-string v0, "支付失败"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_INFO:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -138,12 +130,10 @@
     goto :goto_0
 
     :cond_0
-    const-string v0, "jfz8lsTnh+TfjMjy"
+    const-string v0, "取消支付"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_INFO:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -158,22 +148,18 @@
 
     check-cast v1, Lcom/tencent/mm/opensdk/modelpay/PayResp;
 
-    const-string v2, "GBIT"
+    const-string v2, "pay"
 
     .line 6
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "jc3ElM3Oh+TfjMjyl8n8h+7sSAcTABeA3eo="
+    const-string v4, "微信支付结果 type："
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -183,11 +169,9 @@
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v4, "RBYYAjEABRVKSA=="
+    const-string v4, ",errCode: "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -195,11 +179,9 @@
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v4, "RBYYAiEbE0o="
+    const-string v4, ",errStr:"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -207,11 +189,9 @@
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v4, "RBYSBDYOFRFK"
+    const-string v4, ",extData:"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -219,11 +199,9 @@
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v4, "RAMYFQIOGDkUUg=="
+    const-string v4, ",prepayId:"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -283,12 +261,10 @@
     goto :goto_2
 
     :cond_3
-    const-string v2, "HxIGHBcb"
+    const-string v2, "wallet"
 
     .line 11
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, v1, Lcom/tencent/mm/opensdk/modelpay/PayResp;->extData:Ljava/lang/String;
 
@@ -301,12 +277,10 @@
     goto :goto_1
 
     :cond_4
-    const-string v0, "Hhoa"
+    const-string v0, "vip"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, v1, Lcom/tencent/mm/opensdk/modelpay/PayResp;->extData:Ljava/lang/String;
 
@@ -314,7 +288,7 @@
 
     move-result v0
 
-    const-string v1, "IzYzLyIuOC8iLSA/PCY="
+    const-string v1, "KEY_PAY_RESULT"
 
     if-eqz v0, :cond_5
 
@@ -326,9 +300,7 @@
     invoke-direct {v0, p0, v2}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
     .line 14
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget p1, p1, Lcom/tencent/mm/opensdk/modelbase/BaseResp;->errCode:I
 
@@ -345,9 +317,7 @@
     invoke-direct {v0, p0, v2}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
     .line 16
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget p1, p1, Lcom/tencent/mm/opensdk/modelbase/BaseResp;->errCode:I
 

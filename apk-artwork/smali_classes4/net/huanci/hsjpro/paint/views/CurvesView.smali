@@ -201,12 +201,10 @@
 
     iput v1, p0, Lnet/huanci/hsjpro/paint/views/CurvesView;->lineWidth:I
 
-    const-string v1, "S0NbR0QpIA=="
+    const-string v1, "#0176FA"
 
     .line 13
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -493,12 +491,10 @@
 
     iput v0, p0, Lnet/huanci/hsjpro/paint/views/CurvesView;->lineWidth:I
 
-    const-string v0, "S0NbR0QpIA=="
+    const-string v0, "#0176FA"
 
     .line 56
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 

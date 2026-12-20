@@ -39,11 +39,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/module/D3Module$WorkState;
 
-    const-string v1, "LAELBw=="
+    const-string v1, "Draw"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -54,11 +52,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/module/D3Module$WorkState;
 
-    const-string v3, "LEA8GRcY"
+    const-string v3, "D3View"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -69,11 +65,9 @@
     .line 3
     new-instance v3, Lnet/huanci/paintlib/module/D3Module$WorkState;
 
-    const-string v5, "LRcDBA=="
+    const-string v5, "Edit"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 

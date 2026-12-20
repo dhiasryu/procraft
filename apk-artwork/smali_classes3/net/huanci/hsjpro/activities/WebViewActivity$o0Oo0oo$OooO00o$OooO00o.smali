@@ -74,12 +74,10 @@
     .line 4
     invoke-virtual {p1, p3}, Lnet/huanci/hsjpro/model/JSModel$InstallSuccessBrushes;->setOrderId(I)V
 
-    const-string p2, "AhIcEQEMExkAHEkDHgEbABwcKgEfAxo8FBMTDQAZWFVKUFQDT1o="
+    const-string p2, "javascript:installBrushSuccess('%1$s')"
 
     .line 5
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     const/4 p3, 0x1
 

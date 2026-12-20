@@ -18,19 +18,15 @@
 .method public OooO0O0(Lnet/huanci/paintlib/views/PaintView;Lcom/google/protobuf/Any;IZZLnet/huanci/paintlib/model/ActionFragment;)Lo00o00o/o0000O0O;
     .locals 7
 
-    const-string p4, "GBIDHgYsDh4EDQse"
+    const-string p4, "paintContext"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p1, p4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string p4, "CRAeGR0B"
+    const-string p4, "action"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p2, p4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -56,11 +52,9 @@
 
     move-result-object p2
 
-    const-string p5, "CRAeGR0BTwUeGBIJG04/AAMEDTUYER8Kg/DWARwESkgMDREDG10AEQQOa1BQSFNKUFJPSA=="
+    const-string p5, "action.unpack<PasteFrame…ion::class.java\n        )"
 
-    invoke-static {p5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p5
 
     invoke-static {p2, p5}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -110,11 +104,9 @@
     .line 8
     sget-object v2, Lnet/huanci/paintlib/anim/model/frame/OooO0o;->OooOOO0:Lnet/huanci/paintlib/anim/model/frame/OooO0o$OooO00o;
 
-    const-string v3, "AQc="
+    const-string v3, "it"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v1, v3}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -149,11 +141,9 @@
 
     move-result-object v0
 
-    const-string v1, "GBIZBBcpExEdDTAFHgYKDwQ8AQAeAzMMFRkfBl0eAhMMCjkU"
+    const-string v1, "pasteFrameContentListsAction.trackId"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -260,19 +250,15 @@
 .method public OooO0OO(Lnet/huanci/paintlib/views/PaintView;Lcom/google/protobuf/Any;IZZLnet/huanci/paintlib/model/ActionFragment;)Lo00o00o/o0000O0O;
     .locals 1
 
-    const-string p3, "GBIDHgYsDh4EDQse"
+    const-string p3, "paintContext"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-static {p1, p3}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string p3, "CRAeGR0B"
+    const-string p3, "action"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-static {p2, p3}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -298,11 +284,9 @@
 
     move-result-object p2
 
-    const-string p3, "CRAeGR0BTwUeGBIJG04/AAMEDTUYER8Kg/DWARwESkgMDREDG10AEQQOa1BQSFNKUFJPSA=="
+    const-string p3, "action.unpack<PasteFrame…ion::class.java\n        )"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-static {p2, p3}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -345,11 +329,9 @@
 
     move-result-object p5
 
-    const-string v0, "DgELHRcsDh4EDR0eXhsL"
+    const-string v0, "frameContent.id"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p5, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -391,11 +373,9 @@
 
     move-result-object p5
 
-    const-string p6, "GBIZBBcpExEdDTAFHgYKDwQ8AQAeAzMMFRkfBl0MAhMCBDMfBgcPHgYcLRkDHA=="
+    const-string p6, "pasteFrameContentListsAction.frameContentsList"
 
-    invoke-static {p6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p6
 
     invoke-static {p5, p6}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 

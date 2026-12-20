@@ -37,33 +37,25 @@
     goto :goto_0
 
     :cond_0
-    const-string p2, "DQsaERwLBBQvAxYTL0M="
+    const-string p2, "expanded_key_1"
 
     .line 1
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
-    const-string v0, "DQsaERwLBBQvCxwEBBcBFQ=="
+    const-string v0, "expanded_content"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, p2, v0}, Lxcrash/OooOOO;->OooO00o(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
 
-    const-string p2, "DQsaERwLBBQvAxYTL0A="
+    const-string p2, "expanded_key_2"
 
     .line 2
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
-    const-string v0, "DQsaERwLBBQvCxwEBBcBFS8CBwQ1QXgKGQARBhcPFC0MDh4EDR0eLwAAFi9C"
+    const-string v0, "expanded_content_row_1\nexpanded_content_row_2"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, p2, v0}, Lxcrash/OooOOO;->OooO00o(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
 

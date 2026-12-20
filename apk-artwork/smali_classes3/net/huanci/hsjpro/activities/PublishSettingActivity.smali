@@ -238,12 +238,10 @@
 
     if-eqz p1, :cond_0
 
-    const-string v3, "CRAeGQQKKBQ="
+    const-string v3, "activeId"
 
     .line 2
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, -0x1
 
@@ -253,12 +251,10 @@
 
     iput v3, p0, Lnet/huanci/hsjpro/activities/PublishSettingActivity;->OooO0oO:I
 
-    const-string v3, "CRAeGQQKLxEdDQ=="
+    const-string v3, "activeName"
 
     .line 3
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p1, v3}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -266,12 +262,10 @@
 
     iput-object v3, p0, Lnet/huanci/hsjpro/activities/PublishSettingActivity;->OooO0oo:Ljava/lang/String;
 
-    const-string v3, "AhwDHjMMFRkGDQ=="
+    const-string v3, "joinActive"
 
     .line 4
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p1, v3, v2}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
 
@@ -279,12 +273,10 @@
 
     iput-boolean v3, p0, Lnet/huanci/hsjpro/activities/PublishSettingActivity;->OooOO0O:Z
 
-    const-string v3, "HhoZGRADBCMECQcfAw=="
+    const-string v3, "visibleStatus"
 
     .line 5
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p1, v3, v2}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
@@ -292,12 +284,10 @@
 
     iput v3, p0, Lnet/huanci/hsjpro/activities/PublishSettingActivity;->OooOO0o:I
 
-    const-string v3, "GAYIHBscCSQJGBY="
+    const-string v3, "publishType"
 
     .line 6
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p1, v3, v2}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
@@ -305,12 +295,10 @@
 
     iput v3, p0, Lnet/huanci/hsjpro/activities/PublishSettingActivity;->OooOOO0:I
 
-    const-string v3, "IzYzLzshNTU+PCw6JTAjKCM4NycjPTc="
+    const-string v3, "KEY_INTENT_PUBLISH_TIME"
 
     .line 7
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p1, v3, v0, v1}, Landroid/content/Intent;->getLongExtra(Ljava/lang/String;J)J
 
@@ -725,12 +713,10 @@
 
     invoke-direct {v0, p0}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "jd3wluXZhP/hjcvpme7vidbxgN3Ul8/Bhc3sjeDrlMrVh/nwju/jlMjVhP/fgNTrn87jidbxjujelubWid7Oj87EleL4jszv"
+    const-string v1, "定时发布需要设置作品为所有人可见，要更改设置吗？"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOoo(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 

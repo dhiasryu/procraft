@@ -45,12 +45,10 @@
     goto :goto_1
 
     :pswitch_0
-    const-string p1, "jubalv/Bhcj9jf/Tmffijsz8gNzdmM37hOvuj+fRlenRhuX8ge7ImfXih+bAjfz7lcrs"
+    const-string p1, "数据不匹配，请返回画图界面重新发布"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -86,18 +84,16 @@
 
     if-ne p1, v1, :cond_0
 
-    const-string p1, "jMvglM7PhNTBgMfP"
+    const-string p1, "上传失败"
 
     goto :goto_0
 
     :cond_0
-    const-string p1, "jubalv/BiOTpgNzFn87jid/HgMz+lenxhuTLjejUl+fjiO3SgfTnluTfhP/hjcvp"
+    const-string p1, "数据错误，请返回画图界面重新发布"
 
     .line 6
     :goto_0
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     .line 7
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;

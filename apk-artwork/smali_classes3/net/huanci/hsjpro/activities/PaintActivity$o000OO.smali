@@ -122,17 +122,13 @@
     .line 2
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/PaintActivity$o000OO;->OooO0O0:Lnet/huanci/hsjpro/activities/PaintActivity;
 
-    const-string v1, "jfnCl+bUhPjGjM72luf2htj7"
+    const-string v1, "动画制作教程"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "AAceAAFVTl8HHwREEhsDCBIZBBpEEx0CTgYZDBYFXxMZVklIXUBeSEU="
+    const-string v2, "https://www.bilibili.com/video/av79853487"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v0, v1, v2}, Lnet/huanci/hsjpro/activities/WebViewActivity;->o000ooo(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
 

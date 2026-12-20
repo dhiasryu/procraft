@@ -25,51 +25,39 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "BhYeXhoaAB4TAV0CAxgfEx9eHBhEGRwZABwZDA=="
+    const-string v0, "net.huanci.hsjpro.tk.invalid"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/receiver/HSJActivityReceiver;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "BhYeXhoaAB4TAV0CAxgfEx9eGBIDHgZBDAUcHBo="
+    const-string v0, "net.huanci.hsjpro.paint.multi"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/receiver/HSJActivityReceiver;->OooO0OO:Ljava/lang/String;
 
-    const-string v0, "BhYeXhoaAB4TAV0CAxhBEh0DRhoEBhMDCBQ="
+    const-string v0, "net.huanci.hsj.sms.invalid"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/receiver/HSJActivityReceiver;->OooO0Oo:Ljava/lang/String;
 
-    const-string v0, "HBg="
+    const-string v0, "tk"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/receiver/HSJActivityReceiver;->OooO0o0:Ljava/lang/String;
 
-    const-string v0, "BQc="
+    const-string v0, "mt"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/receiver/HSJActivityReceiver;->OooO0o:Ljava/lang/String;
 
-    const-string v0, "Gx4Z"
+    const-string v0, "sms"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/receiver/HSJActivityReceiver;->OooO0oO:Ljava/lang/String;
 

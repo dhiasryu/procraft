@@ -22,12 +22,10 @@
     .line 2
     iput-object p1, p0, Lnet/huanci/hsjpro/activities/ManualVerificationActivity_ViewBinding;->OooO0O0:Lnet/huanci/hsjpro/activities/ManualVerificationActivity;
 
-    const-string v0, "DhoPHBZPRgMFCh4DBFU="
+    const-string v0, "field 'submit'"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f090bc1
 
@@ -37,12 +35,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ManualVerificationActivity;->submit:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRgofBhY8GRcYRg=="
+    const-string v0, "field 'zoneView'"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/ZoneView;
 
@@ -56,12 +52,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ManualVerificationActivity;->zoneView:Lnet/huanci/hsjpro/views/ZoneView;
 
-    const-string v0, "DhoPHBZPRhkeGAYePBMWDgUENwMCHxwKRg=="
+    const-string v0, "field 'inputLayout_phone'"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
@@ -75,12 +69,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ManualVerificationActivity;->inputLayout_phone:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    const-string v0, "DhoPHBZPRhkeGAYePBMWDgUENwoLHggHBB4XBRJN"
+    const-string v0, "field 'inputLayout_yanzhengma'"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
@@ -94,12 +86,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ManualVerificationActivity;->inputLayout_yanzhengma:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    const-string v0, "DhoPHBZPRhIFHAcFHi0dBAMVBhdN"
+    const-string v0, "field 'button_resend'"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -113,12 +103,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ManualVerificationActivity;->button_resend:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRgIVCwoJHBcdNxkVH1Q="
+    const-string v0, "field 'recyclerView'"
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/recyclerview/widget/RecyclerView;
 
@@ -132,12 +120,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ManualVerificationActivity;->recyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
-    const-string v0, "DhoPHBZPRgIVCQAFHi0dBBwRHBocFT4OGB8FHFQ="
+    const-string v0, "field 'reason_relativeLayout'"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/RelativeLayout;
 
@@ -151,12 +137,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ManualVerificationActivity;->reason_relativeLayout:Landroid/widget/RelativeLayout;
 
-    const-string v0, "DhoPHBZPRgIVCQAFHi0MDgUeHFQ="
+    const-string v0, "field 'reason_count'"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -170,12 +154,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ManualVerificationActivity;->reason_count:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRgIVCQAFHi0KBRkEPBYSBFU="
+    const-string v0, "field 'reason_editText'"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/EditText;
 
@@ -189,12 +171,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ManualVerificationActivity;->reason_editText:Landroid/widget/EditText;
 
-    const-string v0, "DhoPHBZPRhkdCRQPLwQGBAdBTw=="
+    const-string v0, "field 'image_view1'"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/MaskImageView;
 
@@ -208,12 +188,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ManualVerificationActivity;->image_view1:Lnet/huanci/hsjpro/views/MaskImageView;
 
-    const-string v0, "DhoPHBZPRhkdCRQPLwQGBAdCTw=="
+    const-string v0, "field 'image_view2'"
 
     .line 13
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/MaskImageView;
 
@@ -227,12 +205,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ManualVerificationActivity;->image_view2:Lnet/huanci/hsjpro/views/MaskImageView;
 
-    const-string v0, "DhoPHBZPRhkdCRQPLwQGBAdDTw=="
+    const-string v0, "field 'image_view3'"
 
     .line 14
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/MaskImageView;
 
@@ -246,12 +222,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ManualVerificationActivity;->image_view3:Lnet/huanci/hsjpro/views/MaskImageView;
 
-    const-string v0, "DhoPHBZPRgQfGDELAlU="
+    const-string v0, "field 'topBar'"
 
     .line 15
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/TopBar;
 
@@ -265,12 +239,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ManualVerificationActivity;->topBar:Lnet/huanci/hsjpro/views/TopBar;
 
-    const-string v0, "DhoPHBZPRhMfBgcPHgY5CBUHTw=="
+    const-string v0, "field 'contentView'"
 
     .line 16
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f090349
 
@@ -348,11 +320,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "KhoEFBsBBgNQCR8YFRMLGFATBBYLAhcLTw=="
+    const-string v1, "Bindings already cleared."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

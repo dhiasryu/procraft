@@ -336,21 +336,17 @@
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    const-string v1, "j+rUlfrph9/k"
+    const-string v1, "百分比"
 
     .line 28
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    const-string v1, "j8j3ld3WhPDM"
+    const-string v1, "绝对值"
 
     .line 29
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
@@ -375,11 +371,10 @@
 
     const/4 v1, 0x0
 
-    const-string v16, "jf3hlfj0hM3BjeDn"
+    const-string v16, "压力影响"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v16
 
     const/high16 v3, -0x40800000    # -1.0f
 
@@ -426,17 +421,13 @@
     .line 33
     iget-object v0, v12, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView$o00Ooo;->OooOO0:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    const-string v1, "jdfNlcLghP77jfnx"
+    const-string v1, "大小压力"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "ju/qlcLghuvEjc3u"
+    const-string v2, "最小直径"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -489,9 +480,8 @@
 
     const/4 v1, 0x0
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v16
 
     const/high16 v3, -0x40800000    # -1.0f
 
@@ -532,17 +522,15 @@
     .line 35
     iget-object v0, v12, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView$o00Ooo;->OooOO0O:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    const-string v10, "jsbrmfXghP77jfnx"
+    const-string v10, "流量压力"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v10
 
-    const-string v11, "ju/qlcLghPDM"
+    const-string v11, "最小值"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v11
 
     const/4 v3, 0x0
 
@@ -581,13 +569,11 @@
     .line 36
     iget-object v0, v12, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView$o00Ooo;->OooOO0o:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v10
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v11
 
     const/4 v3, 0x0
 
@@ -653,11 +639,9 @@
 
     const/4 v1, 0x0
 
-    const-string v2, "ju/qlcLghcj9gfPllurhhMrW"
+    const-string v2, "最小不透明度"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -698,11 +682,9 @@
 
     const/4 v1, 0x0
 
-    const-string v2, "jc/QlcjJ"
+    const-string v2, "强度"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const v3, 0x3dcccccd    # 0.1f
 
@@ -1484,17 +1466,13 @@
     .line 5
     iget-object v1, v12, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView$o00Ooo;->OooO:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    const-string v2, "jdfNlcLghP77jfnx"
+    const-string v2, "大小压力"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v3, "ju/qlcLghuvEjc3u"
+    const-string v3, "最小直径"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getMinWidth()F
 
@@ -1867,17 +1845,13 @@
     .line 1
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView$o00Ooo;->OooO:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    const-string v1, "jdfNlcLghP77jfnx"
+    const-string v1, "大小压力"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "ju/qlcLghuvEjc3u"
+    const-string v2, "最小直径"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, p0, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView$o00Ooo;->OooO0oo:Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 

@@ -128,11 +128,9 @@
     .line 2
     new-instance v0, Ljava/text/SimpleDateFormat;
 
-    const-string v1, "EQoTCV8iLF0UDFMiOEgCDA=="
+    const-string v1, "yyyy-MM-dd HH:mm"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;)V
 
@@ -159,12 +157,10 @@
 
     move-result-object v1
 
-    const-string v2, "NF0="
+    const-string v2, "\\."
 
     .line 6
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 

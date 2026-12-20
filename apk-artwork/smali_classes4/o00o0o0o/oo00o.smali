@@ -77,11 +77,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "JRYDFBMsDhQVCw=="
+    const-string v0, "MeidaCodec"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0o0o/oo00o;->OooOo0O:Ljava/lang/String;
 
@@ -136,11 +134,9 @@
 
     invoke-virtual {p3, p4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p4, "RwUDFBcATx0AXA=="
+    const-string p4, "/video.mp4"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-virtual {p3, p4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -181,15 +177,14 @@
 .method public static OooO00o(II)[I
     .locals 3
 
-    const-string v0, "HhoOFR1AAAYT"
+    const-string v0, "video/avc"
 
     const/4 v1, 0x0
 
     .line 1
     :try_start_0
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v0
 
     invoke-static {v2}, Landroid/media/MediaCodec;->createEncoderByType(Ljava/lang/String;)Landroid/media/MediaCodec;
 
@@ -201,9 +196,7 @@
     move-result-object v2
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v2, v0}, Landroid/media/MediaCodecInfo;->getCapabilitiesForType(Ljava/lang/String;)Landroid/media/MediaCodecInfo$CodecCapabilities;
 
@@ -677,11 +670,9 @@
 
     if-eqz v0, :cond_2
 
-    const-string v0, "MBoLHx8G"
+    const-string v0, "Xiaomi"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Landroid/os/Build;->BRAND:Ljava/lang/String;
 
@@ -692,11 +683,9 @@
 
     if-eqz v0, :cond_0
 
-    const-string v0, "WkdbQDE9MUQzKw=="
+    const-string v0, "2410CRP4CC"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v2, Landroid/os/Build;->MODEL:Ljava/lang/String;
 
@@ -706,11 +695,9 @@
 
     if-nez v0, :cond_2
 
-    const-string v0, "WkdaSUM9MTE0Kw=="
+    const-string v0, "24091RPADC"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
@@ -719,11 +706,9 @@
     if-nez v0, :cond_2
 
     :cond_0
-    const-string v0, "Mioo"
+    const-string v0, "ZYB"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 3
     invoke-virtual {v0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -732,11 +717,9 @@
 
     if-eqz v0, :cond_1
 
-    const-string v0, "MiMuQUBYUA=="
+    const-string v0, "ZPD1271"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Landroid/os/Build;->MODEL:Ljava/lang/String;
 
@@ -775,7 +758,7 @@
     move v3, v2
 
     :goto_0
-    const-string v5, "HhoOFR1AAAYT"
+    const-string v5, "video/avc"
 
     if-ge v3, v0, :cond_4
 
@@ -816,9 +799,8 @@
     .line 6
     aget-object v10, v7, v8
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
+    move-object/16 v11, v5
 
     invoke-virtual {v10, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -856,11 +838,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "DhwfHhY="
+    const-string v2, "found"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -870,11 +850,9 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "GwYaAB0dFRkeD1McGRYKDl8RHhA="
+    const-string v2, "supporting video/avc"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -885,9 +863,8 @@
     invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 8
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v5
 
     invoke-virtual {v4, v0}, Landroid/media/MediaCodecInfo;->getCapabilitiesForType(Ljava/lang/String;)Landroid/media/MediaCodecInfo$CodecCapabilities;
 
@@ -1082,11 +1059,9 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v3, "Rx4DCFwfAh0="
+    const-string v3, "/mix.pcm"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1103,11 +1078,9 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v3, "Rx4DCFwCEUM="
+    const-string v3, "/mix.mp3"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1432,11 +1405,9 @@
     :cond_3
     new-instance p1, Ljava/lang/IllegalStateException;
 
-    const-string p2, "HxIDBFIJDgJQGwYYFhMMBFAEHxxKHB0BBg=="
+    const-string p2, "wait for surface two long"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-direct {p1, p2}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
@@ -1446,11 +1417,9 @@
     :cond_4
     sget-object v2, Lo00o0o0o/oo00o;->OooOo0O:Ljava/lang/String;
 
-    const-string v4, "BhxKHwcbEQUESBIcERsDABIcDV9KAwIGDx4ZBhRKBB1PAAcRAQdKNT08"
+    const-string v4, "no output available, spinning to await EOS"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-static {v2, v4}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -1498,11 +1467,9 @@
     :cond_6
     new-instance p1, Ljava/lang/RuntimeException;
 
-    const-string p2, "DhwYHRMbQRMYCR0NFRZPFQcZCxY="
+    const-string p2, "format changed twice"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-direct {p1, p2}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 
@@ -1518,11 +1485,9 @@
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "HR0PCAIKAgQVDFMYFQEaDQRQDgEFHVIKDxMfDBYYXhYKEAUVHRYlBQYfFAQyHRUMFQBVQQ=="
+    const-string v6, "unexpected result from encoder.dequeueOutputBuffer: "
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1568,11 +1533,9 @@
     .line 23
     sget-object v6, Lo00o0o0o/oo00o;->OooOo0O:Ljava/lang/String;
 
-    const-string v7, "ARQEHwAGDxdQKiYsNjc9PjY8KTQ1Mz0rJDMvKzwkNjso"
+    const-string v7, "ignoring BUFFER_FLAG_CODEC_CONFIG"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-static {v6, v7}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -1611,11 +1574,9 @@
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v8, "KgYMFhcdKB4WB0lK"
+    const-string v8, "BufferInfo: "
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1623,11 +1584,10 @@
 
     invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v8, "RA=="
+    const-string v8, ","
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v8
 
     invoke-virtual {v7, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1635,9 +1595,7 @@
 
     invoke-virtual {v7, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1681,11 +1639,9 @@
     :catch_2
     sget-object v4, Lo00o0o0o/oo00o;->OooOo0O:Ljava/lang/String;
 
-    const-string v5, "PBwFUB8ODwlQDgELHRcc"
+    const-string v5, "Too many frames"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-static {v4, v5}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -1695,11 +1651,9 @@
     :cond_c
     new-instance p1, Ljava/lang/RuntimeException;
 
-    const-string p2, "BQYSFQBPCREDBlQeUAEbAAIEDRc="
+    const-string p2, "muxer hasn't started"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-direct {p1, p2}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 
@@ -1724,11 +1678,9 @@
     .line 38
     sget-object p1, Lo00o0o0o/oo00o;->OooOo0O:Ljava/lang/String;
 
-    const-string p2, "GhYLExoKBVAVBhdKHxRPEgQCDRIHUAcBBAgADRAeFRYDGA=="
+    const-string p2, "reached end of stream unexpectedly"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p1, p2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -1738,11 +1690,9 @@
     :cond_e
     sget-object p1, Lo00o0o0o/oo00o;->OooOo0O:Ljava/lang/String;
 
-    const-string p2, "DR0OUB0JQQMEGhYLHVIdBBETABYO"
+    const-string p2, "end of stream reached"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p1, p2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -1758,21 +1708,17 @@
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string p3, "DR0JHxYKEz8FHAMfBDAaBxYVGlM="
+    const-string p3, "encoderOutputBuffer "
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {p2, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string p3, "SAQLA1IBFBwc"
+    const-string p3, " was null"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2242,7 +2188,7 @@
 .method public final OooOO0o(II)Z
     .locals 8
 
-    const-string v0, "HhoOFR1AAAYT"
+    const-string v0, "video/avc"
 
     .line 1
     invoke-static {}, Lo00o0o0o/oo00o;->OooOO0()[I
@@ -2264,9 +2210,8 @@
 
     .line 2
     :try_start_0
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v0
 
     invoke-static {v5}, Landroid/media/MediaCodec;->createEncoderByType(Ljava/lang/String;)Landroid/media/MediaCodec;
 
@@ -2417,9 +2362,8 @@
 
     .line 18
     :cond_7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
     iget p2, p0, Lo00o0o0o/oo00o;->OooOOO0:I
 
@@ -2429,12 +2373,10 @@
 
     move-result-object p1
 
-    const-string p2, "CxwGHwBCBx8CBRIe"
+    const-string p2, "color-format"
 
     .line 19
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     iget v0, p0, Lo00o0o0o/oo00o;->OooOO0o:I
 
@@ -2451,42 +2393,34 @@
 
     if-lt p2, v0, :cond_8
 
-    const-string p2, "CxwGHwBCExEeDxY="
+    const-string p2, "color-range"
 
     .line 21
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2, v4}, Landroid/media/MediaFormat;->setInteger(Ljava/lang/String;I)V
 
     :cond_8
-    const-string p2, "ChoeAhMbBA=="
+    const-string p2, "bitrate"
 
     .line 22
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2, v3}, Landroid/media/MediaFormat;->setInteger(Ljava/lang/String;I)V
 
-    const-string p2, "DgELHRdCExEEDQ=="
+    const-string p2, "frame-rate"
 
     .line 23
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     iget v0, p0, Lo00o0o0o/oo00o;->OooO00o:I
 
     invoke-virtual {p1, p2, v0}, Landroid/media/MediaFormat;->setInteger(Ljava/lang/String;I)V
 
-    const-string p2, "AV4MAhMCBF0ZBgcPAgQODQ=="
+    const-string p2, "i-frame-interval"
 
     .line 24
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     const/16 v0, 0xa
 
@@ -2582,11 +2516,9 @@
     .line 4
     sget-object v0, Lo00o0o0o/oo00o;->OooOo0O:Ljava/lang/String;
 
-    const-string v5, "JhxKEQcLCB9QHAELExlPBx8FBhdKGRxPRREFDBoFNhsDBA=="
+    const-string v5, "No audio track found in $audioFile"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-static {v0, v5}, Landroid/util/Log;->v(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_1
@@ -2632,11 +2564,9 @@
     .line 11
     sget-object v0, Lo00o0o0o/oo00o;->OooOo0O:Ljava/lang/String;
 
-    const-string v5, "JhxKBhsLBB9QHAELExlPBx8FBhdKGRxPRQYZDBYFNhsDBA=="
+    const-string v5, "No video track found in $videoFile"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-static {v0, v5}, Landroid/util/Log;->v(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_3
@@ -3332,11 +3262,9 @@
     .line 32
     sget-object v0, Lo00o0o0o/oo00o;->OooOo0O:Ljava/lang/String;
 
-    const-string v4, "AR0aBQZPAwUWDhYYUBwAFVARHhIDHBMNDRU="
+    const-string v4, "input buffer not available"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-static {v0, v4}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 

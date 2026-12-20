@@ -45,11 +45,9 @@
     .line 1
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/FlashActivity$OooOOOO;->OooO0oO:Lnet/huanci/hsjpro/activities/FlashActivity;
 
-    const-string v1, "HBoHFR0aFQ=="
+    const-string v1, "timeout"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lnet/huanci/hsjpro/activities/FlashActivity;->o000O00(Lnet/huanci/hsjpro/activities/FlashActivity;Ljava/lang/String;)Ljava/lang/String;
 

@@ -1,5 +1,5 @@
 version: 3.0.3
-apkFileName: artpro_3.4.3.apk
+apkFileName: apk-artwork
 usesFramework:
   ids:
   - 1

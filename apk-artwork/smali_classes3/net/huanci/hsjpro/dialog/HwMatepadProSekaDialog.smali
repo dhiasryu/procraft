@@ -82,84 +82,66 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "ThYHAwJURxUdGwNRl+bUhcjmj+bmIAAAh+DKjvrhlf/hhcjKJRIeFSIOBVAgGhxMHhAcEUs="
+    const-string v1, "&emsp;&emsp;画世界Pro携手华为MatePad Pro&nbsp;"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "VBUFHgZPAh8cBwFXUlEpJzI2W0tITg=="
+    const-string v1, "<font color=\"#FFBF38\">"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "S5bO2ZX7/pTM8pT+y1E="
+    const-string v1, "#天生会画#"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "VFwMHxwbXw=="
+    const-string v1, "</font>"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "jMvklsDchP3njf7wl/vGiOnSjtPTlv/BhP/UjuXtl/vGgvD6jejxl9fxhcrhjsP+lenRgvD7i/PglsPyhtrhjdfDmOHyiPf5jfvRmPjeiMn1gdHil+HZgvD7i/Pglt/JhPjpjdfDmfX+ht7wi/PhlfrphPjbjvz6lf35hPXGjMvHluj4hsrSgPrYk/LuhNTZge74mPvdhOL8gfT7mPvdjsz8jfvxlcnVhcr2juXal+jrifnCjf7LkvLzhNTZj+f1lM71huTLqsSP9cOI2uiV2cKMxcWN4e2Y4cGP/dOM4fI="
+    const-string v1, "与河南博物院根据古文物《四神云气图》《汝窑天蓝釉刻花鹅颈瓶》《武则天金简》分别提取其中暗红色、天青色和金色，创建了新的色卡“天生会画·共绘山海”色卡。"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "VBEYTk4NE04="
+    const-string v1, "<br><br>"
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "jd3jmNHqh+bJjsD/n871"
+    const-string v1, "安装方法："
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "VBEYTg=="
+    const-string v1, "<br>"
 
     .line 9
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "gdH2mPvdiO3Sju7VUF9PifnCjf7LUF9PhP/DjMvgmNX9g/DtQ5Hq7VJCQZbH05bg0JfgxZbm75Tj2Zrm05X9yQ=="
+    const-string v1, "颜色面板 - 色卡 - 右上角”+” - 添加古文物色卡"
 
     .line 10
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

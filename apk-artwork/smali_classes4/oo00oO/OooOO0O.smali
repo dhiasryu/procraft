@@ -17,12 +17,10 @@
 .method public static OooO00o(Lnet/huanci/paintlib/model/gradientMap/GradientMapModel;F)I
     .locals 7
 
-    const-string v0, "S0taSEJXUQ=="
+    const-string v0, "#808080"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 

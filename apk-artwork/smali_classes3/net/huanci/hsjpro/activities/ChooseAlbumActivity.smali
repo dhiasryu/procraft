@@ -85,27 +85,21 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "KzslPyEqPjE8KiYnLyAqMiU8PA=="
+    const-string v0, "CHOOSE_ALBUM_RESULT"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/ChooseAlbumActivity;->OooOOOO:Ljava/lang/String;
 
-    const-string v0, "Pzw4Oy0mJQ=="
+    const-string v0, "WORK_ID"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/ChooseAlbumActivity;->OooOOOo:Ljava/lang/String;
 
-    const-string v0, "KT8oJT8wKDQj"
+    const-string v0, "ALBUM_IDS"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/ChooseAlbumActivity;->OooOOo0:Ljava/lang/String;
 

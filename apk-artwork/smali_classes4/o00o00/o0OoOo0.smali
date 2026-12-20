@@ -230,12 +230,10 @@
     goto :goto_0
 
     :cond_5
-    const-string v0, "HhocHw=="
+    const-string v0, "vivo"
 
     .line 22
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lo00o00/o0OoOo0;->OooO0oo(Ljava/lang/String;)Z
 
@@ -294,17 +292,14 @@
     .line 3
     new-instance v0, Lo00o00/o0OoOo0$OooO00o;
 
-    const-string v1, "JyM6Pw=="
+    const-string v1, "OPPO"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
-    const-string v3, "JyMuQkBfUA=="
+    const-string v3, "OPD2201"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-direct {v0, v2, v3}, Lo00o00/o0OoOo0$OooO00o;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -315,15 +310,11 @@
 
     new-instance v0, Lo00o00/o0OoOo0$OooO00o;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "JyMuQkZfUA=="
+    const-string v2, "OPD2401"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v0, v1, v2}, Lo00o00/o0OoOo0$OooO00o;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -334,17 +325,13 @@
 
     new-instance v0, Lo00o00/o0OoOo0$OooO00o;
 
-    const-string v1, "Bx0PAB4aEg=="
+    const-string v1, "oneplus"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "JyMuQkZfVQ=="
+    const-string v2, "OPD2404"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v0, v1, v2}, Lo00o00/o0OoOo0$OooO00o;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -355,17 +342,14 @@
 
     new-instance v0, Lo00o00/o0OoOo0$OooO00o;
 
-    const-string v1, "JBYEHwQA"
+    const-string v1, "Lenovo"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
-    const-string v3, "PDFfR0I1NA=="
+    const-string v3, "TB570ZU"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-direct {v0, v2, v3}, Lo00o00/o0OoOo0$OooO00o;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -376,15 +360,12 @@
 
     new-instance v0, Lo00o00/o0OoOo0$OooO00o;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
-    const-string v3, "PDFfQkIpNA=="
+    const-string v3, "TB520FU"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-direct {v0, v2, v3}, Lo00o00/o0OoOo0$OooO00o;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -395,15 +376,11 @@
 
     new-instance v0, Lo00o00/o0OoOo0$OooO00o;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "PDFZQkMpNA=="
+    const-string v2, "TB321FU"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v0, v1, v2}, Lo00o00/o0OoOo0$OooO00o;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -414,17 +391,13 @@
 
     new-instance v0, Lo00o00/o0OoOo0$OooO00o;
 
-    const-string v1, "Pjo8Pw=="
+    const-string v1, "VIVO"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "ODJYQ0Vc"
+    const-string v2, "PA2373"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v0, v1, v2}, Lo00o00/o0OoOo0$OooO00o;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -435,17 +408,13 @@
 
     new-instance v0, Lo00o00/o0OoOo0$OooO00o;
 
-    const-string v1, "MBoLHx8G"
+    const-string v1, "Xiaomi"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "WkZaQ0A9MURCKw=="
+    const-string v2, "25032RP42C"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v0, v1, v2}, Lo00o00/o0OoOo0$OooO00o;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -624,12 +593,10 @@
 .method public static OooOO0()Z
     .locals 2
 
-    const-string v0, "LCMuQkNfVw=="
+    const-string v0, "DPD2106"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Landroid/os/Build;->MODEL:Ljava/lang/String;
 
@@ -639,11 +606,9 @@
 
     if-nez v0, :cond_1
 
-    const-string v0, "ODJYQUVf"
+    const-string v0, "PA2170"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
@@ -680,12 +645,10 @@
 .method public static OooOOo()Z
     .locals 2
 
-    const-string v0, "BBYEHwQA"
+    const-string v0, "lenovo"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lo00o00/o0OoOo0;->OooO0oo(Ljava/lang/String;)Z
 
@@ -724,12 +687,10 @@
 .method public static OooOOoo()Z
     .locals 1
 
-    const-string v0, "BwMaHw=="
+    const-string v0, "oppo"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lo00o00/o0OoOo0;->OooO0oo(Ljava/lang/String;)Z
 
@@ -737,11 +698,9 @@
 
     if-nez v0, :cond_1
 
-    const-string v0, "Bx0PAB4aEg=="
+    const-string v0, "oneplus"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lo00o00/o0OoOo0;->OooO0oo(Ljava/lang/String;)Z
 
@@ -782,12 +741,10 @@
 .method public static OooOo00(Landroid/content/Context;)Z
     .locals 1
 
-    const-string v0, "HhocHw=="
+    const-string v0, "vivo"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lo00o00/o0OoOo0;->OooO0oo(Ljava/lang/String;)Z
 

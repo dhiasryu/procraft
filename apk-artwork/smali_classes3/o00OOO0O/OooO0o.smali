@@ -41,131 +41,99 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "HAcCGFwLAw=="
+    const-string v0, "tthh.db"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OOO0O/OooO0o;->OooO0o:Ljava/lang/String;
 
-    const-string v0, "HBE1BQEKEw=="
+    const-string v0, "tb_user"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OOO0O/OooO0o;->OooO0oO:Ljava/lang/String;
 
-    const-string v0, "SAcPCAZD"
+    const-string v0, " text,"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OOO0O/OooO0o;->OooO0oo:Ljava/lang/String;
 
-    const-string v0, "SAEPER5D"
+    const-string v0, " real,"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OOO0O/OooO0o;->OooO:Ljava/lang/String;
 
-    const-string v0, "SBoEBBcIBAJc"
+    const-string v0, " integer,"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OOO0O/OooO0o;->OooOO0:Ljava/lang/String;
 
-    const-string v0, "HBE1AhcfDREJLBwdHh4AABQ="
+    const-string v0, "tb_replayDownload"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OOO0O/OooO0o;->OooOO0O:Ljava/lang/String;
 
-    const-string v0, "HBE1AxcOExMYIBoZBB0dGA=="
+    const-string v0, "tb_searchHistory"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OOO0O/OooO0o;->OooOO0o:Ljava/lang/String;
 
-    const-string v0, "HBE1Fh0BFQM="
+    const-string v0, "tb_fonts"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OOO0O/OooO0o;->OooOOO0:Ljava/lang/String;
 
-    const-string v0, "HBE1EQYnCAMEBwET"
+    const-string v0, "tb_atHistory"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OOO0O/OooO0o;->OooOOO:Ljava/lang/String;
 
-    const-string v0, "HBE1GR86EhUCOAEFFhsDBCQRCh8P"
+    const-string v0, "tb_imUserProfileTable"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OOO0O/OooO0o;->OooOOOO:Ljava/lang/String;
 
-    const-string v0, "CwEPEQYKQQQRCh8PUBsJQR4fHFMPCBscFQNQHBE1AhcfDREJLBwdHh4AABRQQAMLBBpPFRUIHFMaAhsCAAIJSBgPCV4MExURHBY+GR8KQQQVEAdGHBcBBgQYSBoEBBcIBAJZ"
+    const-string v0, "create table if not exists tb_replayDownload (path text primary key,createTime text,length integer)"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OOO0O/OooO0o;->OooOOOo:Ljava/lang/String;
 
-    const-string v0, "CwEPEQYKQQQRCh8PUBsJQR4fHFMPCBscFQNQHBE1BQEKE1BYARdKGRwbBBcVGlMaAhsCAAIJSBgPCV4cExMkEQMPUBsBFRUXDQFKFBcJAAUcHFNbXBwGAhtQHBYSBFILBBYRHR8eUFVITQIVCR8kER8KQQQVEAdKFBcJAAUcHFNNV14bDhsVBlMeFQobQRQVDhIfHAZPRldcCQULBBMdQQQVEAdKFBcJAAUcHFNNV14MExURHBY+GR8KQQQVEAdKFBcJAAUcHFNNV14cBAhQAR0eFRUKE1AUDRULBR4bQUFcCRcOAlIbBAgESBcPFhMaDQRQT1RGGRwcFQIFCwcDHxxPFRUIHFMOFRQOFBwESFRNXAIHDh4VSAcPCAZPBRUWCQYGBFJIRlwHBwEBAzEAFB4ESBoEBBcIBAJQDBYMEQcDFVBBRBULHgEsDgUeHFMDHgYKBhUCSBcPFhMaDQRQWV8LBAYKDwQZBx0pHwcBFVAZBgcPFxcdQRQVDhIfHAZPUFwWCRAeGR0BIh8FBgdKGRwbBBcVGlMOFRQOFBwESENGAwYOFQUDSBoEBBcIBAJQDBYMEQcDFVBARBIGEgcCIh8FBgdKGRwbBBcVGlMOFRQOFBwESENGBhsfKBRQAR0eFRUKE1AUDRULBR4bQUBcHhoaIwYOEwQkAR4PUAYKGQRQDBYMEQcDFVBXT18cGQIqGQAZGhY+GR8KQQQVEAdKFBcJAAUcHFNNV14ZCAA8DQUPHFIGDwQVDxYYUBYKBxEFBAdKQF4NABMbDwEFBRwLNAIcSAcPCAZPBRUWCQYGBFJIRlwcBxQDHiYWERVQAR0eFRUKE1AUDRULBR4bQV1BRAkFHhdPFRUIHFMOFRQOFBwESFRNXAsAFAQYJRwOFVIGDwQVDxYYUBYKBxEFBAdKQlJDDRUGDR9KGRwbBBcVGlMOFRQOFBwESENKXBoKABQyBwtKGRwbBBcVGlMOFRQOFBwESENKWQ=="
+    const-string v0, "create table if not exists tb_user (id integer primary key,srcType integer default 1,nick text default '',realName text default '',token text default '',avatar text default '',createTime text default '',sex integer default 1,addr text default '',instruction text default '',phone text default '',worksCount integer default 1,fansCount integer default 1,attentionCount integer default 1,factionCount integer default 0,status integer default 0,albumCount integer default 0,vipId integer default 0,vipStartTime text default '',vipExpireTime text default '',vipLevel integer default 0,backgroundUrl text default '',loginType integer default -1,zone text default '',youthMode integer default 2 ,level integer default 0 ,headBox integer default 0 )"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OOO0O/OooO0o;->OooOOo0:Ljava/lang/String;
 
-    const-string v0, "CwEPEQYKQQQRCh8PUBsJQR4fHFMPCBscFQNQHBE1AxcOExMYIBoZBB0dGFBYGxYLAhEHNRUIHFMeFQobQQACAR4LAgtPChUJRAAPEQAMCTQRHBZKBBcXFVk="
+    const-string v0, "create table if not exists tb_searchHistory (searchText text primary key,searchDate text)"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OOO0O/OooO0o;->OooOOo:Ljava/lang/String;
 
-    const-string v0, "CwEPEQYKQQQRCh8PUBsJQR4fHFMPCBscFQNQHBE1Fh0BFQNQQBoOUAYKGQRQGAEDHRMdGFAbDQpGHhMCBFAEDQseXBQGDRUgCQcCUAYKGQRcDhoGFSEGGxVQHBYSBF4LDgceBBwLFCEbAAQVSBoEBBcIBAJcBBwJER4/AAQYSAcPCAZG"
+    const-string v0, "create table if not exists tb_fonts (id text primary key,name text,filePath text,fileSize text,downloadState integer,localPath text)"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OOO0O/OooO0o;->OooOOoo:Ljava/lang/String;
 
-    const-string v0, "CwEPEQYKQQQRCh8PUBsJQR4fHFMPCBscFQNQHBE1EQYnCAMEBwETUFoGBVAZBgcPFxcdQQACAR4LAgtPChUJRB0DExlPFRUIHF8LBhMbAAJQHBYSBF4LAAQVSAcPCAZG"
+    const-string v0, "create table if not exists tb_atHistory (id integer primary key,nick text,avatar text,date text)"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OOO0O/OooO0o;->OooOo00:Ljava/lang/String;
 
-    const-string v0, "CwEPEQYKQQQRCh8PUBsJQR4fHFMPCBscFQNQHBE1GR86EhUCOAEFFhsDBCQRCh8PUFoGBRUeHBoMGRcdQQQVEAdKAAAGDBECEVMBFQtDDxkTAz0LHRdPFRUIHF8YFR8OExtQHBYSBF4JABMVPQEGUAYKGQRZ"
+    const-string v0, "create table if not exists tb_imUserProfileTable (identifier text primary key,nickName text,remark text,faceUrl text)"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OOO0O/OooO0o;->OooOo0:Ljava/lang/String;
 
@@ -175,12 +143,10 @@
 .method public constructor <init>(Landroid/content/Context;)V
     .locals 3
 
-    const-string v0, "HAcCGFwLAw=="
+    const-string v0, "tthh.db"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x0
 
@@ -264,12 +230,10 @@
 
     :cond_0
     :try_start_0
-    const-string v1, "CR8eFQBPFRESBBZKBBAwFAMVGlMLFBZPAh8cHR4EUBoKABQyBwtKGRwbBBcVGlMOFRQOFBwESEM="
+    const-string v1, "alter table tb_user add column headBox integer default 0"
 
     .line 1
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_0
@@ -287,12 +251,10 @@
 
     :cond_1
     :try_start_1
-    const-string v1, "CR8eFQBPFRESBBZKBBAwFAMVGlMLFBZPAh8cHR4EUB4KFxUcSBoEBBcIBAJQDBYMEQcDFVBA"
+    const-string v1, "alter table tb_user add column level integer default 0"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_1

@@ -72,12 +72,10 @@
 
     invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v1, "MjwkNS0sLjQ1"
+    const-string v1, "ZONE_CODE"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget-object v2, p0, Lnet/huanci/hsjpro/activities/Register2Activity$OooO0O0$OooO0O0;->OooO0o:Lnet/huanci/hsjpro/activities/Register2Activity$OooO0O0;
 
@@ -89,12 +87,11 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    const-string v1, "OBsFHhchFB0="
+    const-string v1, "PhoneNum"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     iget-object v3, p0, Lnet/huanci/hsjpro/activities/Register2Activity$OooO0O0$OooO0O0;->OooO0o:Lnet/huanci/hsjpro/activities/Register2Activity$OooO0O0;
 
@@ -102,12 +99,11 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    const-string v2, "Gx4ZLxEABRU="
+    const-string v2, "sms_code"
 
     .line 6
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
     iget-object v4, p0, Lnet/huanci/hsjpro/activities/Register2Activity$OooO0O0$OooO0O0;->OooO0o:Lnet/huanci/hsjpro/activities/Register2Activity$OooO0O0;
 
@@ -166,9 +162,7 @@
     invoke-direct {v0, v3, v4}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
     .line 11
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, p0, Lnet/huanci/hsjpro/activities/Register2Activity$OooO0O0$OooO0O0;->OooO0o:Lnet/huanci/hsjpro/activities/Register2Activity$OooO0O0;
 
@@ -177,9 +171,7 @@
     invoke-virtual {v0, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
     .line 12
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget-object v2, p0, Lnet/huanci/hsjpro/activities/Register2Activity$OooO0O0$OooO0O0;->OooO0o:Lnet/huanci/hsjpro/activities/Register2Activity$OooO0O0;
 
@@ -214,12 +206,10 @@
 
     invoke-direct {v0, v1, v3}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v1, "GBsFHhc="
+    const-string v1, "phone"
 
     .line 15
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget-object v3, p0, Lnet/huanci/hsjpro/activities/Register2Activity$OooO0O0$OooO0O0;->OooO0o:Lnet/huanci/hsjpro/activities/Register2Activity$OooO0O0;
 
@@ -228,9 +218,8 @@
     invoke-virtual {v0, v1, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
     .line 16
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v2
 
     iget-object v2, p0, Lnet/huanci/hsjpro/activities/Register2Activity$OooO0O0$OooO0O0;->OooO0o:Lnet/huanci/hsjpro/activities/Register2Activity$OooO0O0;
 

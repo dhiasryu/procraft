@@ -65,11 +65,9 @@
     .line 1
     new-instance v0, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
 
-    const-string v1, "IA=="
+    const-string v1, "H"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -80,11 +78,9 @@
     .line 2
     new-instance v1, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
 
-    const-string v3, "Ow=="
+    const-string v3, "S"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -95,11 +91,9 @@
     .line 3
     new-instance v3, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
 
-    const-string v5, "Pg=="
+    const-string v5, "V"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -110,11 +104,9 @@
     .line 4
     new-instance v5, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
 
-    const-string v7, "Og=="
+    const-string v7, "R"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -125,11 +117,9 @@
     .line 5
     new-instance v7, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
 
-    const-string v9, "Lw=="
+    const-string v9, "G"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -140,11 +130,9 @@
     .line 6
     new-instance v9, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
 
-    const-string v11, "Kg=="
+    const-string v11, "B"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 
@@ -155,11 +143,9 @@
     .line 7
     new-instance v11, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
 
-    const-string v13, "ICwpPSsk"
+    const-string v13, "H_CMYK"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/4 v14, 0x6
 
@@ -170,11 +156,9 @@
     .line 8
     new-instance v13, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
 
-    const-string v15, "OywpPSsk"
+    const-string v15, "S_CMYK"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/4 v14, 0x7
 
@@ -185,11 +169,10 @@
     .line 9
     new-instance v15, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
 
-    const-string v16, "PiwpPSsk"
+    const-string v16, "V_CMYK"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v16
 
     const/16 v12, 0x8
 
@@ -200,11 +183,10 @@
     .line 10
     new-instance v14, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
 
-    const-string v17, "OiwpPSsk"
+    const-string v17, "R_CMYK"
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v17
 
     const/16 v10, 0x9
 
@@ -215,11 +197,10 @@
     .line 11
     new-instance v12, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
 
-    const-string v18, "LywpPSsk"
+    const-string v18, "G_CMYK"
 
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v18
 
     const/16 v8, 0xa
 
@@ -230,11 +211,10 @@
     .line 12
     new-instance v10, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
 
-    const-string v19, "KiwpPSsk"
+    const-string v19, "B_CMYK"
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v19
 
     const/16 v6, 0xb
 
@@ -245,11 +225,10 @@
     .line 13
     new-instance v8, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
 
-    const-string v20, "Kw=="
+    const-string v20, "C"
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v20
 
     const/16 v4, 0xc
 
@@ -260,11 +239,10 @@
     .line 14
     new-instance v6, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
 
-    const-string v21, "JQ=="
+    const-string v21, "M"
 
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v21
 
     const/16 v2, 0xd
 
@@ -275,11 +253,10 @@
     .line 15
     new-instance v4, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
 
-    const-string v22, "MQ=="
+    const-string v22, "Y"
 
-    invoke-static/range {v22 .. v22}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v22
 
     move-object/from16 v22, v6
 
@@ -292,11 +269,10 @@
     .line 16
     new-instance v2, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
 
-    const-string v23, "Iw=="
+    const-string v23, "K"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v23
 
     move-object/from16 v23, v4
 

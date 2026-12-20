@@ -71,111 +71,87 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "AAYLBxcG"
+    const-string v0, "huawei"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/OooOOO0;->OooO00o:Ljava/lang/String;
 
-    const-string v0, "BwMaHw=="
+    const-string v0, "oppo"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/OooOOO0;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "Bx0PAB4aEg=="
+    const-string v0, "oneplus"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/OooOOO0;->OooO0OO:Ljava/lang/String;
 
-    const-string v0, "BBYEHwQA"
+    const-string v0, "lenovo"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/OooOOO0;->OooO0Oo:Ljava/lang/String;
 
-    const-string v0, "HRQPFQ=="
+    const-string v0, "ugee"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/OooOOO0;->OooO0o0:Ljava/lang/String;
 
-    const-string v0, "DRYIEhk="
+    const-string v0, "eebbk"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/OooOOO0;->OooO0o:Ljava/lang/String;
 
-    const-string v0, "EBoLHx8G"
+    const-string v0, "xiaomi"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/OooOOO0;->OooO0oO:Ljava/lang/String;
 
-    const-string v0, "EAMaFRw="
+    const-string v0, "xppen"
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/OooOOO0;->OooO0oo:Ljava/lang/String;
 
-    const-string v0, "DBICBRMFCBE="
+    const-string v0, "dahuajia"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/OooOOO0;->OooO:Ljava/lang/String;
 
-    const-string v0, "DEU="
+    const-string v0, "d6"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/OooOOO0;->OooOO0:Ljava/lang/String;
 
-    const-string v0, "BRweHwAADRE="
+    const-string v0, "motorola"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/OooOOO0;->OooOO0O:Ljava/lang/String;
 
-    const-string v0, "ABIEBh0B"
+    const-string v0, "hanvon"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/OooOOO0;->OooOO0o:Ljava/lang/String;
 
@@ -299,45 +275,37 @@
 
     sput-object v1, Lo00Oo00/OooOOO0;->OooOoOO:Ljava/util/List;
 
-    const-string v2, "AAYLAxoGCxkVRhIYBA=="
+    const-string v2, "huashijie.art"
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     .line 6
     sget-object v1, Lo00Oo00/OooOOO0;->OooOoOO:Ljava/util/List;
 
-    const-string v2, "BRwAGRwITxECHA=="
+    const-string v2, "mojing.art"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     .line 7
     sget-object v1, Lo00Oo00/OooOOO0;->OooOoOO:Ljava/util/List;
 
-    const-string v2, "BRkDHhVBAAIE"
+    const-string v2, "mjing.art"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     .line 8
     sget-object v1, Lo00Oo00/OooOOO0;->OooOoOO:Ljava/util/List;
 
-    const-string v2, "GBIEFBMfABkeHF0LAgY="
+    const-string v2, "pandapaint.art"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
@@ -368,23 +336,19 @@
     .locals 6
 
     :try_start_0
-    const-string v0, "CR0OAh0GBV4fG105CQEbBB0gGhwaFQAbCBUD"
+    const-string v0, "android.os.SystemProperties"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v0
 
-    const-string v1, "DxYe"
+    const-string v1, "get"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
@@ -615,12 +579,10 @@
 
     move-result-object v0
 
-    const-string v3, "MTc+KEBf"
+    const-string v3, "YDTX20"
 
     .line 16
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v3, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -628,11 +590,9 @@
 
     if-nez v3, :cond_5
 
-    const-string v3, "MTc+KEBe"
+    const-string v3, "YDTX21"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v3, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -652,23 +612,19 @@
 .method public static OooO0o()Z
     .locals 5
 
-    const-string v0, "GhxEAAAABQUTHF0IAhMBBQ=="
+    const-string v0, "ro.product.brand"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lo00Oo00/OooOOO0;->OooO0OO(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    const-string v1, "GhxEEgcGDRReCxsLAhMMFRUCAQAeGREc"
+    const-string v1, "ro.build.characteristics"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1}, Lo00Oo00/OooOOO0;->OooO0OO(Ljava/lang/String;)Ljava/lang/String;
 
@@ -678,12 +634,10 @@
 
     if-eqz v1, :cond_0
 
-    const-string v2, "MBoLHx8G"
+    const-string v2, "Xiaomi"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -691,11 +645,9 @@
 
     if-eqz v2, :cond_0
 
-    const-string v2, "CQYeHw=="
+    const-string v2, "auto"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -703,32 +655,26 @@
 
     if-eqz v2, :cond_0
 
-    const-string v2, "DxYeIwscFRUdOAEFABcdFQk="
+    const-string v2, "getSystemProperty"
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "SAEFXgIdDhQFCwdEEgAODxRQ"
+    const-string v4, " ro.product.brand "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "SAEFXhAaCBwURhACEQAOAgQVGhoZBBsMElA="
+    const-string v0, " ro.build.characteristics "
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

@@ -96,19 +96,15 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "PDItLyEqNS8gPzc="
+    const-string v0, "TAG_SET_PWD"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/BindPhoneActivity;->OooOOoo:Ljava/lang/String;
 
-    const-string v0, "PDItLzQgMy8iLSA/PCY="
+    const-string v0, "TAG_FOR_RESULT"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/BindPhoneActivity;->OooOo00:Ljava/lang/String;
 
@@ -356,11 +352,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "RA=="
+    const-string v1, ","
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -507,11 +501,9 @@
     :cond_2
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/BindPhoneActivity;->topBar:Lnet/huanci/hsjpro/views/TopBar;
 
-    const-string v2, "jujelubWh/n7ju/Qlf3Y"
+    const-string v2, "更改手机号"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p1, v2}, Lnet/huanci/hsjpro/views/TopBar;->setTitle(Ljava/lang/String;)V
 
@@ -522,11 +514,9 @@
     :goto_0
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/BindPhoneActivity;->topBar:Lnet/huanci/hsjpro/views/TopBar;
 
-    const-string v3, "j8j7ldz1h/n7ju/Qlf3Y"
+    const-string v3, "绑定手机号"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p1, v3}, Lnet/huanci/hsjpro/views/TopBar;->setTitle(Ljava/lang/String;)V
 
@@ -570,11 +560,9 @@
 
     move-result-object p1
 
-    const-string v1, "GBsFHhc="
+    const-string v1, "phone"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -587,11 +575,9 @@
 
     move-result-object p1
 
-    const-string v1, "Gx4ZLxEABRU="
+    const-string v1, "sms_code"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -744,11 +730,9 @@
     .line 2
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/BindPhoneActivity;->inputLayout_phone:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    const-string v1, "jf31lvvkh+zKjfzd"
+    const-string v1, "原手机号"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setHint(Ljava/lang/String;)V
 
@@ -762,11 +746,9 @@
     .line 3
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/BindPhoneActivity;->inputLayout_phone:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    const-string v1, "juXalvvkh+zKjfzd"
+    const-string v1, "新手机号"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setHint(Ljava/lang/String;)V
 
@@ -777,11 +759,9 @@
     :goto_0
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/BindPhoneActivity;->inputLayout_phone:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    const-string v1, "jvrhlu7VhP/H"
+    const-string v1, "手机号"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setHint(Ljava/lang/String;)V
 
@@ -929,21 +909,17 @@
 
     invoke-direct {p1, p0, v0}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v0, "Gx4ZLxEABRU="
+    const-string v0, "sms_code"
 
     .line 23
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    const-string p2, "OBsFHhchFB0="
+    const-string p2, "PhoneNum"
 
     .line 24
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/BindPhoneActivity;->OooOOO:Ljava/lang/String;
 
@@ -1176,12 +1152,10 @@
 
     if-nez p1, :cond_0
 
-    const-string p1, "KzslPyEqPiI1OyYmJA=="
+    const-string p1, "CHOOSE_RESULT"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p3, p1}, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;
 
@@ -1217,7 +1191,7 @@
 
     move-result p1
 
-    const-string v0, "jvrhlu7VhP/Hj9PrltLThMz/jMvnlt/MhtHe"
+    const-string v0, "手机号码格式不正确"
 
     const-string v1, ""
 
@@ -1250,11 +1224,9 @@
 
     move-result-object v0
 
-    const-string v1, "EhwEFTQdABcdDR0e"
+    const-string v1, "zoneFragment"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v0, v1}, Lnet/huanci/hsjpro/fragments/BaseDialogFragment;->show(Landroidx/fragment/app/FragmentManager;Ljava/lang/String;)V
 
@@ -1290,20 +1262,17 @@
     .line 10
     sget v2, Lnet/huanci/hsjpro/activities/BindPhoneActivity;->OooOo0:I
 
-    const-string v3, "Gx4ZLxEABRUvCx8DExk="
+    const-string v3, "sms_code_click"
 
     if-nez v2, :cond_1
 
     .line 11
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v3
 
-    const-string v4, "j8j7ldz1h/n7ju/Qlf3Y"
+    const-string v4, "绑定手机号"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-interface {p1, v2, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1315,15 +1284,12 @@
     if-ne v2, v4, :cond_2
 
     .line 12
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v3
 
-    const-string v4, "jMvjluTWh8PYjfXml8n+hN7q"
+    const-string v4, "三方注册绑定"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-interface {p1, v2, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1340,24 +1306,20 @@
 
     .line 13
     :cond_3
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v3
 
-    const-string v4, "jMzElubWh/n7ju/Qlf3Y"
+    const-string v4, "修改手机号"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-interface {p1, v2, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 14
     :cond_4
     :goto_0
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v3
 
     const-wide/16 v3, 0x0
 
@@ -1398,9 +1360,7 @@
     .line 17
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/BindPhoneActivity;->inputLayout_phone:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setError(Ljava/lang/String;)V
 
@@ -1479,9 +1439,7 @@
     .line 24
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/BindPhoneActivity;->inputLayout_phone:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setError(Ljava/lang/String;)V
 

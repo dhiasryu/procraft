@@ -62,9 +62,9 @@
 
     const v0, 0x7f090d38
 
-    const-string v1, "gN3alc3pifnC"
+    const-string v1, "记忆色"
 
-    const-string v2, "RUI="
+    const-string v2, "-1"
 
     const/4 v3, 0x0
 
@@ -78,9 +78,8 @@
 
     .line 3
     :cond_0
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v2
 
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/ColorSettingView$o00Ooo;->OooO0oO:Ljava/lang/String;
 
@@ -188,9 +187,7 @@
     invoke-direct {v0}, Lnet/huanci/hsjpro/model/BaseColorModel;-><init>()V
 
     .line 12
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setTitle(Ljava/lang/String;)V
 
@@ -210,9 +207,8 @@
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setColors([I)V
 
     .line 16
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v2
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setCardID(Ljava/lang/String;)V
 
@@ -305,9 +301,7 @@
     invoke-direct {v5}, Lnet/huanci/hsjpro/model/BaseColorModel;-><init>()V
 
     .line 26
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v5, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setTitle(Ljava/lang/String;)V
 
@@ -327,9 +321,8 @@
     invoke-virtual {v5, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setColors([I)V
 
     .line 30
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v2
 
     invoke-virtual {v5, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setCardID(Ljava/lang/String;)V
 
@@ -422,9 +415,8 @@
 
     .line 40
     :cond_5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v2
 
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/ColorSettingView$o00Ooo;->OooO0oO:Ljava/lang/String;
 
@@ -618,9 +610,7 @@
     invoke-direct {v0}, Lnet/huanci/hsjpro/model/BaseColorModel;-><init>()V
 
     .line 58
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setTitle(Ljava/lang/String;)V
 
@@ -640,9 +630,8 @@
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setColors([I)V
 
     .line 62
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v2
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setCardID(Ljava/lang/String;)V
 
@@ -727,9 +716,7 @@
     invoke-direct {v5}, Lnet/huanci/hsjpro/model/BaseColorModel;-><init>()V
 
     .line 72
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v5, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setTitle(Ljava/lang/String;)V
 
@@ -749,9 +736,8 @@
     invoke-virtual {v5, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setColors([I)V
 
     .line 76
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v2
 
     invoke-virtual {v5, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setCardID(Ljava/lang/String;)V
 

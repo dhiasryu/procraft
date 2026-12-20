@@ -65,12 +65,10 @@
     .line 1
     invoke-direct {p0}, Landroidx/recyclerview/widget/RecyclerView$Adapter;-><init>()V
 
-    const-string v0, "RQ=="
+    const-string v0, "-"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/hsjpro/adapter/WordsFontAdapter;->OooO:Ljava/lang/String;
 
@@ -78,52 +76,42 @@
 
     new-array v0, v0, [Ljava/lang/String;
 
-    const-string v1, "ju/AlMrkic3N"
+    const-string v1, "未下载"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
     aput-object v1, v0, v2
 
-    const-string v1, "jt7Jle7Hhcj7gM7X"
+    const-string v1, "正在下载"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
     aput-object v1, v0, v2
 
-    const-string v1, "jcTYlMrkic3N"
+    const-string v1, "已下载"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x2
 
     aput-object v1, v0, v2
 
-    const-string v1, "jMvhmM/ShNTBgMfP"
+    const-string v1, "下载失败"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x3
 
     aput-object v1, v0, v2
 
-    const-string v1, "juXtlMnZhMfCjdfblufn"
+    const-string v1, "文件已失效"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x4
 
@@ -427,12 +415,10 @@
 
     invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
 
-    const-string v0, "RUI="
+    const-string v0, "-1"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p2}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->getId()Ljava/lang/String;
 

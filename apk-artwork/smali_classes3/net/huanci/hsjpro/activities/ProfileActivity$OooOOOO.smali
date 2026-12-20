@@ -160,12 +160,10 @@
 
     if-ne p1, v0, :cond_3
 
-    const-string p1, "jsHLlu7mhPHqjMjRlM/6hc/ejufTn87u"
+    const-string p1, "没有做任何修改！"
 
     .line 5
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -185,12 +183,10 @@
 
     if-eqz p1, :cond_4
 
-    const-string p1, "juvfl9Xfhcj9gPDXlMrVhtnKh8/r"
+    const-string p1, "昵称不能为空！"
 
     .line 7
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

@@ -131,19 +131,15 @@
         }
     .end annotation
 
-    const-string v0, "GBIDHgY5CBUH"
+    const-string v0, "paintView"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p3, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "CxIGHBAOAhs="
+    const-string v0, "callback"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p4, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -242,11 +238,9 @@
         }
     .end annotation
 
-    const-string v0, "GBIDHgY5CBUH"
+    const-string v0, "paintView"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     move-object v2, p1
 
@@ -314,19 +308,15 @@
 .method public final OooO0OO(Lnet/huanci/paintlib/views/PaintView;Ljava/lang/String;I)Lnet/huanci/paintlib/anim/model/frame/OooO0o;
     .locals 1
 
-    const-string v0, "GBIDHgY5CBUH"
+    const-string v0, "paintView"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "AR4NIBMbCQ=="
+    const-string v0, "imgPath"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -343,11 +333,9 @@
 .method public final OooO0Oo(Lnet/huanci/paintlib/views/PaintView;Lnet/huanci/hsj/paint/anim/AudioTrackSlice;Ljava/lang/String;II)Lnet/huanci/paintlib/anim/model/frame/OooO0o;
     .locals 4
 
-    const-string v0, "GBIDHgY5CBUH"
+    const-string v0, "paintView"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -412,19 +400,15 @@
 .method public final OooO0o(Lnet/huanci/paintlib/views/PaintView;Ljava/lang/String;I)Lnet/huanci/paintlib/anim/model/frame/OooO0o;
     .locals 8
 
-    const-string v0, "GBIDHgY5CBUH"
+    const-string v0, "paintView"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "GBIeGA=="
+    const-string v0, "path"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -453,11 +437,9 @@
 .method public final OooO0o0(Lnet/huanci/paintlib/views/PaintView;Ljava/lang/String;Landroid/graphics/Bitmap;I)Lnet/huanci/paintlib/anim/model/frame/OooO0o;
     .locals 1
 
-    const-string v0, "GBIDHgY5CBUH"
+    const-string v0, "paintView"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -474,19 +456,15 @@
 .method public final OooO0oO(Lnet/huanci/paintlib/views/PaintView;Lnet/huanci/paintlib/model/protobuf/AnimFrameContentListData;)Lnet/huanci/paintlib/anim/model/frame/OooO0o;
     .locals 11
 
-    const-string v0, "GBIDHgY5CBUH"
+    const-string v0, "paintView"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "DgELHRcsDh4EDR0ePBscFTQRHBI="
+    const-string v0, "frameContentListData"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -528,11 +506,9 @@
 
     move-result-object v2
 
-    const-string v3, "DgELHRcsDh4EDR0ePBscFTQRHBJEEQcLCB8jBBoJFTsL"
+    const-string v3, "frameContentListData.audioSliceId"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v2, v3}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -603,11 +579,9 @@
 
     move-result-object v7
 
-    const-string v0, "BhYdMgcGDRQVGltDXh8KExcVLgEFHVoJg/DWBx0eFRwbLRkDHDcLBBNBDREJDQEjHhQASA=="
+    const-string v0, "newBuilder().mergeFrom(f…ontentListData.layerInfo)"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v7, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -648,11 +622,9 @@
 
     move-result-object v0
 
-    const-string v1, "DgELHRcsDh4EDR0ePBscFTQRHBJEGRY="
+    const-string v1, "frameContentListData.id"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -678,19 +650,15 @@
 .method public final OooO0oo(Lnet/huanci/paintlib/views/PaintView;Lnet/huanci/paintlib/model/protobuf/AnimFrameContentListData;)Lnet/huanci/paintlib/anim/model/frame/OooOOO;
     .locals 3
 
-    const-string v0, "GBIDHgY5CBUH"
+    const-string v0, "paintView"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "DgELHRcsDh4EDR0ePBscFTQRHBI="
+    const-string v0, "frameContentListData"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -747,11 +715,9 @@
 
     move-result-object p1
 
-    const-string v1, "DgELHRcsDh4EDR0ePBscFTQRHBJEGRY="
+    const-string v1, "frameContentListData.id"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {p1, v1}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 

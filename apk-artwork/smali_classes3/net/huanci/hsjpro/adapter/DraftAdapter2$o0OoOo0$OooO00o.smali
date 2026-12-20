@@ -38,12 +38,10 @@
 .method public OooO00o()V
     .locals 1
 
-    const-string v0, "jv3ilu/shNTBgMfPn87u"
+    const-string v0, "授权失败！"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

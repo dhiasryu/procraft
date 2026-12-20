@@ -34,11 +34,9 @@
     .line 1
     new-instance v0, Lnet/huanci/hsjpro/views/emptyview/NO_DATA_TYPE;
 
-    const-string v1, "JjwkNQ=="
+    const-string v1, "NONE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -49,11 +47,9 @@
     .line 2
     new-instance v1, Lnet/huanci/hsjpro/views/emptyview/NO_DATA_TYPE;
 
-    const-string v3, "Jjw1NDM7IA=="
+    const-string v3, "NO_DATA"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -64,11 +60,9 @@
     .line 3
     new-instance v3, Lnet/huanci/hsjpro/views/emptyview/NO_DATA_TYPE;
 
-    const-string v5, "LSE4PyAwJTEkKQ=="
+    const-string v5, "ERROR_DATA"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -79,11 +73,9 @@
     .line 4
     new-instance v5, Lnet/huanci/hsjpro/views/emptyview/NO_DATA_TYPE;
 
-    const-string v7, "JDwrNDshJg=="
+    const-string v7, "LOADING"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -94,11 +86,9 @@
     .line 5
     new-instance v7, Lnet/huanci/hsjpro/views/emptyview/NO_DATA_TYPE;
 
-    const-string v9, "Jjw+LyU9KCQ1NyEvMTYwMTUiJTo5IzsgLw=="
+    const-string v9, "NOT_WRITE_READ_PERMISSION"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 

@@ -28,11 +28,9 @@
 .method public final getCloudDraft(Lnet/huanci/hsjpro/clouddraft/model/CloudDraft;Ljava/lang/String;J)Lnet/huanci/hsjpro/clouddraft/model/CloudDraft;
     .locals 2
 
-    const-string v0, "CxwcFQAsDR8FDCMLBBo="
+    const-string v0, "coverCloudPath"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -140,11 +138,9 @@
         }
     .end annotation
 
-    const-string v0, "DhoGFSYOEhsD"
+    const-string v0, "fileTasks"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 

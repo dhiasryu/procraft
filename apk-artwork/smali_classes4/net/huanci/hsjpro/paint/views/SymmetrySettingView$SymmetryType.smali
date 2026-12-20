@@ -41,11 +41,9 @@
     .line 1
     new-instance v0, Lnet/huanci/hsjpro/paint/views/SymmetrySettingView$SymmetryType;
 
-    const-string v1, "IDw4OQ=="
+    const-string v1, "HORI"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -56,11 +54,9 @@
     .line 2
     new-instance v1, Lnet/huanci/hsjpro/paint/views/SymmetrySettingView$SymmetryType;
 
-    const-string v3, "PjY4JDssIDw="
+    const-string v3, "VERTICAL"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -71,11 +67,9 @@
     .line 3
     new-instance v3, Lnet/huanci/hsjpro/paint/views/SymmetrySettingView$SymmetryType;
 
-    const-string v5, "OjIuOTMj"
+    const-string v5, "RADIAL"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -86,11 +80,9 @@
     .line 4
     new-instance v5, Lnet/huanci/hsjpro/paint/views/SymmetrySettingView$SymmetryType;
 
-    const-string v7, "JDwpOw=="
+    const-string v7, "LOCK"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 

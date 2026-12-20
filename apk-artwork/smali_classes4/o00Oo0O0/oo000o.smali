@@ -51,11 +51,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo0O0/oo000o;->OooOo00:Ljava/lang/String;
 
@@ -77,12 +75,10 @@
 
     iput-object v0, p0, Lo00Oo0O0/oo000o;->OooO00o:Ljava/lang/String;
 
-    const-string v0, "jMvqlt7Rhsvoj+fRl9bRhcrUgM7FlMnZ"
+    const-string v0, "一款绘画社交软件"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo0O0/oo000o;->OooO0O0:Ljava/lang/String;
 
@@ -214,12 +210,10 @@
 
     invoke-direct {v0}, Lnet/huanci/hsjpro/model/AdScopeUploadModel$UploadItem;-><init>()V
 
-    const-string v1, "WA=="
+    const-string v1, "0"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 3
     iget-object v2, p0, Lo00Oo0O0/oo000o;->OooOO0:Lnet/huanci/hsjpro/model/result/AdScopeResult$AdScopeItem;

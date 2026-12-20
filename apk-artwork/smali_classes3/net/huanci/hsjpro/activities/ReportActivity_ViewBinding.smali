@@ -22,12 +22,10 @@
     .line 2
     iput-object p1, p0, Lnet/huanci/hsjpro/activities/ReportActivity_ViewBinding;->OooO0O0:Lnet/huanci/hsjpro/activities/ReportActivity;
 
-    const-string v0, "DhoPHBZPRgIfBwccGRcYRg=="
+    const-string v0, "field 'rootview'"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/RelativeLayout;
 
@@ -41,12 +39,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ReportActivity;->rootview:Landroid/widget/RelativeLayout;
 
-    const-string v0, "DhoPHBZPRgQfGDELAlU="
+    const-string v0, "field 'topBar'"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/TopBar;
 
@@ -60,12 +56,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ReportActivity;->topBar:Lnet/huanci/hsjpro/views/TopBar;
 
-    const-string v0, "DhoPHBZPRgQVEAc8GRcYPgUDDQFN"
+    const-string v0, "field 'textView_user'"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -79,12 +73,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ReportActivity;->textView_user:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRgIRDBoFNwAAFABX"
+    const-string v0, "field 'radioGroup'"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/RadioGroup;
 
@@ -98,12 +90,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ReportActivity;->radioGroup:Landroid/widget/RadioGroup;
 
-    const-string v0, "DhoPHBZPRgIRDBoFMgcbFR8eWVQ="
+    const-string v0, "field 'radioButton1'"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatRadioButton;
 
@@ -117,12 +107,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ReportActivity;->radioButton1:Landroidx/appcompat/widget/AppCompatRadioButton;
 
-    const-string v0, "DhoPHBZPRgIRDBoFMgcbFR8eWlQ="
+    const-string v0, "field 'radioButton2'"
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatRadioButton;
 
@@ -136,12 +124,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ReportActivity;->radioButton2:Landroidx/appcompat/widget/AppCompatRadioButton;
 
-    const-string v0, "DhoPHBZPRgIRDBoFMgcbFR8eW1Q="
+    const-string v0, "field 'radioButton3'"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatRadioButton;
 
@@ -155,12 +141,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ReportActivity;->radioButton3:Landroidx/appcompat/widget/AppCompatRadioButton;
 
-    const-string v0, "DhoPHBZPRgIRDBoFMgcbFR8eXFQ="
+    const-string v0, "field 'radioButton4'"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatRadioButton;
 
@@ -174,12 +158,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ReportActivity;->radioButton4:Landroidx/appcompat/widget/AppCompatRadioButton;
 
-    const-string v0, "DhoPHBZPRgIRDBoFMgcbFR8eXVQ="
+    const-string v0, "field 'radioButton5'"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatRadioButton;
 
@@ -193,12 +175,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ReportActivity;->radioButton5:Landroidx/appcompat/widget/AppCompatRadioButton;
 
-    const-string v0, "DhoPHBZPRgIRDBoFMgcbFR8eXlQ="
+    const-string v0, "field 'radioButton6'"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatRadioButton;
 
@@ -212,12 +192,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ReportActivity;->radioButton6:Landroidx/appcompat/widget/AppCompatRadioButton;
 
-    const-string v0, "DhoPHBZPRgIRDBoFMgcbFR8eX1Q="
+    const-string v0, "field 'radioButton7'"
 
     .line 13
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/appcompat/widget/AppCompatRadioButton;
 
@@ -231,12 +209,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ReportActivity;->radioButton7:Landroidx/appcompat/widget/AppCompatRadioButton;
 
-    const-string v0, "DhoPHBZPRgQGNxEfExoADxdX"
+    const-string v0, "field 'tv_buchong'"
 
     .line 14
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -250,12 +226,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ReportActivity;->tv_buchong:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRhUUAQc+FQobPgIVCQAFHlU="
+    const-string v0, "field 'editText_reason'"
 
     .line 15
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/EditText;
 
@@ -269,12 +243,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ReportActivity;->editText_reason:Landroid/widget/EditText;
 
-    const-string v0, "DhoPHBZPRhkdDywJHxwbABkeDQFN"
+    const-string v0, "field 'img_container'"
 
     .line 16
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/AddImageViewContainer;
 
@@ -288,12 +260,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ReportActivity;->img_container:Lnet/huanci/hsjpro/views/AddImageViewContainer;
 
-    const-string v0, "DhoPHBZPRgQGNxoHFy0dBAAfGgdN"
+    const-string v0, "field 'tv_img_report'"
 
     .line 17
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -307,12 +277,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ReportActivity;->tv_img_report:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRhIFHAcFHi0dBAAfGgdN"
+    const-string v0, "field 'button_report'"
 
     .line 18
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f090275
 
@@ -322,12 +290,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ReportActivity;->button_report:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRhQZCR8FFyQGBAdX"
+    const-string v0, "field 'dialogView'"
 
     .line 19
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/RelativeLayout;
 
@@ -341,12 +307,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/ReportActivity;->dialogView:Landroid/widget/RelativeLayout;
 
-    const-string v0, "DhoPHBZPRhMfBgcPHgY5CBUHTw=="
+    const-string v0, "field 'contentView'"
 
     .line 20
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lcom/ruffian/library/widget/RRelativeLayout;
 
@@ -440,11 +404,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "KhoEFBsBBgNQCR8YFRMLGFATBBYLAhcLTw=="
+    const-string v1, "Bindings already cleared."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

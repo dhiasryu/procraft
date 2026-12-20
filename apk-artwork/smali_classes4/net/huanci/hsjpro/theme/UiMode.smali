@@ -38,11 +38,9 @@
     .line 1
     new-instance v0, Lnet/huanci/hsjpro/theme/UiMode;
 
-    const-string v1, "JhwYHRMD"
+    const-string v1, "Normal"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -53,11 +51,9 @@
     .line 2
     new-instance v1, Lnet/huanci/hsjpro/theme/UiMode;
 
-    const-string v3, "JhoNGAY="
+    const-string v3, "Night"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -68,11 +64,9 @@
     .line 3
     new-instance v3, Lnet/huanci/hsjpro/theme/UiMode;
 
-    const-string v5, "LDIkITshJg=="
+    const-string v5, "DANQING"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -83,11 +77,9 @@
     .line 4
     new-instance v5, Lnet/huanci/hsjpro/theme/UiMode;
 
-    const-string v7, "OTo/ODMg"
+    const-string v7, "QIUHAO"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -98,11 +90,9 @@
     .line 5
     new-instance v7, Lnet/huanci/hsjpro/theme/UiMode;
 
-    const-string v9, "ODokOw=="
+    const-string v9, "PINK"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -113,11 +103,9 @@
     .line 6
     new-instance v9, Lnet/huanci/hsjpro/theme/UiMode;
 
-    const-string v11, "Kj8/NQ=="
+    const-string v11, "BLUE"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 
@@ -128,11 +116,9 @@
     .line 7
     new-instance v11, Lnet/huanci/hsjpro/theme/UiMode;
 
-    const-string v13, "LwEPFRw="
+    const-string v13, "Green"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/4 v14, 0x6
 

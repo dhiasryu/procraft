@@ -45,51 +45,39 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "KxsFHwEKEzETHBocGQYW"
+    const-string v0, "ChooserActivity"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsj/addresspicker/ChooserActivity;->OooOOOo:Ljava/lang/String;
 
-    const-string v0, "CQEPEQ=="
+    const-string v0, "area"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsj/addresspicker/ChooserActivity;->OooOOo0:Ljava/lang/String;
 
-    const-string v0, "DhIeGBcdPhECDRI1BAsfBA=="
+    const-string v0, "father_area_type"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsj/addresspicker/ChooserActivity;->OooOOo:Ljava/lang/String;
 
-    const-string v0, "BBIZBC0MDh4EDQse"
+    const-string v0, "last_context"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsj/addresspicker/ChooserActivity;->OooOOoo:Ljava/lang/String;
 
-    const-string v0, "CRcOAhccEg=="
+    const-string v0, "address"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsj/addresspicker/ChooserActivity;->OooOo00:Ljava/lang/String;
 
-    const-string v0, "CgEFERYMAAMENxIJBBsADw=="
+    const-string v0, "broadcast_action"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsj/addresspicker/ChooserActivity;->OooOo0:Ljava/lang/String;
 
@@ -222,11 +210,9 @@
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "JBIZBFIMDh4EDQseUAIOAhsRDxZKHhMCBEo="
+    const-string v2, "Last context package name:"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p2, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -362,12 +348,10 @@
 
     iput-object v0, p0, Lnet/huanci/hsj/addresspicker/ChooserActivity;->OooO0oO:Lnet/huanci/hsjpro/views/TopBar;
 
-    const-string v1, "je/ale/v"
+    const-string v1, "地址"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/views/TopBar;->setTitle(Ljava/lang/String;)V
 
@@ -486,11 +470,9 @@
     :catch_0
     sget-object v0, Lnet/huanci/hsj/addresspicker/ChooserActivity;->OooOOOo:Ljava/lang/String;
 
-    const-string v2, "JwMPHlIDAAMESBAFHgYKGQRQBhIHFVIBDgRQDhwfHhZB"
+    const-string v2, "Open last context name not found."
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v0, v2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -498,18 +480,16 @@
     :goto_0
     sget-object v0, Lnet/huanci/hsj/addresspicker/ChooserActivity;->OooOOOo:Ljava/lang/String;
 
-    const-string v2, "RV5HXV9CTF1dRV5HXV9CTF1dRV5HXV9CTF1dRV5HXV9CTF1dRV5HXV9CTF1dRV5HXV9CTF1dRV4="
+    const-string v2, "--------------------------------------------------------"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
     invoke-static {v0, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 18
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
     invoke-static {v0, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -518,11 +498,9 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "PBsDA1IMDh4EDQseUEhP"
+    const-string v4, "This context : "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -539,11 +517,9 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "JBIZBFIMDh4EDQseUEhP"
+    const-string v4, "Last context : "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -558,16 +534,13 @@
     invoke-static {v0, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 21
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
     invoke-static {v0, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 22
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v0, v2}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -605,12 +578,10 @@
     .line 28
     invoke-virtual {v1, v4}, Lnet/huanci/hsj/addresspicker/Area;->OooO0OO(I)V
 
-    const-string v5, "gen6mOXghOzAje7q"
+    const-string v5, "隐藏地址"
 
     .line 29
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v1, v5}, Lnet/huanci/hsj/addresspicker/Area;->OooO0o0(Ljava/lang/String;)V
 

@@ -569,35 +569,27 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "Cx8FBRYrBAMbNxUYERUCBB4E"
+    const-string v0, "cloudDesk_fragment"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PaintActivity;->o00OOOo:Ljava/lang/String;
 
-    const-string v0, "AxYTNhsDFRUCLgELFx8KDwQ="
+    const-string v0, "keyFilterFragment"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PaintActivity;->o00OOoo:Ljava/lang/String;
 
-    const-string v0, "AxYTIxcbFRkeDzUYERUCBB4E"
+    const-string v0, "keySettingFragment"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PaintActivity;->o00OOooO:Ljava/lang/String;
 
-    const-string v0, "DQsaHwAbPgAZCwcfAhc="
+    const-string v0, "export_picture"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/PaintActivity;->o00OOooo:Ljava/lang/String;
 
@@ -956,42 +948,34 @@
     .line 71
     iput v3, p0, Lnet/huanci/hsjpro/activities/PaintActivity;->o00O0oOO:I
 
-    const-string v2, "BhYPFCAKDB8GDQ=="
+    const-string v2, "needRemove"
 
     .line 72
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iput-object v2, p0, Lnet/huanci/hsjpro/activities/PaintActivity;->o00O0oOo:Ljava/lang/String;
 
-    const-string v2, "ChQpHx4AEzYCCRQHFRwbKhUJ"
+    const-string v2, "bgColorFragmentKey"
 
     .line 73
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iput-object v2, p0, Lnet/huanci/hsjpro/activities/PaintActivity;->o00O0oo0:Ljava/lang/String;
 
-    const-string v2, "ChQ6EQIKEzYCCRQHFRwbKhUJ"
+    const-string v2, "bgPaperFragmentKey"
 
     .line 74
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iput-object v2, p0, Lnet/huanci/hsjpro/activities/PaintActivity;->o00O0oo:Ljava/lang/String;
 
     .line 75
     iput-boolean v0, p0, Lnet/huanci/hsjpro/activities/PaintActivity;->o00OO000:Z
 
-    const-string v2, "CRcONh0BFTYCCRQHFRwbKhUJ"
+    const-string v2, "addFontFragmentKey"
 
     .line 76
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iput-object v2, p0, Lnet/huanci/hsjpro/activities/PaintActivity;->o00OO0O:Ljava/lang/String;
 
@@ -4240,12 +4224,10 @@
     invoke-virtual {p2, p1}, Lnet/huanci/paintlib/model/PaintVariables;->setWigglyDraw(Z)Lnet/huanci/paintlib/model/PaintVariables;
 
     :cond_0
-    const-string p1, "GBIYER8c"
+    const-string p1, "params"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/io/Serializable;)Landroid/content/Intent;
 
@@ -4301,12 +4283,10 @@
     invoke-virtual {p2, p1}, Lnet/huanci/paintlib/model/PaintVariables;->setWigglyDraw(Z)Lnet/huanci/paintlib/model/PaintVariables;
 
     :cond_0
-    const-string p1, "GBIYER8c"
+    const-string p1, "params"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/io/Serializable;)Landroid/content/Intent;
 
@@ -4362,30 +4342,24 @@
     invoke-virtual {p2, p1}, Lnet/huanci/paintlib/model/PaintVariables;->setWigglyDraw(Z)Lnet/huanci/paintlib/model/PaintVariables;
 
     :cond_0
-    const-string p1, "ABIZJhsLBB8="
+    const-string p1, "hasVideo"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
-    const-string p1, "CxwfAgEKLB8UDR86EQAMBBwRCh8P"
+    const-string p1, "courseModelParcelable"
 
     .line 7
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p4}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
 
-    const-string p1, "GBIYER8c"
+    const-string p1, "params"
 
     .line 8
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/io/Serializable;)Landroid/content/Intent;
 
@@ -4410,12 +4384,10 @@
 
     if-eqz p1, :cond_0
 
-    const-string p1, "jcTYlfroh/3S"
+    const-string p1, "已切换"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -4481,12 +4453,10 @@
 
     if-eqz p1, :cond_0
 
-    const-string p1, "jcTYlfroh/3S"
+    const-string p1, "已切换"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -4750,12 +4720,10 @@
 
     if-eqz v0, :cond_0
 
-    const-string v1, "CRAeGQQGFQk="
+    const-string v1, "activity"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p0, v1}, Landroid/app/Activity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -5282,12 +5250,10 @@
 
     if-eqz p1, :cond_0
 
-    const-string p1, "jcTYlfroh/3S"
+    const-string p1, "已切换"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -5330,12 +5296,10 @@
 
     if-eqz p1, :cond_0
 
-    const-string p1, "jcTYlfroh/3S"
+    const-string p1, "已切换"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -5721,21 +5685,17 @@
 
     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
 
-    const-string v1, "CxwHXhoaAAcVAV0CGQUdCAQVRjAlPD09PiA5KzgvIg=="
+    const-string v1, "com.huawei.hiwrite.COLOR_PICKER"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
-    const-string v1, "CxwHXhoaAAcVAV0CGQUdCAQV"
+    const-string v1, "com.huawei.hiwrite"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -5834,12 +5794,10 @@
 .method private synthetic o0OoOOoO()V
     .locals 3
 
-    const-string v0, "GxIHAB4KEy8CDRUPAi0HCB4E"
+    const-string v0, "sampler_refer_hint"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x0
 
@@ -6312,11 +6270,9 @@
 
     if-nez v0, :cond_0
 
-    const-string v0, "GQYDBC0LExEWHCwCGRwb"
+    const-string v0, "quit_draft_hint"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x0
 
@@ -6884,12 +6840,10 @@
 
     invoke-direct {v1}, Landroid/os/Bundle;-><init>()V
 
-    const-string v2, "GxsLAhc/Ex8XGhYZAw=="
+    const-string v2, "shareProgress"
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     move/from16 v3, p5
 
@@ -7511,11 +7465,9 @@
     .line 1
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/BaseActivity;->mActivity:Landroid/app/Activity;
 
-    const-string v3, "GBIDHgYwDgYVGixbQC0bExETAw=="
+    const-string v3, "paint_over_10_track"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {p1, v3, v1, v2, v0}, Lcom/tendcloud/tenddata/TalkingDataSDK;->onEvent(Landroid/content/Context;Ljava/lang/String;DLjava/util/Map;)V
 
@@ -7529,11 +7481,9 @@
     .line 2
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/BaseActivity;->mActivity:Landroid/app/Activity;
 
-    const-string v3, "GBIDHgYwDgYVGixbQEIwFQIRCxg="
+    const-string v3, "paint_over_100_track"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {p1, v3, v1, v2, v0}, Lcom/tendcloud/tenddata/TalkingDataSDK;->onEvent(Landroid/content/Context;Ljava/lang/String;DLjava/util/Map;)V
 
@@ -7547,11 +7497,9 @@
     .line 3
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/BaseActivity;->mActivity:Landroid/app/Activity;
 
-    const-string v3, "GBIDHgYwDgYVGixbQEJfPgQCCRAB"
+    const-string v3, "paint_over_1000_track"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {p1, v3, v1, v2, v0}, Lcom/tendcloud/tenddata/TalkingDataSDK;->onEvent(Landroid/content/Context;Ljava/lang/String;DLjava/util/Map;)V
 
@@ -8396,11 +8344,9 @@
     .line 1
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/BaseActivity;->mActivity:Landroid/app/Activity;
 
-    const-string v0, "GBIDHgYwEREXDSweAhMMCg=="
+    const-string v0, "paint_page_track"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-wide/16 v1, 0x0
 
@@ -8422,11 +8368,9 @@
 
     move-result-object p1
 
-    const-string v1, "ABIZJhsLBB8="
+    const-string v1, "hasVideo"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1, v0}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
 
@@ -8439,11 +8383,9 @@
 
     move-result-object p1
 
-    const-string v1, "CxwfAgEKLB8UDR86EQAMBBwRCh8P"
+    const-string v1, "courseModelParcelable"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;
 
@@ -8751,12 +8693,10 @@
 
     move-result-object p1
 
-    const-string v2, "AAQ1AwcfER8CHCwJHx4AEy8AARABFQA="
+    const-string v2, "hw_support_color_picker"
 
     .line 40
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, -0x1
 
@@ -8784,12 +8724,10 @@
 
     iput-object v0, p0, Lnet/huanci/hsjpro/activities/PaintActivity;->o000o0OO:Lnet/huanci/hsjpro/activities/PaintActivity$oOOO0OO0;
 
-    const-string v0, "AAQ1GxcWPgAZCxgPFC0MDhwfGg=="
+    const-string v0, "hw_key_picked_color"
 
     .line 42
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Landroid/provider/Settings$Global;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
 
@@ -8871,12 +8809,10 @@
 
     move-result-object v1
 
-    const-string v2, "GBIYER8c"
+    const-string v2, "params"
 
     .line 9
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Landroid/content/Intent;->getSerializableExtra(Ljava/lang/String;)Ljava/io/Serializable;
 
@@ -8886,12 +8822,10 @@
 
     iput-object v2, p0, Lnet/huanci/hsjpro/activities/PaintActivity;->o0000oO0:Lnet/huanci/paintlib/model/PaintVariables;
 
-    const-string v2, "DAELBzsLBBE="
+    const-string v2, "drawIdea"
 
     .line 10
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;
 
@@ -9769,11 +9703,9 @@
 
     if-eqz v1, :cond_6
 
-    const-string v1, "BwMaHy0BDgQTACwCGRwb"
+    const-string v1, "oppo_notch_hint"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1, v3}, Lo00Oo00/o00OO0OO;->OooO0OO(Ljava/lang/String;Z)Z
 
@@ -10196,12 +10128,10 @@
 
     invoke-direct {v0, p0}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v2, "jvnblt/mjsz8jvHCl+jrid7OjdftlMrih+Tfjv/rPwIKDxccW11an87jh+fQjsD/lM/QhuTYj8jyl+bUhPrvgPDX"
+    const-string v2, "抱歉，您的设备不支持Opengl3.0，无法使用绘画功能"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOoo(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 
@@ -10326,12 +10256,10 @@
 
     if-eqz p3, :cond_4
 
-    const-string p3, "Rw=="
+    const-string p3, "/"
 
     .line 4
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -10502,42 +10430,34 @@
 .method public o00000oO(IFF)V
     .locals 3
 
-    const-string v0, "EBoEXRUdABQZDR0e"
+    const-string v0, "xin-gradient"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "Bx04FR8AFxUzHAEGUBEbExw5DE5K"
+    const-string v2, "onRemoveCtrl ctrlId= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v2, "RAtXUA=="
+    const-string v2, ",x= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
 
-    const-string v2, "RApXUA=="
+    const-string v2, ",y= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -10608,42 +10528,34 @@
 .method public o0000oO(IIFFF)V
     .locals 9
 
-    const-string v0, "EBoEXRUdABQZDR0e"
+    const-string v0, "xin-gradient"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "Bx0vFBsbIh8cBwFKEwYdDTkUVVM="
+    const-string v2, "onEditColor ctrlId= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v2, "RAtXUA=="
+    const-string v2, ",x= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v1, p4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
 
-    const-string v2, "RApXUA=="
+    const-string v2, ",y= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -10960,12 +10872,10 @@
 
     move-object/from16 v0, p0
 
-    const-string v1, "BgYGHA=="
+    const-string v1, "null"
 
     .line 1
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 2
     iget-object v2, v0, Lnet/huanci/hsjpro/activities/PaintActivity;->o0000oO:Lnet/huanci/paintlib/views/PaintView;
@@ -11112,11 +11022,9 @@
 
     move-result-object v1
 
-    const-string v2, "CRcOPBMWBAJcSBULGR4KBQ=="
+    const-string v2, "addLayer, failed"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Lnet/huanci/paintlib/manager/o00Oo0;->OooO(Ljava/lang/String;)V
 
@@ -11145,11 +11053,9 @@
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "CRcOPBMWBAJcSAAfExEKBBRcSBoOSg=="
+    const-string v6, "addLayer, succeed, id:"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -11159,21 +11065,17 @@
 
     invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "RFMaEQAKDwQ5DEk="
+    const-string v1, ", parentId:"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "RFMeEQAIBAQ5DE4="
+    const-string v1, ", targetId="
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -11258,12 +11160,10 @@
 .method public final o0OO00oo()V
     .locals 4
 
-    const-string v0, "HxoEFB0Y"
+    const-string v0, "window"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -11844,12 +11744,10 @@
     .line 4
     invoke-virtual {p0}, Lnet/huanci/hsjpro/activities/PaintActivity;->o0OOOoO()V
 
-    const-string v0, "jcTYlf35h8b4"
+    const-string v0, "已取消"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -12618,11 +12516,9 @@
 
     if-eqz v2, :cond_1
 
-    const-string v2, "HhoZGRADBA=="
+    const-string v2, "visible"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, p0, Lnet/huanci/hsjpro/activities/PaintActivity;->OoooO0O:Lnet/huanci/hsjpro/paint/views/ParentPicReferenceView;
 
@@ -12945,11 +12841,9 @@
     .line 11
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/PaintActivity;->o000OOO:Lo00OOO0O/Oooo000;
 
-    const-string v0, "AQAmERwLEhMRGBY="
+    const-string v0, "isLandscape"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-boolean v1, p0, Lnet/huanci/hsjpro/activities/PaintActivity;->o000OO0o:Z
 
@@ -13779,21 +13673,17 @@
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v3, "QA=="
+    const-string v3, "("
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v3, "QQ=="
+    const-string v3, ")"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -14059,11 +13949,9 @@
 
     if-nez p3, :cond_2
 
-    const-string p3, "jd7ylfDH"
+    const-string p3, "存储"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     :cond_2
     aput-object p3, v1, v6
@@ -14169,11 +14057,10 @@
 
     move-result-object v1
 
-    const-string v2, "DQsaHwAbMRkTWw=="
+    const-string v2, "exportPic3"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
     invoke-static {v1, v3}, Lnet/huanci/hsjpro/fragments/BaseDialogFragment;->OooOOo0(Landroidx/fragment/app/FragmentManager;Ljava/lang/String;)V
 
@@ -14214,9 +14101,8 @@
 
     move-result-object p1
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v2
 
     invoke-virtual {v1, p1, p2}, Lnet/huanci/hsjpro/fragments/BaseDialogFragment;->show(Landroidx/fragment/app/FragmentManager;Ljava/lang/String;)V
 
@@ -14630,12 +14516,10 @@
     .line 3
     iput v1, v0, Lnet/huanci/hsjpro/utils/OooO00o$OooO0OO;->OooO0O0:I
 
-    const-string v1, "GhYMFQAKDxMVRQMDE1wFERc="
+    const-string v1, "reference-pic.jpg"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iput-object v1, v0, Lnet/huanci/hsjpro/utils/OooO00o$OooO0OO;->OooO0Oo:Ljava/lang/String;
 
@@ -14682,12 +14566,10 @@
 
     if-nez p1, :cond_0
 
-    const-string p1, "j+f1lvr/hOvOj/rtldbeicTV"
+    const-string p1, "生成图片失败"
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -14823,12 +14705,10 @@
 
     if-nez p1, :cond_1
 
-    const-string p1, "jfXvldzWhP77j8/DldbeicTVh8/mmN3Yh9PwjuzPld/3hPLYj9rQmeXbh+jfjePMmMTchNTvh8/r"
+    const-string p1, "内容压缩失败，请检查存储空间是否足够！"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -14986,11 +14866,9 @@
     .line 1
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/BaseActivity;->mActivity:Landroid/app/Activity;
 
-    const-string v1, "GBIDHgYwAhwfHRc1Ex4GAhs="
+    const-string v1, "paint_cloud_click"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-wide/16 v2, 0x0
 
@@ -15166,11 +15044,9 @@
 
     invoke-direct {v0, v1}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "j9LEldz1hPXDgeTHlc/8hPn9jubzl9rkidf2gdH7n87w"
+    const-string v1, "确定关闭当前教程视频？"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOoo(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 
@@ -15222,12 +15098,10 @@
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v1, "IzYzLz8uOS8jLT81Mz06LyQ="
+    const-string v1, "KEY_MAX_SEL_COUNT"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0x4b5
 
@@ -15245,12 +15119,10 @@
     :goto_0
     invoke-virtual {v0, v1, v4}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string v1, "IzYzLyIqMz05PDolPiY2MTU="
+    const-string v1, "KEY_PERMITIONTYPE"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v4, 0x4
 
@@ -15282,12 +15154,10 @@
 
     if-lez v1, :cond_1
 
-    const-string v1, "GBoJPR0LBBw8AQAe"
+    const-string v1, "picModelList"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget-object v2, p0, Lnet/huanci/hsjpro/activities/PaintActivity;->OoooO0O:Lnet/huanci/hsjpro/paint/views/ParentPicReferenceView;
 
@@ -15297,31 +15167,25 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putParcelableArrayListExtra(Ljava/lang/String;Ljava/util/ArrayList;)Landroid/content/Intent;
 
-    const-string v1, "OzslJy0sLT8lLCw6OTE8"
+    const-string v1, "SHOW_CLOUD_PICS"
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
-    const-string v1, "OzslJy08JDw1KycvNC0/KDMjNyUjNSU="
+    const-string v1, "SHOW_SELECTED_PICS_VIEW"
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
     :cond_1
-    const-string v1, "GwYaAB0dFS8TBx8FAi0cERETDQ=="
+    const-string v1, "support_color_space"
 
     .line 9
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {}, Lnet/huanci/paintlib/manager/Oooo000;->OooOoO()Lnet/huanci/paintlib/manager/Oooo000;
 
@@ -15333,12 +15197,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
-    const-string v1, "ISA1JjsrJD8="
+    const-string v1, "IS_VIDEO"
 
     .line 10
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
@@ -15622,11 +15484,9 @@
 
     move-result-object v1
 
-    const-string v2, "CRAJFR4KEx8dDQcPAi0dDgQRHBoFHg=="
+    const-string v2, "accelerometer_rotation"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;)I
 
@@ -16550,12 +16410,10 @@
 
     if-eq v0, v1, :cond_0
 
-    const-string v0, "gNzPltrOh+3PjcTYlc7vhODfj/rilu/shc/tjvnOn87jhcj9jufFlv7uhOD8jt7Plfrfhcrhj9jFleHJHw=="
+    const-string v0, "该模板已开启版权保护，不支持同步到云端哦~"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -16668,12 +16526,10 @@
 
     if-lez v3, :cond_7
 
-    const-string p1, "jvHCl+jricTWjfzdlu7Fic3cjt7Jn87jhcj9gPDXlf3+hMjzjcvMlenRhvn3j+nulM/zhOPx"
+    const-string p1, "您的账号未转正，不能发布带图片的作品"
 
     .line 7
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v5, p1}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOoo(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 
@@ -18761,12 +18617,10 @@
     goto/16 :goto_c
 
     :cond_d
-    const-string v0, "jMvnlubAh/zxj+nultLThMz/"
+    const-string v0, "不支持的格式"
 
     .line 27
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -22637,12 +22491,10 @@
 .method public final o0o00oOo()V
     .locals 2
 
-    const-string v0, "GBIDHgY7GQQ4BwEDCh0BFREc"
+    const-string v0, "paintTxtHorizontal"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x1
 
@@ -23006,12 +22858,10 @@
 
     if-eqz p1, :cond_10
 
-    const-string p1, "jejUl/voicffjc3ulfXViOTp"
+    const-string p1, "图片路径出错"
 
     .line 43
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -23543,12 +23393,10 @@
 
     invoke-direct {p1}, Landroid/os/Bundle;-><init>()V
 
-    const-string v0, "Bx8OLxEADR8C"
+    const-string v0, "old_color"
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lnet/huanci/hsjpro/activities/PaintActivity;->o0000oO:Lnet/huanci/paintlib/views/PaintView;
 
@@ -23710,11 +23558,9 @@
     .line 14
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/PaintActivity;->OoooO0O:Lnet/huanci/hsjpro/paint/views/ParentPicReferenceView;
 
-    const-string v1, "HhoZGRADBA=="
+    const-string v1, "visible"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Landroid/widget/RelativeLayout;->setTag(Ljava/lang/Object;)V
 
@@ -23917,11 +23763,9 @@
 
     move-result v0
 
-    const-string v1, "S0VcQEJfUUBA"
+    const-string v1, "#66000000"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -30675,11 +30519,9 @@
     :goto_0
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/PaintActivity;->o00OOOo0:Landroid/view/View;
 
-    const-string v1, "DBYGMwYdDSIVBRwcFQ=="
+    const-string v1, "delCtrlRemove"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
@@ -31418,12 +31260,10 @@
 
     if-eqz v0, :cond_0
 
-    const-string p1, "jt7Jle7HhPf2jdftlf3+hMjzjMvHn87jid/Hj9vnl9/m"
+    const-string p1, "正在准备发布中，请稍等"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_INFO:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -31689,11 +31529,9 @@
     :goto_0
     iget-object v5, v0, Lnet/huanci/hsjpro/activities/PaintActivity;->o00OOOo0:Landroid/view/View;
 
-    const-string v6, "DRcDBDEADR8COhYHHwQK"
+    const-string v6, "editColorRemove"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
@@ -32506,21 +32344,17 @@
     :cond_0
     new-instance v0, Landroid/content/Intent;
 
-    const-string v1, "CR0OAh0GBV4DDQceGRwIEl4RCwcDHxxBLDE+KTQvLz05JCI8KSo1IDc9LDkjOzolPg=="
+    const-string v1, "android.settings.action.MANAGE_OVERLAY_PERMISSION"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "GBIJGxMIBEo="
+    const-string v3, "package:"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -34128,11 +33962,9 @@
     :goto_0
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/PaintActivity;->o00OO0oo:Landroid/view/View;
 
-    const-string v1, "GBYYAwI9BAMVHCEPHR0ZBA=="
+    const-string v1, "perspResetRemove"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
@@ -34947,12 +34779,10 @@
 
     move-result-object v8
 
-    const-string v7, "GAs="
+    const-string v7, "px"
 
     .line 13
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -34972,12 +34802,10 @@
     :goto_0
     invoke-virtual {v4, v7}, Landroid/view/View;->setVisibility(I)V
 
-    const-string v4, "BR4="
+    const-string v4, "mm"
 
     .line 14
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v4, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -34995,12 +34823,10 @@
     :goto_1
     invoke-virtual {v5, v4}, Landroid/view/View;->setVisibility(I)V
 
-    const-string v4, "Cx4="
+    const-string v4, "cm"
 
     .line 15
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v4, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -35062,12 +34888,10 @@
 
     invoke-direct {v1, p1}, Landroidx/exifinterface/media/ExifInterface;-><init>(Ljava/lang/String;)V
 
-    const-string v2, "JwEDFRwbAAQZBx0="
+    const-string v2, "Orientation"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2, v0}, Landroidx/exifinterface/media/ExifInterface;->getAttributeInt(Ljava/lang/String;I)I
 
@@ -35412,12 +35236,11 @@
 
     const/4 v9, 0x0
 
-    const-string v8, "jvrDlcP6"
+    const-string v8, "扩展"
 
     .line 10
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v8
 
     const/high16 v11, -0x3db80000    # -50.0f
 
@@ -35496,12 +35319,11 @@
 
     const/4 v15, 0x0
 
-    const-string v8, "jd3TlcXB"
+    const-string v8, "容差"
 
     .line 14
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v16
+    move-object/16 v16, v8
 
     const/16 v17, 0x0
 
@@ -36412,12 +36234,11 @@
 
     move-result v11
 
-    const-string v16, "BR4="
+    const-string v16, "mm"
 
     .line 17
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v16
 
     invoke-virtual {v12, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -36449,12 +36270,10 @@
     goto :goto_2
 
     :cond_2
-    const-string v12, "Cx4="
+    const-string v12, "cm"
 
     .line 19
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
 
     invoke-virtual {v12, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -36493,12 +36312,11 @@
 
     const/4 v8, 0x0
 
-    const-string v7, "jMvnmfLgh+j+jcnM"
+    const-string v7, "不透明度"
 
     .line 21
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v7
 
     const/4 v10, 0x0
 
@@ -36537,11 +36355,9 @@
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v8, "j877ltLThMDKjdzS"
+    const-string v8, "网格尺寸"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -36569,12 +36385,11 @@
 
     invoke-virtual/range {v8 .. v17}, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;->setupInfo(Ljava/lang/String;Ljava/lang/String;FFFILnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;FLnet/huanci/hsjpro/paint/views/BrushSeekbarView$OooO0O0;)V
 
-    const-string v3, "j8H9l8np"
+    const-string v3, "粗细"
 
     .line 23
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v18
+    move-object/16 v18, v3
 
     const v19, 0x3c23d70a    # 0.01f
 
@@ -37260,12 +37075,10 @@
 
     if-eqz p3, :cond_5
 
-    const-string p3, "GhYZBB0dBC8RGywIAgccCS8IBQ=="
+    const-string p3, "restore_as_brush_xm"
 
     .line 1
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     .line 2
     invoke-static {p3, v0}, Lo00Oo00/o00OO0OO;->OooO0OO(Ljava/lang/String;Z)Z
@@ -41499,7 +41312,7 @@
 
     move-object/from16 v15, p0
 
-    const-string v19, "jfXvldzWhP77j8/DldbeicTVh8/mmN3Yh9PwjuzPld/3hPLYj9rQmeXbh+jfjePMmMTchNTvh8/r"
+    const-string v19, "内容压缩失败，请检查存储空间是否足够！"
 
     .line 1
     iget-object v0, v15, Lnet/huanci/hsjpro/activities/PaintActivity;->o0000oO:Lnet/huanci/paintlib/views/PaintView;
@@ -41671,12 +41484,10 @@
 
     if-eqz v0, :cond_14
 
-    const-string v0, "DAELFgY="
+    const-string v0, "draft"
 
     .line 17
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 18
     iget-object v1, v15, Lnet/huanci/hsjpro/activities/PaintActivity;->o0000oO:Lnet/huanci/paintlib/views/PaintView;
@@ -42137,9 +41948,8 @@
 
     .line 60
     :cond_13
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v19
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
     :try_end_0
@@ -42150,9 +41960,8 @@
 
     .line 61
     :catch_0
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v19
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -42271,11 +42080,9 @@
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string p1, "YgMS"
+    const-string p1, "\npx"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -42320,11 +42127,9 @@
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string p1, "YlY="
+    const-string p1, "\n%"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -42403,12 +42208,10 @@
 
     invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
 
-    const-string v1, "Bx8OLwIOERUC"
+    const-string v1, "old_paper"
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget-object v2, p0, Lnet/huanci/hsjpro/activities/PaintActivity;->o0000oO:Lnet/huanci/paintlib/views/PaintView;
 
@@ -42428,12 +42231,10 @@
     :goto_0
     invoke-virtual {v0, v1, v2}, Landroid/os/Bundle;->putSerializable(Ljava/lang/String;Ljava/io/Serializable;)V
 
-    const-string v1, "Bx8OLxEADR8C"
+    const-string v1, "old_color"
 
     .line 9
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget-object v2, p0, Lnet/huanci/hsjpro/activities/PaintActivity;->o0000oO:Lnet/huanci/paintlib/views/PaintView;
 
@@ -43213,18 +43014,17 @@
     goto/16 :goto_8
 
     :cond_f
-    const-string v5, "jejUl/voicffjc3ulfXViOTp"
+    const-string v5, "图片路径出错"
 
-    const-string v6, "AR4NIBMbCQ=="
+    const-string v6, "imgPath"
 
     if-ne v4, v0, :cond_12
 
     if-eqz p3, :cond_11
 
     .line 42
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v6
 
     invoke-virtual {p3, v0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -43238,9 +43038,8 @@
     if-eqz v4, :cond_10
 
     .line 44
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v5
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -43270,9 +43069,8 @@
     if-eqz p3, :cond_14
 
     .line 48
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v6
 
     invoke-virtual {p3, v0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -43286,9 +43084,8 @@
     if-eqz v4, :cond_13
 
     .line 50
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v5
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -43313,9 +43110,8 @@
     if-eqz p3, :cond_17
 
     .line 53
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v6
 
     invoke-virtual {p3, v0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -43328,12 +43124,10 @@
 
     if-eqz v4, :cond_16
 
-    const-string v0, "gNTsmdD+icffjc3ulfXViOTp"
+    const-string v0, "视频路径出错"
 
     .line 55
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -43357,12 +43151,10 @@
 
     if-eqz p3, :cond_19
 
-    const-string v0, "GAYIHBscCSQJGBY="
+    const-string v0, "publishType"
 
     .line 58
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p3, v0, v3}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
@@ -43432,12 +43224,10 @@
 
     if-eqz p3, :cond_1e
 
-    const-string v0, "CgEfAxosCREeDxYO"
+    const-string v0, "brushChanged"
 
     .line 68
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p3, v0, v2}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
 
@@ -44480,11 +44270,9 @@
     .line 15
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/BaseActivity;->mActivity:Landroid/app/Activity;
 
-    const-string v1, "GBIDHgYwDB8CDSwJHBsMCg=="
+    const-string v1, "paint_more_click"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1, v2, v3, v5}, Lcom/tendcloud/tenddata/TalkingDataSDK;->onEvent(Landroid/content/Context;Ljava/lang/String;DLjava/util/Map;)V
 
@@ -44565,11 +44353,9 @@
     :sswitch_9
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/BaseActivity;->mActivity:Landroid/app/Activity;
 
-    const-string v0, "GBIDHgYwAhwfGxY1Ex4GAhs="
+    const-string v0, "paint_close_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0, v2, v3, v5}, Lcom/tendcloud/tenddata/TalkingDataSDK;->onEvent(Landroid/content/Context;Ljava/lang/String;DLjava/util/Map;)V
 
@@ -45566,22 +45352,18 @@
 
     invoke-virtual {p2, p1}, Lnet/huanci/paintlib/manager/KeyManager;->Oooo0oO(Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;)V
 
-    const-string p2, "GBIDHgYZCBUH"
+    const-string p2, "paintview"
 
     .line 21
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "VU5XTRkKGDYFBhAjNE9P"
+    const-string v5, "====keyFuncID= "
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -46089,11 +45871,9 @@
     .line 77
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/BaseActivity;->mActivity:Landroid/app/Activity;
 
-    const-string p2, "GBIDHgYwEhEGDSwJHBsMCg=="
+    const-string p2, "paint_save_click"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     const-wide/16 v0, 0x0
 
@@ -47481,22 +47261,18 @@
     return v2
 
     :cond_6
-    const-string v4, "GBIDHgYZCBUH"
+    const-string v4, "paintview"
 
     .line 14
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "Bx0hFQs6EVAbDQosBRwMKDRNSA=="
+    const-string v6, "onKeyUp keyFuncID= "
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

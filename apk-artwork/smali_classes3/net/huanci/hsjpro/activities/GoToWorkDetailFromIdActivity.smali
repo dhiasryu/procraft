@@ -76,12 +76,10 @@
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v1, "HAoaFQ=="
+    const-string v1, "type"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
@@ -128,11 +126,9 @@
 
     move-result-object p1
 
-    const-string v0, "HAoaFQ=="
+    const-string v0, "type"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x1
 
@@ -153,22 +149,18 @@
     .line 4
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/GoToWorkDetailFromIdActivity;->OooO:Lnet/huanci/hsjpro/views/TopBar;
 
-    const-string v0, "jtPTlv/BCBSW+O+NxNCH7caX0+uM+M2G9sQ="
+    const-string v0, "根据id搜索茶绘房间"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Lnet/huanci/hsjpro/views/TopBar;->setTitle(Ljava/lang/String;)V
 
     .line 5
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/GoToWorkDetailFromIdActivity;->OooO0oO:Landroid/widget/EditText;
 
-    const-string v0, "gNzdmMz8hPXVgP/cl8n3h/jPgeTeGRY="
+    const-string v0, "请输入茶绘房间id"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
@@ -450,30 +442,24 @@
     .line 15
     invoke-virtual {p1, v4}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOO0(Z)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 
-    const-string v0, "jvz6l9bV"
+    const-string v0, "提示"
 
     .line 16
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->Oooo0O0(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 
-    const-string v0, "jvnblt/mjsz8ge/qmNTuhP33j8nNlfrfh+zwjuXal/vnh+zcjvrnmPHSidfyj+/hlt/Lhc3sjeDrlenxh+TOgMztl9rkgvDyj/3ale7HhMDBjf3Rlf/ohsrXjeP9n87w"
+    const-string v0, "抱歉，需要升级到最新版本才能观看此作品回放过程。现在就去升级吗？"
 
     .line 17
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOoo(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 
-    const-string v0, "j9LEldz1"
+    const-string v0, "确定"
 
     .line 18
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Lnet/huanci/hsjpro/activities/GoToWorkDetailFromIdActivity$OooO0OO;
 
@@ -483,11 +469,9 @@
 
     move-result-object p1
 
-    const-string v0, "jfz8lsTn"
+    const-string v0, "取消"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 19
     invoke-virtual {p1, v0, v2}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOoOO(Ljava/lang/String;Landroid/view/View$OnClickListener;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
@@ -505,12 +489,10 @@
     goto :goto_1
 
     :cond_3
-    const-string p1, "jubalv/BhcjSjdfbn87jh+fQjsD/lt/MhMjIjej0lubRjszx"
+    const-string p1, "数据丢失，无法正常回放！"
 
     .line 22
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -546,12 +528,10 @@
 
     if-eqz v0, :cond_0
 
-    const-string v0, "gNzdmMz8hPXVjM72leHuCBQ="
+    const-string v0, "请输入作品id"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_WARNING:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -584,12 +564,10 @@
     goto :goto_0
 
     :catch_0
-    const-string v0, "gNzdmMz8hPXVjt7Jl9PBhur0jM72leHuCBQ="
+    const-string v0, "请输入正确的作品id"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -613,12 +591,10 @@
 
     if-eqz v0, :cond_2
 
-    const-string v0, "gNzdmMz8hPXVgP/cl8n3h/jPgeTeGRY="
+    const-string v0, "请输入茶绘房间id"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_WARNING:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

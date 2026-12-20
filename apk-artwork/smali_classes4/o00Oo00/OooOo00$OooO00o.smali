@@ -123,11 +123,9 @@
 
     invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v10, "GBoEF1JCAlA="
+    const-string v10, "ping -c "
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -135,11 +133,9 @@
 
     invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v10, "SF4dUENfUVA="
+    const-string v10, " -w 100 "
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -207,24 +203,20 @@
 
     if-eqz v8, :cond_2
 
-    const-string v3, "JhYeBx0dClAZG1MfHgAKABMYCREGFQ=="
+    const-string v3, "Network is unreachable"
 
     .line 21
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v4, v3}, Lnet/huanci/hsjpro/model/net/PingResultModel;->setErrorMsg(Ljava/lang/String;)V
 
     goto/16 :goto_5
 
     :cond_2
-    const-string v8, "HBoHFU9HOiwURi5BWVICEg=="
+    const-string v8, "time=([\\d.]+) ms"
 
     .line 22
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-static {v8}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
@@ -303,12 +295,10 @@
     goto :goto_2
 
     :cond_4
-    const-string v5, "QC8OW1tKQQARCxgPBFIDDgMD"
+    const-string v5, "(\\d+)% packet loss"
 
     .line 31
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-static {v5}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
@@ -377,22 +367,18 @@
     invoke-virtual {v4, v3}, Lnet/huanci/hsjpro/model/net/PingResultModel;->setErrorMsg(Ljava/lang/String;)V
 
     :goto_4
-    const-string v3, "EBoEXTEHBBMbJhYeJQYGDQM="
+    const-string v3, "xin-CheckNetUtils"
 
     .line 39
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "GhYZBR4bXFA="
+    const-string v6, "result= "
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

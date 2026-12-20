@@ -309,12 +309,10 @@
 
     long-to-int v1, v1
 
-    const-string v2, "GxIHAB4KBTICHQAC"
+    const-string v2, "sampledBrush"
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -322,11 +320,9 @@
 
     if-nez v2, :cond_1
 
-    const-string v2, "CxwHAAcbBBQyGgYZGA=="
+    const-string v2, "computedBrush"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -481,11 +477,9 @@
     goto/16 :goto_1
 
     :sswitch_0
-    const-string v6, "ChweGDMXBAM="
+    const-string v6, "bothAxes"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -498,11 +492,9 @@
     goto/16 :goto_1
 
     :sswitch_1
-    const-string v6, "CR0NHBcrGB4RBRoJAw=="
+    const-string v6, "angleDynamics"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -515,11 +507,9 @@
     goto/16 :goto_1
 
     :sswitch_2
-    const-string v6, "HBYSBAcdBDIcDR0OPR0LBA=="
+    const-string v6, "textureBlendMode"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -532,11 +522,9 @@
     goto/16 :goto_1
 
     :sswitch_3
-    const-string v6, "HQAPMx0DDgI0ER0LHRsMEg=="
+    const-string v6, "useColorDynamics"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -549,11 +537,9 @@
     goto/16 :goto_1
 
     :sswitch_4
-    const-string v6, "CxwGHwArGB4RBRoJAyIKEyQZGA=="
+    const-string v6, "colorDynamicsPerTip"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -566,11 +552,9 @@
     goto/16 :goto_1
 
     :sswitch_5
-    const-string v6, "HBYSBAcdBDMfBgcYEQEb"
+    const-string v6, "textureContrast"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -583,11 +567,9 @@
     goto/16 :goto_1
 
     :sswitch_6
-    const-string v6, "HQAPJBcXFQUCDQ=="
+    const-string v6, "useTexture"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -600,11 +582,9 @@
     goto/16 :goto_1
 
     :sswitch_7
-    const-string v6, "BRoEGR8aDDQVGAcC"
+    const-string v6, "minimumDepth"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -617,11 +597,9 @@
     goto/16 :goto_1
 
     :sswitch_8
-    const-string v6, "HQAPMgAaEhgjAQkP"
+    const-string v6, "useBrushSize"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -634,11 +612,9 @@
     goto/16 :goto_1
 
     :sswitch_9
-    const-string v6, "HQAPMgAaEhggBwAP"
+    const-string v6, "useBrushPose"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -651,11 +627,9 @@
     goto/16 :goto_1
 
     :sswitch_a
-    const-string v6, "DAYLHDAdFAMY"
+    const-string v6, "dualBrush"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -668,11 +642,9 @@
     goto/16 :goto_1
 
     :sswitch_b
-    const-string v6, "CxwfHgYrGB4RBRoJAw=="
+    const-string v6, "countDynamics"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -685,11 +657,9 @@
     goto/16 :goto_1
 
     :sswitch_c
-    const-string v6, "HQAPIxEOFQQVGg=="
+    const-string v6, "useScatter"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -702,11 +672,9 @@
     goto/16 :goto_1
 
     :sswitch_d
-    const-string v6, "Dh8DACs="
+    const-string v6, "flipY"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -719,11 +687,9 @@
     goto/16 :goto_1
 
     :sswitch_e
-    const-string v6, "Dh8DACo="
+    const-string v6, "flipX"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -736,11 +702,9 @@
     goto/16 :goto_1
 
     :sswitch_f
-    const-string v6, "Hwc8Ag=="
+    const-string v6, "wtVr"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -753,11 +717,9 @@
     goto/16 :goto_1
 
     :sswitch_10
-    const-string v6, "Gwk8Ag=="
+    const-string v6, "szVr"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -770,11 +732,9 @@
     goto/16 :goto_1
 
     :sswitch_11
-    const-string v6, "GAE8Ag=="
+    const-string v6, "prVr"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -787,11 +747,9 @@
     goto/16 :goto_1
 
     :sswitch_12
-    const-string v6, "BwM8Ag=="
+    const-string v6, "opVr"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -804,11 +762,9 @@
     goto/16 :goto_1
 
     :sswitch_13
-    const-string v6, "BQs8Ag=="
+    const-string v6, "mxVr"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -821,11 +777,9 @@
     goto/16 :goto_1
 
     :sswitch_14
-    const-string v6, "Cx88Ag=="
+    const-string v6, "clVr"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -838,11 +792,9 @@
     goto/16 :goto_1
 
     :sswitch_15
-    const-string v6, "PwcOFw=="
+    const-string v6, "Wtdg"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -855,11 +807,9 @@
     goto/16 :goto_1
 
     :sswitch_16
-    const-string v6, "PAseAg=="
+    const-string v6, "Txtr"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -872,11 +822,9 @@
     goto/16 :goto_1
 
     :sswitch_17
-    const-string v6, "PAseMw=="
+    const-string v6, "TxtC"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -889,11 +837,9 @@
     goto/16 :goto_1
 
     :sswitch_18
-    const-string v6, "OwcYBA=="
+    const-string v6, "Strt"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -906,11 +852,9 @@
     goto/16 :goto_1
 
     :sswitch_19
-    const-string v6, "OgMeUA=="
+    const-string v6, "Rpt "
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -923,11 +867,9 @@
     goto/16 :goto_1
 
     :sswitch_1a
-    const-string v6, "JhwZFQ=="
+    const-string v6, "Nose"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -940,11 +882,9 @@
     goto/16 :goto_1
 
     :sswitch_1b
-    const-string v6, "Jh5KUA=="
+    const-string v6, "Nm  "
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -957,11 +897,9 @@
     goto/16 :goto_1
 
     :sswitch_1c
-    const-string v6, "IR0cJA=="
+    const-string v6, "InvT"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -974,11 +912,9 @@
     goto/16 :goto_1
 
     :sswitch_1d
-    const-string v6, "IFNKUA=="
+    const-string v6, "H   "
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -991,11 +927,9 @@
     goto/16 :goto_1
 
     :sswitch_1e
-    const-string v6, "Kx0eUA=="
+    const-string v6, "Cnt "
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1008,11 +942,9 @@
     goto/16 :goto_1
 
     :sswitch_1f
-    const-string v6, "KgEZGA=="
+    const-string v6, "Brsh"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1025,11 +957,9 @@
     goto/16 :goto_1
 
     :sswitch_20
-    const-string v6, "KgENGA=="
+    const-string v6, "Brgh"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1042,11 +972,9 @@
     goto/16 :goto_1
 
     :sswitch_21
-    const-string v6, "CgEfAxo/Ex8aDRAeGR0B"
+    const-string v6, "brushProjection"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1059,11 +987,9 @@
     goto/16 :goto_1
 
     :sswitch_22
-    const-string v6, "AR0eFQAfExUECQcDHxw="
+    const-string v6, "interpretation"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1076,11 +1002,9 @@
     goto/16 :goto_1
 
     :sswitch_23
-    const-string v6, "HBoGBCEMABwV"
+    const-string v6, "tiltScale"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1093,11 +1017,9 @@
     goto/16 :goto_1
 
     :sswitch_24
-    const-string v6, "HBYSBAcdBDQVGAcCNAsBAB0ZCwA="
+    const-string v6, "textureDepthDynamics"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1110,11 +1032,9 @@
     goto/16 :goto_1
 
     :sswitch_25
-    const-string v6, "HBYSBAcdBDICARQCBBwKEgM="
+    const-string v6, "textureBrightness"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1127,11 +1047,9 @@
     goto/16 :goto_1
 
     :sswitch_26
-    const-string v6, "GxALBAYKEzQJBhIHGREc"
+    const-string v6, "scatterDynamics"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1144,11 +1062,9 @@
     goto/16 :goto_1
 
     :sswitch_27
-    const-string v6, "GAYYGQYW"
+    const-string v6, "purity"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1161,11 +1077,9 @@
     goto/16 :goto_1
 
     :sswitch_28
-    const-string v6, "GhwfHhYBBAMDLAoEER8GAgM="
+    const-string v6, "roundnessDynamics"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1178,11 +1092,9 @@
     goto/16 :goto_1
 
     :sswitch_29
-    const-string v6, "HQAPJBsfJQkeCR4DEwE="
+    const-string v6, "useTipDynamics"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1195,11 +1107,9 @@
     goto :goto_1
 
     :sswitch_2a
-    const-string v6, "GAEFBBcMFSQVEAcfAhc="
+    const-string v6, "protectTexture"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1212,11 +1122,9 @@
     goto :goto_1
 
     :sswitch_2b
-    const-string v6, "BRoEGR8aDDQZCR4PBBcd"
+    const-string v6, "minimumDiameter"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1229,11 +1137,9 @@
     goto :goto_1
 
     :sswitch_2c
-    const-string v6, "HBYSBAcdBCMTCR8P"
+    const-string v6, "textureScale"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1246,11 +1152,9 @@
     goto :goto_1
 
     :sswitch_2d
-    const-string v6, "HBYSBAcdBDQVGAcC"
+    const-string v6, "textureDepth"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1263,11 +1167,9 @@
     goto :goto_1
 
     :sswitch_2e
-    const-string v6, "HBwFHD0fFRkfBgA="
+    const-string v6, "toolOptions"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1280,11 +1182,9 @@
     goto :goto_1
 
     :sswitch_2f
-    const-string v6, "HQAPIBMGDwQ0ER0LHRsMEg=="
+    const-string v6, "usePaintDynamics"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1297,11 +1197,9 @@
     goto :goto_1
 
     :sswitch_30
-    const-string v6, "BRoEGR8aDCIfHR0OHhccEg=="
+    const-string v6, "minimumRoundness"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2290,12 +2188,10 @@
 
     move-result-object v0
 
-    const-string v1, "LwEfAA=="
+    const-string v1, "Grup"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2320,12 +2216,10 @@
     goto :goto_0
 
     :cond_0
-    const-string v1, "GAEPAxcb"
+    const-string v1, "preset"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2359,12 +2253,10 @@
 
     long-to-int v1, v3
 
-    const-string v3, "DAYLHDAdFAMY"
+    const-string v3, "dualBrush"
 
     .line 11
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     iget-object v4, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -2372,12 +2264,10 @@
 
     move-result v3
 
-    const-string v4, "CgEfAxo/ExUDDQc="
+    const-string v4, "brushPreset"
 
     .line 12
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2419,20 +2309,18 @@
 
     move-result v8
 
-    const-string v9, "CxwfHgYrGB4RBRoJAw=="
+    const-string v9, "countDynamics"
 
-    const-string v10, "GxALBAYKEzQJBhIHGREc"
+    const-string v10, "scatterDynamics"
 
     sparse-switch v8, :sswitch_data_0
 
     goto/16 :goto_2
 
     :sswitch_0
-    const-string v8, "ChweGDMXBAM="
+    const-string v8, "bothAxes"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2445,11 +2333,9 @@
     goto/16 :goto_2
 
     :sswitch_1
-    const-string v8, "DAETHhccEg=="
+    const-string v8, "dryness"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2462,11 +2348,9 @@
     goto/16 :goto_2
 
     :sswitch_2
-    const-string v8, "HQAPNAcODTICHQAC"
+    const-string v8, "useDualBrush"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2479,11 +2363,9 @@
     goto/16 :goto_2
 
     :sswitch_3
-    const-string v8, "HxYeHhccEg=="
+    const-string v8, "wetness"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2496,9 +2378,8 @@
     goto/16 :goto_2
 
     :sswitch_4
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v9
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2511,11 +2392,9 @@
     goto/16 :goto_2
 
     :sswitch_5
-    const-string v8, "HQAPIxEOFQQVGg=="
+    const-string v8, "useScatter"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2528,11 +2407,9 @@
     goto/16 :goto_2
 
     :sswitch_6
-    const-string v8, "GxIHAB4KBTQRHBI="
+    const-string v8, "sampledData"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2545,11 +2422,9 @@
     goto/16 :goto_2
 
     :sswitch_7
-    const-string v8, "Dh8DACs="
+    const-string v8, "flipY"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2562,11 +2437,9 @@
     goto/16 :goto_2
 
     :sswitch_8
-    const-string v8, "Dh8DACo="
+    const-string v8, "flipX"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2579,11 +2452,9 @@
     goto/16 :goto_2
 
     :sswitch_9
-    const-string v8, "Dh8FBw=="
+    const-string v8, "flow"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2596,11 +2467,9 @@
     goto/16 :goto_2
 
     :sswitch_a
-    const-string v8, "DiAeAA=="
+    const-string v8, "fStp"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2613,11 +2482,9 @@
     goto/16 :goto_2
 
     :sswitch_b
-    const-string v8, "CiU+CQ=="
+    const-string v8, "bVTy"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2630,11 +2497,9 @@
     goto/16 :goto_2
 
     :sswitch_c
-    const-string v8, "OwcHMQ=="
+    const-string v8, "StmA"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2647,11 +2512,9 @@
     goto/16 :goto_2
 
     :sswitch_d
-    const-string v8, "OwMJHg=="
+    const-string v8, "Spcn"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2664,11 +2527,9 @@
     goto/16 :goto_2
 
     :sswitch_e
-    const-string v8, "Ox4FHw=="
+    const-string v8, "Smoo"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2681,11 +2542,9 @@
     goto/16 :goto_2
 
     :sswitch_f
-    const-string v8, "Ox4OIw=="
+    const-string v8, "SmdS"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2698,11 +2557,9 @@
     goto/16 :goto_2
 
     :sswitch_10
-    const-string v8, "Ox4ONg=="
+    const-string v8, "SmdF"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2715,11 +2572,9 @@
     goto/16 :goto_2
 
     :sswitch_11
-    const-string v8, "Oh0OHg=="
+    const-string v8, "Rndn"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2732,11 +2587,9 @@
     goto/16 :goto_2
 
     :sswitch_12
-    const-string v8, "OAcYHg=="
+    const-string v8, "Ptrn"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2749,11 +2602,9 @@
     goto/16 :goto_2
 
     :sswitch_13
-    const-string v8, "OAEZUA=="
+    const-string v8, "Prs "
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2766,11 +2617,9 @@
     goto/16 :goto_2
 
     :sswitch_14
-    const-string v8, "JwMJBA=="
+    const-string v8, "Opct"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2783,11 +2632,9 @@
     goto/16 :goto_2
 
     :sswitch_15
-    const-string v8, "Jh5KUA=="
+    const-string v8, "Nm  "
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2800,11 +2647,9 @@
     goto/16 :goto_2
 
     :sswitch_16
-    const-string v8, "JR0HUA=="
+    const-string v8, "Mnm "
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2817,11 +2662,9 @@
     goto/16 :goto_2
 
     :sswitch_17
-    const-string v8, "JRdKUA=="
+    const-string v8, "Md  "
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2834,11 +2677,9 @@
     goto/16 :goto_2
 
     :sswitch_18
-    const-string v8, "IR0eAg=="
+    const-string v8, "Intr"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2851,11 +2692,9 @@
     goto/16 :goto_2
 
     :sswitch_19
-    const-string v8, "IR4aAw=="
+    const-string v8, "Imps"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2868,11 +2707,9 @@
     goto/16 :goto_2
 
     :sswitch_1a
-    const-string v8, "IRcEBA=="
+    const-string v8, "Idnt"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2885,11 +2722,9 @@
     goto/16 :goto_2
 
     :sswitch_1b
-    const-string v8, "IAEOHg=="
+    const-string v8, "Hrdn"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2902,11 +2737,9 @@
     goto/16 :goto_2
 
     :sswitch_1c
-    const-string v8, "Lh8DAA=="
+    const-string v8, "Flip"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2919,11 +2752,9 @@
     goto :goto_2
 
     :sswitch_1d
-    const-string v8, "LB4eAg=="
+    const-string v8, "Dmtr"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2936,11 +2767,9 @@
     goto :goto_2
 
     :sswitch_1e
-    const-string v8, "Kx0eUA=="
+    const-string v8, "Cnt "
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2953,11 +2782,9 @@
     goto :goto_2
 
     :sswitch_1f
-    const-string v8, "Kh8EPQ=="
+    const-string v8, "BlnM"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2970,11 +2797,9 @@
     goto :goto_2
 
     :sswitch_20
-    const-string v8, "KR0NHA=="
+    const-string v8, "Angl"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2987,11 +2812,9 @@
     goto :goto_2
 
     :sswitch_21
-    const-string v8, "BRoS"
+    const-string v8, "mix"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3004,9 +2827,8 @@
     goto :goto_2
 
     :sswitch_22
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v10
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3019,11 +2841,9 @@
     goto :goto_2
 
     :sswitch_23
-    const-string v8, "AhoeBBcd"
+    const-string v8, "jitter"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v5, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3035,9 +2855,9 @@
 
     :cond_3
     :goto_2
-    const-string v5, "PAseAg=="
+    const-string v5, "Txtr"
 
-    const-string v8, "HBwFHD0fFRkfBgA="
+    const-string v8, "toolOptions"
 
     packed-switch v7, :pswitch_data_0
 
@@ -3088,9 +2908,8 @@
     invoke-virtual {v5, v7}, Lnet/huanci/paintlib/psbrush/OooO00o$OooOOO0;->OooO0oo(Lnet/huanci/paintlib/psbrush/OooO00o$OooO0o;)V
 
     .line 20
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v10
 
     iput-object v5, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0oo:Ljava/lang/String;
 
@@ -3120,9 +2939,8 @@
     invoke-virtual {v5, v7}, Lnet/huanci/paintlib/psbrush/OooO00o$OooOOO0;->OooO0oO(Lnet/huanci/paintlib/psbrush/OooO00o$OooO0o;)V
 
     .line 23
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v9
 
     iput-object v5, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0oo:Ljava/lang/String;
 
@@ -3431,9 +3249,8 @@
 
     .line 41
     :pswitch_12
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v8
 
     iget-object v7, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -3462,9 +3279,8 @@
 
     .line 43
     :pswitch_13
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v8
 
     iget-object v7, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -3491,9 +3307,8 @@
 
     .line 45
     :pswitch_14
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v8
 
     iget-object v7, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -3522,9 +3337,8 @@
 
     .line 47
     :pswitch_15
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v8
 
     iget-object v7, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -3590,9 +3404,8 @@
 
     .line 55
     :pswitch_19
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v8
 
     iget-object v7, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -3619,9 +3432,8 @@
 
     .line 57
     :pswitch_1a
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v8
 
     iget-object v7, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -3667,9 +3479,8 @@
 
     .line 61
     :pswitch_1b
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v8
 
     iget-object v7, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -3715,9 +3526,7 @@
 
     .line 65
     :pswitch_1c
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     iget-object v7, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -3744,9 +3553,8 @@
 
     .line 67
     :cond_6
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v8
 
     iget-object v7, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -3825,9 +3633,7 @@
 
     .line 74
     :cond_8
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     iget-object v7, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -3853,12 +3659,10 @@
     goto :goto_3
 
     :cond_9
-    const-string v5, "ABoPAhMdAhgJ"
+    const-string v5, "hierarchy"
 
     .line 76
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     iget-object v7, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -3884,9 +3688,8 @@
 
     .line 79
     :cond_a
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v8
 
     iget-object v7, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -4348,11 +4151,9 @@
     goto/16 :goto_1
 
     :sswitch_0
-    const-string v6, "GxIHAB4KBTQRHBI="
+    const-string v6, "sampledData"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -4365,11 +4166,9 @@
     goto/16 :goto_1
 
     :sswitch_1
-    const-string v6, "Dh8DACs="
+    const-string v6, "flipY"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -4382,11 +4181,9 @@
     goto/16 :goto_1
 
     :sswitch_2
-    const-string v6, "Dh8DACo="
+    const-string v6, "flipX"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -4399,11 +4196,9 @@
     goto :goto_1
 
     :sswitch_3
-    const-string v6, "OwMJHg=="
+    const-string v6, "Spcn"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -4416,11 +4211,9 @@
     goto :goto_1
 
     :sswitch_4
-    const-string v6, "Oh0OHg=="
+    const-string v6, "Rndn"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -4433,11 +4226,9 @@
     goto :goto_1
 
     :sswitch_5
-    const-string v6, "Jh5KUA=="
+    const-string v6, "Nm  "
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -4450,11 +4241,9 @@
     goto :goto_1
 
     :sswitch_6
-    const-string v6, "IR0eAg=="
+    const-string v6, "Intr"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -4467,11 +4256,9 @@
     goto :goto_1
 
     :sswitch_7
-    const-string v6, "IAEOHg=="
+    const-string v6, "Hrdn"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -4484,11 +4271,9 @@
     goto :goto_1
 
     :sswitch_8
-    const-string v6, "LB4eAg=="
+    const-string v6, "Dmtr"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -4501,11 +4286,9 @@
     goto :goto_1
 
     :sswitch_9
-    const-string v6, "KR0NHA=="
+    const-string v6, "Angl"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -4995,12 +4778,10 @@
     .annotation build Landroidx/annotation/Nullable;
     .end annotation
 
-    const-string v0, "Gwk8Ag=="
+    const-string v0, "szVr"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -5024,12 +4805,10 @@
     goto/16 :goto_0
 
     :cond_0
-    const-string v0, "CR0NHBcrGB4RBRoJAw=="
+    const-string v0, "angleDynamics"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -5053,12 +4832,10 @@
     goto/16 :goto_0
 
     :cond_1
-    const-string v0, "GhwfHhYBBAMDLAoEER8GAgM="
+    const-string v0, "roundnessDynamics"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -5082,12 +4859,11 @@
     goto/16 :goto_0
 
     :cond_2
-    const-string v0, "CxwfHgYrGB4RBRoJAw=="
+    const-string v0, "countDynamics"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     iget-object v2, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -5111,12 +4887,11 @@
     goto/16 :goto_0
 
     :cond_3
-    const-string v1, "GxALBAYKEzQJBhIHGREc"
+    const-string v1, "scatterDynamics"
 
     .line 9
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     iget-object v3, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -5140,12 +4915,10 @@
     goto/16 :goto_0
 
     :cond_4
-    const-string v2, "HBYSBAcdBDQVGAcCNAsBAB0ZCwA="
+    const-string v2, "textureDepthDynamics"
 
     .line 11
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -5169,12 +4942,10 @@
     goto/16 :goto_0
 
     :cond_5
-    const-string v2, "Cx88Ag=="
+    const-string v2, "clVr"
 
     .line 13
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -5198,12 +4969,10 @@
     goto/16 :goto_0
 
     :cond_6
-    const-string v2, "GAE8Ag=="
+    const-string v2, "prVr"
 
     .line 15
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -5227,12 +4996,10 @@
     goto/16 :goto_0
 
     :cond_7
-    const-string v2, "BwM8Ag=="
+    const-string v2, "opVr"
 
     .line 17
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -5256,12 +5023,10 @@
     goto/16 :goto_0
 
     :cond_8
-    const-string v2, "Hwc8Ag=="
+    const-string v2, "wtVr"
 
     .line 19
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -5285,12 +5050,10 @@
     goto :goto_0
 
     :cond_9
-    const-string v2, "BQs8Ag=="
+    const-string v2, "mxVr"
 
     .line 21
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -5314,12 +5077,10 @@
     goto :goto_0
 
     :cond_a
-    const-string v2, "DAYLHDAdFAMY"
+    const-string v2, "dualBrush"
 
     .line 23
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0o:Ljava/lang/String;
 
@@ -5330,9 +5091,7 @@
     if-eqz v2, :cond_c
 
     .line 24
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v2, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0oo:Ljava/lang/String;
 
@@ -5361,9 +5120,8 @@
 
     .line 26
     :cond_b
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v1
 
     iget-object v1, p0, Lnet/huanci/paintlib/psbrush/BrushSectionParser;->OooO0oo:Ljava/lang/String;
 

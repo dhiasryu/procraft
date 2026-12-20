@@ -27,11 +27,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "AAAA"
+    const-string v0, "hsj"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o000O0Oo;->OooO0Oo:Ljava/lang/String;
 
@@ -57,100 +55,82 @@
     .line 4
     iput-object p2, p0, Lo00Oo00/o000O0Oo;->OooO0O0:Landroid/webkit/WebView;
 
-    const-string p1, "GwcLBBsMTxgFCR0JGVwBBAQ="
+    const-string p1, "static.huanci.net"
 
     .line 5
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 6
     iget-object p1, p0, Lo00Oo00/o000O0Oo;->OooO0OO:Ljava/util/ArrayList;
 
-    const-string p2, "CQMDXhocC14YHRIEExtBDxUE"
+    const-string p2, "api.hsj.huanci.net"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 7
     iget-object p1, p0, Lo00Oo00/o000O0Oo;->OooO0OO:Ljava/util/ArrayList;
 
-    const-string p2, "GwcLBBsMTxMUBl0aERwLAAARAR0eXhwKFQ=="
+    const-string p2, "static.cdn.pandapaint.net"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 8
     iget-object p1, p0, Lo00Oo00/o000O0Oo;->OooO0OO:Ljava/util/ArrayList;
 
-    const-string p2, "GwcLBBsMTwARBhcLABMGDwReBhYe"
+    const-string p2, "static.pandapaint.net"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 9
     iget-object p1, p0, Lo00Oo00/o000O0Oo;->OooO0OO:Ljava/util/ArrayList;
 
-    const-string p2, "CQMDXgIODxQRGBIDHgZBDxUE"
+    const-string p2, "api.pandapaint.net"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 10
     iget-object p1, p0, Lo00Oo00/o000O0Oo;->OooO0OO:Ljava/util/ArrayList;
 
-    const-string p2, "CQMaXhoaAAMYARkDFVwOEwQ="
+    const-string p2, "app.huashijie.art"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 11
     iget-object p1, p0, Lo00Oo00/o000O0Oo;->OooO0OO:Ljava/util/ArrayList;
 
-    const-string p2, "GwcLBBsMTxgFCQACGRgGBF4RGgc="
+    const-string p2, "static.huashijie.art"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 12
     iget-object p1, p0, Lo00Oo00/o000O0Oo;->OooO0OO:Ljava/util/ArrayList;
 
-    const-string p2, "HBYZBFwfAB4UCQMLGRwbTx4VHA=="
+    const-string p2, "test.pandapaint.net"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 13
     iget-object p1, p0, Lo00Oo00/o000O0Oo;->OooO0OO:Ljava/util/ArrayList;
 
-    const-string p2, "GwcLBBsMTwQVGwdEABMBBREACRoEBFwBBAQ="
+    const-string p2, "static.test.pandapaint.net"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
@@ -164,11 +144,9 @@
     .line 15
     iget-object p1, p0, Lo00Oo00/o000O0Oo;->OooO0OO:Ljava/util/ArrayList;
 
-    const-string p2, "GwcLBBsMEQIfRh4AGRwITxECHA=="
+    const-string p2, "staticpro.mjing.art"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
@@ -738,22 +716,18 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    const-string v0, "EBoEXV9C"
+    const-string v0, "xin---"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "GhYaHwAbXFA="
+    const-string v2, "report= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -788,12 +762,10 @@
     goto :goto_0
 
     :cond_0
-    const-string p1, "juXTlsH6hP/yjubalMriifPNjMvQl9vVjszx"
+    const-string p1, "方法参数不能为空！"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -815,22 +787,18 @@
 
     check-cast v0, Lnet/huanci/hsjpro/model/JSModel$UploadV2Model;
 
-    const-string v1, "BwAZPB0I"
+    const-string v1, "ossLog"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "GxYGFREbIwIFGxs8Qk9P"
+    const-string v3, "selectBrushV2= "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -856,12 +824,10 @@
     goto :goto_0
 
     :cond_0
-    const-string p1, "juXTlsH6hP/yjubalMriifPNjMvQl9vVjszx"
+    const-string p1, "方法参数不能为空！"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -900,22 +866,18 @@
 
     check-cast v0, Lnet/huanci/hsjpro/model/JSModel$UploadV2Model;
 
-    const-string v1, "BwAZPB0I"
+    const-string v1, "ossLog"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "GxYGFREbNRUdGB8LBBc5U01Q"
+    const-string v3, "selectTemplateV2= "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -941,12 +903,10 @@
     goto :goto_0
 
     :cond_0
-    const-string p1, "juXTlsH6hP/yjubalMriifPNjMvQl9vVjszx"
+    const-string p1, "方法参数不能为空！"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -1083,22 +1043,18 @@
 
     check-cast v0, Lnet/huanci/hsjpro/model/JSModel$UploadV2Model;
 
-    const-string v1, "BwAZPB0I"
+    const-string v1, "ossLog"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "HQMGHxMLIgIRGxsmHxU5U01Q"
+    const-string v3, "uploadCrashLogV2= "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1139,22 +1095,18 @@
 
     check-cast v0, Lnet/huanci/hsjpro/model/JSModel$UploadV2Model;
 
-    const-string v1, "BwAZPB0I"
+    const-string v1, "ossLog"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "HQMGHxMLKB0XPkFXUA=="
+    const-string v3, "uploadImgV2= "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1180,12 +1132,10 @@
     goto :goto_0
 
     :cond_0
-    const-string p1, "juXTlsH6hP/yjubalMriifPNjMvQl9vVjszx"
+    const-string p1, "方法参数不能为空！"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -1207,22 +1157,18 @@
 
     check-cast v0, Lnet/huanci/hsjpro/model/JSModel$UploadV2Model;
 
-    const-string v1, "BwAZPB0I"
+    const-string v1, "ossLog"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "HQMGHxMLLAUEAToHFyRdXFA="
+    const-string v3, "uploadMutiImgV2= "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1248,12 +1194,10 @@
     goto :goto_0
 
     :cond_0
-    const-string p1, "juXTlsH6hP/yjubalMriifPNjMvQl9vVjszx"
+    const-string p1, "方法参数不能为空！"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -1266,22 +1210,18 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    const-string v0, "EBoEXV9C"
+    const-string v0, "xin---"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "HQMGHxMLNxkUDRxXUA=="
+    const-string v2, "uploadVideo= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1316,12 +1256,10 @@
     goto :goto_0
 
     :cond_0
-    const-string p1, "juXTlsH6hP/yjubalMriifPNjMvQl9vVjszx"
+    const-string p1, "方法参数不能为空！"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -1353,11 +1291,9 @@
     :cond_0
     new-instance v0, Ljava/text/SimpleDateFormat;
 
-    const-string v1, "EQoTCT8iBRQvIDsHHQEc"
+    const-string v1, "yyyyMMdd_HHmmss"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     sget-object v2, Ljava/util/Locale;->CHINA:Ljava/util/Locale;
 

@@ -134,19 +134,15 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "CxwEBBMGDwMgARA="
+    const-string v0, "containsPic"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/EditTagsActivity;->OooOo0:Ljava/lang/String;
 
-    const-string v0, "PDItLyYgMTkzNz8jIyY="
+    const-string v0, "TAG_TOPIC_LIST"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/EditTagsActivity;->OooOo0O:Ljava/lang/String;
 
@@ -295,11 +291,9 @@
 
     move-result-object p1
 
-    const-string v0, "DAELBzsLBBE="
+    const-string v0, "drawIdea"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;
 
@@ -314,11 +308,9 @@
 
     move-result-object p1
 
-    const-string v0, "CxwfAgEKLB8UDR86EQAMBBwRCh8P"
+    const-string v0, "courseModelParcelable"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;
 
@@ -360,11 +352,9 @@
 
     iget-boolean v1, p0, Lnet/huanci/hsjpro/activities/EditTagsActivity;->OooOOOO:Z
 
-    const-string v2, "jejUl/vo"
+    const-string v2, "图片"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {p1, p0, v0, v1, v2}, Lnet/huanci/hsjpro/adapter/SystemTagAdapter;-><init>(Landroid/content/Context;Lnet/huanci/hsjpro/net/bean/TopicBean;ZLjava/lang/String;)V
 
@@ -463,11 +453,9 @@
 
     move-result-object p1
 
-    const-string v2, "HBIYBBUKFSQJGBY="
+    const-string v2, "tartgetType"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -1013,12 +1001,10 @@
 
     if-eqz p1, :cond_1
 
-    const-string p1, "ju/qldb1hP/agPDXmfLmh/vZWUOOyNiI9cuZyuuFzPM="
+    const-string p1, "最多只能选择10个画题！"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -2389,21 +2375,17 @@
 
     invoke-direct {v1}, Landroid/content/Intent;-><init>()V
 
-    const-string v2, "HBINAw=="
+    const-string v2, "tags"
 
     .line 22
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2, v0}, Landroid/content/Intent;->putParcelableArrayListExtra(Ljava/lang/String;Ljava/util/ArrayList;)Landroid/content/Intent;
 
-    const-string v0, "ABIZLwEWEi8ECRQZ"
+    const-string v0, "has_sys_tags"
 
     .line 23
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v2, 0x1
 
@@ -2425,12 +2407,10 @@
 
     if-lez v2, :cond_5
 
-    const-string v2, "DAELBzsLBBE="
+    const-string v2, "drawIdea"
 
     .line 26
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -2448,12 +2428,10 @@
 
     if-eqz v0, :cond_6
 
-    const-string v0, "CxwfAgEKLB8UDR86EQAMBBwRCh8P"
+    const-string v0, "courseModelParcelable"
 
     .line 28
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v2, p0, Lnet/huanci/hsjpro/activities/EditTagsActivity;->OooOOo0:Lnet/huanci/paintlib/model/CourseModelParcelable;
 
@@ -2472,12 +2450,10 @@
 
     :cond_7
     :goto_2
-    const-string v0, "gNzdmfLmh/vZjMvqlMrFhPj2j8LRl+bUiNLoh8/r"
+    const-string v0, "请选择一个分类画题！"
 
     .line 31
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -3118,12 +3094,10 @@
 
     if-ne p1, p2, :cond_0
 
-    const-string p1, "DBIeETAKAB48AQAe"
+    const-string p1, "dataBeanList"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p3, p1}, Landroid/content/Intent;->getParcelableArrayListExtra(Ljava/lang/String;)Ljava/util/ArrayList;
 
@@ -3141,12 +3115,10 @@
 
     if-eqz p3, :cond_1
 
-    const-string p1, "DAELBzsLBBE="
+    const-string p1, "drawIdea"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p3, p1}, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;
 

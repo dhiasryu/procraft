@@ -260,12 +260,10 @@
     goto :goto_1
 
     :cond_3
-    const-string v0, "jMvnmPHShPjQgerOlfTqhs3ej+fRl977"
+    const-string v0, "不能删除内置画笔"
 
     .line 26
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

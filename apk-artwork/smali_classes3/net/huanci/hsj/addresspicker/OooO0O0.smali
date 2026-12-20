@@ -25,11 +25,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "PQcDHAE="
+    const-string v0, "Utils"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsj/addresspicker/OooO0O0;->OooO0O0:Ljava/lang/String;
 
@@ -168,11 +166,9 @@
     :catch_0
     sget-object p1, Lnet/huanci/hsj/addresspicker/OooO0O0;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "KTA+OSQmNSlQJiYmPA=="
+    const-string v0, "ACTIVITY NULL"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 

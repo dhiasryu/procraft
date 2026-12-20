@@ -438,11 +438,9 @@
 
     move-result-object v0
 
-    const-string v1, "CQYeH1IJCAhQDAELFgZPAh8dGB8PBBc="
+    const-string v1, "auto fix draft complete"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/manager/o00Oo0;->OooO(Ljava/lang/String;)V
 

@@ -50,11 +50,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "QDM2C1AGBVJKQQhbDSleTEktM0NHSS9FXlhcSh0DExlNW1JZE0IXXllQSVIsFVoRQQ8="
+    const-string v0, "(@\\{\"id\":){1}[1-9][0-9]*?(,\"nick\":\"){1}.+?(\"\\}){1}"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/views/AtEditText;->atRegStr:Ljava/lang/String;
 
@@ -67,12 +65,10 @@
     .line 1
     invoke-direct {p0, p1}, Landroidx/appcompat/widget/AppCompatEditText;-><init>(Landroid/content/Context;)V
 
-    const-string v0, "QDM2C1AGBVJKQQhbDSleTEktM0NHSS9FXlhcSh0DExlNW1JZE0IXXllQSVIsFVoRQQ8="
+    const-string v0, "(@\\{\"id\":){1}[1-9][0-9]*?(,\"nick\":\"){1}.+?(\"\\}){1}"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
@@ -99,12 +95,10 @@
     .line 5
     invoke-direct {p0, p1, p2}, Landroidx/appcompat/widget/AppCompatEditText;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
 
-    const-string p2, "QDM2C1AGBVJKQQhbDSleTEktM0NHSS9FXlhcSh0DExlNW1JZE0IXXllQSVIsFVoRQQ8="
+    const-string p2, "(@\\{\"id\":){1}[1-9][0-9]*?(,\"nick\":\"){1}.+?(\"\\}){1}"
 
     .line 6
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p2}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
@@ -131,12 +125,10 @@
     .line 9
     invoke-direct {p0, p1, p2, p3}, Landroidx/appcompat/widget/AppCompatEditText;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
 
-    const-string p2, "QDM2C1AGBVJKQQhbDSleTEktM0NHSS9FXlhcSh0DExlNW1JZE0IXXllQSVIsFVoRQQ8="
+    const-string p2, "(@\\{\"id\":){1}[1-9][0-9]*?(,\"nick\":\"){1}.+?(\"\\}){1}"
 
     .line 10
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p2}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
@@ -230,11 +222,9 @@
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v7, "KA=="
+    const-string v7, "@"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -464,12 +454,10 @@
 
     if-ne v1, p1, :cond_1
 
-    const-string p1, "jcTYl8ngIZjP75vV6ZbS7JTL6Zbv9JbV55Xjzg0="
+    const-string p1, "已经@过这位仁兄了哦~"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_INFO:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -549,11 +537,10 @@
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v4, "KA=="
+    const-string v4, "@"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v4
 
     invoke-virtual {v1, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -561,9 +548,8 @@
 
     if-nez v5, :cond_4
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v4
 
     goto :goto_1
 
@@ -610,9 +596,8 @@
 
     invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v4
 
     invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -620,9 +605,8 @@
 
     if-nez p1, :cond_5
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v4
 
     :cond_5
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -658,12 +642,10 @@
 
     if-lt v0, v1, :cond_0
 
-    const-string v0, "ju/qldb1hP/agPDXMENfhcjajdbXlf3k"
+    const-string v0, "最多只能@10个好友"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_INFO:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -724,12 +706,10 @@
 
     move-result-object v0
 
-    const-string v1, "QCgRXyxCRbLWFS5DT1hETw=="
+    const-string v1, "([{/^-$¦}])?*+."
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 3
     iget-object v2, p0, Lnet/huanci/hsjpro/views/AtEditText;->atList:Ljava/util/ArrayList;
@@ -756,11 +736,9 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "KA=="
+    const-string v5, "@"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -814,12 +792,10 @@
 
     if-eqz v7, :cond_0
 
-    const-string v7, "NA=="
+    const-string v7, "\\"
 
     .line 8
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -856,12 +832,10 @@
     goto :goto_0
 
     :cond_2
-    const-string v1, "My8ELQlbTQ0="
+    const-string v1, "[\\n]{4,}"
 
     .line 11
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-string v2, "\n\n\n"
 
@@ -928,12 +902,10 @@
 
     const/4 v5, 0x7
 
-    const-string v6, "RFEEGREEQ0pS"
+    const-string v6, ",\"nick\":\""
 
     .line 9
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
@@ -1067,11 +1039,9 @@
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v6, "KA=="
+    const-string v6, "@"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

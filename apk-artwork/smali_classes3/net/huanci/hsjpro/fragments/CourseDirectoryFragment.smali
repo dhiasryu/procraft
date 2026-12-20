@@ -74,11 +74,9 @@
 
     move-result-object v0
 
-    const-string v1, "RQ=="
+    const-string v1, "-"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-string v2, ""
 

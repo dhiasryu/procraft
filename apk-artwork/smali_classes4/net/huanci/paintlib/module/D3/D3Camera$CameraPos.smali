@@ -51,11 +51,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/module/D3/D3Camera$CameraPos;
 
-    const-string v1, "PR0BHh0YDw=="
+    const-string v1, "Unknown"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -66,11 +64,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/module/D3/D3Camera$CameraPos;
 
-    const-string v3, "LgEFHgYgBycfGh8O"
+    const-string v3, "FrontOfWorld"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -81,11 +77,9 @@
     .line 3
     new-instance v3, Lnet/huanci/paintlib/module/D3/D3Camera$CameraPos;
 
-    const-string v5, "KhIJGz0JNh8CBBc="
+    const-string v5, "BackOfWorld"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -96,11 +90,9 @@
     .line 4
     new-instance v5, Lnet/huanci/paintlib/module/D3/D3Camera$CameraPos;
 
-    const-string v7, "PBwaPxQ4DgIcDA=="
+    const-string v7, "TopOfWorld"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -111,11 +103,9 @@
     .line 5
     new-instance v7, Lnet/huanci/paintlib/module/D3/D3Camera$CameraPos;
 
-    const-string v9, "KhweBB0CLhYnBwEGFA=="
+    const-string v9, "BottomOfWorld"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -126,11 +116,9 @@
     .line 6
     new-instance v9, Lnet/huanci/paintlib/module/D3/D3Camera$CameraPos;
 
-    const-string v11, "JBYMBD0JNh8CBBc="
+    const-string v11, "LeftOfWorld"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 
@@ -141,11 +129,9 @@
     .line 7
     new-instance v11, Lnet/huanci/paintlib/module/D3/D3Camera$CameraPos;
 
-    const-string v13, "OhoNGAYgBycfGh8O"
+    const-string v13, "RightOfWorld"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/4 v14, 0x6
 
@@ -156,11 +142,9 @@
     .line 8
     new-instance v13, Lnet/huanci/paintlib/module/D3/D3Camera$CameraPos;
 
-    const-string v15, "OBYYABcMFRkGDSQFAh4L"
+    const-string v15, "PerpectiveWorld"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/4 v14, 0x7
 
@@ -171,11 +155,10 @@
     .line 9
     new-instance v15, Lnet/huanci/paintlib/module/D3/D3Camera$CameraPos;
 
-    const-string v16, "JRIEBRMDLhYnBwEGFA=="
+    const-string v16, "ManualOfWorld"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v16
 
     const/16 v12, 0x8
 

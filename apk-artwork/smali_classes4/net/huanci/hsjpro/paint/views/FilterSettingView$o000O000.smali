@@ -53,11 +53,9 @@
     .line 1
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o000O000;->OooO:Lnet/huanci/hsjpro/paint/views/FilterSettingView;
 
-    const-string v1, "AhoLHhga"
+    const-string v1, "jianju"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     xor-int/lit8 v2, p1, 0x1
 
@@ -66,11 +64,9 @@
     .line 2
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/FilterSettingView$o000O000;->OooO:Lnet/huanci/hsjpro/paint/views/FilterSettingView;
 
-    const-string v1, "ABYDEhMG"
+    const-string v1, "heibai"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     xor-int/lit8 v2, p1, 0x1
 

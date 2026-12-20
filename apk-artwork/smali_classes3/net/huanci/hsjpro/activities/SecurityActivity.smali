@@ -148,11 +148,9 @@
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "j877l8nziOTpgNzFn87u"
+    const-string v0, "网络错误！"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -303,11 +301,9 @@
 
     move-result-object v0
 
-    const-string v1, "j9LEldz1idfTgerOlczBhc/Rj8j7ldz1jszv"
+    const-string v1, "确定解除微信绑定？"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 4
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOoo(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
@@ -325,11 +321,9 @@
 
     move-result-object v0
 
-    const-string v1, "jfz8lsTn"
+    const-string v1, "取消"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -444,12 +438,10 @@
 
     if-ne p2, p1, :cond_2
 
-    const-string p1, "gNTJl8n+h/jgjfn1n87u"
+    const-string p1, "解绑成功！"
 
     .line 11
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_SUCCESS:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -458,11 +450,9 @@
     .line 12
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/SecurityActivity;->tv_bind_wechat_result:Landroid/widget/TextView;
 
-    const-string p2, "j8j7ldz1hM7ejMzL"
+    const-string p2, "绑定微信"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -492,12 +482,10 @@
 
     if-eqz p3, :cond_0
 
-    const-string p1, "OxYJBQAGFQkxCwcDBhsbGDYZBhoZGA=="
+    const-string p1, "SecurityActivityFinish"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     const/4 p2, 0x0
 
@@ -522,7 +510,7 @@
 
     move-result p1
 
-    const-string v0, "PDItLyIuJjUvPCo6NQ=="
+    const-string v0, "TAG_PAGE_TYPE"
 
     const/4 v1, 0x0
 
@@ -541,9 +529,7 @@
     invoke-direct {p1, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
@@ -624,9 +610,7 @@
     invoke-direct {p1, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
     .line 17
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x4
 

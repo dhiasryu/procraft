@@ -592,11 +592,9 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "jvv6leP3"
+    const-string v2, "成员"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -623,11 +621,9 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "jM72leHu"
+    const-string v2, "作品"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -691,11 +687,9 @@
     :cond_0
     iget-object v0, p1, Lnet/huanci/hsjpro/adapter/TopicListAllAdapter$TopicViewHolder;->OooO0oO:Landroid/widget/TextView;
 
-    const-string v2, "Q1OC3tCG+fU="
+    const-string v2, "+ 订阅"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -739,11 +733,9 @@
     .line 21
     iget-object v0, p1, Lnet/huanci/hsjpro/adapter/TopicListAllAdapter$TopicViewHolder;->OooO0oO:Landroid/widget/TextView;
 
-    const-string v2, "jcTYmfLmh/vZ"
+    const-string v2, "已选择"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -767,11 +759,9 @@
     :cond_2
     iget-object v0, p1, Lnet/huanci/hsjpro/adapter/TopicListAllAdapter$TopicViewHolder;->OooO0oO:Landroid/widget/TextView;
 
-    const-string v2, "gfPjlvnG"
+    const-string v2, "选择"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -802,11 +792,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "j97jl8jIg/nXBAU="
+    const-string v1, "等级≧lv"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -889,12 +877,10 @@
 
     if-eqz v0, :cond_1
 
-    const-string p1, "gNzdl9/mhM71jMvglMrvhcjajuDnlM/zhN78jvv6n87u"
+    const-string p1, "请等待上一个操作完成！"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_INFO:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

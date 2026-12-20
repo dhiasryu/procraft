@@ -56,12 +56,10 @@
 
     invoke-virtual {v0, v1}, Lo00Oo0Oo/o000000;->OooOO0(Ljava/lang/String;)V
 
-    const-string v1, "RxIaAAFAhuTLjMv8l+fjMQIf"
+    const-string v1, "/apps/画世界Pro"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lo00Oo0Oo/o000000;->OooOOO(Ljava/lang/String;)V
 
@@ -113,21 +111,18 @@
     goto :goto_0
 
     :cond_0
-    const-string v1, "ChIDFAdC"
+    const-string v1, "baidu-"
 
     if-nez v0, :cond_1
 
     .line 8
     :try_start_1
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v1
 
-    const-string v1, "DhoGFVIMExURHBZKFhMGDVE="
+    const-string v1, "file create fail!"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -135,19 +130,15 @@
 
     .line 9
     :cond_1
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "DhoGFVIMExURHBZKFhMGDUpQDQEYHh1SQQ=="
+    const-string v3, "file create fail: errno= "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -173,12 +164,10 @@
     .line 10
     invoke-virtual {v0}, Ljava/lang/Exception;->printStackTrace()V
 
-    const-string v0, "juXtlMnZh/jmj+jElc/6hcj9jd7yle7Hjszx"
+    const-string v0, "文件或目录不存在！"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

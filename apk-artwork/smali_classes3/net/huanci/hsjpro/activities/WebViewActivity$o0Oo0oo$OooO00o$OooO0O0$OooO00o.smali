@@ -213,12 +213,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/hsjpro/model/JSModel$InstallSuccessTemplates;->setOrderId(I)V
 
-    const-string v3, "AhIcEQEMExkAHEkDHgEbABwcPBYHAB4OFRUjHRAJFQEcSVdVWVcZV1s="
+    const-string v3, "javascript:installTemplateSuccess('%1$s')"
 
     .line 14
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     new-array v1, v1, [Ljava/lang/Object;
 

@@ -62,11 +62,9 @@
     .line 2
     iget-object p2, p0, Lnet/huanci/hsjpro/activities/MyCloudDeskActivity$oo000o;->OooO0o:Lnet/huanci/hsjpro/activities/MyCloudDeskActivity;
 
-    const-string v0, "AR0aBQYwDBUEABwO"
+    const-string v0, "input_method"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p2, v0}, Landroid/app/Activity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 

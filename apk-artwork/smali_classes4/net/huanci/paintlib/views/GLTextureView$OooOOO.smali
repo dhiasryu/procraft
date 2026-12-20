@@ -888,18 +888,15 @@
 
     if-eq v2, v15, :cond_1b
 
-    const-string v15, "Lz8+GAAKABQ="
+    const-string v15, "GLThread"
 
     .line 75
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
-    const-string v16, "DRQGIwUOETIFDhUPAgE="
+    const-string v16, "eglSwapBuffers"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v16
 
     invoke-static {v15, v0, v2}, Lnet/huanci/paintlib/views/GLTextureView$OooOOO0;->OooO0oO(Ljava/lang/String;Ljava/lang/String;I)V
 
@@ -1329,11 +1326,9 @@
     :cond_0
     new-instance p1, Ljava/lang/IllegalArgumentException;
 
-    const-string v0, "GlMHBQEbQR4fHFMIFVIBFBwc"
+    const-string v0, "r must not be null"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p1, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -1541,11 +1536,9 @@
     :cond_0
     new-instance p1, Ljava/lang/IllegalArgumentException;
 
-    const-string v0, "GhYEFBcdLB8UDQ=="
+    const-string v0, "renderMode"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p1, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -1732,11 +1725,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "Lz8+GAAKABRQ"
+    const-string v1, "GLThread "
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

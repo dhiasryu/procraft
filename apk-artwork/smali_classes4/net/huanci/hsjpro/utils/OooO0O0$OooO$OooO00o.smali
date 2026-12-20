@@ -104,11 +104,10 @@
 
     iget-object v0, p1, Lnet/huanci/hsjpro/utils/OooO0O0$OooO;->OooO0oO:Lnet/huanci/hsjpro/utils/OooO0O0;
 
-    const-string p1, "jejUl/voh+b3jMjc"
+    const-string p1, "图片文件"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, p1
 
     iget-object v2, p0, Lnet/huanci/hsjpro/utils/OooO0O0$OooO$OooO00o;->OooO00o:Ljava/lang/String;
 

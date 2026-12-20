@@ -73,12 +73,10 @@
     .line 1
     invoke-direct {p0, p1}, LOooOO0O/OooO00o;-><init>(Ljava/lang/String;)V
 
-    const-string v0, "GyEtMi0mJDNGWUpcRl9dTEE="
+    const-string v0, "sRGB_IEC61966-2-1"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -92,12 +90,10 @@
     goto :goto_0
 
     :cond_0
-    const-string v0, "LBoZAB4OGFAgWw=="
+    const-string v0, "Display P3"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -111,12 +107,10 @@
     goto :goto_0
 
     :cond_1
-    const-string v0, "LDAjXSJcTDRGXQ=="
+    const-string v0, "DCI-P3-D65"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -130,12 +124,10 @@
     goto :goto_0
 
     :cond_2
-    const-string v0, "LDAjXSJcTDQzIQ=="
+    const-string v0, "DCI-P3-DCI"
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -149,12 +141,10 @@
     goto :goto_0
 
     :cond_3
-    const-string v0, "ISAlQkBfU0hdWiw4Pz8iTCI3Kg=="
+    const-string v0, "ISO22028-2_ROMM-RGB"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 

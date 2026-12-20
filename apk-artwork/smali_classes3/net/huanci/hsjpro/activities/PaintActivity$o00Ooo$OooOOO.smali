@@ -67,12 +67,10 @@
 
     check-cast v0, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "BBobBRcJGA=="
+    const-string v1, "liquefy"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getName()Ljava/lang/String;
 

@@ -17,27 +17,21 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "OwMPHiAKDB8EDTsPHAIKEw=="
+    const-string v0, "SpenRemoteHelper"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o00/o000oOoO;->OooO00o:Ljava/lang/String;
 
-    const-string v0, "GxIHAwcBBg=="
+    const-string v0, "samsung"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o00/o000oOoO;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "HQdbAAAA"
+    const-string v0, "ut1pro"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o00/o000oOoO;->OooO0OO:Ljava/lang/String;
 

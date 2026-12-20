@@ -158,12 +158,10 @@
 
     iput-object p1, p0, Lnet/huanci/hsjpro/adapter/ListAdapter$ViewHolder;->OooO:Landroid/widget/TextView;
 
-    const-string p2, "gfPjlvnG"
+    const-string p2, "选择"
 
     .line 15
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 

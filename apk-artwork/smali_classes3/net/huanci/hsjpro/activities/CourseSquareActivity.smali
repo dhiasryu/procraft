@@ -246,12 +246,10 @@
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v1, "GxYLAhEHPh0fDBY="
+    const-string v1, "search_mode"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
@@ -1112,11 +1110,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "h8/m"
+    const-string v3, "，"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1177,12 +1173,10 @@
     .line 3
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/course/CourseCateModel;->setId(I)V
 
-    const-string v1, "jcTPlffY"
+    const-string v1, "工具"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/course/CourseCateModel;->setName(Ljava/lang/String;)V
 
@@ -1282,11 +1276,9 @@
 
     move-result-object p1
 
-    const-string v0, "GxYLAhEHPh0fDBY="
+    const-string v0, "search_mode"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x0
 
@@ -1355,11 +1347,9 @@
     .line 1
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/BaseActivity;->mActivity:Landroid/app/Activity;
 
-    const-string v1, "CxwfAgEKPh0RAR01ABMIBC8EGhIJGw=="
+    const-string v1, "course_main_page_track"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-wide/16 v2, 0x0
 

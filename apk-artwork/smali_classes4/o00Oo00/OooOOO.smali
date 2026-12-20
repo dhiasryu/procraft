@@ -52,18 +52,16 @@
 
     if-ne p2, v0, :cond_0
 
-    const-string p2, "GxYGLxYaABwvCgEfLwIEBg=="
+    const-string p2, "sel_dual_bru_pkg"
 
     goto :goto_0
 
     :cond_0
-    const-string p2, "GxYGLwEbEx8bDSwIAgcwERsX"
+    const-string p2, "sel_stroke_bru_pkg"
 
     .line 1
     :goto_0
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     const-string v0, ""
 
@@ -84,12 +82,10 @@
     return-object v1
 
     :cond_1
-    const-string v0, "ABoZLw=="
+    const-string v0, "his_"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -368,18 +364,16 @@
 
     if-ne p1, v0, :cond_1
 
-    const-string p1, "GxYGLxYaABwvCgEfLwIEBg=="
+    const-string p1, "sel_dual_bru_pkg"
 
     goto :goto_0
 
     :cond_1
-    const-string p1, "GxYGLwEbEx8bDSwIAgcwERsX"
+    const-string p1, "sel_stroke_bru_pkg"
 
     .line 2
     :goto_0
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     .line 3
     invoke-static {}, Lo00Oo00/o000O;->OooO0oO()Lo00Oo00/o000O;
@@ -392,12 +386,10 @@
 
     if-eqz v0, :cond_2
 
-    const-string p0, "ABoZLw=="
+    const-string p0, "his_"
 
     .line 4
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-static {p1, p0}, Lo00Oo00/o00OO0OO;->o000OO0O(Ljava/lang/String;Ljava/lang/String;)V
 

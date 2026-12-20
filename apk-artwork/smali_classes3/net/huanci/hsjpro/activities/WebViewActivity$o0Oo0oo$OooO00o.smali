@@ -127,11 +127,9 @@
 
     iget-object v3, v3, Lnet/huanci/hsjpro/activities/WebViewActivity$o0Oo0oo;->OooO0oO:Ljava/lang/String;
 
-    const-string v4, "Rh8IAgc="
+    const-string v4, ".lbru"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 

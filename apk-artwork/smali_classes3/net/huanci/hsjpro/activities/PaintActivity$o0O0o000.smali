@@ -77,14 +77,14 @@
         }
     .end annotation
 
-    const-string p2, "BTUYER8KJQUCCQcDHxwc"
+    const-string p2, "mFrameDurations"
 
     .line 1
     instance-of v0, p1, Lcom/bumptech/glide/load/resource/gif/GifDrawable;
 
     const/16 v1, 0x3e8
 
-    const-string v2, "DgELHRcjDhEUDQE="
+    const-string v2, "frameLoader"
 
     const/4 v3, 0x0
 
@@ -100,20 +100,17 @@
 
     move-result-object p1
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v2
 
     invoke-static {p1, p2}, Lcom/mob/tools/utils/ReflectHelper;->getInstanceField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p1
 
-    const-string p2, "DxoMNBcMDhQVGg=="
+    const-string p2, "gifDecoder"
 
     .line 3
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p1, p2}, Lcom/mob/tools/utils/ReflectHelper;->getInstanceField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
@@ -217,20 +214,17 @@
     move-result-object p1
 
     .line 13
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
     invoke-static {p1, v0}, Lcom/mob/tools/utils/ReflectHelper;->getInstanceField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p1
 
-    const-string v0, "HxYIADYKAh8UDQE="
+    const-string v0, "webpDecoder"
 
     .line 14
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lcom/mob/tools/utils/ReflectHelper;->getInstanceField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
@@ -246,9 +240,8 @@
 
     .line 16
     :try_start_4
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, p2
 
     invoke-static {p1, v0}, Lcom/mob/tools/utils/ReflectHelper;->getInstanceField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
@@ -283,11 +276,9 @@
 
     move-result-object v0
 
-    const-string v2, "DxYeNBcDAAk="
+    const-string v2, "getDelay"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     new-array v6, v4, [Ljava/lang/Class;
 
@@ -348,11 +339,9 @@
 
     move-result-object v0
 
-    const-string v2, "DxYeNgAODBUzBwYEBA=="
+    const-string v2, "getFrameCount"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     new-array v6, v5, [Ljava/lang/Class;
 
@@ -386,10 +375,6 @@
     .line 24
     :catch_2
     :try_start_8
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p2
-
     invoke-static {p1, p2}, Lcom/mob/tools/utils/ReflectHelper;->getInstanceField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p2
@@ -433,11 +418,9 @@
 
     move-result-object p2
 
-    const-string v0, "DxYePhcXFTYCCR4P"
+    const-string v0, "getNextFrame"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-array v1, v5, [Ljava/lang/Class;
 

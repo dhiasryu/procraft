@@ -1,0 +1,59 @@
+.class public Lcom/wangmai/pdexb/pdexa/pdexh/pdexd;
+.super Lcom/wangmai/pdexb/pdexa/pdexh/pdexa;
+.source "KsNativeCatcherHelper.java"
+
+
+# direct methods
+.method public static pdexa(Ljava/lang/Object;Ljava/lang/String;Lcom/wangmai/pdexb/pdexa/pdexg/pdexa;)V
+    .locals 3
+
+    .line 1
+    :try_start_0
+    new-instance v0, Lcom/wangmai/bean/MaterialInfo;
+
+    invoke-direct {v0}, Lcom/wangmai/bean/MaterialInfo;-><init>()V
+
+    .line 2
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    const-string v2, "mAdTemplate"
+
+    invoke-static {p0, v1, v2}, Lcom/wangmai/pdexb/pdexa/pdexc;->pdexa(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    .line 3
+    check-cast p0, Lcom/kwad/sdk/core/response/model/AdTemplate;
+
+    .line 4
+    invoke-static {p1, p0, v0, p2}, Lcom/wangmai/pdexb/pdexa/pdexh/pdexa;->pdexa(Ljava/lang/String;Lcom/kwad/sdk/core/response/model/AdTemplate;Lcom/wangmai/bean/MaterialInfo;Lcom/wangmai/pdexb/pdexa/pdexg/pdexa;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p0
+
+    .line 5
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "catcherNativeAdFromV336x error:"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p2, p1, p0}, Lcom/wangmai/pdexb/pdexa/pdexh/pdexa;->pdexa(Lcom/wangmai/pdexb/pdexa/pdexg/pdexa;Ljava/lang/String;Ljava/lang/String;)V
+
+    :goto_0
+    return-void
+.end method

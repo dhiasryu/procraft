@@ -141,7 +141,7 @@
 
     move-result v4
 
-    const-string v8, "ChIDFAdC"
+    const-string v8, "baidu-"
 
     if-ge v0, v4, :cond_1
 
@@ -175,19 +175,16 @@
     invoke-interface {v12, v9}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     .line 24
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v8
 
     new-instance v8, Ljava/lang/StringBuilder;
 
     invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v10, "jd7yle7Hhur0juXtlMnZQR4RBRZXUA=="
+    const-string v10, "存在的文件 name= "
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     invoke-virtual {v8, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -197,11 +194,9 @@
 
     invoke-virtual {v8, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v10, "SF8aEQYHXFA="
+    const-string v10, " ,path= "
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     invoke-virtual {v8, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -235,12 +230,10 @@
 
     if-eqz v0, :cond_2
 
-    const-string v1, "jMvglM7Phur0juXtlMnZhcjKj9rQn87u"
+    const-string v1, "上传的文件为空！"
 
     .line 27
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1}, Lo00OO0oo/o0OOO0o;->onError(Ljava/lang/String;)V
 
@@ -249,19 +242,16 @@
 
     .line 28
     :cond_3
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v8
 
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "jvPRl9vViOfEVVM="
+    const-string v4, "总空间= "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -271,11 +261,9 @@
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v4, "SF+M+fKJ/fmZ9POC1vOK7/uX1NqN6vaJ9/eU08WP1NWK0f9NSA=="
+    const-string v4, " ,所有需要压缩的文件大小= "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -286,11 +274,9 @@
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v4, "SF9bXkCK4f2X8veN2ciG9sRNSA=="
+    const-string v4, " ,1.2倍的空间= "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -331,12 +317,10 @@
 
     if-eqz v0, :cond_7
 
-    const-string v1, "jd7ylfDHhtnKgeTelMriicbDh8/mlMrlhczQjdfbmMbKjszx"
+    const-string v1, "存储空间不足，上传失败！"
 
     .line 33
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1}, Lo00OO0oo/o0OOO0o;->onError(Ljava/lang/String;)V
 
@@ -384,11 +368,9 @@
     .line 41
     new-instance v0, Ljava/text/SimpleDateFormat;
 
-    const-string v1, "EQoTCV8iLF0UDCwiOC0CDC8DGw=="
+    const-string v1, "yyyy-MM-dd_HH_mm_ss"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;)V
 

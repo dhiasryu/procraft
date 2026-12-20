@@ -57,22 +57,18 @@
     return-void
 
     :cond_0
-    const-string v0, "EBoEXV8="
+    const-string v0, "xin--"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "HBIYFxcbMREEAE5K"
+    const-string v2, "targetPath= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -82,11 +78,9 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "SFNGHwEcNRgFBRE6EQYHXFA="
+    const-string v2, "  ,ossThumbPath= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -118,12 +112,10 @@
     invoke-virtual {v0, v1}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
     :try_start_0
-    const-string v2, "CxwcFQAmDBEXDSYYHA=="
+    const-string v2, "coverImageUrl"
 
     .line 7
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, p0, Lnet/huanci/hsjpro/activities/WebViewActivity$o0000$OooO00o$OooO00o;->OooO0o:Lnet/huanci/hsjpro/activities/WebViewActivity$o0000$OooO00o;
 
@@ -133,12 +125,10 @@
 
     invoke-virtual {v1, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    const-string v2, "DhoGFScdDQ=="
+    const-string v2, "fileUrl"
 
     .line 8
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, p0, Lnet/huanci/hsjpro/activities/WebViewActivity$o0000$OooO00o$OooO00o;->OooO0o:Lnet/huanci/hsjpro/activities/WebViewActivity$o0000$OooO00o;
 
@@ -146,12 +136,10 @@
 
     invoke-virtual {v1, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    const-string v1, "AhIcEQEMExkAHEkfAB4AABQmARcPHyEaAhMVGwBCV1deRQNXQQ=="
+    const-string v1, "javascript:uploadVideoSuccess('%1$s')"
 
     .line 9
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
@@ -180,12 +168,10 @@
 
     invoke-static {v1, v0}, Lo00Oo00/o000O0Oo;->OooO0Oo(Landroid/webkit/WebView;Ljava/lang/String;)V
 
-    const-string v0, "gNTsmdD+hcj6jM/Klvr/hPrvh8/r"
+    const-string v0, "视频上传成功！"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
     :try_end_0
@@ -204,11 +190,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "gNTsmdD+hcj6jM/KldbeicTVh8/m"
+    const-string v2, "视频上传失败，"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

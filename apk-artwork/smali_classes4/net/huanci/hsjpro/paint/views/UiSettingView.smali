@@ -423,7 +423,7 @@
 
     const/4 v0, 0x0
 
-    const-string v1, "jfDll8bPhuTLjcvplMriifPNjujelubW"
+    const-string v1, "像素画布不能更改"
 
     const v2, 0x7f0906ed
 
@@ -455,9 +455,8 @@
     if-nez p1, :cond_2
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -516,9 +515,8 @@
     if-nez p1, :cond_2
 
     .line 14
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

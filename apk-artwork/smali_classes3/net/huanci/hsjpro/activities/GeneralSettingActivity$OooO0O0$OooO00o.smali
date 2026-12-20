@@ -55,12 +55,10 @@
 
     move-result-object v1
 
-    const-string v2, "DkBaR0IOV0ddUEsOEV9bAElDRRJdExZCABNGWUReFEcLAxVA"
+    const-string v2, "f3070a67-88da-4a93-a7cd-ac6174d5dbe0"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -70,23 +68,19 @@
 
     move-result-object v2
 
-    const-string v5, "CRVbRkENVkRdCkBaEl9bWRJFRUoPQUFCAhYTCkRZExBYWEdI"
+    const-string v5, "af163b74-b30b-48b5-9e13-cfcb73cb7978"
 
     .line 4
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v1, v5, v4, v3}, Lo00OoooO/o0000oo;->OoooOO0(Ljava/lang/String;ZI)Lnet/huanci/paintlib/model/DrawInfo;
 
     move-result-object v5
 
-    const-string v6, "UEsPRhBbVkddWUdZQF9bBBNDRRJcRhBCWRJIC0FbRksKWEMR"
+    const-string v6, "88e6b477-1430-4ec3-a66b-8b8c2169e93a"
 
     .line 5
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v1, v6, v4, v3}, Lo00OoooO/o0000oo;->OoooOO0(Ljava/lang/String;ZI)Lnet/huanci/paintlib/model/DrawInfo;
 

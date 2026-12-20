@@ -22,19 +22,15 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "LT4/OQ=="
+    const-string v0, "EMUI"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00OOOOo;->OooO00o:Ljava/lang/String;
 
-    const-string v0, "GhxEEgcGDRReHhYYAxsAD14VBQYD"
+    const-string v0, "ro.build.version.emui"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00OOOOo;->OooO0O0:Ljava/lang/String;
 
@@ -55,12 +51,10 @@
     .end annotation
 
     :try_start_0
-    const-string v0, "CRAeGQQGFQk="
+    const-string v0, "activity"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -165,12 +159,10 @@
     return p0
 
     :cond_0
-    const-string v0, "UEU="
+    const-string v0, "86"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -178,12 +170,10 @@
 
     if-eqz p0, :cond_1
 
-    const-string p0, "QC9BLBZESE9BM0BeRURXVkktNBcRSQ9L"
+    const-string p0, "(\\+\\d+)?1[3456879]\\d{9}$"
 
     .line 3
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     .line 4
     invoke-static {p0, p1}, Ljava/util/regex/Pattern;->matches(Ljava/lang/String;Ljava/lang/CharSequence;)Z
@@ -359,11 +349,9 @@
     :cond_9
     new-instance p0, Ljava/lang/NullPointerException;
 
-    const-string v0, "CxwEBBcXFVAZG1MHEQAEBBRQBhwEXRwaDRxQCgYeUBscQR4FBB8="
+    const-string v0, "context is marked non-null but is null"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p0, v0}, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
 
@@ -388,12 +376,10 @@
     .line 3
     invoke-virtual {v2, v1}, LOooOOO0/OooO00o;->OooO0O0(Ljava/util/ArrayList;)V
 
-    const-string v3, "GwcFAhMIBA=="
+    const-string v3, "storage"
 
     .line 4
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v3}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -404,9 +390,9 @@
     .line 5
     sget v4, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    const-string v5, "BRwfHgYKBQ=="
+    const-string v5, "mounted"
 
-    const-string v6, "AAAALx8OCB4vGxcJEQAL"
+    const-string v6, "hsj_main_sdcard"
 
     const/4 v7, 0x1
 
@@ -446,9 +432,8 @@
     move-result-object v4
 
     .line 9
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v5
 
     invoke-virtual {v9, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -474,9 +459,8 @@
     if-eqz v11, :cond_1
 
     .line 13
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v6
 
     .line 14
     :cond_1
@@ -530,12 +514,10 @@
 
     :cond_2
     :try_start_0
-    const-string v4, "CR0OAh0GBV4fG10ZBB0dABcVRiAeHwAOBhUmBx8fHRc="
+    const-string v4, "android.os.storage.StorageVolume"
 
     .line 23
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-static {v4}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
@@ -548,11 +530,9 @@
 
     move-result-object v9
 
-    const-string v10, "DxYeJh0DFB0VJBoZBA=="
+    const-string v10, "getVolumeList"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     new-array v11, v8, [Ljava/lang/Class;
 
@@ -560,12 +540,10 @@
 
     move-result-object v9
 
-    const-string v10, "DxYeNBccAgIZGAcDHxw="
+    const-string v10, "getDescription"
 
     .line 25
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     new-array v11, v7, [Ljava/lang/Class;
 
@@ -575,12 +553,10 @@
 
     invoke-virtual {v4, v10, v11}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
-    const-string v10, "DxYeIBMbCQ=="
+    const-string v10, "getPath"
 
     .line 26
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     new-array v11, v8, [Ljava/lang/Class;
 
@@ -588,12 +564,10 @@
 
     move-result-object v10
 
-    const-string v11, "AQA4FR8AFxESBBY="
+    const-string v11, "isRemovable"
 
     .line 27
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     new-array v12, v8, [Ljava/lang/Class;
 
@@ -601,12 +575,10 @@
 
     move-result-object v11
 
-    const-string v12, "AQA6AhsCAAIJ"
+    const-string v12, "isPrimary"
 
     .line 28
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
 
     new-array v13, v8, [Ljava/lang/Class;
 
@@ -614,12 +586,10 @@
 
     move-result-object v12
 
-    const-string v13, "AQAvHQcDAAQVDA=="
+    const-string v13, "isEmulated"
 
     .line 29
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     new-array v14, v8, [Ljava/lang/Class;
 
@@ -627,12 +597,10 @@
 
     move-result-object v13
 
-    const-string v14, "DxYeJQcGBQ=="
+    const-string v14, "getUuid"
 
     .line 30
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
 
     new-array v15, v8, [Ljava/lang/Class;
 
@@ -640,12 +608,10 @@
 
     move-result-object v14
 
-    const-string v15, "DxYeIwYOFRU="
+    const-string v15, "getState"
 
     .line 31
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     new-array v7, v8, [Ljava/lang/Class;
 
@@ -689,9 +655,8 @@
     check-cast v3, Ljava/lang/String;
 
     .line 36
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v5
 
     invoke-virtual {v8, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -736,12 +701,10 @@
 
     iput-object v5, v8, LOooOOO0/OooO0OO;->OooO0O0:Ljava/lang/String;
 
-    const-string v5, "jfXvmfHHhPXBjMnBld/3hPLY"
+    const-string v5, "内部共享存储"
 
     .line 40
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     iput-object v5, v8, LOooOOO0/OooO0OO;->OooO0OO:Ljava/lang/String;
 
@@ -797,12 +760,10 @@
     .catch Ljava/lang/IllegalAccessException; {:try_start_0 .. :try_end_0} :catch_1
 
     :try_start_1
-    const-string v3, "DxYeORY="
+    const-string v3, "getId"
 
     .line 45
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v5, 0x0
 
@@ -852,9 +813,8 @@
     if-eqz v3, :cond_3
 
     .line 50
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v6
 
     iput-object v3, v8, LOooOOO0/OooO0OO;->OooO00o:Ljava/lang/String;
 
@@ -889,7 +849,7 @@
     .catch Ljava/lang/NoSuchMethodException; {:try_start_2 .. :try_end_2} :catch_2
     .catch Ljava/lang/IllegalAccessException; {:try_start_2 .. :try_end_2} :catch_1
 
-    const-string v9, "HBYZBA=="
+    const-string v9, "test"
 
     if-eqz v5, :cond_5
 
@@ -902,9 +862,8 @@
 
     invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v9
 
     invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -929,9 +888,8 @@
 
     invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v9
 
     invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1037,12 +995,10 @@
 
     invoke-direct {v0}, LOooOOO0/OooO0OO;-><init>()V
 
-    const-string v3, "jfXvmfHHhPXBjMnBld/3hPLYj9rQmeXb"
+    const-string v3, "内部共享存储空间"
 
     .line 62
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     iput-object v3, v0, LOooOOO0/OooO0OO;->OooO0OO:Ljava/lang/String;
 
@@ -1057,9 +1013,8 @@
     iput-boolean v3, v0, LOooOOO0/OooO0OO;->OooO0o0:Z
 
     .line 65
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v6
 
     iput-object v3, v0, LOooOOO0/OooO0OO;->OooO00o:Ljava/lang/String;
 
@@ -1156,30 +1111,24 @@
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    const-string v1, "jvzllenR"
+    const-string v1, "描图"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    const-string v1, "jtvLlu/Q"
+    const-string v1, "模板"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    const-string v1, "jtvLl/vn"
+    const-string v1, "模版"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
@@ -1204,11 +1153,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "RhUDHBcfEx8GARcPAg=="
+    const-string v1, ".fileprovider"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1225,12 +1172,10 @@
     const/4 v0, 0x0
 
     :try_start_0
-    const-string v1, "CRAeGQQGFQk="
+    const-string v1, "activity"
 
     .line 1
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -1327,11 +1272,9 @@
 
     move-result-object v0
 
-    const-string v1, "HxoEFB0Y"
+    const-string v1, "window"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/app/Application;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -1457,12 +1400,10 @@
     .line 3
     invoke-virtual {p0}, Landroid/content/pm/PackageManager$NameNotFoundException;->printStackTrace()V
 
-    const-string p0, "WV1aXkI="
+    const-string p0, "1.0.0"
 
     .line 4
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     return-object p0
 .end method
@@ -1831,11 +1772,9 @@
     .line 1
     sget-object v0, Landroid/os/Build;->MANUFACTURER:Ljava/lang/String;
 
-    const-string v1, "IDwkPyA="
+    const-string v1, "HONOR"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
@@ -1927,12 +1866,10 @@
 .method public static OooOo(Ljava/lang/String;)I
     .locals 4
 
-    const-string v0, "My8fRBdfUV0sHUoMEUczFENBW0NHLAdcUEg2NAYrM0JfTCwFLEQrQy4aUUhAWF42BUYKUUAt"
+    const-string v0, "[\\u4e00-\\u9fa5\\u3130-\\u318F\\uAC00-\\uD7A3\\u0800-\\u4e00]"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x0
 
@@ -1979,12 +1916,10 @@
 .method public static OooOo0(Landroid/content/Context;)Z
     .locals 12
 
-    const-string v0, "HxoEFB0Y"
+    const-string v0, "window"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -2265,12 +2200,10 @@
 .method public static OooOo0o()Z
     .locals 4
 
-    const-string v0, "EBoLHx8G"
+    const-string v0, "xiaomi"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 2
     invoke-static {}, Lo000Oo/OooOO0;->OooO0o()Ljava/lang/String;

@@ -109,11 +109,9 @@
 
     iget-object v0, v0, Lnet/huanci/hsjpro/activities/BaseActivity;->mActivity:Landroid/app/Activity;
 
-    const-string v1, "AAYLAxoGCxkVGAEFSl1ACQURBhADXhMfEV8fGBYETwYWERVNHRQPFVQLAAQRVUI="
+    const-string v1, "huashijiepro://huanci.app/open?type=ugee&data=1"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
 

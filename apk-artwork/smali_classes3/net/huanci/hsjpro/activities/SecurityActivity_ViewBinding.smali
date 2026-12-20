@@ -22,12 +22,10 @@
     .line 2
     iput-object p1, p0, Lnet/huanci/hsjpro/activities/SecurityActivity_ViewBinding;->OooO0O0:Lnet/huanci/hsjpro/activities/SecurityActivity;
 
-    const-string v0, "DhoPHBZPRgQfGBELAlU="
+    const-string v0, "field 'topbar'"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/TopBar;
 
@@ -41,12 +39,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/SecurityActivity;->topbar:Lnet/huanci/hsjpro/views/TopBar;
 
-    const-string v0, "DhoPHBZPRgIcNx4FFBsJGC8ACQAZBx0dBVc="
+    const-string v0, "field 'rl_modify_password'"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/RelativeLayout;
 
@@ -60,12 +56,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/SecurityActivity;->rl_modify_password:Landroid/widget/RelativeLayout;
 
-    const-string v0, "DhoPHBZPRgQGNx4FFBsJGC8ACQAZBx0dBVc="
+    const-string v0, "field 'tv_modify_password'"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -79,12 +73,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/SecurityActivity;->tv_modify_password:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRgIcNxEDHhYwERgfBhZN"
+    const-string v0, "field 'rl_bind_phone'"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/RelativeLayout;
 
@@ -98,12 +90,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/SecurityActivity;->rl_bind_phone:Landroid/widget/RelativeLayout;
 
-    const-string v0, "DhoPHBZPRgQGNxEDHhYwERgfBhZN"
+    const-string v0, "field 'tv_bind_phone'"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -117,12 +107,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/SecurityActivity;->tv_bind_phone:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRgQGNxEDHhYwERgfBhY1AhccFBwETw=="
+    const-string v0, "field 'tv_bind_phone_result'"
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -136,12 +124,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/SecurityActivity;->tv_bind_phone_result:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRgIcNxEDHhYwFhUTABIeVw=="
+    const-string v0, "field 'rl_bind_wechat'"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/RelativeLayout;
 
@@ -155,12 +141,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/SecurityActivity;->rl_bind_wechat:Landroid/widget/RelativeLayout;
 
-    const-string v0, "DhoPHBZPRgQGNxEDHhYwFhUTABIeVw=="
+    const-string v0, "field 'tv_bind_wechat'"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -174,12 +158,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/SecurityActivity;->tv_bind_wechat:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRgQGNxEDHhYwFhUTABIeLwAKEgUcHFQ="
+    const-string v0, "field 'tv_bind_wechat_result'"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -193,12 +175,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/SecurityActivity;->tv_bind_wechat_result:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRgIcNxcPBhsMBC8dTw=="
+    const-string v0, "field 'rl_device_m'"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/RelativeLayout;
 
@@ -212,12 +192,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/SecurityActivity;->rl_device_m:Landroid/widget/RelativeLayout;
 
-    const-string v0, "DhoPHBZPRgQGNxcPBhsMBC8dTw=="
+    const-string v0, "field 'tv_device_m'"
 
     .line 13
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -231,12 +209,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/SecurityActivity;->tv_device_m:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRhwfDxwMFi0DAAkfHQdN"
+    const-string v0, "field 'logoff_layout'"
 
     .line 14
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f0907a6
 
@@ -246,12 +222,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/SecurityActivity;->logoff_layout:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRh4VGwcPFCEMEx8cBCUDFQVI"
+    const-string v0, "field 'nestedScrollView'"
 
     .line 15
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f090930
 
@@ -261,12 +235,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/SecurityActivity;->nestedScrollView:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRgQGNxEDHhZI"
+    const-string v0, "field 'tv_bind'"
 
     .line 16
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -280,12 +252,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/SecurityActivity;->tv_bind:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRgQGNwALFhdI"
+    const-string v0, "field 'tv_safe'"
 
     .line 17
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -299,12 +269,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/SecurityActivity;->tv_safe:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRhIXNxEDHhZI"
+    const-string v0, "field 'bg_bind'"
 
     .line 18
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f0901af
 
@@ -314,12 +282,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/SecurityActivity;->bg_bind:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRhIXNxIJEx0aDwRX"
+    const-string v0, "field 'bg_account'"
 
     .line 19
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f0901a5
 
@@ -406,11 +372,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "KhoEFBsBBgNQCR8YFRMLGFATBBYLAhcLTw=="
+    const-string v1, "Bindings already cleared."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

@@ -204,43 +204,33 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "PDItLyc8JCIvITc="
+    const-string v0, "TAG_USER_ID"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/MemberPayActivity;->Oooo000:Ljava/lang/String;
 
-    const-string v0, "PDItLyc8JCIvJjopOw=="
+    const-string v0, "TAG_USER_NICK"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/MemberPayActivity;->Oooo00O:Ljava/lang/String;
 
-    const-string v0, "PDItLzA6Myk5JjQ1ID0mLyQ="
+    const-string v0, "TAG_BURYING_POINT"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/MemberPayActivity;->Oooo00o:Ljava/lang/String;
 
-    const-string v0, "IzYzLyIuOC8iLSA/PCY="
+    const-string v0, "KEY_PAY_RESULT"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/MemberPayActivity;->Oooo0:Ljava/lang/String;
 
-    const-string v0, "PDItLzQgMy8iLSA/PCY="
+    const-string v0, "TAG_FOR_RESULT"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/MemberPayActivity;->Oooo0O0:Ljava/lang/String;
 
@@ -656,11 +646,9 @@
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "gMfHlMvfhNTBgMfPUA=="
+    const-string v0, "购买失败 "
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -932,11 +920,9 @@
 
     move-result-object v0
 
-    const-string v1, "BRYHFRAKEy8AAxQZLxoKCBcYHA=="
+    const-string v1, "memeber_pkgs_height"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/high16 v2, 0x43480000    # 200.0f
 
@@ -1005,11 +991,9 @@
     .line 9
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/MemberPayActivity;->charge_coin:Landroid/widget/TextView;
 
-    const-string v1, "SzUsMTdfUQ=="
+    const-string v1, "#FFAE00"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -1109,11 +1093,9 @@
     .line 2
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/MemberPayActivity;->button_pay:Landroid/widget/TextView;
 
-    const-string v1, "jufFlMn3hcjdRl1E"
+    const-string v1, "支付中..."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -1279,11 +1261,9 @@
     .line 2
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/MemberPayActivity;->button_pay:Landroid/widget/TextView;
 
-    const-string v1, "jufFlMn3"
+    const-string v1, "支付"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -1434,12 +1414,10 @@
     invoke-virtual {p1, p2}, Lo00oo000/oo000o;->OooOO0O(Ljava/lang/Object;)V
 
     :cond_2
-    const-string p1, "gMfHlMvfh/jgjfn1"
+    const-string p1, "购买成功"
 
     .line 16
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_SUCCESS:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -1534,22 +1512,18 @@
     move-result-object v0
 
     :cond_4
-    const-string p1, "EBoE"
+    const-string p1, "xin"
 
     .line 30
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "DBIeETAKAB5NSA=="
+    const-string v6, "dataBean= "
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1608,17 +1582,13 @@
 
     move-result-object p2
 
-    const-string v0, "HBYSBF0HFR0c"
+    const-string v0, "text/html"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "PScsXUo="
+    const-string v1, "UTF-8"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, p2, v0, v1}, Landroid/webkit/WebView;->loadData(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1655,7 +1625,7 @@
     .line 43
     iget p1, p0, Lnet/huanci/hsjpro/activities/MemberPayActivity;->OooOOO:I
 
-    const-string v0, "Hhoa"
+    const-string v0, "vip"
 
     if-ne p1, v1, :cond_8
 
@@ -1675,9 +1645,7 @@
 
     move-result-object p2
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v1, p2, v0}, Lo00OOoo/OooO;->OooO0O0(Ljava/lang/String;Lnet/huanci/hsjpro/net/bean/BuyVipResultBean$QQSignData;Ljava/lang/String;)V
 
@@ -1706,9 +1674,7 @@
 
     move-result-object p2
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v1, p2, v0}, Lo00OOoo/OooO;->OooO0O0(Ljava/lang/String;Lnet/huanci/hsjpro/net/bean/BuyVipResultBean$QQSignData;Ljava/lang/String;)V
 
@@ -1744,12 +1710,10 @@
 
     if-eqz v0, :cond_0
 
-    const-string v0, "jt7Jle7HicTdjMran87jid/Hj9vnlfL2"
+    const-string v0, "正在购买，请稍候"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_WARNING:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -1811,12 +1775,10 @@
     :goto_0
     if-nez v1, :cond_4
 
-    const-string v0, "gNzdmfLmh/vZgMfHlMvfh+z9jfnLmdPW"
+    const-string v0, "请选择购买服务项"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -2004,12 +1966,10 @@
 
     if-nez v0, :cond_8
 
-    const-string v0, "ju/AldzmidP1jc3ElM3Oh/jmgPPvlczBhc/Rj/rilu7Dic/3jM7kn87u"
+    const-string v0, "未安装微信或者微信版本过低！"
 
     .line 21
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -2153,12 +2113,10 @@
 
     if-nez v0, :cond_0
 
-    const-string v0, "jufFlMn3h/jgjfn1UQ=="
+    const-string v0, "支付成功!"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -2593,11 +2551,9 @@
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v8, "qtY="
+    const-string v8, "¥"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v6, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2747,20 +2703,19 @@
 
     sget v1, Loo0O/OooOOO0;->OooO0OO:I
 
-    const-string v2, "jc3ElM3O"
+    const-string v2, "微信"
 
-    const-string v3, "CR8DABMW"
+    const-string v3, "alipay"
 
-    const-string v4, "GBIT"
+    const-string v4, "pay"
 
     const/4 v5, 0x1
 
     if-ne v0, v1, :cond_3
 
     .line 5
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v4
 
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -2772,25 +2727,21 @@
 
     if-ne p1, v5, :cond_0
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v2
 
     goto :goto_0
 
     :cond_0
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v3
 
     :goto_0
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p1, "SJfS+ZT52Jbkx5fR6JrbzJTJ2JfW6pf++Zb4+Jbg753T7Zbox5b61prawZnw6Zbi25bV25/M8g=="
+    const-string p1, " 三方支付购买会员成功，是否赠送别人："
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2837,12 +2788,10 @@
     goto :goto_3
 
     :cond_2
-    const-string p1, "gMfHlMvfh/jgjfn1n87u"
+    const-string p1, "购买成功！"
 
     .line 10
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_SUCCESS:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -2855,9 +2804,8 @@
 
     .line 12
     :cond_3
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v4
 
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -2869,25 +2817,21 @@
 
     if-ne p1, v5, :cond_4
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v2
 
     goto :goto_2
 
     :cond_4
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v3
 
     :goto_2
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p1, "SJve3ZbW0ZTM8pb76JfL0JjEzQ=="
+    const-string p1, " 购买会员失败"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2897,12 +2841,10 @@
 
     invoke-static {v0, p1}, Lnet/huanci/log/OooOO0;->OooO0Oo(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string p1, "gMfHlMvfhNTBgMfP"
+    const-string p1, "购买失败"
 
     .line 13
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -2962,12 +2904,10 @@
     goto/16 :goto_0
 
     :sswitch_1
-    const-string p1, "jM/wleP3h+z9jfnLlf/gid7e"
+    const-string p1, "会员服务协议"
 
     .line 8
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lo00OO0o0/OooOo;->Oooo00O:Ljava/lang/String;
 
@@ -3262,24 +3202,21 @@
 
     move-result p1
 
-    const-string v0, "GBIT"
+    const-string v0, "pay"
 
     if-nez p1, :cond_2
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "HxYJGBMbQZTI4ZX8yZT7zpTL8Jve3ZbW0ZTM8pb76JTn8ZX695zW/JT3zpXgzpvf0Jvv4JX4w5fQyp3T+w=="
+    const-string v2, "wechat 三方支付购买会员成功，是否赠送别人："
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3328,12 +3265,10 @@
     goto :goto_1
 
     :cond_1
-    const-string p1, "gMfHlMvfh/jgjfn1n87u"
+    const-string p1, "购买成功！"
 
     .line 11
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_SUCCESS:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -3349,15 +3284,12 @@
 
     .line 14
     :cond_2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
-    const-string v0, "HxYJGBMbQZjExZfTwJbT+5Xh8JbOwZrbxA=="
+    const-string v0, "wechat 购买会员失败"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lnet/huanci/log/OooOO0;->OooO0Oo(Ljava/lang/String;Ljava/lang/String;)V
 

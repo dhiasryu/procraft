@@ -182,12 +182,10 @@
     .line 1
     invoke-direct {p0, p1}, Lcom/ruffian/library/widget/RRelativeLayout;-><init>(Landroid/content/Context;)V
 
-    const-string p1, "OBIYFRwbMRkTOhYMFQAKDxMVPhoPBw=="
+    const-string p1, "ParentPicReferenceView"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/paint/views/ParentPicReferenceView;->TAG:Ljava/lang/String;
 
@@ -388,12 +386,10 @@
     .line 43
     invoke-direct {p0, p1, p2}, Lcom/ruffian/library/widget/RRelativeLayout;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
 
-    const-string p1, "OBIYFRwbMRkTOhYMFQAKDxMVPhoPBw=="
+    const-string p1, "ParentPicReferenceView"
 
     .line 44
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/paint/views/ParentPicReferenceView;->TAG:Ljava/lang/String;
 
@@ -594,12 +590,10 @@
     .line 85
     invoke-direct {p0, p1, p2, p3}, Lcom/ruffian/library/widget/RRelativeLayout;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
 
-    const-string p1, "OBIYFRwbMRkTOhYMFQAKDxMVPhoPBw=="
+    const-string p1, "ParentPicReferenceView"
 
     .line 86
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/paint/views/ParentPicReferenceView;->TAG:Ljava/lang/String;
 
@@ -5365,12 +5359,10 @@
     invoke-virtual {p2, v1}, Lnet/huanci/hsjpro/model/ReferenceModel;->setDraftId(Ljava/lang/String;)V
 
     :cond_1
-    const-string p2, "GBoJLwAKBxUCNxIGHB0YPgIfHBIeFQ=="
+    const-string p2, "pic_refer_allow_rotate"
 
     .line 12
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p2, v0}, Lo00Oo00/o00OO0OO;->OooO0OO(Ljava/lang/String;Z)Z
 

@@ -245,11 +245,9 @@
     .line 7
     iget-object v0, p0, Lnet/huanci/hsjpro/utils/OooO0O0$OooOOO0;->OooO:Lnet/huanci/hsjpro/utils/OooO0O0;
 
-    const-string v1, "jcPrme/NAxkEBRIalMrVhtnK"
+    const-string v1, "封面bitmap为空"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1, v2}, Lnet/huanci/hsjpro/utils/OooO0O0;->OooOoOO(Lnet/huanci/hsjpro/utils/OooO0O0;Ljava/lang/String;Z)V
 

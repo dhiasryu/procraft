@@ -638,12 +638,11 @@
 .method public getMarkLocation()Ljava/lang/String;
     .locals 4
 
-    const-string v0, "BgQ="
+    const-string v0, "nw"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     .line 2
     sget-object v2, Lnet/huanci/hsjpro/watermark/WaterMarkParams$OooO00o;->OooO00o:[I
@@ -661,90 +660,81 @@
     goto :goto_0
 
     :pswitch_0
-    const-string v0, "CxYEBBcd"
+    const-string v0, "center"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     goto :goto_0
 
     :pswitch_1
-    const-string v0, "GwQ="
+    const-string v0, "sw"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     goto :goto_0
 
     :pswitch_2
-    const-string v0, "GxwfBBo="
+    const-string v0, "south"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     goto :goto_0
 
     :pswitch_3
-    const-string v0, "GxY="
+    const-string v0, "se"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     goto :goto_0
 
     :pswitch_4
-    const-string v0, "DRIZBA=="
+    const-string v0, "east"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     goto :goto_0
 
     :pswitch_5
-    const-string v0, "BhY="
+    const-string v0, "ne"
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     goto :goto_0
 
     :pswitch_6
-    const-string v0, "BhwYBBo="
+    const-string v0, "north"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     goto :goto_0
 
     .line 10
     :pswitch_7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     goto :goto_0
 
     :pswitch_8
-    const-string v0, "HxYZBA=="
+    const-string v0, "west"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     :goto_0
     return-object v1

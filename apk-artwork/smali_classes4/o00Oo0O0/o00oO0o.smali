@@ -78,18 +78,14 @@
 
     if-eqz v0, :cond_0
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "ChYDChscQZnk6JXF8ZfW3pXh4hEPGQgGElAjGB8LAxouBV4TCR0JFR5HAh8eHBYSBFs="
+    const-string v1, "beizis 销毁广告beizis SplashAd.cancel(context)"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -161,18 +157,14 @@
     .line 4
     invoke-virtual {v0, v1}, Lcom/beizi/fusion/SplashAd;->setSupportRegionClick(Z)V
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "jfnKmM/SQRIVAQkDA19CTEE="
+    const-string v1, "加载 beizis---1"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -208,27 +200,22 @@
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    const-string v1, "Dh8LAxowABQvGhYbBRccFS8EGhIJGw=="
+    const-string v1, "flash_ad_request_track"
 
     .line 10
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
-    const-string v3, "ChYDChsc"
+    const-string v3, "beizis"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v0, v2, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 11
     iget-object v2, p0, Lo00Oo0O0/oo000o;->OooO:Landroid/content/Context;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-wide/16 v3, 0x0
 
@@ -351,11 +338,9 @@
     .line 3
     iget-object v0, p0, Lo00Oo0O0/oo000o;->OooO:Landroid/content/Context;
 
-    const-string v1, "WkNSR0Y="
+    const-string v1, "20874"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v2, Lo00Oo0O0/o00oO0o$OooO0O0;
 
@@ -370,18 +355,14 @@
 
     invoke-static {v0}, Lcom/beizi/fusion/BeiZis;->setSupportPersonalized(Z)V
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "ChYDChscQRkeAQc="
+    const-string v1, "beizis init"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 

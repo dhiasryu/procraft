@@ -29,75 +29,57 @@
 .method public static constructor <clinit>()V
     .locals 3
 
-    const-string v0, "GB8LBBQAEx0="
+    const-string v0, "platform"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo0o0Oo/OooOOO;->OooO00o:Ljava/lang/String;
 
-    const-string v0, "BwA1BhcdEhkfBg=="
+    const-string v0, "os_version"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo0o0Oo/OooOOO;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "HhYYAxsADy8TBxcP"
+    const-string v0, "version_code"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo0o0Oo/OooOOO;->OooO0OO:Ljava/lang/String;
 
-    const-string v0, "DBYcGREKKBQ="
+    const-string v0, "deviceId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo0o0Oo/OooOOO;->OooO0Oo:Ljava/lang/String;
 
-    const-string v0, "DBYcGREKPhICCR0O"
+    const-string v0, "device_brand"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo0o0Oo/OooOOO;->OooO0o0:Ljava/lang/String;
 
-    const-string v0, "DBYcGREKPh0fDBYG"
+    const-string v0, "device_model"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo0o0Oo/OooOOO;->OooO0o:Ljava/lang/String;
 
-    const-string v0, "HBwBFRw="
+    const-string v0, "token"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo0o0Oo/OooOOO;->OooO0oO:Ljava/lang/String;
 
-    const-string v0, "CwYYLwccBAIvARc="
+    const-string v0, "cur_user_id"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo0o0Oo/OooOOO;->OooO0oo:Ljava/lang/String;
 
-    const-string v0, "CxsLHhwKDQ=="
+    const-string v0, "channel"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo0o0Oo/OooOOO;->OooO:Ljava/lang/String;
 
@@ -105,222 +87,178 @@
 
     new-array v0, v0, [Ljava/lang/String;
 
-    const-string v1, "GxIMFV0OEQAcET0PByIHDh4V"
+    const-string v1, "safe/applyNewPhone"
 
     .line 1
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
     aput-object v1, v0, v2
 
-    const-string v1, "DBoJBBsADxECEVwLHB4="
+    const-string v1, "dictionary/all"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
     aput-object v1, v0, v2
 
-    const-string v1, "DBoJBBsADxECEVwLHB45Uw=="
+    const-string v1, "dictionary/allV2"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x2
 
     aput-object v1, v0, v2
 
-    const-string v1, "DAELFgZAABQULhwGFBcd"
+    const-string v1, "draft/addFolder"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x3
 
     aput-object v1, v0, v2
 
-    const-string v1, "DAELFgZAExUeCR4PNh0DBRUC"
+    const-string v1, "draft/renameFolder"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x4
 
     aput-object v1, v0, v2
 
-    const-string v1, "DAELFgZABRUcLhwGFBcd"
+    const-string v1, "draft/delFolder"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x5
 
     aput-object v1, v0, v2
 
-    const-string v1, "DAELFgZADB8GDTUFHBYKEzEeDDcYERQb"
+    const-string v1, "draft/moveFolderAndDraft"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x6
 
     aput-object v1, v0, v2
 
-    const-string v1, "DAELFgZAEgkeCzcYERQbN0I="
+    const-string v1, "draft/syncDraftV2"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x7
 
     aput-object v1, v0, v2
 
-    const-string v1, "DAELFgZAExUeCR4PNAAOBwQ="
+    const-string v1, "draft/renameDraft"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0x8
 
     aput-object v1, v0, v2
 
-    const-string v1, "DAELFgZABRUcLAELFgY5Uw=="
+    const-string v1, "draft/delDraftV2"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0x9
 
     aput-object v1, v0, v2
 
-    const-string v1, "BBwNXwcfDR8RDDAYEQEHIh8cBBYJBA=="
+    const-string v1, "log/uploadCrashCollect"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0xa
 
     aput-object v1, v0, v2
 
-    const-string v1, "BBwNGRxAFB4CDRQDAwY="
+    const-string v1, "login/unregist"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0xb
 
     aput-object v1, v0, v2
 
-    const-string v1, "BBwNGRxAAAAABBYpER4DIxETAw=="
+    const-string v1, "login/appleCallBack"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0xc
 
     aput-object v1, v0, v2
 
-    const-string v1, "BBwNGRxAFggzCR8GEhMMCg=="
+    const-string v1, "login/wxCallback"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0xd
 
     aput-object v1, v0, v2
 
-    const-string v1, "BBwNGRxADxUEHxwYGzQOAhU5DD8FFxsB"
+    const-string v1, "login/networkFaceIdLogin"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0xe
 
     aput-object v1, v0, v2
 
-    const-string v1, "BBwNGRxAAhgVCxgpHxYKIB4UJBwNGRw="
+    const-string v1, "login/checkCodeAndLogin"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0xf
 
     aput-object v1, v0, v2
 
-    const-string v1, "BBwNGRxADR8XAR0oCT8AAyQVCxs="
+    const-string v1, "login/loginByMobTech"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0x10
 
     aput-object v1, v0, v2
 
-    const-string v1, "BBwNGRxADR8XAR0jFjoOEjETCxwfHgYmDyIVDxoZBBcdMQIfCxYZAw=="
+    const-string v1, "login/loginIfHasAccountInRegisterProcess"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0x11
 
     aput-object v1, v0, v2
 
-    const-string v1, "HQAPAl0fCR8eDT8FFxsB"
+    const-string v1, "user/phoneLogin"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0x12
 
     aput-object v1, v0, v2
 
-    const-string v1, "BBwNGRxACB4ZHCQS"
+    const-string v1, "login/initWx"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0x13
 
     aput-object v1, v0, v2
 
-    const-string v1, "BBwNGRxAAhgVCxgpHxYKIB4UOhYNGQEbNhkEACMdFA=="
+    const-string v1, "login/checkCodeAndRegistWithPwd"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0x14
 
     aput-object v1, v0, v2
 
-    const-string v1, "CQMDXx4ABl8FGB8FERYsExEDAD8FFw=="
+    const-string v1, "api/log/uploadCrashLog"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0x15
 
@@ -436,11 +374,9 @@
     .line 7
     sget-object v1, Lo0o0Oo/OooOOO;->OooO00o:Ljava/lang/String;
 
-    const-string v4, "CR0OAh0GBQ=="
+    const-string v4, "android"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v1, v4}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 

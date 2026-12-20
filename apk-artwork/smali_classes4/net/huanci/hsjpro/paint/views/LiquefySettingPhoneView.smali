@@ -456,12 +456,11 @@
 
     const/4 v4, 0x0
 
-    const-string v3, "jubamfXg"
+    const-string v3, "数量"
 
     .line 7
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v3
 
     const/4 v6, 0x0
 
@@ -914,72 +913,60 @@
 
     const p1, 0x7f0e0257
 
-    const-string v0, "jv3C"
+    const-string v0, "推"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     goto :goto_0
 
     :cond_0
     const p1, 0x7f0e025c
 
-    const-string v0, "jvLIldbi"
+    const-string v0, "恢复"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     goto :goto_0
 
     :cond_1
     const p1, 0x7f0e0259
 
-    const-string v0, "jcTMluXkic3c"
+    const-string v0, "左旋转"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     goto :goto_0
 
     :cond_2
     const p1, 0x7f0e025a
 
-    const-string v0, "jfzZluXkic3c"
+    const-string v0, "右旋转"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     goto :goto_0
 
     :cond_3
     const p1, 0x7f0e025b
 
-    const-string v0, "jv7lleLn"
+    const-string v0, "捏合"
 
     .line 13
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     goto :goto_0
 
     :cond_4
     const p1, 0x7f0e0256
 
-    const-string v0, "jvrDlcP6"
+    const-string v0, "扩展"
 
     .line 14
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 15
     :goto_0
@@ -1330,11 +1317,10 @@
     .line 22
     iget-object v2, p0, Lnet/huanci/hsjpro/paint/views/LiquefySettingPhoneView;->liquid_size:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    const-string v0, "jcPQld3X"
+    const-string v0, "尺寸"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v0
 
     sget-object v12, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;->SettingType_Persent:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;
 
@@ -1364,11 +1350,10 @@
     .line 24
     iget-object v5, p0, Lnet/huanci/hsjpro/paint/views/LiquefySettingPhoneView;->liquid_strength:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    const-string v0, "jc/QlcjJ"
+    const-string v0, "强度"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v0
 
     const/4 v6, 0x0
 

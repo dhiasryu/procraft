@@ -228,11 +228,10 @@
 
     const/16 v1, 0x2b
 
-    const-string v2, "jfvxlcnVh+b3jMjclMrlhczQjMjRlfjOhNTBgMfP"
+    const-string v2, "创建文件上传任务失败"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
     invoke-virtual {p1, v0, v1, v3}, Lnet/huanci/hsjpro/clouddraft/CloudDraftStoreImpl;->o0000Oo(Ljava/lang/String;ILjava/lang/String;)V
 
@@ -259,9 +258,7 @@
 
     const/4 v3, 0x3
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v0, v1, v3, v2}, Lnet/huanci/hsjpro/clouddraft/cloud/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/util/List;ILjava/lang/String;)V
 
@@ -275,11 +272,9 @@
     :cond_1
     new-instance p1, Ljava/lang/IllegalStateException;
 
-    const-string v0, "CxIGHFIbDlBXGhYZBR8KRlASDRUFAhdPRhkeHhwBFVVPFhkEAFMJHwAAFAQZBhY="
+    const-string v0, "call to 'resume' before 'invoke' with coroutine"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

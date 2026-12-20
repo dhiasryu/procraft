@@ -51,22 +51,19 @@
 
     if-ne p1, v1, :cond_1
 
-    const-string p1, "EBoEXRMLTCACBzIO"
+    const-string p1, "xin-ad-ProAd"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, p1
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "ChYDChscQRMfHR0eNB0YDzgRBhcGFQBPQREUIBIZIxoAFk1Q"
+    const-string v3, "beizis countDownHandler  adHasShow= "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -143,15 +140,11 @@
     .line 7
     :catch_0
     :cond_0
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
-    const-string v1, "CxwfHgYrDgceIBIEFB4KE1CV7cCD59+GwMWZ9dGFzP6L2f2W8M2N1MiK2M+V+fk="
+    const-string v1, "countDownHandler 关闭页面，不显示广告"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {p1, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 

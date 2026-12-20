@@ -10,23 +10,19 @@
     const/4 v0, 0x0
 
     :try_start_0
-    const-string v1, "CR0OAh0GBV4fG105CQEbBB0gGhwaFQAbCBUD"
+    const-string v1, "android.os.SystemProperties"
 
     .line 1
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v1
 
-    const-string v2, "DxYeORwb"
+    const-string v2, "getInt"
 
     .line 2
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x2
 
@@ -53,12 +49,10 @@
 
     new-array v3, v3, [Ljava/lang/Object;
 
-    const-string v4, "GhxEHRsaCF4eBwcJGA=="
+    const-string v4, "ro.miui.notch"
 
     .line 4
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     aput-object v4, v3, v0
 
@@ -253,7 +247,7 @@
 .method public static OooO0OO(Landroid/content/Context;)[I
     .locals 5
 
-    const-string v0, "JhweExo="
+    const-string v0, "Notch"
 
     const/4 v1, 0x2
 
@@ -268,23 +262,19 @@
 
     move-result-object p0
 
-    const-string v2, "CxwHXhoaAAcVAV0LHhYdDhkURgYeGR5BKQc+BwcJGCEGGxUlHBoG"
+    const-string v2, "com.huawei.android.util.HwNotchSizeUtil"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p0, v2}, Ljava/lang/ClassLoader;->loadClass(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object p0
 
-    const-string v2, "DxYePh0bAhgjAQkP"
+    const-string v2, "getNotchSize"
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -313,15 +303,12 @@
 
     .line 6
     :catch_0
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-object/16 p0, v0
 
-    const-string v0, "DxYePh0bAhgjAQkPMQYnFBEHDRpKNQoMBAAEARwE"
+    const-string v0, "getNotchSizeAtHuawei Exception"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -329,15 +316,12 @@
 
     .line 7
     :catch_1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-object/16 p0, v0
 
-    const-string v0, "DxYePh0bAhgjAQkPMQYnFBEHDRpKPh08FBMYJRYeGB0LJAgTDQMeGR0B"
+    const-string v0, "getNotchSizeAtHuawei NoSuchMethodException"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -345,15 +329,12 @@
 
     .line 8
     :catch_2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-object/16 p0, v0
 
-    const-string v0, "DxYePh0bAhgjAQkPMQYnFBEHDRpKMx4OEgM+BwcsHwcBBTUICxYaBBsADw=="
+    const-string v0, "getNotchSizeAtHuawei ClassNotFoundException"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -372,13 +353,13 @@
 .method public static OooO0Oo(Landroid/content/Context;)[I
     .locals 11
 
-    const-string p0, "RA=="
+    const-string p0, ","
 
     const-string v0, ""
 
-    const-string v1, "DxYeUBcdEx8CQFpK"
+    const-string v1, "get error() "
 
-    const-string v2, "DQEYHwA="
+    const-string v2, "error"
 
     const/4 v3, 0x2
 
@@ -388,23 +369,19 @@
     fill-array-data v4, :array_0
 
     :try_start_0
-    const-string v5, "CR0OAh0GBV4fG105CQEbBB0gGhwaFQAbCBUD"
+    const-string v5, "android.os.SystemProperties"
 
     .line 2
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-static {v5}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v5
 
-    const-string v6, "DxYe"
+    const-string v6, "get"
 
     .line 3
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/4 v7, 0x1
 
@@ -427,12 +404,10 @@
 
     new-array v8, v7, [Ljava/lang/Object;
 
-    const-string v9, "GhxEHwIfDl4DCwEPFRxBCRUEDQEFHR0dERgZGx4="
+    const-string v9, "ro.oppo.screen.heteromorphism"
 
     .line 5
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v10
 
@@ -442,12 +417,10 @@
 
     check-cast v5, Ljava/lang/String;
 
-    const-string v6, "NCg="
+    const-string v6, "\\["
 
     .line 6
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6, v0}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -459,21 +432,17 @@
 
     move-result-object v5
 
-    const-string v6, "NQ=="
+    const-string v6, "]"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6, v0}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    const-string v5, "Ug=="
+    const-string v5, ":"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v0, v5}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -482,9 +451,8 @@
     .line 7
     aget-object v5, v0, v7
 
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, p0
 
     invoke-virtual {v5, v6}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -493,9 +461,7 @@
     .line 8
     aget-object v0, v0, v3
 
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -565,13 +531,10 @@
     move-exception p0
 
     .line 11
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
@@ -581,13 +544,10 @@
     move-exception p0
 
     .line 12
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
@@ -597,13 +557,10 @@
     move-exception p0
 
     .line 13
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
@@ -613,13 +570,10 @@
     move-exception p0
 
     .line 14
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
@@ -629,13 +583,10 @@
     move-exception p0
 
     .line 15
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
@@ -645,13 +596,10 @@
     move-exception p0
 
     .line 16
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
@@ -661,13 +609,10 @@
     move-exception p0
 
     .line 17
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
@@ -684,7 +629,7 @@
 .method public static OooO0o(Landroid/content/Context;)Z
     .locals 4
 
-    const-string v0, "JhweExo="
+    const-string v0, "Notch"
 
     const/4 v1, 0x0
 
@@ -694,23 +639,19 @@
 
     move-result-object p0
 
-    const-string v2, "CxwHXhoaAAcVAV0LHhYdDhkURgYeGR5BKQc+BwcJGCEGGxUlHBoG"
+    const-string v2, "com.huawei.android.util.HwNotchSizeUtil"
 
     .line 2
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p0, v2}, Ljava/lang/ClassLoader;->loadClass(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object p0
 
-    const-string v2, "ABIZPh0bAhg5BiAJAhcKDw=="
+    const-string v2, "hasNotchInScreen"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     new-array v3, v1, [Ljava/lang/Class;
 
@@ -739,15 +680,12 @@
 
     .line 5
     :catch_0
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-object/16 p0, v0
 
-    const-string v0, "ABIZPh0bAhgxHDsfEQUKCFA1EBAPAAYGDh4="
+    const-string v0, "hasNotchAtHuawei Exception"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -755,15 +693,12 @@
 
     .line 6
     :catch_1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-object/16 p0, v0
 
-    const-string v0, "ABIZPh0bAhgxHDsfEQUKCFA+ByAfExoiBAQYBxcvCBEKEQQZBx0="
+    const-string v0, "hasNotchAtHuawei NoSuchMethodException"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -771,15 +706,12 @@
 
     .line 7
     :catch_2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-object/16 p0, v0
 
-    const-string v0, "ABIZPh0bAhgxHDsfEQUKCFAzBBIZAzwAFTYfHR0ONQoMBAAEARwE"
+    const-string v0, "hasNotchAtHuawei ClassNotFoundException"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -826,11 +758,9 @@
 
     move-result-object p0
 
-    const-string v0, "CxwHXh0fER9eDhYLBAcdBF4DCwEPFRxBCRUEDQEFHR0dERgZGx4="
+    const-string v0, "com.oppo.feature.screen.heteromorphism"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/content/pm/PackageManager;->hasSystemFeature(Ljava/lang/String;)Z
 
@@ -842,7 +772,7 @@
 .method public static OooO0oo(Landroid/content/Context;)Z
     .locals 6
 
-    const-string v0, "JhweExo="
+    const-string v0, "Notch"
 
     const/4 v1, 0x0
 
@@ -852,23 +782,19 @@
 
     move-result-object p0
 
-    const-string v2, "CR0OAh0GBV4FHBoGXjQbJxURHAYYFQ=="
+    const-string v2, "android.util.FtFeature"
 
     .line 2
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p0, v2}, Ljava/lang/ClassLoader;->loadClass(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object p0
 
-    const-string v2, "AQAsFRMbFAIVOwYaAB0dFQ=="
+    const-string v2, "isFeatureSupport"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x1
 
@@ -911,15 +837,12 @@
 
     .line 5
     :catch_0
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-object/16 p0, v0
 
-    const-string v0, "ABIZPh0bAhgxHCUDBh1PJAgTDQMeGR0B"
+    const-string v0, "hasNotchAtVivo Exception"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -927,15 +850,12 @@
 
     .line 6
     :catch_1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-object/16 p0, v0
 
-    const-string v0, "ABIZPh0bAhgxHCUDBh1PLx8jHRACPRcbCR8ULQsJFQIbCB8e"
+    const-string v0, "hasNotchAtVivo NoSuchMethodException"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -943,15 +863,12 @@
 
     .line 7
     :catch_2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-object/16 p0, v0
 
-    const-string v0, "ABIZPh0bAhgxHCUDBh1PIhwRGwAkHwYpDgUeDDYSExcfFRkfBg=="
+    const-string v0, "hasNotchAtVivo ClassNotFoundException"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 

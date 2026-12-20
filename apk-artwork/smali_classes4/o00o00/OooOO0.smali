@@ -107,12 +107,10 @@
 
     if-lez v2, :cond_9
 
-    const-string v2, "RA=="
+    const-string v2, ","
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 

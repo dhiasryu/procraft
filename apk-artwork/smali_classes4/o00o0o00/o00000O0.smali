@@ -63,33 +63,27 @@
 
     invoke-direct {v9}, Lnet/huanci/paintlib/model/WebSocketDataEntity;-><init>()V
 
-    const-string v10, "GBIDHgZBAwIfCRcJEQEb"
+    const-string v10, "paint.broadcast"
 
     .line 4
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     iput-object v10, v9, Lnet/huanci/paintlib/model/WebSocketDataEntity;->action:Ljava/lang/String;
 
-    const-string v10, "GhYbBRccFQ=="
+    const-string v10, "request"
 
     .line 5
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     iput-object v10, v9, Lnet/huanci/paintlib/model/WebSocketDataEntity;->msgType:Ljava/lang/String;
 
     .line 6
     iput v6, v9, Lnet/huanci/paintlib/model/WebSocketDataEntity;->status:I
 
-    const-string v10, "C0EZ"
+    const-string v10, "c2s"
 
     .line 7
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     iput-object v10, v9, Lnet/huanci/paintlib/model/WebSocketDataEntity;->direction:Ljava/lang/String;
 

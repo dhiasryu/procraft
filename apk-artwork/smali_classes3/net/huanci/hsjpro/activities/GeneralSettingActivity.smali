@@ -402,11 +402,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "WV0CAxg="
+    const-string v1, "1.hsj"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -442,11 +440,9 @@
 
     move-result-object v1
 
-    const-string v2, "DQsLHQIDBF9BRhsZGg=="
+    const-string v2, "example/1.hsj"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2, v0}, LOooOOO/OooO00o;->OooO00o(Landroid/content/res/AssetManager;Ljava/lang/String;Ljava/io/File;)Z
 

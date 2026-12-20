@@ -432,11 +432,9 @@
     .line 8
     iget-object v0, p1, Lnet/huanci/hsjpro/adapter/LocalImageAdapter$ViewHolder;->OooO00o:Landroid/widget/TextView;
 
-    const-string v1, "SzIrMTMuIA=="
+    const-string v1, "#AAAAAA"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 

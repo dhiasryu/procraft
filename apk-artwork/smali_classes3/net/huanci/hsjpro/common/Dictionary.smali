@@ -127,206 +127,156 @@
 .method public static constructor <clinit>()V
     .locals 3
 
-    const-string v0, "DhoYAwZBEhMCDRYE"
+    const-string v0, "first.screen"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->FIRST_SCREEN:Ljava/lang/String;
 
-    const-string v0, "GxYYBhcdTx0RAR0eERsBTwQZGA=="
+    const-string v0, "server.maintain.tip"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->SERVER_MAINTAIN:Ljava/lang/String;
 
-    const-string v0, "AR4LFxdBBx8eHAA="
+    const-string v0, "image.fonts"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->PAINT_FONTS:Ljava/lang/String;
 
-    const-string v0, "DxoMBFwLA14dDR0f"
+    const-string v0, "gift.db.menu"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->GIFT_MENU:Ljava/lang/String;
 
-    const-string v0, "GBIDHgZBFxUC"
+    const-string v0, "paint.ver"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->PAINT_VER:Ljava/lang/String;
 
-    const-string v0, "ChIEHhcdEg=="
+    const-string v0, "banners"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->BANNERS:Ljava/lang/String;
 
-    const-string v0, "CxIaBBEHAF4dBxcP"
+    const-string v0, "captcha.mode"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->CAPTCHA_MODE:Ljava/lang/String;
 
-    const-string v0, "GhYaHBMMBF4TABIY"
+    const-string v0, "replace.char"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->REPLACE_CHAR:Ljava/lang/String;
 
-    const-string v0, "AAYLBxcGTxMfBBwYXhEOExQ="
+    const-string v0, "huawei.color.card"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->HW_COLOR_CARD:Ljava/lang/String;
 
-    const-string v0, "ABYLFFwNDggVGw=="
+    const-string v0, "head.boxes"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->HEAD_PENDANT:Ljava/lang/String;
 
-    const-string v0, "BwMaH1wICBYERgMLExkOBhU="
+    const-string v0, "oppo.gift.package"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->OPPO_GIFT_PACKAGE:Ljava/lang/String;
 
-    const-string v0, "BBYEHwQATxcZDgdEABMMChEXDQ=="
+    const-string v0, "lenovo.gift.package"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->LENOVO_GIFT_PACKAGE:Ljava/lang/String;
 
-    const-string v0, "HRQPFVwICBYERgMLExkOBhU="
+    const-string v0, "ugee.gift.package"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->UGEE_GIFT_PACKAGE:Ljava/lang/String;
 
-    const-string v0, "EBoLHx8GTxcZDgdEABMMChEXDQ=="
+    const-string v0, "xiaomi.gift.package"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->XIAOMI_GIFT_PACKAGE:Ljava/lang/String;
 
-    const-string v0, "EAMaFRxBBhkWHF0aEREEABcV"
+    const-string v0, "xppen.gift.package"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->XPPEN_GIFT_PACKAGE:Ljava/lang/String;
 
-    const-string v0, "CRdEHRsBTwACARAP"
+    const-string v0, "ad.min.price"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->AD_MIN_PRICE:Ljava/lang/String;
 
-    const-string v0, "CQMaXh4ABl4cDQUPHA=="
+    const-string v0, "app.log.level"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->APP_LOG_LEVEL:Ljava/lang/String;
 
-    const-string v0, "GxAYFRcBTwAfGAYa"
+    const-string v0, "screen.popup"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->SCREEN_POPUP:Ljava/lang/String;
 
-    const-string v0, "CxwHABMBGF4TABIEFxdBABwVGgc="
+    const-string v0, "company.change.alert"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->SHOW_PROTO_TRANSFER:Ljava/lang/String;
 
-    const-string v0, "CRdEAxEAERU="
+    const-string v0, "ad.scope"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->AD_SCOPE:Ljava/lang/String;
 
-    const-string v0, "HR0YFRMLTwACB10ZCQEbBB1eBRYZAxMIBA=="
+    const-string v0, "unread.pro.system.message"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->UNREAD_SYSTEM_MESSAGE:Ljava/lang/String;
 
-    const-string v0, "CxsPExlBFAAUCQcP"
+    const-string v0, "check.update"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->CHECK_UPDATE:Ljava/lang/String;
 
-    const-string v0, "Gx4ZXgEYCAQTAA=="
+    const-string v0, "sms.switch"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->SMS_SWITCH:Ljava/lang/String;
 
-    const-string v0, "BBwNXgcfDR8RDF0ZBxsbAhg="
+    const-string v0, "log.upload.switch"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/common/Dictionary;->LOG_UPLOAD_SWITCH:Ljava/lang/String;
 
     .line 1
     new-instance v0, Lnet/huanci/hsjpro/common/Dictionary;
 
-    const-string v1, "IT05JDMhIjU="
+    const-string v1, "INSTANCE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -511,11 +461,11 @@
 
     move-object/from16 v1, p0
 
-    const-string v2, "BRoEJhsfLRUGDR8="
+    const-string v2, "minVipLevel"
 
-    const-string v3, "BRoEPBcZBBw="
+    const-string v3, "minLevel"
 
-    const-string v4, "AR4LFxc6Exw="
+    const-string v4, "imageUrl"
 
     if-eqz p1, :cond_36
 
@@ -600,12 +550,10 @@
 
     check-cast v7, Ljava/lang/String;
 
-    const-string v8, "HBoeHBc="
+    const-string v8, "title"
 
     .line 9
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v8, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -627,12 +575,10 @@
     goto :goto_1
 
     :cond_3
-    const-string v8, "CwEPEQYKNRkdDQ=="
+    const-string v8, "createTime"
 
     .line 11
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v8, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -654,12 +600,10 @@
     goto :goto_1
 
     :cond_4
-    const-string v8, "CxwEBBcBFQ=="
+    const-string v8, "content"
 
     .line 13
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v8, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -681,12 +625,10 @@
     goto :goto_1
 
     :cond_5
-    const-string v8, "GQEpHxYK"
+    const-string v8, "qrCode"
 
     .line 15
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v8, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -708,12 +650,10 @@
     goto :goto_1
 
     :cond_6
-    const-string v8, "GQEuFQEM"
+    const-string v8, "qrDesc"
 
     .line 17
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v8, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -862,9 +802,9 @@
 
     move-result v7
 
-    const-string v8, "BhIHFQ=="
+    const-string v8, "name"
 
-    const-string v10, "ARc="
+    const-string v10, "id"
 
     const/4 v11, 0x1
 
@@ -907,9 +847,8 @@
     invoke-direct {v9}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;-><init>()V
 
     .line 34
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v10
 
     invoke-virtual {v7, v12}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -922,9 +861,8 @@
     invoke-virtual {v9, v12}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->setId(Ljava/lang/String;)V
 
     .line 35
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v8
 
     invoke-virtual {v7, v12}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -934,12 +872,10 @@
 
     invoke-virtual {v9, v12}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->setName(Ljava/lang/String;)V
 
-    const-string v12, "DhoGFSIOFRg="
+    const-string v12, "filePath"
 
     .line 36
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
 
     invoke-virtual {v7, v12}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -949,12 +885,10 @@
 
     invoke-virtual {v9, v12}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->setFilePath(Ljava/lang/String;)V
 
-    const-string v12, "DhoGFSEGGxU="
+    const-string v12, "fileSize"
 
     .line 37
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
 
     invoke-virtual {v7, v12}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1066,9 +1000,8 @@
     check-cast v14, Ljava/lang/String;
 
     .line 50
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v10
 
     invoke-virtual {v15, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1099,9 +1032,8 @@
 
     .line 52
     :cond_f
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v8
 
     invoke-virtual {v15, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1121,12 +1053,10 @@
     goto :goto_4
 
     :cond_10
-    const-string v15, "GBoJIx8ODRwlGh8="
+    const-string v15, "picSmallUrl"
 
     .line 54
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1146,12 +1076,10 @@
     goto :goto_4
 
     :cond_11
-    const-string v15, "GBoJMhsINAIc"
+    const-string v15, "picBigUrl"
 
     .line 56
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1171,12 +1099,10 @@
     goto :goto_4
 
     :cond_12
-    const-string v15, "HxwYHBYsDhke"
+    const-string v15, "worldCoin"
 
     .line 58
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1206,12 +1132,10 @@
     goto/16 :goto_4
 
     :cond_13
-    const-string v15, "ABwe"
+    const-string v15, "hot"
 
     .line 60
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1241,12 +1165,10 @@
     goto/16 :goto_4
 
     :cond_14
-    const-string v15, "ABoOFBcB"
+    const-string v15, "hidden"
 
     .line 62
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1276,12 +1198,10 @@
     goto/16 :goto_4
 
     :cond_15
-    const-string v15, "BwEOFQA8BAE="
+    const-string v15, "orderSeq"
 
     .line 64
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1598,9 +1518,8 @@
     check-cast v14, Ljava/util/HashMap;
 
     .line 98
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v10
 
     invoke-virtual {v14, v15}, Ljava/util/HashMap;->containsKey(Ljava/lang/Object;)Z
 
@@ -1617,9 +1536,8 @@
 
     move-object/from16 p1, v0
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v10
 
     invoke-virtual {v14, v0}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1644,9 +1562,8 @@
 
     .line 100
     :goto_6
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v8
 
     invoke-virtual {v14, v0}, Ljava/util/HashMap;->containsKey(Ljava/lang/Object;)Z
 
@@ -1661,9 +1578,8 @@
 
     invoke-virtual {v0, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v8
 
     invoke-virtual {v14, v15}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1679,9 +1595,8 @@
 
     .line 102
     :cond_1f
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v4
 
     invoke-virtual {v14, v0}, Ljava/util/HashMap;->containsKey(Ljava/lang/Object;)Z
 
@@ -1696,9 +1611,8 @@
 
     invoke-virtual {v0, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v4
 
     invoke-virtual {v14, v15}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1714,9 +1628,8 @@
 
     .line 104
     :cond_20
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v3
 
     invoke-virtual {v14, v0}, Ljava/util/HashMap;->containsKey(Ljava/lang/Object;)Z
 
@@ -1731,9 +1644,8 @@
 
     invoke-virtual {v0, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v3
 
     invoke-virtual {v14, v15}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1753,9 +1665,8 @@
 
     .line 106
     :cond_21
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v2
 
     invoke-virtual {v14, v0}, Ljava/util/HashMap;->containsKey(Ljava/lang/Object;)Z
 
@@ -1770,9 +1681,8 @@
 
     invoke-virtual {v0, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v2
 
     invoke-virtual {v14, v15}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -2409,22 +2319,18 @@
 
     if-eqz v0, :cond_1
 
-    const-string v0, "EBoEXRMLPhYcCQAC"
+    const-string v0, "xin-ad_flash"
 
     .line 167
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v7, "CRc5Ex0fBCIVGwYGBE9P"
+    const-string v7, "adScopeResult= "
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

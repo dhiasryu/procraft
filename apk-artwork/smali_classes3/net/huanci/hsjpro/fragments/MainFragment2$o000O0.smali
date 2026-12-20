@@ -35,12 +35,10 @@
 .method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
     .locals 1
 
-    const-string p1, "CR0OAh0GBV4ZBgcPHgZBABMEARwEXj8qJTkxNyYkPT06LyQ1LA=="
+    const-string p1, "android.intent.action.MEDIA_UNMOUNTED"
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p2}, Landroid/content/Intent;->getAction()Ljava/lang/String;
 
@@ -52,11 +50,9 @@
 
     if-nez p1, :cond_0
 
-    const-string p1, "CR0OAh0GBV4ZBgcPHgZBABMEARwEXj8qJTkxNz4lJTw7JDQ="
+    const-string p1, "android.intent.action.MEDIA_MOUNTED"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     .line 2
     invoke-virtual {p2}, Landroid/content/Intent;->getAction()Ljava/lang/String;

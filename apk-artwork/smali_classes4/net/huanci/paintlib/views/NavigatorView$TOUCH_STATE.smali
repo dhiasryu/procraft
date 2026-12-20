@@ -41,11 +41,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/views/NavigatorView$TOUCH_STATE;
 
-    const-string v1, "JjwkNQ=="
+    const-string v1, "NONE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -56,11 +54,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/views/NavigatorView$TOUCH_STATE;
 
-    const-string v3, "JTw8NQ=="
+    const-string v3, "MOVE"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -71,11 +67,9 @@
     .line 3
     new-instance v3, Lnet/huanci/paintlib/views/NavigatorView$TOUCH_STATE;
 
-    const-string v5, "OzArPDc="
+    const-string v5, "SCALE"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -86,11 +80,9 @@
     .line 4
     new-instance v5, Lnet/huanci/paintlib/views/NavigatorView$TOUCH_STATE;
 
-    const-string v7, "ODopOy0sLjw/Og=="
+    const-string v7, "PICK_COLOR"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 

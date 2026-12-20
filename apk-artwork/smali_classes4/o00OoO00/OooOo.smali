@@ -30,11 +30,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "KwYaExMEBDcVGwcfAhcrBAQVCwcFAg=="
+    const-string v0, "CupcakeGestureDetector"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OoO00/OooOo;->OooO0oo:Ljava/lang/String;
 
@@ -341,11 +339,9 @@
     :cond_7
     sget-object v0, Lo00OoO00/OooOo;->OooO0oo:Ljava/lang/String;
 
-    const-string v3, "PhYGHxEGFQlQHAELExkKE1AZG1MEBR4D"
+    const-string v3, "Velocity tracker is null"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v0, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 

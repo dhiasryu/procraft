@@ -315,12 +315,10 @@
 
     const/4 v4, 0x0
 
-    const-string v5, "VFwmEQsKE1AXGhwfAEw="
+    const-string v5, "</Layer group>"
 
     .line 7
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-static {v2, v4, v5, v1}, Lo00o0O00/o0OoOo0;->OooO0O0(ILo00o00Oo/OooOo00;Ljava/lang/String;Z)Lo00o0O00/o0OoOo0;
 
@@ -406,11 +404,9 @@
 
     invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "jejUlcPthsv0"
+    const-string v2, "图层组"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -953,7 +949,7 @@
 
     move-object/from16 v12, p1
 
-    const-string v13, "IhIaERwsDhwfGkFaQUMsDhEEDRc="
+    const-string v13, "JapanColor2011Coated"
 
     .line 1
     invoke-virtual/range {p1 .. p1}, Ljava/io/RandomAccessFile;->readInt()I
@@ -1303,12 +1299,10 @@
     goto :goto_4
 
     :cond_8
-    const-string v0, "jejUlcPthsv0j8j5luzridfTju36meb2id/f"
+    const-string v0, "图层组结构解析错误"
 
     .line 43
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, v11, Lo00o0/OooOOOO;->OooO0O0:Ljava/lang/String;
 
@@ -1378,11 +1372,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "jejUlcPth+XAjv7EmN3UhP/mgefzmN3Ajsz8"
+    const-string v1, "图层数据读取错误，"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1412,12 +1404,10 @@
 
     if-nez v1, :cond_d
 
-    const-string v1, "ju/AlvvRhPjAju/jl+bHhOvOjcLo"
+    const-string v1, "未找到有用图层"
 
     .line 52
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iput-object v1, v11, Lo00o0/OooOOOO;->OooO0O0:Ljava/lang/String;
 
@@ -1452,12 +1442,10 @@
 
     if-le v1, v0, :cond_e
 
-    const-string v0, "gMXvmM3ohcr2gN3Uldboh+zwjdfNlf3AhuTYjejUlcPth+XA"
+    const-string v0, "超过了设备最大可用图层数"
 
     .line 55
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, v11, Lo00o0/OooOOOO;->OooO0O0:Ljava/lang/String;
 
@@ -2174,9 +2162,8 @@
 
     move-result-object v4
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v13
 
     invoke-virtual {v4, v5}, Lnet/huanci/paintlib/model/DrawModel$DrawData$Builder;->setColorSpace(Ljava/lang/String;)Lnet/huanci/paintlib/model/DrawModel$DrawData$Builder;
 
@@ -2190,9 +2177,8 @@
     .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_3
 
     :try_start_5
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v13
 
     invoke-virtual {v4, v5, v6}, Lnet/huanci/paintlib/manager/Oooo000;->OoooOOo(Landroid/content/Context;Ljava/lang/String;)Z
 
@@ -2779,12 +2765,10 @@
 
     if-nez v0, :cond_28
 
-    const-string v0, "jfXzlffKhOvOjcLoluffh/3egefzmN3A"
+    const-string v0, "写入图层数据错误"
 
     .line 133
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, v11, Lo00o0/OooOOOO;->OooO0O0:Ljava/lang/String;
 
@@ -2992,12 +2976,10 @@
 
     :catch_5
     :goto_17
-    const-string v0, "jejUlcPth+XAjv7EmNXMh+7ggefzmN3A"
+    const-string v0, "图层数据解析错误"
 
     .line 142
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, v11, Lo00o0/OooOOOO;->OooO0O0:Ljava/lang/String;
 
@@ -4449,11 +4431,9 @@
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "Nx4="
+    const-string v2, "_m"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4648,12 +4628,10 @@
     return v18
 
     :catch_0
-    const-string v0, "jMz3ld/3hOvOjcLolenRhvn3jdfbmMbK"
+    const-string v0, "保存图层图片失败"
 
     .line 101
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, v1, Lo00o0/OooOOOO;->OooO0O0:Ljava/lang/String;
 
@@ -4662,12 +4640,10 @@
     return v2
 
     :cond_9
-    const-string v0, "jejUl/voh+b3jMjclM3yhN3ojdfbmMbK"
+    const-string v0, "图片文件保存失败"
 
     .line 102
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, v1, Lo00o0/OooOOOO;->OooO0O0:Ljava/lang/String;
 
@@ -4676,12 +4652,10 @@
     return v2
 
     :cond_a
-    const-string v0, "jejUl/voh+b3jMjcl+bwh/jgjdfbmMbK"
+    const-string v0, "图片文件生成失败"
 
     .line 103
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, v1, Lo00o0/OooOOOO;->OooO0O0:Ljava/lang/String;
     :try_end_2
@@ -5087,12 +5061,11 @@
 
     move-result-object v5
 
-    const-string v9, "UDEjPQ=="
+    const-string v9, "8BIM"
 
     .line 42
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v9
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5125,16 +5098,15 @@
 
     aget v15, v15, v19
 
-    const-string v19, "GBIZAw=="
+    const-string v19, "pass"
 
-    const-string v20, "BhwYHQ=="
+    const-string v20, "norm"
 
     packed-switch v15, :pswitch_data_0
 
     .line 46
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v20
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5146,9 +5118,8 @@
 
     .line 47
     :pswitch_0
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v20
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5160,9 +5131,8 @@
 
     .line 48
     :pswitch_1
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v19
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5173,12 +5143,10 @@
     goto/16 :goto_5
 
     :pswitch_2
-    const-string v15, "AAYPUA=="
+    const-string v15, "hue "
 
     .line 49
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5189,12 +5157,10 @@
     goto/16 :goto_5
 
     :pswitch_3
-    const-string v15, "DgAfEg=="
+    const-string v15, "fsub"
 
     .line 50
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5205,12 +5171,10 @@
     goto/16 :goto_5
 
     :pswitch_4
-    const-string v15, "Gx4fFA=="
+    const-string v15, "smud"
 
     .line 51
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5221,12 +5185,10 @@
     goto/16 :goto_5
 
     :pswitch_5
-    const-string v15, "DBoMFg=="
+    const-string v15, "diff"
 
     .line 52
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5237,12 +5199,10 @@
     goto/16 :goto_5
 
     :pswitch_6
-    const-string v15, "AD4DCA=="
+    const-string v15, "hMix"
 
     .line 53
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5253,12 +5213,10 @@
     goto/16 :goto_5
 
     :pswitch_7
-    const-string v15, "GD8DBA=="
+    const-string v15, "pLit"
 
     .line 54
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5269,12 +5227,10 @@
     goto/16 :goto_5
 
     :pswitch_8
-    const-string v15, "BD8DBA=="
+    const-string v15, "lLit"
 
     .line 55
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5285,12 +5241,10 @@
     goto/16 :goto_5
 
     :pswitch_9
-    const-string v15, "Hj8DBA=="
+    const-string v15, "vLit"
 
     .line 56
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5301,12 +5255,10 @@
     goto/16 :goto_5
 
     :pswitch_a
-    const-string v15, "AD8DBA=="
+    const-string v15, "hLit"
 
     .line 57
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5317,12 +5269,10 @@
     goto/16 :goto_5
 
     :pswitch_b
-    const-string v15, "BBQpHA=="
+    const-string v15, "lgCl"
 
     .line 58
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5333,12 +5283,10 @@
     goto/16 :goto_5
 
     :pswitch_c
-    const-string v15, "BBoeFQ=="
+    const-string v15, "lite"
 
     .line 59
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5349,12 +5297,10 @@
     goto/16 :goto_5
 
     :pswitch_d
-    const-string v15, "DBgpHA=="
+    const-string v15, "dkCl"
 
     .line 60
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5365,12 +5311,10 @@
     goto/16 :goto_5
 
     :pswitch_e
-    const-string v15, "BBEYHg=="
+    const-string v15, "lbrn"
 
     .line 61
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5381,12 +5325,10 @@
     goto/16 :goto_5
 
     :pswitch_f
-    const-string v15, "DBoZAw=="
+    const-string v15, "diss"
 
     .line 62
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5397,12 +5339,10 @@
     goto/16 :goto_5
 
     :pswitch_10
-    const-string v15, "GxIeUA=="
+    const-string v15, "sat "
 
     .line 63
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5413,12 +5353,10 @@
     goto/16 :goto_5
 
     :pswitch_11
-    const-string v15, "BAYHUA=="
+    const-string v15, "lum "
 
     .line 64
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5429,12 +5367,10 @@
     goto/16 :goto_5
 
     :pswitch_12
-    const-string v15, "CxwGAg=="
+    const-string v15, "colr"
 
     .line 65
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5445,12 +5381,10 @@
     goto/16 :goto_5
 
     :pswitch_13
-    const-string v15, "DhcDBg=="
+    const-string v15, "fdiv"
 
     .line 66
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5461,12 +5395,10 @@
     goto/16 :goto_5
 
     :pswitch_14
-    const-string v15, "Gz8DBA=="
+    const-string v15, "sLit"
 
     .line 67
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5477,12 +5409,10 @@
     goto/16 :goto_5
 
     :pswitch_15
-    const-string v15, "BwUPAg=="
+    const-string v15, "over"
 
     .line 68
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5493,12 +5423,10 @@
     goto/16 :goto_5
 
     :pswitch_16
-    const-string v15, "DBocUA=="
+    const-string v15, "div "
 
     .line 69
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5509,12 +5437,10 @@
     goto :goto_5
 
     :pswitch_17
-    const-string v15, "ARcDBg=="
+    const-string v15, "idiv"
 
     .line 70
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5525,12 +5451,10 @@
     goto :goto_5
 
     :pswitch_18
-    const-string v15, "DBIYGw=="
+    const-string v15, "dark"
 
     .line 71
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5541,12 +5465,10 @@
     goto :goto_5
 
     :pswitch_19
-    const-string v15, "BBcOFw=="
+    const-string v15, "lddg"
 
     .line 72
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5557,12 +5479,10 @@
     goto :goto_5
 
     :pswitch_1a
-    const-string v15, "GxAYHg=="
+    const-string v15, "scrn"
 
     .line 73
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5573,12 +5493,10 @@
     goto :goto_5
 
     :pswitch_1b
-    const-string v15, "BQYGUA=="
+    const-string v15, "mul "
 
     .line 74
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5597,9 +5515,8 @@
     if-eqz v15, :cond_7
 
     .line 76
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v19
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5611,9 +5528,8 @@
 
     .line 77
     :cond_7
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v20
 
     invoke-virtual {v15}, Ljava/lang/String;->getBytes()[B
 
@@ -5889,12 +5805,11 @@
     move-result-object v15
 
     :try_start_0
-    const-string v21, "LzEh"
+    const-string v21, "GBK"
 
     .line 120
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v21
 
     invoke-virtual {v15, v14}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
 
@@ -6002,9 +5917,8 @@
     move-result-object v13
 
     .line 132
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v9
 
     move/from16 v24, v7
 
@@ -6014,12 +5928,10 @@
 
     invoke-virtual {v13, v7}, Ljava/nio/ByteBuffer;->put([B)Ljava/nio/ByteBuffer;
 
-    const-string v7, "BAYEGQ=="
+    const-string v7, "luni"
 
     .line 133
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {v7}, Ljava/lang/String;->getBytes()[B
 
@@ -6139,9 +6051,8 @@
     move-result-object v1
 
     .line 150
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v9
 
     invoke-virtual {v5}, Ljava/lang/String;->getBytes()[B
 
@@ -6149,12 +6060,10 @@
 
     invoke-virtual {v1, v5}, Ljava/nio/ByteBuffer;->put([B)Ljava/nio/ByteBuffer;
 
-    const-string v5, "BAAJBA=="
+    const-string v5, "lsct"
 
     .line 151
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v5}, Ljava/lang/String;->getBytes()[B
 
@@ -6411,11 +6320,9 @@
     :cond_19
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "gM7Glv/NIj0pI5X/wJTiz5X30pr+6Q=="
+    const-string v1, "转换CMYK数据出错"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
@@ -8193,12 +8100,10 @@
     return v0
 
     :catch_0
-    const-string v0, "jMz3ld/3hOvOjcLolenRhvn3jdfbmMbK"
+    const-string v0, "保存图层图片失败"
 
     .line 145
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, v1, Lo00o0/OooOOOO;->OooO0O0:Ljava/lang/String;
 
@@ -8207,12 +8112,10 @@
     return v2
 
     :cond_b
-    const-string v0, "jejUl/voh+b3jMjclM3yhN3ojdfbmMbK"
+    const-string v0, "图片文件保存失败"
 
     .line 146
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, v1, Lo00o0/OooOOOO;->OooO0O0:Ljava/lang/String;
 
@@ -8221,12 +8124,10 @@
     return v2
 
     :cond_c
-    const-string v0, "jejUl/voh+b3jMjcl+bwh/jgjdfbmMbK"
+    const-string v0, "图片文件生成失败"
 
     .line 147
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, v1, Lo00o0/OooOOOO;->OooO0O0:Ljava/lang/String;
     :try_end_2

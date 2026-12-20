@@ -458,7 +458,7 @@
         }
     .end annotation
 
-    const-string v0, "UDEjPQ=="
+    const-string v0, "8BIM"
 
     .line 1
     :try_start_0
@@ -498,9 +498,8 @@
     invoke-virtual {v3, v4}, Ljava/nio/ByteBuffer;->putInt(I)Ljava/nio/ByteBuffer;
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v0
 
     invoke-virtual {v4}, Ljava/lang/String;->getBytes()[B
 
@@ -584,9 +583,7 @@
     if-lez v1, :cond_1
 
     .line 17
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v0}, Ljava/lang/String;->getBytes()[B
 

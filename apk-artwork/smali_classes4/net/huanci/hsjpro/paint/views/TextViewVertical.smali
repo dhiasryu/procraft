@@ -262,11 +262,9 @@
     .line 3
     iget-object v3, p0, Lnet/huanci/hsjpro/paint/views/TextViewVertical;->paint:Landroid/text/TextPaint;
 
-    const-string v4, "jt7J"
+    const-string v4, "正"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4, v0}, Landroid/text/TextPaint;->getTextWidths(Ljava/lang/String;[F)I
 

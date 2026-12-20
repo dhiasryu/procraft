@@ -42,12 +42,10 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    const-string p1, "IiMt"
+    const-string p1, "JPG"
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iget-object v0, p0, Lo00OO0/OooO$OooO0o;->OooO0oO:Lo00OO0/OooO;
 

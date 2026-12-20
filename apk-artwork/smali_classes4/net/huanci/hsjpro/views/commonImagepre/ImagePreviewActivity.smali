@@ -155,11 +155,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "Dh0D"
+    const-string v0, "fni"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/views/commonImagepre/ImagePreviewActivity;->OoooOO0:Ljava/lang/String;
 
@@ -690,32 +688,26 @@
     goto :goto_1
 
     :cond_5
-    const-string v4, "ODopLz8gJTU8Nz8jIyY="
+    const-string v4, "PIC_MODEL_LIST"
 
     .line 22
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4, v3}, Landroid/content/Intent;->putParcelableArrayListExtra(Ljava/lang/String;Ljava/util/ArrayList;)Landroid/content/Intent;
 
-    const-string v3, "GxYGLxsCBgM="
+    const-string v3, "sel_imgs"
 
     .line 23
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     iget-object v4, p0, Lnet/huanci/hsjpro/views/commonImagepre/ImagePreviewActivity;->OooOoO:Ljava/util/ArrayList;
 
     invoke-virtual {v0, v3, v4}, Landroid/content/Intent;->putIntegerArrayListExtra(Ljava/lang/String;Ljava/util/ArrayList;)Landroid/content/Intent;
 
-    const-string v3, "DRcDBC0GDBcD"
+    const-string v3, "edit_imgs"
 
     .line 24
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v3, v2}, Landroid/content/Intent;->putParcelableArrayListExtra(Ljava/lang/String;Ljava/util/ArrayList;)Landroid/content/Intent;
 
@@ -985,11 +977,9 @@
     .line 17
     new-instance v2, Landroid/graphics/drawable/ColorDrawable;
 
-    const-string v3, "SzBaQEJfUUBA"
+    const-string v3, "#C0000000"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v3}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -1117,11 +1107,9 @@
     .line 2
     iget-object v0, p0, Lnet/huanci/hsjpro/views/commonImagepre/ImagePreviewActivity;->OooO0oO:Landroid/view/View;
 
-    const-string v1, "CR8aGBM="
+    const-string v1, "alpha"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x2
 
@@ -1588,11 +1576,9 @@
     .line 1
     iget-object v0, p0, Lnet/huanci/hsjpro/views/commonImagepre/ImagePreviewActivity;->OooO0oO:Landroid/view/View;
 
-    const-string v1, "CR8aGBM="
+    const-string v1, "alpha"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x2
 
@@ -1645,11 +1631,9 @@
     .line 1
     iget-object p1, p0, Lnet/huanci/hsjpro/views/commonImagepre/ImagePreviewActivity;->OooO0o:Ljava/lang/String;
 
-    const-string v0, "PBsPUBsBFRUeHFMDA1IBFBwc"
+    const-string v0, "The intent is null"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -1694,12 +1678,10 @@
     .line 6
     sput-object v0, Lnet/huanci/hsjpro/views/commonImagepre/ImagePreviewActivity;->OoooO:Ljava/util/ArrayList;
 
-    const-string v0, "EhwFHS0cFQkcDQ=="
+    const-string v0, "zoom_style"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->getSerializableExtra(Ljava/lang/String;)Ljava/io/Serializable;
 
@@ -1709,12 +1691,10 @@
 
     iput-object v0, p0, Lnet/huanci/hsjpro/views/commonImagepre/ImagePreviewActivity;->OooOoo:Lnet/huanci/hsjpro/views/commonImagepre/RestoreStyle;
 
-    const-string v0, "ChYNGRwwCB4UDQs="
+    const-string v0, "begin_index"
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x0
 
@@ -1724,12 +1704,10 @@
 
     iput v0, p0, Lnet/huanci/hsjpro/views/commonImagepre/ImagePreviewActivity;->Oooo0O0:I
 
-    const-string v0, "GxsFBy0ODxkd"
+    const-string v0, "show_anim"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v2, 0x1
 
@@ -1739,12 +1717,10 @@
 
     iput-boolean v0, p0, Lnet/huanci/hsjpro/views/commonImagepre/ImagePreviewActivity;->OooOooO:Z
 
-    const-string v0, "GxsFBy0LDgceBBwLFA=="
+    const-string v0, "show_download"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0, v2}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
 
@@ -1752,12 +1728,10 @@
 
     iput-boolean v0, p0, Lnet/huanci/hsjpro/views/commonImagepre/ImagePreviewActivity;->OooOooo:Z
 
-    const-string v0, "GxsFBy0fABcVBgYH"
+    const-string v0, "show_pagenum"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0, v2}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
 
@@ -1765,12 +1739,10 @@
 
     iput-boolean v0, p0, Lnet/huanci/hsjpro/views/commonImagepre/ImagePreviewActivity;->Oooo000:Z
 
-    const-string v0, "GxsFBy0bGAAV"
+    const-string v0, "show_type"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
@@ -1797,12 +1769,10 @@
     iput-object v0, p0, Lnet/huanci/hsjpro/views/commonImagepre/ImagePreviewActivity;->Oooo00o:Lnet/huanci/hsjpro/views/commonImagepre/ImagePreviewActivity$ShowType;
 
     :cond_2
-    const-string v0, "GxYGLxsCBgM="
+    const-string v0, "sel_imgs"
 
     .line 15
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->getIntegerArrayListExtra(Ljava/lang/String;)Ljava/util/ArrayList;
 
@@ -1820,12 +1790,10 @@
     iput-object v0, p0, Lnet/huanci/hsjpro/views/commonImagepre/ImagePreviewActivity;->OooOoO:Ljava/util/ArrayList;
 
     :cond_3
-    const-string v0, "BRISLwEKDQ=="
+    const-string v0, "max_sel"
 
     .line 17
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0, v2}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
@@ -1838,11 +1806,9 @@
 
     move-result-object v0
 
-    const-string v3, "CR0DHS0bGAAV"
+    const-string v3, "anim_type"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     sget-object v4, Lnet/huanci/hsjpro/views/commonImagepre/ImagePreviewActivity$IMAGE_PREVIEW_ANIM_TYPE;->ALPHA:Lnet/huanci/hsjpro/views/commonImagepre/ImagePreviewActivity$IMAGE_PREVIEW_ANIM_TYPE;
 
@@ -1858,23 +1824,19 @@
 
     iput-object v0, p0, Lnet/huanci/hsjpro/views/commonImagepre/ImagePreviewActivity;->Oooo00O:Lnet/huanci/hsjpro/views/commonImagepre/ImagePreviewActivity$IMAGE_PREVIEW_ANIM_TYPE;
 
-    const-string v0, "GxsFBy0AExk="
+    const-string v0, "show_ori"
 
     .line 19
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
 
     move-result v0
 
-    const-string v3, "AQA1HwAG"
+    const-string v3, "is_ori"
 
     .line 20
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p1, v3, v1}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
 
@@ -2201,12 +2163,10 @@
 .method public final o000O0Oo(Landroid/content/Context;)Landroid/graphics/Point;
     .locals 2
 
-    const-string v0, "HxoEFB0Y"
+    const-string v0, "window"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -2622,7 +2582,7 @@
 
     sget-object v1, Lnet/huanci/hsjpro/views/commonImagepre/ImagePreviewActivity$ShowType;->SHOW_TYPE_EDIT:Lnet/huanci/hsjpro/views/commonImagepre/ImagePreviewActivity$ShowType;
 
-    const-string v2, "Rw=="
+    const-string v2, "/"
 
     if-ne v0, v1, :cond_0
 
@@ -2637,9 +2597,8 @@
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v2
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2671,9 +2630,8 @@
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v2
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2854,12 +2812,10 @@
 
     if-ne p1, p2, :cond_3
 
-    const-string p1, "GBoJIBMbCQ=="
+    const-string p1, "picPath"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p3, p1}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 

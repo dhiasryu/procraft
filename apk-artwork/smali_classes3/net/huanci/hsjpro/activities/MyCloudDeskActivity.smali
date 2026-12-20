@@ -169,11 +169,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "Cx8FBRYrBAMbNxoEFh0wBwIRDx4PHgY="
+    const-string v0, "cloudDesk_info_fragment"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/MyCloudDeskActivity;->o00Ooo:Ljava/lang/String;
 
@@ -619,39 +617,31 @@
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v1, "HBweHx4/CBMzBwYEBA=="
+    const-string v1, "totolPicCount"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string p1, "CwYYAhcBFTEUDCMDEwE="
+    const-string p1, "currentAddPics"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string p1, "AQA1ABsXBBwvCxIEBhMc"
+    const-string p1, "is_pixel_canvas"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p4}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
-    const-string p1, "AQAjHkEr"
+    const-string p1, "isIn3D"
 
     .line 5
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p5}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
@@ -671,12 +661,10 @@
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v1, "DgEFHT4GDx0f"
+    const-string v1, "fromLinmo"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
@@ -705,12 +693,10 @@
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v1, "DgEFHToADBU="
+    const-string v1, "fromHome"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
@@ -785,12 +771,10 @@
 
     if-ne p2, v0, :cond_2
 
-    const-string p1, "jfvxlcnVhNTBgMfPn87u"
+    const-string p1, "创建失败！"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -815,12 +799,10 @@
     if-ne p2, p1, :cond_4
 
     :cond_3
-    const-string p1, "j9TRlfjHhNTBgMfPn87u"
+    const-string p1, "移动失败！"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -947,21 +929,17 @@
 
     invoke-direct {p1}, Landroid/content/Intent;-><init>()V
 
-    const-string v2, "HAoaFQ=="
+    const-string v2, "type"
 
     .line 17
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p1, v2, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string v2, "AR4NIBMbCQ=="
+    const-string v2, "imgPath"
 
     .line 18
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p2, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
@@ -1275,12 +1253,10 @@
     return v0
 
     :cond_0
-    const-string v0, "SxUMFhQJBA=="
+    const-string v0, "#fffffe"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -1306,11 +1282,9 @@
 
     move-result-object p1
 
-    const-string v1, "HBweHx4/CBMzBwYEBA=="
+    const-string v1, "totolPicCount"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1, v0}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
@@ -1323,11 +1297,9 @@
 
     move-result-object p1
 
-    const-string v1, "CwYYAhcBFTEUDCMDEwE="
+    const-string v1, "currentAddPics"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1, v0}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
@@ -1340,11 +1312,9 @@
 
     move-result-object p1
 
-    const-string v1, "AQA1ABsXBBwvCxIEBhMc"
+    const-string v1, "is_pixel_canvas"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1, v0}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
 
@@ -1357,11 +1327,9 @@
 
     move-result-object p1
 
-    const-string v1, "AQAjHkEr"
+    const-string v1, "isIn3D"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1, v0}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
 
@@ -1374,11 +1342,9 @@
 
     move-result-object p1
 
-    const-string v1, "DgEFHToADBU="
+    const-string v1, "fromHome"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1, v0}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
 
@@ -1391,11 +1357,9 @@
 
     move-result-object p1
 
-    const-string v1, "DgEFHT4GDx0f"
+    const-string v1, "fromLinmo"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1, v0}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
 
@@ -2266,12 +2230,10 @@
 .method public final o000Oo0O(I)V
     .locals 3
 
-    const-string v0, "j9LEldz1hPjQgerOlt/LhuTLj9/+leL4jszv"
+    const-string v0, "确定删除此画笔吗？"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f11068d
 
@@ -2284,12 +2246,10 @@
 
     if-ne p1, v2, :cond_0
 
-    const-string v0, "j9LEldz1hPjQgerOlt/LhOvOj/rtleL4jszv"
+    const-string v0, "确定删除此图片吗？"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f110691
 
@@ -2305,12 +2265,10 @@
 
     if-ne p1, v2, :cond_1
 
-    const-string v0, "j9LEldz1hPjQgerOlt/Lh9jRju7VleL4jszv"
+    const-string v0, "确定删除此模板吗？"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f11068f
 
@@ -2326,12 +2284,10 @@
 
     if-ne p1, v2, :cond_2
 
-    const-string v0, "j9LEldz1hPjQgerOlt/Lhcrhj9jFmP/mhtjPjeP9n87w"
+    const-string v0, "确定删除此云端草稿吗？"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f11068e
 
@@ -2466,12 +2422,10 @@
 
     invoke-virtual {v0}, Landroid/widget/EditText;->findFocus()Landroid/view/View;
 
-    const-string v0, "AR0aBQYwDBUEABwO"
+    const-string v0, "input_method"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -2793,7 +2747,7 @@
 
     move-result v0
 
-    const-string v1, "Vx0LBhAOE01AThcPEgcIXA=="
+    const-string v1, "?navbar=0&debug="
 
     if-eqz p1, :cond_0
 
@@ -2808,9 +2762,7 @@
 
     invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2863,19 +2815,15 @@
 
     invoke-virtual {p1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v0, "S1wJHBMcEhkWARALBBsAD08ECRQjFE8="
+    const-string v0, "#/classification?tagId="
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3536,12 +3484,10 @@
 
     if-ne v0, v1, :cond_2
 
-    const-string v0, "jfvxlcnVh/jgjfn1n87u"
+    const-string v0, "创建成功！"
 
     .line 18
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -3662,12 +3608,10 @@
     invoke-virtual {p2, v0}, Lo00oo000/oo000o;->OooOO0O(Ljava/lang/Object;)V
 
     :cond_6
-    const-string p1, "j9TRlfjHh/jgjfn1n87u"
+    const-string p1, "移动成功！"
 
     .line 32
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -3817,12 +3761,10 @@
     goto :goto_1
 
     :cond_6
-    const-string v5, "ju/Alfrphsv0"
+    const-string v5, "未分组"
 
     .line 17
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Lnet/huanci/hsjpro/model/cloud/CloudFolderModel;->setName(Ljava/lang/String;)V
 
@@ -3934,11 +3876,9 @@
 
     invoke-direct {v0, v1}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "j9LEldz1h9DJjv7Elc/8hPn9jejUl/vohPjrjcjQl+bUhMjzjeP9n87w"
+    const-string v1, "确定根据当前图片创建画布吗？"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 33
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOoo(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
@@ -3987,11 +3927,9 @@
 
     invoke-direct {v0, v1}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "j9LEldz1hcj7gM7XlcvZh/njjc/qlt/Lif35j9vVleL4jszv"
+    const-string v1, "确定下载并打开此草稿吗？"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 40
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOoo(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
@@ -4050,11 +3988,9 @@
 
     move-result-object v0
 
-    const-string v1, "Rh8IAgc="
+    const-string v1, ".lbru"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
@@ -4845,11 +4781,9 @@
 
     invoke-virtual {p3, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string p1, "TQ=="
+    const-string p1, "%"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4908,11 +4842,11 @@
 
     move-result-object p1
 
-    const-string v0, "jdfNlcLgjszq"
+    const-string v0, "大小："
 
     const/4 v1, 0x3
 
-    const-string v2, "jePnl9Xfjszq"
+    const-string v2, "名称："
 
     const/high16 v3, 0x40000000    # 2.0f
 
@@ -4962,11 +4896,9 @@
 
     move-result-object v9
 
-    const-string v10, "EQoTCV8iLF0UDA=="
+    const-string v10, "yyyy-MM-dd"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     invoke-static {v9, v10}, Lo00Oo00/o0000O0O;->OooO0OO(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -5124,9 +5056,7 @@
 
     invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v10, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5163,11 +5093,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "ju7Plsj/jszq"
+    const-string v5, "来源："
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5177,17 +5105,15 @@
 
     if-ne v5, v6, :cond_4
 
-    const-string v5, "ju/Gle7fhcj6jM/K"
+    const-string v5, "本地上传"
 
     goto :goto_2
 
     :cond_4
-    const-string v5, "gejslcrticTdjMran87nhcj9jf7Kl+bHhcrhj+jyl9vViOfEh8/j"
+    const-string v5, "集市购买（不占用云盘空间）"
 
     :goto_2
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5204,9 +5130,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5233,11 +5157,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "jMvglM7Ph+fGgeTen871"
+    const-string v2, "上传时间："
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5519,9 +5441,7 @@
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5558,11 +5478,9 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "ju/Gle7ficffjc3un871"
+    const-string v5, "本地路径："
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5587,9 +5505,7 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5620,11 +5536,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "jePmlt/Kh+fGgeTen871"
+    const-string v4, "同步时间："
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5826,12 +5740,10 @@
 .method public final o000ooO0()V
     .locals 12
 
-    const-string v0, "gM35lffKhOD9j9Ta"
+    const-string v0, "输入名称"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 2
     iget-object v1, p0, Lnet/huanci/hsjpro/activities/MyCloudDeskActivity;->OooOo0:Lnet/huanci/hsjpro/views/NoScrollViewPager;
@@ -5848,12 +5760,10 @@
 
     if-ne v1, v4, :cond_0
 
-    const-string v1, "j+fRl977hsv0jePnl9Xf"
+    const-string v1, "画笔组名称"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     :goto_0
     move v2, v4
@@ -5870,12 +5780,10 @@
 
     if-ne v1, v3, :cond_1
 
-    const-string v1, "juzZlf3Zhtzkj8juleLihtfA"
+    const-string v1, "柳叶笔组名称"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x5
 
@@ -5891,12 +5799,10 @@
 
     if-ne v1, v2, :cond_2
 
-    const-string v1, "jejUl/vohsv0jePnl9Xf"
+    const-string v1, "图片组名称"
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     move v2, v3
 
@@ -5912,14 +5818,13 @@
 
     const/4 v3, 0x4
 
-    const-string v5, "jtvLlu/Qhsv0jePnl9Xf"
+    const-string v5, "模板组名称"
 
     if-ne v1, v3, :cond_3
 
     .line 9
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v5
 
     goto :goto_1
 
@@ -5934,7 +5839,6 @@
     if-nez v1, :cond_4
 
     .line 11
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
     return-void
 
@@ -6084,12 +5988,10 @@
 
     if-eqz v0, :cond_0
 
-    const-string v0, "jubalv/BhPrQgM7XlMrCjszx"
+    const-string v0, "数据加载中！"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -6177,12 +6079,10 @@
 
     if-eqz p3, :cond_4
 
-    const-string p1, "AR0eFRwbMRkTJRwOFR4jCAME"
+    const-string p1, "intentPicModelList"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p3, p1}, Landroid/content/Intent;->getParcelableArrayListExtra(Ljava/lang/String;)Ljava/util/ArrayList;
 

@@ -39,11 +39,9 @@
     .line 1
     new-instance v0, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder$BUTTON_ID;
 
-    const-string v1, "ODw5OSYmNzU="
+    const-string v1, "POSITIVE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -54,11 +52,9 @@
     .line 2
     new-instance v1, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder$BUTTON_ID;
 
-    const-string v3, "JTouND4q"
+    const-string v3, "MIDDLE"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -69,11 +65,9 @@
     .line 3
     new-instance v3, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder$BUTTON_ID;
 
-    const-string v5, "JjYtMSYmNzU="
+    const-string v5, "NEGATIVE"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 

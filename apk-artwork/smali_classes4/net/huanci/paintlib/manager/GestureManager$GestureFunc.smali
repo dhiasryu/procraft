@@ -53,11 +53,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/manager/GestureManager$GestureFunc;
 
-    const-string v1, "PT0uPw=="
+    const-string v1, "UNDO"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     sget v2, Lnet/huanci/paintlib/R$string;->undo:I
 
@@ -72,11 +70,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/manager/GestureManager$GestureFunc;
 
-    const-string v2, "OjYuPw=="
+    const-string v2, "REDO"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     sget v3, Lnet/huanci/paintlib/R$string;->redo:I
 
@@ -91,11 +87,9 @@
     .line 3
     new-instance v2, Lnet/huanci/paintlib/manager/GestureManager$GestureFunc;
 
-    const-string v3, "ODo6NQ=="
+    const-string v3, "PIPE"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     sget v5, Lnet/huanci/paintlib/R$string;->pipe:I
 
@@ -110,11 +104,9 @@
     .line 4
     new-instance v3, Lnet/huanci/paintlib/manager/GestureManager$GestureFunc;
 
-    const-string v5, "JDIzNSAwNT8/JA=="
+    const-string v5, "LAYER_TOOL"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     sget v7, Lnet/huanci/paintlib/R$string;->layer_tool:I
 
@@ -129,11 +121,9 @@
     .line 5
     new-instance v5, Lnet/huanci/paintlib/manager/GestureManager$GestureFunc;
 
-    const-string v7, "JDIzNSAwIjw1KSE="
+    const-string v7, "LAYER_CLEAR"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     sget v9, Lnet/huanci/paintlib/R$string;->layer_clear:I
 
@@ -148,11 +138,9 @@
     .line 6
     new-instance v7, Lnet/huanci/paintlib/manager/GestureManager$GestureFunc;
 
-    const-string v9, "Ljo+LyEsMzU1Jg=="
+    const-string v9, "FIT_SCREEN"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     sget v11, Lnet/huanci/paintlib/R$string;->fit_screen:I
 
@@ -167,11 +155,9 @@
     .line 7
     new-instance v9, Lnet/huanci/paintlib/manager/GestureManager$GestureFunc;
 
-    const-string v11, "Lj8jIC0sID4mKSA="
+    const-string v11, "FLIP_CANVAS"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     sget v13, Lnet/huanci/paintlib/R$string;->Flip_canvas:I
 

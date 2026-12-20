@@ -45,11 +45,9 @@
     .line 1
     new-instance v0, Lcn/painterclub/colormanager/LocalColorSpace$Model;
 
-    const-string v1, "OjQo"
+    const-string v1, "RGB"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -62,11 +60,9 @@
     .line 2
     new-instance v1, Lcn/painterclub/colormanager/LocalColorSpace$Model;
 
-    const-string v4, "MCow"
+    const-string v4, "XYZ"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     const/4 v5, 0x1
 
@@ -77,11 +73,9 @@
     .line 3
     new-instance v4, Lcn/painterclub/colormanager/LocalColorSpace$Model;
 
-    const-string v6, "JDIo"
+    const-string v6, "LAB"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/4 v7, 0x2
 
@@ -92,11 +86,9 @@
     .line 4
     new-instance v6, Lcn/painterclub/colormanager/LocalColorSpace$Model;
 
-    const-string v8, "Kz4zOw=="
+    const-string v8, "CMYK"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     const/4 v9, 0x4
 

@@ -98,11 +98,9 @@
     :try_start_0
     const-class p1, Landroid/text/style/ImageSpan;
 
-    const-string p2, "BTcYEQUOAxwV"
+    const-string p2, "mDrawable"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
@@ -121,11 +119,9 @@
     .line 7
     const-class p1, Landroid/text/style/DynamicDrawableSpan;
 
-    const-string v0, "BTcYEQUOAxwVOhYM"
+    const-string v0, "mDrawableRef"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 

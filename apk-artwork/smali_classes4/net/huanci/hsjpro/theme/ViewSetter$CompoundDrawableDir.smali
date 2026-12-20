@@ -43,11 +43,9 @@
     .line 1
     new-instance v0, Lnet/huanci/hsjpro/theme/ViewSetter$CompoundDrawableDir;
 
-    const-string v1, "JhwEFQ=="
+    const-string v1, "None"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -58,11 +56,9 @@
     .line 2
     new-instance v1, Lnet/huanci/hsjpro/theme/ViewSetter$CompoundDrawableDir;
 
-    const-string v3, "JBYMBA=="
+    const-string v3, "Left"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -73,11 +69,9 @@
     .line 3
     new-instance v3, Lnet/huanci/hsjpro/theme/ViewSetter$CompoundDrawableDir;
 
-    const-string v5, "PQM="
+    const-string v5, "Up"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -88,11 +82,9 @@
     .line 4
     new-instance v5, Lnet/huanci/hsjpro/theme/ViewSetter$CompoundDrawableDir;
 
-    const-string v7, "OhoNGAY="
+    const-string v7, "Right"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -103,11 +95,9 @@
     .line 5
     new-instance v7, Lnet/huanci/hsjpro/theme/ViewSetter$CompoundDrawableDir;
 
-    const-string v9, "KhweBB0C"
+    const-string v9, "Bottom"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 

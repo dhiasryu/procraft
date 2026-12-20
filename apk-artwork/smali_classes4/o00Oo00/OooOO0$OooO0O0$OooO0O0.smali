@@ -78,11 +78,9 @@
 
     move-result-object v1
 
-    const-string v2, "HQMOEQYKPgACDRUPAhcBAhU="
+    const-string v2, "update_preference"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -98,12 +96,10 @@
     .line 6
     invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->clear()Landroid/content/SharedPreferences$Editor;
 
-    const-string v2, "ARQEHwAKNxUCGxoFHgE="
+    const-string v2, "ignoreVersions"
 
     .line 7
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {v1, v2, v0}, Landroid/content/SharedPreferences$Editor;->putStringSet(Ljava/lang/String;Ljava/util/Set;)Landroid/content/SharedPreferences$Editor;
 

@@ -309,11 +309,10 @@
     .line 26
     iget-object v0, v10, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView$OooOO0O;->OooOoO:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    const-string v1, "j+fRl977h+zwjdfNlcLVhN/I"
+    const-string v1, "画笔最大尺寸"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     invoke-static {}, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView;->access$1300()Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 

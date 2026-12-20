@@ -5478,12 +5478,10 @@
 
     move-result-object v1
 
-    const-string v2, "KSsjIy0/MzUjOyY4NQ=="
+    const-string v2, "AXIS_PRESSURE"
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v2, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
@@ -8271,12 +8269,10 @@
 .method private foreNativeToast()Z
     .locals 2
 
-    const-string v0, "HhocH1I2VkEx"
+    const-string v0, "vivo Y71A"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Landroid/os/Build;->MODEL:Ljava/lang/String;
 
@@ -8286,11 +8282,9 @@
 
     if-nez v0, :cond_1
 
-    const-string v0, "HhocH1I2VkE="
+    const-string v0, "vivo Y71"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 2
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -8611,11 +8605,9 @@
     .line 4
     aget-object p1, p1, v1
 
-    const-string v2, "EA=="
+    const-string v2, "x"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p1, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -10222,11 +10214,9 @@
 
     move-result-object v0
 
-    const-string v2, "HAkoFz83BxUjATgtJkMONCldDjxaBw=="
+    const-string v2, "tzBgMXfeSiKGV1aUY-fO0w"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x2
 
@@ -10281,11 +10271,9 @@
     .line 21
     iget-object v1, p0, Lnet/huanci/paintlib/views/PaintView;->mSelectionBrush:Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v2, "GxYGLxAdFAMY"
+    const-string v2, "sel_brush"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setId(Ljava/lang/String;)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
@@ -10314,12 +10302,10 @@
 
     iput-object v0, p0, Lnet/huanci/paintlib/views/PaintView;->mliquefyBrush:Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "BBobBRcJGA=="
+    const-string v1, "liquefy"
 
     .line 25
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setName(Ljava/lang/String;)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
@@ -11887,11 +11873,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "CQYeH1IOBRRQDhoYAwZPLREJDQFGUBsLWw=="
+    const-string v2, "auto add first Layer, id:"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -12484,11 +12468,9 @@
 
     move-result-object v1
 
-    const-string v2, "DR0OUAEKDRUTHBoFHl5PDxUHSB8LCRcdTVAWCRoGFRY="
+    const-string v2, "end selection, new layer, failed"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Lnet/huanci/paintlib/manager/o00Oo0;->OooO(Ljava/lang/String;)V
 
@@ -12528,11 +12510,9 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "DR0OUAEKDRUTHBoFHl5PDxUHSB8LCRcdTVAZDEk="
+    const-string v5, "end selection, new layer, id:"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -12574,9 +12554,9 @@
 
     iget-boolean v2, v2, Lnet/huanci/paintlib/views/PAINT_PARAMS;->OooOo0O:Z
 
-    const-string v3, "RFMZFR4KAgQ8CQoPAjEAFB4EVQ=="
+    const-string v3, ", selectLayerCount="
 
-    const-string v4, "DR0OUAEKDRUTHBoFHl5PERgfHBw+CQIKXA=="
+    const-string v4, "end selection, photoType="
 
     if-eqz v2, :cond_10
 
@@ -12589,9 +12569,7 @@
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -12599,19 +12577,15 @@
 
     invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v5, v14}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v3, "RFMEFQUjAAkVGjoOTQ=="
+    const-string v3, ", newLayerId="
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -12635,9 +12609,7 @@
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -12645,9 +12617,7 @@
 
     invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -19871,12 +19841,10 @@
 .method private loadDraft(I)V
     .locals 2
 
-    const-string v0, "jt7Jle7HhPrQgM7XmP/mhtjP"
+    const-string v0, "正在加载草稿"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p0, v0}, Lnet/huanci/paintlib/views/PaintView;->showLoadingDialogOnUiThread(Ljava/lang/String;)V
 
@@ -21525,11 +21493,10 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v16, "HVMYFRYATVARCwcDHxxV"
+    const-string v16, "u redo, action:"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v16
 
     invoke-virtual {v4, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -21537,11 +21504,10 @@
 
     move-result-object v9
 
-    const-string v16, "HAoaFVwIDh8XBBYLABscTxMfBVw="
+    const-string v16, "type.googleapis.com/"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v16
 
     const-string v10, ""
 
@@ -21838,12 +21804,10 @@
     :cond_6
     const/4 v9, 0x2
 
-    const-string v3, "GxYGHBMWBAI="
+    const-string v3, "sellayer"
 
     .line 42
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1}, Lnet/huanci/paintlib/model/DrawModel$DrawLine;->getLayerId()Ljava/lang/String;
 
@@ -33752,11 +33716,9 @@
 
     invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v9, "GhYOH1IKGRMVGAcDHxxDQR0VGwALFxdV"
+    const-string v9, "redo exception, message:"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -34259,11 +34221,10 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v16, "HVMfHhYATVARCwcDHxxV"
+    const-string v16, "u undo, action:"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v16
 
     invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -34271,11 +34232,10 @@
 
     move-result-object v8
 
-    const-string v16, "HAoaFVwIDh8XBBYLABscTxMfBVw="
+    const-string v16, "type.googleapis.com/"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v16
 
     invoke-virtual {v8, v10, v5}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
@@ -34742,12 +34702,10 @@
     move/from16 v26, v7
 
     :try_start_e
-    const-string v1, "GxYGHBMWBAI="
+    const-string v1, "sellayer"
 
     .line 51
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v8}, Lnet/huanci/paintlib/model/DrawModel$DrawLine;->getLayerId()Ljava/lang/String;
 
@@ -52510,11 +52468,9 @@
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "HR0OH1IKGRMVGAcDHxxDQR0VGwALFxdV"
+    const-string v6, "undo exception, message:"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -52937,12 +52893,10 @@
 
     invoke-static {v1, v11}, Lnet/huanci/paintlib/manager/oo0o0Oo;->OooOo(Lnet/huanci/paintlib/model/DrawInfo;Z)V
 
-    const-string v1, "VU5XTU9SExUDHBwYFS0cFRECHA=="
+    const-string v1, "======restore_start"
 
     .line 22
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1}, Lnet/huanci/paintlib/manager/oo0o0Oo;->Oooo00O(Ljava/lang/String;)V
 
@@ -53101,11 +53055,9 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "GhYZBB0dBEo="
+    const-string v4, "restore:"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -53225,12 +53177,10 @@
     goto/16 :goto_1
 
     :cond_b
-    const-string v1, "VU5XTU9SExUDHBwYFS0KDxQ="
+    const-string v1, "======restore_end"
 
     .line 41
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1}, Lnet/huanci/paintlib/manager/oo0o0Oo;->Oooo00O(Ljava/lang/String;)V
 
@@ -53589,11 +53539,9 @@
 
     move-result-object v2
 
-    const-string v3, "CQYeH1IJCAhQDAELFgZBT14="
+    const-string v3, "auto fix draft..."
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Lnet/huanci/paintlib/manager/o00Oo0;->OooO(Ljava/lang/String;)V
 
@@ -56965,12 +56913,10 @@
 
     move-result-object v18
 
-    const-string v11, "HBYSBAcdBAM="
+    const-string v11, "textures"
 
     .line 176
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     invoke-virtual {v0, v11}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -56978,11 +56924,9 @@
 
     if-nez v11, :cond_49
 
-    const-string v11, "GAA="
+    const-string v11, "ps"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     invoke-virtual {v0, v11}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -56990,11 +56934,9 @@
 
     if-nez v11, :cond_49
 
-    const-string v11, "GAc="
+    const-string v11, "pt"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     invoke-virtual {v0, v11}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -57102,12 +57044,10 @@
 
     move-result-object v18
 
-    const-string v0, "HBYSBAcdBAM="
+    const-string v0, "textures"
 
     .line 182
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v11, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -57115,11 +57055,9 @@
 
     if-nez v0, :cond_4c
 
-    const-string v0, "GAA="
+    const-string v0, "ps"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v11, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -57127,11 +57065,9 @@
 
     if-nez v0, :cond_4c
 
-    const-string v0, "GAc="
+    const-string v0, "pt"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v11, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -59101,11 +59037,9 @@
 
     :cond_2
     :goto_1
-    const-string v0, "Nx4="
+    const-string v0, "_m"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     :goto_2
     invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -59167,12 +59101,10 @@
     :goto_3
     if-eqz v13, :cond_d
 
-    const-string v2, "AAAA"
+    const-string v2, "hsj"
 
     .line 9
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v5, v13, Lnet/huanci/paintlib/utils/DraftIOHelpder$OooO0OO;->OooO00o:Ljava/lang/String;
 
@@ -59361,21 +59293,17 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "GxYJLxEAFB4EUg=="
+    const-string v5, "sec_count:"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v0, "DBoYBAsdFUo="
+    const-string v0, "dirtyrt:"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -59486,12 +59414,10 @@
 
     if-nez v2, :cond_e
 
-    const-string v2, "ABYLFBcdFgIfBhQ="
+    const-string v2, "headerwrong"
 
     .line 32
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v2}, Lnet/huanci/paintlib/manager/oo0o0Oo;->Oooo00O(Ljava/lang/String;)V
 
@@ -59640,12 +59566,10 @@
     goto :goto_9
 
     :cond_d
-    const-string v0, "GxYGHBMWBAI="
+    const-string v0, "sellayer"
 
     .line 46
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -59653,12 +59577,10 @@
 
     if-nez v0, :cond_e
 
-    const-string v0, "GhYLFBQGDRUvDQEYHwA="
+    const-string v0, "readfile_error"
 
     .line 47
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lnet/huanci/paintlib/manager/oo0o0Oo;->Oooo00O(Ljava/lang/String;)V
 
@@ -65856,11 +65778,9 @@
     .line 80
     iget-object v0, v15, Lnet/huanci/paintlib/views/PaintView;->mCurrDrawLineBuilder:Lnet/huanci/paintlib/model/DrawModel$DrawLine$Builder;
 
-    const-string v2, "GxYGHBMWBAI="
+    const-string v2, "sellayer"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Lnet/huanci/paintlib/model/DrawModel$DrawLine$Builder;->setLayerId(Ljava/lang/String;)Lnet/huanci/paintlib/model/DrawModel$DrawLine$Builder;
 
@@ -65870,11 +65790,9 @@
     .line 81
     iget-object v0, v15, Lnet/huanci/paintlib/views/PaintView;->mCurrDrawLineBuilder:Lnet/huanci/paintlib/model/DrawModel$DrawLine$Builder;
 
-    const-string v2, "DhoGHBMWBAI="
+    const-string v2, "fillayer"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Lnet/huanci/paintlib/model/DrawModel$DrawLine$Builder;->setLayerId(Ljava/lang/String;)Lnet/huanci/paintlib/model/DrawModel$DrawLine$Builder;
 
@@ -66050,11 +65968,9 @@
     :cond_29
     iget-object v0, v15, Lnet/huanci/paintlib/views/PaintView;->mCurrDrawLineBuilder:Lnet/huanci/paintlib/model/DrawModel$DrawLine$Builder;
 
-    const-string v2, "BBobHBMWBAI="
+    const-string v2, "liqlayer"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Lnet/huanci/paintlib/model/DrawModel$DrawLine$Builder;->setLayerId(Ljava/lang/String;)Lnet/huanci/paintlib/model/DrawModel$DrawLine$Builder;
 
@@ -82914,12 +82830,10 @@
 
     if-lt v0, v1, :cond_0
 
-    const-string p0, "DQEYHwBe"
+    const-string p0, "error1"
 
     .line 2
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-static {p0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -82990,12 +82904,10 @@
     goto :goto_0
 
     :cond_2
-    const-string v1, "DQEYHwBd"
+    const-string v1, "error2"
 
     .line 10
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -85353,12 +85265,10 @@
 
     if-nez v0, :cond_3
 
-    const-string v1, "DhIDHBcL"
+    const-string v1, "failed"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     goto :goto_2
 
@@ -85400,31 +85310,25 @@
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "CRcOLxUdDgUARFMDFEg="
+    const-string v6, "add_group, id:"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "RFMaEQAKDwQ5DE4="
+    const-string v1, ", parentId="
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "RFMeEQAIBAQ5DE4="
+    const-string v1, ", targetId="
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -87222,21 +87126,17 @@
 
     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v3, "Mw=="
+    const-string v3, "["
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v3, "NQ=="
+    const-string v3, "]"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -87949,12 +87849,10 @@
 
     iput-object v4, v8, Lnet/huanci/paintlib/views/o0O00O;->OooOO0O:Lo00o00Oo/OooOOOO;
 
-    const-string v10, "GxYGHBMWBAI="
+    const-string v10, "sellayer"
 
     .line 75
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     invoke-virtual {v4, v10}, Lo00o00Oo/OooOOOO;->o00oO0O(Ljava/lang/String;)V
 
@@ -88310,11 +88208,9 @@
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v10, "WUNaQEI="
+    const-string v10, "10000"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     invoke-virtual {v7, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -94169,12 +94065,10 @@
     goto :goto_0
 
     :cond_4
-    const-string p1, "CwEPEQYKBQIRDgc="
+    const-string p1, "createdraft"
 
     .line 12
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lnet/huanci/paintlib/manager/oo0o0Oo;->Oooo00O(Ljava/lang/String;)V
 
@@ -104881,11 +104775,9 @@
 
     move-result-object v0
 
-    const-string v1, "HVMMGQpPBQIRDgdEXlw="
+    const-string v1, "u fix draft..."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/manager/o00Oo0;->OooO(Ljava/lang/String;)V
 
@@ -122990,11 +122882,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "BRYYFxcwCAQVBQA1BB0wDxUHNxQYHwcfTVADHRAJFRcLTVAZDEk="
+    const-string v3, "merge_items_to_new_group, succeed, id:"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -123018,11 +122908,9 @@
 
     move-result-object v0
 
-    const-string v1, "BRYYFxcwCAQVBQA1BB0wDxUHNxQYHwcfTVAWCRoGFRY="
+    const-string v1, "merge_items_to_new_group, failed"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/manager/o00Oo0;->OooO(Ljava/lang/String;)V
 
@@ -124022,12 +123910,10 @@
     invoke-virtual {v0, v1, v2}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setPaintTime(J)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
     :cond_1
-    const-string v0, "GBIDHgYfAAUDDQ=="
+    const-string v0, "paintpause"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lnet/huanci/paintlib/manager/oo0o0Oo;->Oooo00O(Ljava/lang/String;)V
 
@@ -124447,12 +124333,10 @@
     invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
     :cond_0
-    const-string v0, "GBIDHgYdBAMFBRY="
+    const-string v0, "paintresume"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lnet/huanci/paintlib/manager/oo0o0Oo;->Oooo00O(Ljava/lang/String;)V
 
@@ -124665,11 +124549,9 @@
 
     if-nez v3, :cond_1
 
-    const-string v3, "Lz81NSo7PgMYCRcPAi0JExEdDREfFhQKEy8WDQcJGA=="
+    const-string v3, "GL_EXT_shader_framebuffer_fetch"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -124696,11 +124578,9 @@
 
     if-nez v3, :cond_2
 
-    const-string v3, "Lz81MSAiPgMYCRcPAi0JExEdDREfFhQKEy8WDQcJGA=="
+    const-string v3, "GL_ARM_shader_framebuffer_fetch"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -128140,27 +128020,23 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "jfXvld/3hcj9gMXZn87j"
+    const-string v1, "内存不足，"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     if-eqz p26, :cond_38
 
-    const-string v1, "gfPjlf7VhNTBgMfP"
+    const-string v1, "选区失败"
 
     :goto_31
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     goto :goto_32
 
     :cond_38
-    const-string v1, "jdLBmPvdhNTBgMfP"
+    const-string v1, "填色失败"
 
     goto :goto_31
 
@@ -131204,11 +131080,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "HVMZEQQKQREDSBcYERQbTVAEVQ=="
+    const-string v2, "u save as draft, t="
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -131288,12 +131162,10 @@
     :cond_0
     move-object v6, v0
 
-    const-string v0, "ChYNGRwwEhEGDRcYERQb"
+    const-string v0, "begin_savedraft"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lnet/huanci/paintlib/manager/oo0o0Oo;->Oooo00O(Ljava/lang/String;)V
 
@@ -132548,12 +132420,10 @@
     if-nez v0, :cond_7
 
     :try_start_0
-    const-string p1, "GhwFHRYOFRFQBgYGHA=="
+    const-string p1, "roomdata null"
 
     .line 37
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lnet/huanci/paintlib/utils/MpLogManager;->OooO00o(Ljava/lang/String;)V
     :try_end_0
@@ -137044,11 +136914,9 @@
 
     if-ne v4, v13, :cond_c
 
-    const-string v4, "BBobBRcJGA=="
+    const-string v4, "liquefy"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v2}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getName()Ljava/lang/String;
 

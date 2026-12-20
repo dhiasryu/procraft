@@ -215,12 +215,10 @@
 .method public createQuery()Ljava/lang/String;
     .locals 1
 
-    const-string v0, "IT05NSA7QT8iSCEvID4uIjVQIT0+P1IPBQIRDgc1ERwLPhYfBBcPAi0CDhQZDgo1AhcMDgIUCFNCEBsLAVwQHQAPAjsLAVwQHAoaFRJDAQQZBRYKXBIfAAIRBUIKXBIfAAIRBUEKXBIfAAIRBUAKXBIfAAIRBUcKXBIfAAIRBUYKWVI5IDwlLSBKWBwaDRwZDltVXFJfSFxPRExGT15QTU9cV19VXE1G"
+    const-string v0, "INSERT OR REPLACE INTO `draft_and_folder_modify_record` (`id`,`userId`,`type`,`time`,`param1`,`param2`,`param3`,`param4`,`param5`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?)"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     return-object v0
 .end method

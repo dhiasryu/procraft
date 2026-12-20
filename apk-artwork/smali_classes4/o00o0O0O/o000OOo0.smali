@@ -11,11 +11,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "OxsLFBcdNAQZBAA="
+    const-string v0, "ShaderUtils"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0O0O/o000OOo0;->OooO00o:Ljava/lang/String;
 
@@ -72,12 +70,10 @@
     .line 3
     invoke-static {v0, p0}, Landroid/opengl/GLES30;->glAttachShader(II)V
 
-    const-string p0, "KQceEREHQRMfBQMfBBdPMhgRDBYY"
+    const-string p0, "Attach compute Shader"
 
     .line 4
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-static {p0}, Lo00o0O0O/o000OOo0;->OooO00o(Ljava/lang/String;)V
 
@@ -105,11 +101,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "KxwfHBZPDx8ESB8DHhlPEQIfDwELHUg="
+    const-string v2, "Could not link program:"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -251,24 +245,20 @@
     .line 8
     invoke-static {p3, p1}, Landroid/opengl/GLES30;->glAttachShader(II)V
 
-    const-string p1, "KQceEREHQSYVGgcPCFI8CREUDQE="
+    const-string p1, "Attach Vertex Shader"
 
     .line 9
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lo00o0O0O/o000OOo0;->OooO00o(Ljava/lang/String;)V
 
     .line 10
     invoke-static {p3, p0}, Landroid/opengl/GLES30;->glAttachShader(II)V
 
-    const-string p0, "KQceEREHQTYCCRQHFRwbQSMYCRcPAg=="
+    const-string p0, "Attach Fragment Shader"
 
     .line 11
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-static {p0}, Lo00o0O0O/o000OOo0;->OooO00o(Ljava/lang/String;)V
 
@@ -296,11 +286,9 @@
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "KxwfHBZPDx8ESB8DHhlPEQIfDwELHUg="
+    const-string v0, "Could not link program:"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -386,12 +374,10 @@
     invoke-virtual {p0}, Ljava/io/IOException;->printStackTrace()V
 
     :goto_0
-    const-string p0, "NAE2Hg=="
+    const-string p0, "\\r\\n"
 
     .line 7
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     const-string v0, "\n"
 
@@ -547,11 +533,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "KxwfHBZPDx8ESBAFHQIGDRVQGxsLFBcdWw=="
+    const-string v3, "Could not compile shader:"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -573,11 +557,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "Lz8vI0FfQTUCGhwYSg=="
+    const-string v3, "GLES30 Error:"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

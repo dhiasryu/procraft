@@ -11,11 +11,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "PQEDJQYGDQ=="
+    const-string v0, "UriUtil"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00OOOO0;->OooO00o:Ljava/lang/String;
 
@@ -25,12 +23,10 @@
 .method public static OooO(Landroid/net/Uri;)Z
     .locals 1
 
-    const-string v0, "CxwHXhMBBQIfARdEFQobBAIeCR8ZBB0dABcVRhcFEwcCBB4EGw=="
+    const-string v0, "com.android.externalstorage.documents"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0}, Landroid/net/Uri;->getAuthority()Ljava/lang/String;
 
@@ -190,9 +186,9 @@
 .method public static OooO0O0(Landroid/content/Context;Landroid/net/Uri;Ljava/lang/String;)I
     .locals 7
 
-    const-string v0, "CxwaCScdCDYZBBZQUBEOFRMYSDolNQoMBAAEARwEUAUHBB5QCx8FAxdPDgUEGAYeIwYdBBEdRg=="
+    const-string v0, "copyUriFile: catch IOException when close outputStream."
 
-    const-string v1, "CxwaCScdCDYZBBZQUBEOFRMYSDolNQoMBAAEARwEUAUHBB5QCx8FAxdPCB4AHQc5BAAKAB1e"
+    const-string v1, "copyUriFile: catch IOException when close inputStream."
 
     const/4 v2, 0x0
 
@@ -223,11 +219,9 @@
     .line 4
     sget-object p0, Lo00Oo00/o00OOOO0;->OooO00o:Ljava/lang/String;
 
-    const-string p1, "CxwaCScdCDYZBBZQUAEOFxU2AR8PUBEdBBEEDVMMERsDBBRe"
+    const-string p1, "copyUriFile: saveFile create failed."
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p0, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -244,11 +238,9 @@
     .line 6
     sget-object p0, Lo00Oo00/o00OOOO0;->OooO00o:Ljava/lang/String;
 
-    const-string p1, "CxwaCScdCDYZBBZQUAEOFxUgCQcCUBscQR4fHFMaHxsBFVAEB1MLUBQGDRVe"
+    const-string p1, "copyUriFile: savePath is not point to a file."
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p0, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -310,9 +302,8 @@
     :catch_0
     sget-object p0, Lo00Oo00/o00OOOO0;->OooO00o:Ljava/lang/String;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v1
 
     invoke-static {p0, p2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -332,9 +323,8 @@
     :catch_1
     sget-object p0, Lo00Oo00/o00OOOO0;->OooO00o:Ljava/lang/String;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
     invoke-static {p0, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -385,11 +375,9 @@
     :try_start_5
     sget-object p0, Lo00Oo00/o00OOOO0;->OooO00o:Ljava/lang/String;
 
-    const-string p2, "CxwaCScdCDYZBBZQUBEOFRMYSDolNQoMBAAEARwEXg=="
+    const-string p2, "copyUriFile: catch IOException."
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p0, p2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_5
@@ -409,9 +397,8 @@
     :catch_5
     sget-object p0, Lo00Oo00/o00OOOO0;->OooO00o:Ljava/lang/String;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v1
 
     invoke-static {p0, p2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -434,9 +421,8 @@
     :catch_6
     sget-object p0, Lo00Oo00/o00OOOO0;->OooO00o:Ljava/lang/String;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
     invoke-static {p0, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -465,9 +451,7 @@
     :catch_7
     sget-object p2, Lo00Oo00/o00OOOO0;->OooO00o:Ljava/lang/String;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {p2, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -490,9 +474,8 @@
     :catch_8
     sget-object p1, Lo00Oo00/o00OOOO0;->OooO00o:Ljava/lang/String;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v0
 
     invoke-static {p1, p2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -533,12 +516,10 @@
 .method public static OooO0Oo(Landroid/content/Context;Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;
     .locals 8
 
-    const-string v0, "NxcLBBM="
+    const-string v0, "_data"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x1
 
@@ -673,7 +654,7 @@
 
     move-result v2
 
-    const-string v4, "Ug=="
+    const-string v4, ":"
 
     const/4 v5, 0x1
 
@@ -687,9 +668,7 @@
     move-result-object v2
 
     .line 6
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v2, v4}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -698,12 +677,10 @@
     .line 7
     aget-object v4, v2, v6
 
-    const-string v6, "GAEDHRMdGA=="
+    const-string v6, "primary"
 
     .line 8
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v6, v4}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
@@ -722,11 +699,9 @@
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    const-string p1, "Rw=="
+    const-string p1, "/"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -753,12 +728,10 @@
 
     move-result-object p1
 
-    const-string p2, "CxwEBBcBFUpfRxcFBxwDDhEUG1waBRADCBMvDBwdHh4AABQD"
+    const-string p2, "content://downloads/public_downloads"
 
     .line 12
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p2}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
 
@@ -797,9 +770,8 @@
     move-result-object p1
 
     .line 16
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v4
 
     invoke-virtual {p1, p2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -808,12 +780,10 @@
     .line 17
     aget-object p2, p1, v6
 
-    const-string v1, "AR4LFxc="
+    const-string v1, "image"
 
     .line 18
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -827,12 +797,10 @@
     goto :goto_0
 
     :cond_5
-    const-string v1, "HhoOFR0="
+    const-string v1, "video"
 
     .line 20
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -846,12 +814,10 @@
     goto :goto_0
 
     :cond_6
-    const-string v1, "CQYOGR0="
+    const-string v1, "audio"
 
     .line 22
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -864,12 +830,10 @@
 
     :cond_7
     :goto_0
-    const-string p2, "NxoOTU0="
+    const-string p2, "_id=?"
 
     .line 24
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     new-array v1, v5, [Ljava/lang/String;
 
@@ -898,12 +862,10 @@
     return-object p0
 
     :cond_9
-    const-string p2, "CxwEBBcBFQ=="
+    const-string p2, "content"
 
     .line 28
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1}, Landroid/net/Uri;->getScheme()Ljava/lang/String;
 
@@ -949,12 +911,10 @@
     return-object p0
 
     :cond_b
-    const-string p0, "DhoGFQ=="
+    const-string p0, "file"
 
     .line 33
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {p1}, Landroid/net/Uri;->getScheme()Ljava/lang/String;
 
@@ -1016,12 +976,10 @@
     goto :goto_0
 
     :cond_1
-    const-string v2, "DhoGFQ=="
+    const-string v2, "file"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1037,12 +995,10 @@
     goto :goto_0
 
     :cond_2
-    const-string v2, "CxwEBBcBFQ=="
+    const-string v2, "content"
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1056,12 +1012,11 @@
 
     const/4 v1, 0x0
 
-    const-string v8, "NxcLBBM="
+    const-string v8, "_data"
 
     .line 6
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v8
 
     aput-object v2, v4, v1
 
@@ -1092,9 +1047,8 @@
     if-eqz p1, :cond_3
 
     .line 9
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v8
 
     invoke-interface {p0, p1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -1123,12 +1077,10 @@
 .method public static OooO0oo(Landroid/net/Uri;)Z
     .locals 1
 
-    const-string v0, "CxwHXhMBBQIfARdEAAAAFxkUDQEZXhYAFh4cBxIOA1wLDhMFBRYEBAE="
+    const-string v0, "com.android.providers.downloads.documents"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0}, Landroid/net/Uri;->getAuthority()Ljava/lang/String;
 
@@ -1144,12 +1096,10 @@
 .method public static OooOO0(Landroid/net/Uri;)Z
     .locals 1
 
-    const-string v0, "CxwHXhUADhccDV0LHhYdDhkURhIaAAFBERgfHBwZXhEADwQVBgc="
+    const-string v0, "com.google.android.apps.photos.content"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0}, Landroid/net/Uri;->getAuthority()Ljava/lang/String;
 
@@ -1165,12 +1115,10 @@
 .method public static OooOO0O(Landroid/net/Uri;)Z
     .locals 1
 
-    const-string v0, "CxwHXhMBBQIfARdEAAAAFxkUDQEZXh8KBRkRRhcFEwcCBB4EGw=="
+    const-string v0, "com.android.providers.media.documents"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0}, Landroid/net/Uri;->getAuthority()Ljava/lang/String;
 
@@ -1191,11 +1139,9 @@
 
     move-result-object v0
 
-    const-string v1, "DhoGFQ=="
+    const-string v1, "file"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1222,11 +1168,9 @@
 
     move-result-object v0
 
-    const-string v2, "CxwEBBcBFQ=="
+    const-string v2, "content"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1255,11 +1199,9 @@
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "RxAFAAswBxkcDQ=="
+    const-string v0, "/copy_file"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1267,12 +1209,11 @@
 
     move-result-object v0
 
-    const-string v2, "CxwaCRQGDRUvBBIZBC0MDgAJNwcDHRc="
+    const-string v2, "copyfile_last_copy_time"
 
     .line 6
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
     const-wide/16 v4, 0x0
 
@@ -1345,12 +1286,10 @@
 
     if-eqz v4, :cond_5
 
-    const-string v4, "NxcDAwIDAAkvBhIHFQ=="
+    const-string v4, "_display_name"
 
     .line 15
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-interface {v3, v4}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -1383,11 +1322,9 @@
 
     invoke-virtual {v7, v8, v9}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    const-string v8, "Nw=="
+    const-string v8, "_"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1422,9 +1359,7 @@
 
     .line 23
     :goto_0
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v2, v5, v6}, Lo00Oo00/o00OO0OO;->o000O0(Ljava/lang/String;J)V
     :try_end_0

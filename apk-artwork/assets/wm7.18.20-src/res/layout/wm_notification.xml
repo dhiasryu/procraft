@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.wangmai.common.view.SwipeLinearLayout android:orientation="horizontal" android:id="@id/ll_notification" android:background="@drawable/wm_notification_bg" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="10.0dp" android:layout_marginRight="10.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_gravity="center" android:id="@id/notification_img" android:layout_width="45.0dp" android:layout_height="45.0dp" android:layout_marginLeft="10.0dp" android:layout_marginTop="10.0dp" android:layout_marginBottom="10.0dp" android:adjustViewBounds="true" />
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginLeft="10.0dp" android:layout_marginTop="10.0dp" android:layout_marginBottom="10.0dp" android:layout_weight="1.0">
+        <TextView android:textSize="14.0sp" android:textColor="#000000" android:ellipsize="end" android:id="@id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" />
+        <TextView android:textSize="12.0sp" android:textColor="#000000" android:ellipsize="end" android:layout_gravity="bottom" android:id="@id/tv_desc" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginTop="5.0dp" android:maxLines="2" />
+    </LinearLayout>
+    <TextView android:textSize="10.0sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.0dp" android:layout_marginTop="10.0dp" android:layout_marginRight="10.0dp" android:text="刚刚" />
+</com.wangmai.common.view.SwipeLinearLayout>

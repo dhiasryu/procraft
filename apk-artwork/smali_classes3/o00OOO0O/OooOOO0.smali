@@ -184,12 +184,10 @@
 .method public OooO0Oo(Landroid/content/Context;)V
     .locals 5
 
-    const-string v0, "AR0aBQY="
+    const-string v0, "input"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -418,12 +416,10 @@
 
     move-result-object v1
 
-    const-string v2, "MBoLHx8GQSBIWTBKIBcBQT0fHQAP"
+    const-string v2, "Xiaomi P81C Pen Mouse"
 
     .line 12
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v2, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
@@ -431,11 +427,9 @@
 
     if-nez v2, :cond_1
 
-    const-string v2, "EBoLHx8GQRYfCwYZUAIKD1AAGhw="
+    const-string v2, "xiaomi focus pen pro"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -558,12 +552,11 @@
 
     if-ne v1, v2, :cond_1
 
-    const-string p1, "I0JCmefQh/z5QQ=="
+    const-string p1, "K1(长按)"
 
     .line 5
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, p1
 
     goto/16 :goto_0
 
@@ -577,12 +570,11 @@
 
     if-ne v1, v2, :cond_2
 
-    const-string p1, "I0E="
+    const-string p1, "K2"
 
     .line 7
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, p1
 
     goto/16 :goto_0
 
@@ -596,12 +588,11 @@
 
     if-ne v1, v2, :cond_3
 
-    const-string p1, "I0A="
+    const-string p1, "K3"
 
     .line 9
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, p1
 
     goto/16 :goto_0
 
@@ -615,12 +606,11 @@
 
     if-ne p1, v1, :cond_9
 
-    const-string p1, "I0c="
+    const-string p1, "K4"
 
     .line 11
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, p1
 
     goto/16 :goto_0
 
@@ -700,12 +690,10 @@
 
     if-eqz v3, :cond_5
 
-    const-string p1, "I0Y="
+    const-string p1, "K5"
 
     .line 19
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     return-object p1
 
@@ -758,12 +746,10 @@
 
     if-eqz v3, :cond_6
 
-    const-string p1, "OkKPx9SJ9vs="
+    const-string p1, "R1左旋"
 
     .line 24
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     return-object p1
 
@@ -816,12 +802,10 @@
 
     if-eqz v3, :cond_7
 
-    const-string p1, "OkKP/8GJ9vs="
+    const-string p1, "R1右旋"
 
     .line 29
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     return-object p1
 
@@ -874,12 +858,10 @@
 
     if-eqz p1, :cond_9
 
-    const-string p1, "OkGPx9SJ9vs="
+    const-string p1, "R2左旋"
 
     .line 34
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     return-object p1
 
@@ -988,12 +970,10 @@
 
     if-eqz p1, :cond_9
 
-    const-string p1, "OkGP/8GJ9vs="
+    const-string p1, "R2右旋"
 
     .line 45
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     return-object p1
 
@@ -1007,12 +987,10 @@
 
     if-eqz p1, :cond_0
 
-    const-string v0, "AR0aBQY="
+    const-string v0, "input"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -1034,12 +1012,10 @@
 
     if-eqz p1, :cond_0
 
-    const-string v0, "AR0aBQY="
+    const-string v0, "input"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 

@@ -40,12 +40,10 @@
     .line 1
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    const-string v0, "PScsXUo="
+    const-string v0, "UTF-8"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Ljava/nio/charset/Charset;->forName(Ljava/lang/String;)Ljava/nio/charset/Charset;
 
@@ -302,11 +300,9 @@
 
     if-nez v0, :cond_3
 
-    const-string v0, "Mw=="
+    const-string v0, "["
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -334,12 +330,10 @@
 
     if-ne v0, v1, :cond_1
 
-    const-string p1, "HBwBFRw="
+    const-string p1, "token"
 
     .line 13
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p2, p1}, Lokhttp3/HttpUrl;->queryParameter(Ljava/lang/String;)Ljava/lang/String;
 
@@ -348,20 +342,16 @@
     .line 14
     new-instance p2, Landroid/content/Intent;
 
-    const-string v0, "BhYeXhoaAB4TAV0CAxgfEx9eHBhEGRwZABwZDA=="
+    const-string v0, "net.huanci.hsjpro.tk.invalid"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p2, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    const-string v0, "HBg="
+    const-string v0, "tk"
 
     .line 15
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p2, v0, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
@@ -392,20 +382,16 @@
     .line 19
     new-instance p2, Landroid/content/Intent;
 
-    const-string v0, "BhYeXhoaAB4TAV0CAxhBEh0DRhoEBhMDCBQ="
+    const-string v0, "net.huanci.hsj.sms.invalid"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p2, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    const-string v0, "Gx4Z"
+    const-string v0, "sms"
 
     .line 20
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     if-nez p1, :cond_2
 
@@ -439,11 +425,9 @@
 
     move-result-object p1
 
-    const-string p2, "OhYMFQAKEw=="
+    const-string p2, "Referer"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     sget-object v0, Lo00OO0o0/OooOo;->Oooo0O0:Ljava/lang/String;
 

@@ -33,12 +33,10 @@
     .line 2
     iput-object v0, p0, Lo00o0/OooOO0O;->OooO00o:Ljava/lang/String;
 
-    const-string v0, "UDE6Iw=="
+    const-string v0, "8BPS"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0/OooOO0O;->OooO0O0:Ljava/lang/String;
 
@@ -76,12 +74,10 @@
     .line 9
     iput-object v0, p0, Lo00o0/OooOO0O;->OooO00o:Ljava/lang/String;
 
-    const-string v0, "UDE6Iw=="
+    const-string v0, "8BPS"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0/OooOO0O;->OooO0O0:Ljava/lang/String;
 
@@ -260,12 +256,10 @@
 .method public OooO0oO()Z
     .locals 5
 
-    const-string v0, "UDE6Iw=="
+    const-string v0, "8BPS"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lo00o0/OooOO0O;->OooO0O0:Ljava/lang/String;
 
@@ -277,12 +271,10 @@
 
     if-nez v0, :cond_0
 
-    const-string v0, "juTKlufnhur0OCAultLThMz/juXtlMnZ"
+    const-string v0, "无效的PSD格式文件"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0/OooOO0O;->OooO00o:Ljava/lang/String;
 
@@ -296,12 +288,10 @@
 
     if-eq v0, v2, :cond_1
 
-    const-string v0, "jMvnlubAh/zxj+nul/vnh+zc"
+    const-string v0, "不支持的版本"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0/OooOO0O;->OooO00o:Ljava/lang/String;
 
@@ -315,12 +305,10 @@
 
     if-ge v0, v3, :cond_2
 
-    const-string v0, "juTKlufnhur0gfPwmfP8h+XA"
+    const-string v0, "无效的通道数"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0/OooOO0O;->OooO00o:Ljava/lang/String;
 
@@ -362,12 +350,10 @@
 
     if-eq v0, v4, :cond_5
 
-    const-string v0, "jMvnlubAh/zxj+numfL1iPHjjsTblcjJ"
+    const-string v0, "不支持的通道深度"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0/OooOO0O;->OooO00o:Ljava/lang/String;
 
@@ -383,12 +369,10 @@
 
     if-eq v0, v3, :cond_6
 
-    const-string v0, "jMvnlubAh/zxj+numdDzifnCjtvLlc7g"
+    const-string v0, "不支持的颜色模式"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0/OooOO0O;->OooO00o:Ljava/lang/String;
 
@@ -399,12 +383,10 @@
 
     :cond_7
     :goto_0
-    const-string v0, "jMvnlubAh/zxj+nul+bUhMjzgdjylcjJ"
+    const-string v0, "不支持的画布高度"
 
     .line 13
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0/OooOO0O;->OooO00o:Ljava/lang/String;
 
@@ -412,12 +394,10 @@
 
     :cond_8
     :goto_1
-    const-string v0, "jMvnlubAh/zxj+nul+bUhMjzjd3XlcjJ"
+    const-string v0, "不支持的画布宽度"
 
     .line 14
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00o0/OooOO0O;->OooO00o:Ljava/lang/String;
 

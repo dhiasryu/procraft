@@ -60,12 +60,10 @@
 
     if-eqz v0, :cond_0
 
-    const-string p1, "gNzdmMz8hPXVj+fRl977hsv0jePnld/4"
+    const-string p1, "请输入画笔组名字"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

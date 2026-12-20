@@ -51,11 +51,9 @@
     :cond_0
     new-instance p0, Ljava/lang/NullPointerException;
 
-    const-string v0, "BRIaABcdQU1NSB0fHB4="
+    const-string v0, "mapper == null"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p0, v0}, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
 

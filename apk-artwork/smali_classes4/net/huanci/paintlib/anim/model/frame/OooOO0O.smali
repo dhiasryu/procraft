@@ -67,19 +67,15 @@
         }
     .end annotation
 
-    const-string v0, "GBIDHgY5CBUH"
+    const-string v0, "paintView"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "BBITFQAmDxYfKgYDHBYKEw=="
+    const-string v0, "layerInfoBuilder"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p7, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -245,11 +241,9 @@
 
     move-result-object v5
 
-    const-string v6, "BhYdMgcGDRQVGltD"
+    const-string v6, "newBuilder()"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-static {v5, v6}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -304,11 +298,9 @@
 .method public static final Oooo0OO(Lnet/huanci/paintlib/anim/model/frame/OooOO0O;Z)Lo00o00Oo/OooOo;
     .locals 14
 
-    const-string v0, "TAcCGQEwEwUeKxIeExoGDxc="
+    const-string v0, "$this_runCatching"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -427,11 +419,9 @@
 
     move-object/from16 v0, p0
 
-    const-string v1, "HBsDA1Zf"
+    const-string v1, "this$0"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -1370,11 +1360,9 @@
     :cond_6
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v2, "GhYZBB0dBFAWCRoGFRY="
+    const-string v2, "restore failed"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v0, v2}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

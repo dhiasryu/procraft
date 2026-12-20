@@ -42,12 +42,10 @@
 .method public onClick(Landroid/view/View;)V
     .locals 3
 
-    const-string p1, "AhIcEQEMExkAHEkPFBsbMQIfDAYJBFpIREFUG1RD"
+    const-string p1, "javascript:editProduct('%1$s')"
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     const/4 v0, 0x1
 

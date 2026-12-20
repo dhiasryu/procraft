@@ -63,11 +63,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "DxYeAAAAEVA="
+    const-string v3, "getprop "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -195,11 +193,9 @@
 
     if-nez v1, :cond_1
 
-    const-string v1, "Lh8THRc="
+    const-string v1, "Flyme"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -224,12 +220,10 @@
 
     aget-object v4, v0, v3
 
-    const-string v5, "NiheXUsyPV5YNBdBLFxGSiwjQg=="
+    const-string v5, "^[4-9]\\.(\\d+\\.)+\\S*"
 
     .line 5
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
 
@@ -253,12 +247,10 @@
 .method public static OooO0o0()Z
     .locals 2
 
-    const-string v0, "GhxEHRsaCF4FAV0cFQAcCB8eRhAFFBc="
+    const-string v0, "ro.miui.ui.version.code"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lo00Oo0o0/o000OOo;->OooO0O0(Ljava/lang/String;)Ljava/lang/String;
 

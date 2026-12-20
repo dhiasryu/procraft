@@ -45,11 +45,9 @@
 
     move-result-object v0
 
-    const-string v1, "jt7Jle7HhPjHjuXaXlxB"
+    const-string v1, "正在刷新..."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 

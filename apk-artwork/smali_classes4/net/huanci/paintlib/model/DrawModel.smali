@@ -227,12 +227,10 @@
 
     new-array v1, v0, [Ljava/lang/String;
 
-    const-string v2, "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"
+    const-string v2, "\n\u000fDrawModel.proto\u001a\u0019google/protobuf/any.proto\u001a\u0010BrushModel.proto\u001a\u0014ActionFragment.proto\"E\n\tDrawPoint\u0012\t\n\u0001x\u0018\u0001 \u0001(\u0002\u0012\t\n\u0001y\u0018\u0002 \u0001(\u0002\u0012\u0010\n\u0008pressure\u0018\u0003 \u0001(\u0002\u0012\u0010\n\u0008rotAngle\u0018\u0004 \u0001(\r\"ª\u0001\n\nMirrorInfo\u0012\u0012\n\nmirrorType\u0018\u0001 \u0001(\u0005\u0012\u0014\n\nsectionCount\u0018\u0002 \u0001(\u0005\u0012\u000f\n\u0007centerX\u0018\u0003 \u0001(\u0002\u0012\u000f\n\u0007centerY\u0018\u0004 \u0001(\u0002\u0012\r\n\u0005angle\u0018\u0005 \u0001(\u0002\u0012\u0014\n\nsectionIndex\u0018\u0006 \u0001(\u0005\u0012\u0016\n\u000estartPtSection\u0018\u0007 \u0001(\u0008\u0012\u0013\n\ndaturaCount\u0018\u0008 \u0001(\u0005\"\u001b\n\tShapeInfo\u0012\u000e\n\u0006closed\u0018\u0001 \u0001(\u0008\"\u000f\n\rPerspLineInfo\"\u0002\n\u000eMagicStickInfo\u0012\n\n\u0004minX\u0018\u0001 \u0001(\u0005\u0012\n\n\u0004minY\u0018\u0002 \u0001(\u0005\u0012\n\n\u0004maxX\u0018\u0003 \u0001(\u0005\u0012\n\n\u0004maxY\u0018\u0004 \u0001(\u0005\u0012\u000e\n\u0006expand\u0018\u0005 \u0001(\u0005\u0012\u0011\n\ttolerance\u0018\u0006 \u0001(\u0005\u0012\u0014\n\nsampleForAll\u0018\u0007 \u0001(\u0008\u0012\u0010\n\u0008isEraser\u0018\u0008 \u0001(\u0008\u0012\n\n\u0003ver\u0018\t \u0001(\u0005\u0012\u000f\n\u0007layerId\u0018\n \u0001(\t\u0012\n\n\u0004potX\u0018\n \u0001(\u0002\u0012\n\n\u0004potY\u0018\n \u0001(\u0002\u0012\u0019\n\u0011pickNotContinuous\u0018\r \u0001(\u0008\u0012\u0014\n\nreferLayerId\u0018\u000e \u0001(\t\u0012\u0013\n\ninLayerMask\u0018\u000f \u0001(\u0008\"\n\u0006\n\u0008DrawLine\u0012\u001a\n\u0006points\u0018\u0001 \u0003(\n2\n.DrawPoint\u0012\u000f\n\u0007layerId\u0018\u0002 \u0001(\t\u0012\r\n\u0005penId\u0018\u0003 \u0001(\t\u0012$\n\u0008lineType\u0018\u0004 \u0001(\u000e2\u0012.DrawLine.LineType\u0012\u0012\n\nrandomSeed\u0018\u0005 \u0001(\u0005\u0012\n\n\u0003ver\u0018\u0006 \u0001(\u0005\u0012\u001b\n\u0006mirror\u0018\u0007 \u0001(\n2\n.MirrorInfo\u0012&\n\tbrushType\u0018\u0008 \u0001(\u000e2\u0013.DrawLine.BrushType\u0012(\n\nmagicStick\u0018\t \u0001(\n2\u0014.google.protobuf.Any\u0012'\n\tshapeInfo\u0018\n \u0001(\n2\u0014.google.protobuf.Any\u0012+\n\rperspLineInfo\u0018\n \u0001(\n2\u0014.google.protobuf.Any\u0012\u0018\n\u0010scaleLessThan100\u0018\n \u0001(\u0008\u0012\u0012\n\ndrawInMask\u0018\r \u0001(\u0008\u0012'\n\u000ewigglyLineInfo\u0018\u000e \u0001(\n2\u000f.WigglyLineInfo\"\u0001\n\u0008LineType\u0012\n\n\u0006NORMAL\u0010\u0000\u0012\u0008\n\u0004LINE\u0010\u0001\u0012\r\n\tRECTANGLE\u0010\u0002\u0012\n\n\u0007ELLIPSE\u0010\u0003\u0012\r\n\tSALIXLEAF\u0010\u0004\u0012\u0013\n\u000fSALIXLEAF_SOLID\u0010\u0005\u0012\r\n\tPAINT_POT\u0010\u0006\u0012\r\n\tMIX_COLOR\u0010\u0007\u0012\n\n\u0007POLYGON\u0010\u0008\u0012\n\n\u0006CURVES\u0010\t\"¿\u0001\n\tBrushType\u0012\u000e\n\nBRU_NORMAL\u0010\u0000\u0012\r\n\tBRU_SMEAR\u0010\u0001\u0012\u0014\n\u0010BRU_LIQUID_PINCH\u0010\u0002\u0012\u0016\n\u0012BRU_LIQUID_INFLATE\u0010\u0003\u0012\u0015\n\u0011BRU_LIQUID_SHRINK\u0010\u0004\u0012\u001a\n\u0016BRU_LIQUID_TWIRL_RIGHT\u0010\u0005\u0012\u0019\n\u0015BRU_LIQUID_TWIRL_LEFT\u0010\u0006\u0012\u0017\n\u0013BRU_LIQUID_RECREATE\u0010\u0007\"Û\u0007\n\tLayerInfo\u0012\n\n\u0002id\u0018\u0001 \u0001(\t\u0012\u000f\n\u0007opacity\u0018\u0002 \u0001(\u0002\u0012\u000e\n\u0006isLock\u0018\u0003 \u0001(\u0008\u0012\u000f\n\u0007visible\u0018\u0004 \u0001(\u0008\u0012(\n\nblendModel\u0018\u0005 \u0001(\u000e2\u0014.LayerInfo.BlendMode\u0012\u0011\n\timageData\u0018\u0006 \u0001(\t\u0012\u0013\n\nisLockAlpha\u0018\u0007 \u0001(\u0008\u0012\n\n\u0004name\u0018\u0008 \u0001(\t\u0012-\n\nclipMaskType\u0018\t \u0001(\u000e2\u0017.LayerInfo.ClipMaskType\u0012\u0017\n\u000fclipMaskGroupId\u0018\n \u0001(\u0005\u0012\u000f\n\u0007layerNo\u0018\n \u0001(\u0005\u0012\r\n\u0005mpKey\u0018\n \u0001(\u0005\u0012\u000f\n\u0007isGroup\u0018\r \u0001(\u0008\u0012\n\n\u0008children\u0018\u000e \u0003(\n2\n.LayerInfo\u0012\u0010\n\u0008parentId\u0018\u000f \u0001(\t\u0012\u0012\n\nisExpanded\u0018\u0010 \u0001(\u0008\u0012\u0012\n\nlayerColor\u0018\u0011 \u0001(\u0005\u0012\u0013\n\nmaskCreated\u0018\u0012 \u0001(\u0008\u0012\u0013\n\nmaskStopped\u0018\u0013 \u0001(\u0008\u0012\r\n\u0005flipX\u0018\u0014 \u0001(\u0008\u0012\r\n\u0005flipY\u0018\u0015 \u0001(\u0008\"Ç\u0003\n\tBlendMode\u0012\n\n\u0006NORMAL\u0010\u0000\u0012\n\n\u0008MULTIPLY\u0010\u0001\u0012\n\n\u0006SCREEN\u0010\u0002\u0012\u0010\n\nLINEAR_DODGE\u0010\u0003\u0012\u0008\n\u0004DARK\u0010\u0004\u0012\u000e\n\nCOLOR_BURN\u0010\u0005\u0012\u000f\n\nCOLOR_DODGE\u0010\u0006\u0012\n\n\u0007OVERLAY\u0010\u0007\u0012\u000e\n\nSOFT_LIGHT\u0010\u0008\u0012\n\n\u0006DIVIDE\u0010\t\u0012\t\n\u0005COLOR\u0010\n\u0012\u000e\n\nLUMINOSITY\u0010\n\u0012\u000e\n\nSATURATION\u0010\n\u0012\n\n\u0008DISSOLVE\u0010\r\u0012\u000f\n\nLINEAR_BURN\u0010\u000e\u0012\u0010\n\nDARKER_COLOR\u0010\u000f\u0012\n\n\u0007LIGHTEN\u0010\u0010\u0012\u0011\n\rLIGHTER_COLOR\u0010\u0011\u0012\u000e\n\nHARD_LIGHT\u0010\u0012\u0012\u000f\n\nVIVID_LIGHT\u0010\u0013\u0012\u0010\n\nLINEAR_LIGHT\u0010\u0014\u0012\r\n\tPIN_LIGHT\u0010\u0015\u0012\n\n\u0008HARD_MIX\u0010\u0016\u0012\u000e\n\nDIFFERENCE\u0010\u0017\u0012\r\n\tEXCLUSION\u0010\u0018\u0012\n\n\u0008SUBTRACT\u0010\u0019\u0012\u0007\n\u0003HUE\u0010\u001a\u0012\u0008\n\u0004GLOW\u0010\u001b\u0012\u0010\n\nPASS_THROUGH\u0010\n\u0012\u0010\n\nGROUP_NORMAL\u0010\n\"M\n\nClipMaskType\u0012\r\n\tMask_NONE\u0010\u0000\u0012\n\n\u0008MASK_TOP\u0010\u0001\u0012\u000f\n\nMASK_MIDDLE\u0010\u0002\u0012\u000f\n\nMASK_BOTTOM\u0010\u0003\"&\n\u0008MpLayers\u0012\u001a\n\u0006layers\u0018\u0001 \u0003(\n2\n.LayerInfo\"Q\n\u0008UserInfo\u0012\n\n\u0003key\u0018\u0001 \u0001(\u0005\u0012\u000e\n\u0006userId\u0018\u0002 \u0001(\u0005\u0012\n\n\u0004nick\u0018\u0003 \u0001(\t\u0012\n\n\u0004posX\u0018\u0004 \u0001(\u0002\u0012\n\n\u0004posY\u0018\u0005 \u0001(\u0002\"0\n\nVisLayerInfo\u0012\u000f\n\u0007opacity\u0018\u0001 \u0001(\u0002\u0012\u000f\n\u0007visible\u0018\u0002 \u0001(\u0008\"´\u0001\n\nGifFrameData\u0012\n\n\u0002id\u0018\u0001 \u0001(\u0005\u0012=\n\u0010allVisLayersInfo\u0018\u0002 \u0003(\n2#.GifFrameData.AllVisLayersInfoEntry\u0012\u0011\n\tbgVisible\u0018\u0003 \u0001(\u0008\u001aF\n\u0015AllVisLayersInfoEntry\u0012\n\n\u0003key\u0018\u0001 \u0001(\t\u0012\n\n\u0005value\u0018\u0002 \u0001(\n2\r.VisLayerInfo:\u00028\u0001\"\u0001\n\u000fGifAllFrameData\u0012\u0012\n\nselFrameId\u0018\u0001 \u0001(\u0005\u0012\u0019\n\u0011frameIntervalTime\u0018\u0002 \u0001(\u0002\u0012\n\n\u0005datas\u0018\u0003 \u0003(\n2\r.GifFrameData\u0012\u0010\n\u0008coverPos\u0018\u0004 \u0001(\u0005\u0012\u0011\n\tframeRate\u0018\u0005 \u0001(\u0005\"£\u0001\n\nBgPaperData\u0012\r\n\u0005index\u0018\u0001 \u0001(\u0005\u0012\u0014\n\nalphaPercent\u0018\u0002 \u0001(\u0002\u0012\u0014\n\nlightPercent\u0018\u0003 \u0001(\u0002\u0012\u0015\n\rshadowPercent\u0018\u0004 \u0001(\u0002\u0012\u0019\n\u0011depositionPercent\u0018\u0005 \u0001(\u0002\u0012\u0014\n\nscalePercent\u0018\u0006 \u0001(\u0002\u0012\u0011\n\tpaperType\u0018\u0007 \u0001(\u0005\"*\n\u0007D3Point\u0012\t\n\u0001x\u0018\u0001 \u0001(\u0002\u0012\t\n\u0001y\u0018\u0002 \u0001(\u0002\u0012\t\n\u0001z\u0018\u0003 \u0001(\u0002\"Ø\u0001\n\nD3PlaneInfo\u0012\n\n\u0002id\u0018\u0001 \u0001(\t\u0012\n\n\u0004name\u0018\u0002 \u0001(\t\u0012\r\n\u0005index\u0018\u0003 \u0001(\u0005\u0012\u0011\n\tprojScale\u0018\u0004 \u0001(\u0002\u0012\r\n\u0005alpha\u0018\u0005 \u0001(\u0002\u0012\n\n\nleftBottom\u0018\u0006 \u0001(\n2\u0008.D3Point\u0012\u0019\n\u0007leftTop\u0018\u0007 \u0001(\n2\u0008.D3Point\u0012\n\n\nrightBottom\u0018\u0008 \u0001(\n2\u0008.D3Point\u0012\u0013\n\nmodelMatrix\u0018\t \u0003(\u0002\u0012\u0011\n\tcanvasIds\u0018\n \u0003(\t\"Z\n\u0011D3FrameCameraInfo\u0012\u0015\n\u0003eye\u0018\u0001 \u0001(\n2\u0008.D3Point\u0012\u0018\n\u0006target\u0018\u0002 \u0001(\n2\u0008.D3Point\u0012\u0014\n\u0002up\u0018\u0003 \u0001(\n2\u0008.D3Point\"o\n\u0010D3FramePlaneInfo\u0012\n\n\u0002id\u0018\u0001 \u0001(\t\u0012\u0014\n\u0002lb\u0018\u0002 \u0001(\n2\u0008.D3Point\u0012\u0014\n\u0002lt\u0018\u0003 \u0001(\n2\u0008.D3Point\u0012\u0014\n\u0002rb\u0018\u0004 \u0001(\n2\u0008.D3Point\u0012\r\n\u0005alpha\u0018\u0005 \u0001(\u0002\"¡\u0001\n\nD3FrameInfo\u0012\u000f\n\u0007frameId\u0018\u0001 \u0001(\u0005\u0012\u0018\n\u0010prevMicroseconds\u0018\u0002 \u0001(\u0005\u0012\u0018\n\u0010keepMicroseconds\u0018\u0003 \u0001(\u0005\u0012&\n\ncameraInfo\u0018\u0004 \u0001(\n2\u0012.D3FrameCameraInfo\u0012%\n\nplanesInfo\u0018\u0005 \u0003(\n2\u0011.D3FramePlaneInfo\"e\n\nD3SceneInfo\u0012\u000f\n\u0007bgColor\u0018\u0001 \u0001(\u0005\u0012\u0015\n\u0003eye\u0018\u0002 \u0001(\n2\u0008.D3Point\u0012\u0018\n\u0006target\u0018\u0003 \u0001(\n2\u0008.D3Point\u0012\u0014\n\u0002up\u0018\u0004 \u0001(\n2\u0008.D3Point\"m\n\u0006D3Info\u0012 \n\nplanesInfo\u0018\u0001 \u0003(\n2\n.D3PlaneInfo\u0012 \n\nframesInfo\u0018\u0002 \u0003(\n2\n.D3FrameInfo\u0012\u001f\n\tsceneInfo\u0018\u0003 \u0003(\n2\n.D3SceneInfo\"Ï\r\n\u0008DrawData\u0012(\n\nallActions\u0018\u0001 \u0003(\n2\u0014.google.protobuf.Any\u0012\u001a\n\u0006layers\u0018\u0002 \u0003(\n2\n.LayerInfo\u0012\u000f\n\u0007bgColor\u0018\u0003 \u0001(\u0005\u0012\u0012\n\nlayerCount\u0018\u0004 \u0001(\u0005\u0012\u0013\n\ncanvasWidth\u0018\u0005 \u0001(\u0005\u0012\u0014\n\ncanvasHeight\u0018\u0006 \u0001(\u0005\u00120\n\u000ecanvasRateType\u0018\u0007 \u0001(\u000e2\u0018.DrawData.CanvasRateType\u0012\u0013\n\nactiveLayer\u0018\u0008 \u0001(\t\u0012\u000e\n\u0006device\u0018\t \u0001(\t\u0012\u0010\n\u0008bgIsHide\u0018\n \u0001(\u0008\u0012\u0015\n\rmaxLayerCount\u0018\n \u0001(\u0005\u0012\u000e\n\u0006maxMem\u0018\n \u0001(\u0003\u0012\u0010\n\u0008finalMem\u0018\r \u0001(\u0003\u0012\u0017\n\u000finitCanvasWidth\u0018\u000e \u0001(\u0005\u0012\u0018\n\u0010initCanvasHeight\u0018\u000f \u0001(\u0005\u0012.\n\ninitRateType\u0018\u0010 \u0001(\u000e2\u0018.DrawData.CanvasRateType\u0012\u0015\n\rmaxCanvasSize\u0018\u0011 \u0001(\u0005\u0012\u0010\n\u0008picCount\u0018\u0012 \u0001(\u0005\u0012\u0016\n\u000ehasSetPicCount\u0018\u0013 \u0001(\u0008\u0012)\n\u0008mpLayers\u0018\u0014 \u0003(\n2\u0017.DrawData.MpLayersEntry\u0012#\n\u0005users\u0018\u0015 \u0003(\n2\u0014.DrawData.UsersEntry\u0012-\n\u000ftransferActions\u0018\u0016 \u0003(\n2\u0014.google.protobuf.Any\u0012\u001b\n\u0013transferBeginNumber\u0018\u0017 \u0001(\u0005\u0012\u001a\n\u0012transferMarkNumber\u0018\u0018 \u0001(\u0005\u0012\u0016\n\u000etransferNumber\u0018\u0019 \u0001(\u0005\u0012-\n\u000fredoUndoActions\u0018\u001a \u0003(\n2\u0014.google.protobuf.Any\u00125\n\u000ereceiveNumbers\u0018\u001b \u0003(\n2\n.DrawData.ReceiveNumbersEntry\u0012\u0011\n\tcreateVer\u0018\n \u0001(\u0005\u00120\n\u0012otherReplayActions\u0018\n \u0003(\n2\u0014.google.protobuf.Any\u0012\n\n\u0003ppi\u0018\n \u0001(\u0005\u0012\u0015\n\rtouguangtaiOn\u0018\u001f \u0001(\u0008\u0012)\n\u000fgifAllFrameData\u0018  \u0001(\n2\u0010.GifAllFrameData\u0012\u0013\n\nlossProcess\u0018! \u0001(\u0008\u0012\u0013\n\ngifMakeOpen\u0018\" \u0001(\u0008\u0012\u0013\n\npixelCanvas\u0018# \u0001(\u0008\u0012\u0017\n\u0006d3Info\u0018$ \u0001(\n2\u0007.D3Info\u00127\n\u000flayerGroupState\u0018% \u0003(\n2\n.DrawData.LayerGroupStateEntry\u0012\u001a\n\u0012touguangtaiOpacity\u0018& \u0001(\u0002\u0012\u0012\n\ncolorSpace\u0018' \u0001(\t\u0012!\n\nbgPaperData\u0018( \u0001(\n2\n.BgPaperData\u0012\u0014\n\nreferLayerId\u0018) \u0001(\t\u0012\u001f\n\nmirrorInfo\u0018* \u0001(\n2\n.MirrorInfo\u0012\u0012\n\nwigglyDraw\u0018+ \u0001(\u0008\u0012\u000e\n\u0006v2Data\u0018, \u0001(\u0008\u0012\u0015\n\rdrawLineCount\u0018- \u0001(\u0005\u0012>\n\u0011afUndoRedo4Reopen\u0018. \u0001(\n2#.ActionFragmentProtoUndoRedo4Reopen\u0012\u0012\n\ncoverSaved\u0018/ \u0001(\u0008\u001a:\n\rMpLayersEntry\u0012\n\n\u0003key\u0018\u0001 \u0001(\u0005\u0012\u0018\n\u0005value\u0018\u0002 \u0001(\n2\t.MpLayers:\u00028\u0001\u001a7\n\nUsersEntry\u0012\n\n\u0003key\u0018\u0001 \u0001(\u0005\u0012\u0018\n\u0005value\u0018\u0002 \u0001(\n2\t.UserInfo:\u00028\u0001\u001a5\n\u0013ReceiveNumbersEntry\u0012\n\n\u0003key\u0018\u0001 \u0001(\u0005\u0012\r\n\u0005value\u0018\u0002 \u0001(\u0005:\u00028\u0001\u001a6\n\u0014LayerGroupStateEntry\u0012\n\n\u0003key\u0018\u0001 \u0001(\t\u0012\r\n\u0005value\u0018\u0002 \u0001(\u0008:\u00028\u0001\"\u0001\n\u000eCanvasRateType\u0012\n\n\u0007Unknown\u0010\u0000\u0012\n\n\u0007One_One\u0010\u0001\u0012\u000e\n\nThree_Four\u0010\u0002\u0012\u0010\n\nNINE_SIXTEEN\u0010\u0003\u0012\u000e\n\nFour_Three\u0010\u0004\u0012\u0010\n\nSIXTEEN_NINE\u0010\u0005\u0012\r\n\tTWO_THREE\u0010\u0006\u0012\u000f\n\nSELF_DEFINE\u0010\u0007\"\"\n\nPerspPoint\u0012\t\n\u0001x\u0018\u0001 \u0001(\u0002\u0012\t\n\u0001y\u0018\u0002 \u0001(\u0002\"\u0001\n\u000fPerspCtrlPtInfo\u0012\n\n\u0008canvasPt\u0018\u0001 \u0001(\n2\n.PerspPoint\u0012\u001b\n\u0006viewPt\u0018\u0002 \u0001(\n2\n.PerspPoint\u0012\u0010\n\u0008inCanvas\u0018\u0003 \u0001(\u0008\u0012\u0012\n\nunitRadian\u0018\u0004 \u0001(\u0002\u0012\r\n\u0005color\u0018\u0005 \u0001(\u0005\u0012\u0011\n\tisChecked\u0018\u0006 \u0001(\u0008\"J\n\nTwoPtPersp\u0012\n\n\u0003pt1\u0018\u0001 \u0001(\n2\u0010.PerspCtrlPtInfo\u0012\n\n\u0003pt2\u0018\u0002 \u0001(\n2\u0010.PerspCtrlPtInfo\"k\n\nThreePtPersp\u0012\n\n\u0003pt1\u0018\u0001 \u0001(\n2\u0010.PerspCtrlPtInfo\u0012\n\n\u0003pt2\u0018\u0002 \u0001(\n2\u0010.PerspCtrlPtInfo\u0012\n\n\u0003pt3\u0018\u0003 \u0001(\n2\u0010.PerspCtrlPtInfo\"¥\u0001\n\tGridPersp\u0012\n\n\u0004size\u0018\u0001 \u0001(\u0005\u0012\u0010\n\u0008sizeUnit\u0018\u0002 \u0001(\t\u0012\u0011\n\tthickness\u0018\u0003 \u0001(\u0002\u0012\r\n\u0005color\u0018\u0004 \u0001(\u0005\u0012#\n\u000ecenterCanvasPt\u0018\u0005 \u0001(\n2\n.PerspPoint\u0012!\n\ncenterViewPt\u0018\u0006 \u0001(\n2\n.PerspPoint\u0012\u000e\n\u0006radian\u0018\u0007 \u0001(\u0002\"\u0002\n\tPerspInfo\u0012$\n\nonePtPersp\u0018\u0001 \u0001(\n2\u0010.PerspCtrlPtInfo\u0012\u001f\n\ntwoPtPersp\u0018\u0002 \u0001(\n2\n.TwoPtPersp\u0012#\n\nthreePtPersp\u0018\u0003 \u0001(\n2\r.ThreePtPersp\u0012\u0016\n\u000eisometricColor\u0018\u0004 \u0001(\u0005\u0012\u0015\n\risometricSize\u0018\u0005 \u0001(\u0002\u0012\u0018\n\u0004type\u0018\u0006 \u0001(\u000e2\n.PerspType\u0012\u0012\n\nopenAssist\u0018\u0007 \u0001(\u0008\u0012\"\n\u000eisometricPersp\u0018\u0008 \u0001(\n2\n.GridPersp\u0012\n\n\tgridPersp\u0018\t \u0001(\n2\n.GridPersp\"-\n\nPersonalInfo\u0012\n\n\tperspInfo\u0018\u0001 \u0001(\n2\n.PerspInfo\"\n\u0001\n\u000eWigglyLineInfo\u0012\u0010\n\u0008layerId1\u0018\u0001 \u0001(\t\u0012\u0010\n\u0008layerId2\u0018\u0002 \u0001(\t\u0012\u0010\n\u0008layerId3\u0018\u0003 \u0001(\t\u0012\u0013\n\nrandomSeed1\u0018\u0004 \u0001(\u0005\u0012\u0013\n\nrandomSeed2\u0018\u0005 \u0001(\u0005\u0012\u0013\n\nrandomSeed3\u0018\u0006 \u0001(\u0005\"£\u0001\n\nPaintPDATA\u0012%\n\u0007actions\u0018\u0001 \u0003(\n2\u0014.google.protobuf.Any\u0012/\n\nbrushInfos\u0018\u0002 \u0003(\n2\u001b.PaintPDATA.BrushInfosEntry\u001a=\n\u000fBrushInfosEntry\u0012\n\n\u0003key\u0018\u0001 \u0001(\t\u0012\u0019\n\u0005value\u0018\u0002 \u0001(\n2\n.BrushInfo:\u00028\u0001*P\n\tPerspType\u0012\n\n\u0008OnePoint\u0010\u0000\u0012\n\n\u0008TwoPoint\u0010\u0001\u0012\u000e\n\nThreePoint\u0010\u0002\u0012\r\n\tIsometric\u0010\u0003\u0012\u0008\n\u0004Grid\u0010\u0004B(\n\u0019net.huanci.paintlib.modelB\tDrawModelH\u0001b\u0006proto3"
 
     .line 1
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -296,35 +294,29 @@
 
     new-array v7, v5, [Ljava/lang/String;
 
-    const-string v8, "MA=="
+    const-string v8, "X"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v8
 
     aput-object v9, v7, v3
 
-    const-string v9, "MQ=="
+    const-string v9, "Y"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v9
 
     aput-object v10, v7, v0
 
-    const-string v10, "OAEPAwEaExU="
+    const-string v10, "Pressure"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     aput-object v10, v7, v6
 
-    const-string v10, "OhweMRwIDRU="
+    const-string v10, "RotAngle"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     aput-object v10, v7, v2
 
@@ -356,71 +348,55 @@
 
     new-array v10, v7, [Ljava/lang/String;
 
-    const-string v11, "JRoYAh0dNQkADQ=="
+    const-string v11, "MirrorType"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     aput-object v11, v10, v3
 
-    const-string v11, "OxYJBBsADzMfHR0e"
+    const-string v11, "SectionCount"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     aput-object v11, v10, v0
 
-    const-string v11, "KxYEBBcdOQ=="
+    const-string v11, "CenterX"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     aput-object v11, v10, v6
 
-    const-string v11, "KxYEBBcdOA=="
+    const-string v11, "CenterY"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     aput-object v11, v10, v2
 
-    const-string v11, "KR0NHBc="
+    const-string v11, "Angle"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     aput-object v11, v10, v5
 
-    const-string v11, "OxYJBBsADzkeDBYS"
+    const-string v11, "SectionIndex"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 
     aput-object v11, v10, v12
 
-    const-string v11, "OwcLAgY/FSMVCwcDHxw="
+    const-string v11, "StartPtSection"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v13, 0x6
 
     aput-object v11, v10, v13
 
-    const-string v11, "LBIeBQAOIh8FBgc="
+    const-string v11, "DaturaCount"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v14, 0x7
 
@@ -452,11 +428,9 @@
 
     new-array v10, v0, [Ljava/lang/String;
 
-    const-string v11, "Kx8FAxcL"
+    const-string v11, "Closed"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     aput-object v11, v10, v3
 
@@ -514,133 +488,103 @@
 
     new-array v11, v10, [Ljava/lang/String;
 
-    const-string v15, "JRoEKA=="
+    const-string v15, "MinX"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v3
 
-    const-string v15, "JRoEKQ=="
+    const-string v15, "MinY"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v0
 
-    const-string v15, "JRISKA=="
+    const-string v15, "MaxX"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v6
 
-    const-string v15, "JRISKQ=="
+    const-string v15, "MaxY"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v2
 
-    const-string v15, "LQsaERwL"
+    const-string v15, "Expand"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v5
 
-    const-string v15, "PBwGFQAODxMV"
+    const-string v15, "Tolerance"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v12
 
-    const-string v15, "OxIHAB4KJx8CKR8G"
+    const-string v15, "SampleForAll"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v13
 
-    const-string v15, "IQAvAhMcBAI="
+    const-string v15, "IsEraser"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v14
 
-    const-string v15, "PhYY"
+    const-string v15, "Ver"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v7
 
-    const-string v15, "JBITFQAmBQ=="
+    const-string v15, "LayerId"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/16 v10, 0x9
 
     aput-object v15, v11, v10
 
-    const-string v15, "OBweKA=="
+    const-string v15, "PotX"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/16 v10, 0xa
 
     aput-object v15, v11, v10
 
-    const-string v15, "OBweKQ=="
+    const-string v15, "PotY"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/16 v10, 0xb
 
     aput-object v15, v11, v10
 
-    const-string v15, "OBoJGzwAFTMfBgcDHgcAFAM="
+    const-string v15, "PickNotContinuous"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/16 v10, 0xc
 
     aput-object v15, v11, v10
 
-    const-string v15, "OhYMFQAjAAkVGjoO"
+    const-string v15, "ReferLayerId"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/16 v10, 0xd
 
     aput-object v15, v11, v10
 
-    const-string v15, "IR0mEQsKEz0RGxg="
+    const-string v15, "InLayerMask"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/16 v10, 0xe
 
@@ -672,123 +616,95 @@
 
     new-array v11, v10, [Ljava/lang/String;
 
-    const-string v15, "OBwDHgYc"
+    const-string v15, "Points"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v3
 
-    const-string v15, "JBITFQAmBQ=="
+    const-string v15, "LayerId"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v0
 
-    const-string v15, "OBYEORY="
+    const-string v15, "PenId"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v6
 
-    const-string v15, "JBoEFSYWERU="
+    const-string v15, "LineType"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v2
 
-    const-string v15, "OhIEFB0CMhUVDA=="
+    const-string v15, "RandomSeed"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v5
 
-    const-string v15, "PhYY"
+    const-string v15, "Ver"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v12
 
-    const-string v15, "JRoYAh0d"
+    const-string v15, "Mirror"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v13
 
-    const-string v15, "KgEfAxo7GAAV"
+    const-string v15, "BrushType"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v14
 
-    const-string v15, "JRINGRE8FRkTAw=="
+    const-string v15, "MagicStick"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v7
 
-    const-string v15, "OxsLABcmDxYf"
+    const-string v15, "ShapeInfo"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/16 v17, 0x9
 
     aput-object v15, v11, v17
 
-    const-string v15, "OBYYAwIjCB4VIR0MHw=="
+    const-string v15, "PerspLineInfo"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/16 v18, 0xa
 
     aput-object v15, v11, v18
 
-    const-string v15, "OxALHBcjBAMDPBsLHkNfUQ=="
+    const-string v15, "ScaleLessThan100"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/16 v19, 0xb
 
     aput-object v15, v11, v19
 
-    const-string v15, "LAELBzsBLBEDAw=="
+    const-string v15, "DrawInMask"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/16 v20, 0xc
 
     aput-object v15, v11, v20
 
-    const-string v15, "PxoNFx4WLRkeDToEFh0="
+    const-string v15, "WigglyLineInfo"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/16 v21, 0xd
 
@@ -822,191 +738,150 @@
 
     new-array v15, v11, [Ljava/lang/String;
 
-    const-string v22, "IRc="
+    const-string v22, "Id"
 
-    invoke-static/range {v22 .. v22}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
+    move-object/16 v23, v22
 
     aput-object v23, v15, v3
 
-    const-string v23, "JwMLExsbGA=="
+    const-string v23, "Opacity"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     aput-object v23, v15, v0
 
-    const-string v23, "IQAmHxEE"
+    const-string v23, "IsLock"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     aput-object v23, v15, v6
 
-    const-string v23, "PhoZGRADBA=="
+    const-string v23, "Visible"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     aput-object v23, v15, v2
 
-    const-string v23, "Kh8PHhYiDhQVBA=="
+    const-string v23, "BlendModel"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     aput-object v23, v15, v5
 
-    const-string v23, "IR4LFxcrAAQR"
+    const-string v23, "ImageData"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     aput-object v23, v15, v12
 
-    const-string v23, "IQAmHxEEIBwAABI="
+    const-string v23, "IsLockAlpha"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     aput-object v23, v15, v13
 
-    const-string v23, "JhIHFQ=="
+    const-string v23, "Name"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     aput-object v23, v15, v14
 
-    const-string v23, "Kx8DAD8OEhskEQMP"
+    const-string v23, "ClipMaskType"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     aput-object v23, v15, v7
 
-    const-string v23, "Kx8DAD8OEhs3GhwfADsL"
+    const-string v23, "ClipMaskGroupId"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     const/16 v17, 0x9
 
     aput-object v23, v15, v17
 
-    const-string v23, "JBITFQAhDg=="
+    const-string v23, "LayerNo"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     const/16 v18, 0xa
 
     aput-object v23, v15, v18
 
-    const-string v23, "JQMhFQs="
+    const-string v23, "MpKey"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     const/16 v19, 0xb
 
     aput-object v23, v15, v19
 
-    const-string v23, "IQAtAh0aEQ=="
+    const-string v23, "IsGroup"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     const/16 v20, 0xc
 
     aput-object v23, v15, v20
 
-    const-string v23, "KxsDHBYdBB4="
+    const-string v23, "Children"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     const/16 v21, 0xd
 
     aput-object v23, v15, v21
 
-    const-string v23, "OBIYFRwbKBQ="
+    const-string v23, "ParentId"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     aput-object v23, v15, v10
 
-    const-string v23, "IQAvCAIODxQVDA=="
+    const-string v23, "IsExpanded"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     const/16 v16, 0xf
 
     aput-object v23, v15, v16
 
-    const-string v23, "JBITFQAsDhwfGg=="
+    const-string v23, "LayerColor"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     const/16 v24, 0x10
 
     aput-object v23, v15, v24
 
-    const-string v23, "JRIZGzEdBBEEDRc="
+    const-string v23, "MaskCreated"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     const/16 v24, 0x11
 
     aput-object v23, v15, v24
 
-    const-string v23, "JRIZGyEbDgAADRc="
+    const-string v23, "MaskStopped"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     const/16 v24, 0x12
 
     aput-object v23, v15, v24
 
-    const-string v23, "Lh8DACo="
+    const-string v23, "FlipX"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     const/16 v24, 0x13
 
     aput-object v23, v15, v24
 
-    const-string v23, "Lh8DACs="
+    const-string v23, "FlipY"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     const/16 v24, 0x14
 
@@ -1038,11 +913,9 @@
 
     new-array v15, v0, [Ljava/lang/String;
 
-    const-string v23, "JBITFQAc"
+    const-string v23, "Layers"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v23
 
     aput-object v23, v15, v3
 
@@ -1072,43 +945,34 @@
 
     new-array v15, v12, [Ljava/lang/String;
 
-    const-string v23, "IxYT"
+    const-string v23, "Key"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v24
+    move-object/16 v24, v23
 
     aput-object v24, v15, v3
 
-    const-string v24, "PQAPAjsL"
+    const-string v24, "UserId"
 
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v24
 
     aput-object v24, v15, v0
 
-    const-string v24, "JhoJGw=="
+    const-string v24, "Nick"
 
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v24
 
     aput-object v24, v15, v6
 
-    const-string v24, "OBwZKA=="
+    const-string v24, "PosX"
 
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v24
 
     aput-object v24, v15, v2
 
-    const-string v24, "OBwZKQ=="
+    const-string v24, "PosY"
 
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v24
 
     aput-object v24, v15, v5
 
@@ -1140,19 +1004,15 @@
 
     new-array v15, v6, [Ljava/lang/String;
 
-    const-string v24, "JwMLExsbGA=="
+    const-string v24, "Opacity"
 
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v24
 
     aput-object v24, v15, v3
 
-    const-string v24, "PhoZGRADBA=="
+    const-string v24, "Visible"
 
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v24
 
     aput-object v24, v15, v0
 
@@ -1184,25 +1044,20 @@
 
     new-array v15, v2, [Ljava/lang/String;
 
-    invoke-static/range {v22 .. v22}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v24
+    move-object/16 v24, v22
 
     aput-object v24, v15, v3
 
-    const-string v24, "KR8GJhscLREJDQEZORwJDg=="
+    const-string v24, "AllVisLayersInfo"
 
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v24
 
     aput-object v24, v15, v0
 
-    const-string v24, "KhQ8GQEGAxwV"
+    const-string v24, "BgVisible"
 
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v24
 
     aput-object v24, v15, v6
 
@@ -1228,17 +1083,15 @@
 
     new-array v15, v6, [Ljava/lang/String;
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v24
+    move-object/16 v24, v23
 
     aput-object v24, v15, v3
 
-    const-string v24, "PhIGBRc="
+    const-string v24, "Value"
 
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v25
+    move-object/16 v25, v24
 
     aput-object v25, v15, v0
 
@@ -1270,43 +1123,33 @@
 
     new-array v15, v12, [Ljava/lang/String;
 
-    const-string v25, "OxYGNgAODBU5DA=="
+    const-string v25, "SelFrameId"
 
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v25
 
     aput-object v25, v15, v3
 
-    const-string v25, "LgELHRcmDwQVGgULHCYGDBU="
+    const-string v25, "FrameIntervalTime"
 
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v25
 
     aput-object v25, v15, v0
 
-    const-string v25, "LBIeEQE="
+    const-string v25, "Datas"
 
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v25
 
     aput-object v25, v15, v6
 
-    const-string v25, "KxwcFQA/DgM="
+    const-string v25, "CoverPos"
 
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v25
 
     aput-object v25, v15, v2
 
-    const-string v25, "LgELHRc9AAQV"
+    const-string v25, "FrameRate"
 
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v25
 
     aput-object v25, v15, v5
 
@@ -1338,59 +1181,45 @@
 
     new-array v15, v14, [Ljava/lang/String;
 
-    const-string v25, "IR0OFQo="
+    const-string v25, "Index"
 
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v25
 
     aput-object v25, v15, v3
 
-    const-string v25, "KR8aGBM/BAITDR0e"
+    const-string v25, "AlphaPercent"
 
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v25
 
     aput-object v25, v15, v0
 
-    const-string v25, "JBoNGAY/BAITDR0e"
+    const-string v25, "LightPercent"
 
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v25
 
     aput-object v25, v15, v6
 
-    const-string v25, "OxsLFB0YMRUCCxYEBA=="
+    const-string v25, "ShadowPercent"
 
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v25
 
     aput-object v25, v15, v2
 
-    const-string v25, "LBYaHwEGFRkfBiMPAhEKDwQ="
+    const-string v25, "DepositionPercent"
 
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v25
 
     aput-object v25, v15, v5
 
-    const-string v25, "OxALHBc/BAITDR0e"
+    const-string v25, "ScalePercent"
 
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v25
 
     aput-object v25, v15, v12
 
-    const-string v25, "OBIaFQA7GAAV"
+    const-string v25, "PaperType"
 
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v25
 
     aput-object v25, v15, v13
 
@@ -1422,23 +1251,19 @@
 
     new-array v15, v2, [Ljava/lang/String;
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v25
+    move-object/16 v25, v8
 
     aput-object v25, v15, v3
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v25
+    move-object/16 v25, v9
 
     aput-object v25, v15, v0
 
-    const-string v25, "Mg=="
+    const-string v25, "Z"
 
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v25
 
     aput-object v25, v15, v6
 
@@ -1470,81 +1295,62 @@
 
     new-array v11, v15, [Ljava/lang/String;
 
-    invoke-static/range {v22 .. v22}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v22
 
     aput-object v15, v11, v3
 
-    const-string v15, "JhIHFQ=="
+    const-string v15, "Name"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v0
 
-    const-string v15, "IR0OFQo="
+    const-string v15, "Index"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v6
 
-    const-string v15, "OAEFGiEMABwV"
+    const-string v15, "ProjScale"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v2
 
-    const-string v15, "KR8aGBM="
+    const-string v15, "Alpha"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v5
 
-    const-string v15, "JBYMBDAAFQQfBQ=="
+    const-string v15, "LeftBottom"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v12
 
-    const-string v15, "JBYMBCYAEQ=="
+    const-string v15, "LeftTop"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v13
 
-    const-string v15, "OhoNGAYtDgQEBx4="
+    const-string v15, "RightBottom"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v14
 
-    const-string v15, "JRwOFR4iAAQCAQs="
+    const-string v15, "ModelMatrix"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v7
 
-    const-string v15, "KxIEBhMcKBQD"
+    const-string v15, "CanvasIds"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/16 v17, 0x9
 
@@ -1578,27 +1384,21 @@
 
     new-array v11, v2, [Ljava/lang/String;
 
-    const-string v15, "LQoP"
+    const-string v15, "Eye"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v3
 
-    const-string v15, "PBIYFxcb"
+    const-string v15, "Target"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v0
 
-    const-string v15, "PQM="
+    const-string v15, "Up"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v6
 
@@ -1630,41 +1430,32 @@
 
     new-array v11, v12, [Ljava/lang/String;
 
-    invoke-static/range {v22 .. v22}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v22
 
     aput-object v15, v11, v3
 
-    const-string v15, "JBE="
+    const-string v15, "Lb"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v0
 
-    const-string v15, "JAc="
+    const-string v15, "Lt"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v6
 
-    const-string v15, "OhE="
+    const-string v15, "Rb"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v2
 
-    const-string v15, "KR8aGBM="
+    const-string v15, "Alpha"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v5
 
@@ -1696,43 +1487,33 @@
 
     new-array v11, v12, [Ljava/lang/String;
 
-    const-string v15, "LgELHRcmBQ=="
+    const-string v15, "FrameId"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v3
 
-    const-string v15, "OAEPBj8GAgIfGxYJHxwLEg=="
+    const-string v15, "PrevMicroseconds"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v0
 
-    const-string v15, "IxYPAD8GAgIfGxYJHxwLEg=="
+    const-string v15, "KeepMicroseconds"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v6
 
-    const-string v15, "KxIHFQAOKB4WBw=="
+    const-string v15, "CameraInfo"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v2
 
-    const-string v15, "OB8LHhccKB4WBw=="
+    const-string v15, "PlanesInfo"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v5
 
@@ -1764,35 +1545,27 @@
 
     new-array v11, v5, [Ljava/lang/String;
 
-    const-string v15, "KhQpHx4AEw=="
+    const-string v15, "BgColor"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v3
 
-    const-string v15, "LQoP"
+    const-string v15, "Eye"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v0
 
-    const-string v15, "PBIYFxcb"
+    const-string v15, "Target"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v6
 
-    const-string v15, "PQM="
+    const-string v15, "Up"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v2
 
@@ -1824,27 +1597,21 @@
 
     new-array v11, v2, [Ljava/lang/String;
 
-    const-string v15, "OB8LHhccKB4WBw=="
+    const-string v15, "PlanesInfo"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v3
 
-    const-string v15, "LgELHRccKB4WBw=="
+    const-string v15, "FramesInfo"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v0
 
-    const-string v15, "OxAPHhcmDxYf"
+    const-string v15, "SceneInfo"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v6
 
@@ -1878,451 +1645,357 @@
 
     new-array v11, v11, [Ljava/lang/String;
 
-    const-string v15, "KR8GMREbCB8eGw=="
+    const-string v15, "AllActions"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v3
 
-    const-string v15, "JBITFQAc"
+    const-string v15, "Layers"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v0
 
-    const-string v15, "KhQpHx4AEw=="
+    const-string v15, "BgColor"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v6
 
-    const-string v15, "JBITFQAsDgUeHA=="
+    const-string v15, "LayerCount"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v2
 
-    const-string v15, "KxIEBhMcNhkUHBs="
+    const-string v15, "CanvasWidth"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v5
 
-    const-string v15, "KxIEBhMcKRUZDxse"
+    const-string v15, "CanvasHeight"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v12
 
-    const-string v15, "KxIEBhMcMxEEDScTABc="
+    const-string v15, "CanvasRateType"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v13
 
-    const-string v15, "KRAeGQQKLREJDQE="
+    const-string v15, "ActiveLayer"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v14
 
-    const-string v15, "LBYcGREK"
+    const-string v15, "Device"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v7
 
-    const-string v15, "KhQjAzoGBRU="
+    const-string v15, "BgIsHide"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/16 v17, 0x9
 
     aput-object v15, v11, v17
 
-    const-string v15, "JRISPBMWBAIzBwYEBA=="
+    const-string v15, "MaxLayerCount"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/16 v18, 0xa
 
     aput-object v15, v11, v18
 
-    const-string v15, "JRISPRcC"
+    const-string v15, "MaxMem"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/16 v18, 0xb
 
     aput-object v15, v11, v18
 
-    const-string v15, "LhoEER4iBB0="
+    const-string v15, "FinalMem"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/16 v18, 0xc
 
     aput-object v15, v11, v18
 
-    const-string v15, "IR0DBDEODwYRGyQDFAYH"
+    const-string v15, "InitCanvasWidth"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/16 v18, 0xd
 
     aput-object v15, v11, v18
 
-    const-string v15, "IR0DBDEODwYRGzsPGRUHFQ=="
+    const-string v15, "InitCanvasHeight"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v11, v10
 
-    const-string v10, "IR0DBCAOFRUkEQMP"
+    const-string v10, "InitRateType"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0xf
 
     aput-object v10, v11, v15
 
-    const-string v10, "JRISMxMBFxEDOxoQFQ=="
+    const-string v10, "MaxCanvasSize"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x10
 
     aput-object v10, v11, v15
 
-    const-string v10, "OBoJMx0aDwQ="
+    const-string v10, "PicCount"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x11
 
     aput-object v10, v11, v15
 
-    const-string v10, "IBIZIxcbMRkTKxwfHgY="
+    const-string v10, "HasSetPicCount"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x12
 
     aput-object v10, v11, v15
 
-    const-string v10, "JQMmEQsKEwM="
+    const-string v10, "MpLayers"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x13
 
     aput-object v10, v11, v15
 
-    const-string v10, "PQAPAgE="
+    const-string v10, "Users"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x14
 
     aput-object v10, v11, v15
 
-    const-string v10, "PAELHgEJBAIxCwcDHxwc"
+    const-string v10, "TransferActions"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x15
 
     aput-object v10, v11, v15
 
-    const-string v10, "PAELHgEJBAIyDRQDHjwaDBIVGg=="
+    const-string v10, "TransferBeginNumber"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x16
 
     aput-object v10, v11, v15
 
-    const-string v10, "PAELHgEJBAI9CQEBPgcCAxUC"
+    const-string v10, "TransferMarkNumber"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x17
 
     aput-object v10, v11, v15
 
-    const-string v10, "PAELHgEJBAI+HR4IFQA="
+    const-string v10, "TransferNumber"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x18
 
     aput-object v10, v11, v15
 
-    const-string v10, "OhYOHycBBR8xCwcDHxwc"
+    const-string v10, "RedoUndoActions"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x19
 
     aput-object v10, v11, v15
 
-    const-string v10, "OhYJFRsZBD4FBREPAgE="
+    const-string v10, "ReceiveNumbers"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x1a
 
     aput-object v10, v11, v15
 
-    const-string v10, "KwEPEQYKNxUC"
+    const-string v10, "CreateVer"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x1b
 
     aput-object v10, v11, v15
 
-    const-string v10, "JwcCFQA9BAAcCQorEwYGDh4D"
+    const-string v10, "OtherReplayActions"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x1c
 
     aput-object v10, v11, v15
 
-    const-string v10, "OAMD"
+    const-string v10, "Ppi"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x1d
 
     aput-object v10, v11, v15
 
-    const-string v10, "PBwfFwcODxcECRolHg=="
+    const-string v10, "TouguangtaiOn"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x1e
 
     aput-object v10, v11, v15
 
-    const-string v10, "LxoMMR4DJwIRBRYuEQYO"
+    const-string v10, "GifAllFrameData"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x1f
 
     aput-object v10, v11, v15
 
-    const-string v10, "JBwZAyIdDhMVGwA="
+    const-string v10, "LossProcess"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x20
 
     aput-object v10, v11, v15
 
-    const-string v10, "LxoMPRMEBD8ADR0="
+    const-string v10, "GifMakeOpen"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x21
 
     aput-object v10, v11, v15
 
-    const-string v10, "OBoSFR4sAB4GCQA="
+    const-string v10, "PixelCanvas"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x22
 
     aput-object v10, v11, v15
 
-    const-string v10, "LEAjHhQA"
+    const-string v10, "D3Info"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x23
 
     aput-object v10, v11, v15
 
-    const-string v10, "JBITFQAoEx8FGCAeEQYK"
+    const-string v10, "LayerGroupState"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x24
 
     aput-object v10, v11, v15
 
-    const-string v10, "PBwfFwcODxcECRolABMMCAQJ"
+    const-string v10, "TouguangtaiOpacity"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x25
 
     aput-object v10, v11, v15
 
-    const-string v10, "KxwGHwA8ERETDQ=="
+    const-string v10, "ColorSpace"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x26
 
     aput-object v10, v11, v15
 
-    const-string v10, "KhQ6EQIKEzQRHBI="
+    const-string v10, "BgPaperData"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x27
 
     aput-object v10, v11, v15
 
-    const-string v10, "OhYMFQAjAAkVGjoO"
+    const-string v10, "ReferLayerId"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x28
 
     aput-object v10, v11, v15
 
-    const-string v10, "JRoYAh0dKB4WBw=="
+    const-string v10, "MirrorInfo"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x29
 
     aput-object v10, v11, v15
 
-    const-string v10, "PxoNFx4WJQIRHw=="
+    const-string v10, "WigglyDraw"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x2a
 
     aput-object v10, v11, v15
 
-    const-string v10, "PkEuEQYO"
+    const-string v10, "V2Data"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x2b
 
     aput-object v10, v11, v15
 
-    const-string v10, "LAELBz4GDxUzBwYEBA=="
+    const-string v10, "DrawLineCount"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x2c
 
     aput-object v10, v11, v15
 
-    const-string v10, "KRU/HhYAMxUUB0c4FR0fBB4="
+    const-string v10, "AfUndoRedo4Reopen"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x2d
 
     aput-object v10, v11, v15
 
-    const-string v10, "KxwcFQA8AAYVDA=="
+    const-string v10, "CoverSaved"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     const/16 v15, 0x2e
 
@@ -2350,15 +2023,13 @@
 
     new-array v11, v6, [Ljava/lang/String;
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v23
 
     aput-object v15, v11, v3
 
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v24
 
     aput-object v15, v11, v0
 
@@ -2384,15 +2055,13 @@
 
     new-array v11, v6, [Ljava/lang/String;
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v23
 
     aput-object v15, v11, v3
 
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v24
 
     aput-object v15, v11, v0
 
@@ -2418,15 +2087,13 @@
 
     new-array v11, v6, [Ljava/lang/String;
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v23
 
     aput-object v15, v11, v3
 
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v24
 
     aput-object v15, v11, v0
 
@@ -2452,15 +2119,13 @@
 
     new-array v10, v6, [Ljava/lang/String;
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
+    move-object/16 v11, v23
 
     aput-object v11, v10, v3
 
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
+    move-object/16 v11, v24
 
     aput-object v11, v10, v0
 
@@ -2492,15 +2157,12 @@
 
     new-array v10, v6, [Ljava/lang/String;
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     aput-object v8, v10, v3
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v9
 
     aput-object v8, v10, v0
 
@@ -2532,51 +2194,39 @@
 
     new-array v8, v13, [Ljava/lang/String;
 
-    const-string v9, "KxIEBhMcMQQ="
+    const-string v9, "CanvasPt"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v3
 
-    const-string v9, "PhoPByIb"
+    const-string v9, "ViewPt"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v0
 
-    const-string v9, "IR0pERwZAAM="
+    const-string v9, "InCanvas"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v6
 
-    const-string v9, "PR0DBCAOBRkRBg=="
+    const-string v9, "UnitRadian"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v2
 
-    const-string v9, "KxwGHwA="
+    const-string v9, "Color"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v5
 
-    const-string v9, "IQApGBcMChUU"
+    const-string v9, "IsChecked"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v12
 
@@ -2608,19 +2258,15 @@
 
     new-array v8, v6, [Ljava/lang/String;
 
-    const-string v9, "OAdb"
+    const-string v9, "Pt1"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v3
 
-    const-string v9, "OAdY"
+    const-string v9, "Pt2"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v0
 
@@ -2652,27 +2298,21 @@
 
     new-array v8, v2, [Ljava/lang/String;
 
-    const-string v9, "OAdb"
+    const-string v9, "Pt1"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v3
 
-    const-string v9, "OAdY"
+    const-string v9, "Pt2"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v0
 
-    const-string v9, "OAdZ"
+    const-string v9, "Pt3"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v6
 
@@ -2704,59 +2344,45 @@
 
     new-array v8, v14, [Ljava/lang/String;
 
-    const-string v9, "OxoQFQ=="
+    const-string v9, "Size"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v3
 
-    const-string v9, "OxoQFScBCAQ="
+    const-string v9, "SizeUnit"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v0
 
-    const-string v9, "PBsDExkBBAMD"
+    const-string v9, "Thickness"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v6
 
-    const-string v9, "KxwGHwA="
+    const-string v9, "Color"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v2
 
-    const-string v9, "KxYEBBcdIhEeHhIZIAY="
+    const-string v9, "CenterCanvasPt"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v5
 
-    const-string v9, "KxYEBBcdNxkVHyMe"
+    const-string v9, "CenterViewPt"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v12
 
-    const-string v9, "OhIOGRMB"
+    const-string v9, "Radian"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v13
 
@@ -2790,75 +2416,57 @@
 
     new-array v8, v8, [Ljava/lang/String;
 
-    const-string v9, "Jx0PIAY/BAIDGA=="
+    const-string v9, "OnePtPersp"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v3
 
-    const-string v9, "PAQFIAY/BAIDGA=="
+    const-string v9, "TwoPtPersp"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v0
 
-    const-string v9, "PBsYFRc/FSAVGgAa"
+    const-string v9, "ThreePtPersp"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v6
 
-    const-string v9, "IQAFHRcbExkTKxwGHwA="
+    const-string v9, "IsometricColor"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v2
 
-    const-string v9, "IQAFHRcbExkTOxoQFQ=="
+    const-string v9, "IsometricSize"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v5
 
-    const-string v9, "PAoaFQ=="
+    const-string v9, "Type"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v12
 
-    const-string v9, "JwMPHjMcEhkDHA=="
+    const-string v9, "OpenAssist"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v13
 
-    const-string v9, "IQAFHRcbExkTOBYYAwI="
+    const-string v9, "IsometricPersp"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v14
 
-    const-string v9, "LwEDFCIKEwMA"
+    const-string v9, "GridPersp"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v8, v7
 
@@ -2890,11 +2498,9 @@
 
     new-array v7, v0, [Ljava/lang/String;
 
-    const-string v8, "OBYYAwImDxYf"
+    const-string v8, "PerspInfo"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     aput-object v8, v7, v3
 
@@ -2926,51 +2532,39 @@
 
     new-array v7, v13, [Ljava/lang/String;
 
-    const-string v8, "JBITFQAmBUE="
+    const-string v8, "LayerId1"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     aput-object v8, v7, v3
 
-    const-string v8, "JBITFQAmBUI="
+    const-string v8, "LayerId2"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     aput-object v8, v7, v0
 
-    const-string v8, "JBITFQAmBUM="
+    const-string v8, "LayerId3"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     aput-object v8, v7, v6
 
-    const-string v8, "OhIEFB0CMhUVDEI="
+    const-string v8, "RandomSeed1"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     aput-object v8, v7, v2
 
-    const-string v2, "OhIEFB0CMhUVDEE="
+    const-string v2, "RandomSeed2"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     aput-object v2, v7, v5
 
-    const-string v2, "OhIEFB0CMhUVDEA="
+    const-string v2, "RandomSeed3"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     aput-object v2, v7, v12
 
@@ -3002,19 +2596,15 @@
 
     new-array v4, v6, [Ljava/lang/String;
 
-    const-string v5, "KRAeGR0BEg=="
+    const-string v5, "Actions"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     aput-object v5, v4, v3
 
-    const-string v5, "KgEfAxomDxYfGw=="
+    const-string v5, "BrushInfos"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     aput-object v5, v4, v0
 
@@ -3040,15 +2630,13 @@
 
     new-array v4, v6, [Ljava/lang/String;
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v23
 
     aput-object v5, v4, v3
 
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v24
 
     aput-object v3, v4, v0
 

@@ -53,12 +53,10 @@
 .method public OooO00o(Landroid/app/Activity;)Landroid/app/Dialog;
     .locals 3
 
-    const-string v0, "JDI+NSE7PiY1OiAjPzwwIj80LQ=="
+    const-string v0, "LATEST_VERSION_CODE"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lo00oOo/o0OoOo0;->OooO0O0:Lo0oOOo/OooO0O0;
 
@@ -84,11 +82,9 @@
 
     move-result-object v0
 
-    const-string v1, "QC8EWVk="
+    const-string v1, "(\\n)+"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-string v2, "\n"
 

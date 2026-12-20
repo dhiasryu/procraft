@@ -75,43 +75,33 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "PCo6NS0mJQ=="
+    const-string v0, "TYPE_ID"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/fragments/DrawIdeaFragment;->Oooo000:Ljava/lang/String;
 
-    const-string v0, "IzYzJz09JQ=="
+    const-string v0, "KEYWORD"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/fragments/DrawIdeaFragment;->Oooo00O:Ljava/lang/String;
 
-    const-string v0, "ISA1IzcuMzM4"
+    const-string v0, "IS_SEARCH"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/fragments/DrawIdeaFragment;->Oooo00o:Ljava/lang/String;
 
-    const-string v0, "ISA1MScrKCQ="
+    const-string v0, "IS_AUDIT"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/fragments/DrawIdeaFragment;->Oooo0:Ljava/lang/String;
 
-    const-string v0, "KSYuOSYwMiQxPCY5"
+    const-string v0, "AUDIT_STATUS"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/fragments/DrawIdeaFragment;->Oooo0O0:Ljava/lang/String;
 

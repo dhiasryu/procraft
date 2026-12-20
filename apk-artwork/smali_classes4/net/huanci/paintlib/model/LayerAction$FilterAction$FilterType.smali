@@ -143,11 +143,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v1, "KxwGHwAqDRUdDR0eAw=="
+    const-string v1, "ColorElements"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -158,11 +156,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v3, "LzI/IyEmID4vKj8/Ig=="
+    const-string v3, "GAUSSIAN_BLUR"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -173,11 +169,9 @@
     .line 3
     new-instance v3, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v5, "LwEDFA=="
+    const-string v5, "Grid"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -188,11 +182,9 @@
     .line 4
     new-instance v5, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v7, "LwELGRw="
+    const-string v7, "Grain"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -203,11 +195,9 @@
     .line 5
     new-instance v7, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v9, "Kh8FHx8="
+    const-string v9, "Bloom"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -218,11 +208,9 @@
     .line 6
     new-instance v9, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v11, "JTw5MTss"
+    const-string v11, "MOSAIC"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 
@@ -233,11 +221,9 @@
     .line 7
     new-instance v11, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v13, "JyM6PyEmNTk/Jg=="
+    const-string v13, "OPPOSITION"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/4 v14, 0x6
 
@@ -248,11 +234,9 @@
     .line 8
     new-instance v13, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v15, "OzsrIiIqLw=="
+    const-string v15, "SHARPEN"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/4 v14, 0x7
 
@@ -263,11 +247,10 @@
     .line 9
     new-instance v15, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v16, "KiEjNzo7PiQ/Nyc4MTw8"
+    const-string v16, "BRIGHT_TO_TRANS"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v16
 
     const/16 v12, 0x8
 
@@ -278,11 +261,10 @@
     .line 10
     new-instance v14, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v17, "LDo5IDc9Mjk/Jg=="
+    const-string v17, "DISPERSION"
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v17
 
     const/16 v10, 0x9
 
@@ -293,11 +275,10 @@
     .line 11
     new-instance v12, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v18, "Jzom"
+    const-string v18, "OIL"
 
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v18
 
     const/16 v8, 0xa
 
@@ -308,11 +289,10 @@
     .line 12
     new-instance v10, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v19, "LT4oPyE8"
+    const-string v19, "EMBOSS"
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v19
 
     const/16 v6, 0xb
 
@@ -323,11 +303,10 @@
     .line 13
     new-instance v8, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v20, "KzwmPyAwIzE8KT0pNQ=="
+    const-string v20, "COLOR_BALANCE"
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v20
 
     const/16 v4, 0xc
 
@@ -338,11 +317,10 @@
     .line 14
     new-instance v6, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v21, "KwYYBhcc"
+    const-string v21, "Curves"
 
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v21
 
     const/16 v2, 0xd
 
@@ -353,11 +331,10 @@
     .line 15
     new-instance v4, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v22, "LwELFBsKDwQ="
+    const-string v22, "Gradient"
 
-    invoke-static/range {v22 .. v22}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v22
 
     move-object/from16 v22, v6
 
@@ -370,11 +347,10 @@
     .line 16
     new-instance v2, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v23, "JRweGR0BIxwFGg=="
+    const-string v23, "MotionBlur"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v23
 
     move-object/from16 v23, v4
 
@@ -387,11 +363,10 @@
     .line 17
     new-instance v6, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v24, "OBYYAwItDQUC"
+    const-string v24, "PerspBlur"
 
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v24
 
     move-object/from16 v24, v2
 
@@ -404,11 +379,10 @@
     .line 18
     new-instance v4, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v25, "JhwDAxctDQUC"
+    const-string v25, "NoiseBlur"
 
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v25
 
     move-object/from16 v25, v6
 
@@ -421,11 +395,10 @@
     .line 19
     new-instance v2, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v26, "IDImNiYgLzU="
+    const-string v26, "HALFTONE"
 
-    invoke-static/range {v26 .. v26}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v26
 
     move-object/from16 v26, v4
 
@@ -438,11 +411,10 @@
     .line 20
     new-instance v6, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v27, "LjokNDcrJjU="
+    const-string v27, "FINDEDGE"
 
-    invoke-static/range {v27 .. v27}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v27
 
     move-object/from16 v27, v2
 
@@ -455,11 +427,10 @@
     .line 21
     new-instance v4, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v28, "Lz8jJDEn"
+    const-string v28, "GLITCH"
 
-    invoke-static/range {v28 .. v28}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v28
 
     move-object/from16 v28, v6
 
@@ -472,11 +443,10 @@
     .line 22
     new-instance v2, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v29, "Oyc4PzkqPj8lPCAjNDc="
+    const-string v29, "STROKE_OUTSIDE"
 
-    invoke-static/range {v29 .. v29}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v29
 
     move-object/from16 v29, v4
 
@@ -489,11 +459,10 @@
     .line 23
     new-instance v6, Lnet/huanci/paintlib/model/LayerAction$FilterAction$FilterType;
 
-    const-string v30, "PT04NTEgJj45MjYu"
+    const-string v30, "UNRECOGNIZED"
 
-    invoke-static/range {v30 .. v30}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v30
 
     move-object/from16 v30, v2
 
@@ -907,11 +876,9 @@
     :cond_1
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string v0, "LR0fHSQODQUVLBYZEwAGEQQfGlMDA1IBDgRQDhwYUAYHCANQHAoaFVw="
+    const-string v0, "EnumValueDescriptor is not for this type."
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p0, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -978,11 +945,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "KxIEVwZPBhUESAcCFVIBFB0SDQFKHxRPAB5QHR0BHh0YD1AVBgYHUAQODQUVRg=="
+    const-string v1, "Can't get the number of an unknown enum value."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -1022,11 +987,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "KxIEVwZPBhUESAcCFVILBAMTGhoaBB0dQR8WSBIEUAcBExUTBxQEGQgKBVAVBgYHUAQODQUVRg=="
+    const-string v1, "Can't get the descriptor of an unrecognized enum value."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

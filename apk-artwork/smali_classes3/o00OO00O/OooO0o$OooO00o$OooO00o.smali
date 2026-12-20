@@ -54,12 +54,10 @@
     .line 2
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setFlags(I)Landroid/content/Intent;
 
-    const-string v1, "GAYIHBscCSQJGBY="
+    const-string v1, "publishType"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget-object v2, p0, Lo00OO00O/OooO0o$OooO00o$OooO00o;->OooO0o:Lo00OO00O/OooO0o$OooO00o;
 

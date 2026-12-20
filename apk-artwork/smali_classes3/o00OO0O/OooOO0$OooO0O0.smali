@@ -83,12 +83,10 @@
 .method public createQuery()Ljava/lang/String;
     .locals 1
 
-    const-string v0, "LDYmNSYqQTYiJz5KEBEDDgUUNxcYERQbPhYfBBcPAhJPNjg1OjZKEBsLAVBNSEw="
+    const-string v0, "DELETE FROM `cloud_draft_folder` WHERE `id` = ?"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     return-object v0
 .end method

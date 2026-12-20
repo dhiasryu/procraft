@@ -404,12 +404,11 @@
 
     const/4 v4, 0x0
 
-    const-string v3, "jubamfXg"
+    const-string v3, "数量"
 
     .line 7
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v3
 
     const/4 v6, 0x0
 
@@ -1214,11 +1213,10 @@
     .line 30
     iget-object v2, p0, Lnet/huanci/hsjpro/paint/views/LiquefySettingPadView;->liquid_size:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    const-string v0, "jcPQld3X"
+    const-string v0, "尺寸"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v0
 
     sget-object v12, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;->SettingType_Persent:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;
 
@@ -1248,11 +1246,10 @@
     .line 32
     iget-object v5, p0, Lnet/huanci/hsjpro/paint/views/LiquefySettingPadView;->liquid_strength:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    const-string v0, "jc/QlcjJ"
+    const-string v0, "强度"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v0
 
     const/4 v6, 0x0
 

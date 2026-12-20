@@ -47,12 +47,10 @@
 
     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
 
-    const-string v1, "HBwaGRE="
+    const-string v1, "topic"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget-object v2, p0, Lnet/huanci/hsjpro/activities/TopicListActivity$OooO0OO;->OooO00o:Lnet/huanci/hsjpro/net/bean/TopicBean$DataBean;
 

@@ -61,11 +61,9 @@
     .line 3
     iget-object p1, p0, Lo00Oo0Oo/o00000$OooO0OO;->OooO0o:Lo00OO0oo/o00oO0o;
 
-    const-string p2, "jcTYlf35h8b4h8/r"
+    const-string p2, "已取消！"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-interface {p1, p2}, Lo00OO0oo/o00oO0o;->onError(Ljava/lang/String;)V
 
@@ -79,11 +77,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "jMvhmM/ShNTBgMfPn87jBE0="
+    const-string v1, "下载失败，e="
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -143,11 +139,9 @@
 
     iget-object v2, p0, Lo00Oo0Oo/o00000$OooO0OO;->OooO0oO:Ljava/io/File;
 
-    const-string v3, "GgQ="
+    const-string v3, "rw"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-direct {v1, v2, v3}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
     :try_end_1
@@ -271,22 +265,18 @@
 
     invoke-static {v2, v3, v4}, Lo00Oo0Oo/o00000;->OooO0Oo(Lo00Oo0Oo/o00000;J)J
 
-    const-string v2, "ChIDFAdC"
+    const-string v2, "baidu-"
 
     .line 15
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "LDw9Pj4gIDQvLjomNVKL2fuY1c6D8O2K29ZNSA=="
+    const-string v4, "DOWNLOAD_FILE 下载速度= "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -298,11 +288,9 @@
 
     invoke-virtual {v3, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    const-string v4, "SF9KExoOXFA="
+    const-string v4, " , cha= "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -322,11 +310,9 @@
 
     invoke-virtual {v3, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    const-string v4, "SF+M58SG9sSV391XUA=="
+    const-string v4, " ,时间差= "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -341,11 +327,9 @@
 
     invoke-virtual {v3, v6, v7}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    const-string v4, "SF+Px8CI2v+U0PiCzc+A3eo="
+    const-string v4, " ,已经下载："
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -518,12 +502,10 @@
 
     if-eqz p1, :cond_8
 
-    const-string v0, "jfz8lsTnhcj7gM7X"
+    const-string v0, "取消下载"
 
     .line 30
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-interface {p1, v0}, Lo00OO0oo/o00oO0o;->onError(Ljava/lang/String;)V
 
@@ -540,11 +522,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "jMvhmM/ShNTBgMfPn87jBE0="
+    const-string v3, "下载失败，e="
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

@@ -198,18 +198,14 @@
 
     invoke-virtual {v1, v0, v2}, Lcom/wangmai/appsdkdex/ads/WMAdSplashad;->load(Lcom/wangmai/common/bean/WMAdSlot;Lcom/wangmai/common/Ilistener/XAdSplashListener;)V
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "JBoEFysKTJX6yJvXzZfW3pXh4g=="
+    const-string v1, "LingYe-加载广告"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -218,27 +214,22 @@
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    const-string v1, "Dh8LAxowABQvGhYbBRccFS8EGhIJGw=="
+    const-string v1, "flash_ad_request_track"
 
     .line 14
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
-    const-string v3, "gdHsmdPa"
+    const-string v3, "领页"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v0, v2, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 15
     iget-object v2, p0, Lo00Oo0O0/oo000o;->OooO:Landroid/content/Context;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-wide/16 v3, 0x0
 
@@ -326,22 +317,18 @@
 
     move-result-object v0
 
-    const-string v1, "EhQNAAJZVQccXQ=="
+    const-string v1, "zggpp64wl5"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 5
     invoke-virtual {v0, v1}, Lcom/wangmai/appsdkdex/WMAdSdk$Builder;->setToken(Ljava/lang/String;)Lcom/wangmai/appsdkdex/WMAdSdk$Builder;
 
     move-result-object v0
 
-    const-string v1, "C0RdERZXBBYTXEcPRUJcWQ=="
+    const-string v1, "c77ad8efc44e5038"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 6
     invoke-virtual {v0, v1}, Lcom/wangmai/appsdkdex/WMAdSdk$Builder;->setkey(Ljava/lang/String;)Lcom/wangmai/appsdkdex/WMAdSdk$Builder;

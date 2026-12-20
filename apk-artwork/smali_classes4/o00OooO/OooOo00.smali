@@ -45,11 +45,9 @@
 .method public constructor <init>(Lnet/huanci/paintlib/anim/model/frame/OooO0o;)V
     .locals 1
 
-    const-string v0, "DgELHRcsDh4EDR0ePBscFQ=="
+    const-string v0, "frameContentList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -992,11 +990,9 @@
 .method public final OooOOO(IILnet/huanci/paintlib/anim/model/frame/OooO0o;)Lo00OooO/OooOo00;
     .locals 3
 
-    const-string v0, "DgELHRcsDh4EDR0ePBscFQ=="
+    const-string v0, "frameContentList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p3, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -1183,12 +1179,10 @@
     .line 5
     invoke-virtual {v1, v2}, Lnet/huanci/paintlib/model/protobuf/AnimFrameContentListData$Builder;->mergeFrom(Lnet/huanci/paintlib/model/protobuf/AnimFrameContentListData;)Lnet/huanci/paintlib/model/protobuf/AnimFrameContentListData$Builder;
 
-    const-string v1, "CR0DHTQdAB0VKxwEBBcBFTwZGwckHxYKJREECTEfGR4LBAI="
+    const-string v1, "animFrameContentListNodeDataBuilder"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 

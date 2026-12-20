@@ -62,18 +62,14 @@
 
     invoke-static {v0, v1}, Lo00OO0o0/Oooo0;->OooO0O0(Lo00OO0o0/Oooo0;Z)Z
 
-    const-string v0, "EBoE"
+    const-string v0, "xin"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "gfPqlfrfhOD+jfza"
+    const-string v1, "退到后台"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 

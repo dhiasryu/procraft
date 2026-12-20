@@ -110,12 +110,10 @@
 
     if-nez v0, :cond_5
 
-    const-string v0, "BhweGRQGAhEEARwE"
+    const-string v0, "notification"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/app/Activity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -144,26 +142,20 @@
 
     if-lt v0, v1, :cond_1
 
-    const-string v0, "BQo1ABMMChEXDSwJGBMBDxUc"
+    const-string v0, "my_package_channel"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "BQo1ABMMChEXDSwJGBMBDxUcN0I="
+    const-string v1, "my_package_channel_1"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v9, "BQo1ABMMChEXDSwMGQAcFS8TABIEHhcD"
+    const-string v9, "my_package_first_channel"
 
     .line 6
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -352,11 +344,9 @@
 
     invoke-virtual {p1, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p3, "CQMDXwcfBREEDVwJGBcMCiUADBIeFU0="
+    const-string p3, "api/update/checkUpdate?"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -377,17 +367,13 @@
 
     move-result-object p1
 
-    const-string p2, "AQAnERwaABw="
+    const-string p2, "isManual"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
-    const-string p3, "WQ=="
+    const-string p3, "1"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1, p2, p3}, Lokhttp3/HttpUrl$Builder;->addQueryParameter(Ljava/lang/String;Ljava/lang/String;)Lokhttp3/HttpUrl$Builder;
 
@@ -481,21 +467,17 @@
     .line 2
     new-instance p1, Landroid/content/Intent;
 
-    const-string v0, "CR0OAh0GBV4DDQceGRwIEl49KT0rNzcwND47Jjw9Pi0uMSAvOzw/IjEqMg=="
+    const-string v0, "android.settings.MANAGE_UNKNOWN_APP_SOURCES"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "GBIJGxMIBEo="
+    const-string v2, "package:"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

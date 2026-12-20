@@ -55,12 +55,10 @@
 
     invoke-virtual {v0}, Lnet/huanci/hsjpro/activities/BaseActivity;->dismissBaseLoadingDialog()V
 
-    const-string v0, "juzPmN3NhuTYjvvdlM/2iNLtjdfbmMbKjsz8gNzdmfXiid/l"
+    const-string v0, "查询用户余额失败，请重试"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -142,12 +140,10 @@
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/activities/BaseActivity;->dismissBaseLoadingDialog()V
 
-    const-string p1, "juzPmN3NhuTYjvvdlM/2iNLtjdfbmMbKjsz8gNzdmfXiid/l"
+    const-string p1, "查询用户余额失败，请重试"
 
     .line 8
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

@@ -172,11 +172,9 @@
 
     move-result-object v0
 
-    const-string v1, "jt7Jle7HhunLjc7/XlxB"
+    const-string v1, "正在登录..."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/app/ProgressDialog;->setMessage(Ljava/lang/CharSequence;)V
 

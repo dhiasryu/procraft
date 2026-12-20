@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:gravity="center" android:layout_gravity="center" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/wm_splash_swipe_view" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true">
+        <ImageView android:id="@id/wm_splash_swipe_hand" android:layout_width="52.0dp" android:layout_height="52.0dp" android:src="@mipmap/wm_swipe_hand" android:layout_toRightOf="@id/iv_end" />
+        <ImageView android:id="@id/iv_end" android:layout_width="30.0dp" android:layout_height="30.0dp" android:layout_marginTop="5.0dp" android:src="@mipmap/wm_swipe_top_circle" android:layout_centerHorizontal="true" />
+        <ImageView android:id="@id/iv_line" android:layout_width="15.0dp" android:layout_height="150.0dp" android:src="@mipmap/wm_arrow_up" android:layout_centerHorizontal="true" />
+        <TextView android:textSize="17.0sp" android:textColor="#fff" android:gravity="center" android:id="@id/wm_splash_swipe_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="向上滑动" android:layout_below="@id/iv_line" android:layout_centerHorizontal="true" android:textAlignment="center" />
+        <TextView android:textSize="15.0sp" android:textColor="#ffffff" android:gravity="center" android:id="@id/wm_swipe_no_region_tv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:text="或点击了解更多" android:layout_below="@id/wm_splash_swipe_text" android:layout_centerHorizontal="true" />
+    </RelativeLayout>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/wm_swipe_click_region" android:background="@drawable/wm_btn_corner_4" android:paddingTop="2.0dp" android:paddingBottom="2.0dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:minWidth="280.0dp" android:layout_below="@id/wm_splash_swipe_view" android:layout_centerHorizontal="true" android:paddingVertical="2.0dp">
+        <TextView android:textSize="17.0sp" android:textColor="#ffffff" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="20.0dp" android:text="点击按钮了解更多" />
+        <ImageView android:paddingTop="15.0dp" android:paddingBottom="15.0dp" android:layout_width="50.0dp" android:layout_height="50.0dp" android:src="@drawable/wm_arrow_right" android:paddingVertical="15.0dp" />
+    </LinearLayout>
+</RelativeLayout>

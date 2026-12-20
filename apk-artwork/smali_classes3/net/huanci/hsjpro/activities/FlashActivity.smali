@@ -130,11 +130,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/FlashActivity;->o000oOoO:Ljava/lang/String;
 
@@ -157,32 +155,26 @@
     .line 2
     iput v0, p0, Lnet/huanci/hsjpro/activities/FlashActivity;->OooO0o:I
 
-    const-string v0, "CRc5EQQKLB8UDR8="
+    const-string v0, "adSaveModel"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/hsjpro/activities/FlashActivity;->OooO0oO:Ljava/lang/String;
 
-    const-string v0, "BBIZBDMLKBQ="
+    const-string v0, "lastAdId"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/hsjpro/activities/FlashActivity;->OooO0oo:Ljava/lang/String;
 
     .line 5
     new-instance v0, Ljava/text/SimpleDateFormat;
 
-    const-string v1, "EQoTCV8iLF0UDA=="
+    const-string v1, "yyyy-MM-dd"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;)V
 
@@ -683,12 +675,10 @@
     .line 1
     invoke-virtual {p0}, Lnet/huanci/hsjpro/activities/FlashActivity;->o000Oo0O()V
 
-    const-string p1, "Dh8LAxowEREXDSwZGxsfPhMcARAB"
+    const-string p1, "flash_page_skip_click"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     const-wide/16 v0, 0x0
 
@@ -711,21 +701,17 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "Bx0rFCEHDgceSA=="
+    const-string v1, "onAdShown "
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    const-string v1, "SFMPEwICXFA="
+    const-string v1, "  ecpm= "
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -761,11 +747,9 @@
 
     invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "CRcmHxMLIh8dGB8PBBdP"
+    const-string v0, "adLoadComplete "
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -793,11 +777,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "Bx0rFCEHDgc2CRoGUBMLNQkADU5K"
+    const-string v1, "onAdShowFail adType= "
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1043,11 +1025,9 @@
     .line 13
     sget-object v1, Lnet/huanci/hsjpro/activities/FlashActivity;->o000oOoO:Ljava/lang/String;
 
-    const-string v3, "AR0DBCQGBAc="
+    const-string v3, "initView"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v1, v3}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1075,21 +1055,17 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "AR0DBCQGBAdQSBUDAgEbMhMCDRYEIhccFBwEVVM="
+    const-string v5, "initView  firstScreenResult= "
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     if-nez v0, :cond_0
 
-    const-string v5, "BgYGHA=="
+    const-string v5, "null"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     goto :goto_0
 
@@ -1146,11 +1122,9 @@
     .line 24
     new-instance v10, Ljava/text/SimpleDateFormat;
 
-    const-string v11, "EQoTCV8iLF0UDFMiOEgCDEoDGw=="
+    const-string v11, "yyyy-MM-dd HH:mm:ss"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     invoke-direct {v10, v11}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;)V
 
@@ -1176,11 +1150,9 @@
 
     invoke-direct {v12}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v13, "KTc1IzM5JC89JzcvPE9P"
+    const-string v13, "AD_SAVE_MODEL= "
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1585,11 +1557,9 @@
     .line 7
     sget-object v0, Lnet/huanci/hsjpro/activities/FlashActivity;->o000oOoO:Ljava/lang/String;
 
-    const-string v2, "CxIEPB0OBTEUQFpKUJfgzpTLzZrI9JflwZjN1ZbTz5f+6w=="
+    const-string v2, "canLoadAd()  可以预加载广告"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v0, v2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1620,12 +1590,10 @@
 
     if-eqz v0, :cond_0
 
-    const-string v1, "CxwHXhoGCR8eBwFEGBMBBR8GDQFEMTE7KD8+NzI6IC0rICQxNzsrPjYgNzUi"
+    const-string v1, "com.hihonor.handover.ACTION_APP_DATA_HANDOVER"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0}, Landroid/content/Intent;->getAction()Ljava/lang/String;
 
@@ -1642,12 +1610,10 @@
 
     invoke-direct {v1, v0}, Landroid/content/Intent;-><init>(Landroid/content/Intent;)V
 
-    const-string v0, "KTA+OT0hPjEgOCwuMSYuPjgxJjclJjc9PjYiJz41Nj4uMjgxKycjJjs7OA=="
+    const-string v0, "ACTION_APP_DATA_HANDOVER_FROM_FLASHACTIVITY"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -1817,12 +1783,10 @@
 
     move-result-object v2
 
-    const-string v3, "CR0OAh0GBV4ZBgcPHgZBABMEARwEXiEqLzQ="
+    const-string v3, "android.intent.action.SEND"
 
     .line 3
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1858,12 +1822,10 @@
     return v6
 
     :cond_1
-    const-string v3, "CR0OAh0GBV4ZBgcPHgZBABMEARwEXiQmJCc="
+    const-string v3, "android.intent.action.VIEW"
 
     .line 7
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1883,12 +1845,10 @@
 
     move-result-object v3
 
-    const-string v7, "CxwEBBcBFQ=="
+    const-string v7, "content"
 
     .line 10
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {v7, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1896,11 +1856,9 @@
 
     if-nez v7, :cond_2
 
-    const-string v7, "DhoGFQ=="
+    const-string v7, "file"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {v7, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1970,11 +1928,9 @@
 
     if-nez v4, :cond_4
 
-    const-string v4, "KyEvMSYqPjMxJiUrIy0tOC8gITA="
+    const-string v4, "CREATE_CANVAS_BY_PIC"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v2, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2093,12 +2049,10 @@
     goto :goto_0
 
     :catch_0
-    const-string v1, "DQsJFQIbCB8e"
+    const-string v1, "exception"
 
     .line 11
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iput-object v1, p0, Lnet/huanci/hsjpro/activities/FlashActivity;->Oooo0OO:Ljava/lang/String;
 
@@ -2111,12 +2065,10 @@
     goto :goto_0
 
     :cond_1
-    const-string v1, "GBwGGREWNB4RCh8P"
+    const-string v1, "policyUnable"
 
     .line 14
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iput-object v1, p0, Lnet/huanci/hsjpro/activities/FlashActivity;->Oooo0OO:Ljava/lang/String;
 
@@ -2233,11 +2185,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "ABIZNhsBCAMYDRdKGQEpCB4ZGxsDHhVSQQ=="
+    const-string v2, "hasFinished isFinishing= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2247,11 +2197,9 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
-    const-string v2, "SFMDAzYKEgQCBwoPFE9P"
+    const-string v2, "  isDestroyed= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2261,11 +2209,9 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
-    const-string v2, "SFMZBB0fMhgfHzIOMRwLJxkeAQACTVI="
+    const-string v2, "  stopShowAdAndFinish= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2761,11 +2707,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "jcrVlePlhPjtjdThlf75hOL8jfnKmM/Sh+fGgebVTVI="
+    const-string v2, "广告初始化和加载时长= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2981,24 +2925,20 @@
     .line 4
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->setFileSize(Ljava/lang/String;)V
 
-    const-string v2, "j8DRl8nwiMvogN3O"
+    const-string v2, "系统默认"
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->setName(Ljava/lang/String;)V
 
     .line 6
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->setFilePath(Ljava/lang/String;)V
 
-    const-string v1, "RUI="
+    const-string v1, "-1"
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->setId(Ljava/lang/String;)V
 
@@ -3075,12 +3015,10 @@
 
     if-eqz v0, :cond_1
 
-    const-string v0, "BhYeXhoaAB4TAV0CAxgfEx9eJyMvPi0jICMkNzYuOSYwJSIxLic="
+    const-string v0, "net.huanci.hsjpro.OPEN_LAST_EDIT_DRAFT"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -3150,11 +3088,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "KhYDKhscJRUdB1MABR8fNhgVBjALHjEDCBMbSBALHjgaDAA5BR4PFBsOFRUcEU5XUA=="
+    const-string v2, "BeiZisDemo jumpWhenCanClick canJumpImmediately== "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3426,11 +3362,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "j8j5lu/wQTccARcPNQoMBAAEARwETVI="
+    const-string v3, "结束 GlideException= "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3440,11 +3374,9 @@
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "SF5HUA=="
+    const-string v0, " -- "
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3703,18 +3635,15 @@
 
     invoke-static {v1, v2}, Lo00Oo00/o000OO;->OooO0oO(Landroid/content/Context;Lo00Oo00/o000OO$OooO;)V
 
-    const-string v1, "Dh8L"
+    const-string v1, "fla"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
-    const-string v3, "WQ=="
+    const-string v3, "1"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v2, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -3739,15 +3668,12 @@
     invoke-static {v2, v0}, Lcom/mob/MobSDK;->submitPolicyGrantResult(Lcom/mob/MobCustomController;Z)V
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
-    const-string v4, "Wg=="
+    const-string v4, "2"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-static {v2, v4}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -3760,17 +3686,13 @@
 
     move-result-object v2
 
-    const-string v4, "W0AIEkFaA0gRDUVSEw=="
+    const-string v4, "33bb35b8ae68c"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
-    const-string v5, "UUtTRkpYB0cUWRYIQkBeWRFEUUZbERMOUhERXkBdQUQ="
+    const-string v5, "989687f7d1eb2218a4951aaa3aa63716"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-static {v2, v4, v5}, Lcn/fly/verify/FlyVerify;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
 
@@ -3782,15 +3704,12 @@
     invoke-static {v2, v0}, Lcn/fly/verify/FlyVerify;->submitPolicyGrantResult(Lcn/fly/verify/CustomController;Z)V
 
     .line 10
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v1
 
-    const-string v2, "Ww=="
+    const-string v2, "3"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v0, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -3798,15 +3717,12 @@
     invoke-virtual {p0}, Lnet/huanci/hsjpro/activities/FlashActivity;->o000Oooo()V
 
     .line 12
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v1
 
-    const-string v2, "XA=="
+    const-string v2, "4"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v0, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -3814,15 +3730,12 @@
     invoke-virtual {p0}, Lnet/huanci/hsjpro/activities/FlashActivity;->oooo00o()V
 
     .line 14
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v1
 
-    const-string v2, "XQ=="
+    const-string v2, "5"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v0, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -3830,15 +3743,12 @@
     invoke-static {p0}, Lo00Oo00/o00OO;->OooO00o(Landroid/content/Context;)V
 
     .line 16
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v1
 
-    const-string v2, "Xg=="
+    const-string v2, "6"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v0, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -3859,15 +3769,12 @@
     invoke-virtual {v0}, Lo00Oo00/o000O;->OooOO0()V
 
     .line 19
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v1
 
-    const-string v2, "Xw=="
+    const-string v2, "7"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v0, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -3879,15 +3786,12 @@
     invoke-static {v0}, Lo00o00/OooOOO0;->OooO0Oo(Landroid/app/Application;)Lo00o00/OooOOO0;
 
     .line 21
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v1
 
-    const-string v2, "UA=="
+    const-string v2, "8"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v0, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -3902,15 +3806,12 @@
     invoke-virtual {p0}, Lnet/huanci/hsjpro/activities/FlashActivity;->o000OOoO()V
 
     .line 24
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v1
 
-    const-string v2, "UQ=="
+    const-string v2, "9"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v0, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -3918,15 +3819,12 @@
     invoke-virtual {p0}, Lnet/huanci/hsjpro/activities/FlashActivity;->o000o00o()V
 
     .line 26
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v1
 
-    const-string v2, "WUM="
+    const-string v2, "10"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v0, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -3946,15 +3844,12 @@
     invoke-static {}, Lo00Oo00/OooOOO0;->OooO0Oo()V
 
     .line 32
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v1
 
-    const-string v2, "WUI="
+    const-string v2, "11"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v0, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -3962,24 +3857,19 @@
     invoke-static {p0}, Lo00o00/o0OoOo0;->OooO0o0(Landroid/content/Context;)V
 
     .line 34
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v1
 
-    const-string v1, "WUE="
+    const-string v1, "12"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    const-string v0, "Dh8LAxowEREXDSweAhMMCg=="
+    const-string v0, "flash_page_track"
 
     .line 35
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-wide/16 v1, 0x0
 
@@ -4017,20 +3907,16 @@
     .line 3
     sget-object v0, Lnet/huanci/hsjpro/activities/FlashActivity;->o000oOoO:Ljava/lang/String;
 
-    const-string v1, "GAEPNBsMFQ=="
+    const-string v1, "preDict"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v0, "Dh8LAxowBRkTNwEPAQcKEgQvHAELExk="
+    const-string v0, "flash_dic_request_track"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-wide/16 v4, 0x0
 
@@ -4124,11 +4010,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "GhYLHCEHDgcxDFM="
+    const-string v3, "realShowAd "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4136,17 +4020,15 @@
 
     if-eqz v3, :cond_1
 
-    const-string v3, "jt7Jle7HhMHlj9fQ"
+    const-string v3, "正在展示"
 
     goto :goto_0
 
     :cond_1
-    const-string v3, "gMzylsDOh+z5jcL/l9bVhMnPjeLg"
+    const-string v3, "还没有展示广告"
 
     :goto_0
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4230,27 +4112,23 @@
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "GhYLHCEHDgcxDFMLHB4uBTwfCRcpHx8fBBwVHBZXUA=="
+    const-string v6, "realShowAd allAdLoadCompelete= "
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     if-eqz v1, :cond_5
 
-    const-string v6, "HAEfFQ=="
+    const-string v6, "true"
 
     goto :goto_4
 
     :cond_5
-    const-string v6, "DhIGAxc="
+    const-string v6, "false"
 
     :goto_4
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4864,11 +4742,9 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "GhYLHCEHDgcxDFOPweeIxcqX8vePyc2K8PpQ"
+    const-string v4, "realShowAd 展示的广告 "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5243,25 +5119,20 @@
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    const-string v1, "Dh8LAxowABQvGhYbBRccFS8EGhIJGw=="
+    const-string v1, "flash_ad_request_track"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
-    const-string v3, "gPTAmOLKhMnPjeLg"
+    const-string v3, "自营广告"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v0, v2, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v11, v1, v0}, Lcom/tendcloud/tenddata/TalkingDataSDK;->onEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V
 
@@ -5407,11 +5278,9 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v4, "GwMGEQEH"
+    const-string v4, "splash"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5448,11 +5317,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "j8j5lu/wQRYZBBaPx8CKzOiV9NtK"
+    const-string v2, "结束 file已存在 "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5628,7 +5495,7 @@
 .method public final o000ooOO(Lnet/huanci/hsjpro/model/AdScopeUploadModel;)V
     .locals 11
 
-    const-string v0, "GhYbBRccFSUFARc="
+    const-string v0, "requestUuid"
 
     .line 1
     sget-object v1, Lnet/huanci/hsjpro/activities/FlashActivity;->o000oOoO:Ljava/lang/String;
@@ -5637,11 +5504,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "jMvglvjKhOD+jfzal+jrh+XAjv7EUCcfDR8RDD4FFBcDXFA="
+    const-string v3, "上报后台的数据 UploadModel= "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5654,11 +5519,9 @@
     goto :goto_0
 
     :cond_0
-    const-string v3, "BgYGHA=="
+    const-string v3, "null"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     :goto_0
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -5671,11 +5534,9 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    const-string v3, "SFNKFhMGDSIDHE5K"
+    const-string v3, "   failRst= "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5921,11 +5782,9 @@
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "jMvglvjKhOD+jfzal+jrh+XAjv7EUJfT4ZXX45vFx5Te45b+zZbl01IGEiMYBwRXUA=="
+    const-string v2, "上报后台的数据 开始请求接口 isShow= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5997,9 +5856,8 @@
     invoke-direct {p1, v2}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
     .line 30
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
 
@@ -6008,9 +5866,7 @@
     if-eqz v1, :cond_a
 
     .line 31
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
@@ -6432,12 +6288,10 @@
     .line 8
     invoke-virtual {p1}, Landroid/content/Intent;->getType()Ljava/lang/String;
 
-    const-string v2, "CR0OAh0GBV4ZBgcPHgZBAhEEDRQFAgtBLTElJjAiNSA="
+    const-string v2, "android.intent.category.LAUNCHER"
 
     .line 9
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p1, v2}, Landroid/content/Intent;->hasCategory(Ljava/lang/String;)Z
 
@@ -6445,11 +6299,9 @@
 
     if-eqz v2, :cond_0
 
-    const-string v2, "CR0OAh0GBV4ZBgcPHgZBABMEARwEXj8uKD4="
+    const-string v2, "android.intent.action.MAIN"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -6463,18 +6315,17 @@
     return-void
 
     :cond_0
-    const-string v2, "CR0OAh0GBV4ZBgcPHgZBABMEARwEXiEqLzQ="
+    const-string v2, "android.intent.action.SEND"
 
     .line 11
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
     invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
-    const-string v4, "HQEG"
+    const-string v4, "url"
 
     if-eqz v3, :cond_1
 
@@ -6495,26 +6346,22 @@
 
     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
 
-    const-string v1, "OzYkNC0pKDw1"
+    const-string v1, "SEND_FILE"
 
     .line 15
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
 
     .line 16
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v2
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
     .line 17
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v4
 
     invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
@@ -6527,12 +6374,11 @@
     return-void
 
     :cond_1
-    const-string v2, "CR0OAh0GBV4ZBgcPHgZBABMEARwEXiQmJCc="
+    const-string v2, "android.intent.action.VIEW"
 
     .line 20
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
     invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -6570,26 +6416,21 @@
 
     invoke-direct {v1}, Landroid/content/Intent;-><init>()V
 
-    const-string v3, "JyMvPi0pKDw1"
+    const-string v3, "OPEN_FILE"
 
     .line 26
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
 
     .line 27
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
     .line 28
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v4
 
     invoke-virtual {v1, v2, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
@@ -6614,12 +6455,10 @@
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
     :cond_2
-    const-string p1, "BhYeXhoaAB4TAV0CAxgfEx9eJyMvPi0jICMkNzYuOSYwJSIxLic="
+    const-string p1, "net.huanci.hsjpro.OPEN_LAST_EDIT_DRAFT"
 
     .line 32
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
 
@@ -6804,12 +6643,10 @@
     .line 53
     sput-boolean v0, Lo00OO0o0/o00O0O;->OooO0o0:Z
 
-    const-string p1, "BRIZGy0ODQAYCQ=="
+    const-string p1, "mask_alpha"
 
     .line 54
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     const/16 v2, 0xa3
 
@@ -6844,11 +6681,9 @@
     .line 2
     sget-object v0, Lnet/huanci/hsjpro/activities/FlashActivity;->o000oOoO:Ljava/lang/String;
 
-    const-string v1, "Bx0uFQEbEx8J"
+    const-string v1, "onDestroy"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -7142,29 +6977,23 @@
 
     new-array v5, v4, [Ljava/lang/String;
 
-    const-string v6, "Nh4LGRxL"
+    const-string v6, "^main$"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/4 v7, 0x0
 
     aput-object v6, v5, v7
 
-    const-string v6, "NjEDHhYKE0peQg=="
+    const-string v6, "^Binder:.*"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v5, v2
 
-    const-string v6, "RlksGRwODRkKDQFEWg=="
+    const-string v6, ".*Finalizer.*"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/4 v8, 0x2
 
@@ -7199,43 +7028,33 @@
 
     new-array v5, v5, [Ljava/lang/String;
 
-    const-string v6, "NgsJAhMcCSxeGxIHAB4KRQ=="
+    const-string v6, "^xcrash\\.sample$"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v5, v7
 
-    const-string v6, "NiADFxwODVAzCQcJGBcdRQ=="
+    const-string v6, "^Signal Catcher$"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v5, v2
 
-    const-string v6, "NjkDBFIbCQIVCRdKAB0ADVQ="
+    const-string v6, "^Jit thread pool$"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v5, v8
 
-    const-string v6, "RllCIg4dSBUeDBYYXlg="
+    const-string v6, ".*(R|r)ender.*"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v5, v4
 
-    const-string v4, "RlkpGAAADBVeQg=="
+    const-string v4, ".*Chrome.*"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     const/4 v6, 0x4
 

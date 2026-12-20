@@ -86,12 +86,10 @@
 
     if-nez v0, :cond_0
 
-    const-string v0, "jsHLlu7miPD5jMvHmdPWhuve"
+    const-string v0, "没有选中项目"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

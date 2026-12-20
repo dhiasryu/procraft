@@ -331,1008 +331,758 @@
 .method public static constructor <clinit>()V
     .locals 3
 
-    const-string v0, "CQMDXx4ABhkeRwQSMxMDDRIRCxg="
+    const-string v0, "api/login/wxCallback"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->Oooo:Ljava/lang/String;
 
-    const-string v0, "CQMDXx4ABhkeRxoEGQY4GQ=="
+    const-string v0, "api/login/initWx"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OoooO00:Ljava/lang/String;
 
-    const-string v0, "CQMDXx4ABhkeRxACFREEIh8UDTIEFD4ABhke"
+    const-string v0, "api/login/checkCodeAndLogin"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OoooO0:Ljava/lang/String;
 
-    const-string v0, "CQMDXwccBAJfGBsFHhcjDhcZBg=="
+    const-string v0, "api/user/phoneLogin"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OoooO0O:Ljava/lang/String;
 
-    const-string v0, "CQMDXx4ABhkeRx8FFxsBIwk9BxE+FREH"
+    const-string v0, "api/login/loginByMobTech"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OoooO:Ljava/lang/String;
 
-    const-string v0, "CQMDXwccBAJfDxYeIBcdEh8e"
+    const-string v0, "api/user/getPerson"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OoooOO0:Ljava/lang/String;
 
-    const-string v0, "CQMDXx4ABhkeRwAHAzEABRU="
+    const-string v0, "api/login/smsCode"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000oOoO:Ljava/lang/String;
 
-    const-string v0, "CQMDXx4ABhkeRxACFREEMh0DKxwOFQ=="
+    const-string v0, "api/login/checkSmsCode"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OoooOOO:Ljava/lang/String;
 
-    const-string v0, "CQMDXx4ABhkeRxACFREEIh8UDTIEFCAKBhkDHCQDBBo/FhQ="
+    const-string v0, "api/login/checkCodeAndRegistWithPwd"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OoooOOo:Ljava/lang/String;
 
-    const-string v0, "CQMDXwEOBxVfCQMaHAshBAcgABwEFQ=="
+    const-string v0, "api/safe/applyNewPhone"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OoooOo0:Ljava/lang/String;
 
-    const-string v0, "CQMDXx4ABhkeRwEPAxcbMREDGwQFAhY="
+    const-string v0, "api/login/resetPassword"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OoooOoO:Ljava/lang/String;
 
-    const-string v0, "CQMDXx4ABhkeRxALHhEKDSUeGhYNGQEb"
+    const-string v0, "api/login/cancelUnregist"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OoooOoo:Ljava/lang/String;
 
-    const-string v0, "CQMDXwUAExtfDxYeIhcMDh0dDR0OJAsfBAM="
+    const-string v0, "api/work/getRecommendTypes"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->Ooooo00:Ljava/lang/String;
 
-    const-string v0, "CQMDXxQOAgQZBx1FFxcbMgQRHAYZ"
+    const-string v0, "api/faction/getStatus"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->Ooooo0o:Ljava/lang/String;
 
-    const-string v0, "CQMDXwAKER8CHFwYFQIAEwQ="
+    const-string v0, "api/report/report"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooooO0:Ljava/lang/String;
 
-    const-string v0, "CQMDXwUODRwVHFwNFQY6EhUCKhIGERwMBA=="
+    const-string v0, "api/wallet/getUserBalance"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooooOO:Ljava/lang/String;
 
-    const-string v0, "CQMDXwUODRwVHFwNFQY/AAk5HBYHAw=="
+    const-string v0, "api/wallet/getPayItems"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooooOo:Ljava/lang/String;
 
-    const-string v0, "CQMDXwUODRwVHFwJGBMdBhUzABYJGyYAChUe"
+    const-string v0, "api/wallet/chargeCheckToken"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->Oooooo0:Ljava/lang/String;
 
-    const-string v0, "CQMDXwUODRwVHFwbBRcdGD8CDBYY"
+    const-string v0, "api/wallet/queryOrder"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->Oooooo:Ljava/lang/String;
 
-    const-string v0, "CQMDXxUGBwRfDxocFTUGBwQmWg=="
+    const-string v0, "api/gift/giveGiftV2"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OoooooO:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEOEhhfCxsPExkiDh4VEQ=="
+    const-string v0, "api/cash/checkMoney"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->Ooooooo:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEOEhhfCQMaHAs="
+    const-string v0, "api/cash/apply"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0OoOo0:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEOEhhfCQMaHAsjCAME"
+    const-string v0, "api/cash/applyList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->ooOO:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEOEhhfHxsFPB0ZBD0V"
+    const-string v0, "api/cash/whoLoveMe"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o00O0O:Ljava/lang/String;
 
-    const-string v0, "CQMDXx0dBRUCRwMLCQ=="
+    const-string v0, "api/order/pay"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o00Oo0:Ljava/lang/String;
 
-    const-string v0, "CQMDXwUOFRUCBRIYG10IBAQ8AQAe"
+    const-string v0, "api/watermark/getList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o00Ooo:Ljava/lang/String;
 
-    const-string v0, "CQMDXwUOFRUCBRIYG10OBRQ="
+    const-string v0, "api/watermark/add"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o00o0O:Ljava/lang/String;
 
-    const-string v0, "CQMDXwUOFRUCBRIYG10LBBw="
+    const-string v0, "api/watermark/del"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o00ooo:Ljava/lang/String;
 
-    const-string v0, "CQMDXwIaAxwZGxtFAAcNDRkDACQFAhk="
+    const-string v0, "api/publish/publishWork"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->oo000o:Ljava/lang/String;
 
-    const-string v0, "CQMDXwIaAxwZGxtFAAcNDRkDAD4FHxY="
+    const-string v0, "api/publish/publishMood"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o00oO0o:Ljava/lang/String;
 
-    const-string v0, "CQMDXwIaAxwZGxtFAAcNDRkDACMDEwYaExU="
+    const-string v0, "api/publish/publishPicture"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o00oO0O:Ljava/lang/String;
 
-    const-string v0, "CQMDXwIaAxwZGxtFFxcbJxETHBoFHgE="
+    const-string v0, "api/publish/getFactions"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0ooOO0:Ljava/lang/String;
 
-    const-string v0, "CQMDXx8KEgMRDxZFFxcbLxUHJQANMx0aDwQmWw=="
+    const-string v0, "api/message/getNewMsgCountV3"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0ooOOo:Ljava/lang/String;
 
-    const-string v0, "CQMDXx8KEgMRDxZFBQILAAQVJhYdPQEIIh8FBgc="
+    const-string v0, "api/message/updateNewMsgCount"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0ooOoO:Ljava/lang/String;
 
-    const-string v0, "CQMDXx8KEgMRDxZFEx4KAAI+DQQnAxUsDgUeHA=="
+    const-string v0, "api/message/clearNewMsgCount"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0OOO0o:Ljava/lang/String;
 
-    const-string v0, "CQMDXwUAExtfDBYeERsDUzEUBRoE"
+    const-string v0, "api/work/detail2Admin"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0Oo0oo:Ljava/lang/String;
 
-    const-string v0, "CQMDXwUAExtfDBYeERsD"
+    const-string v0, "api/work/detail"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0OO00O:Ljava/lang/String;
 
-    const-string v0, "CQMDXxsLBBFfDxYePBscFQ=="
+    const-string v0, "api/idea/getList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->oo0o0Oo:Ljava/lang/String;
 
-    const-string v0, "CQMDXxsLBBFfCR8GHwUsDh0dAQc="
+    const-string v0, "api/idea/allowCommit"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0O0O00:Ljava/lang/String;
 
-    const-string v0, "CQMDXxcZABwFCQcPXxcLCAQiDRAFHR8KDxQ="
+    const-string v0, "api/evaluate/editRecommend"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000OOo:Ljava/lang/String;
 
-    const-string v0, "CQMDXxQOAgQZBx1FAxcOExMY"
+    const-string v0, "api/faction/search"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000000:Ljava/lang/String;
 
-    const-string v0, "CQMDXxQOAgQZBx1FHQsjCAMEPkE="
+    const-string v0, "api/faction/myListV2"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000000O:Ljava/lang/String;
 
-    const-string v0, "CQMDXxQOAgQZBx1FFxcbIhEEDQA="
+    const-string v0, "api/faction/getCates"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000000o:Ljava/lang/String;
 
-    const-string v0, "CQMDXxQOAgQZBx1FFxcbIwkzCQcPORY="
+    const-string v0, "api/faction/getByCateId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o00000:Ljava/lang/String;
 
-    const-string v0, "CQMDXxMDAwUdRxQPBD4GEgQmWg=="
+    const-string v0, "api/album/getListV2"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o00000O0:Ljava/lang/String;
 
-    const-string v0, "CQMDXwEbEl8XDQc/AxcdIBMTDQAZORY="
+    const-string v0, "api/sts/getUserAccessId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o00000O:Ljava/lang/String;
 
-    const-string v0, "CQMDXxYGAgQZBx0LAgtAABwcPkE="
+    const-string v0, "api/dictionary/allV2"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o00000OO:Ljava/lang/String;
 
-    const-string v0, "CQMDXwcfBREEDVwJGBcMCiUADBIeFU0="
+    const-string v0, "api/update/checkUpdate?"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o00000Oo:Ljava/lang/String;
 
-    const-string v0, "CQMDXwccBAJfHQMOEQYKMQIfDhoGFQ=="
+    const-string v0, "api/user/updateProfile"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o00000o0:Ljava/lang/String;
 
-    const-string v0, "CQMDXwEOBxVfAR0MHw=="
+    const-string v0, "api/safe/info"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000Ooo:Ljava/lang/String;
 
-    const-string v0, "CQMDXwEOBxVfDBYcGREKLRkDHA=="
+    const-string v0, "api/safe/deviceList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o00000oO:Ljava/lang/String;
 
-    const-string v0, "CQMDXwEOBxVfDBYGNBcZCBMV"
+    const-string v0, "api/safe/delDevice"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o00000oo:Ljava/lang/String;
 
-    const-string v0, "CQMDXwEOBxVfHR0IGRwLNRgZGhc="
+    const-string v0, "api/safe/unbindThird"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000:Ljava/lang/String;
 
-    const-string v0, "CQMDXwEOBxVfChoEFDwKFiAYBx0P"
+    const-string v0, "api/safe/bindNewPhone"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000O00:Ljava/lang/String;
 
-    const-string v0, "CQMDXwEOBxVfGxYeIBMWMQcU"
+    const-string v0, "api/safe/setPayPwd"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000oo:Ljava/lang/String;
 
-    const-string v0, "CQMDXwEOBxVfGwYIHRsbMxkU"
+    const-string v0, "api/safe/submitRid"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000oO:Ljava/lang/String;
 
-    const-string v0, "CQMDXxQOAhUvARdFFxcbJxETDToO"
+    const-string v0, "api/face_id/getFaceId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000O0:Ljava/lang/String;
 
-    const-string v0, "CQMDXxQOAhUvARdFFBcbABkc"
+    const-string v0, "api/face_id/detail"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000O0O:Ljava/lang/String;
 
-    const-string v0, "CQMDXxQOAhUvARdFExoKAhs2CRAPORYjCB0ZHA=="
+    const-string v0, "api/face_id/checkFaceIdLimit"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000OO:Ljava/lang/String;
 
-    const-string v0, "CQMDXwQGEV8ZBhUF"
+    const-string v0, "api/vip/info"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000O:Ljava/lang/String;
 
-    const-string v0, "CQMDXwQGEV8SHQo8GQI="
+    const-string v0, "api/vip/buyVip"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000OO0:Ljava/lang/String;
 
-    const-string v0, "CQMDXwQGEV8SHQo8GQI7CRkCDCVY"
+    const-string v0, "api/vip/buyVipThirdV2"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000OO:Ljava/lang/String;
 
-    const-string v0, "CQMDXwQGEV8BHRYYCT0dBRUC"
+    const-string v0, "api/vip/queryOrder"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000OOO:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEDDgUURwYaHB0OBSACBxcfEwY="
+    const-string v0, "api/cloud/uploadProduct"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000OOo:Ljava/lang/String;
 
-    const-string v0, "CQMDXwIdDhQFCwdFFxcbNAMVGiMYHxYaAgQD"
+    const-string v0, "api/product/getUserProducts"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000Oo0:Ljava/lang/String;
 
-    const-string v0, "CQMDXwIdDhQFCwdFFBcD"
+    const-string v0, "api/product/del"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000Oo:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEDDgUURxAYFRMbBDYfBBcPAg=="
+    const-string v0, "api/cloud/createFolder"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000OoO:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEDDgUURxsLAyEODBU="
+    const-string v0, "api/cloud/hasSame"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000o0:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEDDgUURxoEFh0="
+    const-string v0, "api/cloud/info"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000o0O:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEDDgUURwAPEQAMCQ=="
+    const-string v0, "api/cloud/search"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000o0o:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEDDgUURxcPHA=="
+    const-string v0, "api/cloud/del"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000o:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEDDgUURwEPHhMCBA=="
+    const-string v0, "api/cloud/rename"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000oO0:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEDDgUURx4FBhc="
+    const-string v0, "api/cloud/move"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000oOO:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEDDgUURx4FBhcpDhwUDQE="
+    const-string v0, "api/cloud/moveFolder"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000oOo:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEDDgUURxQPBDQADRQVGj8DAwY="
+    const-string v0, "api/cloud/getFolderList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000oo0:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEDDgUURxQPBDQGDRUD"
+    const-string v0, "api/cloud/getFiles"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0000ooO:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEDDgUURwYaHB0OBTYZBBY="
+    const-string v0, "api/cloud/uploadFile"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000:Ljava/lang/String;
 
-    const-string v0, "SFNKEQIGThMfHQEZFV0GDxQVEA=="
+    const-string v0, "   api/course/index"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000O000:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEAFAIDDVwNFQYjBBEeDRcmGQEb"
+    const-string v0, "api/course/getLeanedList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000OoO:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEAFAIDDVwNFQYsDhwcDRAeGR0BLRkDHA=="
+    const-string v0, "api/course/getCollectionList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000O0o:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEAFAIDDVwGFRMdDw=="
+    const-string v0, "api/course/learn"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000Ooo:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEAFAIDDVwJHx4DBBME"
+    const-string v0, "api/course/collect"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000O0O:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEAFAIDDVwfHhEADRwVCwc="
+    const-string v0, "api/course/uncollect"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000Oo0:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEAFAIDDVwNFQYtGDMRHBYjFA=="
+    const-string v0, "api/course/getByCateId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000O00:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEAFAIDDVwOFQYOCBw="
+    const-string v0, "api/course/detail"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000O00O:Ljava/lang/String;
 
-    const-string v0, "CQMDXxEAFAIDDVwNFQY7AAMbJBoZBA=="
+    const-string v0, "api/course/getTaskList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000O0:Ljava/lang/String;
 
-    const-string v0, "CQMDXxUGBwRfDxYeNgAKBDcZDgc5BBMbFAM="
+    const-string v0, "api/gift/getFreeGiftStatus"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000O0Oo:Ljava/lang/String;
 
-    const-string v0, "CQMDXxUGBwRfDxYeJx0dCjcZDgcZ"
+    const-string v0, "api/gift/getWorkGifts"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000OO0O:Ljava/lang/String;
 
-    const-string v0, "CQMDXxUGBwRfDxYeNxsJFQM="
+    const-string v0, "api/gift/getGifts"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000O0O0:Ljava/lang/String;
 
-    const-string v0, "CQMDXwIdABkDDVwNFQY/ExEZGxYmGQEb"
+    const-string v0, "api/praise/getPraiseList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000O0o0:Ljava/lang/String;
 
-    const-string v0, "CQMDXwIdABkDDVwaAhMGEhU="
+    const-string v0, "api/praise/praise"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000O0oO:Ljava/lang/String;
 
-    const-string v0, "CQMDXwIdABkDDVwfHiIdABkDDQ=="
+    const-string v0, "api/praise/unPraise"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000O0oo:Ljava/lang/String;
 
-    const-string v0, "CQMDXxYGEhMfHhYYXxUKFTwZGwc="
+    const-string v0, "api/discover/getList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000O:Ljava/lang/String;
 
-    const-string v0, "CQMDXwQGEV8XDQcuFQQGAhUgGhocGR4KBhU="
+    const-string v0, "api/vip/getDevicePrivilege"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000OO00:Ljava/lang/String;
 
-    const-string v0, "CQMDXwYKDAAcCQcPXxUKFT8eBBoEFTEOFRUXBwEDFQE="
+    const-string v0, "api/template/getOnlineCategories"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o0OoO0o:Ljava/lang/String;
 
-    const-string v0, "CQMDXwYKDAAcCQcPXxUKFT8eBBoEFSYKDAAcCQcPAw=="
+    const-string v0, "api/template/getOnlineTemplates"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000OO0o:Ljava/lang/String;
 
-    const-string v0, "CQMDXwYKDAAcCQcPXxUKFTQCCRUeMgs7BB0ABBIeFTsL"
+    const-string v0, "api/template/getDraftByTemplateId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000OOO:Ljava/lang/String;
 
-    const-string v0, "CQMDXwYKDAAcCQcPXxUKFTYZBBYZMgs7BB0ABBIeFTsL"
+    const-string v0, "api/template/getFilesByTemplateId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000OOo0:Ljava/lang/String;
 
-    const-string v0, "CQMDXwYKDAAcCQcPXxYKFREZBA=="
+    const-string v0, "api/template/detail"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000OOoO:Ljava/lang/String;
 
-    const-string v0, "CQMDXx4ABl8FGB8FERYsExEDAD8FFw=="
+    const-string v0, "api/log/uploadCrashLog"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000Oo00:Ljava/lang/String;
 
-    const-string v0, "CQMDXx4ABl8FGB8FERYsExEDADAFHB4KAgQ="
+    const-string v0, "api/log/uploadCrashCollect"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000Oo0O:Ljava/lang/String;
 
-    const-string v0, "CQMDXx4ABl8FGB8FERYtFAMDAR0PAwEjDhc="
+    const-string v0, "api/log/uploadBussinessLog"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000Oo0o:Ljava/lang/String;
 
-    const-string v0, "CQMDXx4ABl8FGB8FERYsDh0dBx0+CAYjDhc="
+    const-string v0, "api/log/uploadCommonTxtLog"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000Oo:Ljava/lang/String;
 
-    const-string v0, "CQMDXx4ABl8FGB8FERYhBAQHBwEBPB0I"
+    const-string v0, "api/log/uploadNetworkLog"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000OoOO:Ljava/lang/String;
 
-    const-string v0, "CQMDXx4ABl8FGB8FERYtCBQUAR0NIgEb"
+    const-string v0, "api/log/uploadBiddingRst"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000OoOo:Ljava/lang/String;
 
-    const-string v0, "CQMDXx4ABl8FGB8FERYuBSIDHA=="
+    const-string v0, "api/log/uploadAdRst"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000Ooo0:Ljava/lang/String;
 
-    const-string v0, "CQMDXxYGAgQZBx0LAgtAAhgVCxg6Ah0/ExkGCRAT"
+    const-string v0, "api/dictionary/checkProPrivacy"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000OooO:Ljava/lang/String;
 
-    const-string v0, "CQMDXxYdABYERxoEFh0="
+    const-string v0, "api/draft/info"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000Oooo:Ljava/lang/String;
 
-    const-string v0, "CQMDXxYdABYERxQPBDYdABYELhoGFQE="
+    const-string v0, "api/draft/getDraftFiles"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000o000:Ljava/lang/String;
 
-    const-string v0, "CQMDXxYdABYERwATHhErExEWHCVY"
+    const-string v0, "api/draft/syncDraftV2"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000o00:Ljava/lang/String;
 
-    const-string v0, "CQMDXxYdABYERxACFREEPhMcBwYOLxQGDRUvGwcLBBc="
+    const-string v0, "api/draft/check_cloud_file_state"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000o00O:Ljava/lang/String;
 
-    const-string v0, "CQMDXxYdABYERxIOFDQADRQVGg=="
+    const-string v0, "api/draft/addFolder"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000o00o:Ljava/lang/String;
 
-    const-string v0, "CQMDXxYdABYERwEPHhMCBDYfBBcPAg=="
+    const-string v0, "api/draft/renameFolder"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->oooo00o:Ljava/lang/String;
 
-    const-string v0, "CQMDXxYdABYERxcPHDQADRQVGg=="
+    const-string v0, "api/draft/delFolder"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000o0O0:Ljava/lang/String;
 
-    const-string v0, "CQMDXxYdABYERxcPHDYdABYEPkE="
+    const-string v0, "api/draft/delDraftV2"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000o0O:Ljava/lang/String;
 
-    const-string v0, "CQMDXxYdABYERx4FBhcpDhwUDQErHhYrExEWHA=="
+    const-string v0, "api/draft/moveFolderAndDraft"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000o0OO:Ljava/lang/String;
 
-    const-string v0, "CQMDXxYdABYERxUYFRc8CAoV"
+    const-string v0, "api/draft/freeSize"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000o0Oo:Ljava/lang/String;
 
-    const-string v0, "CQMDXwYKEgRfHBYZBCAKEAUVGwc="
+    const-string v0, "api/test/testRequest"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000o0o0:Ljava/lang/String;
 
-    const-string v0, "CQMDXx8KEgMRDxZFFxcbMgkDHBYHPRccEhEXDTUFAiIdDg=="
+    const-string v0, "api/message/getSystemMessageForPro"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000o0o:Ljava/lang/String;
 
-    const-string v0, "CQMDXwEKAAITAFwZFRMdAhgzBwYYAxcc"
+    const-string v0, "api/search/searchCourses"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->o000o0oO:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGRFBCQURGxsDGhsKTxECHFw="
+    const-string v0, "https://static.huashijie.art/"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooO00o:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGRFBAhQeRhsfEQEHCBoZDV0LAgZA"
+    const-string v0, "https://static.cdn.huashijie.art/"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "AAceAEhAThETHBocGQYWTxgFCQACGRgGBF4RGgdF"
+    const-string v0, "http://activity.huashijie.art/"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooO0OO:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8dHR8eGQIOCB4ERhsfEQEHCBoZDV0LAgZVWUhIUA=="
+    const-string v0, "https://multipaint.huashijie.art:8888"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooO0Oo:Ljava/lang/String;
 
-    const-string v0, "AAceAEhATgQEABtEHwEcTBMeRQIDHhULAB9eCR8DCQcBAgNeCxwHXw=="
+    const-string v0, "http://tthh.oss-cn-qingdao.aliyuncs.com/"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooO0o0:Ljava/lang/String;
 
@@ -1345,11 +1095,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "AAAAXw=="
+    const-string v1, "hsj/"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1359,12 +1107,10 @@
 
     sput-object v0, Lo00OO0o0/OooOo;->OooO0o:Ljava/lang/String;
 
-    const-string v0, "GwcLBBsMTxgFCQACGRgGBF4RGgdFHhcYDBECAxYe"
+    const-string v0, "static.huashijie.art/newmarket"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooO0oO:Ljava/lang/String;
 
@@ -1373,11 +1119,10 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "AAceAAFVTl8="
+    const-string v1, "https://"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1391,12 +1136,10 @@
 
     sput-object v0, Lo00OO0o0/OooOo;->OooO0oo:Ljava/lang/String;
 
-    const-string v0, "AAceAEhATgMECQcDE1wbBAMERgMLHhYOEREZBgdEHhcbTh4VHx4LAhkKFQ=="
+    const-string v0, "http://static.test.pandapaint.net/newmarket"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooO:Ljava/lang/String;
 
@@ -1409,11 +1152,9 @@
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "CRAJHwcBFV9TRxALHhEKDV8EAQMZTwEdAiQJGBZXVUNLBVYFGxYYORZSREJUDFUeHxkKD01VW1cZ"
+    const-string v2, "account/#/cancel/tips?srcType=%1$d&userId=%2$d&token=%3$s"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1432,11 +1173,9 @@
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "HxIaX1FACQMaGAEFFB0YDxwfCRc="
+    const-string v2, "wap/#/hsjprodownload"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1446,102 +1185,80 @@
 
     sput-object v0, Lo00OO0o0/OooOo;->OooOO0O:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGRFBCQURGxsDGhsKTxECHFwCAxhAFhEAR1BFFB0YDxwfCRc="
+    const-string v0, "https://static.huashijie.art/hsj/wap/#/download"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooOO0o:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGRFBCQURGxsDGhsKTxECHFwCAxhAABcCDRYHFRwbTlNfGhoNGAYcAB4UBxEGGRUOFRkfBgBFBAAODwMWDQFFGAEFEQIf"
+    const-string v0, "https://static.huashijie.art/hsj/agreement/#/rightsandobligations/transfer/hsjpro"
 
     .line 13
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooOOO0:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGREfEx9eBRkDHhVBAAIERxsZGl0OBgIVDR4PHgZAQl8dBxkDHhVACQMaGAEFXwIdCAYRCwo="
+    const-string v0, "https://staticpro.mjing.art/hsj/agreement/#/mojing/hsjpro/privacy"
 
     .line 14
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooOOO:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGREfEx9eBRkDHhVBAAIERxsZGl0OBgIVDR4PHgZAQl8dBxkDHhVACQMaGAEFXwEKEwYZCxY="
+    const-string v0, "https://staticpro.mjing.art/hsj/agreement/#/mojing/hsjpro/service"
 
     .line 15
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooOOOO:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8HHwREHR0NTxMfBVwLEh0aFV8ABx8DEws="
+    const-string v0, "https://www.mob.com/about/policy"
 
     .line 16
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooOOOo:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGREfEx9eBRkDHhVBAAIERxsZGl0OBgIVDR4PHgZAQl8fGBYEAx0aExMVRxsZGgIdDl8RBhcYHxsL"
+    const-string v0, "https://staticpro.mjing.art/hsj/agreement/#/opensource/hsjpro/android"
 
     .line 17
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooOOo0:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGREfEx9eBRkDHhVBAAIERxsZGl0YAABfS1wMAhMIDBUeHBYOABMIBANfAAAAAAAAThMcBwYOFAAOBwQ="
+    const-string v0, "https://staticpro.mjing.art/hsj/wap/#/fragmentedpages/hsjpro/clouddraft"
 
     .line 18
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooOOo:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGREfEx9eBRkDHhVBAAIERxsZGl0YAABfS1wCAxgfEx9fHQALFxcIFBkUDQ=="
+    const-string v0, "https://staticpro.mjing.art/hsj/wap/#/hsjpro/usageguide"
 
     .line 19
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooOOoo:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGREfEx9eBRkDHhVBAAIERxsZGl0YAABfS1wCAxgfEx9fHQALFxcIFBkUDUwaHxsBFU1CWEFeQUBeUUBBN0E1Rg=="
+    const-string v0, "https://staticpro.mjing.art/hsj/wap/#/hsjpro/usageguide?point=2024121001_2_6"
 
     .line 20
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooOo00:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGREfEx9eBRkDHhVBAAIERxsZGl0YAABfS1wMAhMIDBUeHBYOABMIBANfWkNYRV0HEhoAGhxFFAAOBwQDCQUP"
+    const-string v0, "https://staticpro.mjing.art/hsj/wap/#/fragmentedpages/2025/hsjpro/draftsave"
 
     .line 21
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooOo0:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGREfEx9eBRkDHhVBAAIERxsZGl0OBgIVDR4PHgZAQl8dBxkDHhVACQMaGAEFXxQOAhU="
+    const-string v0, "https://staticpro.mjing.art/hsj/agreement/#/mojing/hsjpro/face"
 
     .line 22
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooOo0O:Ljava/lang/String;
 
@@ -1554,11 +1271,9 @@
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "ABYGAE0ZCBUHJRwOFU9e"
+    const-string v2, "help?viewMode=1"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1577,11 +1292,9 @@
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "DQsLHV1MTk8="
+    const-string v2, "exam/#/?"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1591,12 +1304,10 @@
 
     sput-object v0, Lo00OO0o0/OooOo;->OooOo:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8ZBRREGAcOEhgZAhoPXhMdFV8ZBRINFQFACBMfBlwCAxgfEx8vWUNSXgIBBg=="
+    const-string v0, "https://img.huashijie.art/images/icon/hsjpro_108.png"
 
     .line 25
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooOoO0:Ljava/lang/String;
 
@@ -1609,11 +1320,9 @@
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "HxIaX1FAAh8FGgAP"
+    const-string v2, "wap/#/course"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1623,93 +1332,73 @@
 
     sput-object v0, Lo00OO0o0/OooOo;->OooOoO:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGRFBCQURGxsDGhsKTxECHFwCAxhAFhEAR1BFFxsJFRIRD0wEEQQNAAJNWA=="
+    const-string v0, "https://static.huashijie.art/hsj/wap/#/giftbag?navbar=0"
 
     .line 27
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooOoOO:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGRFBCQURGxsDGhsKTxECHFwCAxhAFhEAR1BFGAEFEQIfCxwGHwAMAAIURwACERwHABk="
+    const-string v0, "https://static.huashijie.art/hsj/wap/#/hsjprocolorcard/shanhai"
 
     .line 28
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooOoo0:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGRFBCQURGxsDGhsKTxECHFwCAxgfEx9fHQMOEQYKTlNf"
+    const-string v0, "https://static.huashijie.art/hsjpro/update/#/"
 
     .line 29
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooOoo:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8SDRoLHlwCCBkERhQFBlwMD19TRxsFHRc="
+    const-string v0, "https://beian.miit.gov.cn/#/home"
 
     .line 30
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooOooO:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGRFBCQURGxsDGhsKTxECHFwCAxhAFhEAR1BFEx0aEwMVRwMYH10="
+    const-string v0, "https://static.huashijie.art/hsj/wap/#/course/pro/"
 
     .line 31
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->OooOooo:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGRFBCQURGxsDGhsKTxECHFwCAxhAFhEAR1BFFgAOBh0VBgcPFAIOBhUDRwMYH10bGAAZCxIGAAAAAxwVBQ=="
+    const-string v0, "https://static.huashijie.art/hsj/wap/#/fragmentedpages/pro/typicalproblem"
 
     .line 32
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->Oooo000:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGREfEx9eBRkDHhVBAAIERxsZGl0OBgIVDR4PHgZAQl8dBxkDHhVACQMaGAEFXx8KDBIVGg=="
+    const-string v0, "https://staticpro.mjing.art/hsj/agreement/#/mojing/hsjpro/member"
 
     .line 33
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->Oooo00O:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGREfEx9eBRkDHhVBAAIERxsZGl0OBgIVDR4PHgZAQl8dBxkDHhVACQMaGAEFXxsBBx8CBRIeGR0BEhgRGhoEFx4GEgQ="
+    const-string v0, "https://staticpro.mjing.art/hsj/agreement/#/mojing/hsjpro/informationsharinglist"
 
     .line 34
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->Oooo00o:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGREfEx9eBRkDHhVBAAIERxsZGl0OBgIVDR4PHgZAQl8dBxkDHhVACQMaGAEFXwccBAIZBhUFAh8OFRkfBh8DAwY="
+    const-string v0, "https://staticpro.mjing.art/hsj/agreement/#/mojing/hsjpro/userinformationlist"
 
     .line 35
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->Oooo0:Ljava/lang/String;
 
-    const-string v0, "CQMaXh8FCB4XRhIYBA=="
+    const-string v0, "app.mjing.art"
 
     .line 36
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->Oooo0O0:Ljava/lang/String;
 
@@ -1718,9 +1407,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1743,11 +1430,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "Rw=="
+    const-string v1, "/"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1760,21 +1445,17 @@
     .line 39
     sput-object v0, Lo00OO0o0/OooOo;->Oooo0o:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8RGBpEABMBBREACRoEBFwBBARf"
+    const-string v0, "https://api.pandapaint.net/"
 
     .line 40
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->Oooo0oO:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8EDQAeXgIODxQRGBIDHgZBDxUERw=="
+    const-string v0, "https://test.pandapaint.net/"
 
     .line 41
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OO0o0/OooOo;->Oooo0oo:Ljava/lang/String;
 
@@ -1795,11 +1476,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "Vx0LBhAOE01AS1waAh0LFBMERxcPBBMGDV8="
+    const-string v1, "?navbar=0#/product/detail/"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

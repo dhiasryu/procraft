@@ -365,12 +365,10 @@
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    const-string v1, "CxwfAgEKPgQJGBY1HRMfPhsVEQ=="
+    const-string v1, "course_type_map_key"
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/course/CourseCateModel;->getName()Ljava/lang/String;
 
@@ -381,11 +379,9 @@
     .line 9
     iget-object p1, p0, Lnet/huanci/hsjpro/adapter/course/CourseCateItemAdapter;->OooO0o:Landroid/app/Activity;
 
-    const-string v1, "CxwfAgEKPgQJGBY1Ex4GAhs="
+    const-string v1, "course_type_click"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-wide/16 v2, 0x0
 

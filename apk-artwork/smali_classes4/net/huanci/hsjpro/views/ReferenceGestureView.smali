@@ -78,12 +78,10 @@
     .line 1
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    const-string p1, "GhYMFQAKDxMV"
+    const-string p1, "reference"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/views/ReferenceGestureView;->TAG:Ljava/lang/String;
 
@@ -190,12 +188,10 @@
     .line 23
     invoke-direct {p0, p1, p2}, Landroid/view/View;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
 
-    const-string p1, "GhYMFQAKDxMV"
+    const-string p1, "reference"
 
     .line 24
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/views/ReferenceGestureView;->TAG:Ljava/lang/String;
 
@@ -302,12 +298,10 @@
     .line 45
     invoke-direct {p0, p1, p2, p3}, Landroid/view/View;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
 
-    const-string p1, "GhYMFQAKDxMV"
+    const-string p1, "reference"
 
     .line 46
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/views/ReferenceGestureView;->TAG:Ljava/lang/String;
 
@@ -414,12 +408,10 @@
     .line 67
     invoke-direct {p0, p1, p2, p3, p4}, Landroid/view/View;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V
 
-    const-string p1, "GhYMFQAKDxMV"
+    const-string p1, "reference"
 
     .line 68
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/views/ReferenceGestureView;->TAG:Ljava/lang/String;
 
@@ -629,11 +621,9 @@
     .line 2
     iget-object v0, p0, Lnet/huanci/hsjpro/views/ReferenceGestureView;->TAG:Ljava/lang/String;
 
-    const-string v1, "GwMLExsBBl1dRV4="
+    const-string v1, "spacing----"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -731,11 +721,9 @@
     .line 4
     iget-object v0, p0, Lnet/huanci/hsjpro/views/ReferenceGestureView;->TAG:Ljava/lang/String;
 
-    const-string v7, "KTA+OT0hPiA/IT0+NSAwJT8nJlNKAAAK"
+    const-string v7, "ACTION_POINTER_DOWN  pre"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-static {v0, v7}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -761,11 +749,9 @@
     .line 8
     iget-object v0, p0, Lnet/huanci/hsjpro/views/ReferenceGestureView;->TAG:Ljava/lang/String;
 
-    const-string v7, "KTA+OT0hPiA/IT0+NSAwJT8nJg=="
+    const-string v7, "ACTION_POINTER_DOWN"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-static {v0, v7}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -947,11 +933,9 @@
     .line 33
     iget-object v2, p0, Lnet/huanci/hsjpro/views/ReferenceGestureView;->TAG:Ljava/lang/String;
 
-    const-string v3, "KTA+OT0hPj0/PjZKGQEiDgYZBhQ="
+    const-string v3, "ACTION_MOVE isMoving"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v2, v3}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -974,11 +958,9 @@
     .line 37
     iget-object p1, p0, Lnet/huanci/hsjpro/views/ReferenceGestureView;->TAG:Ljava/lang/String;
 
-    const-string v1, "KTA+OT0hPj0/PjZKRUdPCAM8Bx0NIAAKEgM="
+    const-string v1, "ACTION_MOVE 55 isLongPress"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {p1, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1000,11 +982,9 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "KTA+OT0hPj0/PjZKRUdPQT0RHBtEERAcSR8WDitDTVI="
+    const-string v4, "ACTION_MOVE 55  Math.abs(offX)= "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1014,11 +994,9 @@
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
 
-    const-string v4, "SF8nEQYHTxESG1sFFhQ2SE1Q"
+    const-string v4, " ,Math.abs(offY)= "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1029,11 +1007,9 @@
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
 
-    const-string v4, "RFMeGR8KXFA="
+    const-string v4, ", time= "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1093,11 +1069,9 @@
     .line 49
     iget-object p1, p0, Lnet/huanci/hsjpro/views/ReferenceGestureView;->TAG:Ljava/lang/String;
 
-    const-string v1, "KTA+OT0hPj0/PjZKRUdCX0ZG"
+    const-string v1, "ACTION_MOVE 55->66"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {p1, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1116,11 +1090,9 @@
     .line 51
     iget-object v1, p0, Lnet/huanci/hsjpro/views/ReferenceGestureView;->TAG:Ljava/lang/String;
 
-    const-string v2, "KTA+OT0hPj0/PjZKlMrLhcjajvrhlv7o"
+    const-string v2, "ACTION_MOVE 两个手指"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1269,11 +1241,9 @@
     .line 71
     iget-object v1, p0, Lnet/huanci/hsjpro/views/ReferenceGestureView;->TAG:Ljava/lang/String;
 
-    const-string v2, "JRweGR0BJAYVBgdEMTE7KD8+NyY6"
+    const-string v2, "MotionEvent.ACTION_UP"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1322,11 +1292,9 @@
     .line 77
     iget-object v1, p0, Lnet/huanci/hsjpro/views/ReferenceGestureView;->TAG:Ljava/lang/String;
 
-    const-string v2, "JRweGR0BJAYVBgdEMTE7KD8+NyMlOTw7JCIvPSM="
+    const-string v2, "MotionEvent.ACTION_POINTER_UP"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1415,11 +1383,9 @@
     :cond_10
     iget-object p1, p0, Lnet/huanci/hsjpro/views/ReferenceGestureView;->TAG:Ljava/lang/String;
 
-    const-string v3, "KTA+OT0hPjQ/Pz0="
+    const-string v3, "ACTION_DOWN"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {p1, v3}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 

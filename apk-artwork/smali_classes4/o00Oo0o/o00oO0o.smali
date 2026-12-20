@@ -64,11 +64,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "KwYZBB0CMR8APxoEFB0Y"
+    const-string v0, "CustomPopWindow"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo0o/o00oO0o;->OooOoO:Ljava/lang/String;
 

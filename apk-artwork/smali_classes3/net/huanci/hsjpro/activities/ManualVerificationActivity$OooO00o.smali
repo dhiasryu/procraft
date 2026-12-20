@@ -80,11 +80,9 @@
 
     iget-object p1, p1, Lnet/huanci/hsjpro/activities/ManualVerificationActivity;->reason_count:Landroid/widget/TextView;
 
-    const-string v0, "WUNa"
+    const-string v0, "100"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 

@@ -215,11 +215,9 @@
     :cond_0
     new-instance p1, Ljava/lang/RuntimeException;
 
-    const-string p2, "DRQGMwAKAAQVPxoEFB0YMgUCDhIJFVKKxcGY3NaFzPM="
+    const-string p2, "eglCreateWindowSurface 失败！"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-direct {p1, p2}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 
@@ -260,11 +258,9 @@
     :cond_2
     new-instance p1, Ljava/lang/RuntimeException;
 
-    const-string p2, "DRQGPRMEBDMFGgEPHgZPhNTBgMfPn87u"
+    const-string p2, "eglMakeCurrent 失败！"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-direct {p1, p2}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 
@@ -365,11 +361,9 @@
     :cond_0
     new-instance p1, Ljava/lang/RuntimeException;
 
-    const-string v0, "LTQmUDEADwQVEAdKNQAdDgJe"
+    const-string v0, "EGL Context Error."
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p1, v0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 
@@ -379,11 +373,9 @@
     :cond_1
     new-instance p1, Ljava/lang/IllegalArgumentException;
 
-    const-string v0, "DRQGMxoADgMVKxwEFhsIQkJQDhIDHBcL"
+    const-string v0, "eglChooseConfig#2 failed"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p1, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -393,11 +385,9 @@
     :cond_2
     new-instance p1, Ljava/lang/RuntimeException;
 
-    const-string v0, "DRQGORwGFRkRBBoQFVIJABkcDRc="
+    const-string v0, "eglInitialize failed"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p1, v0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 
@@ -407,11 +397,9 @@
     :cond_3
     new-instance p1, Ljava/lang/RuntimeException;
 
-    const-string v0, "DRQGNxcbJRkDGB8LCVIJABkcDRc="
+    const-string v0, "eglGetDisplay failed"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p1, v0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 
@@ -1133,11 +1121,9 @@
     :cond_c
     new-instance v1, Ljava/lang/RuntimeException;
 
-    const-string v2, "DRQGPRMEBDMFGgEPHgZPhNTBgMfPn87u"
+    const-string v2, "eglMakeCurrent 失败！"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 

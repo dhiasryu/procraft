@@ -39,107 +39,81 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "KyEvMSYqPjMxJiUrIy0tOC8gITA="
+    const-string v0, "CREATE_CANVAS_BY_PIC"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00OO0O0;->OooO00o:Ljava/lang/String;
 
-    const-string v0, "JyMvPi0pKDw1"
+    const-string v0, "OPEN_FILE"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00OO0O0;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "OzYkNC0pKDw1"
+    const-string v0, "SEND_FILE"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00OO0O0;->OooO0OO:Ljava/lang/String;
 
-    const-string v0, "RhEYBQ=="
+    const-string v0, ".bru"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00OO0O0;->OooO0Oo:Ljava/lang/String;
 
-    const-string v0, "Rh8IAgc="
+    const-string v0, ".lbru"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00OO0O0;->OooO0o0:Ljava/lang/String;
 
-    const-string v0, "RhIIAg=="
+    const-string v0, ".abr"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00OO0O0;->OooO0o:Ljava/lang/String;
 
-    const-string v0, "RhsZGg=="
+    const-string v0, ".hsj"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00OO0O0;->OooO0oO:Ljava/lang/String;
 
-    const-string v0, "RgMEFw=="
+    const-string v0, ".png"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00OO0O0;->OooO0oo:Ljava/lang/String;
 
-    const-string v0, "RhkaFw=="
+    const-string v0, ".jpg"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00OO0O0;->OooO:Ljava/lang/String;
 
-    const-string v0, "RhkaFRU="
+    const-string v0, ".jpeg"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00OO0O0;->OooOO0:Ljava/lang/String;
 
-    const-string v0, "RgMZFA=="
+    const-string v0, ".psd"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00OO0O0;->OooOO0O:Ljava/lang/String;
 
-    const-string v0, "RhQDFg=="
+    const-string v0, ".gif"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00OO0O0;->OooOO0o:Ljava/lang/String;
 
-    const-string v0, "RgQPEgI="
+    const-string v0, ".webp"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00OO0O0;->OooOOO0:Ljava/lang/String;
 
@@ -169,12 +143,10 @@
 
     move-result-object v1
 
-    const-string v2, "CxwEBBcBFQ=="
+    const-string v2, "content"
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -182,11 +154,9 @@
 
     if-nez v2, :cond_0
 
-    const-string v2, "DhoGFQ=="
+    const-string v2, "file"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -242,12 +212,10 @@
 
     if-eqz p1, :cond_2
 
-    const-string v3, "CR0OAh0GBV4ZBgcPHgZBABMEARwEXiEqLzQ="
+    const-string v3, "android.intent.action.SEND"
 
     .line 4
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -365,22 +333,18 @@
     :catch_0
     move-exception p0
 
-    const-string p1, "GAEFERY="
+    const-string p1, "proad"
 
     .line 12
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "LQsJFQIbCB8eVVM="
+    const-string v2, "Exception= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -426,12 +390,11 @@
 
     move-result-object v1
 
-    const-string v2, "HQEG"
+    const-string v2, "url"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
     invoke-virtual {p1, v3}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -449,9 +412,7 @@
     invoke-direct {v3, p0, v4}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v3, v2, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 

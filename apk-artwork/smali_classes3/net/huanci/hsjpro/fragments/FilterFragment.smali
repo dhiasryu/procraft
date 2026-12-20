@@ -56,12 +56,10 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "OxYGFREbKB4UDQs="
+    const-string v0, "SelectIndex"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/fragments/FilterFragment;->OooOoo0:Ljava/lang/String;
 

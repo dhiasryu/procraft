@@ -43,11 +43,9 @@
     .line 1
     new-instance v0, Lcn/painterclub/colormanager/LocalColorSpace$Adaptation;
 
-    const-string v1, "KiErNDQgMzQ="
+    const-string v1, "BRADFORD"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/16 v2, 0x9
 
@@ -64,11 +62,9 @@
     .line 2
     new-instance v1, Lcn/painterclub/colormanager/LocalColorSpace$Adaptation;
 
-    const-string v3, "PjwkLzk9KDUj"
+    const-string v3, "VON_KRIES"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     new-array v5, v2, [F
 
@@ -83,11 +79,9 @@
     .line 3
     new-instance v3, Lcn/painterclub/colormanager/LocalColorSpace$Adaptation;
 
-    const-string v5, "KzovMzM7UUI="
+    const-string v5, "CIECAT02"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     new-array v2, v2, [F
 

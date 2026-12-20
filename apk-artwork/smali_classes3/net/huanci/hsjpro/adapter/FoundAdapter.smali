@@ -1655,11 +1655,9 @@
     .line 5
     iget-object p1, p0, Lnet/huanci/hsjpro/adapter/FoundAdapter;->OooO0oO:Landroid/app/Activity;
 
-    const-string v0, "DhoEFC0CDgIVNxAFBQAcBC8TBBoJGw=="
+    const-string v0, "find_more_course_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0, v2, v3, v1}, Lcom/tendcloud/tenddata/TalkingDataSDK;->onEvent(Landroid/content/Context;Ljava/lang/String;DLjava/util/Map;)V
 
@@ -1679,11 +1677,9 @@
     .line 8
     iget-object p1, p0, Lnet/huanci/hsjpro/adapter/FoundAdapter;->OooO0oO:Landroid/app/Activity;
 
-    const-string v0, "DhoEFC0CDgIVNx4LAgYKFS8TBBoJGw=="
+    const-string v0, "find_more_martet_click"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0, v2, v3, v1}, Lcom/tendcloud/tenddata/TalkingDataSDK;->onEvent(Landroid/content/Context;Ljava/lang/String;DLjava/util/Map;)V
 
@@ -1714,11 +1710,9 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "Vx0LBhAOE01AThcPEgcIXA=="
+    const-string v2, "?navbar=0&debug="
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

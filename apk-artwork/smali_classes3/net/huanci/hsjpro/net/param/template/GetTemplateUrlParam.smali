@@ -59,12 +59,10 @@
 .method public url()Ljava/lang/String;
     .locals 1
 
-    const-string v0, "CQMDXwYKDAAcCQcPXxUKFTYZBBYZMgs7BB0ABBIeFTsL"
+    const-string v0, "api/template/getFilesByTemplateId"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     return-object v0
 .end method

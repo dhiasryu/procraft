@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="wm_ad_logo_height">13.0dp</dimen>
+    <dimen name="wm_ad_logo_text_size">12.0sp</dimen>
+    <dimen name="wm_ad_logo_width">13.0dp</dimen>
+</resources>

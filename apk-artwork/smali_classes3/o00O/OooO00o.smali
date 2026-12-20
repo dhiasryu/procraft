@@ -67,11 +67,9 @@
 .method public final OooO00o(Landroid/view/MotionEvent;)V
     .locals 2
 
-    const-string v0, "DQ=="
+    const-string v0, "e"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -132,19 +130,15 @@
 .method public final OooO0O0(Landroid/view/MotionEvent;Lnet/huanci/hsj/paint/anim2/GestureHandleItemType;Lnet/huanci/hsj/paint/anim2/GestureType;)Z
     .locals 4
 
-    const-string v0, "AQcPHSYWERU="
+    const-string v0, "itemType"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "DxYZBAcdBCQJGBY="
+    const-string v0, "gestureType"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p3, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 

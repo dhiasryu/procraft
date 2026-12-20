@@ -38,12 +38,10 @@
 .method public run()V
     .locals 2
 
-    const-string v0, "GxsFBzYdABYEKhIJGycfNRkAGw=="
+    const-string v0, "showDraftBackUpTips"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x0
 

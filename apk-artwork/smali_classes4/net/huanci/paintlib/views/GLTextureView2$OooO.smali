@@ -56,18 +56,14 @@
     :catch_0
     move-exception p1
 
-    const-string p2, "Lz8+FQobFAIVPhoPB0A="
+    const-string p2, "GLTextureView2"
 
     .line 2
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
-    const-string p3, "DRQGMwAKAAQVPxoEFB0YMgUCDhIJFQ=="
+    const-string p3, "eglCreateWindowSurface"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-static {p2, p3, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 

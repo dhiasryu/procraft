@@ -7,19 +7,15 @@
 .method public static final OooO00o(Lnet/huanci/paintlib/views/PaintView;Ljava/lang/String;IIZZ)V
     .locals 0
 
-    const-string p4, "VAcCGQFR"
+    const-string p4, "<this>"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p0, p4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string p4, "GBIeGA=="
+    const-string p4, "path"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p1, p4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -70,19 +66,15 @@
 .method public static final OooO0O0(Lnet/huanci/paintlib/views/PaintView;Ljava/lang/String;IIZZ)V
     .locals 0
 
-    const-string p4, "VAcCGQFR"
+    const-string p4, "<this>"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p0, p4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string p4, "GBIeGA=="
+    const-string p4, "path"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p1, p4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -133,11 +125,9 @@
 .method public static final OooO0OO(Lnet/huanci/paintlib/views/PaintView;Ljava/lang/String;Landroid/graphics/Bitmap;IIZZ)V
     .locals 0
 
-    const-string p5, "VAcCGQFR"
+    const-string p5, "<this>"
 
-    invoke-static {p5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p5
 
     invoke-static {p0, p5}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -188,19 +178,15 @@
 .method public static final OooO0Oo(Lnet/huanci/paintlib/views/PaintView;Lo00o00Oo/OooOo;Landroid/graphics/Bitmap;Z)Z
     .locals 11
 
-    const-string v0, "VAcCGQFR"
+    const-string v0, "<this>"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "BBITFQAgEzcCBwYaOQYKDA=="
+    const-string v0, "layerOrGroupItem"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -273,11 +259,9 @@
 .method public static final OooO0o(Lnet/huanci/paintlib/views/PaintView;)Z
     .locals 2
 
-    const-string v0, "VAcCGQFR"
+    const-string v0, "<this>"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -318,19 +302,15 @@
 .method public static final OooO0o0(Lnet/huanci/paintlib/views/PaintView;Lo00o00Oo/OooOo;Landroid/graphics/Bitmap;)Z
     .locals 11
 
-    const-string v0, "VAcCGQFR"
+    const-string v0, "<this>"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "BBITFQAgEzcCBwYaOQYKDA=="
+    const-string v0, "layerOrGroupItem"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -403,11 +383,9 @@
 .method public static final OooO0oO(Lnet/huanci/paintlib/views/PaintView;)V
     .locals 1
 
-    const-string v0, "VAcCGQFR"
+    const-string v0, "<this>"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -425,11 +403,9 @@
 .method public static final OooO0oo(Lnet/huanci/paintlib/views/PaintView;)V
     .locals 3
 
-    const-string v0, "VAcCGQFR"
+    const-string v0, "<this>"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 

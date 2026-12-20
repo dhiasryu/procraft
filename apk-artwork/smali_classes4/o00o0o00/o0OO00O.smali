@@ -7,12 +7,11 @@
 .method public static OooO00o(Ljava/lang/String;)Ljava/lang/String;
     .locals 3
 
-    const-string v0, "Rw=="
+    const-string v0, "/"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
@@ -34,12 +33,10 @@
     move-result-object p0
 
     :cond_0
-    const-string v1, "RwAeHwAOBhVfDR4fHBMbBBRfWFw="
+    const-string v1, "/storage/emulated/0/"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-string v2, ""
 
@@ -47,15 +44,11 @@
 
     move-result-object p0
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "TUEs"
+    const-string v1, "%2F"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
@@ -66,11 +59,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "CxwEBBcBFUpfRxAFHVwODxQCBxoOXhcXFRUCBhIGAwYAExEXDV0OHxEaDBUeHABFBAAKBF8AGhoHEQAWREMxKR0OAh0GBVVCLhcLBBNABR8THR4PHgZAEQIZBRIYCVdcIA=="
+    const-string v1, "content://com.android.externalstorage.documents/tree/primary%3AAndroid%2Fdata/document/primary%3A"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -86,12 +77,10 @@
 .method public static OooO0O0(Ljava/lang/String;)Ljava/lang/String;
     .locals 2
 
-    const-string v0, "RwAeHwAOBhVfDR4fHBMbBBRfWFw="
+    const-string v0, "/storage/emulated/0/"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-string v1, ""
 
@@ -99,17 +88,13 @@
 
     move-result-object p0
 
-    const-string v0, "Rw=="
+    const-string v0, "/"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "TUEs"
+    const-string v1, "%2F"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
@@ -120,11 +105,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "CxwEBBcBFUpfRxAFHVwODxQCBxoOXhcXFRUCBhIGAwYAExEXDV0OHxEaDBUeHABFBAAKBF8AGhoHEQAWREMx"
+    const-string v1, "content://com.android.externalstorage.documents/tree/primary%3A"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -140,12 +123,10 @@
 .method public static OooO0OO(Landroid/content/Context;)Ljava/lang/String;
     .locals 3
 
-    const-string v0, "KR0OAh0GBV8UCQcLXw=="
+    const-string v0, "Android/data/"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x0
 
@@ -179,12 +160,10 @@
     move-result-object v0
 
     :cond_0
-    const-string p0, "Rw=="
+    const-string p0, "/"
 
     .line 5
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
@@ -210,12 +189,11 @@
 .method public static OooO0Oo(Landroid/content/Context;Ljava/lang/String;)Landroidx/documentfile/provider/DocumentFile;
     .locals 3
 
-    const-string v0, "Rw=="
+    const-string v0, "/"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     invoke-virtual {p1, v1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
@@ -237,12 +215,10 @@
     move-result-object p1
 
     :cond_0
-    const-string v1, "RwAeHwAOBhVfDR4fHBMbBBRfWFw="
+    const-string v1, "/storage/emulated/0/"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-string v2, ""
 
@@ -250,15 +226,11 @@
 
     move-result-object p1
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "TUEs"
+    const-string v1, "%2F"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
@@ -269,11 +241,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "CxwEBBcBFUpfRxAFHVwODxQCBxoOXhcXFRUCBhIGAwYAExEXDV0OHxEaDBUeHABFBAAKBF8AGhoHEQAWREMxKR0OAh0GBVVCLhcLBBNABR8THR4PHgZAEQIZBRIYCVdcIA=="
+    const-string v1, "content://com.android.externalstorage.documents/tree/primary%3AAndroid%2Fdata/document/primary%3A"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -310,11 +280,9 @@
     .line 3
     new-instance v0, Landroid/content/Intent;
 
-    const-string v1, "CR0OAh0GBV4ZBgcPHgZBABMEARwEXj0/JD4vLDwpJT8qLyQvPCEvNQ=="
+    const-string v1, "android.intent.action.OPEN_DOCUMENT_TREE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
@@ -330,12 +298,10 @@
 
     if-lt v1, v2, :cond_0
 
-    const-string v1, "CR0OAh0GBV4AGhwcGRYKE14VEAcYEVwmLzkkITImLyc9KA=="
+    const-string v1, "android.provider.extra.INITIAL_URI"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, p0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
 

@@ -25,19 +25,15 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "LTQmLzc3NS8XBCwJHx4AEwMACRAPLxYGEgAcCQo1AEEwEREDGwcCAh0aBhg="
+    const-string v0, "EGL_EXT_gl_colorspace_display_p3_passthrough"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0o00/o0000oo;->OooO00o:Ljava/lang/String;
 
-    const-string v0, "LTQmLzknMy8XBCwJHx4AEwMACRAP"
+    const-string v0, "EGL_KHR_gl_colorspace"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0o00/o0000oo;->OooO0O0:Ljava/lang/String;
 
@@ -74,11 +70,9 @@
     :try_start_0
     new-instance v1, Ljava/io/FileReader;
 
-    const-string v2, "RwMYHxFAEhUcDlwJFwAAFAA="
+    const-string v2, "/proc/self/cgroup"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/io/FileReader;-><init>(Ljava/lang/String;)V
 
@@ -111,11 +105,9 @@
 
     move-result-object v1
 
-    const-string v2, "AQAfHBML"
+    const-string v2, "isulad"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -189,11 +181,9 @@
     :try_start_0
     new-instance v0, Ljava/io/FileReader;
 
-    const-string v1, "RwMYHxFAAgAFAR0MHw=="
+    const-string v1, "/proc/cpuinfo"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/io/FileReader;-><init>(Ljava/lang/String;)V
 
@@ -217,11 +207,9 @@
 
     move-result-object v3
 
-    const-string v4, "ABIYFAUOExU="
+    const-string v4, "hardware"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -239,12 +227,10 @@
 
     if-nez v1, :cond_4
 
-    const-string v1, "Ui8ZWw=="
+    const-string v1, ":\\s+"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x2
 
@@ -257,12 +243,10 @@
     .line 7
     aget-object v0, v0, v1
 
-    const-string v1, "GRAFHQ=="
+    const-string v1, "qcom"
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -270,11 +254,9 @@
 
     if-nez v1, :cond_2
 
-    const-string v1, "HhYEFB0dQQUeAx0FBw=="
+    const-string v1, "vendor unknow"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
@@ -307,12 +289,10 @@
 .method public static OooO0Oo(Landroid/content/Context;)D
     .locals 7
 
-    const-string v0, "HxoEFB0Y"
+    const-string v0, "window"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -407,12 +387,10 @@
     .line 3
     invoke-virtual {p0}, Landroid/content/pm/PackageManager$NameNotFoundException;->printStackTrace()V
 
-    const-string p0, "WV1aXkI="
+    const-string p0, "1.0.0"
 
     .line 4
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     return-object p0
 .end method
@@ -637,7 +615,7 @@
 
     move/from16 v1, p1
 
-    const-string v2, "HhoOFR1AAAYT"
+    const-string v2, "video/avc"
 
     .line 1
     new-instance v3, Lo00o0o00/o0000oo$OooO00o;
@@ -652,9 +630,8 @@
 
     .line 2
     :try_start_0
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v2
 
     invoke-static {v7}, Landroid/media/MediaCodec;->createEncoderByType(Ljava/lang/String;)Landroid/media/MediaCodec;
 
@@ -666,9 +643,7 @@
     move-result-object v7
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v7, v2}, Landroid/media/MediaCodecInfo;->getCapabilitiesForType(Ljava/lang/String;)Landroid/media/MediaCodecInfo$CodecCapabilities;
 
@@ -1072,12 +1047,10 @@
 .method public static OooOO0O(Landroid/content/Context;)Z
     .locals 6
 
-    const-string v0, "HxoEFB0Y"
+    const-string v0, "window"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -1166,11 +1139,9 @@
     .line 1
     sget-object v0, Landroid/os/Build;->MODEL:Ljava/lang/String;
 
-    const-string v1, "JTpKIDMr"
+    const-string v1, "MI PAD"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 

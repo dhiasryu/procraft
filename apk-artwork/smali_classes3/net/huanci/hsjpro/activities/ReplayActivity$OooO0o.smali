@@ -41,11 +41,9 @@
     .line 1
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/ReplayActivity$OooO0o;->OooO0o:Lnet/huanci/hsjpro/activities/ReplayActivity;
 
-    const-string v0, "Cx8DABAAAAIU"
+    const-string v0, "clipboard"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/app/Activity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -53,12 +51,10 @@
 
     check-cast p1, Landroid/content/ClipboardManager;
 
-    const-string v0, "CQYeGB0dKB4WBw=="
+    const-string v0, "authorInfo"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lnet/huanci/hsjpro/activities/ReplayActivity$OooO0o;->OooO0o:Lnet/huanci/hsjpro/activities/ReplayActivity;
 
@@ -77,12 +73,10 @@
     .line 3
     invoke-virtual {p1, v0}, Landroid/content/ClipboardManager;->setPrimaryClip(Landroid/content/ClipData;)V
 
-    const-string p1, "jdfnlfrZh/jgjfn1n87u"
+    const-string p1, "复制成功！"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

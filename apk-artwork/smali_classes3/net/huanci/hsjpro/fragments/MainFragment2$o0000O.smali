@@ -199,12 +199,10 @@
     goto/16 :goto_1
 
     :sswitch_6
-    const-string v0, "DAELFgYwEh8CHCweCQIK"
+    const-string v0, "draft_sort_type"
 
     .line 15
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v4, Lnet/huanci/hsjpro/fragments/MainFragment2$DRAFT_SORT_TYPE;->BY_TIME:Lnet/huanci/hsjpro/fragments/MainFragment2$DRAFT_SORT_TYPE;
 

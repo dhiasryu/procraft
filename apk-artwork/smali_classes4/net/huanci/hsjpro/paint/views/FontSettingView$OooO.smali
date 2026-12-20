@@ -42,12 +42,10 @@
 .method public onFailed(Ljava/lang/String;)V
     .locals 1
 
-    const-string p1, "gP3dlf35hN3njM75lfr4idHYjdfbmMbKjszx"
+    const-string p1, "获取字体列表失败！"
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -92,11 +90,9 @@
 
     move-result-object p1
 
-    const-string v0, "HxwYFAEwEwYvGxAYHx4DPgAfGyo="
+    const-string v0, "words_rv_scroll_posY"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x0
 

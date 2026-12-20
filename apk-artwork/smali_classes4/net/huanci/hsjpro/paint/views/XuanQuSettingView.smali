@@ -2131,12 +2131,10 @@
 
     const/4 v6, 0x0
 
-    const-string v7, "jvrDlcP6"
+    const-string v7, "扩展"
 
     .line 8
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/high16 v8, -0x3db80000    # -50.0f
 
@@ -2203,12 +2201,11 @@
 
     const/16 v17, 0x0
 
-    const-string v6, "jd3TlcXB"
+    const-string v6, "容差"
 
     .line 12
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v18
+    move-object/16 v18, v6
 
     const/16 v19, 0x0
 

@@ -118,21 +118,17 @@
     .line 1
     invoke-direct {p0, p1}, Lcom/ruffian/library/widget/RFrameLayout;-><init>(Landroid/content/Context;)V
 
-    const-string p1, "KR0DHT8OChUmARYdLxAIIh8cBwEsAhMIDBUeHA=="
+    const-string p1, "AnimMakeView_bgColorFragment"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/paint/views/AnimMakeView;->bgColorFragmentKey:Ljava/lang/String;
 
-    const-string p1, "KR0DHT8OChUmARYdLxAIMREADQEsAhMIDBUeHA=="
+    const-string p1, "AnimMakeView_bgPaperFragment"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/paint/views/AnimMakeView;->bgPaperFragmentKey:Ljava/lang/String;
 
@@ -156,21 +152,17 @@
     .line 5
     invoke-direct {p0, p1, p2}, Lcom/ruffian/library/widget/RFrameLayout;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
 
-    const-string p1, "KR0DHT8OChUmARYdLxAIIh8cBwEsAhMIDBUeHA=="
+    const-string p1, "AnimMakeView_bgColorFragment"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/paint/views/AnimMakeView;->bgColorFragmentKey:Ljava/lang/String;
 
-    const-string p1, "KR0DHT8OChUmARYdLxAIMREADQEsAhMIDBUeHA=="
+    const-string p1, "AnimMakeView_bgPaperFragment"
 
     .line 7
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/paint/views/AnimMakeView;->bgPaperFragmentKey:Ljava/lang/String;
 
@@ -194,21 +186,17 @@
     .line 9
     invoke-direct {p0, p1, p2, p3}, Lcom/ruffian/library/widget/RFrameLayout;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
 
-    const-string p1, "KR0DHT8OChUmARYdLxAIIh8cBwEsAhMIDBUeHA=="
+    const-string p1, "AnimMakeView_bgColorFragment"
 
     .line 10
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/paint/views/AnimMakeView;->bgColorFragmentKey:Ljava/lang/String;
 
-    const-string p1, "KR0DHT8OChUmARYdLxAIMREADQEsAhMIDBUeHA=="
+    const-string p1, "AnimMakeView_bgPaperFragment"
 
     .line 11
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lnet/huanci/hsjpro/paint/views/AnimMakeView;->bgPaperFragmentKey:Ljava/lang/String;
 
@@ -2777,12 +2765,10 @@
 
     invoke-direct {p2}, Landroid/os/Bundle;-><init>()V
 
-    const-string p3, "Bx8OLxEADR8C"
+    const-string p3, "old_color"
 
     .line 6
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3, p1}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
@@ -4234,12 +4220,10 @@
 
     invoke-direct {p1}, Landroid/os/Bundle;-><init>()V
 
-    const-string v0, "Bx8OLwIOERUC"
+    const-string v0, "old_paper"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v2, p0, Lnet/huanci/hsjpro/paint/views/AnimMakeView;->layerOldBgPaper:Lnet/huanci/paintlib/model/BackgroundPaper;
 
@@ -4741,11 +4725,9 @@
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "Ug=="
+    const-string v0, ":"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4769,12 +4751,10 @@
 
     move-result-object v0
 
-    const-string v2, "Rg=="
+    const-string v2, "."
 
     .line 10
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->lastIndexOf(Ljava/lang/String;)I
 

@@ -683,12 +683,10 @@
 
     if-eqz p2, :cond_1
 
-    const-string p2, "jc75lfvih/n7jfnVlcXdidLbjM7Vl+bHjsz8gNzPluHihc3sjM/wlsrqiOnUjMrhlfviid7Oj87El+jrhPrvgPDX"
+    const-string p2, "当前手势已被使用，该操作会清除之前设置的功能"
 
     .line 4
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p2}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

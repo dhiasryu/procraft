@@ -287,11 +287,9 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "Nw=="
+    const-string v2, "_"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -382,12 +380,10 @@
 .method public final OooO0oO()V
     .locals 3
 
-    const-string v0, "DhoYAwYwEhEGDSwYFQEbDgIVNxUGERU="
+    const-string v0, "first_save_restore_flag"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x0
 
@@ -403,12 +399,10 @@
     .line 3
     invoke-static {v0, v2}, Lo00o0o00/o0000Ooo;->OooO0o(Ljava/lang/String;Z)V
 
-    const-string v0, "GhYZBB0dBC8RGywIAgccCS8IBQ=="
+    const-string v0, "restore_as_brush_xm"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0, v1}, Lo00o0o00/o0000Ooo;->OooO00o(Ljava/lang/String;Z)Z
 

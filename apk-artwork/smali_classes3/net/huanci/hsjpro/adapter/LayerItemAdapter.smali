@@ -177,12 +177,10 @@
     .line 3
     iput v0, p0, Lnet/huanci/hsjpro/adapter/LayerItemAdapter;->OooOo0:I
 
-    const-string v0, "S0YrQEJfUUBA"
+    const-string v0, "#5A000000"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -1858,20 +1856,17 @@
 .method public OooOO0O(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)V
     .locals 2
 
-    const-string v0, "EBoE"
+    const-string v0, "xin"
 
     if-nez p1, :cond_1
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
-    const-string v0, "GxYeNAAOBjgfBBcPAlJCTFA+HR8G"
+    const-string v0, "setDragHolder -- Null"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1911,15 +1906,11 @@
 
     .line 7
     :cond_1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "GxYeNAAOBjgfBBcPAlJCTFA4Bx8OFQA="
+    const-string v1, "setDragHolder -- Holder"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -2376,11 +2367,9 @@
     :cond_9
     new-instance p1, Ljava/lang/RuntimeException;
 
-    const-string p2, "BRwZBD0ZBAI5HBYHUBscQR4FBB8="
+    const-string p2, "mostOverItem is null"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-direct {p1, p2}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 
@@ -3384,18 +3373,14 @@
     if-eqz p1, :cond_2
 
     :try_start_0
-    const-string p1, "EBoE"
+    const-string p1, "xin"
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
-    const-string v1, "DxYeIhcODTkEDR4pHwcBFU1NVQ=="
+    const-string v1, "getRealItemCount==="
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {p1, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -4190,7 +4175,7 @@
 
     const/high16 v22, 0x40800000    # 4.0f
 
-    const-string v23, "TQ=="
+    const-string v23, "%"
 
     const/high16 v24, 0x42c80000    # 100.0f
 
@@ -4763,9 +4748,8 @@
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v23
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5942,9 +5926,8 @@
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v23
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -6097,11 +6080,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "jejUlcPthsv0"
+    const-string v2, "图层组"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

@@ -11,11 +11,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "OzsrQQ=="
+    const-string v0, "SHA1"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/OooOo;->OooO00o:Ljava/lang/String;
 
@@ -77,12 +75,10 @@
 
     move-result-object p0
 
-    const-string v0, "DQEYHwBO"
+    const-string v0, "error!"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 3
     :try_start_0

@@ -35,12 +35,10 @@
 
     new-array v1, v0, [Ljava/lang/String;
 
-    const-string v2, "Yn0rHhsCJREECV0aAh0bDmp/LAELBz8ABRUcRgMYHwYAQ7Pha3liMRwGDDQRHBJ4e3hsFxUCcHJKcVpqc2B6YBAFBhcdMR8DcHFKcVpqc316bQQDFAYHeXNQaVtvYnxlZxgVARQCBGprQXFYbWF7ensJExEdDSELBBd3ZFBxQHZ4ZHhjFR8ECR8+GR8KMhUTcHVKcVptc2R6ZBUDAgEbNQIRCxgjFGpoQXFYYWFLensbExETAz8DAwZ3aVBzQHhYflwuDxkdPAELExkrAAQRemZgfRMMFRkGDScYEREEKBRoYVNrWHt9eXpgCRAeGQQKJwIRBRYjHhYKGWh6SHJCdWBUa2EcCQoPAjMBBSIfBwcjFD8OEWh7SHBCe0BPTzEeAR4uEQYOTzwRERYYMRwLMx8fHDoOPRMfJB4EGgp4bXh6ERwREToEBBcdFxEcOwcLAgY7CB0VcH9KcVpqc2t6ewMGEQsmDwQVGgULHDcBBSQZBRZyfVJuSXVicnl4FRwOAxwVOB8LCTsBFRUCHhIGaHxPYFh4elZgfREaFTMRCxsPJAAOAhtoZ1NrWHldb14xBhoHJAAOAhs0CQcLakpldzwRERYYMRwLMx8fHDoOPRMfJB4EGgp4e3hsChUJcHJKcVpmc316bQULHAcKeXJQaVtjSnBXYFKz3HJgfTMBCB0kGhIJGzYOFRFiYnloGRZ3YFBxQHp4e3hsChUJcHFKcVpqc356bgYZFQAmBWhzSHJCdWB8a3sEGhIJGzwaDBIVGmtuUHNHZGJ9YnYeGQYDBGh1SHJCeWB6a30cCQoPAiYOBjMfBBwYaHRPYFh1emNgeBscJB4RCh8PaHVPYFh4ek9gZRQdAB0VKxwEBBcBFTwZGwckHxYKEmh4SHBCe0ByTzEeAR4sAhMCBDMfBgcPHgYjCAMEJhwOFTYOFRFiSHlyEREbCAYVLgELHRcsDh4EDR0ePBscFTkUcHpKcVpmc316bRIGABoOeXpQaVtoUh1lfTEeAR4sAhMCBDMfBgcPHgYjCAMEJhwOFTYOFRFiX3l+FgAODBUzBx0eFRwbLRkDHDcLBBN3YFBxQHhYaVwuDxkdLgELHRcsDh4EDR0ePBscFTQRHBJ4ZnhhBRkDHBIEExctBBYfGhZyclJuSXVSqutoemouDxkdLgELHRcsDh4EDR0ePBscFTQRHBJ4enhtCBRoaVNrWHt9bnp3HAELExkmBWhySHJCeWBka3MbDQpyc1JuSXViZnlsBQEKEzkUcHdKcVpqc3x6bAADChd3ZFBxQHZ4Y3hkABMEAQUPORwLBAhoblNrWHd9cXp4AQAvHhMNDRVob1NrWHp9cnp7GhwFBDUdDgUAIRdyeFJuSXlifHlmFhsdEgQ8CQoPAjsLeXlQaVtjYmZlbREFDBoFIx4GAhU5DGtgUHNHaGJmYn0LBRYGDiMECQEeJBsCBGh7SHJCcWB6a30RCwcDBhcjAAkVGjoOaH5PYFh5em5geR4OGBUCIR0MH2piQXFYY0FgXj4OGBUCIR0MHzBHa1IeDQdEGAcODxMZRgMLGRwbDRkSRh4FFBcDTwACBwcFEgcJKXEgaRFsAAAAFR9D"
+    const-string v2, "\n\u000eAnimData.proto\u001a\u000fDrawModel.proto\"Ñ\u0003\n\u0008AnimData\u0012\n\n\u0003ver\u0018\u0001 \u0001(\u0005\u0012\u0010\n\u0008coverPos\u0018\u0002 \u0001(\u0005\u0012\r\n\u0005width\u0018\u0003 \u0001(\u0005\u0012\u000e\n\u0006height\u0018\u0004 \u0001(\u0005\u0012\u0011\n\tframeRate\u0018\u0005 \u0001(\u0005\u0012\u0014\n\ntotalTimeSec\u0018\u0006 \u0001(\u0002\u0012\u0014\n\nfirstTrackId\u0018\u0007 \u0001(\t\u0012!\n\ttrackList\u0018\u0008 \u0003(\n2\u000e.AnimTrackData\u0012\u0015\n\ractiveTrackId\u0018\t \u0001(\t\u0012\u0018\n\u0010activeFrameIndex\u0018\n \u0001(\u0005\u0012;\n\u0011layerAndRootIdMap\u0018\n \u0003(\n2 .AnimData.LayerAndRootIdMapEntry\u0012\n\n\u0015playIntervalStartTime\u0018\n \u0001(\u0005\u0012\u001b\n\u0013playIntervalEndTime\u0018\r \u0001(\u0005\u0012\u001a\n\u0012enablePlayInterval\u0018\u000e \u0001(\u0008\u0012%\n\rcutCacheTrack\u0018\u000f \u0001(\n2\u000e.AnimTrackData\u001a8\n\u0016LayerAndRootIdMapEntry\u0012\n\n\u0003key\u0018\u0001 \u0001(\t\u0012\r\n\u0005value\u0018\u0002 \u0001(\t:\u00028\u0001\"ô\u0001\n\rAnimTrackData\u0012\n\n\u0002id\u0018\u0001 \u0001(\t\u0012\n\n\u0003key\u0018\u0002 \u0001(\u0005\u0012\u000e\n\u0006userId\u0018\u0003 \u0001(\u0005\u0012\u0013\n\ntrackNumber\u0018\u0004 \u0001(\u0005\u0012\r\n\u0005title\u0018\u0005 \u0001(\t\u0012\u0015\n\rlayerTagColor\u0018\u0006 \u0001(\u0005\u0012\u0010\n\u0008isEnable\u0018\u0007 \u0001(\u0008\u0012<\n\u0015frameContentListNodes\u0018\u0008 \u0003(\n2\n.AnimFrameContentListNodeData\u0012 \n\u0018activeFrameContentListId\u0018\t \u0001(\t\u0012\r\n\u0005alpha\u0018\n \u0001(\u0002\"o\n\nAnimFrameContentListNodeData\u00127\n\u0014frameContentListData\u0018\u0001 \u0001(\n2\u0019.AnimFrameContentListData\u0012\u0016\n\u000edistanceBefore\u0018\u0002 \u0001(\u0005\"\u0002\n\u0018AnimFrameContentListData\u0012\n\n\u0002id\u0018\u0001 \u0001(\t\u0012\u000f\n\u0007trackId\u0018\u0002 \u0001(\t\u0012\n\n\u0003key\u0018\u0003 \u0001(\u0005\u0012\u000e\n\u0006userId\u0018\u0004 \u0001(\u0005\u0012\n\n\u0004size\u0018\u0005 \u0001(\u0005\u0012\u0013\n\nactiveIndex\u0018\u0006 \u0001(\u0005\u0012\u0010\n\u0008isEnable\u0018\u0007 \u0001(\u0008\u0012\u0013\n\nrootGroupId\u0018\u0008 \u0001(\t\u0012\u0014\n\nfirstLayerId\u0018\t \u0001(\t\u0012\u0014\n\naudioSliceId\u0018\n \u0001(\t\u0012\u0016\n\u000eaudioStartTime\u0018\n \u0001(\u0001\u0012\u0015\n\ractiveLayerId\u0018\n \u0001(\t\u0012\n\n\tlayerInfo\u0018\r \u0001(\n2\n.LayerInfoB(\n\"net.huanci.paintlib.model.protobufH\u0001P\u0001b\u0006proto3"
 
     .line 1
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -86,147 +84,117 @@
 
     new-array v4, v4, [Ljava/lang/String;
 
-    const-string v5, "PhYY"
+    const-string v5, "Ver"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     aput-object v5, v4, v3
 
-    const-string v5, "KxwcFQA/DgM="
+    const-string v5, "CoverPos"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     aput-object v5, v4, v0
 
-    const-string v5, "PxoOBBo="
+    const-string v5, "Width"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
     aput-object v5, v4, v6
 
-    const-string v5, "IBYDFxob"
+    const-string v5, "Height"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v7, 0x3
 
     aput-object v5, v4, v7
 
-    const-string v5, "LgELHRc9AAQV"
+    const-string v5, "FrameRate"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v8, 0x4
 
     aput-object v5, v4, v8
 
-    const-string v5, "PBweER47CB0VOxYJ"
+    const-string v5, "TotalTimeSec"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v9, 0x5
 
     aput-object v5, v4, v9
 
-    const-string v5, "LhoYAwY7ExETAzoO"
+    const-string v5, "FirstTrackId"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v10, 0x6
 
     aput-object v5, v4, v10
 
-    const-string v5, "PAELExkjCAME"
+    const-string v5, "TrackList"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v11, 0x7
 
     aput-object v5, v4, v11
 
-    const-string v5, "KRAeGQQKNQIRCxgjFA=="
+    const-string v5, "ActiveTrackId"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v12, 0x8
 
     aput-object v5, v4, v12
 
-    const-string v5, "KRAeGQQKJwIRBRYjHhYKGQ=="
+    const-string v5, "ActiveFrameIndex"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v13, 0x9
 
     aput-object v5, v4, v13
 
-    const-string v5, "JBITFQAuDxQiBxweORYiAAA="
+    const-string v5, "LayerAndRootIdMap"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v14, 0xa
 
     aput-object v5, v4, v14
 
-    const-string v5, "OB8LCTsBFRUCHhIGIwYOEwQkAR4P"
+    const-string v5, "PlayIntervalStartTime"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v15, 0xb
 
     aput-object v5, v4, v15
 
-    const-string v5, "OB8LCTsBFRUCHhIGNRwLNRkdDQ=="
+    const-string v5, "PlayIntervalEndTime"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v16, 0xc
 
     aput-object v5, v4, v16
 
-    const-string v5, "LR0LEh4KMRwREToEBBcdFxEc"
+    const-string v5, "EnablePlayInterval"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v15, 0xd
 
     aput-object v5, v4, v15
 
-    const-string v5, "KwYeMxMMCRUkGhIJGw=="
+    const-string v5, "CutCacheTrack"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v17, 0xe
 
@@ -254,19 +222,16 @@
 
     new-array v4, v6, [Ljava/lang/String;
 
-    const-string v5, "IxYT"
+    const-string v5, "Key"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v17
+    move-object/16 v17, v5
 
     aput-object v17, v4, v3
 
-    const-string v17, "PhIGBRc="
+    const-string v17, "Value"
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v17
 
     aput-object v17, v4, v0
 
@@ -296,81 +261,65 @@
 
     new-array v4, v14, [Ljava/lang/String;
 
-    const-string v17, "IRc="
+    const-string v17, "Id"
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v18
+    move-object/16 v18, v17
 
     aput-object v18, v4, v3
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v18
+    move-object/16 v18, v5
 
     aput-object v18, v4, v0
 
-    const-string v18, "PQAPAjsL"
+    const-string v18, "UserId"
 
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v19
+    move-object/16 v19, v18
 
     aput-object v19, v4, v6
 
-    const-string v19, "PAELExkhFB0SDQE="
+    const-string v19, "TrackNumber"
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v19
 
     aput-object v19, v4, v7
 
-    const-string v19, "PBoeHBc="
+    const-string v19, "Title"
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v19
 
     aput-object v19, v4, v8
 
-    const-string v19, "JBITFQA7ABczBx8FAg=="
+    const-string v19, "LayerTagColor"
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v19
 
     aput-object v19, v4, v9
 
-    const-string v19, "IQAvHhMNDRU="
+    const-string v19, "IsEnable"
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
+    move-object/16 v20, v19
 
     aput-object v20, v4, v10
 
-    const-string v20, "LgELHRcsDh4EDR0ePBscFT4fDBYZ"
+    const-string v20, "FrameContentListNodes"
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
 
     aput-object v20, v4, v11
 
-    const-string v20, "KRAeGQQKJwIRBRYpHxwbBB4EJBoZBDsL"
+    const-string v20, "ActiveFrameContentListId"
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
 
     aput-object v20, v4, v12
 
-    const-string v20, "KR8aGBM="
+    const-string v20, "Alpha"
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
 
     aput-object v20, v4, v13
 
@@ -400,19 +349,15 @@
 
     new-array v4, v6, [Ljava/lang/String;
 
-    const-string v20, "LgELHRcsDh4EDR0ePBscFTQRHBI="
+    const-string v20, "FrameContentListData"
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
 
     aput-object v20, v4, v3
 
-    const-string v20, "LBoZBBMBAhUyDRUFAhc="
+    const-string v20, "DistanceBefore"
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
 
     aput-object v20, v4, v0
 
@@ -442,101 +387,79 @@
 
     new-array v4, v15, [Ljava/lang/String;
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v17
 
     aput-object v15, v4, v3
 
-    const-string v3, "PAELExkmBQ=="
+    const-string v3, "TrackId"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     aput-object v3, v4, v0
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v5
 
     aput-object v0, v4, v6
 
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v18
 
     aput-object v0, v4, v7
 
-    const-string v0, "OxoQFQ=="
+    const-string v0, "Size"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     aput-object v0, v4, v8
 
-    const-string v0, "KRAeGQQKKB4UDQs="
+    const-string v0, "ActiveIndex"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     aput-object v0, v4, v9
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v19
 
     aput-object v0, v4, v10
 
-    const-string v0, "OhwFBDUdDgUAIRc="
+    const-string v0, "RootGroupId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     aput-object v0, v4, v11
 
-    const-string v0, "LhoYAwYjAAkVGjoO"
+    const-string v0, "FirstLayerId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     aput-object v0, v4, v12
 
-    const-string v0, "KQYOGR08DRkTDToO"
+    const-string v0, "AudioSliceId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     aput-object v0, v4, v13
 
-    const-string v0, "KQYOGR08FRECHCcDHRc="
+    const-string v0, "AudioStartTime"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     aput-object v0, v4, v14
 
-    const-string v0, "KRAeGQQKLREJDQEjFA=="
+    const-string v0, "ActiveLayerId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v3, 0xb
 
     aput-object v0, v4, v3
 
-    const-string v0, "JBITFQAmDxYf"
+    const-string v0, "LayerInfo"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     aput-object v0, v4, v16
 

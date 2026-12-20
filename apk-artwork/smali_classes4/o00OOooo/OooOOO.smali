@@ -37,12 +37,10 @@
 
     iput-object v0, p0, Lo00OOooo/OooOOO;->OooO0o:Lcom/tencent/mm/opensdk/openapi/IWXAPI;
 
-    const-string v1, "HwsPEhNWURJEWEcOEUFWVxEW"
+    const-string v1, "wxeba90b404da396af"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1}, Lcom/tencent/mm/opensdk/openapi/IWXAPI;->registerApp(Ljava/lang/String;)Z
 
@@ -100,12 +98,10 @@
 
     if-nez p2, :cond_0
 
-    const-string p1, "jfzoluffiOTpgNzFn87u"
+    const-string p1, "参数错误！"
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -128,22 +124,18 @@
     :cond_1
     iget-object v0, p0, Lo00OOooo/OooOOO;->OooO0oO:Lcom/tencent/mm/opensdk/modelpay/PayReq;
 
-    const-string v1, "HwsPEhNWURJEWEcOEUFWVxEW"
+    const-string v1, "wxeba90b404da396af"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iput-object v1, v0, Lcom/tencent/mm/opensdk/modelpay/PayReq;->appId:Ljava/lang/String;
 
     .line 5
     iget-object v0, p0, Lo00OOooo/OooOOO;->OooO0oO:Lcom/tencent/mm/opensdk/modelpay/PayReq;
 
-    const-string v1, "WUVaREpcUEBGWA=="
+    const-string v1, "1604831060"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iput-object v1, v0, Lcom/tencent/mm/opensdk/modelpay/PayReq;->partnerId:Ljava/lang/String;
 
@@ -152,12 +144,10 @@
 
     iput-object p1, v0, Lcom/tencent/mm/opensdk/modelpay/PayReq;->prepayId:Ljava/lang/String;
 
-    const-string p1, "OxoNHk84OSAREQ=="
+    const-string p1, "Sign=WXPay"
 
     .line 7
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, v0, Lcom/tencent/mm/opensdk/modelpay/PayReq;->packageValue:Ljava/lang/String;
 
@@ -202,12 +192,10 @@
 
     if-nez v0, :cond_0
 
-    const-string v0, "jufFlMn3hNTBgMfP"
+    const-string v0, "支付失败"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -216,18 +204,14 @@
     return-void
 
     :cond_0
-    const-string v0, "GBIT"
+    const-string v0, "pay"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "HxYJGBMbh+TfjMjy"
+    const-string v1, "wechat支付"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lnet/huanci/log/OooOO0;->OooO0Oo(Ljava/lang/String;Ljava/lang/String;)V
 

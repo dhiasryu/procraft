@@ -76,11 +76,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "DQsaHwAbPgAZCwcfAhc="
+    const-string v0, "export_picture"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/ReplayActivity;->OooOooo:Ljava/lang/String;
 
@@ -411,12 +409,10 @@
 
     if-eqz p1, :cond_0
 
-    const-string p1, "gNzdmMz8hPXVjfvKmevLhNTqjcP7l977"
+    const-string p1, "请输入删除多少笔"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -451,12 +447,10 @@
     goto :goto_0
 
     :catch_0
-    const-string p1, "gM35lffKhtzkjubalMrihOD4jsD/"
+    const-string p1, "输入笔数不合法"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -519,24 +513,20 @@
     goto :goto_0
 
     :cond_3
-    const-string p1, "ge/qmNTuh+LdjufUldzjh9/ljvrnmPHShuTvjvv6luTfif35j9vV"
+    const-string p1, "需要播放完毕才能生成新草稿"
 
     .line 13
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
     goto :goto_0
 
     :cond_4
-    const-string p1, "gNzdmfLmhcjwjMvAlfjwifPN"
+    const-string p1, "请选一个功能"
 
     .line 14
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -662,12 +652,10 @@
     .line 19
     invoke-virtual {v1, p7}, Lnet/huanci/hsjpro/activityBundles/ReplayPaintBundle;->OooOO0O(I)V
 
-    const-string p1, "OhYaHBMWMREZBgcoBRwLDRU="
+    const-string p1, "ReplayPaintBundle"
 
     .line 20
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v1}, Lnet/huanci/hsjpro/activityBundles/ReplayPaintBundle;->OooO00o()Landroid/os/Bundle;
 
@@ -675,12 +663,10 @@
 
     invoke-virtual {v0, p1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Bundle;)Landroid/content/Intent;
 
-    const-string p1, "AQArHh0BGB0fHQA="
+    const-string p1, "isAnonymous"
 
     .line 21
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
@@ -739,9 +725,9 @@
 .method private synthetic o000Oo0(Lo00OOOoO/OooOO0$OooO0O0;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lnet/huanci/hsjpro/model/result/user/BaseUser;)V
     .locals 6
 
-    const-string v0, "Nw=="
+    const-string v0, "_"
 
-    const-string v1, "jubalv/Bhcj7gM7XldbeicTV"
+    const-string v1, "数据下载失败"
 
     .line 1
     :try_start_0
@@ -856,9 +842,8 @@
 
     invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v0
 
     invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1082,9 +1067,8 @@
 
     invoke-virtual {p3, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v0
 
     invoke-virtual {p3, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1113,9 +1097,8 @@
     invoke-virtual {p1}, Ljava/lang/Exception;->printStackTrace()V
 
     .line 37
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v1
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -1138,9 +1121,8 @@
     if-nez p1, :cond_a
 
     .line 41
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v1
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -1431,12 +1413,10 @@
 
     move-result-object v0
 
-    const-string v1, "OhYaHBMWMREZBgcoBRwLDRU="
+    const-string v1, "ReplayPaintBundle"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->getBundleExtra(Ljava/lang/String;)Landroid/os/Bundle;
 
@@ -1450,12 +1430,10 @@
     .line 4
     invoke-virtual {v2, v1}, Lnet/huanci/hsjpro/activityBundles/ReplayPaintBundle;->OooOOO(Landroid/os/Bundle;)V
 
-    const-string v1, "AQArHh0BGB0fHQA="
+    const-string v1, "isAnonymous"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v3, 0x0
 
@@ -1702,11 +1680,9 @@
     .line 35
     iget-object v0, v8, Lnet/huanci/hsjpro/activities/ReplayActivity;->OooOo00:Lnet/huanci/hsjpro/views/WaterMarkView;
 
-    const-string v2, "j+fRlMr5huX8OAEF"
+    const-string v2, "画世界Pro"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Lnet/huanci/hsjpro/views/WaterMarkView;->setAppName(Ljava/lang/String;)V
 
@@ -1730,11 +1706,9 @@
     :cond_7
     iget-object v0, v8, Lnet/huanci/hsjpro/activities/ReplayActivity;->OooOo00:Lnet/huanci/hsjpro/views/WaterMarkView;
 
-    const-string v2, "jf/VleLihc3sgPPv"
+    const-string v2, "匿名作者"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Lnet/huanci/hsjpro/views/WaterMarkView;->setAutherName(Ljava/lang/String;)V
 
@@ -1751,12 +1725,10 @@
 
     move-result-object v1
 
-    const-string v0, "AAceAA=="
+    const-string v0, "http"
 
     .line 41
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -1800,11 +1772,10 @@
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "Nw=="
+    const-string v1, "_"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1948,9 +1919,8 @@
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1984,9 +1954,7 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2002,12 +1970,10 @@
     :cond_d
     invoke-virtual {p0}, Lnet/huanci/hsjpro/activities/BaseActivity;->dismissBaseLoadingDialog()V
 
-    const-string v0, "jfnKmM/Shcjd"
+    const-string v0, "加载中"
 
     .line 65
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v3, v9, v0}, Lnet/huanci/hsjpro/activities/BaseActivity;->showBaseLoadingDialog(ZZLjava/lang/String;)Landroid/app/ProgressDialog;
 
@@ -2353,12 +2319,10 @@
 
     invoke-direct {v0, p0}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v2, "jvnblt/mjsz8jvHCl+jrid7OjdftlMrih+Tfjv/rPwIKDxccW11an87jh+fQjsD/mNXthuz7j8jyl+bUic/3j9vh"
+    const-string v2, "抱歉，您的设备不支持Opengl3.0，无法观看绘画过程"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOoo(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 
@@ -2467,20 +2431,16 @@
     :cond_2
     new-instance p3, Landroid/content/Intent;
 
-    const-string v0, "CR0OAh0GBV4ZBgcPHgZBABMEARwEXiEqLzQ="
+    const-string v0, "android.intent.action.SEND"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p3, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    const-string v0, "CR0OAh0GBV4ZBgcPHgZBBAgEGhJEIyY9JDE9"
+    const-string v0, "android.intent.extra.STREAM"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/io/File;
 
@@ -2492,12 +2452,10 @@
 
     invoke-virtual {p3, v0, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
 
-    const-string v0, "QlxA"
+    const-string v0, "*/*"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p3, v0}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -2812,11 +2770,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "q+Q="
+    const-string v2, "×"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2930,19 +2886,17 @@
 
     check-cast v24, Landroid/widget/EditText;
 
-    const-string v13, "CxsPExk="
+    const-string v13, "check"
 
     .line 21
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v25
+    move-object/16 v25, v13
 
-    const-string v13, "HR0JGBcMCg=="
+    const-string v13, "uncheck"
 
     .line 22
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v13
 
     .line 23
     new-instance v14, Lo00OO00o/oO0O00oO;
@@ -3092,11 +3046,9 @@
 
     move-result-object v0
 
-    const-string v1, "j8jylfrZhtzkjubaldbFhMDhh8/mlMriifPNjdzWlfXVidf2gdH7"
+    const-string v1, "绘制笔数太少，不能导出视频"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 43
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOoo(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
@@ -3225,12 +3177,11 @@
 
     const/4 v14, 0x0
 
-    const-string v5, "juTcmefQhP77j8/D"
+    const-string v5, "时长压缩"
 
     .line 59
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v5
 
     const/16 v16, 0x0
 

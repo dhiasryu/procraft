@@ -36,11 +36,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "Nw=="
+    const-string v1, "_"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -133,11 +131,10 @@
 
     move-result-object p1
 
-    const-string v0, "HwsPEhNWURJEWEcOEUFWVxEW"
+    const-string v0, "wxeba90b404da396af"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     const/4 v2, 0x1
 
@@ -148,9 +145,7 @@
     iput-object p1, p0, Lnet/huanci/hsjpro/wxapi/WXEntryActivity;->OooO0o:Lcom/tencent/mm/opensdk/openapi/IWXAPI;
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-interface {p1, v0}, Lcom/tencent/mm/opensdk/openapi/IWXAPI;->registerApp(Ljava/lang/String;)Z
 
@@ -232,12 +227,10 @@
 
     if-eqz v0, :cond_0
 
-    const-string p1, "jc3ElM3Oh/74ju7pldbeicTV"
+    const-string p1, "微信授权失败"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

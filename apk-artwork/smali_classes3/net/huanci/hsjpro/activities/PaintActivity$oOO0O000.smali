@@ -50,7 +50,7 @@
 .method public run()V
     .locals 9
 
-    const-string v0, "jejUl/vohuTvjvv6ldbeicTVh8/r"
+    const-string v0, "图片生成失败！"
 
     .line 1
     iget-object v1, p0, Lnet/huanci/hsjpro/activities/PaintActivity$oOO0O000;->OooO:Lnet/huanci/hsjpro/activities/PaintActivity;
@@ -96,12 +96,10 @@
 
     if-nez v1, :cond_1
 
-    const-string v0, "j+f1lvr/hOvOj/rtldbeicTV"
+    const-string v0, "生成图片失败"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -187,9 +185,8 @@
     if-nez v1, :cond_6
 
     .line 13
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     invoke-static {v1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -299,9 +296,7 @@
 
     .line 22
     :catch_0
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

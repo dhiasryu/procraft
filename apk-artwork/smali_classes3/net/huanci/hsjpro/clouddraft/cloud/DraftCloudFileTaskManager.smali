@@ -119,11 +119,9 @@
 .method public static constructor <clinit>()V
     .locals 2
 
-    const-string v0, "LAELFgYsDR8FDCcLAxkiAB4RDxYY"
+    const-string v0, "DraftCloudTaskManager"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/clouddraft/cloud/DraftCloudFileTaskManager;->OooOOOo:Ljava/lang/String;
 
@@ -141,27 +139,21 @@
 .method public constructor <init>(Lnet/huanci/hsjpro/app/AppDatabase;Lnet/huanci/hsjpro/clouddraft/service/OooO0O0;Lo00OO0o0/o00Oo0;)V
     .locals 1
 
-    const-string v0, "CQMaNBMbABIRGxY="
+    const-string v0, "appDatabase"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "DAELFgYsDR8FDCAPAgQGAhU="
+    const-string v0, "draftCloudService"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "BwAZJQYGDQ=="
+    const-string v0, "ossUtil"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p3, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -522,11 +514,9 @@
     .line 1
     sget-object v0, Lnet/huanci/hsjpro/clouddraft/cloud/DraftCloudFileTaskManager;->OooOOOo:Ljava/lang/String;
 
-    const-string v1, "CxIEExcDIBwcLhoGFSYOEhsD"
+    const-string v1, "cancelAllFileTasks"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -537,11 +527,9 @@
 
     move-result-object v0
 
-    const-string v1, "DAELFgY7AAMbOwcLBBciAABeAxYTAw=="
+    const-string v1, "draftTaskStateMap.keys"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -563,12 +551,10 @@
 
     check-cast v1, Ljava/lang/String;
 
-    const-string v2, "DAELFgYmBQ=="
+    const-string v2, "draftId"
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -721,11 +707,9 @@
     .line 3
     sget-object v0, Lnet/huanci/hsjpro/clouddraft/cloud/DraftCloudFileTaskManager;->OooOOOo:Ljava/lang/String;
 
-    const-string v2, "Cx8FBRZPBAgZGwdKAxMCBFAWAR8P"
+    const-string v2, "cloud exist same file"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v0, v2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -876,11 +860,9 @@
 .method public final OooOOO(Ljava/lang/String;)V
     .locals 1
 
-    const-string v0, "DAELFgYmBQ=="
+    const-string v0, "draftId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -1061,11 +1043,9 @@
     monitor-enter p0
 
     :try_start_0
-    const-string v0, "DAELFgYmBQ=="
+    const-string v0, "draftId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -1076,11 +1056,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "DBYGFQYKJQIRDgcsGR4KNREDAwBK"
+    const-string v2, "deleteDraftFileTasks "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1344,19 +1322,15 @@
     monitor-enter p0
 
     :try_start_0
-    const-string v0, "Cx8FBRYrExEWHA=="
+    const-string v0, "cloudDraft"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "Cx8FBRYrExEWHDUDHBcjCAME"
+    const-string v0, "cloudDraftFileList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p3, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -1367,11 +1341,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "DBwdHh4AABQ0GhIMBFI="
+    const-string v2, "downloadDraft "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1402,11 +1374,9 @@
 
     const/16 p2, 0x2b
 
-    const-string p3, "jMn7l9nAif35j9vVluTohcvGjfv9mNPHhcjKj9rQ"
+    const-string p3, "云端草稿文件列表为空"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1, v0, p2, p3}, Lnet/huanci/hsjpro/clouddraft/CloudDraftStoreImpl;->o0000Oo(Ljava/lang/String;ILjava/lang/String;)V
     :try_end_0
@@ -1555,11 +1525,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "DAELFgZA"
+    const-string v1, "draft/"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1597,11 +1565,9 @@
         }
     .end annotation
 
-    const-string v0, "DAELFgYmBQ=="
+    const-string v0, "draftId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -1691,11 +1657,9 @@
 
     move-result-object v5
 
-    const-string v6, "BBoZBDQGDRUDIR0uGQBHSTYZBBZCFAAOFjkeDhxEFh0DBRUCOBIeGFtGSA=="
+    const-string v6, "listFilesInDir((File(drawInfo.folderPath)))"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-static {v5, v6}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -1744,11 +1708,10 @@
 
     move-result-object v11
 
-    const-string v8, "DAELBzsBBx9eDhwGFBcdLxEdDQ=="
+    const-string v8, "drawInfo.folderName"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v8
 
     invoke-static {v11, v12}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -1757,12 +1720,10 @@
 
     move-result-wide v12
 
-    const-string v15, "BRdf"
+    const-string v15, "md5"
 
     .line 12
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     invoke-static {v14, v15}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -1776,11 +1737,10 @@
 
     move-result-object v1
 
-    const-string v2, "AQdEERAcDhwFHBY6EQYH"
+    const-string v2, "it.absolutePath"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v2
 
     invoke-static {v1, v9}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -1789,9 +1749,7 @@
 
     move-result-object v9
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-static {v9, v8}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -1799,9 +1757,7 @@
 
     move-result-object v8
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v8, v2}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -1886,11 +1842,9 @@
     .line 1
     sget-object v1, Lnet/huanci/hsjpro/clouddraft/cloud/DraftCloudFileTaskManager;->OooOOOo:Ljava/lang/String;
 
-    const-string v2, "DxYEFQAOFRU0GhIMBDYAFh4cBxIOJBMcCjwZGwc="
+    const-string v2, "generateDraftDownloadTaskList"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -2019,11 +1973,9 @@
     .line 17
     sget-object v5, Lnet/huanci/hsjpro/clouddraft/cloud/DraftCloudFileTaskManager;->OooOOOo:Ljava/lang/String;
 
-    const-string v6, "CwEPEQYKJRkCOhYZBR4bQRYRBAAP"
+    const-string v6, "createDirResult false"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-static {v5, v6}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -2085,11 +2037,9 @@
 
     move-result-object v9
 
-    const-string v10, "DBYcGREKLR8TCR8sGR4KLBRF"
+    const-string v10, "deviceLocalFileMd5"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     invoke-static {v7, v10}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -2326,11 +2276,9 @@
 .method public final OooOo0o(Lnet/huanci/hsjpro/clouddraft/model/CloudDraftFile;Lnet/huanci/paintlib/model/DrawInfo;)Ljava/lang/String;
     .locals 6
 
-    const-string v0, "Cx8FBRYrExEWHDUDHBc="
+    const-string v0, "cloudDraftFile"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -2414,22 +2362,18 @@
 .method public final OooOoO(Ljava/lang/String;)Ljava/lang/String;
     .locals 4
 
-    const-string v0, "CxwcFQA="
+    const-string v0, "cover"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
     .line 1
     iget-object v0, p0, Lnet/huanci/hsjpro/clouddraft/cloud/DraftCloudFileTaskManager;->OooO0O0:Lo00OO0o0/o00Oo0;
 
-    const-string v1, "Vw=="
+    const-string v1, "?"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -2445,11 +2389,9 @@
 
     move-result-object p1
 
-    const-string v0, "BwAZJQYGDV4XDQcuHwUBDR8RDD8DHhlHg/DWHhYYXgEaAwMEGhoEFzAKBx8CDVtIT1BGSA=="
+    const-string v0, "ossUtil.getDownloadLink(…ver.substringBefore(\"?\"))"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -2551,11 +2493,9 @@
 
     move-result-object v9
 
-    const-string v1, "GwYIAwYdCB4XQF1EXls="
+    const-string v1, "substring(...)"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v9, v1}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -2659,11 +2599,9 @@
 
     move-result-object p1
 
-    const-string v0, "GAEDBhMbBFAWHR1KFxcbLhwULAELFgY6g/DWBBcPAjwODBVZYlNKUFJPQVBQFXlKUFJPHA=="
+    const-string v0, "private fun getOldDraftU…lderName)\n        }\n    }"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -2675,11 +2613,9 @@
 .method public final OooOooO(Ljava/lang/String;)I
     .locals 4
 
-    const-string v0, "DAELFgYmBQ=="
+    const-string v0, "draftId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -2690,11 +2626,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "DxYeIwsBAiACBxQYFQEcQQ=="
+    const-string v2, "getSyncProgress "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2823,11 +2757,9 @@
 
     move-result-object p1
 
-    const-string p2, "GwYIAwYdCB4XQF1EXls="
+    const-string p2, "substring(...)"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p1, p2}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -3049,11 +2981,9 @@
 
     move-result-object p1
 
-    const-string v4, "jfvxlcnVh+b3jMjclMrlhczQjMjRlfjOhNTBgMfP"
+    const-string v4, "创建文件上传任务失败"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v2, p1, v3, v4}, Lnet/huanci/hsjpro/clouddraft/CloudDraftStoreImpl;->o0000Oo(Ljava/lang/String;ILjava/lang/String;)V
 
@@ -3067,11 +2997,9 @@
 
     move-result-object p1
 
-    const-string v4, "jfvxlcnVh+b3jMjclMrkic3NjMjRlfjOhNTBgMfP"
+    const-string v4, "创建文件下载任务失败"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v2, p1, v3, v4}, Lnet/huanci/hsjpro/clouddraft/CloudDraftStoreImpl;->o0000Oo(Ljava/lang/String;ILjava/lang/String;)V
 
@@ -3090,11 +3018,9 @@
 .method public final Oooo000(Ljava/lang/String;Z)Z
     .locals 1
 
-    const-string v0, "DAELFgYmBQ=="
+    const-string v0, "draftId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -3141,11 +3067,9 @@
 .method public final Oooo00o(Lo00OO0o0/o00Oo0;)V
     .locals 1
 
-    const-string v0, "BwAZJQYGDQ=="
+    const-string v0, "ossUtil"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -3168,11 +3092,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "GhYeAgsqEwIfGicLAxlP"
+    const-string v2, "retryErrorTask "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3182,11 +3104,9 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "RFM="
+    const-string v2, ", "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3211,12 +3131,10 @@
 
     if-nez v1, :cond_0
 
-    const-string p1, "GhYeAgsqEwIfGicLAxlPDx9QBhYeBx0dClACDQcfAhw="
+    const-string p1, "retryErrorTask no network return"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {v0, p1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
     :try_end_0
@@ -3272,12 +3190,10 @@
     goto :goto_0
 
     :cond_2
-    const-string p1, "GhYeAgsqEwIfGicLAxlPDx9QGhYeAgtPFRkdDQ=="
+    const-string p1, "retryErrorTask no retry time"
 
     .line 8
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {v0, p1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
     :try_end_1
@@ -3303,22 +3219,18 @@
     monitor-enter p0
 
     :try_start_0
-    const-string v0, "DAELFgYmBQ=="
+    const-string v0, "draftId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
     .line 1
     sget-object v0, Lnet/huanci/hsjpro/clouddraft/cloud/DraftCloudFileTaskManager;->OooOOOo:Ljava/lang/String;
 
-    const-string v1, "GhYZBR8KLgMDLhoGFSYOEhsD"
+    const-string v1, "resumeOssFileTasks"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -3417,11 +3329,9 @@
 
     const/4 v2, -0x3
 
-    const-string v3, "ju/Gle7fhcj6jM/KluTohcvGjfz7l+bwhP/ojuje"
+    const-string v3, "本地上传文件发生变更"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, p1, v2, v3}, Lnet/huanci/hsjpro/clouddraft/CloudDraftStoreImpl;->o0000Oo(Ljava/lang/String;ILjava/lang/String;)V
 
@@ -3433,11 +3343,9 @@
 
     const/16 v2, 0x47
 
-    const-string v3, "jMn7l+n3htnKgeTelMrihNTv"
+    const-string v3, "云盘空间不够"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, p1, v2, v3}, Lnet/huanci/hsjpro/clouddraft/CloudDraftStoreImpl;->o0000Oo(Ljava/lang/String;ILjava/lang/String;)V
     :try_end_0
@@ -3900,11 +3808,9 @@
 
     const/16 v1, 0x2b
 
-    const-string v2, "jfvxlcnVh+b3jMjclMrkic3NjMjRlfjOhNTBgMfP"
+    const-string v2, "创建文件下载任务失败"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p3, v0, v1, v2}, Lnet/huanci/hsjpro/clouddraft/CloudDraftStoreImpl;->o0000Oo(Ljava/lang/String;ILjava/lang/String;)V
 
@@ -3935,11 +3841,9 @@
     .line 1
     sget-object v0, Lnet/huanci/hsjpro/clouddraft/cloud/DraftCloudFileTaskManager;->OooOOOo:Ljava/lang/String;
 
-    const-string v1, "GwcLAgYrDgceBBwLFDYdABYELhoGFQE="
+    const-string v1, "startDownloadDraftFiles"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -4015,11 +3919,9 @@
     .line 8
     sget-object p1, Lnet/huanci/hsjpro/clouddraft/cloud/DraftCloudFileTaskManager;->OooOOOo:Ljava/lang/String;
 
-    const-string v0, "CwEPEQYKJR8HBh8FERY7AAMbSBYYAh0d"
+    const-string v0, "createDownloadTask error"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -4078,11 +3980,9 @@
     :try_start_0
     sget-object v0, Lnet/huanci/hsjpro/clouddraft/cloud/DraftCloudFileTaskManager;->OooOOOo:Ljava/lang/String;
 
-    const-string v1, "GwcLAgY6ERwfCRcuAhMJFTYZBBYZ"
+    const-string v1, "startUploadDraftFiles"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -4306,11 +4206,9 @@
     .line 24
     sget-object p1, Lnet/huanci/hsjpro/clouddraft/cloud/DraftCloudFileTaskManager;->OooOOOo:Ljava/lang/String;
 
-    const-string p2, "CwEPEQYKNAAcBxIOJBMcClAVGgEFAg=="
+    const-string p2, "createUploadTask error"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p1, p2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
     :try_end_0
@@ -4391,19 +4289,15 @@
         }
     .end annotation
 
-    const-string v0, "DAELFgYmBQ=="
+    const-string v0, "draftId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "BhYdMx4AFBQ2AR8PPBscFQ=="
+    const-string v0, "newCloudFileList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -4444,11 +4338,9 @@
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "HQMOEQYKJQIRDgc/AB4AABQjHBIeFV5PEREEAFNXUA=="
+    const-string v6, "updateDraftUploadState, path = "
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4489,12 +4381,10 @@
     :goto_0
     if-eqz v5, :cond_1
 
-    const-string v2, "HQMOEQYKJQIRDgc/AB4AABQjHBIeFVIbAAMbSBALHhEKDRUU"
+    const-string v2, "updateDraftUploadState task canceled"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v4, v2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -4547,12 +4437,10 @@
     :goto_1
     if-eq v8, v2, :cond_4
 
-    const-string v2, "HQMOEQYKJQIRDgc/AB4AABQjHBIeFVIJCBwVSAYaHB0OBVADHRAJFQEcTVASHQdKHh0bQRUIAQAeUBsBQRMcBwYO"
+    const-string v2, "updateDraftUploadState file upload success, but not exist in cloud"
 
     .line 8
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v4, v2}, Lo0000O0/OooO0O0;->OooO0O0(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -4575,12 +4463,10 @@
 
     if-eqz v9, :cond_5
 
-    const-string v0, "HQMOEQYKJQIRDgc/AB4AABQjHBIeFVIbAAMbG1MPHQIbGA=="
+    const-string v0, "updateDraftUploadState tasks empty"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v4, v0}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
     :try_end_1
@@ -4763,11 +4649,9 @@
 
     if-eqz v9, :cond_f
 
-    const-string v12, "DAELFgYuDxQ2AR8PJBMcCgM9CQMxFAAOBwQ2AR8PJBMcCl4UGhIMBDsLPA=="
+    const-string v12, "draftAndFileTasksMap[draftFileTask.draftId]"
 
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
 
     invoke-static {v9, v12}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -4842,11 +4726,9 @@
 
     if-eqz v9, :cond_14
 
-    const-string v12, "DAELFgYuDxQ2AR8PJBMcCgM9CQMxFAAOBwQ2AR8PJBMcCl4UGhIMBDsLPA=="
+    const-string v12, "draftAndFileTasksMap[draftFileTask.draftId]"
 
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
 
     invoke-static {v9, v12}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -5005,11 +4887,9 @@
 
     invoke-direct {v12}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v13, "HQMOEQYKJQIRDgc/AB4AABQjHBIeFVIbAAMbSAAeEQYKQQUADBIeFV5PEgQRHBZKTVI="
+    const-string v13, "updateDraftUploadState task state update, state = "
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5074,11 +4954,9 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "HQMOEQYKJQIRDgcuHwUBDR8RDCAeEQYKTVAACQcCUE9P"
+    const-string v4, "updateDraftDownloadState, path = "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5126,12 +5004,10 @@
 
     invoke-virtual {v3, p1}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v0, "HQMOEQYKJQIRDgcuHwUBDR8RDCAeEQYKQQQRGxhKExMBAhUcDRc="
+    const-string v0, "updateDraftDownloadState task canceled"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v2, v0}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
     :try_end_0
@@ -5274,11 +5150,9 @@
 
     if-eqz v0, :cond_a
 
-    const-string v8, "DAELFgYuDxQ2AR8PJBMcCgM9CQMxFAAOBwQ2AR8PJBMcCl4UGhIMBDsLPA=="
+    const-string v8, "draftAndFileTasksMap[draftFileTask.draftId]"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-static {v0, v8}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -5353,11 +5227,9 @@
 
     if-eqz v0, :cond_f
 
-    const-string v8, "DAELFgYuDxQ2AR8PJBMcCgM9CQMxFAAOBwQ2AR8PJBMcCl4UGhIMBDsLPA=="
+    const-string v8, "draftAndFileTasksMap[draftFileTask.draftId]"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-static {v0, v8}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -5542,11 +5414,9 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "HQMOEQYKJQIRDgcuHwUBDR8RDCAeEQYKQQQRGxhKAwYOFRVQHQMOEQYKTVADHBIeFVJSQQ=="
+    const-string v5, "updateDraftDownloadState task state update, state = "
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5761,11 +5631,9 @@
     monitor-enter p0
 
     :try_start_0
-    const-string v0, "DAELBzsBBx8="
+    const-string v0, "drawInfo"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -5776,11 +5644,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "HQMGHxMLJQIRDgdK"
+    const-string v2, "uploadDraft "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5942,11 +5808,9 @@
 
     const/16 v6, 0x2b
 
-    const-string v7, "jMjRlfjOh+b3jMjclfr4idHYjfvxlcnVhNTBgMfP"
+    const-string v7, "任务文件列表创建失败"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {p2, v5, v6, v7}, Lnet/huanci/hsjpro/clouddraft/CloudDraftStoreImpl;->o0000Oo(Ljava/lang/String;ILjava/lang/String;)V
 
@@ -6018,11 +5882,9 @@
 
     const/4 v1, -0x3
 
-    const-string v2, "jdfnlfrZhP/ojujeluTohcvGjdfbmMbK"
+    const-string v2, "复制变更文件失败"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p2, v0, v1, v2}, Lnet/huanci/hsjpro/clouddraft/CloudDraftStoreImpl;->o0000Oo(Ljava/lang/String;ILjava/lang/String;)V
 
@@ -6041,12 +5903,10 @@
 
     if-nez v2, :cond_a
 
-    const-string v2, "jMn7l+n3htnKgeTelMriicbD"
+    const-string v2, "云盘空间不足"
 
     .line 21
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     goto :goto_3
 
@@ -6058,22 +5918,18 @@
 
     if-lez v2, :cond_b
 
-    const-string v2, "jMn7l+n3htnKgeTelMriicbD"
+    const-string v2, "云盘空间不足"
 
     .line 23
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     goto :goto_3
 
     :cond_b
-    const-string v2, "jMn7l+n3htnKgeTelMriicbDh8/mlc7viPDqjM/wleP3hMD2gP3dlcz4h+vEjdfNl+jrhcrhj+jyl9vViOfEi/Po"
+    const-string v2, "云盘空间不足，开通会员将获得更大的云盘空间。"
 
     .line 24
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 25
     :goto_3
@@ -6098,19 +5954,15 @@
 .method public final o000oOoO(Ljava/lang/String;Ljava/lang/String;)V
     .locals 3
 
-    const-string v0, "DAELFgYmBQ=="
+    const-string v0, "draftId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "BhYdNAAOBwQ5DA=="
+    const-string v0, "newDraftId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 

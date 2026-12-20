@@ -57,75 +57,59 @@
 
     invoke-direct {p2}, Landroid/content/IntentFilter;-><init>()V
 
-    const-string p3, "CxwHXhoaAAcVAV0ZBAsDFANeCRAeGR0BTzIlPCclPi0rLiUyJDY1ICAqMiM1LA=="
+    const-string p3, "com.huawei.stylus.action.BUTTON_DOUBLE_PRESSED"
 
     .line 6
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    const-string p3, "CxwHXhoGCR8eBwFEAwYWDQUDRhIJBBsAD14jPComJSEwJT8lKj8vLzEjKDM7"
+    const-string p3, "com.hihonor.stylus.action.STYLUS_DOUBLE_CLICK"
 
     .line 7
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    const-string p3, "CxwHXh0fDQUDRhoaFR8ODxEXDQFEEREbCB8eRiMvPjEmLS80JyYoPDcwIjw5Kzg="
+    const-string p3, "com.oplus.ipemanager.action.PENCIL_DOUBLE_CLICK"
 
     .line 8
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    const-string p3, "BBYEHwQATwARGgcEFQBBCB4EDR0eXhMMFRkfBl0oJC0/JD4vIzYzLzc5JD4k"
+    const-string p3, "lenovo.partner.intent.action.BT_PEN_KEY_EVENT"
 
     .line 9
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    const-string p3, "BhYeXhoaAB4TAV0CAxgfEx9eCRAeGR0BTyMxJSA/PjUwMiA1JiwpPDssKg=="
+    const-string p3, "net.huanci.hsjpro.action.SAMSUNG_SPEN_CLICK"
 
     .line 10
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    const-string p3, "BhYeXhoaAB4TAV0CAxgfEx9eCRAeGR0BTyMxJSA/PjUwMiA1JiwmPzwoPjM8ITAh"
+    const-string p3, "net.huanci.hsjpro.action.SAMSUNG_SPEN_LONG_CLICK"
 
     .line 11
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    const-string p3, "BhYeXhoaAB4TAV0CAxgfEx9eCRAeGR0BTyg5KTwnOS0/JD4vJTIjPi0sLTkzIw=="
+    const-string p3, "net.huanci.hsjpro.action.XIAOMI_PEN_MAIN_CLICK"
 
     .line 12
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    const-string p3, "BhYeXhoaAB4TAV0CAxgfEx9eCRAeGR0BTyg5KTwnOS0/JD4vKSA5OSE7PjM8ITAh"
+    const-string p3, "net.huanci.hsjpro.action.XIAOMI_PEN_ASSIST_CLICK"
 
     .line 13
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 

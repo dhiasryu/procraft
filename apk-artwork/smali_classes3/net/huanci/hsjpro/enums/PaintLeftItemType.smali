@@ -68,11 +68,9 @@
     .line 1
     new-instance v0, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v1, "JhwEFQ=="
+    const-string v1, "None"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -83,11 +81,9 @@
     .line 2
     new-instance v1, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v3, "KgEfAxo="
+    const-string v3, "Brush"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -98,11 +94,9 @@
     .line 3
     new-instance v3, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v5, "Ox4PEQAtEwUDAA=="
+    const-string v5, "SmearBrush"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -113,11 +107,9 @@
     .line 4
     new-instance v5, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v7, "LQELAxcd"
+    const-string v7, "Eraser"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -128,11 +120,9 @@
     .line 5
     new-instance v7, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v9, "JBobBRsL"
+    const-string v9, "Liquid"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -143,11 +133,9 @@
     .line 6
     new-instance v9, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v11, "JBofKRctCA=="
+    const-string v11, "LiuYeBi"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 
@@ -158,11 +146,9 @@
     .line 7
     new-instance v11, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v13, "OxsLABc="
+    const-string v13, "Shape"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/4 v14, 0x6
 
@@ -173,11 +159,9 @@
     .line 8
     new-instance v13, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v15, "KxwGHwA="
+    const-string v15, "Color"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/4 v14, 0x7
 
@@ -188,11 +172,10 @@
     .line 9
     new-instance v15, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v16, "IQcPHS08BAQEAR0N"
+    const-string v16, "Item_Setting"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v16
 
     const/16 v12, 0x8
 
@@ -203,11 +186,10 @@
     .line 10
     new-instance v14, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v17, "JRwcFQ=="
+    const-string v17, "Move"
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v17
 
     const/16 v10, 0x9
 
@@ -218,11 +200,10 @@
     .line 11
     new-instance v12, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v18, "MAYLHiMa"
+    const-string v18, "XuanQu"
 
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v18
 
     const/16 v8, 0xa
 
@@ -233,11 +214,10 @@
     .line 12
     new-instance v10, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v19, "LhoGBBcd"
+    const-string v19, "Filter"
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v19
 
     const/16 v6, 0xb
 
@@ -248,11 +228,10 @@
     .line 13
     new-instance v8, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v20, "KgYJGxcb"
+    const-string v20, "Bucket"
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v20
 
     const/16 v4, 0xc
 
@@ -263,11 +242,10 @@
     .line 14
     new-instance v6, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v21, "KREZHwANPiAZGBY="
+    const-string v21, "Absorb_Pipe"
 
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v21
 
     const/16 v2, 0xd
 
@@ -278,11 +256,10 @@
     .line 15
     new-instance v4, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v22, "PBYSBA=="
+    const-string v22, "Text"
 
-    invoke-static/range {v22 .. v22}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v22
 
     move-object/from16 v22, v6
 
@@ -295,11 +272,10 @@
     .line 16
     new-instance v2, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v23, "JRIBFS0uDxkdCQcDHxw="
+    const-string v23, "Make_Animation"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v23
 
     move-object/from16 v23, v4
 
@@ -312,11 +288,10 @@
     .line 17
     new-instance v6, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v24, "IR4aHwAbPiAZCw=="
+    const-string v24, "Import_Pic"
 
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v24
 
     move-object/from16 v24, v2
 
@@ -329,11 +304,10 @@
     .line 18
     new-instance v4, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v25, "LhIJAxsCCBwV"
+    const-string v25, "Facsimile"
 
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v25
 
     move-object/from16 v25, v6
 
@@ -346,11 +320,10 @@
     .line 19
     new-instance v2, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v26, "OwoHHRcbEwk="
+    const-string v26, "Symmetry"
 
-    invoke-static/range {v26 .. v26}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v26
 
     move-object/from16 v26, v4
 
@@ -363,11 +336,10 @@
     .line 20
     new-instance v6, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v27, "OBYYAwIKAgQZHhY="
+    const-string v27, "Perspective"
 
-    invoke-static/range {v27 .. v27}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v27
 
     move-object/from16 v27, v2
 
@@ -380,11 +352,10 @@
     .line 21
     new-instance v4, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v28, "OBIDHgYwUhQ="
+    const-string v28, "Paint_3d"
 
-    invoke-static/range {v28 .. v28}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v28
 
     move-object/from16 v28, v6
 
@@ -397,11 +368,10 @@
     .line 22
     new-instance v2, Lnet/huanci/hsjpro/enums/PaintLeftItemType;
 
-    const-string v29, "LwELFBsKDwQvLhoGHA=="
+    const-string v29, "Gradient_Fill"
 
-    invoke-static/range {v29 .. v29}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v29
 
     move-object/from16 v29, v4
 

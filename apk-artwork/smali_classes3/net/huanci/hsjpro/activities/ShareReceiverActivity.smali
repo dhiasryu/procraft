@@ -172,18 +172,14 @@
     .line 12
     invoke-virtual {v0, p1}, Lnet/huanci/paintlib/model/PaintVariables;->setImgPath(Ljava/lang/String;)Lnet/huanci/paintlib/model/PaintVariables;
 
-    const-string p1, "EBoE"
+    const-string p1, "xin"
 
     .line 13
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
-    const-string v0, "DxweHzMMFRkGAQcT"
+    const-string v0, "gotoActivity"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -269,12 +265,11 @@
 
     if-lt v2, v3, :cond_2
 
-    const-string v2, "HQEG"
+    const-string v2, "url"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
     invoke-virtual {p1, v3}, Landroid/content/Intent;->hasExtra(Ljava/lang/String;)Z
 
@@ -282,9 +277,8 @@
 
     if-eqz v3, :cond_3
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
     invoke-virtual {p1, v3}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -297,9 +291,7 @@
     if-nez v3, :cond_3
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p1, v2}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -494,18 +486,15 @@
 .method public final o0000OoO(Landroid/net/Uri;Ljava/lang/String;)V
     .locals 5
 
-    const-string v0, "EBoE"
+    const-string v0, "xin"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
-    const-string v2, "CwEPEQYKJQIRDgcoCSIGAg=="
+    const-string v2, "createDraftByPic"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -521,19 +510,16 @@
     move-result v1
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v0
 
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "CwEPEQYKJQIRDgcoCSIGAlARCwcDBhsbGCMZEhZXUA=="
+    const-string v4, "createDraftByPic activitySize= "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -632,19 +618,16 @@
 
     .line 13
     :cond_2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "CwEPEQYKJQIRDgcoCSIGAlAAARA6EQYHXFA="
+    const-string v1, "createDraftByPic picPath= "
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -853,12 +836,10 @@
     move-object v3, v1
 
     :cond_0
-    const-string v2, "RxAFAAswBxkcDQ=="
+    const-string v2, "/copy_file"
 
     .line 7
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -866,11 +847,10 @@
 
     if-eqz v2, :cond_1
 
-    const-string v2, "Nw=="
+    const-string v2, "_"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v2
 
     invoke-virtual {v1, v4}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
@@ -879,9 +859,7 @@
     if-lez v4, :cond_1
 
     .line 8
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
@@ -913,11 +891,9 @@
 
     move-result-object v1
 
-    const-string v2, "RhIIAg=="
+    const-string v2, ".abr"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
@@ -928,11 +904,9 @@
 
     move-result-object v1
 
-    const-string v2, "Rh8IAgc="
+    const-string v2, ".lbru"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
@@ -1381,12 +1355,10 @@
 
     move-result-object v2
 
-    const-string v3, "CR0OAh0GBV4ZBgcPHgZBABMEARwEXiEqLzQ="
+    const-string v3, "android.intent.action.SEND"
 
     .line 4
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1394,11 +1366,9 @@
 
     if-eqz v3, :cond_0
 
-    const-string v3, "OzYkNC0pKDw1"
+    const-string v3, "SEND_FILE"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v3, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1407,11 +1377,9 @@
     if-nez v3, :cond_1
 
     :cond_0
-    const-string v3, "CR0OAh0GBV4ZBgcPHgZBABMEARwEXiQmJCc="
+    const-string v3, "android.intent.action.VIEW"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 5
     invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1420,11 +1388,9 @@
 
     if-eqz v1, :cond_a
 
-    const-string v1, "JyMvPi0pKDw1"
+    const-string v1, "OPEN_FILE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1433,12 +1399,10 @@
     if-eqz v0, :cond_a
 
     :cond_1
-    const-string v0, "HQEG"
+    const-string v0, "url"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -1465,12 +1429,10 @@
 
     if-eqz v0, :cond_9
 
-    const-string v0, "Rg=="
+    const-string v0, "."
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->lastIndexOf(Ljava/lang/String;)I
 
@@ -1491,12 +1453,10 @@
     const-string v0, ""
 
     :goto_0
-    const-string v4, "RhEYBQ=="
+    const-string v4, ".bru"
 
     .line 10
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1504,11 +1464,9 @@
 
     if-nez v4, :cond_8
 
-    const-string v4, "Rh8IAgc="
+    const-string v4, ".lbru"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1516,11 +1474,9 @@
 
     if-nez v4, :cond_8
 
-    const-string v4, "RhIIAg=="
+    const-string v4, ".abr"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1531,12 +1487,10 @@
     goto/16 :goto_2
 
     :cond_3
-    const-string v4, "RhsZGg=="
+    const-string v4, ".hsj"
 
     .line 11
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1550,12 +1504,10 @@
     goto :goto_3
 
     :cond_4
-    const-string v4, "RgMEFw=="
+    const-string v4, ".png"
 
     .line 13
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
@@ -1563,11 +1515,9 @@
 
     if-nez v4, :cond_7
 
-    const-string v4, "RhkaFw=="
+    const-string v4, ".jpg"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 14
     invoke-virtual {v0, v4}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -1576,11 +1526,9 @@
 
     if-nez v4, :cond_7
 
-    const-string v4, "RhkaFRU="
+    const-string v4, ".jpeg"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 15
     invoke-virtual {v0, v4}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -1589,11 +1537,9 @@
 
     if-nez v4, :cond_7
 
-    const-string v4, "RhQDFg=="
+    const-string v4, ".gif"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 16
     invoke-virtual {v0, v4}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -1602,11 +1548,9 @@
 
     if-nez v4, :cond_7
 
-    const-string v4, "RgQPEgI="
+    const-string v4, ".webp"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 17
     invoke-virtual {v0, v4}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -1618,12 +1562,10 @@
     goto :goto_1
 
     :cond_5
-    const-string v4, "RgMZFA=="
+    const-string v4, ".psd"
 
     .line 18
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 

@@ -93,11 +93,9 @@
 
     move-result-object p1
 
-    const-string p2, "Wl0="
+    const-string p2, "2."
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Landroid/text/TextPaint;->measureText(Ljava/lang/String;)F
 

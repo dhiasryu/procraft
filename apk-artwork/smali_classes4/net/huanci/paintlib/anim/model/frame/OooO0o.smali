@@ -79,11 +79,9 @@
 .method public constructor <init>(Ljava/lang/String;)V
     .locals 2
 
-    const-string v0, "ARc="
+    const-string v0, "id"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -159,11 +157,9 @@
     :cond_1
     new-instance p0, Ljava/lang/UnsupportedOperationException;
 
-    const-string p1, "OwYaFQBPAhEcBABKBxsbCVAUDRULBR4bQRECDwYHFRwbElAeBwdKAwcfER8CHBYOUBsBQQQYAQBKBBMdBhUERFMMBRwMFRkfBklKFxcbJwIRBRYuAhMYABIcDQ=="
+    const-string p1, "Super calls with default arguments not supported in this target, function: getFrameDrawable"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-direct {p0, p1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
 
@@ -516,11 +512,9 @@
         }
     .end annotation
 
-    const-string v0, "DhoGFSIOFRg="
+    const-string v0, "filePath"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -598,11 +592,9 @@
 .method public final OooOoo0(Ljava/lang/String;)V
     .locals 1
 
-    const-string v0, "VAAPBF9QXw=="
+    const-string v0, "<set-?>"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -685,12 +677,10 @@
     :cond_1
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/protobuf/AnimFrameContentListData$Builder;->setTrackId(Ljava/lang/String;)Lnet/huanci/paintlib/model/protobuf/AnimFrameContentListData$Builder;
 
-    const-string v1, "CgYDHBYKEw=="
+    const-string v1, "builder"
 
     .line 9
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 

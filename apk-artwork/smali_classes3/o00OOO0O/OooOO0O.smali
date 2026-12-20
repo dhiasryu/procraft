@@ -192,12 +192,10 @@
 
     if-nez v0, :cond_0
 
-    const-string p0, "h8/mleLihtfAjMvnmPHShPz1jePBXy5VS09MVg+N+cuJz/qVxeSN3NQ="
+    const-string p0, "，名称不能包含/\\:*?<>|特殊字符"
 
     .line 2
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-interface {p5, p0}, Lo00OOO0O/OooOO0O$OooO0o;->onFailed(Ljava/lang/String;)V
 
@@ -258,7 +256,7 @@
 
     move-object/from16 v0, p2
 
-    const-string v1, "UDZTNUBcJTY="
+    const-string v1, "8E9E23DF"
 
     .line 1
     invoke-static {}, Lnet/huanci/hsjpro/DrawApplication;->OooO0o0()Lnet/huanci/hsjpro/DrawApplication;
@@ -334,11 +332,9 @@
     :try_start_2
     new-instance v9, Ljava/io/RandomAccessFile;
 
-    const-string v11, "Gg=="
+    const-string v11, "r"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     invoke-direct {v9, v7, v11}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
     :try_end_2
@@ -347,9 +343,8 @@
 
     .line 8
     :try_start_3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
+    move-object/16 v11, v1
 
     invoke-virtual {v11}, Ljava/lang/String;->getBytes()[B
 
@@ -369,9 +364,7 @@
     invoke-direct {v12, v11}, Ljava/lang/String;-><init>([B)V
 
     .line 12
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, v12}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -534,12 +527,10 @@
 
     if-nez v8, :cond_4
 
-    const-string v0, "jtvLlu/QhMfCjc/qleLAhvn4ju7plM3yh/rUh8/mlMnqiOnggMfHlMvfifD1gMfMlf3YhN/MjfbP"
+    const-string v0, "模板已开启版权保护，仅限购买者账号导入"
 
     .line 32
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
     :try_end_a
     .catch Ljava/lang/Exception; {:try_start_a .. :try_end_a} :catch_1
     .catchall {:try_start_a .. :try_end_a} :catchall_0
@@ -980,7 +971,7 @@
 
     move-object/from16 v7, p4
 
-    const-string v0, "UDZTNUBcJTY="
+    const-string v0, "8E9E23DF"
 
     .line 1
     new-instance v2, Ljava/io/File;
@@ -1015,11 +1006,9 @@
     :try_start_0
     new-instance v5, Ljava/io/RandomAccessFile;
 
-    const-string v6, "Gg=="
+    const-string v6, "r"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-direct {v5, v1, v6}, Ljava/io/RandomAccessFile;-><init>(Ljava/lang/String;Ljava/lang/String;)V
     :try_end_0
@@ -1028,9 +1017,8 @@
 
     .line 7
     :try_start_1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v0
 
     invoke-virtual {v4}, Ljava/lang/String;->getBytes()[B
 
@@ -1050,9 +1038,7 @@
     invoke-direct {v6, v4}, Ljava/lang/String;-><init>([B)V
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v0, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1374,7 +1360,7 @@
 
     move-object/from16 v3, p4
 
-    const-string v4, "UDZTNUBcJTY="
+    const-string v4, "8E9E23DF"
 
     .line 1
     invoke-static {}, Lnet/huanci/hsjpro/DrawApplication;->OooO0o0()Lnet/huanci/hsjpro/DrawApplication;
@@ -1439,9 +1425,8 @@
 
     .line 8
     :try_start_1
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v4
 
     invoke-virtual {v0}, Ljava/lang/String;->getBytes()[B
 
@@ -1465,9 +1450,8 @@
     invoke-direct {v0, v15}, Ljava/lang/String;-><init>([B)V
 
     .line 12
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v4
 
     invoke-virtual {v15, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1604,11 +1588,9 @@
 
     move-result-object v2
 
-    const-string v6, "OxoQFVICCAMdCQcJGFIAD1AZBhUGEQYKBVAWAR8P"
+    const-string v6, "Size mismatch on inflated file"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v2, v6}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -1620,11 +1602,9 @@
 
     move-result-object v0
 
-    const-string v2, "XEFTREtZVkJJXQ=="
+    const-string v2, "4294967295"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -1814,11 +1794,10 @@
     :try_start_8
     new-instance v13, Ljava/io/RandomAccessFile;
 
-    const-string v18, "Gg=="
+    const-string v18, "r"
 
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v18
 
     invoke-direct {v13, v0, v12}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
     :try_end_8
@@ -1827,9 +1806,8 @@
 
     .line 35
     :try_start_9
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v4
 
     invoke-virtual {v12}, Ljava/lang/String;->getBytes()[B
 
@@ -1849,9 +1827,8 @@
     invoke-direct {v8, v12}, Ljava/lang/String;-><init>([B)V
 
     .line 39
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v4
 
     invoke-virtual {v12, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2021,12 +1998,10 @@
 
     if-nez v8, :cond_e
 
-    const-string v0, "jtvLlu/QhMfCjc/qleLAhvn4ju7plM3yh/rUh8/mlMnqiOnggMfHlMvfifD1gMfMlf3YhN/MjfbP"
+    const-string v0, "模板已开启版权保护，仅限购买者账号导入"
 
     .line 58
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
     :try_end_c
     .catch Ljava/lang/Exception; {:try_start_c .. :try_end_c} :catch_e
     .catchall {:try_start_c .. :try_end_c} :catchall_3

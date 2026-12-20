@@ -17,11 +17,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "juTKl8/+hsvsgMz0lvzKjszx"
+    const-string v0, "无网络连接！"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/net/exception/ApiException;->NETWORK_ERROR_MSG:Ljava/lang/String;
 

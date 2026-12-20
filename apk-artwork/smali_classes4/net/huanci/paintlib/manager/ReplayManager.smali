@@ -352,11 +352,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "BBwLFBYdABYE"
+    const-string v0, "loaddraft"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/manager/ReplayManager;->o000O0Oo:Ljava/lang/String;
 
@@ -543,48 +541,38 @@
 
     iput-object v0, p0, Lnet/huanci/paintlib/manager/ReplayManager;->o000:Landroid/graphics/RectF;
 
-    const-string v0, "GxALHBc="
+    const-string v0, "scale"
 
     .line 34
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/paintlib/manager/ReplayManager;->o000O000:Ljava/lang/String;
 
-    const-string v0, "HAELHgE3"
+    const-string v0, "transX"
 
     .line 35
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/paintlib/manager/ReplayManager;->o000OoO:Ljava/lang/String;
 
-    const-string v0, "HAELHgE2"
+    const-string v0, "transY"
 
     .line 36
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/paintlib/manager/ReplayManager;->o000O0o:Ljava/lang/String;
 
-    const-string v0, "GxgPByo="
+    const-string v0, "skewX"
 
     .line 37
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/paintlib/manager/ReplayManager;->o000Ooo:Ljava/lang/String;
 
-    const-string v0, "GxgPBys="
+    const-string v0, "skewY"
 
     .line 38
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/paintlib/manager/ReplayManager;->o000O0O:Ljava/lang/String;
 
@@ -1636,12 +1624,10 @@
 
     invoke-virtual {p0, v0}, Lnet/huanci/paintlib/manager/ReplayManager;->o000o00o(I)V
 
-    const-string v0, "jcTYlf35h8b4"
+    const-string v0, "已取消"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -10385,12 +10371,10 @@
 .method public final o0000O0(Ljava/lang/String;)Z
     .locals 1
 
-    const-string v0, "BBobHBMWBAI="
+    const-string v0, "liqlayer"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -10605,12 +10589,10 @@
 .method public final o0000O0O(Ljava/lang/String;)Z
     .locals 1
 
-    const-string v0, "GxYGHBMWBAI="
+    const-string v0, "sellayer"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -10908,12 +10890,10 @@
 .method public final o0000oO(Ljava/lang/String;)Z
     .locals 1
 
-    const-string v0, "DhoGHBMWBAI="
+    const-string v0, "fillayer"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -13403,7 +13383,7 @@
 
     const/16 v12, 0x12
 
-    const-string v16, "GBsFBB0cTg=="
+    const-string v16, "photos/"
 
     const/16 v17, 0xb
 
@@ -13679,9 +13659,8 @@
 
     .line 175
     :cond_37
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v16
 
     invoke-virtual {v4, v5, v11}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
@@ -14253,9 +14232,8 @@
 
     .line 213
     :cond_43
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v16
 
     invoke-virtual {v3, v7, v11}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
@@ -18882,9 +18860,8 @@
 
     .line 652
     :cond_b4
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v16
 
     invoke-virtual {v2, v4, v11}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
@@ -19346,9 +19323,8 @@
 
     .line 679
     :cond_bb
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v16
 
     invoke-virtual {v2, v4, v11}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 

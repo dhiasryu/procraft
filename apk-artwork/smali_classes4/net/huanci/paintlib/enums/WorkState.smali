@@ -38,11 +38,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/enums/WorkState;
 
-    const-string v1, "JjwkNQ=="
+    const-string v1, "NONE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -53,11 +51,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/enums/WorkState;
 
-    const-string v3, "KgEfAxo="
+    const-string v3, "Brush"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -68,11 +64,9 @@
     .line 3
     new-instance v3, Lnet/huanci/paintlib/enums/WorkState;
 
-    const-string v5, "JhwYHRMD"
+    const-string v5, "Normal"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -83,11 +77,9 @@
     .line 4
     new-instance v5, Lnet/huanci/paintlib/enums/WorkState;
 
-    const-string v7, "OBwGCRUADw=="
+    const-string v7, "Polygon"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -98,11 +90,9 @@
     .line 5
     new-instance v7, Lnet/huanci/paintlib/enums/WorkState;
 
-    const-string v9, "OhYJBBMBBhwV"
+    const-string v9, "Rectangle"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -113,11 +103,9 @@
     .line 6
     new-instance v9, Lnet/huanci/paintlib/enums/WorkState;
 
-    const-string v11, "LR8GGQIcBA=="
+    const-string v11, "Ellipse"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 
@@ -128,11 +116,9 @@
     .line 7
     new-instance v11, Lnet/huanci/paintlib/enums/WorkState;
 
-    const-string v13, "JTItOTEwMiQ5Kzg="
+    const-string v13, "MAGIC_STICK"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/4 v14, 0x6
 

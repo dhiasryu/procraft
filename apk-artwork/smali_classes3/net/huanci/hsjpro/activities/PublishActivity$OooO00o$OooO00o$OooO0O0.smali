@@ -116,12 +116,10 @@
     goto :goto_0
 
     :cond_0
-    const-string v1, "jt7Jle7Hhcj6jM/KlM/zhOPx"
+    const-string v1, "正在上传作品"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 6
     iget-object v2, p0, Lnet/huanci/hsjpro/activities/PublishActivity$OooO00o$OooO00o$OooO0O0;->OooO0o:Lnet/huanci/hsjpro/activities/PublishActivity$OooO00o$OooO00o;
@@ -165,12 +163,10 @@
     if-ne v2, v3, :cond_2
 
     :cond_1
-    const-string v1, "jt7Jle7Hhcj6jM/KlenRhvn3"
+    const-string v1, "正在上传图片"
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 8
     :cond_2
@@ -224,11 +220,9 @@
 
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v0, "TQ=="
+    const-string v0, "%"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

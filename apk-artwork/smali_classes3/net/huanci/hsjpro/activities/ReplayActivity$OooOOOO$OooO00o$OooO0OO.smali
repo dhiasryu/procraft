@@ -103,12 +103,10 @@
 
     invoke-static/range {v0 .. v5}, Lnet/huanci/hsjpro/activities/ReplayActivity;->o000(Lnet/huanci/hsjpro/activities/ReplayActivity;Lnet/huanci/hsjpro/views/ExportPictureView$OooO;Lcn/sharesdk/framework/Platform;Ljava/lang/String;II)V
 
-    const-string p1, "jcTYl+bwh/jggNTsmdD+"
+    const-string p1, "已生成视频"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

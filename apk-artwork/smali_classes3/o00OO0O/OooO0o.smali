@@ -120,15 +120,12 @@
         }
     .end annotation
 
-    const-string v0, "OzYmNTE7QVpQLiElPVIMDR8FDCwOAhMJFS8WAR8PUCUnJCI1SAYZFQAmBVBNSExKMTwrQRQCCRUeORZPXFBP"
+    const-string v0, "SELECT * FROM cloud_draft_file WHERE userId = ? AND draftId = ?"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x2
 

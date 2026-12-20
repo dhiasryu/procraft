@@ -3508,12 +3508,10 @@
 
     move-result-object v20
 
-    const-string v12, "HBYSBAcdBAM="
+    const-string v12, "textures"
 
     .line 21
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
 
     invoke-virtual {v11, v12}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -3521,11 +3519,9 @@
 
     if-nez v12, :cond_c
 
-    const-string v12, "GAA="
+    const-string v12, "ps"
 
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
 
     invoke-virtual {v11, v12}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -3533,11 +3529,9 @@
 
     if-nez v12, :cond_c
 
-    const-string v12, "GAc="
+    const-string v12, "pt"
 
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
 
     invoke-virtual {v11, v12}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -15509,12 +15503,10 @@
 
     move-result-object v36
 
-    const-string v9, "HBYSBAcdBAM="
+    const-string v9, "textures"
 
     .line 28
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-virtual {v7, v9}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -15522,11 +15514,9 @@
 
     if-nez v9, :cond_e
 
-    const-string v9, "GAA="
+    const-string v9, "ps"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-virtual {v7, v9}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -15534,11 +15524,9 @@
 
     if-nez v9, :cond_e
 
-    const-string v9, "GAc="
+    const-string v9, "pt"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-virtual {v7, v9}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 

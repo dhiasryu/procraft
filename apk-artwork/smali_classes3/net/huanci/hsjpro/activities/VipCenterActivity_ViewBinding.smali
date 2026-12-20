@@ -22,12 +22,10 @@
     .line 2
     iput-object p1, p0, Lnet/huanci/hsjpro/activities/VipCenterActivity_ViewBinding;->OooO0O0:Lnet/huanci/hsjpro/activities/VipCenterActivity;
 
-    const-string v0, "DhoPHBZPRgQfGBELAlU="
+    const-string v0, "field 'topbar'"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/TopBar;
 
@@ -41,12 +39,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/VipCenterActivity;->topbar:Lnet/huanci/hsjpro/views/TopBar;
 
-    const-string v0, "DhoPHBZPRgUDDQE1HhsMClc="
+    const-string v0, "field 'user_nick'"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -60,12 +56,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/VipCenterActivity;->user_nick:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRh0VBREPAi0bGAAVTw=="
+    const-string v0, "field 'member_type'"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -79,12 +73,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/VipCenterActivity;->member_type:Landroid/widget/TextView;
 
-    const-string v0, "DhoPHBZPRh0VBREPAi0HBBEUTw=="
+    const-string v0, "field 'member_head'"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/MaskImageView;
 
@@ -98,12 +90,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/VipCenterActivity;->member_head:Lnet/huanci/hsjpro/views/MaskImageView;
 
-    const-string v0, "DhoPHBZPRhgVCRcPAi0ZCBUHTw=="
+    const-string v0, "field 'header_view'"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f090532
 
@@ -113,12 +103,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/VipCenterActivity;->header_view:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRh0RDxoJORwLCBMRHBwYVw=="
+    const-string v0, "field 'magicIndicator'"
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/lucode/hackware/magicindicator/MagicIndicator;
 
@@ -132,12 +120,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/VipCenterActivity;->magicIndicator:Lnet/lucode/hackware/magicindicator/MagicIndicator;
 
-    const-string v0, "DhoPHBZPRgYZDQQ6ERUKE1c="
+    const-string v0, "field 'viewPager'"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroidx/viewpager/widget/ViewPager;
 
@@ -151,12 +137,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/VipCenterActivity;->viewPager:Landroidx/viewpager/widget/ViewPager;
 
-    const-string v0, "DhoPHBZPRhkGNxENLxoKABQvHhoPB1U="
+    const-string v0, "field 'iv_bg_head_view'"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/ImageView;
 
@@ -220,11 +204,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "KhoEFBsBBgNQCR8YFRMLGFATBBYLAhcLTw=="
+    const-string v1, "Bindings already cleared."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

@@ -239,12 +239,10 @@
 
     iput-object v0, v10, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView$o0OOO0o;->OooOOOo:Lnet/huanci/hsjpro/paint/views/BrushCheckView;
 
-    const-string v1, "genllu7VhPH/j9TR"
+    const-string v1, "随机偏移"
 
     .line 15
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/paint/views/BrushCheckView;->setCheckText(Ljava/lang/String;)V
 
@@ -259,12 +257,10 @@
 
     iput-object v0, v10, Lnet/huanci/hsjpro/paint/views/BrushParamsSettingView$o0OOO0o;->OooOOo0:Lnet/huanci/hsjpro/paint/views/BrushCheckView;
 
-    const-string v1, "jejUltPnhP/9gM7G"
+    const-string v1, "图案反转"
 
     .line 17
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/paint/views/BrushCheckView;->setCheckText(Ljava/lang/String;)V
 
@@ -587,11 +583,9 @@
 
     const/4 v1, 0x0
 
-    const-string v2, "juThmM/D"
+    const-string v2, "旋转"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -632,11 +626,9 @@
 
     const/4 v1, 0x0
 
-    const-string v2, "j8/DlubR"
+    const-string v2, "缩放"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -677,11 +669,9 @@
 
     const/4 v1, 0x0
 
-    const-string v2, "jdzTlt37hMrW"
+    const-string v2, "对比度"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/high16 v3, -0x3d380000    # -100.0f
 
@@ -726,11 +716,9 @@
 
     const/4 v1, 0x0
 
-    const-string v2, "jMnElcjJ"
+    const-string v2, "亮度"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/high16 v3, -0x3d380000    # -100.0f
 
@@ -773,11 +761,9 @@
 
     const/4 v1, 0x0
 
-    const-string v2, "jsTblcjJ"
+    const-string v2, "深度"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -819,11 +805,9 @@
 
     const/4 v1, 0x0
 
-    const-string v2, "jsTblcjJh/rmjfnC"
+    const-string v2, "深度抖动"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -2283,12 +2267,10 @@
 
     move-result-object v1
 
-    const-string v2, "HBYSBAcdBAM="
+    const-string v2, "textures"
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -2301,12 +2283,10 @@
     goto :goto_1
 
     :cond_0
-    const-string v2, "GAA="
+    const-string v2, "ps"
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -2318,11 +2298,9 @@
 
     if-nez v2, :cond_2
 
-    const-string v2, "GAc="
+    const-string v2, "pt"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 

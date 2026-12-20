@@ -54,12 +54,10 @@
 .method private synthetic OooOOO(Landroid/animation/ValueAnimator;)V
     .locals 2
 
-    const-string v0, "GhYZFQY/BAITDR0e"
+    const-string v0, "resetPercent"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/animation/ValueAnimator;->getAnimatedValue(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -198,12 +196,10 @@
 
     check-cast v0, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "BBobBRcJGA=="
+    const-string v1, "liquefy"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getName()Ljava/lang/String;
 
@@ -479,12 +475,10 @@
 
     check-cast v1, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v2, "BBobBRcJGA=="
+    const-string v2, "liquefy"
 
     .line 6
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getName()Ljava/lang/String;
 
@@ -620,12 +614,10 @@
 
     invoke-virtual {v0}, Lnet/huanci/paintlib/views/PaintView;->liquefyResetBegin()V
 
-    const-string v0, "GhYZFQY/BAITDR0e"
+    const-string v0, "resetPercent"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x2
 

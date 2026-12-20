@@ -107,11 +107,9 @@
 
     new-instance p2, Landroid/content/Intent;
 
-    const-string v0, "BhYeXhoaAB4TAV0CAxgfEx9eCRAeGR0BTyMxJSA/PjUwMiA1JiwmPzwoPjM8ITAh"
+    const-string v0, "net.huanci.hsjpro.action.SAMSUNG_SPEN_LONG_CLICK"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p2, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
@@ -194,11 +192,9 @@
 
     new-instance p2, Landroid/content/Intent;
 
-    const-string v0, "BhYeXhoaAB4TAV0CAxgfEx9eCRAeGR0BTyMxJSA/PjUwMiA1JiwpPDssKg=="
+    const-string v0, "net.huanci.hsjpro.action.SAMSUNG_SPEN_CLICK"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p2, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 

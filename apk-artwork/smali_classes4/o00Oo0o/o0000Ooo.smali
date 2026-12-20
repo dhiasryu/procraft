@@ -114,12 +114,10 @@
 
     iput v4, v0, Lo00Oo0o/o0000Ooo;->OooO0oo:I
 
-    const-string v4, "S0BTQ0tcIw=="
+    const-string v4, "#39393B"
 
     .line 8
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-static {v4}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -470,12 +468,10 @@
 
     iput-object v1, v0, Lo00Oo0o/o0000Ooo;->OooO0O0:Landroid/graphics/Canvas;
 
-    const-string v4, "SxUMFkcJVBZF"
+    const-string v4, "#fff5f5f5"
 
     .line 50
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-static {v4}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -654,11 +650,9 @@
     .line 9
     iget-object p1, p0, Lo00Oo0o/o0000Ooo;->OooOoO:Landroid/text/TextPaint;
 
-    const-string v0, "SzJcMUUuIw=="
+    const-string v0, "#A6A7AB"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -679,12 +673,10 @@
 
     invoke-virtual {p1, v2}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    const-string p1, "jvrBlv3ghcr8j8jel9Luhcj7gM7XMSI/"
+    const-string p1, "扫描二维码下载APP"
 
     .line 11
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     .line 12
     iget v2, p0, Lo00Oo0o/o0000Ooo;->OooOOo:I
@@ -821,11 +813,9 @@
     .line 7
     iget-object v0, p0, Lo00Oo0o/o0000Ooo;->OooOoO0:Landroid/graphics/Paint;
 
-    const-string v1, "SzcuNDYrJQ=="
+    const-string v1, "#DDDDDD"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -872,11 +862,9 @@
     .line 1
     iget-object v0, p0, Lo00Oo0o/o0000Ooo;->OooOoO:Landroid/text/TextPaint;
 
-    const-string v1, "S0VeRkZZVw=="
+    const-string v1, "#646466"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -931,11 +919,9 @@
     .line 6
     iget-object v0, p0, Lo00Oo0o/o0000Ooo;->OooO0O0:Landroid/graphics/Canvas;
 
-    const-string v3, "j+fRlM/zic/rjcnMSg=="
+    const-string v3, "画作进度:"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     iget v4, p0, Lo00Oo0o/o0000Ooo;->OooOOO:I
 
@@ -1027,21 +1013,17 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "jMvqlffehuTLjMnsUA=="
+    const-string v5, "一共画了 "
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v4, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string p1, "j9/+"
+    const-string p1, "笔"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v4, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1151,11 +1133,9 @@
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string p3, "jM72l+bUifDnjuTcUA=="
+    const-string p3, "作画耗时 "
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

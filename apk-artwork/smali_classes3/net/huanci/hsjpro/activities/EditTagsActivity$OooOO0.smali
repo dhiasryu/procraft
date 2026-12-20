@@ -113,11 +113,9 @@
 
     move-result v0
 
-    const-string v1, "jejUl/vo"
+    const-string v1, "图片"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p2, p1, v0, v1}, Lnet/huanci/hsjpro/adapter/SystemTagAdapter;->OooOo0o(Lnet/huanci/hsjpro/net/bean/TopicBean;ZLjava/lang/String;)V
 

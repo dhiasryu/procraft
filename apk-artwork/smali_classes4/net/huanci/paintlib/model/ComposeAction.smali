@@ -29,12 +29,10 @@
 
     new-array v1, v0, [Ljava/lang/String;
 
-    const-string v2, "YmApHx8fDgMVKRAeGR0BTwACBwcFamsIDh8XBBZFAAAAFR8SHRVFERwWTwACBwcFUjtlZzETHBoFHmBJa3oRCwcDHxw7GAAVcHJKcVphU2JeKxwHAB0cBDETHBoFHiYWERVif3llAhcODTETHBoFHjEAFB4EcHFKcVpqS7Ldanl7Mx0CER8DDTIJBBsADyQJGBZ4f3hkIBQUJhYdJAAOAhtgaGFlenkrBBwVHBY+AhMMCmBxemZgYTEAEQkxBhc6EQEbBCQCCRABYHB9cnp/KRcOPhcYIB4ZBTUYER8KcXNicXl/NBcDBAQVJBITFQAuDxkdLgELHRcccXRiSXl3Mx0fGDEeDCMLAwYKJwIRBRYpHxwbBB4EJBoZBAF/ZGJgYn86EQEbBDMfBgcPHgZ/Z2JsYms5FQIKExEEDSAFBRwLJwIRBRYrEwYGDh5gb2FzemcsExURHBYrHhsCMR8DDQArEwYGDh5gYGFzemcrBBwVHBYrHhsCMR8DDQArEwYGDh5gYWF5en0pCBwcPAELExkuAgQZBx16emB+a30gBwcsGR4DIBMEARwEYHktTXppBhYeXhoaAB4TAV0aERsBFRwZCl0HHxYKDTJ9KxwHAB0cBDETHBoFHjpuA3YAGhweH0E="
+    const-string v2, "\n\u0013ComposeAction.proto\u001a\u0019google/protobuf/any.proto\"I\n\u0006Action\u0012&\n\nactionType\u0018\u0001 \u0001(\u000e2\u0012.ComposeActionType\u0012\u0017\n\u000frealActionCount\u0018\u0002 \u0001(\u0005*­\u0002\n\u0011ComposeActionType\u0012\u000f\n\u000bAddNewTrack\u0010\u0000\u0012\u000f\n\u000bDeleteTrack\u0010\u0001\u0012\u0015\n\u0011CopyAndPasteTrack\u0010\u0002\u0012\u0013\n\u000fAddNewAnimFrame\u0010\u0003\u0012\u0019\n\u0015DeleteLayerAnimFrames\u0010\u0004\u0012!\n\u001dCopyAndPasteFrameContentLists\u0010\u0005\u0012\u0010\n\u000cPasteContent\u0010\u0006\u0012\u001c\n\u0018SeperateSoundFrameAction\u0010\u0007\u0012\u0019\n\u0015CreateAnimPosesAction\u0010\u0008\u0012\u0019\n\u0015DeleteAnimPosesAction\u0010\t\u0012\u0013\n\u000fFillTrackAction\u0010\n\u0012\u0011\n\rPotFillAction\u0010\u000bB,\n\u0019net.huanci.paintlib.modelB\rComposeActionH\u0001b\u0006proto3"
 
     .line 1
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -80,19 +78,15 @@
 
     new-array v4, v4, [Ljava/lang/String;
 
-    const-string v5, "KRAeGR0BNQkADQ=="
+    const-string v5, "ActionType"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     aput-object v5, v4, v3
 
-    const-string v3, "OhYLHDMMFRkfBjAFBRwb"
+    const-string v3, "RealActionCount"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     aput-object v3, v4, v0
 

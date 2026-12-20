@@ -133,11 +133,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "JQojBBcCNR8FCxsiFR4fBAI="
+    const-string v0, "MyItemTouchHelper"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/views/swipeRecyclerview/touch/MyItemTouchHelper;->Oooo0OO:Ljava/lang/String;
 
@@ -1425,11 +1423,9 @@
 
     invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v12, "DhoEFCEYAAAkCQENFQYcQRMYAR8OMx0aDwRNSA=="
+    const-string v12, "findSwapTargets childCount= "
 
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
 
     invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2055,11 +2051,9 @@
     .line 9
     sget-object p1, Lnet/huanci/hsjpro/views/swipeRecyclerview/touch/MyItemTouchHelper;->Oooo0OO:Ljava/lang/String;
 
-    const-string v0, "BRwcFTsJLxUTDQAZEQAWQZfX05bg2JrY/JfW05fS/ZrZ0pTLzZva85X7yZXr9pva85T52JbD/Q=="
+    const-string v0, "moveIfNecessary 移动距离不足以调用回调方法"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -2988,11 +2982,9 @@
     :cond_1
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "JQYZBFIfAAMDSBJKJhsKFjgfBBcPAlIYCRUeSBcYERUICB4X"
+    const-string v1, "Must pass a ViewHolder when dragging"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -3426,11 +3418,9 @@
     .line 2
     sget-object p1, Lnet/huanci/hsjpro/views/swipeRecyclerview/touch/MyItemTouchHelper;->Oooo0OO:Ljava/lang/String;
 
-    const-string v0, "OwcLAgZPBQIRD1MCEQFPAxUVBlMJER4DBBRQCgYeUBYdABcXAR0NUBscQR4fHFMPHhMNDRUU"
+    const-string v0, "Start drag has been called but dragging is not enabled"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lo0000O0/OooO0O0;->OooO0O0(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -3451,11 +3441,9 @@
     .line 4
     sget-object p1, Lnet/huanci/hsjpro/views/swipeRecyclerview/touch/MyItemTouchHelper;->Oooo0OO:Ljava/lang/String;
 
-    const-string v0, "OwcLAgZPBQIRD1MCEQFPAxUVBlMJER4DBBRQHxoeGFIOQQYZDQRKGB0DBRUCSAQCGREHQRkDSB0FBFIOQRMYAR8OUB0JQQQYDVM4FREWAhwVGiUDFQVPFhgZCxtKGQFPAh8eHAEFHB4KBVASEVMeGBscQT0JIQcPHSYAFBMYIBYGABcdTw=="
+    const-string v0, "Start drag has been called with a view holder which is not a child of the RecyclerView which is controlled by this MyItemTouchHelper."
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lo0000O0/OooO0O0;->OooO0O0(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -3540,11 +3528,9 @@
     .line 2
     sget-object p1, Lnet/huanci/hsjpro/views/swipeRecyclerview/touch/MyItemTouchHelper;->Oooo0OO:Ljava/lang/String;
 
-    const-string v0, "OwcLAgZPEgcZGBZKGBMcQRIVDR1KExMDDRUUSBEfBFIcFhkAAR0NUBscQR4fHFMPHhMNDRUU"
+    const-string v0, "Start swipe has been called but swiping is not enabled"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lo0000O0/OooO0O0;->OooO0O0(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -3565,11 +3551,9 @@
     .line 4
     sget-object p1, Lnet/huanci/hsjpro/views/swipeRecyclerview/touch/MyItemTouchHelper;->Oooo0OO:Ljava/lang/String;
 
-    const-string v0, "OwcLAgZPEgcZGBZKGBMcQRIVDR1KExMDDRUUSAQDBBpPAFAGARYdUBoADRQVGlMdGBsMCVAZG1MEHwZPAFATABoGFFIAB1AEABZKIhcMGBMcDQE8GRcYQRMfBgcYHx4DBBRQCgpKBBoGElA9EToeFR87DgUTADsPHAIKE14="
+    const-string v0, "Start swipe has been called with a view holder which is not a child of the RecyclerView controlled by this MyItemTouchHelper."
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lo0000O0/OooO0O0;->OooO0O0(Ljava/lang/String;Ljava/lang/String;)V
 

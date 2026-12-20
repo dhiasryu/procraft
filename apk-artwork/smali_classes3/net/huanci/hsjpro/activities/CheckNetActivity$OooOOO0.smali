@@ -225,11 +225,9 @@
 
     move-result-object p2
 
-    const-string v0, "jt7JlcrX"
+    const-string v0, "正常"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 

@@ -159,11 +159,9 @@
     .line 16
     iget-object v0, p0, Lo00OOO0O/Oooo000;->OooOOOO:Ljava/util/HashMap;
 
-    const-string v1, "OhYMFQAKEw=="
+    const-string v1, "Referer"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     sget-object v2, Lo00OO0o0/OooOo;->Oooo0OO:Ljava/lang/String;
 
@@ -481,11 +479,9 @@
     .line 7
     sget-object p2, Lo00OOO0O/Oooo000;->OooOo0O:Lo0000Ooo/OooOo00;
 
-    const-string v0, "CxwEBAAADRwVGiweHwIwBB4RCh8P"
+    const-string v0, "controller_top_enable"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
@@ -498,11 +494,9 @@
 
     move-result-object p2
 
-    const-string v0, "BhYeBx0dCi8CDQAFBQAMBA=="
+    const-string v0, "network_resource"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p2, v0, v2}, Lo0000O/OooOO0O;->OooO0oo(Ljava/lang/String;Z)V
 
@@ -707,12 +701,10 @@
 
     :cond_6
     :goto_1
-    const-string p1, "ju/AlvvRhPjAjubzl9rkicX0jsn6"
+    const-string p1, "未找到教程资源"
 
     .line 17
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -780,18 +772,14 @@
 
     if-eqz v0, :cond_0
 
-    const-string v0, "EBoE"
+    const-string v0, "xin"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v2, "HhoOFR0iAB4RDxYYXhYKEgQfGgpCWQ=="
+    const-string v2, "videoManager.destory()"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v0, v2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1390,18 +1378,14 @@
     return-void
 
     :cond_0
-    const-string v0, "EBoE"
+    const-string v0, "xin"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "HhoOFR0iAB4RDxYYXgIOFAMVQFo="
+    const-string v1, "videoManager.pause()"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1465,22 +1449,18 @@
 
     iput-object v1, p0, Lo00OOO0O/Oooo000;->OooO0o0:Ljava/util/ArrayList;
 
-    const-string v1, "EBoE"
+    const-string v1, "xin"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "BBwLFCIDAAk4AQAeHwAWXFA="
+    const-string v3, "loadPlayHistory= "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1529,12 +1509,10 @@
 
     if-nez v0, :cond_0
 
-    const-string p1, "gNzdlfryhNf7jf/8mNXpiNLhjuHHlubRhOnYh8/r"
+    const-string p1, "请初始化视频播放器！"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -1655,18 +1633,14 @@
     .line 20
     invoke-virtual {p0}, Lo00OOO0O/Oooo000;->OoooOOo()V
 
-    const-string p1, "EBoE"
+    const-string p1, "xin"
 
     .line 21
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
-    const-string v0, "HhoOFR0iAB4RDxYYXgIDAAlYQQ=="
+    const-string v0, "videoManager.play()"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1743,18 +1717,14 @@
     invoke-virtual {p0}, Lo00OOO0O/Oooo000;->OoooOOo()V
 
     :cond_3
-    const-string v0, "EBoE"
+    const-string v0, "xin"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "HhoOFR0iAB4RDxYYXgAKEgUdDVtD"
+    const-string v1, "videoManager.resume()"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1777,18 +1747,15 @@
 .method public final Oooo0o0()V
     .locals 4
 
-    const-string v0, "EBoE"
+    const-string v0, "xin"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
-    const-string v2, "HhoOFR0iAB4RDxYYXgIdBD4VEAc8GRYKDlhZ"
+    const-string v2, "videoManager.preNextVideo()"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1817,19 +1784,15 @@
     iput v1, p0, Lo00OOO0O/Oooo000;->OooO:I
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "HhoOFR0iAB4RDxYYXgIdBD4VEAc8GRYKDlhZSFMJBQAdBB4EIR0OFQpS"
+    const-string v3, "videoManager.preNextVideo()  currentIndex="
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1880,15 +1843,11 @@
     if-eqz v1, :cond_2
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "GxsFBzEAFxUCPTpCWQ=="
+    const-string v1, "showCoverUI()"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -2174,22 +2133,18 @@
     invoke-static {v1}, Lo000Oo/OooOOO0;->OooOOo(Ljava/io/File;)Z
 
     :cond_6
-    const-string v1, "EBoE"
+    const-string v1, "xin"
 
     .line 30
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "GxIcFSIDAAk0CQcLTVI="
+    const-string v3, "savePlayData= "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

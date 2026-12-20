@@ -34,12 +34,10 @@
 
     new-array v1, v0, [Ljava/lang/String;
 
-    const-string v2, "YmYrBRYGDiQCCRABIx4GAhVeGAEFBB1No81xYmcrBRYGDiQCCRABIx4GAhU9BxcPHGBka3MFARdycVJuSXliZnlsBh0DFB0VcHFKcVpuc2F6YRIfFBsALxEdDWtpUHNHaGJlYn4LBRYGDjYZBBYkER8KeXRQaVtjYmNlaAMECQEeJBsCBGh1SHJCcWB5a34RHRcDHyEbAAIEPBoHFWppQXFYaWF6enoLFAIRHBoFHmpoQXFYaWF4engbExETAzoEFBcXeXhQaVtvYn9lZBkDLBYGaHtPYFh4SjNgeTMaBRkfLBIeEWBca2QRHRcDHyYdABMbOx8DExcmDxYfG2trUHFHakJlRjIfFBsANQIRCxg5HBsMBD0fDBYGMlxleB4VHF0CBRMBAhleGBIDHgYDCBJeBRwOFR4tbjEFDBoFJAAOAhsjBBoJFTpuA3YAGhweH0E="
+    const-string v2, "\n\u0015AudioTrackSlice.proto\"½\u0001\n\u0014AudioTrackSliceModel\u0012\u000b\n\u0003uid\u0018\u0001 \u0001(\t\u0012\u000e\n\u0006volume\u0018\u0002 \u0001(\u0001\u0012\u0011\n\taudioName\u0018\u0003 \u0001(\t\u0012\u0015\n\raudioFileName\u0018\u0004 \u0001(\t\u0012\u0011\n\tstartTime\u0018\u0005 \u0001(\u0001\u0012\u0016\n\u000eaudioStartTime\u0018\u0006 \u0001(\u0001\u0012\u0010\n\u0008duration\u0018\u0007 \u0001(\u0001\u0012\u0012\n\ntrackIndex\u0018\u0008 \u0001(\u0005\u0012\r\n\u0005isDel\u0018\t \u0001(\u0008\"@\n\tAudioData\u00123\n\u0014audioTrackSliceInfos\u0018\u0001 \u0003(\u000b2\u0015.AudioTrackSliceModelB.\n\u0019net.huanci.paintlib.modelB\u000fAudioTrackSliceH\u0001b\u0006proto3"
 
     .line 1
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -78,87 +76,69 @@
 
     new-array v4, v4, [Ljava/lang/String;
 
-    const-string v5, "PRoO"
+    const-string v5, "Uid"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     aput-object v5, v4, v3
 
-    const-string v5, "PhwGBR8K"
+    const-string v5, "Volume"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     aput-object v5, v4, v0
 
-    const-string v5, "KQYOGR0hAB0V"
+    const-string v5, "AudioName"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
     aput-object v5, v4, v6
 
-    const-string v5, "KQYOGR0pCBwVJhIHFQ=="
+    const-string v5, "AudioFileName"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x3
 
     aput-object v5, v4, v6
 
-    const-string v5, "OwcLAgY7CB0V"
+    const-string v5, "StartTime"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x4
 
     aput-object v5, v4, v6
 
-    const-string v5, "KQYOGR08FRECHCcDHRc="
+    const-string v5, "AudioStartTime"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x5
 
     aput-object v5, v4, v6
 
-    const-string v5, "LAYYEQYGDh4="
+    const-string v5, "Duration"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x6
 
     aput-object v5, v4, v6
 
-    const-string v5, "PAELExkmDxQVEA=="
+    const-string v5, "TrackIndex"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x7
 
     aput-object v5, v4, v6
 
-    const-string v5, "IQAuFR4="
+    const-string v5, "IsDel"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/16 v6, 0x8
 
@@ -190,11 +170,9 @@
 
     new-array v0, v0, [Ljava/lang/String;
 
-    const-string v4, "KQYOGR07ExETAyAGGREKKB4WBwA="
+    const-string v4, "AudioTrackSliceInfos"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     aput-object v4, v0, v3
 

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="horizontal" android:id="@id/wm_splash_interaction_view" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerHorizontal="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/wm_click_region_view_new" />
+    <include layout="@layout/wm_splash_swipe_click_view_new" />
+    <include layout="@layout/wm_splash_shake_click_view_new" />
+    <include layout="@layout/wm_splash_twist_click_view_new" />
+</RelativeLayout>

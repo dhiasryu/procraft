@@ -108,43 +108,33 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "OhYJHx8CBB4UOwcTHBckBAk="
+    const-string v0, "RecommendStyleKey"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/RecommendSettingActivity;->OooOOO0:Ljava/lang/String;
 
-    const-string v0, "OhYJHx8CBB4UPAoaFTkKGA=="
+    const-string v0, "RecommendTypeKey"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/RecommendSettingActivity;->OooOOO:Ljava/lang/String;
 
-    const-string v0, "LQseAhM9BBMfBR4PHhYqBRkEIxYT"
+    const-string v0, "ExtraRecommendEditKey"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/RecommendSettingActivity;->OooOOOO:Ljava/lang/String;
 
-    const-string v0, "LQseAhM9BBMfBR4PHhYqBRkEPxwYGzsLKhUJ"
+    const-string v0, "ExtraRecommendEditWorkIdKey"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/RecommendSettingActivity;->OooOOOo:Ljava/lang/String;
 
-    const-string v0, "OhYJHx8CBB4UPAoaFTwODBU="
+    const-string v0, "RecommendTypeName"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/RecommendSettingActivity;->OooOOo0:Ljava/lang/String;
 
@@ -277,12 +267,10 @@
 
     invoke-virtual {v0, p1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string p1, "AQA8GRYKDg=="
+    const-string p1, "isVideo"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
@@ -831,12 +819,10 @@
 
     if-gez v0, :cond_0
 
-    const-string p1, "jtPWlc7giOTpgNzF"
+    const-string p1, "格式错误"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -874,11 +860,9 @@
     :cond_2
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/RecommendSettingActivity;->OooO0o:Landroid/app/ProgressDialog;
 
-    const-string v1, "jt7Jle7Hh/7YgP76XlxB"
+    const-string v1, "正在推荐..."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/app/ProgressDialog;->setMessage(Ljava/lang/CharSequence;)V
 
@@ -926,12 +910,10 @@
 .method public final o0000ooO()V
     .locals 3
 
-    const-string v0, "BRIYGy0HCB4E"
+    const-string v0, "mark_hint"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x0
 

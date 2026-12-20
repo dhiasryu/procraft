@@ -29,43 +29,33 @@
 .method public static constructor <clinit>()V
     .locals 2
 
-    const-string v0, "HAELHgEwGQ=="
+    const-string v0, "trans_x"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Ooo00/o00Ooo;->OooO0Oo:Ljava/lang/String;
 
-    const-string v0, "HAELHgEwGA=="
+    const-string v0, "trans_y"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Ooo00/o00Ooo;->OooO0o0:Ljava/lang/String;
 
-    const-string v0, "GxALHBcwGQ=="
+    const-string v0, "scale_x"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Ooo00/o00Ooo;->OooO0o:Ljava/lang/String;
 
-    const-string v0, "GxALHBcwGA=="
+    const-string v0, "scale_y"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Ooo00/o00Ooo;->OooO0oO:Ljava/lang/String;
 
-    const-string v0, "GBoSFR4="
+    const-string v0, "pixel"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Ooo00/o00Ooo;->OooO0oo:Ljava/lang/String;
 
@@ -92,11 +82,9 @@
         }
     .end annotation
 
-    const-string v0, "GBIYER8c"
+    const-string v0, "params"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 

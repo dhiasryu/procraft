@@ -1,0 +1,51 @@
+.class Lcom/wangmai/ad/dex/allmodules/pdexd/pdexe/pdexx$pdexa$pdexa;
+.super Ljava/lang/Object;
+.source "WMInterstitialAdNew.java"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/wangmai/ad/dex/allmodules/pdexd/pdexe/pdexx$pdexa;->run()V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x0
+    name = null
+.end annotation
+
+
+# instance fields
+.field final synthetic pdexa:Lcom/wangmai/ad/dex/allmodules/pdexd/pdexe/pdexx$pdexa;
+
+
+# direct methods
+.method constructor <init>(Lcom/wangmai/ad/dex/allmodules/pdexd/pdexe/pdexx$pdexa;)V
+    .locals 0
+
+    .line 1
+    iput-object p1, p0, Lcom/wangmai/ad/dex/allmodules/pdexd/pdexe/pdexx$pdexa$pdexa;->pdexa:Lcom/wangmai/ad/dex/allmodules/pdexd/pdexe/pdexx$pdexa;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public run()V
+    .locals 2
+
+    .line 1
+    iget-object v0, p0, Lcom/wangmai/ad/dex/allmodules/pdexd/pdexe/pdexx$pdexa$pdexa;->pdexa:Lcom/wangmai/ad/dex/allmodules/pdexd/pdexe/pdexx$pdexa;
+
+    iget-object v0, v0, Lcom/wangmai/ad/dex/allmodules/pdexd/pdexe/pdexx$pdexa;->pdexa:Lcom/wangmai/pdexf/pdexd$pdexh;
+
+    const-string v1, "\u672c\u5730\u65e0\u7f13\u5b58\u89c6\u9891\u8d44\u6e90"
+
+    invoke-virtual {v0, v1}, Lcom/wangmai/pdexf/pdexd$pdexf;->onLoadFail(Ljava/lang/String;)V
+
+    return-void
+.end method

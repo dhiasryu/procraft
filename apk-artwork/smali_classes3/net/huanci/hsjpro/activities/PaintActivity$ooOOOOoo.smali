@@ -81,12 +81,10 @@
     goto :goto_0
 
     :cond_1
-    const-string p1, "GBoJLwAKBxUCNxIGHB0YPgIfHBIeFQ=="
+    const-string p1, "pic_refer_allow_rotate"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, p2}, Lo00Oo00/o00OO0OO;->o000(Ljava/lang/String;Z)V
 

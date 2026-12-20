@@ -112,11 +112,9 @@
 .method public static final OooOO0(Lkotlin/jvm/internal/Ref$ObjectRef;)V
     .locals 1
 
-    const-string v0, "TAMFAAcfNhkeDBwd"
+    const-string v0, "$popupWindow"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -139,11 +137,9 @@
 .method public static final OooOOO0(Landroid/view/View;Lnet/huanci/hsjpro/paint/views/o0O0ooO$OooO00o;Landroid/view/View;Lkotlin/jvm/internal/Ref$BooleanRef;Landroid/view/View;)V
     .locals 4
 
-    const-string p4, "TBcDAxMNDRUxHQcFIxcOExMY"
+    const-string p4, "$disableAutoSearch"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p3, p4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -185,11 +181,9 @@
 
     move-result-object p4
 
-    const-string v0, "GxYLAhEHLREJBwYeXhQGDxQmARYdMgsmBVgiRhoOXgEKAAITADYeWQ=="
+    const-string v0, "searchLayout.findViewById(R.id.searchEt)"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p4, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -213,21 +207,17 @@
 
     move-result-object v2
 
-    const-string v3, "AR0aBQYwDBUEABwO"
+    const-string v3, "input_method"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v2
 
-    const-string v3, "BgYGHFIMAB4eBwdKEhdPAhEDHFMeH1IBDh5dBgYGHFIbGAAVSBIEFAAACBReHhoPB1wGDwAFHB4PBBoABV45BgMfBD8KFRgfDD4LHhMIBAI="
+    const-string v3, "null cannot be cast to non-null type android.view.inputmethod.InputMethodManager"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v2, v3}, Lkotlin/jvm/internal/o00Oo0;->OooO0Oo(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -264,27 +254,21 @@
 .method public static final OooOOOO(Lkotlin/jvm/internal/Ref$BooleanRef;Lnet/huanci/hsjpro/paint/views/o0O0ooO$OooO00o;Lnet/huanci/hsjpro/views/ClearEditText;Landroid/view/inputmethod/InputMethodManager;Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z
     .locals 0
 
-    const-string p4, "TBcDAxMNDRUxHQcFIxcOExMY"
+    const-string p4, "$disableAutoSearch"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p0, p4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string p4, "TAAPEQAMCS8VDBoeBBcXFQ=="
+    const-string p4, "$search_edittext"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p2, p4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string p4, "TBoHHQ=="
+    const-string p4, "$imm"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p3, p4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -350,27 +334,21 @@
 .method public static final OooOOoo(Lkotlin/jvm/internal/Ref$BooleanRef;Lnet/huanci/hsjpro/paint/views/o0O0ooO$OooO00o;Lnet/huanci/hsjpro/views/ClearEditText;Landroid/view/inputmethod/InputMethodManager;Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z
     .locals 0
 
-    const-string p4, "TBcDAxMNDRUxHQcFIxcOExMY"
+    const-string p4, "$disableAutoSearch"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p0, p4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string p4, "TAAPEQAMCS8VDBoeBBcXFQ=="
+    const-string p4, "$search_edittext"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p2, p4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string p4, "TBoHHQ=="
+    const-string p4, "$imm"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-static {p3, p4}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -458,11 +436,9 @@
 
     move-result-object v1
 
-    const-string v2, "GxYLAhEHLREJBwYeXhQGDxQmARYdMgsmBVgiRhoOXgEKAAITADYeWQ=="
+    const-string v2, "searchLayout.findViewById(R.id.searchEt)"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -489,21 +465,17 @@
 
     move-result-object v3
 
-    const-string v4, "AR0aBQYwDBUEABwO"
+    const-string v4, "input_method"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v3
 
-    const-string v4, "BgYGHFIMAB4eBwdKEhdPAhEDHFMeH1IBDh5dBgYGHFIbGAAVSBIEFAAACBReHhoPB1wGDwAFHB4PBBoABV45BgMfBD8KFRgfDD4LHhMIBAI="
+    const-string v4, "null cannot be cast to non-null type android.view.inputmethod.InputMethodManager"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-static {v3, v4}, Lkotlin/jvm/internal/o00Oo0;->OooO0Oo(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -623,11 +595,9 @@
         }
     .end annotation
 
-    const-string v0, "Ch8FExk="
+    const-string v0, "block"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -830,11 +800,9 @@
 
     move-result-object p1
 
-    const-string v1, "GxYLAhEHLREJBwYeXhQGDxQmARYdMgsmBVgiRhoOXgEKAAITADYeWQ=="
+    const-string v1, "searchLayout.findViewById(R.id.searchEt)"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {p1, v1}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -858,21 +826,17 @@
 
     move-result-object p2
 
-    const-string v3, "AR0aBQYwDBUEABwO"
+    const-string v3, "input_method"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p2, v3}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p2
 
-    const-string v3, "BgYGHFIMAB4eBwdKEhdPAhEDHFMeH1IBDh5dBgYGHFIbGAAVSBIEFAAACBReHhoPB1wGDwAFHB4PBBoABV45BgMfBD8KFRgfDD4LHhMIBAI="
+    const-string v3, "null cannot be cast to non-null type android.view.inputmethod.InputMethodManager"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {p2, v3}, Lkotlin/jvm/internal/o00Oo0;->OooO0Oo(Ljava/lang/Object;Ljava/lang/String;)V
 

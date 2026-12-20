@@ -38,20 +38,16 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "OUAuGR8KDwMZBx1KPSEiVkVAWFM="
+    const-string v0, "Q3Dimension MSM7500 "
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/views/GLTextureView$OooOOOO;->OooO0oo:Ljava/lang/String;
 
-    const-string v0, "Lz8+GAAKABQ9CR0LFxcd"
+    const-string v0, "GLThreadManager"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/views/GLTextureView$OooOOOO;->OooO0oO:Ljava/lang/String;
 

@@ -61,18 +61,14 @@
         }
     .end annotation
 
-    const-string p1, "EBoEXRMLTCACBzIO"
+    const-string p1, "xin-ad-ProAd"
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
-    const-string p2, "GAEPNBsMFVAWCR8ZFQ=="
+    const-string p2, "preDict false"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-static {p1, p2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -146,11 +142,9 @@
     .line 1
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/FlashActivity$o0ooOOo;->OooO0oO:Lnet/huanci/hsjpro/activities/FlashActivity;
 
-    const-string v0, "Dh8LAxowBRkTNwEPAQcKEgQvGwYJExccEi8EGhIJGw=="
+    const-string v0, "flash_dic_request_success_track"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-wide/16 v1, 0x0
 
@@ -163,18 +157,14 @@
     .line 2
     sput-boolean p1, Lo00OO0o0/Oooo000;->OooOoo:Z
 
-    const-string p1, "EBoEXRMLTCACBzIO"
+    const-string p1, "xin-ad-ProAd"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
-    const-string v0, "GAEPNBsMFVAEGgYP"
+    const-string v0, "preDict true"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 

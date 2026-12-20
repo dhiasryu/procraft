@@ -162,7 +162,7 @@
 
     move-object/from16 v1, p0
 
-    const-string v2, "jfvxlcnVhcj7gM7XlMnUhPrRjdfbmMbK"
+    const-string v2, "创建下载任务失败"
 
     invoke-static {}, Lo0O0ooO/OooO00o;->OooO0o0()Ljava/lang/Object;
 
@@ -212,11 +212,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v2, "CxIGHFIbDlBXGhYZBR8KRlASDRUFAhdPRhkeHhwBFVVPFhkEAFMJHwAAFAQZBhY="
+    const-string v2, "call to 'resume' before 'invoke' with coroutine"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v0, v2}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
@@ -617,9 +615,8 @@
 
     const/16 v17, 0x3
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v18
+    move-object/16 v18, v2
 
     const/16 v19, 0x2b
 
@@ -640,9 +637,7 @@
 
     move-result-object v3
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v3, v4, v2}, Lnet/huanci/hsjpro/clouddraft/CloudDraftStoreImpl$OooO0o;->OooO0Oo(Ljava/lang/String;ILjava/lang/String;)V
 
@@ -651,11 +646,9 @@
 
     move-result-object v0
 
-    const-string v2, "DBwdHh4AABQ0GhIMBFIbAAMbSBAYFRMbBFAVGgEFAg=="
+    const-string v2, "downloadDraft task create error"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v0, v2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -671,11 +664,10 @@
 
     const/16 v17, 0x3
 
-    const-string v2, "gP3dlf35hcrhj9jFmP/mhtjPjMzLlvPAhNTBgMfPn87jid/HjtDqlu3Khs3hj8j2leLhiPf9gNz/"
+    const-string v2, "获取云端草稿信息失败，请检查网络后重试"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v18
+    move-object/16 v18, v2
 
     if-eqz v0, :cond_b
 
@@ -708,11 +700,9 @@
 
     move-result-object v3
 
-    const-string v5, "gP3dlf35hcrhj9jFluTohcvGjfv9mNPHhNTBgMfP"
+    const-string v5, "获取云端文件列表失败"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v2, v3, v4, v5}, Lnet/huanci/hsjpro/clouddraft/CloudDraftStoreImpl$OooO0o;->OooO0Oo(Ljava/lang/String;ILjava/lang/String;)V
 
@@ -725,11 +715,9 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "DBwdHh4AABQ0GhIMBFIIBARQCx8FBRZPBRUECRoGUBcdEx8CUlM="
+    const-string v5, "downloadDraft get cloud detail error: "
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -875,11 +863,9 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "BBwLFDEDDgUULAELFgY7DjwfCxIGUBcdEx8CUg=="
+    const-string v4, "loadCloudDraftToLocal error:"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

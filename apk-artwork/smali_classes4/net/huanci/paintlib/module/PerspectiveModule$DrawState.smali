@@ -39,11 +39,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/module/PerspectiveModule$DrawState;
 
-    const-string v1, "JhwEFQ=="
+    const-string v1, "None"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -54,11 +52,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/module/PerspectiveModule$DrawState;
 
-    const-string v3, "KhYNGRwrExEH"
+    const-string v3, "BeginDraw"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -69,11 +65,9 @@
     .line 3
     new-instance v3, Lnet/huanci/paintlib/module/PerspectiveModule$DrawState;
 
-    const-string v5, "LAELBxsBBg=="
+    const-string v5, "Drawing"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 

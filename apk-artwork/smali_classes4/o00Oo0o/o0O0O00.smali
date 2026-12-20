@@ -13,18 +13,15 @@
 .method public static constructor <clinit>()V
     .locals 2
 
-    const-string v0, "BhYeXhoaAB4TAV0CAxgfEx9eLhwYExcuExcSUEtSSCYdAB4DDhwYHRMbCB8e"
+    const-string v0, "net.huanci.hsjpro.ForceArgb8888Transformation"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     sput-object v1, Lo00Oo0o/o0O0O00;->OooO00o:Ljava/lang/String;
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcom/bumptech/glide/load/Key;->CHARSET:Ljava/nio/charset/Charset;
 

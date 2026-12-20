@@ -2783,11 +2783,10 @@
     .line 2
     iget-object v1, p0, Lnet/huanci/hsjpro/fragments/LayerFragment;->o000000:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView;
 
-    const-string v0, "jMvnmfLgh+j+jcnM"
+    const-string v0, "不透明度"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v0
 
     sget-object v8, Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;->SettingType_Persent:Lnet/huanci/hsjpro/paint/views/BrushSeekbarView$SettingType;
 
@@ -5938,11 +5937,9 @@
     .line 17
     iget-object v12, v0, Lnet/huanci/hsjpro/fragments/LayerFragment;->Oooo0oo:Landroid/widget/TextView;
 
-    const-string v14, "jsTdleLnh9jRjc/l"
+    const-string v14, "混合模式"
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
 
     invoke-virtual {v12, v14}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -6172,17 +6169,15 @@
 
     if-eqz v3, :cond_11
 
-    const-string v14, "jdfnlfrZhOvOjcLol8nr"
+    const-string v14, "复制图层组"
 
     goto :goto_c
 
     :cond_11
-    const-string v14, "jdfnlfrZhOvOjcLo"
+    const-string v14, "复制图层"
 
     :goto_c
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
 
     invoke-virtual {v13, v14}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -6206,17 +6201,15 @@
 
     if-eqz v3, :cond_13
 
-    const-string v14, "jfvKmevLhOvOjcLol8nr"
+    const-string v14, "删除图层组"
 
     goto :goto_e
 
     :cond_13
-    const-string v14, "jfvKmevLhOvOjcLo"
+    const-string v14, "删除图层"
 
     :goto_e
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
 
     invoke-virtual {v13, v14}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -8100,12 +8093,10 @@
 
     if-nez p1, :cond_16
 
-    const-string p1, "HBQeLxoGDwQ="
+    const-string p1, "tgt_hint"
 
     .line 83
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, v8}, Lo00Oo00/o00OO0OO;->OooO0OO(Ljava/lang/String;Z)Z
 

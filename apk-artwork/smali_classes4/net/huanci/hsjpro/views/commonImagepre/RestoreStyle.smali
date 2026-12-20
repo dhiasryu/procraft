@@ -28,11 +28,9 @@
     .line 1
     new-instance v0, Lnet/huanci/hsjpro/views/commonImagepre/RestoreStyle;
 
-    const-string v1, "OjY5JD09JC8kJywwNSAg"
+    const-string v1, "RESTORE_TO_ZERO"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -43,11 +41,9 @@
     .line 2
     new-instance v1, Lnet/huanci/hsjpro/views/commonImagepre/RestoreStyle;
 
-    const-string v3, "OjY5JD09JC8kJywlIjs="
+    const-string v3, "RESTORE_TO_ORI"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 

@@ -32,11 +32,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/psbrush/AbrFileVersion;
 
-    const-string v1, "PhYYAxsAD0E="
+    const-string v1, "Version1"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -49,11 +47,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/psbrush/AbrFileVersion;
 
-    const-string v4, "PhYYAxsAD0I="
+    const-string v4, "Version2"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     const/4 v5, 0x2
 

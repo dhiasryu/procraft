@@ -70,12 +70,10 @@
 
     if-eqz p1, :cond_0
 
-    const-string p2, "HxwYFAEwEwYvGxAYHx4DPgAfGyo="
+    const-string p2, "words_rv_scroll_posY"
 
     .line 3
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1}, Landroidx/recyclerview/widget/LinearLayoutManager;->findLastVisibleItemPosition()I
 

@@ -19,22 +19,18 @@
 
     new-array v0, v0, [Ljava/lang/String;
 
-    const-string v1, "PD85BkNBUA=="
+    const-string v1, "TLSv1.1"
 
     .line 1
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
     aput-object v1, v0, v2
 
-    const-string v1, "PD85BkNBUw=="
+    const-string v1, "TLSv1.2"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 

@@ -49,11 +49,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/psbrush/BrushSectionParser$UnitTypes;
 
-    const-string v1, "KR0NHBc="
+    const-string v1, "Angle"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -66,11 +64,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/psbrush/BrushSectionParser$UnitTypes;
 
-    const-string v3, "LBYEAxsbGA=="
+    const-string v3, "Density"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -83,11 +79,9 @@
     .line 3
     new-instance v3, Lnet/huanci/paintlib/psbrush/BrushSectionParser$UnitTypes;
 
-    const-string v5, "LBoZBBMBAhU="
+    const-string v5, "Distance"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -100,11 +94,9 @@
     .line 4
     new-instance v5, Lnet/huanci/paintlib/psbrush/BrushSectionParser$UnitTypes;
 
-    const-string v7, "JhwEFQ=="
+    const-string v7, "None"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -117,11 +109,9 @@
     .line 5
     new-instance v7, Lnet/huanci/paintlib/psbrush/BrushSectionParser$UnitTypes;
 
-    const-string v9, "OBYYExcBFQ=="
+    const-string v9, "Percent"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -134,11 +124,9 @@
     .line 6
     new-instance v9, Lnet/huanci/paintlib/psbrush/BrushSectionParser$UnitTypes;
 
-    const-string v11, "OBoSFR4="
+    const-string v11, "Pixel"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 

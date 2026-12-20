@@ -80,11 +80,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "jubalv/Bid/HjsLoldbeicTVh8/r"
+    const-string v1, "数据请求失败！"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -287,11 +285,9 @@
 
     if-eqz v3, :cond_3
 
-    const-string v3, "Rh8IAgc="
+    const-string v3, ".lbru"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     goto :goto_1
 
@@ -390,11 +386,9 @@
     :cond_8
     iget-object v1, v0, Lnet/huanci/hsjpro/utils/OooO0O0$o00000OO;->OooOO0:Lnet/huanci/hsjpro/utils/OooO0O0;
 
-    const-string v3, "jubalv/Bid/HjsLoldbeicTVh8/r"
+    const-string v3, "数据请求失败！"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v1, v3, v2}, Lnet/huanci/hsjpro/utils/OooO0O0;->OooOoOO(Lnet/huanci/hsjpro/utils/OooO0O0;Ljava/lang/String;Z)V
 

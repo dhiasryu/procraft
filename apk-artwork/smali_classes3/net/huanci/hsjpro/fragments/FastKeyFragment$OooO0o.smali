@@ -322,11 +322,9 @@
 
     move-result-object v2
 
-    const-string v3, "JhoEHwFPMA=="
+    const-string v3, "Ninos Q"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 

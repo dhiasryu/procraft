@@ -226,11 +226,9 @@
     .line 5
     iget-object v0, p0, Lnet/huanci/hsjpro/views/ExportPictureView3;->Oooo00O:Landroid/widget/EditText;
 
-    const-string v1, "WQ=="
+    const-string v1, "1"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 

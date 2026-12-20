@@ -49,12 +49,10 @@
     goto/16 :goto_2
 
     :cond_0
-    const-string p1, "jMvglM7PhNTBgMfP"
+    const-string p1, "上传失败"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -160,12 +158,10 @@
 
     if-gez p1, :cond_4
 
-    const-string p1, "gNzdmfLmh/vZjMvUlvjKhuD2j+fbn87u"
+    const-string p1, "请选择举报理由！"
 
     .line 10
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

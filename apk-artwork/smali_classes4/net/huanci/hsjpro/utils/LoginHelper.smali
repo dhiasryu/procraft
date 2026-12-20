@@ -204,12 +204,10 @@
 
     if-eqz p4, :cond_1
 
-    const-string p0, "jvrhlu7VhP/HjMvnmPHShcjKj9rQ"
+    const-string p0, "手机号不能为空"
 
     .line 4
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     sget-object p1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -225,12 +223,10 @@
 
     if-nez p3, :cond_2
 
-    const-string p0, "jc75lfvihs3hj8j2mM3xh/7VjMvnlf3AhuTYh8/mmN3Yhtj9jePkmfXiid/lh8/r"
+    const-string p0, "当前网络连接不可用，请稍后重试！"
 
     .line 6
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-interface {p2, p0}, Lnet/huanci/hsjpro/utils/LoginHelper$OooOOO0;->OoooOOo(Ljava/lang/String;)V
 
@@ -280,22 +276,18 @@
     sput-boolean p4, Lnet/huanci/hsjpro/utils/LoginHelper;->OooO0Oo:Z
 
     :cond_4
-    const-string p2, "WUZTRkJaVEI="
+    const-string p2, "15960552"
 
     .line 12
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     new-instance p3, Ljava/lang/StringBuilder;
 
     invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string p4, "Qw=="
+    const-string p4, "+"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     invoke-virtual {p3, p4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -422,42 +414,34 @@
 
     move-result-object v3
 
-    const-string p1, "EBoE"
+    const-string p1, "xin"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "HhYYGRQWQR8eKxwHAB4KFRVQSBwaJB0EBB5NSA=="
+    const-string v4, "verify onComplete  opToken= "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v4, "SF8eHxkKD01Q"
+    const-string v4, " ,token= "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v4, "SF8FABcdAAQfGk5K"
+    const-string v4, " ,operator= "
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -480,11 +464,9 @@
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "Nw=="
+    const-string v0, "_"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -571,12 +553,10 @@
     .line 4
     sput v0, Lnet/huanci/hsjpro/utils/LoginHelper;->OooO0o0:I
 
-    const-string v0, "Gx4ZLwYdGC8TBwYEBA=="
+    const-string v0, "sms_try_count"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x2
 
@@ -784,12 +764,10 @@
 .method public final OooOOO0()V
     .locals 3
 
-    const-string v0, "HBwBFRwwDB8UDR8="
+    const-string v0, "token_model"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-string v1, ""
 

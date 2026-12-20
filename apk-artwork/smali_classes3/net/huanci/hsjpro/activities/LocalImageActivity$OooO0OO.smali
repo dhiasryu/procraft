@@ -49,17 +49,15 @@
 
     if-eqz v1, :cond_0
 
-    const-string v1, "CR0OAh0GBV4dDRcDEVwOAgQZBx1EJjsrJD8vKzI6JCc9JA=="
+    const-string v1, "android.media.action.VIDEO_CAPTURE"
 
     goto :goto_0
 
     :cond_0
-    const-string v1, "CR0OAh0GBV4dDRcDEVwOAgQZBx1EOT8uJjUvKzI6JCc9JA=="
+    const-string v1, "android.media.action.IMAGE_CAPTURE"
 
     :goto_0
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
@@ -116,12 +114,10 @@
     invoke-static {v2, v1}, Lnet/huanci/hsjpro/activities/LocalImageActivity;->o0000oOo(Lnet/huanci/hsjpro/activities/LocalImageActivity;Landroid/net/Uri;)Landroid/net/Uri;
 
     :goto_1
-    const-string v1, "BwYeAAcb"
+    const-string v1, "output"
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget-object v2, p0, Lnet/huanci/hsjpro/activities/LocalImageActivity$OooO0OO;->OooO0o:Lnet/huanci/hsjpro/activities/LocalImageActivity;
 

@@ -138,11 +138,9 @@
     move-result v1
 
     :goto_0
-    const-string v2, "CR0OAh0GBQ=="
+    const-string v2, "android"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 6
     invoke-static {}, Lo00OO0o0/o00O0O;->OooO0OO()Ljava/lang/String;

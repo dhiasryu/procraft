@@ -88,12 +88,10 @@
 
     invoke-virtual {p1}, Ljava/lang/Throwable;->printStackTrace()V
 
-    const-string p1, "h8/mmN3Yh9PwjuzPl8/+hsvsh8/r"
+    const-string p1, "，请检查网络！"
 
     .line 7
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     .line 8
     :try_start_0
@@ -112,23 +110,19 @@
 
     invoke-direct {p3, p2}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
-    const-string p2, "DBYeERsD"
+    const-string p2, "detail"
 
     .line 12
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p3, p2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
-    const-string p2, "GwcLBAcc"
+    const-string p2, "status"
 
     .line 13
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p3, p2}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
 
@@ -143,12 +137,11 @@
     if-ne p2, p3, :cond_4
 
     :cond_3
-    const-string p2, "gNzdlsPthNTBgMfPn87jid/Hj9vnleLhiPf9gNz/n87u"
+    const-string p2, "请求失败，请稍后重试！"
 
     .line 14
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, p2
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 

@@ -40,75 +40,57 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "CxwHXhoaAAcVAV0ZBAsDFANeCRAeGR0BTzIlPCclPi0rLiUyJDY1ICAqMiM1LA=="
+    const-string v0, "com.huawei.stylus.action.BUTTON_DOUBLE_PRESSED"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/huaweipencilengine/PencilDbClickBroadCastReceiver;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "CxwHXhoGCR8eBwFEAwYWDQUDRhIJBBsAD14jPComJSEwJT8lKj8vLzEjKDM7"
+    const-string v0, "com.hihonor.stylus.action.STYLUS_DOUBLE_CLICK"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/huaweipencilengine/PencilDbClickBroadCastReceiver;->OooO0OO:Ljava/lang/String;
 
-    const-string v0, "CxwHXh0fDQUDRhoaFR8ODxEXDQFEEREbCB8eRiMvPjEmLS80JyYoPDcwIjw5Kzg="
+    const-string v0, "com.oplus.ipemanager.action.PENCIL_DOUBLE_CLICK"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/huaweipencilengine/PencilDbClickBroadCastReceiver;->OooO0Oo:Ljava/lang/String;
 
-    const-string v0, "BhYeXhoaAB4TAV0CAxgfEx9eCRAeGR0BTyMxJSA/PjUwMiA1JiwpPDssKg=="
+    const-string v0, "net.huanci.hsjpro.action.SAMSUNG_SPEN_CLICK"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/huaweipencilengine/PencilDbClickBroadCastReceiver;->OooO0o0:Ljava/lang/String;
 
-    const-string v0, "BhYeXhoaAB4TAV0CAxgfEx9eCRAeGR0BTyMxJSA/PjUwMiA1JiwmPzwoPjM8ITAh"
+    const-string v0, "net.huanci.hsjpro.action.SAMSUNG_SPEN_LONG_CLICK"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/huaweipencilengine/PencilDbClickBroadCastReceiver;->OooO0o:Ljava/lang/String;
 
-    const-string v0, "BBYEHwQATwARGgcEFQBBCB4EDR0eXhMMFRkfBl0oJC0/JD4vIzYzLzc5JD4k"
+    const-string v0, "lenovo.partner.intent.action.BT_PEN_KEY_EVENT"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/huaweipencilengine/PencilDbClickBroadCastReceiver;->OooO0oO:Ljava/lang/String;
 
-    const-string v0, "BhYeXhoaAB4TAV0CAxgfEx9eCRAeGR0BTyg5KTwnOS0/JD4vJTIjPi0sLTkzIw=="
+    const-string v0, "net.huanci.hsjpro.action.XIAOMI_PEN_MAIN_CLICK"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/huaweipencilengine/PencilDbClickBroadCastReceiver;->OooO0oo:Ljava/lang/String;
 
-    const-string v0, "BhYeXhoaAB4TAV0CAxgfEx9eCRAeGR0BTyg5KTwnOS0/JD4vKSA5OSE7PjM8ITAh"
+    const-string v0, "net.huanci.hsjpro.action.XIAOMI_PEN_ASSIST_CLICK"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/huaweipencilengine/PencilDbClickBroadCastReceiver;->OooO:Ljava/lang/String;
 
-    const-string v0, "DBwfEh4KPhMcARABLwEYCAQTACwHHxYK"
+    const-string v0, "double_click_switch_mode"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/huaweipencilengine/PencilDbClickBroadCastReceiver;->OooOO0:Ljava/lang/String;
 
@@ -261,12 +243,10 @@
 
     move-result-object p1
 
-    const-string v0, "AQMPLwIKDxMZBCwOHwcNDRUvCx8DExk="
+    const-string v0, "ipe_pencil_double_click"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x0
 

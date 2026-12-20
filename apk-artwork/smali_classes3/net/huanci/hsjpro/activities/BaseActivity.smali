@@ -73,11 +73,9 @@
 .method static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "GwYaAB0dFS8TBx8FAi0cERETDQ=="
+    const-string v0, "support_color_space"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/BaseActivity;->ActivitySupportColorSpace:Ljava/lang/String;
 
@@ -252,23 +250,17 @@
 
     move-result-object v0
 
-    const-string v1, "GwcLBAccPhIRGiwCFRsICQQ="
+    const-string v1, "status_bar_height"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "DBoHFRw="
+    const-string v2, "dimen"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v3, "CR0OAh0GBQ=="
+    const-string v3, "android"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
@@ -441,34 +433,28 @@
 
     iput-object v0, p0, Lnet/huanci/hsjpro/activities/BaseActivity;->mBaseIntentFilter:Landroid/content/IntentFilter;
 
-    const-string v1, "BhYeXhoaAB4TAV0CAxgfEx9eHBhEGRwZABwZDA=="
+    const-string v1, "net.huanci.hsjpro.tk.invalid"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
     .line 4
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/BaseActivity;->mBaseIntentFilter:Landroid/content/IntentFilter;
 
-    const-string v1, "BhYeXhoaAB4TAV0CAxgfEx9eGBIDHgZBDAUcHBo="
+    const-string v1, "net.huanci.hsjpro.paint.multi"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
     .line 5
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/BaseActivity;->mBaseIntentFilter:Landroid/content/IntentFilter;
 
-    const-string v1, "BhYeXhoaAB4TAV0CAxhBEh0DRhoEBhMDCBQ="
+    const-string v1, "net.huanci.hsj.sms.invalid"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
@@ -501,23 +487,19 @@
     if-lt v0, v1, :cond_0
 
     :try_start_0
-    const-string v0, "CxwHXhMBBQIfARdEGRwbBAIeCR9EAB0DCBMJRjcPEx0dNxkVHw=="
+    const-string v0, "com.android.internal.policy.DecorView"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v0
 
-    const-string v1, "BSAPHRs7ExEeGwMLAhcBFSMECQcfAzAOEzMfBBwY"
+    const-string v1, "mSemiTransparentStatusBarColor"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
@@ -937,11 +919,9 @@
     .line 12
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/BaseActivity;->mStatusbarMaskView:Landroid/view/View;
 
-    const-string v0, "S0BZQEJfUUBA"
+    const-string v0, "#33000000"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -1241,12 +1221,10 @@
     .line 4
     sput-object v0, Lo00Oo00/o000OO;->OooO0OO:Lnet/huanci/hsjpro/enums/ScreenModeType;
 
-    const-string v1, "EBoEXV9CTA=="
+    const-string v1, "xin----"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -1433,23 +1411,17 @@
 
     move-result-object v0
 
-    const-string v1, "GwcLBAccPhIRGiwCFRsICQQ="
+    const-string v1, "status_bar_height"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "DBoHFRw="
+    const-string v2, "dimen"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v3, "CR0OAh0GBQ=="
+    const-string v3, "android"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
@@ -1647,12 +1619,10 @@
 .method public final hideSoftInput()V
     .locals 3
 
-    const-string v0, "AR0aBQYwDBUEABwO"
+    const-string v0, "input_method"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -1804,21 +1774,17 @@
 
     invoke-direct {p1}, Ljava/util/ArrayList;-><init>()V
 
-    const-string p2, "CR0OAh0GBV4ADQEHGQEcCB8eRiQ4OSYqPjUoPDY4PjMjPiMkJyErNzc="
+    const-string p2, "android.permission.WRITE_EXTERNAL_STORAGE"
 
     .line 5
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    const-string p2, "CR0OAh0GBV4ADQEHGQEcCB8eRiEvMTYwJCgkLSEkMT4wMiQ/OjItNQ=="
+    const-string p2, "android.permission.READ_EXTERNAL_STORAGE"
 
     .line 6
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
@@ -2045,12 +2011,10 @@
     return-void
 
     :cond_1
-    const-string v0, "CRAeGQQGFQk="
+    const-string v0, "activity"
 
     .line 16
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -2469,12 +2433,10 @@
 
     check-cast v0, Ljava/lang/String;
 
-    const-string v1, "CR0OAh0GBV4ADQEHGQEcCB8eRiQ4OSYqPjUoPDY4PjMjPiMkJyErNzc="
+    const-string v1, "android.permission.WRITE_EXTERNAL_STORAGE"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
@@ -2482,11 +2444,9 @@
 
     if-nez v1, :cond_3
 
-    const-string v1, "CR0OAh0GBV4ADQEHGQEcCB8eRiEvMTYwJCgkLSEkMT4wMiQ/OjItNQ=="
+    const-string v1, "android.permission.READ_EXTERNAL_STORAGE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 3
     invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -2498,12 +2458,10 @@
     goto :goto_0
 
     :cond_1
-    const-string v1, "CR0OAh0GBV4ADQEHGQEcCB8eRjArPTc9IA=="
+    const-string v1, "android.permission.CAMERA"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
@@ -2517,12 +2475,10 @@
     goto :goto_1
 
     :cond_2
-    const-string v1, "CR0OAh0GBV4ADQEHGQEcCB8eRiEvMz09JS8xPTcjPw=="
+    const-string v1, "android.permission.RECORD_AUDIO"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
@@ -2783,12 +2739,10 @@
 
     check-cast v2, Landroid/widget/TextView;
 
-    const-string v3, "CR0OAh0GBV4ADQEHGQEcCB8eRiQ4OSYqPjUoPDY4PjMjPiMkJyErNzc="
+    const-string v3, "android.permission.WRITE_EXTERNAL_STORAGE"
 
     .line 8
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v3}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
@@ -2796,11 +2750,9 @@
 
     if-nez v3, :cond_5
 
-    const-string v3, "CR0OAh0GBV4ADQEHGQEcCB8eRiEvMTYwJCgkLSEkMT4wMiQ/OjItNQ=="
+    const-string v3, "android.permission.READ_EXTERNAL_STORAGE"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v3}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
@@ -2811,12 +2763,10 @@
     goto :goto_0
 
     :cond_1
-    const-string v3, "CR0OAh0GBV4ADQEHGQEcCB8eRjArPTc9IA=="
+    const-string v3, "android.permission.CAMERA"
 
     .line 9
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v3}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
@@ -2852,12 +2802,10 @@
     goto :goto_1
 
     :cond_3
-    const-string v3, "CR0OAh0GBV4ADQEHGQEcCB8eRiEvMz09JS8xPTcjPw=="
+    const-string v3, "android.permission.RECORD_AUDIO"
 
     .line 12
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v3}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
@@ -3016,12 +2964,10 @@
     .line 5
     invoke-virtual {p1}, Landroid/widget/EditText;->findFocus()Landroid/view/View;
 
-    const-string v0, "AR0aBQYwDBUEABwO"
+    const-string v0, "input_method"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 

@@ -32,11 +32,9 @@
 .method public constructor <init>(ZIIIILnet/huanci/paintlib/model/protobuf/AnimFrameContentListData$Builder;)V
     .locals 1
 
-    const-string v0, "Bx8ONBMbAA=="
+    const-string v0, "oldData"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p6, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -124,11 +122,9 @@
 
     move-result-object v4
 
-    const-string v5, "BhYdMgcGDRQVGltD"
+    const-string v5, "newBuilder()"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-static {v4, v5}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 

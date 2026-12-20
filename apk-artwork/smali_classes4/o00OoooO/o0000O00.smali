@@ -37,115 +37,87 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "HBE1EgAaEhgAAxQ="
+    const-string v0, "tb_brushpkg"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OoooO/o0000O00;->OooO00o:Ljava/lang/String;
 
-    const-string v0, "HBE1EgAaEhg0DRULBR4b"
+    const-string v0, "tb_brushDefault"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OoooO/o0000O00;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "HBE1EgAaEhglGxYY"
+    const-string v0, "tb_brushUser"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OoooO/o0000O00;->OooO0OO:Ljava/lang/String;
 
-    const-string v0, "HBE1FAAOBwQ="
+    const-string v0, "tb_draft"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OoooO/o0000O00;->OooO0Oo:Ljava/lang/String;
 
-    const-string v0, "SAcPCAZD"
+    const-string v0, " text,"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OoooO/o0000O00;->OooO0o0:Ljava/lang/String;
 
-    const-string v0, "SAEPER5D"
+    const-string v0, " real,"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OoooO/o0000O00;->OooO0o:Ljava/lang/String;
 
-    const-string v0, "SBoEBBcIBAJc"
+    const-string v0, " integer,"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OoooO/o0000O00;->OooO0oO:Ljava/lang/String;
 
-    const-string v0, "CwEPEQYKQQQRCh8PUBsJQR4fHFMPCBscFQNQHBE1EgAaEhgAAxRKWBsLQQQVEAdKAAAGDBECEVMBFQtDBx8cDBYYPhMCBFAEDQseXBwODBVQHBYSBF4ZBAIDARwEUBsBFRUXDQFGGQEtFBkcDBoEUBsBFRUXDQFGFQofAB4USBoEBBcIBAJcDQsaERwLJAIRGxYYUBsBFRUXDQFGFQofAB4UOx4PEQBPCB4EDRQPAl4cDgIEIR0OFQpPCB4EDRQPAl4cBBwyGgYZGDsLQQQVEAdGAxcDJAIRGxYYMgAaEhg5DFMeFQobTQMVBCAHFRMdIwIFGxsjFFIbBAgERAAPHCEODTICHQACORZPFRUIHF8ZFR48ABw1GhIoAgccCTkUSAcPCAZDEhEcAQsmFRMJQRkeHBYNFQBDBAgACR0OIxMDCAg8DRIMUBsBFRUXDQFD"
+    const-string v0, "create table if not exists tb_brushpkg (id text primary key,folderName text,name text,version integer,isBuildin integer,expand integer,expandEraser integer,expandSmear integer,sortIndex integer,selBrushId text,selEraserBrushId text,selSmearBrushId text,selSalBrushId text,selSalEraBrushId text,salixLeaf integer,expandSalixLeaf integer)"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OoooO/o0000O00;->OooO0oo:Ljava/lang/String;
 
-    const-string v0, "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"
+    const-string v0, "id text primary key,pkgId text,name text,iconPath text,isVisible integer,texPath text,maskTexPath text,width real,smallWidth real,dynamicWidth real,alpha real,smallAlpha real,dynamicAlpha real,minWidth real,maxWidth real,color integer,spacing real,dynamicSpa real,rotFlowFinger integer,rotation real,dynamicRot real,roundness real,hardness real,texScale real,brushFlow real,smallBrushFlow real,dynamicBrushFlow real,brushFlowSmooth integer,useTex integer,reverseTex integer,useTexOffset integer,useShape integer,reverseShape integer,contrast integer,eraser integer,supportPressure integer,depth integer,ver integer,shapeColor integer,pixelPen integer,buildIn integer,square integer,rgbToAlpha integer,speedPress integer,hollowVal real,transmit integer,pressReverse integer,pressUsePercent integer,smallWidthPercent real,smallBrushFlowPercent real,smearStrength real,userId text,creator text,sortIndex integer,spread integer,spreadVal real,spreadXY integer,spreadPoints integer,dynamicSpreadPoints real,openColorRand integer,colorRandH real,colorRandS real,colorRandV real,allBrushRect integer,roundNessHori integer,blendType integer,stronglyMix integer,smearLen real,smearTaper real,smearBlur real,openTaper integer,taperHeadLength real,taperTailLength real,taperSize real,taperOpacity real,taperEffect integer,smoothStrength real,hollowCol integer,hollowAlp real,holAlpInd integer,texBlendType integer,hoverCursorStyle integer,paintCursorStyle integer,newSpaceCalType integer,protectCopyRight integer,ownerId integer,sellerId integer,sellerNick text,border integer,borderWidth real,borderStren real,borderBlendType integer,shapeFilterType integer,renderCount integer,bruBlendStren real,bruTexPingpu integer,waterBorder integer,waterBorderStren real,waterBorderBleStren real,mixColOpen integer,mixColStren real,mixColLen real,mixColWatStren real,mixColLight real,mixColTaper real,colorRandC real,openColorPres integer,colorPresH real,colorPresS real,colorPresV real,colorPresC real,shapeRotType integer,smearLight real,fingerPress real,useDualBrush integer,dualBrushId text,dualBlendMode integer,depth2 real,opacitySmooth integer,dynamicDepth2 real,dynamicFlipX integer,dynamicFlipY integer,engineVer integer,waterBorderDepth real,roundNessDynamic real,texOffsetV2 real,texRotAngle real,texOffsetType integer,fingerPresFade integer,bruWScal real,bruWMaxScal real,colorPressMinP real,roundNesMin real,widthPresFun real,flowPresFun real,comeFrom integer,isAssistBrush integer,useTexColor integer,texSampCenter integer,texDragOffset real,texOffsetLineRnd integer,isStrokeBru integer,useStroke integer,strokeBrushId text,strokeWidth real,strokeColorInd integer,fillAlpha real,blurStep integer,blurSize integer,rgbAssistColSca integer,ribbon integer,noAA integer"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OoooO/o0000O00;->OooO:Ljava/lang/String;
 
-    const-string v0, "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"
+    const-string v0, "create table if not exists tb_brushDefault (id text primary key,pkgId text,name text,iconPath text,isVisible integer,texPath text,maskTexPath text,width real,smallWidth real,dynamicWidth real,alpha real,smallAlpha real,dynamicAlpha real,minWidth real,maxWidth real,color integer,spacing real,dynamicSpa real,rotFlowFinger integer,rotation real,dynamicRot real,roundness real,hardness real,texScale real,brushFlow real,smallBrushFlow real,dynamicBrushFlow real,brushFlowSmooth integer,useTex integer,reverseTex integer,useTexOffset integer,useShape integer,reverseShape integer,contrast integer,eraser integer,supportPressure integer,depth integer,ver integer,shapeColor integer,pixelPen integer,buildIn integer,square integer,rgbToAlpha integer,speedPress integer,hollowVal real,transmit integer,pressReverse integer,pressUsePercent integer,smallWidthPercent real,smallBrushFlowPercent real,smearStrength real,userId text,creator text,sortIndex integer,spread integer,spreadVal real,spreadXY integer,spreadPoints integer,dynamicSpreadPoints real,openColorRand integer,colorRandH real,colorRandS real,colorRandV real,allBrushRect integer,roundNessHori integer,blendType integer,stronglyMix integer,smearLen real,smearTaper real,smearBlur real,openTaper integer,taperHeadLength real,taperTailLength real,taperSize real,taperOpacity real,taperEffect integer,smoothStrength real,hollowCol integer,hollowAlp real,holAlpInd integer,texBlendType integer,hoverCursorStyle integer,paintCursorStyle integer,newSpaceCalType integer,protectCopyRight integer,ownerId integer,sellerId integer,sellerNick text,border integer,borderWidth real,borderStren real,borderBlendType integer,shapeFilterType integer,renderCount integer,bruBlendStren real,bruTexPingpu integer,waterBorder integer,waterBorderStren real,waterBorderBleStren real,mixColOpen integer,mixColStren real,mixColLen real,mixColWatStren real,mixColLight real,mixColTaper real,colorRandC real,openColorPres integer,colorPresH real,colorPresS real,colorPresV real,colorPresC real,shapeRotType integer,smearLight real,fingerPress real,useDualBrush integer,dualBrushId text,dualBlendMode integer,depth2 real,opacitySmooth integer,dynamicDepth2 real,dynamicFlipX integer,dynamicFlipY integer,engineVer integer,waterBorderDepth real,roundNessDynamic real,texOffsetV2 real,texRotAngle real,texOffsetType integer,fingerPresFade integer,bruWScal real,bruWMaxScal real,colorPressMinP real,roundNesMin real,widthPresFun real,flowPresFun real,comeFrom integer,isAssistBrush integer,useTexColor integer,texSampCenter integer,texDragOffset real,texOffsetLineRnd integer,isStrokeBru integer,useStroke integer,strokeBrushId text,strokeWidth real,strokeColorInd integer,fillAlpha real,blurStep integer,blurSize integer,rgbAssistColSca integer,ribbon integer,noAA integer)"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OoooO/o0000O00;->OooOO0:Ljava/lang/String;
 
-    const-string v0, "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"
+    const-string v0, "create table if not exists tb_brushUser (id text primary key,pkgId text,name text,iconPath text,isVisible integer,texPath text,maskTexPath text,width real,smallWidth real,dynamicWidth real,alpha real,smallAlpha real,dynamicAlpha real,minWidth real,maxWidth real,color integer,spacing real,dynamicSpa real,rotFlowFinger integer,rotation real,dynamicRot real,roundness real,hardness real,texScale real,brushFlow real,smallBrushFlow real,dynamicBrushFlow real,brushFlowSmooth integer,useTex integer,reverseTex integer,useTexOffset integer,useShape integer,reverseShape integer,contrast integer,eraser integer,supportPressure integer,depth integer,ver integer,shapeColor integer,pixelPen integer,buildIn integer,square integer,rgbToAlpha integer,speedPress integer,hollowVal real,transmit integer,pressReverse integer,pressUsePercent integer,smallWidthPercent real,smallBrushFlowPercent real,smearStrength real,userId text,creator text,sortIndex integer,spread integer,spreadVal real,spreadXY integer,spreadPoints integer,dynamicSpreadPoints real,openColorRand integer,colorRandH real,colorRandS real,colorRandV real,allBrushRect integer,roundNessHori integer,blendType integer,stronglyMix integer,smearLen real,smearTaper real,smearBlur real,openTaper integer,taperHeadLength real,taperTailLength real,taperSize real,taperOpacity real,taperEffect integer,smoothStrength real,hollowCol integer,hollowAlp real,holAlpInd integer,texBlendType integer,hoverCursorStyle integer,paintCursorStyle integer,newSpaceCalType integer,protectCopyRight integer,ownerId integer,sellerId integer,sellerNick text,border integer,borderWidth real,borderStren real,borderBlendType integer,shapeFilterType integer,renderCount integer,bruBlendStren real,bruTexPingpu integer,waterBorder integer,waterBorderStren real,waterBorderBleStren real,mixColOpen integer,mixColStren real,mixColLen real,mixColWatStren real,mixColLight real,mixColTaper real,colorRandC real,openColorPres integer,colorPresH real,colorPresS real,colorPresV real,colorPresC real,shapeRotType integer,smearLight real,fingerPress real,useDualBrush integer,dualBrushId text,dualBlendMode integer,depth2 real,opacitySmooth integer,dynamicDepth2 real,dynamicFlipX integer,dynamicFlipY integer,engineVer integer,waterBorderDepth real,roundNessDynamic real,texOffsetV2 real,texRotAngle real,texOffsetType integer,fingerPresFade integer,bruWScal real,bruWMaxScal real,colorPressMinP real,roundNesMin real,widthPresFun real,flowPresFun real,comeFrom integer,isAssistBrush integer,useTexColor integer,texSampCenter integer,texDragOffset real,texOffsetLineRnd integer,isStrokeBru integer,useStroke integer,strokeBrushId text,strokeWidth real,strokeColorInd integer,fillAlpha real,blurStep integer,blurSize integer,rgbAssistColSca integer,ribbon integer,noAA integer)"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OoooO/o0000O00;->OooOO0O:Ljava/lang/String;
 
-    const-string v0, "HBE1FAAOBwQ2Bx8OFQA="
+    const-string v0, "tb_draftFolder"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OoooO/o0000O00;->OooOO0o:Ljava/lang/String;
 
-    const-string v0, "CwEPEQYKQQQRCh8PUBsJQR4fHFMPCBscFQNQHBE1FAAOBwQ2Bx8OFQBPSRYfBBcPAjsLQQQVEAdKAAAGDBECEVMBFQtPBRUWCQYGBFJIRlwACQEPHgYpDhwUDQEjFFIbBAgESBcPFhMaDQRQT1RGFh0DBRUCJhIHFVIbBAgESBcPFhMaDQRQT1RGEwAKAAQVPBoHFVIGDwQVDxYYUBYKBxEFBAdKV1VDDB8UARUTJBsCBFAZBgcPFxcdQRQVDhIfHAZPRldcHQAPAjsLQRkeHBYNFQBDEgQfGhINFTsLQQQVEAdKFBcJAAUcHFNNV14dBBMJCx8PORZPFRUIHFMOFRQOFBwESFRNXAAKAgkTBBY+GR8KQRkeHBYNFQBPBRUWCQYGBFJfTQMYBwRKGRwbBBcVGlMOFRQOFBwESEJGAhcMGBMcDScFAFIGDwQVDxYYUBYKBxEFBAdKQFs="
+    const-string v0, "create table if not exists tb_draftFolder (folderId text primary key default '',parentFolderId text default '',folderName text default '',createTime integer default '',modifyTime integer default '',userId integer,storageId text default '',recycleId text default '',recycleTime integer default 0,show integer default 1,recycleTop integer default 0)"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OoooO/o0000O00;->OooOOO0:Ljava/lang/String;
 
-    const-string v0, "CwEPEQYKQQQRCh8PUBsJQR4fHFMPCBscFQNQHBE1FAAOBwRQQBUFHBYKEz4RBRZKBBcXFVAAGhoHEQAWQRsVEVMOFRQOFBwESFRNXBEdBBEEDScDHRdPFRUIHFMOFRQOFBwESFRNXBEAFxUCPxoOBBpPCB4EDRQPAlILBBYRHR8eUEJDAh8GDQEiFRsICQRQAR0eFRUKE1AUDRULBR4bQUBcGhIeFSYWERVQAR0eFRUKE1AUDRULBR4bQUFcAQArBQYAMhEGDVMDHgYKBhUCSBcPFhMaDQRQWF8JHx8fExUDGz8LCRcdJREECVMDHgYKBhUCSBcPFhMaDQRQWF8fAxcdKBRQAR0eFRUKE1wEAQcGFVIbBAgESBcPFhMaDQRQT1RGEREbCAYVIRdKGRwbBBcVGlMOFRQOFBwESF5bXBMMFRkGDT0LHRdPFRUIHFMOFRQOFBwESFRNXBEODwYRGyQDFAYHQRkeHBYNFQBPBRUWCQYGBFJCUFwTCR0cEQEnBBkXAAdKGRwbBBcVGlMOFRQOFBwESF5bXAIOCB4EPBoHFVIGDwQVDxYYUBYKBxEFBAdKQF4MDh0AGhYZAz4OGBUCPAoaFVIGDwQVDxYYUBYKBxEFBAdKQF4GEjUIHBYYHhMDQRkeHBYNFQBPBRUWCQYGBFJfTR0fDBoMCSYGDBVQAR0eFRUKE1AUDRULBR4bQUBcGBIDHgY5BAJQAR0eFRUKE1AUDRULBR4bQUBcDgYGHCEMExUVBlMDHgYKBhUCSBcPFhMaDQRQWF8ZEwAKBB4nARceGFIGDwQVDxYYUBYKBxEFBAdKQF4cAgIVDR0iFRsICQRQAR0eFRUKE1AUDRULBR4bQUBcBRISPBMWBAIzBwYEBFIGDwQVDxYYUBYKBxEFBAdKQV4DAAkVGjAFBRwbQRkeHBYNFQBPBRUWCQYGBFJeTR0RED4PHVIGDwQVDxYYUBYKBxEFBAdKQF4JCB4RBD4PHVIGDwQVDxYYUBYKBxEFBAdKQF4GDxkEKxIEBhMcNhkUHBtKGRwbBBcVGlMOFRQOFBwESENGGRwGFTMRBgULAzoKCBcYHFMDHgYKBhUCSBcPFhMaDQRQWF8DHhsbMxEEDScTABdPCB4EDRQPAlILBBYRHR8eUEJDDBEIKxIEBhMcMhkKDVMDHgYKBhUCSBcPFhMaDQRQWF8CEQE8BAQgARApHwcBFVAZBgcPFxcdQRQVDhIfHAZPUVwAARApHwcBFVAZBgcPFxcdQRQVDhIfHAZPUVwDER0JIB0cQRkeHBYNFQBPBRUWCQYGBFJfTRwRGwc5EQQKMgkeOBwZUBsBFRUXDQFKFBcJAAUcHFNaXAAADh05DFMDHgYKBhUCSBcPFhMaDQRQWF8HACQKE1AZBgcPFxcdQRQVDhIfHAZPUVwDHBwYERUKKBRQHBYSBFILBBYRHR8eUFVITQARGhYEBDQADRQVGjoOUAYKGQRQDBYMEQcDFVBXT18YFREWAhwVIRdKBBcXFVAUDRULBR4bQVdXRAEPEwsMDRUkAR4PUBsBFRUXDQFKFBcJAAUcHFNaXAAKAgkTBBY+HwJPCB4EDRQPAlILBBYRHR8eUEJDDRUDGxwEORZPCB4EDRQPAlILBBYRHR8eUEJDDRUDGxwEPhMCBFAEDQseUBYKBxEFBAdKV1VDEQIfHBYJBDEAEQkiARQCBFIGDwQVDxYYUBYKBxEFBAdKQF4AFh4VGjoOUBsBFRUXDQFKFBcJAAUcHFNaXAEKDRwVGjoOUBsBFRUXDQFKFBcJAAUcHFNaXAUGBhccETcYEQVPCB4EDRQPAlILBBYRHR8eUEJDEhUcBBYYPhsMClAEDQseUBYKBxEFBAdKV1VG"
+    const-string v0, "create table if not exists tb_draft (folderName text primary key default '',createTime text default '',coverWidth integer default 0,coverHeight integer default 0,rateType integer default 1,isAutoSave integer default 0,compressLayerData integer default 0,userId integer,title text default '',activeId integer default -1,activeName text default '',canvasWidth integer default -1,canvasHeight integer default -1,paintTime integer default 0,compressLayerType integer default 0,isExternal integer default 0,modifyTime integer default 0,paintVer integer default 0,fullScreen integer default 0,screenWidth integer default 0,screenHeight integer default 0,maxLayerCount integer default 1,layerCount integer default 1,maxMem integer default 0,finalMem integer default 0,initCanvasWidth integer default 0,initCanvasHeight integer default 0,initRateType integer default 0,maxCanvasSize integer default 0,hasSetPicCount integer default 0,picCount integer default 0,syncPos integer default 0,lastSaveSynPos integer default 0,roomId integer default 0,mpVer integer default 0,storageId text default '',parentFolderId text default '',recycleId text default '',recycleTime integer default 0,recycleTop integer default 0,lessonId integer default 0,lessonName text default '',protectCopyRight integer default 0,ownerId integer default 0,sellerId integer default 0,wigglyDraw integer default 0,sellerNick text default '')"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OoooO/o0000O00;->OooOOO:Ljava/lang/String;
 
@@ -198,12 +170,10 @@
 
     :pswitch_1
     :try_start_0
-    const-string v0, "CR8eFQBPFRESBBZKBBAwBQIRDgdKERYLQRMfBAYHHlIYCBcXBAouAhMYQRkeHBYNFQBPBRUWCQYGBFJf"
+    const-string v0, "alter table tb_draft add column wigglyDraw integer default 0"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_0
@@ -221,12 +191,10 @@
 
     :pswitch_2
     :try_start_1
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsaGxVPABQUSBAFHAcCD1ADDR85ER4qExEyGgYZGDsLQQQVEAdKFBcJAAUcHFNNVw=="
+    const-string v0, "alter table tb_brushpkg add column selSalEraBrushId text default ''"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_1
@@ -244,21 +212,17 @@
 
     :pswitch_3
     :try_start_2
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGhoIEh0BQRkeHBYNFQBPBRUWCQYGBFJf"
+    const-string v0, "alter table tb_brushUser add column ribbon integer default 0"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAhsNAx8eSBoEBBcIBAJQDBYMEQcDFVBA"
+    const-string v0, "alter table tb_brushDefault add column ribbon integer default 0"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_2
@@ -276,21 +240,17 @@
 
     :pswitch_4
     :try_start_3
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGhQIMQEcCAMEKxwGIxEOQRkeHBYNFQBPBRUWCQYGBFJf"
+    const-string v0, "alter table tb_brushUser add column rgbAssistColSca integer default 0"
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAhUNIAMDAQAeMx0DMhMRSBoEBBcIBAJQDBYMEQcDFVBA"
+    const-string v0, "alter table tb_brushDefault add column rgbAssistColSca integer default 0"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_3
@@ -308,246 +268,192 @@
 
     :pswitch_5
     :try_start_4
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHQAPJBcXIh8cBwFKGRwbBBcVGlMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushUser add column useTexColor integer default 0"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBQEKNRUIKxwGHwBPCB4EDRQPAlILBBYRHR8eUEI="
+    const-string v0, "alter table tb_brushDefault add column useTexColor integer default 0"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHBYSIxMCETMVBgcPAlIGDwQVDxYYUBYKBxEFBAdKQA=="
+    const-string v0, "alter table tb_brushUser add column texSampCenter integer default 0"
 
     .line 13
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBBcXMhEdGDAPHgYKE1AZBgcPFxcdQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushDefault add column texSampCenter integer default 0"
 
     .line 14
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHBYSNAAOBj8WDgAPBFIdBBEcSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushUser add column texDragOffset real default 0"
 
     .line 15
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBBcXJQIRDzwMFgEKFVACDRIGUBYKBxEFBAdKQA=="
+    const-string v0, "alter table tb_brushDefault add column texDragOffset real default 0"
 
     .line 16
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHBYSPxQJEhUEJBoEFSABBVAZBgcPFxcdQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushUser add column texOffsetLineRnd integer default 0"
 
     .line 17
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBBcXLhYWGxYePBsBBCIeDFMDHgYKBhUCSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushDefault add column texOffsetLineRnd integer default 0"
 
     .line 18
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QAQA5BAAAChUyGgZKGRwbBBcVGlMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushUser add column isStrokeBru integer default 0"
 
     .line 19
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KGQE8FQIfAxYoAgdPCB4EDRQPAlILBBYRHR8eUEI="
+    const-string v0, "alter table tb_brushDefault add column isStrokeBru integer default 0"
 
     .line 20
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHQAPIwYdDhsVSBoEBBcIBAJQDBYMEQcDFVBA"
+    const-string v0, "alter table tb_brushUser add column useStroke integer default 0"
 
     .line 21
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBQEKMgQCBxgPUBsBFRUXDQFKFBcJAAUcHFNa"
+    const-string v0, "alter table tb_brushDefault add column useStroke integer default 0"
 
     .line 22
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGwcYHxkKIwIFGxsjFFIbBAgESBcPFhMaDQRQT1Q="
+    const-string v0, "alter table tb_brushUser add column strokeBrushId text default ''"
 
     .line 23
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAwYdDhsVKgEfAxomBVAEDQseUBYKBxEFBAdKV1U="
+    const-string v0, "alter table tb_brushDefault add column strokeBrushId text default ''"
 
     .line 24
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGwcYHxkKNhkUHBtKAhcODVAUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushUser add column strokeWidth real default 0"
 
     .line 25
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAwYdDhsVPxoOBBpPExURBFMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushDefault add column strokeWidth real default 0"
 
     .line 26
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGwcYHxkKIh8cBwEjHhZPCB4EDRQPAlILBBYRHR8eUEI="
+    const-string v0, "alter table tb_brushUser add column strokeColorInd integer default 0"
 
     .line 27
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAwYdDhsVKxwGHwAmDxRQAR0eFRUKE1AUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushDefault add column strokeColorInd integer default 0"
 
     .line 28
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QDhoGHDMDERgRSAEPER5PBRUWCQYGBFJf"
+    const-string v0, "alter table tb_brushUser add column fillAlpha real default 0"
 
     .line 29
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KFhsDDTEcGBsLUAAKABxQDBYMEQcDFVBA"
+    const-string v0, "alter table tb_brushDefault add column fillAlpha real default 0"
 
     .line 30
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QCh8fAiEbBABQAR0eFRUKE1AUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushUser add column blurStep integer default 0"
 
     .line 31
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEh4aEyMEDQNKGRwbBBcVGlMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushDefault add column blurStep integer default 0"
 
     .line 32
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QCh8fAiEGGxVQAR0eFRUKE1AUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushUser add column blurSize integer default 0"
 
     .line 33
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEh4aEyMZEhZKGRwbBBcVGlMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushDefault add column blurSize integer default 0"
 
     .line 34
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsaGxVPABQUSBAFHAcCD1ADCR8DCD4KABZQAR0eFRUKE1AUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushpkg add column salixLeaf integer default 0"
 
     .line 35
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsaGxVPABQUSBAFHAcCD1AVEAMLHhY8ABwZED8PERRPCB4EDRQPAlILBBYRHR8eUEI="
+    const-string v0, "alter table tb_brushpkg add column expandSalixLeaf integer default 0"
 
     .line 36
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsaGxVPABQUSBAFHAcCD1ADDR85ER4tEwUDADoOUAYKGQRQDBYMEQcDFVBXTw=="
+    const-string v0, "alter table tb_brushpkg add column selSalBrushId text default ''"
 
     .line 37
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_4
@@ -565,21 +471,17 @@
 
     :pswitch_6
     :try_start_5
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QAQArAwEGEgQyGgYZGFIGDwQVDxYYUBYKBxEFBAdKQA=="
+    const-string v0, "alter table tb_brushUser add column isAssistBrush integer default 0"
 
     .line 39
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KGQEuEgMZGwcoAgccCVAZBgcPFxcdQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushDefault add column isAssistBrush integer default 0"
 
     .line 40
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_5
@@ -597,21 +499,17 @@
 
     :pswitch_7
     :try_start_6
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QCxwHFTQdDh1QAR0eFRUKE1AUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushUser add column comeFrom integer default 0"
 
     .line 42
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEx0CBDYCBx5KGRwbBBcVGlMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushDefault add column comeFrom integer default 0"
 
     .line 43
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_6
@@ -629,39 +527,31 @@
 
     :pswitch_8
     :try_start_7
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHxoOBBo/ExUDLgYEUAAKABxQDBYMEQcDFVBA"
+    const-string v0, "alter table tb_brushUser add column widthPresFun real default 0"
 
     .line 45
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBxsLFRggGhYZNgcBQQIVCR9KFBcJAAUcHFNa"
+    const-string v0, "alter table tb_brushDefault add column widthPresFun real default 0"
 
     .line 46
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QDh8FByIdBAM2HR1KAhcODVAUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushUser add column flowPresFun real default 0"
 
     .line 47
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KFh4AFiACDQAsBRxPExURBFMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushDefault add column flowPresFun real default 0"
 
     .line 48
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_7
@@ -679,30 +569,24 @@
 
     :pswitch_9
     :try_start_8
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsaGxVPABQUSBAFHAcCD1ADDR8oAgccCTkUSAcPCAZPBRUWCQYGBFJIRg=="
+    const-string v0, "alter table tb_brushpkg add column selBrushId text default ''"
 
     .line 50
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsaGxVPABQUSBAFHAcCD1ADDR8vAhMcBAIyGgYZGDsLQQQVEAdKFBcJAAUcHFNNVw=="
+    const-string v0, "alter table tb_brushpkg add column selEraserBrushId text default ''"
 
     .line 51
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsaGxVPABQUSBAFHAcCD1ADDR85HRcOEzICHQACORZPFRUIHFMOFRQOFBwESFRN"
+    const-string v0, "alter table tb_brushpkg add column selSmearBrushId text default ''"
 
     .line 52
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_8
@@ -720,39 +604,31 @@
 
     :pswitch_a
     :try_start_9
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QCxwGHwA/ExUDGz4DHiJPExURBFMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushUser add column colorPressMinP real default 0"
 
     .line 54
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEx0DDgIgGhYZAz8GDyBQGhYLHFILBBYRHR8eUEI="
+    const-string v0, "alter table tb_brushDefault add column colorPressMinP real default 0"
 
     .line 55
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGhwfHhYhBAM9AR1KAhcODVAUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushUser add column roundNesMin real default 0"
 
     .line 56
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAh0aDxQ+DQAnGRxPExURBFMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushDefault add column roundNesMin real default 0"
 
     .line 57
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_9
@@ -770,309 +646,241 @@
 
     :pswitch_b
     :try_start_a
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHQAPNAcODTICHQACUBsBFRUXDQFKFBcJAAUcHFNa"
+    const-string v0, "alter table tb_brushUser add column useDualBrush integer default 0"
 
     .line 59
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBQEKJQURBDEYBQEHQRkeHBYNFQBPBRUWCQYGBFJf"
+    const-string v0, "alter table tb_brushDefault add column useDualBrush integer default 0"
 
     .line 60
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QDAYLHDAdFAMYIRdKBBcXFVAUDRULBR4bQVdX"
+    const-string v0, "alter table tb_brushUser add column dualBrushId text default ''"
 
     .line 61
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KFAcODTICHQACORZPFRUIHFMOFRQOFBwESFRN"
+    const-string v0, "alter table tb_brushDefault add column dualBrushId text default ''"
 
     .line 62
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QDAYLHDADBB4UJRwOFVIGDwQVDxYYUBYKBxEFBAdKQA=="
+    const-string v0, "alter table tb_brushUser add column dualBlendMode integer default 0"
 
     .line 63
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KFAcODTIcDR0OPR0LBFAZBgcPFxcdQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushDefault add column dualBlendMode integer default 0"
 
     .line 64
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QDBYaBBpdQQIVCR9KFBcJAAUcHFNa"
+    const-string v0, "alter table tb_brushUser add column depth2 real default 0"
 
     .line 65
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KFBcfFRhCSAEPER5PBRUWCQYGBFJf"
+    const-string v0, "alter table tb_brushDefault add column depth2 real default 0"
 
     .line 66
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QBwMLExsbGCMdBxweGFIGDwQVDxYYUBYKBxEFBAdKQA=="
+    const-string v0, "alter table tb_brushUser add column opacitySmooth integer default 0"
 
     .line 67
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KHwIOAhkEESAHHx0bCVAZBgcPFxcdQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushDefault add column opacitySmooth integer default 0"
 
     .line 68
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QDAoEER8GAjQVGAcCQlIdBBEcSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushUser add column dynamicDepth2 real default 0"
 
     .line 69
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KFAsBAB0ZCzcPAAYHU1ACDRIGUBYKBxEFBAdKQA=="
+    const-string v0, "alter table tb_brushDefault add column dynamicDepth2 real default 0"
 
     .line 70
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QDAoEER8GAjYcAQMyUBsBFRUXDQFKFBcJAAUcHFNa"
+    const-string v0, "alter table tb_brushUser add column dynamicFlipX integer default 0"
 
     .line 71
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KFAsBAB0ZCzUGGQI3QRkeHBYNFQBPBRUWCQYGBFJf"
+    const-string v0, "alter table tb_brushDefault add column dynamicFlipX integer default 0"
 
     .line 72
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QDAoEER8GAjYcAQMzUBsBFRUXDQFKFBcJAAUcHFNa"
+    const-string v0, "alter table tb_brushUser add column dynamicFlipY integer default 0"
 
     .line 73
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KFAsBAB0ZCzUGGQI2QRkeHBYNFQBPBRUWCQYGBFJf"
+    const-string v0, "alter table tb_brushDefault add column dynamicFlipY integer default 0"
 
     .line 74
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QDR0NGRwKNxUCSBoEBBcIBAJQDBYMEQcDFVBA"
+    const-string v0, "alter table tb_brushUser add column engineVer integer default 0"
 
     .line 75
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KFRwICB4VPhYYUBsBFRUXDQFKFBcJAAUcHFNa"
+    const-string v0, "alter table tb_brushDefault add column engineVer integer default 0"
 
     .line 76
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHxIeFQAtDgIUDQEuFQIbCVACDRIGUBYKBxEFBAdKQA=="
+    const-string v0, "alter table tb_brushUser add column waterBorderDepth real default 0"
 
     .line 77
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBxMbBAIyBwEOFQArBAAEAFMYFRMDQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushDefault add column waterBorderDepth real default 0"
 
     .line 78
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGhwfHhYhBAMDLAoEER8GAlACDRIGUBYKBxEFBAdKQA=="
+    const-string v0, "alter table tb_brushUser add column roundNessDynamic real default 0"
 
     .line 79
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAh0aDxQ+DQAZNAsBAB0ZC1MYFRMDQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushDefault add column roundNessDynamic real default 0"
 
     .line 80
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHBYSPxQJEhUEPkFKAhcODVAUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushUser add column texOffsetV2 real default 0"
 
     .line 81
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBBcXLhYWGxYeJkBPExURBFMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushDefault add column texOffsetV2 real default 0"
 
     .line 82
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHBYSIh0bIB4XBBZKAhcODVAUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushUser add column texRotAngle real default 0"
 
     .line 83
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBBcXMx8EKR0NHBdPExURBFMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushDefault add column texRotAngle real default 0"
 
     .line 84
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHBYSPxQJEhUEPAoaFVIGDwQVDxYYUBYKBxEFBAdKQA=="
+    const-string v0, "alter table tb_brushUser add column texOffsetType integer default 0"
 
     .line 85
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBBcXLhYWGxYeJAsfBFAZBgcPFxcdQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushDefault add column texOffsetType integer default 0"
 
     .line 86
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QDhoEFxcdMQIVGzULFBdPCB4EDRQPAlILBBYRHR8eUEI="
+    const-string v0, "alter table tb_brushUser add column fingerPresFade integer default 0"
 
     .line 87
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KFhsBBhUCOAEPAzQOBRVQAR0eFRUKE1AUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushDefault add column fingerPresFade integer default 0"
 
     .line 88
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QCgEfJyEMABxQGhYLHFILBBYRHR8eUEI="
+    const-string v0, "alter table tb_brushUser add column bruWScal real default 0"
 
     .line 89
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEgAaNiMTCR9KAhcODVAUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushDefault add column bruWScal real default 0"
 
     .line 90
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QCgEfJz8OGSMTCR9KAhcODVAUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushUser add column bruWMaxScal real default 0"
 
     .line 91
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEgAaNj0RECAJER5PExURBFMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushDefault add column bruWMaxScal real default 0"
 
     .line 92
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_a
@@ -1090,21 +898,17 @@
 
     :pswitch_c
     :try_start_b
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QDhoEFxcdMQIVGwBKAhcODVAUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushUser add column fingerPress real default 0"
 
     .line 94
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KFhsBBhUCOAEPAwFPExURBFMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushDefault add column fingerPress real default 0"
 
     .line 95
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_b
@@ -1122,21 +926,17 @@
 
     :pswitch_d
     :try_start_c
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGx4PEQAjCBcYHFMYFRMDQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushUser add column smearLight real default 0"
 
     .line 97
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAx8KAAI8ARQCBFIdBBEcSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushDefault add column smearLight real default 0"
 
     .line 98
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_c
@@ -1154,237 +954,185 @@
 
     :pswitch_e
     :try_start_d
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QBRoSMx0DLgAVBlMDHgYKBhUCSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushUser add column mixColOpen integer default 0"
 
     .line 100
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KHRsXIh8cJwMPHlIGDwQVDxYYUBYKBxEFBAdKQA=="
+    const-string v0, "alter table tb_brushDefault add column mixColOpen integer default 0"
 
     .line 101
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QBRoSMx0DMgQCDR1KAhcODVAUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushUser add column mixColStren real default 0"
 
     .line 102
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KHRsXIh8cOwcYFRxPExURBFMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushDefault add column mixColStren real default 0"
 
     .line 103
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QBRoSMx0DLRUeSAEPER5PBRUWCQYGBFJf"
+    const-string v0, "alter table tb_brushUser add column mixColLen real default 0"
 
     .line 104
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KHRsXIh8cJBYEUAAKABxQDBYMEQcDFVBA"
+    const-string v0, "alter table tb_brushDefault add column mixColLen real default 0"
 
     .line 105
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QBRoSMx0DNhEEOwcYFRxPExURBFMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushUser add column mixColWatStren real default 0"
 
     .line 106
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KHRsXIh8cPxIeIwYdBB5QGhYLHFILBBYRHR8eUEI="
+    const-string v0, "alter table tb_brushDefault add column mixColWatStren real default 0"
 
     .line 107
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QBRoSMx0DLRkXAAdKAhcODVAUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushUser add column mixColLight real default 0"
 
     .line 108
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KHRsXIh8cJBoNGAZPExURBFMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushDefault add column mixColLight real default 0"
 
     .line 109
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QBRoSMx0DNREADQFKAhcODVAUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushUser add column mixColTaper real default 0"
 
     .line 110
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KHRsXIh8cPBIaFQBPExURBFMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushDefault add column mixColTaper real default 0"
 
     .line 111
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QCxwGHwA9AB4UK1MYFRMDQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushUser add column colorRandC real default 0"
 
     .line 112
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEx0DDgIiCR0OM1IdBBEcSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushDefault add column colorRandC real default 0"
 
     .line 113
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QBwMPHjEADR8COAEPA1IGDwQVDxYYUBYKBxEFBAdKQA=="
+    const-string v0, "alter table tb_brushUser add column openColorPres integer default 0"
 
     .line 114
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KHwIKDzMfBBwYIAAKElAZBgcPFxcdQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushDefault add column openColorPres integer default 0"
 
     .line 115
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QCxwGHwA/ExUDIFMYFRMDQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushUser add column colorPresH real default 0"
 
     .line 116
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEx0DDgIgGhYZOFIdBBEcSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushDefault add column colorPresH real default 0"
 
     .line 117
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QCxwGHwA/ExUDO1MYFRMDQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushUser add column colorPresS real default 0"
 
     .line 118
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEx0DDgIgGhYZI1IdBBEcSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushDefault add column colorPresS real default 0"
 
     .line 119
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QCxwGHwA/ExUDPlMYFRMDQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushUser add column colorPresV real default 0"
 
     .line 120
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEx0DDgIgGhYZJlIdBBEcSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushDefault add column colorPresV real default 0"
 
     .line 121
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QCxwGHwA/ExUDK1MYFRMDQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushUser add column colorPresC real default 0"
 
     .line 122
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEx0DDgIgGhYZM1IdBBEcSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushDefault add column colorPresC real default 0"
 
     .line 123
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGxsLABc9DgQkEQMPUAAKABxQDBYMEQcDFVBA"
+    const-string v0, "alter table tb_brushUser add column shapeRotType real default 0"
 
     .line 124
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAxoOERUiBwc+CQIKQQIVCR9KFBcJAAUcHFNa"
+    const-string v0, "alter table tb_brushDefault add column shapeRotType real default 0"
 
     .line 125
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_d
@@ -1402,111 +1150,87 @@
 
     :pswitch_f
     :try_start_e
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGhYEFBcdIh8FBgdKGRwbBBcVGlMOFRQOFBwESEI="
+    const-string v0, "alter table tb_brushUser add column renderCount integer default 1"
 
     .line 127
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAhcBBRUCKxwfHgZPCB4EDRQPAlILBBYRHR8eUEM="
+    const-string v0, "alter table tb_brushDefault add column renderCount integer default 1"
 
     .line 128
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QCgEfMh4KDxQjHAEPHlIdBBEcSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushUser add column bruBlendStren real default 0"
 
     .line 129
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEgAaIxwVBhc5BAAKD1ACDRIGUBYKBxEFBAdKQA=="
+    const-string v0, "alter table tb_brushDefault add column bruBlendStren real default 0"
 
     .line 130
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QCgEfJBcXMRkeDwMfUBsBFRUXDQFKFBcJAAUcHFNa"
+    const-string v0, "alter table tb_brushUser add column bruTexPingpu integer default 0"
 
     .line 131
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEgAaNRUIOBoEFwIaQRkeHBYNFQBPBRUWCQYGBFJf"
+    const-string v0, "alter table tb_brushDefault add column bruTexPingpu integer default 0"
 
     .line 132
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHxIeFQAtDgIUDQFKGRwbBBcVGlMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushUser add column waterBorder integer default 0"
 
     .line 133
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBxMbBAIyBwEOFQBPCB4EDRQPAlILBBYRHR8eUEI="
+    const-string v0, "alter table tb_brushDefault add column waterBorder integer default 0"
 
     .line 134
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHxIeFQAtDgIUDQE5BAAKD1ACDRIGUBYKBxEFBAdKQA=="
+    const-string v0, "alter table tb_brushUser add column waterBorderStren real default 0"
 
     .line 135
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBxMbBAIyBwEOFQA8FQIVBlMYFRMDQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushDefault add column waterBorderStren real default 0"
 
     .line 136
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHxIeFQAtDgIUDQEoHBc8FQIVBlMYFRMDQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushUser add column waterBorderBleStren real default 0"
 
     .line 137
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBxMbBAIyBwEOFQAtDRUjHAEPHlIdBBEcSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushDefault add column waterBorderBleStren real default 0"
 
     .line 138
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_e
@@ -1524,111 +1248,87 @@
 
     :pswitch_10
     :try_start_f
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGwcYHxwIDQk9AQtKGRwbBBcVGlMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushUser add column stronglyMix integer default 0"
 
     .line 140
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAwYdDh4XBAonGQpPCB4EDRQPAlILBBYRHR8eUEI="
+    const-string v0, "alter table tb_brushDefault add column stronglyMix integer default 0"
 
     .line 141
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QChwYFBcdQRkeHBYNFQBPBRUWCQYGBFJf"
+    const-string v0, "alter table tb_brushUser add column border integer default 0"
 
     .line 142
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEh0dBRUCSBoEBBcIBAJQDBYMEQcDFVBA"
+    const-string v0, "alter table tb_brushDefault add column border integer default 0"
 
     .line 143
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QChwYFBcdNhkUHBtKGRwbBBcVGlMOFRQOFBwESEI="
+    const-string v0, "alter table tb_brushUser add column borderWidth integer default 1"
 
     .line 144
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEh0dBRUCPxoOBBpPCB4EDRQPAlILBBYRHR8eUEM="
+    const-string v0, "alter table tb_brushDefault add column borderWidth integer default 1"
 
     .line 145
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QChwYFBcdMgQCDR1KGRwbBBcVGlMOFRQOFBwESEI="
+    const-string v0, "alter table tb_brushUser add column borderStren integer default 1"
 
     .line 146
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEh0dBRUCOwcYFRxPCB4EDRQPAlILBBYRHR8eUEM="
+    const-string v0, "alter table tb_brushDefault add column borderStren integer default 1"
 
     .line 147
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QChwYFBcdIxwVBhc+CQIKQRkeHBYNFQBPBRUWCQYGBFJb"
+    const-string v0, "alter table tb_brushUser add column borderBlendType integer default 4"
 
     .line 148
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEh0dBRUCKh8PHhY7GAAVSBoEBBcIBAJQDBYMEQcDFVBE"
+    const-string v0, "alter table tb_brushDefault add column borderBlendType integer default 4"
 
     .line 149
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGxsLABcpCBwEDQE+CQIKQRkeHBYNFQBPBRUWCQYGBFJf"
+    const-string v0, "alter table tb_brushUser add column shapeFilterType integer default 0"
 
     .line 150
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAxoOERU2AR8eFQA7GAAVSBoEBBcIBAJQDBYMEQcDFVBA"
+    const-string v0, "alter table tb_brushDefault add column shapeFilterType integer default 0"
 
     .line 151
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_f
@@ -1646,12 +1346,10 @@
 
     :pswitch_11
     :try_start_10
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsaGxVPABQUSBAFHAcCD1ADBwEeORwLBAhQAR0eFRUKE1AUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushpkg add column sortIndex integer default 0"
 
     .line 153
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_10
@@ -1669,111 +1367,87 @@
 
     :pswitch_12
     :try_start_11
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGAEFBBcMFTMfGAo4GRUHFVAZBgcPFxcdQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushUser add column protectCopyRight integer default 0"
 
     .line 155
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAAAAFRUTHDAFAAs9CBcYHFMDHgYKBhUCSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushDefault add column protectCopyRight integer default 0"
 
     .line 156
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QBwQEFQAmBVAZBgcPFxcdQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushUser add column ownerId integer default 0"
 
     .line 157
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KHwUBBAI5DFMDHgYKBhUCSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushDefault add column ownerId integer default 0"
 
     .line 158
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGxYGHBcdKBRQAR0eFRUKE1AUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushUser add column sellerId integer default 0"
 
     .line 159
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAxcDDRUCIRdKGRwbBBcVGlMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushDefault add column sellerId integer default 0"
 
     .line 160
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGxYGHBcdLxkTA1MeFQobQRQVDhIfHAZPRlc="
+    const-string v0, "alter table tb_brushUser add column sellerNick text default ''"
 
     .line 161
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAxcDDRUCJhoJG1IbBAgESBcPFhMaDQRQT1Q="
+    const-string v0, "alter table tb_brushDefault add column sellerNick text default ''"
 
     .line 162
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwBQIRDgdKERYLQRMfBAYHHlIfEx8EDRAeMx0fGCIZDxseUBsBFRUXDQFKFBcJAAUcHFNa"
+    const-string v0, "alter table tb_draft add column protectCopyRight integer default 0"
 
     .line 163
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwBQIRDgdKERYLQRMfBAYHHlIAFh4VGjoOUBsBFRUXDQFKFBcJAAUcHFNa"
+    const-string v0, "alter table tb_draft add column ownerId integer default 0"
 
     .line 164
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwBQIRDgdKERYLQRMfBAYHHlIcBBwcDQEjFFIGDwQVDxYYUBYKBxEFBAdKQA=="
+    const-string v0, "alter table tb_draft add column sellerId integer default 0"
 
     .line 165
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwBQIRDgdKERYLQRMfBAYHHlIcBBwcDQEkGREEQQQVEAdKFBcJAAUcHFNNVw=="
+    const-string v0, "alter table tb_draft add column sellerNick text default ''"
 
     .line 166
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_11
@@ -1791,21 +1465,17 @@
 
     :pswitch_13
     :try_start_12
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QBhYdIwIOAhUzCR8+CQIKQRkeHBYNFQBPBRUWCQYGBFJf"
+    const-string v0, "alter table tb_brushUser add column newSpaceCalType integer default 0"
 
     .line 168
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KHhcYMgARCxYpER47GAAVSBoEBBcIBAJQDBYMEQcDFVBA"
+    const-string v0, "alter table tb_brushDefault add column newSpaceCalType integer default 0"
 
     .line 169
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_12
@@ -1823,39 +1493,31 @@
 
     :pswitch_14
     :try_start_13
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QABwcFQAsFAIDBwE5BAsDBFAZBgcPFxcdQRQVDhIfHAZPUw=="
+    const-string v0, "alter table tb_brushUser add column hoverCursorStyle integer default 2"
 
     .line 171
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KGB0ZBAIzHQEZHwA8FQkcDVMDHgYKBhUCSBcPFhMaDQRQWg=="
+    const-string v0, "alter table tb_brushDefault add column hoverCursorStyle integer default 2"
 
     .line 172
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGBIDHgYsFAIDBwE5BAsDBFAZBgcPFxcdQRQVDhIfHAZPUw=="
+    const-string v0, "alter table tb_brushUser add column paintCursorStyle integer default 2"
 
     .line 173
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KABMGDwQzHQEZHwA8FQkcDVMDHgYKBhUCSBcPFhMaDQRQWg=="
+    const-string v0, "alter table tb_brushDefault add column paintCursorStyle integer default 2"
 
     .line 174
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_13
@@ -1873,21 +1535,17 @@
 
     :pswitch_15
     :try_start_14
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHBYSMh4KDxQkEQMPUBsBFRUXDQFKFBcJAAUcHFNa"
+    const-string v0, "alter table tb_brushUser add column texBlendType integer default 0"
 
     .line 176
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBBcXIxwVBhc+CQIKQRkeHBYNFQBPBRUWCQYGBFJf"
+    const-string v0, "alter table tb_brushDefault add column texBlendType integer default 0"
 
     .line 177
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_14
@@ -1905,21 +1563,17 @@
 
     :pswitch_16
     :try_start_15
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QABwGMR4fKB4USBoEBBcIBAJQDBYMEQcDFVBB"
+    const-string v0, "alter table tb_brushUser add column holAlpInd integer default 1"
 
     .line 179
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KGB0DIBwAIR0OUBsBFRUXDQFKFBcJAAUcHFNb"
+    const-string v0, "alter table tb_brushDefault add column holAlpInd integer default 1"
 
     .line 180
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_15
@@ -1937,39 +1591,31 @@
 
     :pswitch_17
     :try_start_16
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QABwGHB0YIh8cSBoEBBcIBAJQDBYMEQcDFVBA"
+    const-string v0, "alter table tb_brushUser add column hollowCol integer default 0"
 
     .line 182
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KGB0DDR8HKxwGUBsBFRUXDQFKFBcJAAUcHFNa"
+    const-string v0, "alter table tb_brushDefault add column hollowCol integer default 0"
 
     .line 183
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QABwGHB0YIBwASAEPER5PBRUWCQYGBFJe"
+    const-string v0, "alter table tb_brushUser add column hollowAlp real default 1"
 
     .line 184
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KGB0DDR8HKR8aUAAKABxQDBYMEQcDFVBB"
+    const-string v0, "alter table tb_brushDefault add column hollowAlp real default 1"
 
     .line 185
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_16
@@ -1987,21 +1633,17 @@
 
     :pswitch_18
     :try_start_17
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGx4FHwYHMgQCDR0NBBpPExURBFMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushUser add column smoothStrength real default 0"
 
     .line 187
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAx8ADgQYOwcYFRwIFRhQGhYLHFILBBYRHR8eUEI="
+    const-string v0, "alter table tb_brushDefault add column smoothStrength real default 0"
 
     .line 188
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_17
@@ -2019,111 +1661,87 @@
 
     :pswitch_19
     :try_start_18
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QBwMPHiYOERUCSBoEBBcIBAJQDBYMEQcDFVBA"
+    const-string v0, "alter table tb_brushUser add column openTaper integer default 0"
 
     .line 190
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHBIaFQAnBBEUJBYEFwYHQQIVCR9KFBcJAAUcHFNa"
+    const-string v0, "alter table tb_brushUser add column taperHeadLength real default 0"
 
     .line 191
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHBIaFQA7ABkcJBYEFwYHQQIVCR9KFBcJAAUcHFNa"
+    const-string v0, "alter table tb_brushUser add column taperTailLength real default 0"
 
     .line 192
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHBIaFQA8CAoVSAEPER5PBRUWCQYGBFJe"
+    const-string v0, "alter table tb_brushUser add column taperSize real default 1"
 
     .line 193
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHBIaFQAgERETAQcTUAAKABxQDBYMEQcDFVBB"
+    const-string v0, "alter table tb_brushUser add column taperOpacity real default 1"
 
     .line 194
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHBIaFQAqBxYVCwdKGRwbBBcVGlMOFRQOFBwESEI="
+    const-string v0, "alter table tb_brushUser add column taperEffect integer default 1"
 
     .line 195
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KHwIKDyQRGBYYUBsBFRUXDQFKFBcJAAUcHFNa"
+    const-string v0, "alter table tb_brushDefault add column openTaper integer default 0"
 
     .line 196
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBBMfBAI4DRIOPBcBBgQYSAEPER5PBRUWCQYGBFJf"
+    const-string v0, "alter table tb_brushDefault add column taperHeadLength real default 0"
 
     .line 197
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBBMfBAIkCRoGPBcBBgQYSAEPER5PBRUWCQYGBFJf"
+    const-string v0, "alter table tb_brushDefault add column taperTailLength real default 0"
 
     .line 198
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBBMfBAIjAQkPUAAKABxQDBYMEQcDFVBB"
+    const-string v0, "alter table tb_brushDefault add column taperSize real default 1"
 
     .line 199
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBBMfBAI/GBIJGQYWQQIVCR9KFBcJAAUcHFNb"
+    const-string v0, "alter table tb_brushDefault add column taperOpacity real default 1"
 
     .line 200
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBBMfBAI1DhUPEwZPCB4EDRQPAlILBBYRHR8eUEM="
+    const-string v0, "alter table tb_brushDefault add column taperEffect integer default 1"
 
     .line 201
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_18
@@ -2141,57 +1759,45 @@
 
     :pswitch_1a
     :try_start_19
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGx4PEQAjBB5QGhYLHFILBBYRHR8eUEI="
+    const-string v0, "alter table tb_brushUser add column smearLen real default 0"
 
     .line 203
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGx4PEQA7AAAVGlMYFRMDQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushUser add column smearTaper real default 0"
 
     .line 204
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGx4PEQAtDQUCSAEPER5PBRUWCQYGBFJf"
+    const-string v0, "alter table tb_brushUser add column smearBlur real default 0"
 
     .line 205
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAx8KAAI8DR1KAhcODVAUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushDefault add column smearLen real default 0"
 
     .line 206
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAx8KAAIkCQMPAlIdBBEcSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushDefault add column smearTaper real default 0"
 
     .line 207
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAx8KAAIyBAYYUAAKABxQDBYMEQcDFVBA"
+    const-string v0, "alter table tb_brushDefault add column smearBlur real default 0"
 
     .line 208
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_19
@@ -2209,21 +1815,17 @@
 
     :pswitch_1b
     :try_start_1a
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsaGxVPABQUSBAFHAcCD1AVEAMLHhYqExEDDQFKGRwbBBcVGlMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushpkg add column expandEraser integer default 0"
 
     .line 210
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsaGxVPABQUSBAFHAcCD1AVEAMLHhY8DBURGlMDHgYKBhUCSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushpkg add column expandSmear integer default 0"
 
     .line 211
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_1a
@@ -2241,21 +1843,17 @@
 
     :pswitch_1c
     :try_start_1b
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QBhwrMVIGDwQVDxYYUBYKBxEFBAdKQA=="
+    const-string v0, "alter table tb_brushUser add column noAA integer default 0"
 
     .line 213
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KHh0uIFAZBgcPFxcdQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushDefault add column noAA integer default 0"
 
     .line 214
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_1b
@@ -2273,21 +1871,17 @@
 
     :pswitch_1d
     :try_start_1c
-    const-string v0, "CR8eFQBPFRESBBZKBBAwBQIRDgdKERYLQRMfBAYHHlIDBAMDBx0jFFIGDwQVDxYYUBYKBxEFBAdKQA=="
+    const-string v0, "alter table tb_draft add column lessonId integer default 0"
 
     .line 216
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwBQIRDgdKERYLQRMfBAYHHlIDBAMDBx0kER8KQQQVEAdKFBcJAAUcHFNNVw=="
+    const-string v0, "alter table tb_draft add column lessonName text default ''"
 
     .line 217
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_1c
@@ -2305,21 +1899,17 @@
 
     :pswitch_1e
     :try_start_1d
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QCh8PHhY7GAAVSBoEBBcIBAJQDBYMEQcDFVBA"
+    const-string v0, "alter table tb_brushUser add column blendType integer default 0"
 
     .line 219
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEh4KDxQkEQMPUBsBFRUXDQFKFBcJAAUcHFNa"
+    const-string v0, "alter table tb_brushDefault add column blendType integer default 0"
 
     .line 220
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_1d
@@ -2337,21 +1927,17 @@
 
     :pswitch_1f
     :try_start_1e
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QCgEfAxopDR8HOx4FHwYHQRkeHBYNFQBPBRUWCQYGBFJf"
+    const-string v0, "alter table tb_brushUser add column brushFlowSmooth integer default 0"
 
     .line 222
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEgAaEhg2BBwdIx8ADgQYSBoEBBcIBAJQDBYMEQcDFVBA"
+    const-string v0, "alter table tb_brushDefault add column brushFlowSmooth integer default 0"
 
     .line 223
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_1e
@@ -2369,201 +1955,157 @@
 
     :pswitch_20
     :try_start_1f
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAwIdBBEUSBoEBBcIBAJQDBYMEQcDFVBA"
+    const-string v0, "alter table tb_brushDefault add column spread integer default 0"
 
     .line 225
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAwIdBBEUPhIGUAAKABxQDBYMEQcDFVBA"
+    const-string v0, "alter table tb_brushDefault add column spreadVal real default 0"
 
     .line 226
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAwIdBBEUMCpKGRwbBBcVGlMOFRQOFBwESEM="
+    const-string v0, "alter table tb_brushDefault add column spreadXY integer default 0"
 
     .line 227
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAwIdBBEUOBwDHgYcQRkeHBYNFQBPBRUWCQYGBFJe"
+    const-string v0, "alter table tb_brushDefault add column spreadPoints integer default 1"
 
     .line 228
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KFAsBAB0ZCyAaAhcOBSAfAR0eA1IdBBEcSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushDefault add column dynamicSpreadPoints real default 0"
 
     .line 229
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KHwIKDzMfBBwYIhMBBVAZBgcPFxcdQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushDefault add column openColorRand integer default 0"
 
     .line 230
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEx0DDgIiCR0OOFIdBBEcSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushDefault add column colorRandH real default 0"
 
     .line 231
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEx0DDgIiCR0OI1IdBBEcSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushDefault add column colorRandS real default 0"
 
     .line 232
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEx0DDgIiCR0OJlIdBBEcSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushDefault add column colorRandV real default 0"
 
     .line 233
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KER4DIwIFGxs4FREbQRkeHBYNFQBPBRUWCQYGBFJe"
+    const-string v0, "alter table tb_brushDefault add column allBrushRect integer default 1"
 
     .line 234
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAh0aDxQ+DQAZOB0dCFAZBgcPFxcdQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushDefault add column roundNessHori integer default 0"
 
     .line 235
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGwMYFRMLQRkeHBYNFQBPBRUWCQYGBFJf"
+    const-string v0, "alter table tb_brushUser add column spread integer default 0"
 
     .line 236
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGwMYFRMLNxEcSAEPER5PBRUWCQYGBFJf"
+    const-string v0, "alter table tb_brushUser add column spreadVal real default 0"
 
     .line 237
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGwMYFRMLOSlQAR0eFRUKE1AUDRULBR4bQUA="
+    const-string v0, "alter table tb_brushUser add column spreadXY integer default 0"
 
     .line 238
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGwMYFRMLMR8ZBgcZUBsBFRUXDQFKFBcJAAUcHFNb"
+    const-string v0, "alter table tb_brushUser add column spreadPoints integer default 1"
 
     .line 239
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QDAoEER8GAiMAGhYLFCIACB4EG1MYFRMDQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushUser add column dynamicSpreadPoints real default 0"
 
     .line 240
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QBwMPHjEADR8COhIEFFIGDwQVDxYYUBYKBxEFBAdKQA=="
+    const-string v0, "alter table tb_brushUser add column openColorRand integer default 0"
 
     .line 241
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QCxwGHwA9AB4UIFMYFRMDQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushUser add column colorRandH real default 0"
 
     .line 242
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QCxwGHwA9AB4UO1MYFRMDQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushUser add column colorRandS real default 0"
 
     .line 243
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QCxwGHwA9AB4UPlMYFRMDQRQVDhIfHAZPUQ=="
+    const-string v0, "alter table tb_brushUser add column colorRandV real default 0"
 
     .line 244
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QCR8GMgAaEhgiDRAeUBsBFRUXDQFKFBcJAAUcHFNb"
+    const-string v0, "alter table tb_brushUser add column allBrushRect integer default 1"
 
     .line 245
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGhwfHhYhBAMDIBwYGVIGDwQVDxYYUBYKBxEFBAdKQA=="
+    const-string v0, "alter table tb_brushUser add column roundNessHori integer default 0"
 
     .line 246
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_1f
@@ -2580,57 +2122,45 @@
     goto/16 :goto_0
 
     :pswitch_21
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QHQAPAjsLQQQVEAdKFBcJAAUcHFNNVw=="
+    const-string v0, "alter table tb_brushUser add column userId text default ''"
 
     .line 248
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QCwEPEQYAE1AEDQseUBYKBxEFBAdKV1U="
+    const-string v0, "alter table tb_brushUser add column creator text default ''"
 
     .line 249
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGxwYBDsBBRUISBoEBBcIBAJQDBYMEQcDFVBA"
+    const-string v0, "alter table tb_brushUser add column sortIndex integer default 0"
 
     .line 250
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KBQEKEzkUSAcPCAZPBRUWCQYGBFJIRg=="
+    const-string v0, "alter table tb_brushDefault add column userId text default ''"
 
     .line 251
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KEwAKAAQfGlMeFQobQRQVDhIfHAZPRlc="
+    const-string v0, "alter table tb_brushDefault add column creator text default ''"
 
     .line 252
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAx0dFTkeDBYSUBsBFRUXDQFKFBcJAAUcHFNa"
+    const-string v0, "alter table tb_brushDefault add column sortIndex integer default 0"
 
     .line 253
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
@@ -2638,21 +2168,17 @@
 
     :pswitch_22
     :try_start_20
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxsuFRQOFBwESBIOFFIMDhwFBR1KAx8KAAIjHAEPHhUbCVACDRIGUBYKBxEFBAdKQA=="
+    const-string v0, "alter table tb_brushDefault add column smearStrength real default 0"
 
     .line 254
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    const-string v0, "CR8eFQBPFRESBBZKBBAwAwIFGxs/AxcdQREUDFMJHx4aDB5QGx4PEQA8FQIVBhQeGFIdBBEcSBcPFhMaDQRQWA=="
+    const-string v0, "alter table tb_brushUser add column smearStrength real default 0"
 
     .line 255
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_20

@@ -24,19 +24,15 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "UUlbSA=="
+    const-string v0, "9:18"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/utils/ImageUtils;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "WUtQSQ=="
+    const-string v0, "18:9"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/utils/ImageUtils;->OooO0OO:Ljava/lang/String;
 
@@ -128,12 +124,10 @@
 
     invoke-direct {p1, p0}, Landroidx/exifinterface/media/ExifInterface;-><init>(Ljava/lang/String;)V
 
-    const-string p0, "JwEDFRwbAAQZBx0="
+    const-string p0, "Orientation"
 
     .line 3
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {p1, p0, v1}, Landroidx/exifinterface/media/ExifInterface;->getAttributeInt(Ljava/lang/String;I)I
 
@@ -389,12 +383,10 @@
 
     invoke-direct {v1, p0}, Landroidx/exifinterface/media/ExifInterface;-><init>(Ljava/lang/String;)V
 
-    const-string p0, "JwEDFRwbAAQZBx0="
+    const-string p0, "Orientation"
 
     .line 2
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     const/4 v2, 0x1
 

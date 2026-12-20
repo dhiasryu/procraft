@@ -20,14 +20,13 @@
 
     move-result-object p0
 
-    const-string v0, "QlxA"
+    const-string v0, "*/*"
 
     if-nez p0, :cond_0
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-object/16 p0, v0
 
     return-object p0
 
@@ -54,9 +53,8 @@
 
     .line 5
     :cond_1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-object/16 p0, v0
 
     return-object p0
 .end method
@@ -98,11 +96,10 @@
 
     if-nez v1, :cond_2
 
-    const-string v1, "Rg=="
+    const-string v1, "."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     invoke-virtual {p0, v2}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
@@ -114,9 +111,7 @@
 
     .line 4
     :cond_1
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->lastIndexOf(Ljava/lang/String;)I
 
@@ -184,20 +179,16 @@
     :goto_0
     new-instance v1, Landroid/content/Intent;
 
-    const-string v2, "CR0OAh0GBV4ZBgcPHgZBABMEARwEXiEqLzQ="
+    const-string v2, "android.intent.action.SEND"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    const-string v2, "CR0OAh0GBV4ZBgcPHgZBBAgEGhJEIyY9JDE9"
+    const-string v2, "android.intent.extra.STREAM"
 
     .line 6
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
 
@@ -206,12 +197,10 @@
 
     move-result-object p1
 
-    const-string v0, "AR4LFxdAGV0AABweHwEHDgA="
+    const-string v0, "image/x-photoshop"
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -219,12 +208,10 @@
 
     if-eqz v0, :cond_1
 
-    const-string p1, "QlxA"
+    const-string p1, "*/*"
 
     .line 9
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     .line 10
     :cond_1
@@ -235,12 +222,10 @@
     .line 11
     invoke-virtual {v1, p1}, Landroid/content/Intent;->setFlags(I)Landroid/content/Intent;
 
-    const-string p1, "CR0OAh0GBV4ZBgcPHgZBAhEEDRQFAgtBJTU2KSYmJA=="
+    const-string p1, "android.intent.category.DEFAULT"
 
     .line 12
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v1, p1}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -249,12 +234,10 @@
 
     if-ne p2, p1, :cond_2
 
-    const-string p1, "CxwHXgYKDxMVBgdEHR0NCBwVGQI="
+    const-string p1, "com.tencent.mobileqq"
 
     .line 14
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v1, p1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -266,12 +249,10 @@
 
     if-ne p2, p1, :cond_3
 
-    const-string p1, "CxwHXgYKDxMVBgdEHR8="
+    const-string p1, "com.tencent.mm"
 
     .line 16
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v1, p1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
 

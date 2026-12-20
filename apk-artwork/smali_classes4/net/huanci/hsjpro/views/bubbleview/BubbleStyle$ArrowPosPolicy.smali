@@ -55,11 +55,9 @@
     .line 1
     new-instance v0, Lnet/huanci/hsjpro/views/bubbleview/BubbleStyle$ArrowPosPolicy;
 
-    const-string v1, "PBIYFxcbIhUeHBYY"
+    const-string v1, "TargetCenter"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -70,11 +68,9 @@
     .line 2
     new-instance v1, Lnet/huanci/hsjpro/views/bubbleview/BubbleStyle$ArrowPosPolicy;
 
-    const-string v3, "OxYGFjEKDwQVGg=="
+    const-string v3, "SelfCenter"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -85,11 +81,9 @@
     .line 3
     new-instance v3, Lnet/huanci/hsjpro/views/bubbleview/BubbleStyle$ArrowPosPolicy;
 
-    const-string v5, "OxYGFjAKBhke"
+    const-string v5, "SelfBegin"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -100,11 +94,9 @@
     .line 4
     new-instance v5, Lnet/huanci/hsjpro/views/bubbleview/BubbleStyle$ArrowPosPolicy;
 
-    const-string v7, "OxYGFjcBBQ=="
+    const-string v7, "SelfEnd"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 

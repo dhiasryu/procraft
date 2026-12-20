@@ -61,12 +61,10 @@
 
     invoke-direct {p1, v1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "BhYPFCAKDB8GDQ=="
+    const-string v1, "needRemove"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
@@ -178,12 +176,10 @@
 
     invoke-direct {p1, v1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "BhYPFCAKDB8GDQ=="
+    const-string v1, "needRemove"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 

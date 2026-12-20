@@ -17,19 +17,15 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "KQYOGR0="
+    const-string v0, "Audio"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00O0ooo/o0000Ooo;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "CQYOGR1ADABECV4GEQYC"
+    const-string v0, "audio/mp4a-latm"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00O0ooo/o0000Ooo;->OooO0OO:Ljava/lang/String;
 
@@ -145,54 +141,44 @@
 
     invoke-direct {v2}, Landroid/media/MediaFormat;-><init>()V
 
-    const-string v3, "BRoHFQ=="
+    const-string v3, "mime"
 
     .line 3
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3, v0}, Landroid/media/MediaFormat;->setString(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v0, "ChoeAhMbBA=="
+    const-string v0, "bitrate"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v3, 0x1f400
 
     invoke-virtual {v2, v0, v3}, Landroid/media/MediaFormat;->setInteger(Ljava/lang/String;I)V
 
-    const-string v0, "CxsLHhwKDV0TBwYEBA=="
+    const-string v0, "channel-count"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v3, 0x2
 
     invoke-virtual {v2, v0, v3}, Landroid/media/MediaFormat;->setInteger(Ljava/lang/String;I)V
 
-    const-string v0, "GxIHAB4KTAIRHBY="
+    const-string v0, "sample-rate"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v4, 0xac44
 
     invoke-virtual {v2, v0, v4}, Landroid/media/MediaFormat;->setInteger(Ljava/lang/String;I)V
 
-    const-string v0, "CRIJXQIdDhYZBBY="
+    const-string v0, "aac-profile"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v2, v0, v3}, Landroid/media/MediaFormat;->setInteger(Ljava/lang/String;I)V
 
@@ -538,11 +524,9 @@
     :try_start_8
     sget-object v3, Lo00O0ooo/o0000Ooo;->OooO0O0:Ljava/lang/String;
 
-    const-string v4, "CQYOGR1PBB4TBxcPAkhPAh8UDRBKEx0BBxkXSBEfFhQKEw=="
+    const-string v4, "audio encoder: codec config buffer"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-static {v3, v4}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_8
@@ -604,11 +588,9 @@
     .line 32
     sget-object v9, Lo00O0ooo/o0000Ooo;->OooO0O0:Ljava/lang/String;
 
-    const-string v11, "SAQYGQYGDxdQCQYOGR1PEhEdGB8PUEhPEhkKDU5PA1JDQQACDQAPHgYOFRkfBicDHRc6Ek1VGw=="
+    const-string v11, " writing audio sample : size=%s , presentationTimeUs=%s"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     new-array v4, v4, [Ljava/lang/Object;
 
@@ -724,11 +706,9 @@
 
     invoke-virtual {v3, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v4, "SBETBBccQQcCAQceFRxB"
+    const-string v4, " bytes written."
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -743,12 +723,10 @@
     goto :goto_5
 
     :cond_7
-    const-string v1, "DQEYHwBPEhEdGB8PUVIGFQNQGAEPAxcBFREEARwEJBsCBCUDSAACHwcDBVAeBwdKHB0YBAJQHBsLHlINBBYfGhZE"
+    const-string v1, "error sample! its presentationTimeUs should not lower than before."
 
     .line 43
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v9, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_f
@@ -827,11 +805,9 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v9, "DhwYHRMbQRMYCR0NFVJVQQ=="
+    const-string v9, "format change : "
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-virtual {v4, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

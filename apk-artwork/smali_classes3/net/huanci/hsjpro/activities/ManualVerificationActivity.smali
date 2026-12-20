@@ -423,11 +423,9 @@
     .line 8
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/ManualVerificationActivity;->inputLayout_phone:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    const-string v1, "juXalvvkh+zKjfzd"
+    const-string v1, "新手机号"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setHint(Ljava/lang/String;)V
 
@@ -514,12 +512,10 @@
 
     if-nez p1, :cond_0
 
-    const-string p1, "jejUl/voh+XAjv7Emeb2id/fh8/mmN3YiPf9juXalsXUhPrQ"
+    const-string p1, "图片数据错误，请重新添加"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0oo(Ljava/lang/String;)V
 
@@ -537,12 +533,10 @@
 
     if-lez p1, :cond_1
 
-    const-string p1, "jejUl/voic/3jdfNn87jh+zwjdfNlubAh/zxWUMnlenRhvn3"
+    const-string p1, "图片过大，最大支持10M图片"
 
     .line 5
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0oo(Ljava/lang/String;)V
 
@@ -575,21 +569,17 @@
 
     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
 
-    const-string v1, "AR4LFxdASw=="
+    const-string v1, "image/*"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
 
-    const-string v1, "CR0OAh0GBV4ZBgcPHgZBABMEARwEXjUqNS8zJz0+NTw7"
+    const-string v1, "android.intent.action.GET_CONTENT"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -838,12 +828,10 @@
 
     if-nez p1, :cond_0
 
-    const-string p1, "KzslPyEqPiI1OyYmJA=="
+    const-string p1, "CHOOSE_RESULT"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p3, p1}, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;
 
@@ -908,7 +896,7 @@
 
     const v0, 0x7f090276
 
-    const-string v1, "jvrhlu7VhP/Hj9PrltLThMz/jMvnlt/MhtHe"
+    const-string v1, "手机号码格式不正确"
 
     if-eq p1, v0, :cond_b
 
@@ -949,11 +937,9 @@
 
     move-result-object v0
 
-    const-string v1, "EhwEFTQdABcdDR0e"
+    const-string v1, "zoneFragment"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v0, v1}, Lnet/huanci/hsjpro/fragments/BaseDialogFragment;->show(Landroidx/fragment/app/FragmentManager;Ljava/lang/String;)V
 
@@ -1010,9 +996,8 @@
     if-nez p1, :cond_4
 
     .line 11
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0oo(Ljava/lang/String;)V
 
@@ -1041,12 +1026,10 @@
 
     if-eqz p1, :cond_5
 
-    const-string p1, "gNzdldPEhPbpgdnmmN3uhtDx"
+    const-string p1, "请填写验证码"
 
     .line 14
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0oo(Ljava/lang/String;)V
 
@@ -1152,12 +1135,10 @@
 
     :cond_9
     :goto_1
-    const-string p1, "gNzdlMrlhczQjvvAlenR"
+    const-string p1, "请上传截图"
 
     .line 26
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0oo(Ljava/lang/String;)V
 
@@ -1165,12 +1146,10 @@
 
     :cond_a
     :goto_2
-    const-string p1, "jv7Il8n+hP7vjejKlMrihP/fjMvQl9vV"
+    const-string p1, "换绑原因不可为空"
 
     .line 27
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_WARNING:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -1210,9 +1189,8 @@
     .line 30
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/ManualVerificationActivity;->inputLayout_phone:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v1
 
     invoke-virtual {p1, v0}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setError(Ljava/lang/String;)V
 

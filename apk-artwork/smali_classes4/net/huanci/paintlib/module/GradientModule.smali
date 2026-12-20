@@ -328,12 +328,10 @@
 
     iput-object v1, p0, Lnet/huanci/paintlib/module/GradientModule;->OooO0oo:Lo00OoOo0/OooOo00;
 
-    const-string v1, "DwELFBsKDwQvGxsFBy0IFBkUDQ=="
+    const-string v1, "gradient_show_guide"
 
     .line 33
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1, v0}, Lo00o0o00/o0000Ooo;->OooO00o(Ljava/lang/String;Z)Z
 
@@ -2938,12 +2936,10 @@
     .line 6
     iput-boolean v1, p0, Lnet/huanci/paintlib/module/GradientModule;->OooOOO0:Z
 
-    const-string p1, "DwELFBsKDwQvGxsFBy0IFBkUDQ=="
+    const-string p1, "gradient_show_guide"
 
     .line 7
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1, v1}, Lo00o0o00/o0000Ooo;->OooO0o(Ljava/lang/String;Z)V
 

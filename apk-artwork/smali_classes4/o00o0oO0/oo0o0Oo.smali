@@ -114,11 +114,9 @@
     :cond_0
     iget-object p1, p0, Lo00o0oO0/oo0o0Oo;->OooO00o:Lo00o0o/OooOO0O;
 
-    const-string v0, "j8j5luzzhcjKj9rQUQ=="
+    const-string v0, "结果为空!"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-interface {p1, v0}, Lo00o0o/OooOO0O;->OooO00o(Ljava/lang/Object;)V
 

@@ -48,26 +48,22 @@
 .method public OooO00o(Lcom/alibaba/sdk/android/oss/model/ResumableDownloadRequest;Lcom/alibaba/sdk/android/oss/ClientException;Lcom/alibaba/sdk/android/oss/ServiceException;)V
     .locals 5
 
-    const-string v0, "LAELFgYsDR8FDCcLAxkiAB4RDxYY"
+    const-string v0, "DraftCloudTaskManager"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "Bx0lAwErDgceBBwLFDcZBB4EJBoZBBcBBAJQBx0sERsDFAIV"
+    const-string v2, "onOssDownloadEventListener onFailure"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "ju/Al+3KiOTpgNzF"
+    const-string v2, "未知错误"
 
     const/4 v3, 0x0
 
@@ -94,9 +90,8 @@
     :goto_0
     if-nez v4, :cond_2
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v2
 
     :cond_2
     invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -147,9 +142,8 @@
     :cond_6
     if-nez v3, :cond_7
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v2
 
     goto :goto_2
 
@@ -171,18 +165,14 @@
     return-void
 
     :cond_0
-    const-string p2, "LAELFgYsDR8FDCcLAxkiAB4RDxYY"
+    const-string p2, "DraftCloudTaskManager"
 
     .line 1
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
-    const-string v0, "Bx0lAwErDgceBBwLFDcZBB4EJBoZBBcBBAJQBx05BREMBAMD"
+    const-string v0, "onOssDownloadEventListener onSuccess"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 

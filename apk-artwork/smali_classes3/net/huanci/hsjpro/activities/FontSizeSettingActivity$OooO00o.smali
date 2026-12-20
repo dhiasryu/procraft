@@ -67,22 +67,18 @@
 
     invoke-static {p1, p2}, Lnet/huanci/hsjpro/activities/FontSizeSettingActivity;->o000OO(Lnet/huanci/hsjpro/activities/FontSizeSettingActivity;F)F
 
-    const-string p1, "EBoE"
+    const-string p1, "xin"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     new-instance p2, Ljava/lang/StringBuilder;
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "DhwEBCEMABwVVVM="
+    const-string v0, "fontScale= "
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

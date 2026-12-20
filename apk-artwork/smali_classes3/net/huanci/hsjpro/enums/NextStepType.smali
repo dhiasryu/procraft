@@ -60,11 +60,9 @@
     .line 1
     new-instance v0, Lnet/huanci/hsjpro/enums/NextStepType;
 
-    const-string v1, "JjwkNQ=="
+    const-string v1, "NONE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -75,11 +73,9 @@
     .line 2
     new-instance v1, Lnet/huanci/hsjpro/enums/NextStepType;
 
-    const-string v3, "JTIjPi0mLzkk"
+    const-string v3, "MAIN_INIT"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -90,11 +86,9 @@
     .line 3
     new-instance v3, Lnet/huanci/hsjpro/enums/NextStepType;
 
-    const-string v5, "JDwrNC0jLjMxJCwuIjMpNQ=="
+    const-string v5, "LOAD_LOCAL_DRAFT"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -105,11 +99,9 @@
     .line 4
     new-instance v5, Lnet/huanci/hsjpro/enums/NextStepType;
 
-    const-string v7, "OzokNz4qPjQiKSQ="
+    const-string v7, "SINGLE_DRAW"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -120,11 +112,9 @@
     .line 5
     new-instance v7, Lnet/huanci/hsjpro/enums/NextStepType;
 
-    const-string v9, "OzokNz4qPjQiKSQ1MiswMTkz"
+    const-string v9, "SINGLE_DRAW_BY_PIC"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -135,11 +125,9 @@
     .line 6
     new-instance v9, Lnet/huanci/hsjpro/enums/NextStepType;
 
-    const-string v11, "JSY+OT4wJSIxPw=="
+    const-string v11, "MUTIL_DRAW"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 
@@ -150,11 +138,9 @@
     .line 7
     new-instance v11, Lnet/huanci/hsjpro/enums/NextStepType;
 
-    const-string v13, "JTIjPi0pMzE3JTYkJC0iLiI1"
+    const-string v13, "MAIN_FRAGMENT_MORE"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/4 v14, 0x6
 
@@ -165,11 +151,9 @@
     .line 8
     new-instance v13, Lnet/huanci/hsjpro/enums/NextStepType;
 
-    const-string v15, "OjY7JTc8NS8iLTIuLyU9KCQ1NyA/MzEqMiM="
+    const-string v15, "REQUEST_READ_WRITE_SUCCESS"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/4 v14, 0x7
 
@@ -180,11 +164,10 @@
     .line 9
     new-instance v15, Lnet/huanci/hsjpro/enums/NextStepType;
 
-    const-string v16, "OzYmNTE7Pjw/KzImLzY9IDYk"
+    const-string v16, "SELECT_LOCAL_DRAFT"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v16
 
     const/16 v12, 0x8
 
@@ -195,11 +178,10 @@
     .line 10
     new-instance v14, Lnet/huanci/hsjpro/enums/NextStepType;
 
-    const-string v17, "PzYoLyc/LT8xLCwjPTU="
+    const-string v17, "WEB_UPLOAD_IMG"
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v17
 
     const/16 v10, 0x9
 
@@ -210,11 +192,10 @@
     .line 11
     new-instance v12, Lnet/huanci/hsjpro/enums/NextStepType;
 
-    const-string v18, "PzYoLyc/LT8xLCwuIjMpNQ=="
+    const-string v18, "WEB_UPLOAD_DRAFT"
 
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v18
 
     const/16 v8, 0xa
 
@@ -225,11 +206,10 @@
     .line 12
     new-instance v10, Lnet/huanci/hsjpro/enums/NextStepType;
 
-    const-string v19, "KzsrPjUqLzcvPSAvIi0uNzEkKSE1MiYhPjM8ITAh"
+    const-string v19, "CHANGENG_USER_AVATAR_BTN_CLICK"
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v19
 
     const/16 v6, 0xb
 
@@ -240,11 +220,10 @@
     .line 13
     new-instance v8, Lnet/huanci/hsjpro/enums/NextStepType;
 
-    const-string v20, "LjIpNS05JCI5Lio="
+    const-string v20, "FACE_VERIFY"
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v20
 
     const/16 v4, 0xc
 
@@ -255,11 +234,10 @@
     .line 14
     new-instance v6, Lnet/huanci/hsjpro/enums/NextStepType;
 
-    const-string v21, "LDw9Pj4gIDQvPDYnID4uNTU="
+    const-string v21, "DOWNLOAD_TEMPLATE"
 
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v21
 
     const/16 v2, 0xd
 
@@ -270,11 +248,10 @@
     .line 15
     new-instance v4, Lnet/huanci/hsjpro/enums/NextStepType;
 
-    const-string v22, "PzYoLyc/LT8xLCwuIjMpNS8kJywnMSAkJCQ="
+    const-string v22, "WEB_UPLOAD_DRAFT_TO_MARKET"
 
-    invoke-static/range {v22 .. v22}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v22
 
     move-object/from16 v22, v6
 
@@ -287,11 +264,10 @@
     .line 16
     new-instance v2, Lnet/huanci/hsjpro/enums/NextStepType;
 
-    const-string v23, "PzYoLyc/LT8xLCwoIic8KS8kJywnMSAkJCQ="
+    const-string v23, "WEB_UPLOAD_BRUSH_TO_MARKET"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v23
 
     move-object/from16 v23, v4
 
@@ -304,11 +280,10 @@
     .line 17
     new-instance v6, Lnet/huanci/hsjpro/enums/NextStepType;
 
-    const-string v24, "PzYoLyc/LT8xLCwoIic8KQ=="
+    const-string v24, "WEB_UPLOAD_BRUSH"
 
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v24
 
     move-object/from16 v24, v2
 
@@ -321,11 +296,10 @@
     .line 18
     new-instance v4, Lnet/huanci/hsjpro/enums/NextStepType;
 
-    const-string v25, "PzYoLzshMiQxJD81ICAgJSUzPA=="
+    const-string v25, "WEB_INSTALL_PRODUCT"
 
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v25
 
     move-object/from16 v25, v6
 

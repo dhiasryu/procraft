@@ -86,11 +86,9 @@
 .method public static final OooO0oo(Lnet/huanci/paintlib/views/o0O0oo0o;)V
     .locals 3
 
-    const-string v0, "HBsDA1Zf"
+    const-string v0, "this$0"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -131,11 +129,9 @@
 .method public static final OooOO0(Lnet/huanci/paintlib/views/o0O0oo0o;)V
     .locals 3
 
-    const-string v0, "HBsDA1Zf"
+    const-string v0, "this$0"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -176,11 +172,9 @@
 .method public static final OooOOO(Lnet/huanci/paintlib/views/o0O0oo0o;Landroid/media/MediaPlayer;)V
     .locals 0
 
-    const-string p1, "HBsDA1Zf"
+    const-string p1, "this$0"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p0, p1}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -195,11 +189,9 @@
 .method public static final OooOOO0(Lnet/huanci/paintlib/views/o0O0oo0o;)V
     .locals 3
 
-    const-string v0, "HBsDA1Zf"
+    const-string v0, "this$0"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -252,30 +244,24 @@
 .method public static final OooOOOo(Lnet/huanci/paintlib/views/o0O0oo0o;)V
     .locals 3
 
-    const-string v0, "HBsDA1Zf"
+    const-string v0, "this$0"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "HQMOEQYKNRUIHAYYFTsCABcV"
+    const-string v0, "updateTextureImage"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "CwYYAhcBFSQZBRZKTVI="
+    const-string v2, "currentTime = "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -431,11 +417,9 @@
     monitor-enter p0
 
     :try_start_0
-    const-string v0, "GBIeGA=="
+    const-string v0, "path"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -580,12 +564,10 @@
 .method public onFrameAvailable(Landroid/graphics/SurfaceTexture;)V
     .locals 1
 
-    const-string v0, "Bx0sAhMCBDEGCRoGERADBA=="
+    const-string v0, "onFrameAvailable"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 

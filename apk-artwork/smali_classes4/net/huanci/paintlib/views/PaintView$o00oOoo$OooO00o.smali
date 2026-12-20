@@ -87,11 +87,9 @@
 
     move-result-object v0
 
-    const-string v1, "HVMZEQQKQRQCCRUeUAEaAhMVGwBGUB4AABRQDAELFgY="
+    const-string v1, "u save draft success, load draft"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/manager/o00Oo0;->OooO(Ljava/lang/String;)V
 

@@ -21,27 +21,21 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "HxIGHBcb"
+    const-string v0, "wallet"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OOoo/OooO;->OooO0OO:Ljava/lang/String;
 
-    const-string v0, "CxwHHR0LCAQJ"
+    const-string v0, "commodity"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OOoo/OooO;->OooO0Oo:Ljava/lang/String;
 
-    const-string v0, "Hhoa"
+    const-string v0, "vip"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00OOoo/OooO;->OooO0o0:Ljava/lang/String;
 

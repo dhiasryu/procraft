@@ -101,11 +101,9 @@
 
     iget-object v0, v0, Lo00Oo0Oo/o00000$OooOOO;->OooO0oO:Lo00OO0oo/oo0o0Oo;
 
-    const-string v1, "j877l+n3htnKgeTemPzYhP/mjdfbmMbKQA=="
+    const-string v1, "网盘空间获取失败!"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {v0, v1}, Lo00OO0oo/oo0o0Oo;->onError(Ljava/lang/String;)V
 

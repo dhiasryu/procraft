@@ -67,27 +67,21 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "Cx4ZXwAIA18DOjQoLzsqIkZBUUVcXUBCUA=="
+    const-string v0, "cms/rgb/sRGB_IEC61966-2-1"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/manager/Oooo000;->OooOoO0:Ljava/lang/String;
 
-    const-string v0, "Cx4ZXwAIA180AQAaHBMWQSBD"
+    const-string v0, "cms/rgb/Display P3"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/manager/Oooo000;->OooOoO:Ljava/lang/String;
 
-    const-string v0, "KxwGHwA8ERETDT4LHhMIBAI="
+    const-string v0, "ColorSpaceManager"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/paintlib/manager/Oooo000;->OooOoOO:Ljava/lang/String;
 
@@ -296,11 +290,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "Cx4ZXxECGBtf"
+    const-string v2, "cms/cmyk/"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -396,11 +388,9 @@
 
     move-result-object p1
 
-    const-string v1, "DBoZAB4OGFAAWw=="
+    const-string v1, "display p3"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -560,11 +550,9 @@
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "Nx4ORQ=="
+    const-string v1, "_md5"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -940,11 +928,9 @@
 
     invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v3, "Nx4ORQ=="
+    const-string v3, "_md5"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1093,17 +1079,15 @@
 
     if-eqz p1, :cond_0
 
-    const-string p1, "RgAYFxA="
+    const-string p1, ".srgb"
 
     goto :goto_0
 
     :cond_0
-    const-string p1, "RgNZ"
+    const-string p1, ".p3"
 
     :goto_0
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1117,12 +1101,10 @@
 .method public final OooOOOo(Ljava/lang/String;)I
     .locals 1
 
-    const-string v0, "Cx4TG10="
+    const-string v0, "cmyk/"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -1203,11 +1185,9 @@
 
     move-result-object p2
 
-    const-string v0, "GEA="
+    const-string v0, "p3"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p2, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -1288,22 +1268,18 @@
     goto :goto_0
 
     :cond_1
-    const-string v0, "Cx4ZXxECGBtf"
+    const-string v0, "cms/cmyk/"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     goto :goto_0
 
     :cond_2
-    const-string v0, "Cx4ZXwAIA18="
+    const-string v0, "cms/rgb/"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 4
     :goto_0
@@ -1338,12 +1314,10 @@
     :cond_4
     new-array v0, p1, [Ljava/lang/String;
 
-    const-string p1, "GyEtMi0mJDNGWUpcRl9dTEE="
+    const-string p1, "sRGB_IEC61966-2-1"
 
     .line 7
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     aput-object p1, v0, v2
     :try_end_0
@@ -1372,22 +1346,18 @@
 
     if-eqz v0, :cond_0
 
-    const-string v0, "LBoZAB4OGFAgWw=="
+    const-string v0, "Display P3"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     return-object v0
 
     :cond_0
-    const-string v0, "GyEtMi0mJDNGWUpcRl9dTEE="
+    const-string v0, "sRGB_IEC61966-2-1"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     return-object v0
 .end method
@@ -1611,24 +1581,20 @@
     goto :goto_0
 
     :cond_2
-    const-string v1, "Cx4ZXxECGBtf"
+    const-string v1, "cms/cmyk/"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iput-object v1, p0, Lnet/huanci/paintlib/manager/Oooo000;->OooO0oO:Ljava/lang/String;
 
     goto :goto_0
 
     :cond_3
-    const-string v1, "Cx4ZXwAIA18="
+    const-string v1, "cms/rgb/"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iput-object v1, p0, Lnet/huanci/paintlib/manager/Oooo000;->OooO0oO:Ljava/lang/String;
 
@@ -1735,11 +1701,9 @@
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "Cx4ZXxECGBs="
+    const-string v0, "cms/cmyk"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1773,11 +1737,9 @@
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "Cx4ZXwAIAw=="
+    const-string v0, "cms/rgb"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1834,12 +1796,10 @@
 
     if-eqz p1, :cond_2
 
-    const-string v1, "LBoZAB4OGFAgWw=="
+    const-string v1, "Display P3"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Landroid/graphics/ColorSpace;->getName()Ljava/lang/String;
 
@@ -2062,12 +2022,10 @@
 
     if-eqz v0, :cond_1
 
-    const-string p1, "HhocHw=="
+    const-string p1, "vivo"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Landroid/os/Build;->BRAND:Ljava/lang/String;
 
@@ -2514,12 +2472,10 @@
 
     if-eqz v0, :cond_4
 
-    const-string v0, "IhIaERwsDhwfGkFaQUMsDhEEDRc="
+    const-string v0, "JapanColor2011Coated"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 3
     invoke-virtual {p0}, Lnet/huanci/paintlib/manager/Oooo000;->OoooO0O()Z

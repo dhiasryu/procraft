@@ -49,12 +49,10 @@
 
     if-lez v0, :cond_0
 
-    const-string v0, "Lz8+FQobFAIVPhoPBw=="
+    const-string v0, "GLTextureView"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lnet/huanci/paintlib/views/GLTextureView$OooOo;->OooO0o:Ljava/lang/StringBuilder;
 

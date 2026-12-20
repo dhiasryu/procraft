@@ -1038,11 +1038,9 @@
 
     move-result-object v5
 
-    const-string v10, "HxoEFB0Y"
+    const-string v10, "window"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     invoke-virtual {v5, v10}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -1939,12 +1937,10 @@
 
     move-result v2
 
-    const-string v3, "Rl1E"
+    const-string v3, "..."
 
     .line 5
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 6
     iget-object v4, p0, Lnet/huanci/hsj/paint/anim2/GifAudioChannelView;->mAudioNameTextPaint:Landroid/text/TextPaint;
@@ -4646,12 +4642,11 @@
 
     move-result-object v2
 
-    const-string v5, "Rg=="
+    const-string v5, "."
 
     .line 5
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v5
 
     invoke-virtual {v2, v7}, Ljava/lang/String;->lastIndexOf(Ljava/lang/String;)I
 
@@ -4662,9 +4657,7 @@
     if-eq v7, v8, :cond_3
 
     .line 6
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v2, v5}, Ljava/lang/String;->lastIndexOf(Ljava/lang/String;)I
 
@@ -5521,11 +5514,9 @@
 
     move-result-object v0
 
-    const-string v1, "HxoEFB0Y"
+    const-string v1, "window"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -6061,12 +6052,10 @@
     :goto_5
     if-eqz v5, :cond_9
 
-    const-string v1, "juTKlufnhc39j87E"
+    const-string v1, "无效位置"
 
     .line 36
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

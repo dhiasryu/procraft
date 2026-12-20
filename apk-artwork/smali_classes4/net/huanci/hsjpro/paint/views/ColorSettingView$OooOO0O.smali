@@ -92,12 +92,10 @@
 
     if-le v1, v2, :cond_1
 
-    const-string p1, "gebVlcjJhcj9jfzFmMTqic/3WUOOyNiKzOeXxNU="
+    const-string p1, "长度不可超过10个字符"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_WARNING:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -172,12 +170,10 @@
 
     invoke-direct {v1}, Lnet/huanci/hsjpro/model/BaseColorModel;-><init>()V
 
-    const-string v2, "gN3alc3pifnC"
+    const-string v2, "记忆色"
 
     .line 13
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/model/BaseColorModel;->setTitle(Ljava/lang/String;)V
 
@@ -198,12 +194,10 @@
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/model/BaseColorModel;->setColors([I)V
 
-    const-string v2, "RUI="
+    const-string v2, "-1"
 
     .line 17
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/model/BaseColorModel;->setCardID(Ljava/lang/String;)V
 

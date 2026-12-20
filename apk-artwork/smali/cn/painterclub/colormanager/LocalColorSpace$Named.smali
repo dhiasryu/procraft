@@ -65,11 +65,9 @@
     .line 1
     new-instance v0, Lcn/painterclub/colormanager/LocalColorSpace$Named;
 
-    const-string v1, "OyEtMg=="
+    const-string v1, "SRGB"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -80,11 +78,9 @@
     .line 2
     new-instance v1, Lcn/painterclub/colormanager/LocalColorSpace$Named;
 
-    const-string v3, "JDokNTM9PiMiLzE="
+    const-string v3, "LINEAR_SRGB"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -95,11 +91,9 @@
     .line 3
     new-instance v3, Lcn/painterclub/colormanager/LocalColorSpace$Named;
 
-    const-string v5, "LSs+NTwrJDQvOyEtMg=="
+    const-string v5, "EXTENDED_SRGB"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -110,11 +104,9 @@
     .line 4
     new-instance v5, Lcn/painterclub/colormanager/LocalColorSpace$Named;
 
-    const-string v7, "JDokNTM9PjUoPDYkNDcrPiMiLzE="
+    const-string v7, "LINEAR_EXTENDED_SRGB"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -125,11 +117,9 @@
     .line 5
     new-instance v7, Lcn/painterclub/colormanager/LocalColorSpace$Named;
 
-    const-string v9, "KiddQEs="
+    const-string v9, "BT709"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -140,11 +130,9 @@
     .line 6
     new-instance v9, Lcn/painterclub/colormanager/LocalColorSpace$Named;
 
-    const-string v11, "KidYQEBf"
+    const-string v11, "BT2020"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 
@@ -155,11 +143,9 @@
     .line 7
     new-instance v11, Lcn/painterclub/colormanager/LocalColorSpace$Named;
 
-    const-string v13, "LDAjLyJc"
+    const-string v13, "DCI_P3"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/4 v14, 0x6
 
@@ -170,11 +156,9 @@
     .line 8
     new-instance v13, Lcn/painterclub/colormanager/LocalColorSpace$Named;
 
-    const-string v15, "LDo5ID4uOC8gWw=="
+    const-string v15, "DISPLAY_P3"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/4 v14, 0x7
 
@@ -185,11 +169,10 @@
     .line 9
     new-instance v15, Lcn/painterclub/colormanager/LocalColorSpace$Named;
 
-    const-string v16, "Jic5My1eWEVD"
+    const-string v16, "NTSC_1953"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v16
 
     const/16 v12, 0x8
 
@@ -200,11 +183,10 @@
     .line 10
     new-instance v14, Lcn/painterclub/colormanager/LocalColorSpace$Named;
 
-    const-string v17, "Oz46JDcwIg=="
+    const-string v17, "SMPTE_C"
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v17
 
     const/16 v10, 0x9
 
@@ -215,11 +197,10 @@
     .line 11
     new-instance v12, Lcn/painterclub/colormanager/LocalColorSpace$Named;
 
-    const-string v18, "KTclMjcwMzcy"
+    const-string v18, "ADOBE_RGB"
 
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v18
 
     const/16 v8, 0xa
 
@@ -230,11 +211,10 @@
     .line 12
     new-instance v10, Lcn/painterclub/colormanager/LocalColorSpace$Named;
 
-    const-string v19, "OCElLyInLiQ/NyEtMg=="
+    const-string v19, "PRO_PHOTO_RGB"
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v19
 
     const/16 v6, 0xb
 
@@ -245,11 +225,10 @@
     .line 13
     new-instance v8, Lcn/painterclub/colormanager/LocalColorSpace$Named;
 
-    const-string v20, "KTAvIw=="
+    const-string v20, "ACES"
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v20
 
     const/16 v4, 0xc
 
@@ -260,11 +239,10 @@
     .line 14
     new-instance v6, Lcn/painterclub/colormanager/LocalColorSpace$Named;
 
-    const-string v21, "KTAvIzEo"
+    const-string v21, "ACESCG"
 
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v21
 
     const/16 v2, 0xd
 
@@ -275,11 +253,10 @@
     .line 15
     new-instance v4, Lcn/painterclub/colormanager/LocalColorSpace$Named;
 
-    const-string v22, "KzovLyo2Ow=="
+    const-string v22, "CIE_XYZ"
 
-    invoke-static/range {v22 .. v22}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v22
 
     move-object/from16 v22, v6
 
@@ -292,11 +269,10 @@
     .line 16
     new-instance v2, Lcn/painterclub/colormanager/LocalColorSpace$Named;
 
-    const-string v23, "KzovLz4uIw=="
+    const-string v23, "CIE_LAB"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v23
 
     move-object/from16 v23, v4
 

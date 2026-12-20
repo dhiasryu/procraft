@@ -56,18 +56,14 @@
 
     invoke-static {v0, v1}, Lo00Oo0O0/o0OOO0o;->OooOo00(Lo00Oo0O0/o0OOO0o;Z)Z
 
-    const-string v0, "EBoEXRMLTCACBzIO"
+    const-string v0, "xin-ad-ProAd"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v2, "JTYjIzo6QQIFBh0LEh4KQZjG7ZX9xpbV5w=="
+    const-string v2, "MEISHU runnable 超时了"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v0, v2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 

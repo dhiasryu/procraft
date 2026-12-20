@@ -1155,12 +1155,10 @@
 
     if-gtz v1, :cond_0
 
-    const-string p1, "jsHLlu7miffajd3wlMvmifnCjf7L"
+    const-string p1, "没有自定义色卡"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_WARNING:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -2027,12 +2025,10 @@
     goto :goto_0
 
     :cond_0
-    const-string p1, "jejUl/voicffjc3ulfXViOTp"
+    const-string p1, "图片路径出错"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -2267,12 +2263,10 @@
 
     check-cast v1, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    const-string v4, "gM35lffKifnCjf7LleLihtfA"
+    const-string v4, "输入色卡名称"
 
     .line 3
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v1, v4}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setHint(Ljava/lang/String;)V
 
@@ -2335,12 +2329,10 @@
 
     invoke-direct {p2, v1}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "jMzElubWifnCjf7LleLihtfA"
+    const-string v1, "修改色卡名称"
 
     .line 13
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p2, v1}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->Oooo0O0(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 
@@ -2348,12 +2340,10 @@
 
     invoke-virtual {v1, v0}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOo(Landroid/view/View;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 
-    const-string v0, "j9LEldz1"
+    const-string v0, "确定"
 
     .line 14
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p2, v0, v2}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOooO(Ljava/lang/String;Landroid/view/View$OnClickListener;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 
@@ -2563,33 +2553,29 @@
     .line 5
     sget-object v18, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;->K:Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
 
-    const-string v1, "IA=="
+    const-string v1, "H"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v1
 
-    const-string v1, "Ow=="
+    const-string v1, "S"
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v1
 
-    const-string v1, "Pg=="
+    const-string v1, "V"
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v1
 
-    const-string v1, "Iw=="
+    const-string v1, "K"
 
     .line 9
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v19
+    move-object/16 v19, v1
 
     .line 10
     iget-object v1, v0, Lnet/huanci/hsjpro/paint/views/ColorSettingView;->seekbar_h:Lnet/huanci/hsjpro/paint/views/HSVSeekbarView;
@@ -2646,26 +2632,22 @@
 
     invoke-virtual/range {v10 .. v17}, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView;->initSeekbar(ILnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;Ljava/lang/String;FFIF)V
 
-    const-string v1, "Og=="
+    const-string v1, "R"
 
     .line 13
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v1
 
-    const-string v1, "Lw=="
+    const-string v1, "G"
 
     .line 14
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "Kg=="
+    const-string v2, "B"
 
     .line 15
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v2
 
     .line 16
     sget-object v4, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;->R_CMYK:Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
@@ -2737,26 +2719,22 @@
 
     invoke-virtual/range {v6 .. v13}, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView;->initSeekbar(ILnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;Ljava/lang/String;FFIF)V
 
-    const-string v1, "Kw=="
+    const-string v1, "C"
 
     .line 22
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v1
 
-    const-string v1, "JQ=="
+    const-string v1, "M"
 
     .line 23
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "MQ=="
+    const-string v2, "Y"
 
     .line 24
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v2
 
     .line 25
     sget-object v4, Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;->C:Lnet/huanci/hsjpro/paint/views/HSVSeekbarView$HSVSeekBarType;
@@ -2941,12 +2919,10 @@
 
     iput-object v0, p0, Lnet/huanci/hsjpro/paint/views/ColorSettingView;->iv_palette_type:Landroid/widget/ImageView;
 
-    const-string v0, "CxwGHwA/CBMbDQE+CQIK"
+    const-string v0, "colorPickerType"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v3, Lnet/huanci/hsjpro/paint/views/ColorPickerView$ColorPickerViewType;->OVAL:Lnet/huanci/hsjpro/paint/views/ColorPickerView$ColorPickerViewType;
 
@@ -3370,11 +3346,9 @@
 
     iget-object v2, p0, Lnet/huanci/hsjpro/paint/views/ColorSettingView;->memoryColors:[I
 
-    const-string v5, "RUI="
+    const-string v5, "-1"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x0
 
@@ -3841,11 +3815,9 @@
 
     move-result-object p1
 
-    const-string v0, "Cx8DABAAAAIU"
+    const-string v0, "clipboard"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/app/Application;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -3853,18 +3825,14 @@
 
     check-cast p1, Landroid/content/ClipboardManager;
 
-    const-string v0, "CxwGHwA="
+    const-string v0, "color"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "TUNcKA=="
+    const-string v1, "%06X"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
@@ -3941,12 +3909,10 @@
 
     invoke-virtual {v0, p1}, Lnet/huanci/hsjpro/paint/views/ColorPickerView;->setType(Lnet/huanci/hsjpro/paint/views/ColorPickerView$ColorPickerViewType;)V
 
-    const-string v0, "CxwGHwA/CBMbDQE+CQIK"
+    const-string v0, "colorPickerType"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1}, Ljava/lang/Enum;->ordinal()I
 
@@ -3992,12 +3958,10 @@
 
     invoke-virtual {v0, p1}, Lnet/huanci/hsjpro/paint/views/ColorPickerView;->setType(Lnet/huanci/hsjpro/paint/views/ColorPickerView$ColorPickerViewType;)V
 
-    const-string v0, "CxwGHwA/CBMbDQE+CQIK"
+    const-string v0, "colorPickerType"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1}, Ljava/lang/Enum;->ordinal()I
 
@@ -4043,12 +4007,10 @@
 
     invoke-virtual {v0, p1}, Lnet/huanci/hsjpro/paint/views/ColorPickerView;->setType(Lnet/huanci/hsjpro/paint/views/ColorPickerView$ColorPickerViewType;)V
 
-    const-string v0, "CxwGHwA/CBMbDQE+CQIK"
+    const-string v0, "colorPickerType"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1}, Ljava/lang/Enum;->ordinal()I
 
@@ -4473,12 +4435,10 @@
 
     invoke-direct {v1}, Lnet/huanci/hsjpro/model/BaseColorModel;-><init>()V
 
-    const-string v2, "gN3alc3pifnC"
+    const-string v2, "记忆色"
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/model/BaseColorModel;->setTitle(Ljava/lang/String;)V
 
@@ -4495,12 +4455,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/hsjpro/model/BaseColorModel;->setColors([I)V
 
-    const-string v3, "RUI="
+    const-string v3, "-1"
 
     .line 9
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v3}, Lnet/huanci/hsjpro/model/BaseColorModel;->setCardID(Ljava/lang/String;)V
 
@@ -7454,11 +7412,9 @@
 
     move-result-object v0
 
-    const-string v1, "AR0aBQYwDBUEABwO"
+    const-string v1, "input_method"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -7599,50 +7555,44 @@
 
     if-nez v1, :cond_0
 
-    const-string v2, "IA=="
+    const-string v2, "H"
 
     goto :goto_0
 
     :cond_0
-    const-string v2, "Og=="
+    const-string v2, "R"
 
     .line 4
     :goto_0
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     move-object v6, v2
 
     if-nez v1, :cond_1
 
-    const-string v2, "Ow=="
+    const-string v2, "S"
 
     goto :goto_1
 
     :cond_1
-    const-string v2, "Lw=="
+    const-string v2, "G"
 
     .line 5
     :goto_1
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     if-nez v1, :cond_2
 
-    const-string v3, "Pg=="
+    const-string v3, "V"
 
     goto :goto_2
 
     :cond_2
-    const-string v3, "Kg=="
+    const-string v3, "B"
 
     .line 6
     :goto_2
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     move-object v15, v3
 
@@ -7872,11 +7822,9 @@
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v3, "TQ=="
+    const-string v3, "%"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -7936,12 +7884,10 @@
 
     if-eqz p3, :cond_1
 
-    const-string p1, "AR4NIBMbCQ=="
+    const-string p1, "imgPath"
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p3, p1}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -7954,12 +7900,10 @@
 
     if-eqz p2, :cond_0
 
-    const-string p1, "jejUl/voicffjc3ulfXViOTp"
+    const-string p1, "图片路径出错"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -8032,12 +7976,10 @@
 
     invoke-direct {v0}, Lnet/huanci/hsjpro/model/BaseColorModel;-><init>()V
 
-    const-string v1, "gN3alc3pifnC"
+    const-string v1, "记忆色"
 
     .line 9
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setTitle(Ljava/lang/String;)V
 
@@ -8054,12 +7996,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setColors([I)V
 
-    const-string v1, "RUI="
+    const-string v1, "-1"
 
     .line 13
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setCardID(Ljava/lang/String;)V
 
@@ -8563,11 +8503,9 @@
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string p1, "TQ=="
+    const-string p1, "%"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -9883,12 +9821,10 @@
 
     invoke-direct {v1}, Lnet/huanci/hsjpro/model/BaseColorModel;-><init>()V
 
-    const-string v2, "gN3alc3pifnC"
+    const-string v2, "记忆色"
 
     .line 9
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/model/BaseColorModel;->setTitle(Ljava/lang/String;)V
 
@@ -9905,12 +9841,10 @@
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/model/BaseColorModel;->setColors([I)V
 
-    const-string v2, "RUI="
+    const-string v2, "-1"
 
     .line 13
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/model/BaseColorModel;->setCardID(Ljava/lang/String;)V
 
@@ -10088,12 +10022,10 @@
 
     invoke-direct {v2}, Lnet/huanci/hsjpro/model/BaseColorModel;-><init>()V
 
-    const-string v3, "gN3alc3pifnC"
+    const-string v3, "记忆色"
 
     .line 8
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Lnet/huanci/hsjpro/model/BaseColorModel;->setTitle(Ljava/lang/String;)V
 
@@ -10108,12 +10040,10 @@
 
     invoke-virtual {v2, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setColors([I)V
 
-    const-string v1, "RUI="
+    const-string v1, "-1"
 
     .line 12
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v2, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setCardID(Ljava/lang/String;)V
 
@@ -10566,12 +10496,10 @@
 
     invoke-direct {v0}, Lnet/huanci/hsjpro/model/BaseColorModel;-><init>()V
 
-    const-string v2, "gN3alc3pifnC"
+    const-string v2, "记忆色"
 
     .line 10
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Lnet/huanci/hsjpro/model/BaseColorModel;->setTitle(Ljava/lang/String;)V
 
@@ -10586,12 +10514,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setColors([I)V
 
-    const-string v1, "RUI="
+    const-string v1, "-1"
 
     .line 14
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setCardID(Ljava/lang/String;)V
 
@@ -10821,12 +10747,10 @@
 
     invoke-direct {v2}, Lnet/huanci/hsjpro/model/BaseColorModel;-><init>()V
 
-    const-string v3, "gN3alc3pifnC"
+    const-string v3, "记忆色"
 
     .line 15
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Lnet/huanci/hsjpro/model/BaseColorModel;->setTitle(Ljava/lang/String;)V
 
@@ -10841,12 +10765,10 @@
 
     invoke-virtual {v2, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setColors([I)V
 
-    const-string v1, "RUI="
+    const-string v1, "-1"
 
     .line 19
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v2, v1}, Lnet/huanci/hsjpro/model/BaseColorModel;->setCardID(Ljava/lang/String;)V
 
@@ -10901,11 +10823,9 @@
     .line 3
     iget-object v0, p0, Lnet/huanci/hsjpro/paint/views/ColorSettingView;->tv_color_num:Landroid/widget/EditText;
 
-    const-string v1, "TUNcKA=="
+    const-string v1, "%06X"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x1
 
@@ -10958,11 +10878,9 @@
     .line 8
     iget-object p3, p0, Lnet/huanci/hsjpro/paint/views/ColorSettingView;->tv_color_num:Landroid/widget/EditText;
 
-    const-string p4, "TUNcKA=="
+    const-string p4, "%06X"
 
-    invoke-static {p4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
 
     new-array p2, p2, [Ljava/lang/Object;
 
@@ -11342,11 +11260,9 @@
 
     if-nez v1, :cond_0
 
-    const-string v1, "RUI="
+    const-string v1, "-1"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0}, Lnet/huanci/hsjpro/model/BaseColorModel;->getCardID()Ljava/lang/String;
 
@@ -11397,12 +11313,10 @@
 
     if-ge p1, v0, :cond_0
 
-    const-string p1, "jfvslMjEhPjAAR4="
+    const-string p1, "分享到im"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

@@ -80,21 +80,17 @@
 
     invoke-direct {v0}, Landroid/content/ContentValues;-><init>()V
 
-    const-string v1, "GBgNORY="
+    const-string v1, "pkgId"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, p3}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string p3, "AQArAwEGEgQyGgYZGA=="
+    const-string p3, "isAssistBrush"
 
     .line 4
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     const/4 v1, 0x1
 
@@ -124,13 +120,13 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    const-string v2, "HBE1EgAaEhg0DRULBR4b"
+    const-string v2, "tb_brushDefault"
 
-    const-string v3, "HBE1EgAaEhglGxYY"
+    const-string v3, "tb_brushUser"
 
     const/4 v4, 0x0
 
-    const-string v5, "ARdXTw=="
+    const-string v5, "id=?"
 
     if-eqz v1, :cond_1
 
@@ -146,26 +142,20 @@
     .line 7
     iget-object v1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v5
 
     invoke-virtual {v1, v3, v0, v4, p3}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
     .line 8
     iget-object v1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v5
 
     invoke-virtual {v1, v2, v0, v3, p3}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -195,26 +185,22 @@
     .line 10
     iget-object p2, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v3
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v5
 
     invoke-virtual {p2, v1, v0, v6, p3}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
     .line 11
     iget-object p2, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v2
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v5
 
     invoke-virtual {p2, v1, v0, v6, p3}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -343,11 +329,11 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_2
     .catchall {:try_start_0 .. :try_end_0} :catchall_2
 
-    const-string v4, "GxYGFREbQVpQDgEFHVIbAy8SGgYZGCccBAJQHxsPAhdPCBRNVw=="
+    const-string v4, "select * from tb_brushUser where id=?"
 
-    const-string v5, "ARdXTw=="
+    const-string v5, "id=?"
 
-    const-string v6, "HBE1EgAaEhglGxYY"
+    const-string v6, "tb_brushUser"
 
     if-eq p3, v1, :cond_3
 
@@ -378,9 +364,8 @@
     .line 5
     iget-object p2, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
+    move-object/16 p3, v4
 
     invoke-virtual {p2, p3, v3}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -402,13 +387,11 @@
     .line 7
     iget-object p3, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
+    move-object/16 p4, v6
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v5
 
     invoke-virtual {p3, p4, p1, v2, v3}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -418,9 +401,8 @@
     :cond_2
     iget-object p3, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p4
+    move-object/16 p4, v6
 
     invoke-virtual {p3, p4, v2, p1}, Landroid/database/sqlite/SQLiteDatabase;->insert(Ljava/lang/String;Ljava/lang/String;Landroid/content/ContentValues;)J
     :try_end_2
@@ -452,11 +434,9 @@
     :try_start_3
     iget-object p3, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v7, "GxYGFREbQVpQDgEFHVIbAy8SGgYZGDYKBxEFBAdKBxoKExVQARdXTw=="
+    const-string v7, "select * from tb_brushDefault where id=?"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {p3, v7, v3}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -465,7 +445,7 @@
     .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_2
     .catchall {:try_start_3 .. :try_end_3} :catchall_2
 
-    const-string v7, "HBE1EgAaEhg0DRULBR4b"
+    const-string v7, "tb_brushDefault"
 
     if-eqz p3, :cond_5
 
@@ -500,13 +480,10 @@
     .line 15
     iget-object v8, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v5
 
     invoke-virtual {v8, v7, p4, v9, v3}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -531,9 +508,7 @@
     .line 18
     iget-object v8, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {v8, v7, v2, p4}, Landroid/database/sqlite/SQLiteDatabase;->insert(Ljava/lang/String;Ljava/lang/String;Landroid/content/ContentValues;)J
 
@@ -547,9 +522,7 @@
     .line 20
     iget-object v8, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v8, v4, v3}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -577,13 +550,11 @@
     .line 24
     iget-object p1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v6
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v5
 
     invoke-virtual {p1, p2, p4, v2, v3}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -608,9 +579,8 @@
     .line 27
     iget-object v3, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v6
 
     invoke-virtual {v3, v4, v2, p4}, Landroid/database/sqlite/SQLiteDatabase;->insert(Ljava/lang/String;Ljava/lang/String;Landroid/content/ContentValues;)J
 
@@ -729,11 +699,9 @@
     .line 5
     iget-object v4, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v5, "GxYGFREbQQMfGgcjHhYKGVwAAxQjFFIJEx8dSAcILxAdFAMYPQAPAlIYCRUCDVMDFE9Q"
+    const-string v5, "select sortIndex,pkgId from tb_brushUser where id=?"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5, v3}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -742,11 +710,11 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    const-string v5, "ARdXTw=="
+    const-string v5, "id=?"
 
-    const-string v6, "GBgNORY="
+    const-string v6, "pkgId"
 
-    const-string v7, "GxwYBDsBBRUI"
+    const-string v7, "sortIndex"
 
     if-eqz v4, :cond_3
 
@@ -768,9 +736,8 @@
     if-eqz v8, :cond_2
 
     .line 8
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v7
 
     invoke-interface {v4, v8}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -781,9 +748,8 @@
     move-result v8
 
     .line 9
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v6
 
     invoke-interface {v4, v9}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -817,9 +783,8 @@
     invoke-direct {v8}, Landroid/content/ContentValues;-><init>()V
 
     .line 12
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v7
 
     invoke-virtual {v2}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSortIndex()I
 
@@ -832,9 +797,8 @@
     invoke-virtual {v8, v9, v10}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
     .line 13
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v6
 
     invoke-virtual {v2}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getPkgId()Ljava/lang/String;
 
@@ -845,15 +809,12 @@
     .line 14
     iget-object v9, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v10, "HBE1EgAaEhglGxYY"
+    const-string v10, "tb_brushUser"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
+    move-object/16 v11, v5
 
     invoke-virtual {v9, v10, v8, v11, v3}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -867,11 +828,9 @@
     :cond_3
     iget-object v4, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v8, "GxYGFREbQQMfGgcjHhYKGVwAAxQjFFIJEx8dSAcILxAdFAMYLBYMEQcDFVAHABYYFVIGBU1P"
+    const-string v8, "select sortIndex,pkgId from tb_brushDefault where id=?"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v4, v8, v3}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -896,9 +855,8 @@
     if-eqz v8, :cond_6
 
     .line 19
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v7
 
     invoke-interface {v4, v8}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -909,9 +867,8 @@
     move-result v8
 
     .line 20
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v6
 
     invoke-interface {v4, v9}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -945,9 +902,8 @@
     invoke-direct {v8}, Landroid/content/ContentValues;-><init>()V
 
     .line 23
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v7
 
     invoke-virtual {v2}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSortIndex()I
 
@@ -960,9 +916,8 @@
     invoke-virtual {v8, v9, v10}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
     .line 24
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v6
 
     invoke-virtual {v2}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getPkgId()Ljava/lang/String;
 
@@ -973,15 +928,12 @@
     .line 25
     iget-object v9, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v10, "HBE1EgAaEhg0DRULBR4b"
+    const-string v10, "tb_brushDefault"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
+    move-object/16 v11, v5
 
     invoke-virtual {v9, v10, v8, v11, v3}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -1171,11 +1123,9 @@
     :try_start_0
     iget-object v2, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v3, "GxYGFREbQVpQDgEFHVIbAy8SGgYZGAIEBlAHABYYFVIGBU1P"
+    const-string v3, "select * from tb_brushpkg where id=?"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -1200,12 +1150,10 @@
 
     invoke-direct {v3}, Landroid/content/ContentValues;-><init>()V
 
-    const-string v5, "ARc="
+    const-string v5, "id"
 
     .line 3
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushPackage;->getId()Ljava/lang/String;
 
@@ -1213,12 +1161,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v5, "DhwGFBcdLxEdDQ=="
+    const-string v5, "folderName"
 
     .line 4
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushPackage;->getFolderName()Ljava/lang/String;
 
@@ -1226,12 +1172,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v5, "BhIHFQ=="
+    const-string v5, "name"
 
     .line 5
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushPackage;->getName()Ljava/lang/String;
 
@@ -1239,12 +1183,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v5, "HhYYAxsADw=="
+    const-string v5, "version"
 
     .line 6
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushPackage;->getVersion()I
 
@@ -1256,12 +1198,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "AQAoBRsDBRke"
+    const-string v5, "isBuildin"
 
     .line 7
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushPackage;->isBuildin()Z
 
@@ -1283,12 +1223,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "DQsaERwL"
+    const-string v5, "expand"
 
     .line 8
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushPackage;->isExpandBrush()Z
 
@@ -1310,12 +1248,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "DQsaERwLJAIRGxYY"
+    const-string v5, "expandEraser"
 
     .line 9
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushPackage;->isExpandEraser()Z
 
@@ -1337,12 +1273,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "DQsaERwLMhEcAQsmFRMJ"
+    const-string v5, "expandSalixLeaf"
 
     .line 10
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushPackage;->isExpandSalixLeaf()Z
 
@@ -1364,12 +1298,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "DQsaERwLMh0VCQE="
+    const-string v5, "expandSmear"
 
     .line 11
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushPackage;->isExpandSmear()Z
 
@@ -1391,12 +1323,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "GxIGGQojBBEW"
+    const-string v5, "salixLeaf"
 
     .line 12
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushPackage;->isSalixleaf()Z
 
@@ -1420,12 +1350,10 @@
 
     if-eqz p2, :cond_6
 
-    const-string p2, "GxwYBDsBBRUI"
+    const-string p2, "sortIndex"
 
     .line 13
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushPackage;->getSortIndex()I
 
@@ -1438,12 +1366,10 @@
     invoke-virtual {v3, p2, v5}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
     :cond_6
-    const-string p2, "GxYGMgAaEhg5DA=="
+    const-string p2, "selBrushId"
 
     .line 14
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushPackage;->getSelBruId()Ljava/lang/String;
 
@@ -1451,12 +1377,10 @@
 
     invoke-virtual {v3, p2, v5}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string p2, "GxYGNQAOEhUCKgEfAxomBQ=="
+    const-string p2, "selEraserBrushId"
 
     .line 15
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushPackage;->getSelEraserBruId()Ljava/lang/String;
 
@@ -1464,12 +1388,10 @@
 
     invoke-virtual {v3, p2, v5}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string p2, "GxYGIx8KAAIyGgYZGDsL"
+    const-string p2, "selSmearBrushId"
 
     .line 16
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushPackage;->getSelSmearBruId()Ljava/lang/String;
 
@@ -1477,12 +1399,10 @@
 
     invoke-virtual {v3, p2, v5}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string p2, "GxYGIxMDIwIFGxsjFA=="
+    const-string p2, "selSalBrushId"
 
     .line 17
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushPackage;->getSelSalixLeafBruId()Ljava/lang/String;
 
@@ -1490,12 +1410,10 @@
 
     invoke-virtual {v3, p2, v5}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string p2, "GxYGIxMDJAIRKgEfAxomBQ=="
+    const-string p2, "selSalEraBrushId"
 
     .line 18
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushPackage;->getSelSalixLeafEraserBruId()Ljava/lang/String;
 
@@ -1506,7 +1424,7 @@
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    const-string p2, "HBE1EgAaEhgAAxQ="
+    const-string p2, "tb_brushpkg"
 
     if-eqz v2, :cond_7
 
@@ -1521,15 +1439,11 @@
     .line 20
     iget-object v0, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
-    const-string v5, "ARdXTw=="
+    const-string v5, "id=?"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     new-array v6, v4, [Ljava/lang/String;
 
@@ -1547,9 +1461,7 @@
     :cond_7
     iget-object p1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2, v0, v3}, Landroid/database/sqlite/SQLiteDatabase;->insert(Ljava/lang/String;Ljava/lang/String;Landroid/content/ContentValues;)J
     :try_end_2
@@ -1629,22 +1541,18 @@
     :catch_0
     move-exception v0
 
-    const-string v1, "CRcOPwA6ERQRHBYuAhMJFTYfBBcPAg=="
+    const-string v1, "addOrUpdateDraftFolder"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "GAEPIxMZBDYfBBcPAlIKQU1Q"
+    const-string v3, "preSaveFolder e = "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1714,11 +1622,9 @@
     .line 7
     iget-object v2, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v4, "GxYGFREbQVpQDgEFHVIbAy8UGhIMBDQADRQVGlMdGBcdBFAWBx8OFQAmBU1P"
+    const-string v4, "select * from tb_draftFolder where folderId=?"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     new-array v5, v3, [Ljava/lang/String;
 
@@ -1749,7 +1655,7 @@
     .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_1
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
-    const-string v6, "HBE1FAAOBwQ2Bx8OFQA="
+    const-string v6, "tb_draftFolder"
 
     if-lez v5, :cond_2
 
@@ -1757,15 +1663,12 @@
     :try_start_4
     iget-object v0, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v6
 
-    const-string v6, "DhwGFBcdKBRNVw=="
+    const-string v6, "folderId=?"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     new-array v7, v3, [Ljava/lang/String;
 
@@ -1797,9 +1700,8 @@
     :try_start_5
     iget-object p1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v6
 
     invoke-virtual {p1, v5, v0, v4}, Landroid/database/sqlite/SQLiteDatabase;->insert(Ljava/lang/String;Ljava/lang/String;Landroid/content/ContentValues;)J
 
@@ -1909,11 +1811,11 @@
 
     move-object/from16 v0, p2
 
-    const-string v2, "HBE1EgAaEhg0DRULBR4b"
+    const-string v2, "tb_brushDefault"
 
-    const-string v3, "HBE1EgAaEhglGxYY"
+    const-string v3, "tb_brushUser"
 
-    const-string v4, "ARdXTw=="
+    const-string v4, "id=?"
 
     .line 1
     invoke-static/range {p2 .. p2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
@@ -1941,12 +1843,10 @@
 
     invoke-direct {v5}, Landroid/content/ContentValues;-><init>()V
 
-    const-string v7, "GBgNORY="
+    const-string v7, "pkgId"
 
     .line 3
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {v5, v7, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -2007,26 +1907,22 @@
     .line 11
     iget-object v15, v1, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v3
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v4
 
     invoke-virtual {v15, v7, v5, v6, v8}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
     .line 12
     iget-object v6, v1, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v2
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v4
 
     invoke-virtual {v6, v7, v5, v15, v8}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -2053,26 +1949,22 @@
     .line 15
     iget-object v6, v1, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v3
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v4
 
     invoke-virtual {v6, v7, v5, v15, v8}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
     .line 16
     iget-object v6, v1, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v2
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v4
 
     invoke-virtual {v6, v7, v5, v15, v8}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -2103,26 +1995,22 @@
     .line 20
     iget-object v6, v1, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v3
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v4
 
     invoke-virtual {v6, v7, v5, v15, v8}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
     .line 21
     iget-object v6, v1, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v2
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v4
 
     invoke-virtual {v6, v7, v5, v15, v8}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -2180,26 +2068,22 @@
     .line 28
     iget-object v7, v1, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v3
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v4
 
     invoke-virtual {v7, v13, v5, v15, v8}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
     .line 29
     iget-object v7, v1, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v2
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v4
 
     invoke-virtual {v7, v13, v5, v15, v8}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -2230,26 +2114,22 @@
     .line 33
     iget-object v7, v1, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v3
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v4
 
     invoke-virtual {v7, v13, v5, v15, v8}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
     .line 34
     iget-object v7, v1, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v2
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
+    move-object/16 v15, v4
 
     invoke-virtual {v7, v13, v5, v15, v8}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -2501,7 +2381,7 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    const-string v2, "GBIYFRwbJx8cDBYYORY="
+    const-string v2, "parentFolderId"
 
     const/4 v3, 0x1
 
@@ -2532,26 +2412,21 @@
     invoke-direct {v6}, Landroid/content/ContentValues;-><init>()V
 
     .line 8
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v2
 
     invoke-virtual {v6, v7, p3}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 9
     iget-object v7, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v8, "HBE1FAAOBwQ="
+    const-string v8, "tb_draft"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
-    const-string v9, "DhwGFBcdLxEdDU5V"
+    const-string v9, "folderName=?"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     new-array v10, v3, [Ljava/lang/String;
 
@@ -2607,26 +2482,21 @@
     invoke-direct {v6}, Landroid/content/ContentValues;-><init>()V
 
     .line 13
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v2
 
     invoke-virtual {v6, v7, p3}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 14
     iget-object v7, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v8, "HBE1FAAOBwQ2Bx8OFQA="
+    const-string v8, "tb_draftFolder"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
-    const-string v9, "DhwGFBcdKBRNVw=="
+    const-string v9, "folderId=?"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     new-array v10, v3, [Ljava/lang/String;
 
@@ -2714,12 +2584,10 @@
     const/4 v1, 0x0
 
     :try_start_0
-    const-string v2, "GxYGFREbQVpQDgEFHVIbAy8UGhIMBFIYCRUCDVMMHx4LBAI+CR4PTU0="
+    const-string v2, "select * from tb_draft where folderName=?"
 
     .line 1
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x1
 
@@ -2739,11 +2607,9 @@
 
     invoke-virtual {p2, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "SBIEFFIaEhUCIRdXTw=="
+    const-string v2, " and userId=?"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p2, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2782,11 +2648,9 @@
 
     invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p3, "SBIEFFIdBBMJCx8PORZSRlc="
+    const-string p3, " and recycleId=''"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2869,11 +2733,9 @@
     :try_start_0
     iget-object v2, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v3, "GxYGFREbQRkUSBUYHx9PFRIvCgEfAxo6EhUCSAQCFQAKQRkUVUw="
+    const-string v3, "select id from tb_brushUser where id=?"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -2937,12 +2799,10 @@
     const/4 v1, 0x0
 
     :try_start_0
-    const-string v2, "GxYGFREbQVpQDgEFHVIbAy8UGhIMBDQADRQVGlMdGBcdBFAWBx8OFQAmBU1P"
+    const-string v2, "select * from tb_draftFolder where folderId=?"
 
     .line 1
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x1
 
@@ -2962,11 +2822,9 @@
 
     invoke-virtual {p2, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "SBIEFFIaEhUCIRdXTw=="
+    const-string v2, " and userId=?"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p2, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3005,11 +2863,9 @@
 
     invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p3, "SBIEFFJHExUTERAGFTsLXFdXSBwYUAEHDgdNWVo="
+    const-string p3, " and (recycleId='' or show=1)"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3091,11 +2947,9 @@
     :try_start_0
     iget-object v2, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v3, "GxYGFREbQRkUSBUYHx9PFRIvCgEfAxofChdQHxsPAhdPCBRNVw=="
+    const-string v3, "select id from tb_brushpkg where id=?"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -3158,11 +3012,9 @@
     :try_start_0
     iget-object v0, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v1, "DBYGFQYKQRYCBx5KBBAwBQIRDgcsHx4LBAI="
+    const-string v1, "delete from tb_draftFolder"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_0
@@ -3206,11 +3058,9 @@
     :try_start_0
     iget-object v0, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v1, "DBYGFQYKQRYCBx5KBBAwBQIRDgc="
+    const-string v1, "delete from tb_draft"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
     :try_end_0
@@ -3254,7 +3104,7 @@
         }
     .end annotation
 
-    const-string v0, "ARdXTw=="
+    const-string v0, "id=?"
 
     const/4 v1, 0x1
 
@@ -3291,30 +3141,24 @@
     .line 3
     iget-object v3, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v5, "HBE1EgAaEhg0DRULBR4b"
+    const-string v5, "tb_brushDefault"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v0
 
     invoke-virtual {v3, v5, v6, v4}, Landroid/database/sqlite/SQLiteDatabase;->delete(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
 
     .line 4
     iget-object v3, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v5, "HBE1EgAaEhglGxYY"
+    const-string v5, "tb_brushUser"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v0
 
     invoke-virtual {v3, v5, v6, v4}, Landroid/database/sqlite/SQLiteDatabase;->delete(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
     :try_end_0
@@ -3377,7 +3221,7 @@
 .method public OooOo0(Ljava/lang/String;)Z
     .locals 6
 
-    const-string v0, "ARdXTw=="
+    const-string v0, "id=?"
 
     const/4 v1, 0x0
 
@@ -3396,15 +3240,12 @@
     .line 2
     iget-object p1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v4, "HBE1EgAaEhg0DRULBR4b"
+    const-string v4, "tb_brushDefault"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v0
 
     invoke-virtual {p1, v4, v5, v3}, Landroid/database/sqlite/SQLiteDatabase;->delete(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -3414,15 +3255,11 @@
 
     iget-object p1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v4, "HBE1EgAaEhglGxYY"
+    const-string v4, "tb_brushUser"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 3
     invoke-virtual {p1, v4, v0, v3}, Landroid/database/sqlite/SQLiteDatabase;->delete(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
@@ -3490,33 +3327,27 @@
     .line 2
     iget-object v0, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v1, "DBYGFQYKQRYCBx5KBBAwAwIFGxsuFRQOFBwE"
+    const-string v1, "delete from tb_brushDefault"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
     .line 3
     iget-object v0, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v1, "DBYGFQYKQRYCBx5KBBAwAwIFGxs/Axcd"
+    const-string v1, "delete from tb_brushUser"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
     .line 4
     iget-object v0, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v1, "DBYGFQYKQRYCBx5KBBAwAwIFGxsaGxU="
+    const-string v1, "delete from tb_brushpkg"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
@@ -3573,7 +3404,7 @@
 .method public OooOo0O(Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;)Z
     .locals 6
 
-    const-string v0, "ARdXTw=="
+    const-string v0, "id=?"
 
     const/4 v1, 0x0
 
@@ -3597,15 +3428,12 @@
     .line 3
     iget-object p1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v4, "HBE1EgAaEhg0DRULBR4b"
+    const-string v4, "tb_brushDefault"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v0
 
     invoke-virtual {p1, v4, v5, v3}, Landroid/database/sqlite/SQLiteDatabase;->delete(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -3615,15 +3443,11 @@
 
     iget-object p1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v4, "HBE1EgAaEhglGxYY"
+    const-string v4, "tb_brushUser"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 4
     invoke-virtual {p1, v4, v0, v3}, Landroid/database/sqlite/SQLiteDatabase;->delete(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
@@ -3682,7 +3506,7 @@
 .method public OooOo0o(Lnet/huanci/paintlib/model/BrushPackage;)Z
     .locals 6
 
-    const-string v0, "GBgNORZSXg=="
+    const-string v0, "pkgId=?"
 
     const/4 v1, 0x0
 
@@ -3718,47 +3542,36 @@
     .line 4
     iget-object p1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v4, "HBE1EgAaEhg0DRULBR4b"
+    const-string v4, "tb_brushDefault"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v0
 
     invoke-virtual {p1, v4, v5, v3}, Landroid/database/sqlite/SQLiteDatabase;->delete(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
 
     .line 5
     iget-object p1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v4, "HBE1EgAaEhglGxYY"
+    const-string v4, "tb_brushUser"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v4, v0, v3}, Landroid/database/sqlite/SQLiteDatabase;->delete(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
 
     .line 6
     iget-object p1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v0, "HBE1EgAaEhgAAxQ="
+    const-string v0, "tb_brushpkg"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v4, "ARdXTw=="
+    const-string v4, "id=?"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {p1, v0, v4, v3}, Landroid/database/sqlite/SQLiteDatabase;->delete(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -3876,9 +3689,9 @@
 
     const/4 v2, 0x1
 
-    const-string v3, "DhwGFBcdKBRNVw=="
+    const-string v3, "folderId=?"
 
-    const-string v4, "HBE1FAAOBwQ2Bx8OFQA="
+    const-string v4, "tb_draftFolder"
 
     const/4 v5, 0x0
 
@@ -3890,23 +3703,19 @@
 
     invoke-direct {v0}, Landroid/content/ContentValues;-><init>()V
 
-    const-string v6, "GhYJCREDBDkU"
+    const-string v6, "recycleId"
 
     .line 7
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const-string v7, ""
 
     invoke-virtual {v0, v6, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v6, "GhYJCREDBCQZBRY="
+    const-string v6, "recycleTime"
 
     .line 8
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -3914,12 +3723,10 @@
 
     invoke-virtual {v0, v6, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v6, "GxsFBw=="
+    const-string v6, "show"
 
     .line 9
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -3927,12 +3734,10 @@
 
     invoke-virtual {v0, v6, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v6, "GhYJCREDBCQfGA=="
+    const-string v6, "recycleTop"
 
     .line 10
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -3943,13 +3748,9 @@
     .line 11
     iget-object v6, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     new-array v2, v2, [Ljava/lang/String;
 
@@ -3963,13 +3764,9 @@
     :cond_1
     iget-object v0, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     new-array v2, v2, [Ljava/lang/String;
 
@@ -4036,17 +3833,13 @@
     :try_start_0
     iget-object v2, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v3, "HBE1FAAOBwQ="
+    const-string v3, "tb_draft"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
-    const-string v4, "DhwGFBcdLxEdDU5V"
+    const-string v4, "folderName=?"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     new-array v5, v0, [Ljava/lang/String;
 
@@ -4134,17 +3927,13 @@
     .line 4
     iget-object v4, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v5, "HBE1FAAOBwQ="
+    const-string v5, "tb_draft"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
-    const-string v6, "DhwGFBcdLxEdDU5V"
+    const-string v6, "folderName=?"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     new-array v3, v3, [Ljava/lang/String;
 
@@ -4231,21 +4020,17 @@
     :try_start_0
     iget-object v2, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v3, "GxYGFREbQRMfHR0eWFhGQRYCBx5KBBAwAwIFGxs/AxcdQQcYDQEPUBscIAMDAQAeMgAaEhhNWFMLHhZPERsXIRdWTk0="
+    const-string v3, "select count(*) from tb_brushUser where isAssistBrush=0 and pkgId<>?"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
     new-array v4, v4, [Ljava/lang/String;
 
-    const-string v5, "ISFSCiIcLRIjHDxbPyA5JRcRBDxHIQ=="
+    const-string v5, "IR8zPsLbStO1ORVDgalO-Q"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     aput-object v5, v4, v0
 
@@ -4311,21 +4096,17 @@
     :try_start_0
     iget-object v2, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v3, "GxYGFREbQRkUSBUYHx9PFRIvCgEfAxofChdQHxsPAhdPCAMyHRoGFBsBXEFQCR0OUBwODBVNVw=="
+    const-string v3, "select id from tb_brushpkg where isBuildin=1 and name=?"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
     new-array v5, v4, [Ljava/lang/String;
 
-    const-string v6, "ju/qmM3+hc3Pj+fC"
+    const-string v6, "最近使用"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/4 v7, 0x0
 
@@ -4347,12 +4128,10 @@
     .line 3
     invoke-interface {v1}, Landroid/database/Cursor;->moveToFirst()Z
 
-    const-string v2, "ARc="
+    const-string v2, "id"
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {v1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -4372,17 +4151,13 @@
     .line 6
     iget-object v3, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v5, "HBE1EgAaEhgAAxQ="
+    const-string v5, "tb_brushpkg"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
-    const-string v6, "ARdXTw=="
+    const-string v6, "id=?"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     new-array v4, v4, [Ljava/lang/String;
 
@@ -4436,11 +4211,9 @@
     :try_start_0
     iget-object v2, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v3, "GxYGFREbQRMfHR0eWFhGQRYCBx5KBBAwAwIFGxsaGxU="
+    const-string v3, "select count(*) from tb_brushpkg"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -4515,11 +4288,9 @@
     :try_start_0
     iget-object v2, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v3, "GxYGFREbQRkUSBUYHx9PFRIvCgEfAxo6EhUCSAQCFQAKQRkDKQAZGQEbIwIFGxtXQFIODxRQGBgNORZTX08="
+    const-string v3, "select id from tb_brushUser where isAssistBrush=0 and pkgId<>?"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -4527,11 +4298,9 @@
 
     const/4 v5, 0x0
 
-    const-string v6, "ISFSCiIcLRIjHDxbPyA5JRcRBDxHIQ=="
+    const-string v6, "IR8zPsLbStO1ORVDgalO-Q"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v4, v5
 
@@ -4557,12 +4326,10 @@
 
     if-eqz v2, :cond_1
 
-    const-string v2, "ARc="
+    const-string v2, "id"
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {v1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -4626,11 +4393,9 @@
     :try_start_0
     iget-object v1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v2, "GxYGFREbQVpQDgEFHVIbAy8SGgYZGAIEBlAfGhcPAlINGFADBwEeORwLBAg="
+    const-string v2, "select * from tb_brushpkg order by sortIndex"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2, v0}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -4671,12 +4436,10 @@
 
     invoke-direct {v0}, Lnet/huanci/paintlib/model/BrushPackage;-><init>()V
 
-    const-string v3, "ARc="
+    const-string v3, "id"
 
     .line 6
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -4688,12 +4451,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/paintlib/model/BrushPackage;->setId(Ljava/lang/String;)V
 
-    const-string v3, "DhwGFBcdLxEdDQ=="
+    const-string v3, "folderName"
 
     .line 7
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -4705,12 +4466,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/paintlib/model/BrushPackage;->setFolderName(Ljava/lang/String;)V
 
-    const-string v3, "BhIHFQ=="
+    const-string v3, "name"
 
     .line 8
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -4722,12 +4481,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/paintlib/model/BrushPackage;->setName(Ljava/lang/String;)V
 
-    const-string v3, "HhYYAxsADw=="
+    const-string v3, "version"
 
     .line 9
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -4739,12 +4496,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/paintlib/model/BrushPackage;->setVersion(I)V
 
-    const-string v3, "AQAoBRsDBRke"
+    const-string v3, "isBuildin"
 
     .line 10
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -4770,12 +4525,10 @@
     :goto_1
     invoke-virtual {v0, v3}, Lnet/huanci/paintlib/model/BrushPackage;->setBuildin(Z)V
 
-    const-string v3, "DQsaERwL"
+    const-string v3, "expand"
 
     .line 11
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -4797,12 +4550,10 @@
     :goto_2
     invoke-virtual {v0, v3}, Lnet/huanci/paintlib/model/BrushPackage;->setExpandBrush(Z)V
 
-    const-string v3, "DQsaERwLMh0VCQE="
+    const-string v3, "expandSmear"
 
     .line 12
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -4824,12 +4575,10 @@
     :goto_3
     invoke-virtual {v0, v3}, Lnet/huanci/paintlib/model/BrushPackage;->setExpandSmear(Z)V
 
-    const-string v3, "DQsaERwLJAIRGxYY"
+    const-string v3, "expandEraser"
 
     .line 13
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -4851,12 +4600,10 @@
     :goto_4
     invoke-virtual {v0, v3}, Lnet/huanci/paintlib/model/BrushPackage;->setExpandEraser(Z)V
 
-    const-string v3, "DQsaERwLMhEcAQsmFRMJ"
+    const-string v3, "expandSalixLeaf"
 
     .line 14
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -4878,12 +4625,10 @@
     :goto_5
     invoke-virtual {v0, v3}, Lnet/huanci/paintlib/model/BrushPackage;->setExpandSalixLeaf(Z)V
 
-    const-string v3, "GxIGGQojBBEW"
+    const-string v3, "salixLeaf"
 
     .line 15
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -4900,12 +4645,10 @@
     :cond_5
     invoke-virtual {v0, v4}, Lnet/huanci/paintlib/model/BrushPackage;->setSalixleaf(Z)V
 
-    const-string v3, "GxwYBDsBBRUI"
+    const-string v3, "sortIndex"
 
     .line 16
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -4917,12 +4660,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/paintlib/model/BrushPackage;->setSortIndex(I)V
 
-    const-string v3, "GxYGMgAaEhg5DA=="
+    const-string v3, "selBrushId"
 
     .line 17
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -4934,12 +4675,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/paintlib/model/BrushPackage;->setSelBruId(Ljava/lang/String;)V
 
-    const-string v3, "GxYGNQAOEhUCKgEfAxomBQ=="
+    const-string v3, "selEraserBrushId"
 
     .line 18
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -4951,12 +4690,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/paintlib/model/BrushPackage;->setSelEraserBruId(Ljava/lang/String;)V
 
-    const-string v3, "GxYGIx8KAAIyGgYZGDsL"
+    const-string v3, "selSmearBrushId"
 
     .line 19
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -4968,12 +4705,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/paintlib/model/BrushPackage;->setSelSmearBruId(Ljava/lang/String;)V
 
-    const-string v3, "GxYGIxMDIwIFGxsjFA=="
+    const-string v3, "selSalBrushId"
 
     .line 20
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -4985,12 +4720,10 @@
 
     invoke-virtual {v0, v3}, Lnet/huanci/paintlib/model/BrushPackage;->setSelSalixLeafBruId(Ljava/lang/String;)V
 
-    const-string v3, "GxYGIxMDJAIRKgEfAxomBQ=="
+    const-string v3, "selSalEraBrushId"
 
     .line 21
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {v1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -5153,7 +4886,7 @@
         }
     .end annotation
 
-    const-string v0, "TQ=="
+    const-string v0, "%"
 
     if-eqz p5, :cond_0
 
@@ -5175,12 +4908,10 @@
     const/4 v1, 0x0
 
     :try_start_0
-    const-string v3, "GxYGFREbQVpQDgEFHVIbAy8UGhIMBA=="
+    const-string v3, "select * from tb_draft"
 
     .line 2
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     if-eqz p3, :cond_2
 
@@ -5191,11 +4922,9 @@
 
     invoke-virtual {p3, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v3, "SAQCFQAKQQIfBx4jFExf"
+    const-string v3, " where roomId>0"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p3, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5213,11 +4942,9 @@
 
     invoke-virtual {p3, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v3, "SAQCFQAKQQIfBx4jFE5SUQ=="
+    const-string v3, " where roomId<=0"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p3, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5233,11 +4960,9 @@
 
     invoke-virtual {v3, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p3, "SBIEFFIdBBMJCx8PORZSRlc="
+    const-string p3, " and recycleId=''"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {v3, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5259,11 +4984,9 @@
 
     invoke-virtual {p4, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p3, "SBIEFFIbCAQcDVMGGRkKQU8="
+    const-string p3, " and title like ?"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p4, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5276,17 +4999,15 @@
 
     invoke-direct {p4}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v0
 
     invoke-virtual {p4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {p4, p5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p5
+    move-object/16 p5, v0
 
     invoke-virtual {p4, p5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5306,11 +5027,9 @@
 
     invoke-virtual {p5, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p3, "SBIEFFIfAAIVBgcsHx4LBAI5DE5V"
+    const-string p3, " and parentFolderId=?"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p5, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5357,11 +5076,9 @@
 
     invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p3, "SBIEFFIaEhUCIRdXTw=="
+    const-string p3, " and userId=?"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5578,12 +5295,10 @@
     const/4 v1, 0x0
 
     :try_start_0
-    const-string v2, "GxYGFREbQVpQDgEFHVIbAy8UGhIMBDQADRQVGg=="
+    const-string v2, "select * from tb_draftFolder"
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 6
     iget-object v3, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
@@ -5710,12 +5425,10 @@
     const/4 p4, 0x0
 
     :try_start_0
-    const-string v1, "GxYGFREbQVpQDgEFHVIbAy8UGhIMBDQADRQVGg=="
+    const-string v1, "select * from tb_draftFolder"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 4
     new-instance v2, Ljava/lang/StringBuilder;
@@ -5724,11 +5437,9 @@
 
     invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "SAQCFQAKQQARGhYEBDQADRQVGjoOTU1PAB4USFsYFREWAhwVIRdXV1VPDgJQGxsFB09eSA=="
+    const-string v1, " where parentFolderId=? and (recycleId='' or show=1)"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5761,11 +5472,9 @@
 
     invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "SBIEFFIaEhUCIRdXTw=="
+    const-string v1, " and userId=?"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5947,12 +5656,10 @@
     const/4 v2, 0x0
 
     :try_start_0
-    const-string v3, "GxYGFREbQVpQDgEFHVIbAy8UGhIMBA=="
+    const-string v3, "select * from tb_draft"
 
     .line 1
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     if-eqz p3, :cond_1
 
@@ -5963,11 +5670,9 @@
 
     invoke-virtual {p3, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v3, "SAQCFQAKQQIfBx4jFExf"
+    const-string v3, " where roomId>0"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p3, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5985,11 +5690,9 @@
 
     invoke-virtual {p3, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v3, "SAQCFQAKQQIfBx4jFE5SUQ=="
+    const-string v3, " where roomId<=0"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p3, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -6005,11 +5708,9 @@
 
     invoke-virtual {v3, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p3, "SBIEFFIdBBMJCx8PORZSRlc="
+    const-string p3, " and recycleId=''"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {v3, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -6026,11 +5727,9 @@
 
     invoke-virtual {v3, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p3, "SBIEFFIfAAIVBgcsHx4LBAI5DE5V"
+    const-string p3, " and parentFolderId=?"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {v3, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -6068,7 +5767,7 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_2
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    const-string v0, "SBwYFBcdQRIJSB4FFBsJGCQZBRZKNDc8IlA8IT4jJFJQ"
+    const-string v0, " order by modifyTime DESC LIMIT ?"
 
     const/4 v3, 0x2
 
@@ -6084,9 +5783,8 @@
 
     invoke-virtual {p1, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v0
 
     invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -6127,11 +5825,9 @@
 
     invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p3, "SBIEFFIaEhUCIRdXTw=="
+    const-string p3, " and userId=?"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -6146,9 +5842,8 @@
 
     invoke-virtual {p3, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v0
 
     invoke-virtual {p3, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -6324,11 +6019,9 @@
     :try_start_0
     iget-object v1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v2, "GxYGFREbQVpQDgEFHVIbAy8SGgYZGAIEBlAHABYYFVIGBU1P"
+    const-string v2, "select * from tb_brushpkg where id=?"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x1
 
@@ -6377,12 +6070,10 @@
 
     invoke-direct {v0}, Lnet/huanci/paintlib/model/BrushPackage;-><init>()V
 
-    const-string v2, "ARc="
+    const-string v2, "id"
 
     .line 6
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6394,12 +6085,10 @@
 
     invoke-virtual {v0, v2}, Lnet/huanci/paintlib/model/BrushPackage;->setId(Ljava/lang/String;)V
 
-    const-string v2, "DhwGFBcdLxEdDQ=="
+    const-string v2, "folderName"
 
     .line 7
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6411,12 +6100,10 @@
 
     invoke-virtual {v0, v2}, Lnet/huanci/paintlib/model/BrushPackage;->setFolderName(Ljava/lang/String;)V
 
-    const-string v2, "BhIHFQ=="
+    const-string v2, "name"
 
     .line 8
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6428,12 +6115,10 @@
 
     invoke-virtual {v0, v2}, Lnet/huanci/paintlib/model/BrushPackage;->setName(Ljava/lang/String;)V
 
-    const-string v2, "HhYYAxsADw=="
+    const-string v2, "version"
 
     .line 9
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6445,12 +6130,10 @@
 
     invoke-virtual {v0, v2}, Lnet/huanci/paintlib/model/BrushPackage;->setVersion(I)V
 
-    const-string v2, "AQAoBRsDBRke"
+    const-string v2, "isBuildin"
 
     .line 10
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6472,12 +6155,10 @@
     :goto_1
     invoke-virtual {v0, v2}, Lnet/huanci/paintlib/model/BrushPackage;->setBuildin(Z)V
 
-    const-string v2, "DQsaERwL"
+    const-string v2, "expand"
 
     .line 11
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6499,12 +6180,10 @@
     :goto_2
     invoke-virtual {v0, v2}, Lnet/huanci/paintlib/model/BrushPackage;->setExpandBrush(Z)V
 
-    const-string v2, "DQsaERwLJAIRGxYY"
+    const-string v2, "expandEraser"
 
     .line 12
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6526,12 +6205,10 @@
     :goto_3
     invoke-virtual {v0, v2}, Lnet/huanci/paintlib/model/BrushPackage;->setExpandEraser(Z)V
 
-    const-string v2, "DQsaERwLMhEcAQsmFRMJ"
+    const-string v2, "expandSalixLeaf"
 
     .line 13
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6553,12 +6230,10 @@
     :goto_4
     invoke-virtual {v0, v2}, Lnet/huanci/paintlib/model/BrushPackage;->setExpandSalixLeaf(Z)V
 
-    const-string v2, "DQsaERwLMh0VCQE="
+    const-string v2, "expandSmear"
 
     .line 14
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6580,12 +6255,10 @@
     :goto_5
     invoke-virtual {v0, v2}, Lnet/huanci/paintlib/model/BrushPackage;->setExpandSmear(Z)V
 
-    const-string v2, "GxIGGQojBBEW"
+    const-string v2, "salixLeaf"
 
     .line 15
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6607,12 +6280,10 @@
     :goto_6
     invoke-virtual {v0, v2}, Lnet/huanci/paintlib/model/BrushPackage;->setSalixleaf(Z)V
 
-    const-string v2, "GxwYBDsBBRUI"
+    const-string v2, "sortIndex"
 
     .line 16
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6624,12 +6295,10 @@
 
     invoke-virtual {v0, v2}, Lnet/huanci/paintlib/model/BrushPackage;->setSortIndex(I)V
 
-    const-string v2, "GxYGMgAaEhg5DA=="
+    const-string v2, "selBrushId"
 
     .line 17
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6641,12 +6310,10 @@
 
     invoke-virtual {v0, v2}, Lnet/huanci/paintlib/model/BrushPackage;->setSelBruId(Ljava/lang/String;)V
 
-    const-string v2, "GxYGNQAOEhUCKgEfAxomBQ=="
+    const-string v2, "selEraserBrushId"
 
     .line 18
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6658,12 +6325,10 @@
 
     invoke-virtual {v0, v2}, Lnet/huanci/paintlib/model/BrushPackage;->setSelEraserBruId(Ljava/lang/String;)V
 
-    const-string v2, "GxYGIx8KAAIyGgYZGDsL"
+    const-string v2, "selSmearBrushId"
 
     .line 19
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6675,12 +6340,10 @@
 
     invoke-virtual {v0, v2}, Lnet/huanci/paintlib/model/BrushPackage;->setSelSmearBruId(Ljava/lang/String;)V
 
-    const-string v2, "GxYGIxMDIwIFGxsjFA=="
+    const-string v2, "selSalBrushId"
 
     .line 20
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6692,12 +6355,10 @@
 
     invoke-virtual {v0, v2}, Lnet/huanci/paintlib/model/BrushPackage;->setSelSalixLeafBruId(Ljava/lang/String;)V
 
-    const-string v2, "GxYGIxMDJAIRKgEfAxomBQ=="
+    const-string v2, "selSalEraBrushId"
 
     .line 21
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6798,12 +6459,10 @@
 
     move-result-object v0
 
-    const-string v1, "ARc="
+    const-string v1, "id"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6815,12 +6474,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setId(Ljava/lang/String;)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GBgNORY="
+    const-string v1, "pkgId"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6832,12 +6489,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setPkgId(Ljava/lang/String;)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "BhIHFQ=="
+    const-string v1, "name"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6849,12 +6504,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setName(Ljava/lang/String;)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "ARAFHiIOFRg="
+    const-string v1, "iconPath"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6866,12 +6519,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setIconPath(Ljava/lang/String;)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "AQA8GQEGAxwV"
+    const-string v1, "isVisible"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6897,12 +6548,10 @@
     :goto_0
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setIsVisible(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HBYSIBMbCQ=="
+    const-string v1, "texPath"
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6914,12 +6563,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setTexPath(Ljava/lang/String;)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "BRIZGyYKGSARHBs="
+    const-string v1, "maskTexPath"
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6931,12 +6578,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setMaskTexPath(Ljava/lang/String;)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HxoOBBo="
+    const-string v1, "width"
 
     .line 9
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6948,12 +6593,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setWidth(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "Gx4LHB44CBQEAA=="
+    const-string v1, "smallWidth"
 
     .line 10
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6965,12 +6608,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setSmallWidth(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "DAoEER8GAicZDAcC"
+    const-string v1, "dynamicWidth"
 
     .line 11
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6982,12 +6623,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setDynamicWidth(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "BRoEJxsLFRg="
+    const-string v1, "minWidth"
 
     .line 12
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -6999,12 +6638,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setMinWidth(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "BRISJxsLFRg="
+    const-string v1, "maxWidth"
 
     .line 13
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7016,12 +6653,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setMaxWidth(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CR8aGBM="
+    const-string v1, "alpha"
 
     .line 14
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7033,12 +6668,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setAlpha(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "Gx4LHB4uDQAYCQ=="
+    const-string v1, "smallAlpha"
 
     .line 15
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7050,12 +6683,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setSmallAlpha(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "DAoEER8GAjEcGBsL"
+    const-string v1, "dynamicAlpha"
 
     .line 16
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7067,12 +6698,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setDynamicAlpha(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CxwGHwA="
+    const-string v1, "color"
 
     .line 17
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7084,12 +6713,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setColor(I)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GwMLExsBBg=="
+    const-string v1, "spacing"
 
     .line 18
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7101,12 +6728,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setSpacing(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "DAoEER8GAiMACQ=="
+    const-string v1, "dynamicSpa"
 
     .line 19
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7118,12 +6743,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setDynamicSpa(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GhweNh4AFjYZBhQPAg=="
+    const-string v1, "rotFlowFinger"
 
     .line 20
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7145,12 +6768,10 @@
     :goto_1
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setRotFlowFinger(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GhweEQYGDh4="
+    const-string v1, "rotation"
 
     .line 21
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7162,12 +6783,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setRotation(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "DAoEER8GAiIfHA=="
+    const-string v1, "dynamicRot"
 
     .line 22
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7179,12 +6798,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setDynamicRot(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GhwfHhYBBAMD"
+    const-string v1, "roundness"
 
     .line 23
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7196,12 +6813,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setRoundness(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "ABIYFBwKEgM="
+    const-string v1, "hardness"
 
     .line 24
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7213,12 +6828,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setHardness(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HBYSIxEODRU="
+    const-string v1, "texScale"
 
     .line 25
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7230,12 +6843,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setTexScale(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CgEfAxopDR8H"
+    const-string v1, "brushFlow"
 
     .line 26
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7247,12 +6858,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setBrushFlow(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "Gx4LHB4tEwUDADUGHwU="
+    const-string v1, "smallBrushFlow"
 
     .line 27
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7264,12 +6873,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setSmallBrushFlow(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "DAoEER8GAjICHQACNh4AFg=="
+    const-string v1, "dynamicBrushFlow"
 
     .line 28
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7281,12 +6888,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setDynamicBrushFlow(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CgEfAxopDR8HOx4FHwYH"
+    const-string v1, "brushFlowSmooth"
 
     .line 29
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7308,12 +6913,10 @@
     :goto_2
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setBrushFlowSmooth(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HQAPJBcX"
+    const-string v1, "useTex"
 
     .line 30
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7335,12 +6938,10 @@
     :goto_3
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setUseTex(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GhYcFQAcBCQVEA=="
+    const-string v1, "reverseTex"
 
     .line 31
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7362,12 +6963,10 @@
     :goto_4
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setReverseTex(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HQAPJBcXLhYWGxYe"
+    const-string v1, "useTexOffset"
 
     .line 32
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7389,12 +6988,10 @@
     :goto_5
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setUseTexOffset(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HQAPIxoOERU="
+    const-string v1, "useShape"
 
     .line 33
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7416,12 +7013,10 @@
     :goto_6
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setUseShape(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GhYcFQAcBCMYCQMP"
+    const-string v1, "reverseShape"
 
     .line 34
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7443,12 +7038,10 @@
     :goto_7
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setReverseShape(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CxwEBAAOEgQ="
+    const-string v1, "contrast"
 
     .line 35
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7460,12 +7053,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setContrast(I)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "DQELAxcd"
+    const-string v1, "eraser"
 
     .line 36
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7487,12 +7078,10 @@
     :goto_8
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setEraser(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "DBYaBBo="
+    const-string v1, "depth"
 
     .line 37
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7504,12 +7093,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setDepth(I)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GwYaAB0dFSACDQAZBQAK"
+    const-string v1, "supportPressure"
 
     .line 38
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7531,12 +7118,10 @@
     :goto_9
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setSupportPressure(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HhYY"
+    const-string v1, "ver"
 
     .line 39
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7548,12 +7133,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setVer(I)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GxsLABcsDhwfGg=="
+    const-string v1, "shapeColor"
 
     .line 40
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7575,12 +7158,10 @@
     :goto_a
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setShapeColor(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GBoSFR4/BB4="
+    const-string v1, "pixelPen"
 
     .line 41
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7602,12 +7183,10 @@
     :goto_b
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setPixelPen(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CgYDHBYmDw=="
+    const-string v1, "buildIn"
 
     .line 42
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7629,12 +7208,10 @@
     :goto_c
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setBuildIn(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GwIfEQAK"
+    const-string v1, "square"
 
     .line 43
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7661,11 +7238,9 @@
 
     move-result-object v1
 
-    const-string v4, "GhQIJB0uDQAYCQ=="
+    const-string v4, "rgbToAlpha"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-interface {p1, v4}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7691,12 +7266,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setRgbToAlpha(Lcom/google/protobuf/BoolValue$Builder;)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GwMPFRY/ExUDGw=="
+    const-string v1, "speedPress"
 
     .line 45
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7718,12 +7291,10 @@
     :goto_f
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setSpeedPress(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "ABwGHB0YNxEc"
+    const-string v1, "hollowVal"
 
     .line 46
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7735,12 +7306,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setHollowVal(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "ABwGHB0YIh8c"
+    const-string v1, "hollowCol"
 
     .line 47
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7752,12 +7321,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setHollowColor(I)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "ABwGHB0YIBwA"
+    const-string v1, "hollowAlp"
 
     .line 48
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7769,12 +7336,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setHollowAlpha(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "ABwGMR4fKB4U"
+    const-string v1, "holAlpInd"
 
     .line 49
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7796,12 +7361,10 @@
     :goto_10
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setHolAlpInd(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HAELHgECCAQ="
+    const-string v1, "transmit"
 
     .line 50
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7823,12 +7386,10 @@
     :goto_11
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setTransmit(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GAEPAwE9BAYVGgAP"
+    const-string v1, "pressReverse"
 
     .line 51
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7850,12 +7411,10 @@
     :goto_12
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setPressReverse(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GAEPAwE6EhUgDQEJFRwb"
+    const-string v1, "pressUsePercent"
 
     .line 52
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7877,12 +7436,10 @@
     :goto_13
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setPressUsePercent(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "Gx4LHB4tEwUDADUGHwU/BAITDR0e"
+    const-string v1, "smallBrushFlowPercent"
 
     .line 53
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7894,12 +7451,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setSmallBrushFlowPercent(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "Gx4LHB44CBQEACMPAhEKDwQ="
+    const-string v1, "smallWidthPercent"
 
     .line 54
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7911,12 +7466,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setSmallWidthPercent(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "Gx4PEQA8FQIVBhQeGA=="
+    const-string v1, "smearStrength"
 
     .line 55
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7928,12 +7481,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setSmearStrength(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GwMYFRML"
+    const-string v1, "spread"
 
     .line 56
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7955,12 +7506,10 @@
     :goto_14
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setSpread(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GwMYFRMLNxEc"
+    const-string v1, "spreadVal"
 
     .line 57
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7972,12 +7521,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setSpreadVal(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GwMYFRMLOSk="
+    const-string v1, "spreadXY"
 
     .line 58
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -7999,12 +7546,10 @@
     :goto_15
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setSpreadXY(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GwMYFRMLMR8ZBgcZ"
+    const-string v1, "spreadPoints"
 
     .line 59
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8016,12 +7561,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setSpreadPoints(I)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "DAoEER8GAiMAGhYLFCIACB4EGw=="
+    const-string v1, "dynamicSpreadPoints"
 
     .line 60
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8033,12 +7576,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setDynamicSpreadPoints(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "BwMPHjEADR8COhIEFA=="
+    const-string v1, "openColorRand"
 
     .line 61
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8060,12 +7601,10 @@
     :goto_16
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setOpenColorRand(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CxwGHwA9AB4UIA=="
+    const-string v1, "colorRandH"
 
     .line 62
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8077,12 +7616,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setColorRandH(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CxwGHwA9AB4UOw=="
+    const-string v1, "colorRandS"
 
     .line 63
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8094,12 +7631,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setColorRandS(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CxwGHwA9AB4UPg=="
+    const-string v1, "colorRandV"
 
     .line 64
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8111,12 +7646,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setColorRandV(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CR8GMgAaEhgiDRAe"
+    const-string v1, "allBrushRect"
 
     .line 65
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8138,12 +7671,10 @@
     :goto_17
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setAllBrushRect(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HQAPAjsL"
+    const-string v1, "userId"
 
     .line 66
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8155,12 +7686,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setUserId(Ljava/lang/String;)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CwEPEQYAEw=="
+    const-string v1, "creator"
 
     .line 67
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8172,12 +7701,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setCreator(Ljava/lang/String;)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GxwYBDsBBRUI"
+    const-string v1, "sortIndex"
 
     .line 68
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8189,12 +7716,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setSortIndex(I)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GhwfHhYhBAMDIBwYGQ=="
+    const-string v1, "roundNessHori"
 
     .line 69
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8216,12 +7741,10 @@
     :goto_18
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setRoundNessHori(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "Ch8PHhY7GAAV"
+    const-string v1, "blendType"
 
     .line 70
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8255,12 +7778,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setBlendType(Lnet/huanci/paintlib/model/BrushModel$BruBlendMode;)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GwcYHxwIDQk9AQs="
+    const-string v1, "stronglyMix"
 
     .line 73
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8272,12 +7793,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setStronglyMix(I)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HBYSMh4KDxQkEQMP"
+    const-string v1, "texBlendType"
 
     .line 74
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8311,12 +7830,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setTexBlendType(Lnet/huanci/paintlib/model/BrushModel$BruTexBlendMode;)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "ChwYFBcd"
+    const-string v1, "border"
 
     .line 77
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8338,12 +7855,10 @@
     :goto_19
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setBorder(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "ChwYFBcdNhkUHBs="
+    const-string v1, "borderWidth"
 
     .line 78
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8355,12 +7870,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setBorderWidth(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "ChwYFBcdMgQCDR0="
+    const-string v1, "borderStren"
 
     .line 79
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8372,12 +7885,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setBorderStrength(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "ChwYFBcdIxwVBhc+CQIK"
+    const-string v1, "borderBlendType"
 
     .line 80
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8411,12 +7922,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setBorderBlendMode(Lnet/huanci/paintlib/model/BrushModel$BruBlendMode;)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GxsLABcpCBwEDQE+CQIK"
+    const-string v1, "shapeFilterType"
 
     .line 83
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8428,12 +7937,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setShapeFilterType(I)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "BhwrMQ=="
+    const-string v1, "noAA"
 
     .line 84
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8455,12 +7962,10 @@
     :goto_1a
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setNoAA(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "Gx4PEQAjBB4="
+    const-string v1, "smearLen"
 
     .line 85
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8472,12 +7977,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setSmearLen(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "Gx4PEQA7AAAVGg=="
+    const-string v1, "smearTaper"
 
     .line 86
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8489,12 +7992,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setSmearTaper(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "Gx4PEQAtDQUC"
+    const-string v1, "smearBlur"
 
     .line 87
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8506,12 +8007,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setSmearBlur(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "BwMPHiYOERUC"
+    const-string v1, "openTaper"
 
     .line 88
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8533,12 +8032,10 @@
     :goto_1b
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setOpenTaper(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HBIaFQAqBxYVCwc="
+    const-string v1, "taperEffect"
 
     .line 89
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8560,12 +8057,10 @@
     :goto_1c
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setTaperEffect(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HBIaFQAnBBEUJBYEFwYH"
+    const-string v1, "taperHeadLength"
 
     .line 90
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8577,12 +8072,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setTaperHeadLength(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HBIaFQA7ABkcJBYEFwYH"
+    const-string v1, "taperTailLength"
 
     .line 91
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8594,12 +8087,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setTaperTailLength(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HBIaFQA8CAoV"
+    const-string v1, "taperSize"
 
     .line 92
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8611,12 +8102,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setTaperSize(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HBIaFQAgERETAQcT"
+    const-string v1, "taperOpacity"
 
     .line 93
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8628,12 +8117,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setTaperOpacity(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "Gx4FHwYHMgQCDR0NBBo="
+    const-string v1, "smoothStrength"
 
     .line 94
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8645,12 +8132,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setSmoothStrength(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "ABwcFQAsFAIDBwE5BAsDBA=="
+    const-string v1, "hoverCursorStyle"
 
     .line 95
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8662,12 +8147,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setHoverCursorStyle(I)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GBIDHgYsFAIDBwE5BAsDBA=="
+    const-string v1, "paintCursorStyle"
 
     .line 96
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8679,12 +8162,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setPaintCursorStyle(I)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "BhYdIwIOAhUzCR8+CQIK"
+    const-string v1, "newSpaceCalType"
 
     .line 97
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8706,12 +8187,10 @@
     :goto_1d
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setNewSpaceCalType(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GAEFBBcMFTMfGAo4GRUHFQ=="
+    const-string v1, "protectCopyRight"
 
     .line 98
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8733,12 +8212,10 @@
     :goto_1e
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setOpenCopyrightProtection(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "BwQEFQAmBQ=="
+    const-string v1, "ownerId"
 
     .line 99
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8750,12 +8227,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setOwnerId(I)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GxYGHBcdKBQ="
+    const-string v1, "sellerId"
 
     .line 100
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8767,12 +8242,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setMarketSellerId(I)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GxYGHBcdLxkTAw=="
+    const-string v1, "sellerNick"
 
     .line 101
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8784,12 +8257,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setMarketSellerNick(Ljava/lang/String;)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GhYEFBcdIh8FBgc="
+    const-string v1, "renderCount"
 
     .line 102
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8801,12 +8272,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setRenderCount(I)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CgEfMh4KDxQjHAEPHg=="
+    const-string v1, "bruBlendStren"
 
     .line 103
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8818,12 +8287,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setBruBlendStren(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CgEfJBcXMRkeDwMf"
+    const-string v1, "bruTexPingpu"
 
     .line 104
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8845,12 +8312,10 @@
     :goto_1f
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setBruTexPingpu(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HxIeFQAtDgIUDQE="
+    const-string v1, "waterBorder"
 
     .line 105
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8872,12 +8337,10 @@
     :goto_20
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setWaterEdge(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HxIeFQAtDgIUDQE5BAAKDw=="
+    const-string v1, "waterBorderStren"
 
     .line 106
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8889,12 +8352,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setWaterEdgeStren(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HxIeFQAtDgIUDQEoHBc8FQIVBg=="
+    const-string v1, "waterBorderBleStren"
 
     .line 107
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8906,12 +8367,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setWaterEdgeBleStren(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "BRoSMx0DLgAVBg=="
+    const-string v1, "mixColOpen"
 
     .line 108
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8933,12 +8392,10 @@
     :goto_21
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setMixColOpen(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "BRoSMx0DLRUe"
+    const-string v1, "mixColLen"
 
     .line 109
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8950,12 +8407,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setMixColLen(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "BRoSMx0DMgQCDR0="
+    const-string v1, "mixColStren"
 
     .line 110
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8967,12 +8422,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setMixColStren(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "BRoSMx0DNhEEOwcYFRw="
+    const-string v1, "mixColWatStren"
 
     .line 111
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -8984,12 +8437,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setMixColWatStren(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "BRoSMx0DLRkXAAc="
+    const-string v1, "mixColLight"
 
     .line 112
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9001,12 +8452,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setMixColLight(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "BRoSMx0DNREADQE="
+    const-string v1, "mixColTaper"
 
     .line 113
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9018,12 +8467,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setMixColTaper(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CxwGHwA9AB4UKw=="
+    const-string v1, "colorRandC"
 
     .line 114
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9035,12 +8482,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setColorRandC(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "BwMPHjEADR8COAEPAw=="
+    const-string v1, "openColorPres"
 
     .line 115
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9062,12 +8507,10 @@
     :goto_22
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setOpenColorPres(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CxwGHwA/ExUDIA=="
+    const-string v1, "colorPresH"
 
     .line 116
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9079,12 +8522,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setColorPresH(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CxwGHwA/ExUDOw=="
+    const-string v1, "colorPresS"
 
     .line 117
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9096,12 +8537,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setColorPresS(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CxwGHwA/ExUDPg=="
+    const-string v1, "colorPresV"
 
     .line 118
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9113,12 +8552,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setColorPresV(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CxwGHwA/ExUDKw=="
+    const-string v1, "colorPresC"
 
     .line 119
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9130,12 +8567,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setColorPresC(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GxsLABc9DgQkEQMP"
+    const-string v1, "shapeRotType"
 
     .line 120
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9169,12 +8604,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setShapeRotType(Lnet/huanci/paintlib/model/BrushModel$ShapeRotType;)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "Gx4PEQAjCBcYHA=="
+    const-string v1, "smearLight"
 
     .line 123
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9186,12 +8619,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setSmearLight(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "DhoEFxcdMQIVGwA="
+    const-string v1, "fingerPress"
 
     .line 124
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9203,12 +8634,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setFingerPress(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HQAPNAcODTICHQAC"
+    const-string v1, "useDualBrush"
 
     .line 125
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9230,12 +8659,10 @@
     :goto_23
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setUseDualBrush(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "DAYLHDAdFAMYIRc="
+    const-string v1, "dualBrushId"
 
     .line 126
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9247,12 +8674,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setDualBrushId(Ljava/lang/String;)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "DAYLHDADBB4UJRwOFQ=="
+    const-string v1, "dualBlendMode"
 
     .line 127
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9286,12 +8711,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setDualBlendMode(Lnet/huanci/paintlib/model/BrushModel$DualBruBlendMode;)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "DBYaBBpd"
+    const-string v1, "depth2"
 
     .line 130
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9303,12 +8726,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setDepth2(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "DAoEER8GAjQVGAcCQg=="
+    const-string v1, "dynamicDepth2"
 
     .line 131
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9320,12 +8741,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setDynamicDepth2(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "BwMLExsbGCMdBxweGA=="
+    const-string v1, "opacitySmooth"
 
     .line 132
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9347,12 +8766,10 @@
     :goto_24
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setOpacitySmooth(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "DAoEER8GAjYcAQMy"
+    const-string v1, "dynamicFlipX"
 
     .line 133
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9374,12 +8791,10 @@
     :goto_25
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setShapeDynamicFlipX(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "DAoEER8GAjYcAQMz"
+    const-string v1, "dynamicFlipY"
 
     .line 134
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9401,12 +8816,10 @@
     :goto_26
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setShapeDynamicFlipY(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "DR0NGRwKNxUC"
+    const-string v1, "engineVer"
 
     .line 135
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9418,12 +8831,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setEngineVer(I)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HxIeFQAtDgIUDQEuFQIbCQ=="
+    const-string v1, "waterBorderDepth"
 
     .line 136
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9435,12 +8846,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setWaterColorDepth(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GhwfHhYhBAMDLAoEER8GAg=="
+    const-string v1, "roundNessDynamic"
 
     .line 137
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9452,12 +8861,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setRoundnessDynamic(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HBYSPxQJEhUEPkE="
+    const-string v1, "texOffsetV2"
 
     .line 138
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9469,12 +8876,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setTexOffsetV2(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HBYSIh0bIB4XBBY="
+    const-string v1, "texRotAngle"
 
     .line 139
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9486,12 +8891,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setTexRotAngle(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HBYSPxQJEhUEPAoaFQ=="
+    const-string v1, "texOffsetType"
 
     .line 140
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9513,12 +8916,10 @@
     :goto_27
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setTexOffsetType(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "DhoEFxcdMQIVGzULFBc="
+    const-string v1, "fingerPresFade"
 
     .line 141
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9540,12 +8941,10 @@
     :goto_28
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setFingerPressuFade(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CgEfJyEMABw="
+    const-string v1, "bruWScal"
 
     .line 142
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9557,12 +8956,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setBruWScale(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CgEfJz8OGSMTCR8="
+    const-string v1, "bruWMaxScal"
 
     .line 143
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9574,12 +8971,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setBruWMaxScale(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CxwGHwA/ExUDGz4DHiI="
+    const-string v1, "colorPressMinP"
 
     .line 144
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9591,12 +8986,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setColorPresMinP(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GhwfHhYhBAM9AR0="
+    const-string v1, "roundNesMin"
 
     .line 145
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9608,12 +9001,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setRoundnessMin(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HxoOBBo/ExUDLgYE"
+    const-string v1, "widthPresFun"
 
     .line 146
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9625,12 +9016,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setWidthPressFunc(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "Dh8FByIdBAM2HR0="
+    const-string v1, "flowPresFun"
 
     .line 147
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9642,12 +9031,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setFlowPressFunc(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "CxwHFTQdDh0="
+    const-string v1, "comeFrom"
 
     .line 148
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9681,12 +9068,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setComeFrom(Lnet/huanci/paintlib/model/BrushModel$ComeFrom;)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "AQArAwEGEgQyGgYZGA=="
+    const-string v1, "isAssistBrush"
 
     .line 151
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9708,12 +9093,10 @@
     :goto_29
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setIsAssistBrush(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HQAPJBcXIh8cBwE="
+    const-string v1, "useTexColor"
 
     .line 152
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9735,12 +9118,10 @@
     :goto_2a
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setUseTexColor(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HBYSIxMCETMVBgcPAg=="
+    const-string v1, "texSampCenter"
 
     .line 153
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9762,12 +9143,10 @@
     :goto_2b
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setTexSampCenter(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HBYSNAAOBj8WDgAPBA=="
+    const-string v1, "texDragOffset"
 
     .line 154
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9779,12 +9158,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setTexDragOffset(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HBYSPxQJEhUEJBoEFSABBQ=="
+    const-string v1, "texOffsetLineRnd"
 
     .line 155
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9806,12 +9183,10 @@
     :goto_2c
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setTexOffsetLineRnd(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "AQA5BAAAChUyGgY="
+    const-string v1, "isStrokeBru"
 
     .line 156
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9833,12 +9208,10 @@
     :goto_2d
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setIsStrokeBru(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "HQAPIwYdDhsV"
+    const-string v1, "useStroke"
 
     .line 157
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9860,12 +9233,10 @@
     :goto_2e
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setNoUseStroke(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GwcYHxkKIwIFGxsjFA=="
+    const-string v1, "strokeBrushId"
 
     .line 158
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9877,12 +9248,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setStrokeBrushId(Ljava/lang/String;)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GwcYHxkKNhkUHBs="
+    const-string v1, "strokeWidth"
 
     .line 159
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9894,12 +9263,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setStrokeWidth(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GwcYHxkKIh8cBwEjHhY="
+    const-string v1, "strokeColorInd"
 
     .line 160
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9921,12 +9288,10 @@
     :goto_2f
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setStrokeColorInd(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "DhoGHDMDERgR"
+    const-string v1, "fillAlpha"
 
     .line 161
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9938,12 +9303,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setFillAlpha(F)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "Ch8fAiEbBAA="
+    const-string v1, "blurStep"
 
     .line 162
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9955,12 +9318,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setBlurStep(I)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "Ch8fAiEGGxU="
+    const-string v1, "blurSize"
 
     .line 163
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9972,12 +9333,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setBlurSize(I)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GhQIMQEcCAMEKxwGIxEO"
+    const-string v1, "rgbAssistColSca"
 
     .line 164
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -9999,12 +9358,10 @@
     :goto_30
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->setRgbAssiColScal(Z)Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;
 
-    const-string v1, "GhoIEh0B"
+    const-string v1, "ribbon"
 
     .line 165
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -10043,11 +9400,9 @@
     :try_start_0
     iget-object v0, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v2, "GxYGFREbQQAbDzoOUBQdDh1QHBE1EgAaEhglGxYYUAUHBAIVSBoOTU0="
+    const-string v2, "select pkgId from tb_brushUser where id=?"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x1
 
@@ -10082,12 +9437,10 @@
 
     if-eqz v0, :cond_1
 
-    const-string v0, "GBgNORY="
+    const-string v0, "pkgId"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-interface {p1, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -10169,11 +9522,9 @@
     :try_start_0
     iget-object v2, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v3, "GxYGFREbQVpQDgEFHVIbAy8SGgYZGAIEBlAHABYYFVIcABwZED8PERRSXlAfGhcPAlINGFADBwEeORwLBAhQLDY5M1IDCB0ZHFNb"
+    const-string v3, "select * from tb_brushpkg where salixLeaf=? order by sortIndex DESC limit 1"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -10221,12 +9572,10 @@
     .line 5
     invoke-interface {v1}, Landroid/database/Cursor;->moveToNext()Z
 
-    const-string p1, "GxwYBDsBBRUI"
+    const-string p1, "sortIndex"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-interface {v1, p1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -10319,11 +9668,9 @@
     .line 2
     iget-object p1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string p2, "GxYGFREbQVpQDgEFHVIbAy8SGgYZGDYKBxEFBAdKBxoKExVQGBgNORZSXlAfGhcPAlINGFADBwEeORwLBAg="
+    const-string p2, "select * from tb_brushDefault where pkgId=? order by sortIndex"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2, v1}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -10335,11 +9682,9 @@
     :cond_0
     iget-object p1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string p2, "GxYGFREbQVpQDgEFHVIbAy8SGgYZGCccBAJQHxsPAhdPERsXIRdXT1IAExQVGlMICVIcDgIEIR0OFQo="
+    const-string p2, "select * from tb_brushUser where pkgId=? order by sortIndex"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2, v1}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -10412,11 +9757,11 @@
 
     invoke-direct {v0}, Landroid/content/ContentValues;-><init>()V
 
-    const-string v1, "DR0NGRwKNxUC"
+    const-string v1, "engineVer"
 
-    const-string v2, "CwEPEQYAEw=="
+    const-string v2, "creator"
 
-    const-string v3, "BhIHFQ=="
+    const-string v3, "name"
 
     const/4 v4, 0x1
 
@@ -10440,12 +9785,10 @@
     if-nez p3, :cond_1
 
     :cond_0
-    const-string p3, "ARc="
+    const-string p3, "id"
 
     .line 3
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getId()Ljava/lang/String;
 
@@ -10472,12 +9815,10 @@
     if-nez p3, :cond_3
 
     :cond_2
-    const-string p3, "GBgNORY="
+    const-string p3, "pkgId"
 
     .line 5
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getPkgId()Ljava/lang/String;
 
@@ -10505,9 +9846,8 @@
 
     .line 7
     :cond_4
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
+    move-object/16 p3, v3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getName()Ljava/lang/String;
 
@@ -10534,12 +9874,10 @@
     if-nez p3, :cond_7
 
     :cond_6
-    const-string p3, "ARAFHiIOFRg="
+    const-string p3, "iconPath"
 
     .line 9
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getIconPath()Ljava/lang/String;
 
@@ -10562,12 +9900,10 @@
     if-eq p3, v3, :cond_9
 
     :cond_8
-    const-string p3, "AQA8GQEGAxwV"
+    const-string p3, "isVisible"
 
     .line 11
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getIsVisible()Z
 
@@ -10598,12 +9934,10 @@
     if-nez p3, :cond_b
 
     :cond_a
-    const-string p3, "HBYSIBMbCQ=="
+    const-string p3, "texPath"
 
     .line 13
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getTexPath()Ljava/lang/String;
 
@@ -10630,12 +9964,10 @@
     if-nez p3, :cond_d
 
     :cond_c
-    const-string p3, "BRIZGyYKGSARHBs="
+    const-string p3, "maskTexPath"
 
     .line 15
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getMaskTexPath()Ljava/lang/String;
 
@@ -10662,12 +9994,10 @@
     if-eqz p3, :cond_f
 
     :cond_e
-    const-string p3, "HxoOBBo="
+    const-string p3, "width"
 
     .line 17
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getWidth()F
 
@@ -10698,12 +10028,10 @@
     if-eqz p3, :cond_11
 
     :cond_10
-    const-string p3, "Gx4LHB44CBQEAA=="
+    const-string p3, "smallWidth"
 
     .line 19
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSmallWidth()F
 
@@ -10734,12 +10062,10 @@
     if-eqz p3, :cond_13
 
     :cond_12
-    const-string p3, "DAoEER8GAicZDAcC"
+    const-string p3, "dynamicWidth"
 
     .line 21
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getDynamicWidth()F
 
@@ -10770,12 +10096,10 @@
     if-eqz p3, :cond_15
 
     :cond_14
-    const-string p3, "BRoEJxsLFRg="
+    const-string p3, "minWidth"
 
     .line 23
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getMinWidth()F
 
@@ -10806,12 +10130,10 @@
     if-eqz p3, :cond_17
 
     :cond_16
-    const-string p3, "BRISJxsLFRg="
+    const-string p3, "maxWidth"
 
     .line 25
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getMaxWidth()F
 
@@ -10842,12 +10164,10 @@
     if-eqz p3, :cond_19
 
     :cond_18
-    const-string p3, "CR8aGBM="
+    const-string p3, "alpha"
 
     .line 27
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getAlpha()F
 
@@ -10878,12 +10198,10 @@
     if-eqz p3, :cond_1b
 
     :cond_1a
-    const-string p3, "Gx4LHB4uDQAYCQ=="
+    const-string p3, "smallAlpha"
 
     .line 29
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSmallAlpha()F
 
@@ -10914,12 +10232,10 @@
     if-eqz p3, :cond_1d
 
     :cond_1c
-    const-string p3, "DAoEER8GAjEcGBsL"
+    const-string p3, "dynamicAlpha"
 
     .line 31
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getDynamicAlpha()F
 
@@ -10946,12 +10262,10 @@
     if-eq p3, v3, :cond_1f
 
     :cond_1e
-    const-string p3, "CxwGHwA="
+    const-string p3, "color"
 
     .line 33
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getColor()I
 
@@ -10982,12 +10296,10 @@
     if-eqz p3, :cond_21
 
     :cond_20
-    const-string p3, "GwMLExsBBg=="
+    const-string p3, "spacing"
 
     .line 35
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSpacing()F
 
@@ -11018,12 +10330,10 @@
     if-eqz p3, :cond_23
 
     :cond_22
-    const-string p3, "DAoEER8GAiMACQ=="
+    const-string p3, "dynamicSpa"
 
     .line 37
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getDynamicSpa()F
 
@@ -11050,12 +10360,10 @@
     if-eq p3, v3, :cond_25
 
     :cond_24
-    const-string p3, "GhweNh4AFjYZBhQPAg=="
+    const-string p3, "rotFlowFinger"
 
     .line 39
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getRotFlowFinger()Z
 
@@ -11086,12 +10394,10 @@
     if-eqz p3, :cond_27
 
     :cond_26
-    const-string p3, "GhweEQYGDh4="
+    const-string p3, "rotation"
 
     .line 41
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getRotation()F
 
@@ -11122,12 +10428,10 @@
     if-eqz p3, :cond_29
 
     :cond_28
-    const-string p3, "DAoEER8GAiIfHA=="
+    const-string p3, "dynamicRot"
 
     .line 43
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getDynamicRot()F
 
@@ -11158,12 +10462,10 @@
     if-eqz p3, :cond_2b
 
     :cond_2a
-    const-string p3, "GhwfHhYBBAMD"
+    const-string p3, "roundness"
 
     .line 45
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getRoundness()F
 
@@ -11194,12 +10496,10 @@
     if-eqz p3, :cond_2d
 
     :cond_2c
-    const-string p3, "ABIYFBwKEgM="
+    const-string p3, "hardness"
 
     .line 47
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getHardness()F
 
@@ -11230,12 +10530,10 @@
     if-eqz p3, :cond_2f
 
     :cond_2e
-    const-string p3, "HBYSIxEODRU="
+    const-string p3, "texScale"
 
     .line 49
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getTexScale()F
 
@@ -11266,12 +10564,10 @@
     if-eqz p3, :cond_31
 
     :cond_30
-    const-string p3, "CgEfAxopDR8H"
+    const-string p3, "brushFlow"
 
     .line 51
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getBrushFlow()F
 
@@ -11302,12 +10598,10 @@
     if-eqz p3, :cond_33
 
     :cond_32
-    const-string p3, "Gx4LHB4tEwUDADUGHwU="
+    const-string p3, "smallBrushFlow"
 
     .line 53
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSmallBrushFlow()F
 
@@ -11338,12 +10632,10 @@
     if-eqz p3, :cond_35
 
     :cond_34
-    const-string p3, "DAoEER8GAjICHQACNh4AFg=="
+    const-string p3, "dynamicBrushFlow"
 
     .line 55
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getDynamicBrushFlow()F
 
@@ -11370,12 +10662,10 @@
     if-eq p3, v3, :cond_37
 
     :cond_36
-    const-string p3, "CgEfAxopDR8HOx4FHwYH"
+    const-string p3, "brushFlowSmooth"
 
     .line 57
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getBrushFlowSmooth()Z
 
@@ -11402,12 +10692,10 @@
     if-eq p3, v3, :cond_39
 
     :cond_38
-    const-string p3, "HQAPJBcX"
+    const-string p3, "useTex"
 
     .line 59
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getUseTex()Z
 
@@ -11434,12 +10722,10 @@
     if-eq p3, v3, :cond_3b
 
     :cond_3a
-    const-string p3, "GhYcFQAcBCQVEA=="
+    const-string p3, "reverseTex"
 
     .line 61
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getReverseTex()Z
 
@@ -11466,12 +10752,10 @@
     if-eq p3, v3, :cond_3d
 
     :cond_3c
-    const-string p3, "HQAPJBcXLhYWGxYe"
+    const-string p3, "useTexOffset"
 
     .line 63
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getUseTexOffset()Z
 
@@ -11498,12 +10782,10 @@
     if-eq p3, v3, :cond_3f
 
     :cond_3e
-    const-string p3, "HQAPIxoOERU="
+    const-string p3, "useShape"
 
     .line 65
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getUseShape()Z
 
@@ -11530,12 +10812,10 @@
     if-eq p3, v3, :cond_41
 
     :cond_40
-    const-string p3, "GhYcFQAcBCMYCQMP"
+    const-string p3, "reverseShape"
 
     .line 67
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getReverseShape()Z
 
@@ -11562,12 +10842,10 @@
     if-eq p3, v3, :cond_43
 
     :cond_42
-    const-string p3, "CxwEBAAOEgQ="
+    const-string p3, "contrast"
 
     .line 69
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getContrast()I
 
@@ -11594,12 +10872,10 @@
     if-eq p3, v3, :cond_45
 
     :cond_44
-    const-string p3, "DQELAxcd"
+    const-string p3, "eraser"
 
     .line 71
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getEraser()Z
 
@@ -11626,12 +10902,10 @@
     if-eq p3, v3, :cond_47
 
     :cond_46
-    const-string p3, "DBYaBBo="
+    const-string p3, "depth"
 
     .line 73
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getDepth()I
 
@@ -11658,12 +10932,10 @@
     if-eq p3, v3, :cond_49
 
     :cond_48
-    const-string p3, "GwYaAB0dFSACDQAZBQAK"
+    const-string p3, "supportPressure"
 
     .line 75
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSupportPressure()Z
 
@@ -11690,12 +10962,10 @@
     if-eq p3, v3, :cond_4b
 
     :cond_4a
-    const-string p3, "HhYY"
+    const-string p3, "ver"
 
     .line 77
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getVer()I
 
@@ -11722,12 +10992,10 @@
     if-eq p3, v3, :cond_4d
 
     :cond_4c
-    const-string p3, "GxsLABcsDhwfGg=="
+    const-string p3, "shapeColor"
 
     .line 79
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getShapeColor()Z
 
@@ -11754,12 +11022,10 @@
     if-eq p3, v3, :cond_4f
 
     :cond_4e
-    const-string p3, "GBoSFR4/BB4="
+    const-string p3, "pixelPen"
 
     .line 81
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getPixelPen()Z
 
@@ -11786,12 +11052,10 @@
     if-eq p3, v3, :cond_51
 
     :cond_50
-    const-string p3, "CgYDHBYmDw=="
+    const-string p3, "buildIn"
 
     .line 83
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getBuildIn()Z
 
@@ -11818,12 +11082,10 @@
     if-eq p3, v3, :cond_53
 
     :cond_52
-    const-string p3, "GwIfEQAK"
+    const-string p3, "square"
 
     .line 85
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSquare()Z
 
@@ -11858,12 +11120,10 @@
     if-eq p3, v3, :cond_55
 
     :cond_54
-    const-string p3, "GhQIJB0uDQAYCQ=="
+    const-string p3, "rgbToAlpha"
 
     .line 87
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getRgbToAlpha()Lcom/google/protobuf/BoolValue;
 
@@ -11894,12 +11154,10 @@
     if-eq p3, v3, :cond_57
 
     :cond_56
-    const-string p3, "GwMPFRY/ExUDGw=="
+    const-string p3, "speedPress"
 
     .line 89
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSpeedPress()Z
 
@@ -11930,12 +11188,10 @@
     if-eqz p3, :cond_59
 
     :cond_58
-    const-string p3, "ABwGHB0YNxEc"
+    const-string p3, "hollowVal"
 
     .line 91
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getHollowVal()F
 
@@ -11970,12 +11226,10 @@
     if-eqz p3, :cond_5b
 
     :cond_5a
-    const-string p3, "ABwGHB0YIh8c"
+    const-string p3, "hollowCol"
 
     .line 93
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getHollowColor()I
 
@@ -12006,12 +11260,10 @@
     if-eqz p3, :cond_5d
 
     :cond_5c
-    const-string p3, "ABwGHB0YIBwA"
+    const-string p3, "hollowAlp"
 
     .line 95
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getHollowAlpha()F
 
@@ -12038,12 +11290,10 @@
     if-eq p3, v3, :cond_5f
 
     :cond_5e
-    const-string p3, "ABwGMR4fKB4U"
+    const-string p3, "holAlpInd"
 
     .line 97
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getHolAlpInd()Z
 
@@ -12070,12 +11320,10 @@
     if-eq p3, v3, :cond_61
 
     :cond_60
-    const-string p3, "HAELHgECCAQ="
+    const-string p3, "transmit"
 
     .line 99
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getTransmit()Z
 
@@ -12102,12 +11350,10 @@
     if-eq p3, v3, :cond_63
 
     :cond_62
-    const-string p3, "GAEPAwE9BAYVGgAP"
+    const-string p3, "pressReverse"
 
     .line 101
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getPressReverse()Z
 
@@ -12134,12 +11380,10 @@
     if-eq p3, v3, :cond_65
 
     :cond_64
-    const-string p3, "GAEPAwE6EhUgDQEJFRwb"
+    const-string p3, "pressUsePercent"
 
     .line 103
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getPressUsePercent()Z
 
@@ -12170,12 +11414,10 @@
     if-eqz p3, :cond_67
 
     :cond_66
-    const-string p3, "Gx4LHB4tEwUDADUGHwU/BAITDR0e"
+    const-string p3, "smallBrushFlowPercent"
 
     .line 105
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSmallBrushFlowPercent()F
 
@@ -12206,12 +11448,10 @@
     if-eqz p3, :cond_69
 
     :cond_68
-    const-string p3, "Gx4LHB44CBQEACMPAhEKDwQ="
+    const-string p3, "smallWidthPercent"
 
     .line 107
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSmallWidthPercent()F
 
@@ -12242,12 +11482,10 @@
     if-eqz p3, :cond_6b
 
     :cond_6a
-    const-string p3, "Gx4PEQA8FQIVBhQeGA=="
+    const-string p3, "smearStrength"
 
     .line 109
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSmearStrength()F
 
@@ -12274,12 +11512,10 @@
     if-eq p3, v3, :cond_6d
 
     :cond_6c
-    const-string p3, "GwMYFRML"
+    const-string p3, "spread"
 
     .line 111
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSpread()Z
 
@@ -12310,12 +11546,10 @@
     if-eqz p3, :cond_6f
 
     :cond_6e
-    const-string p3, "GwMYFRMLNxEc"
+    const-string p3, "spreadVal"
 
     .line 113
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSpreadVal()F
 
@@ -12342,12 +11576,10 @@
     if-eq p3, v3, :cond_71
 
     :cond_70
-    const-string p3, "GwMYFRMLOSk="
+    const-string p3, "spreadXY"
 
     .line 115
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSpreadXY()Z
 
@@ -12374,12 +11606,10 @@
     if-eq p3, v3, :cond_73
 
     :cond_72
-    const-string p3, "GwMYFRMLMR8ZBgcZ"
+    const-string p3, "spreadPoints"
 
     .line 117
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSpreadPoints()I
 
@@ -12410,12 +11640,10 @@
     if-eqz p3, :cond_75
 
     :cond_74
-    const-string p3, "DAoEER8GAiMAGhYLFCIACB4EGw=="
+    const-string p3, "dynamicSpreadPoints"
 
     .line 119
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getDynamicSpreadPoints()F
 
@@ -12442,12 +11670,10 @@
     if-eq p3, v3, :cond_77
 
     :cond_76
-    const-string p3, "BwMPHjEADR8COhIEFA=="
+    const-string p3, "openColorRand"
 
     .line 121
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getOpenColorRand()Z
 
@@ -12478,12 +11704,10 @@
     if-eqz p3, :cond_79
 
     :cond_78
-    const-string p3, "CxwGHwA9AB4UIA=="
+    const-string p3, "colorRandH"
 
     .line 123
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getColorRandH()F
 
@@ -12514,12 +11738,10 @@
     if-eqz p3, :cond_7b
 
     :cond_7a
-    const-string p3, "CxwGHwA9AB4UOw=="
+    const-string p3, "colorRandS"
 
     .line 125
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getColorRandS()F
 
@@ -12550,12 +11772,10 @@
     if-eqz p3, :cond_7d
 
     :cond_7c
-    const-string p3, "CxwGHwA9AB4UPg=="
+    const-string p3, "colorRandV"
 
     .line 127
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getColorRandV()F
 
@@ -12582,12 +11802,10 @@
     if-eq p3, v3, :cond_7f
 
     :cond_7e
-    const-string p3, "CR8GMgAaEhgiDRAe"
+    const-string p3, "allBrushRect"
 
     .line 129
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getAllBrushRect()Z
 
@@ -12618,12 +11836,10 @@
     if-nez p3, :cond_81
 
     :cond_80
-    const-string p3, "HQAPAjsL"
+    const-string p3, "userId"
 
     .line 131
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getUserId()Ljava/lang/String;
 
@@ -12651,9 +11867,8 @@
 
     .line 133
     :cond_82
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
+    move-object/16 p3, v2
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getCreator()Ljava/lang/String;
 
@@ -12676,12 +11891,10 @@
     if-eq p3, v2, :cond_85
 
     :cond_84
-    const-string p3, "GxwYBDsBBRUI"
+    const-string p3, "sortIndex"
 
     .line 135
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSortIndex()I
 
@@ -12708,12 +11921,10 @@
     if-eq p3, v2, :cond_87
 
     :cond_86
-    const-string p3, "GhwfHhYhBAMDIBwYGQ=="
+    const-string p3, "roundNessHori"
 
     .line 137
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getRoundNessHori()Z
 
@@ -12740,12 +11951,10 @@
     if-eq p3, v2, :cond_89
 
     :cond_88
-    const-string p3, "Ch8PHhY7GAAV"
+    const-string p3, "blendType"
 
     .line 139
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getBlendTypeValue()I
 
@@ -12772,12 +11981,10 @@
     if-eq p3, v2, :cond_8b
 
     :cond_8a
-    const-string p3, "GwcYHxwIDQk9AQs="
+    const-string p3, "stronglyMix"
 
     .line 141
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getStronglyMix()I
 
@@ -12804,12 +12011,10 @@
     if-eq p3, v2, :cond_8d
 
     :cond_8c
-    const-string p3, "ChwYFBcd"
+    const-string p3, "border"
 
     .line 143
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getBorder()Z
 
@@ -12838,12 +12043,10 @@
     if-eqz p3, :cond_8f
 
     :cond_8e
-    const-string p3, "ChwYFBcdNhkUHBs="
+    const-string p3, "borderWidth"
 
     .line 145
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getBorderWidth()F
 
@@ -12872,12 +12075,10 @@
     if-eqz p3, :cond_91
 
     :cond_90
-    const-string p3, "ChwYFBcdMgQCDR0="
+    const-string p3, "borderStren"
 
     .line 147
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getBorderStrength()F
 
@@ -12904,12 +12105,10 @@
     if-eq p3, v2, :cond_93
 
     :cond_92
-    const-string p3, "ChwYFBcdIxwVBhc+CQIK"
+    const-string p3, "borderBlendType"
 
     .line 149
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getBorderBlendModeValue()I
 
@@ -12936,12 +12135,10 @@
     if-eq p3, v2, :cond_95
 
     :cond_94
-    const-string p3, "GxsLABcpCBwEDQE+CQIK"
+    const-string p3, "shapeFilterType"
 
     .line 151
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getShapeFilterType()I
 
@@ -12968,12 +12165,10 @@
     if-eq p3, v2, :cond_97
 
     :cond_96
-    const-string p3, "HBYSMh4KDxQkEQMP"
+    const-string p3, "texBlendType"
 
     .line 153
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getTexBlendTypeValue()I
 
@@ -13000,12 +12195,10 @@
     if-eq p3, v2, :cond_99
 
     :cond_98
-    const-string p3, "BhwrMQ=="
+    const-string p3, "noAA"
 
     .line 155
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getNoAA()Z
 
@@ -13036,12 +12229,10 @@
     if-eqz p3, :cond_9b
 
     :cond_9a
-    const-string p3, "Gx4PEQAjBB4="
+    const-string p3, "smearLen"
 
     .line 157
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSmearLen()F
 
@@ -13072,12 +12263,10 @@
     if-eqz p3, :cond_9d
 
     :cond_9c
-    const-string p3, "Gx4PEQA7AAAVGg=="
+    const-string p3, "smearTaper"
 
     .line 159
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSmearTaper()F
 
@@ -13108,12 +12297,10 @@
     if-eqz p3, :cond_9f
 
     :cond_9e
-    const-string p3, "Gx4PEQAtDQUC"
+    const-string p3, "smearBlur"
 
     .line 161
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSmearBlur()F
 
@@ -13140,12 +12327,10 @@
     if-eq p3, v2, :cond_a1
 
     :cond_a0
-    const-string p3, "BwMPHiYOERUC"
+    const-string p3, "openTaper"
 
     .line 163
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getOpenTaper()Z
 
@@ -13172,12 +12357,10 @@
     if-eq p3, v2, :cond_a3
 
     :cond_a2
-    const-string p3, "HBIaFQAqBxYVCwc="
+    const-string p3, "taperEffect"
 
     .line 165
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getTaperEffect()Z
 
@@ -13208,12 +12391,10 @@
     if-eqz p3, :cond_a5
 
     :cond_a4
-    const-string p3, "HBIaFQAnBBEUJBYEFwYH"
+    const-string p3, "taperHeadLength"
 
     .line 167
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getTaperHeadLength()F
 
@@ -13244,12 +12425,10 @@
     if-eqz p3, :cond_a7
 
     :cond_a6
-    const-string p3, "HBIaFQA7ABkcJBYEFwYH"
+    const-string p3, "taperTailLength"
 
     .line 169
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getTaperTailLength()F
 
@@ -13280,12 +12459,10 @@
     if-eqz p3, :cond_a9
 
     :cond_a8
-    const-string p3, "HBIaFQA8CAoV"
+    const-string p3, "taperSize"
 
     .line 171
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getTaperSize()F
 
@@ -13316,12 +12493,10 @@
     if-eqz p3, :cond_ab
 
     :cond_aa
-    const-string p3, "HBIaFQAgERETAQcT"
+    const-string p3, "taperOpacity"
 
     .line 173
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getTaperOpacity()F
 
@@ -13352,12 +12527,10 @@
     if-eqz p3, :cond_ad
 
     :cond_ac
-    const-string p3, "Gx4FHwYHMgQCDR0NBBo="
+    const-string p3, "smoothStrength"
 
     .line 175
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSmoothStrength()F
 
@@ -13384,12 +12557,10 @@
     if-eq p3, v2, :cond_af
 
     :cond_ae
-    const-string p3, "ABwcFQAsFAIDBwE5BAsDBA=="
+    const-string p3, "hoverCursorStyle"
 
     .line 177
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getHoverCursorStyle()I
 
@@ -13416,12 +12587,10 @@
     if-eq p3, v2, :cond_b1
 
     :cond_b0
-    const-string p3, "GBIDHgYsFAIDBwE5BAsDBA=="
+    const-string p3, "paintCursorStyle"
 
     .line 179
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getPaintCursorStyle()I
 
@@ -13448,12 +12617,10 @@
     if-eq p3, v2, :cond_b3
 
     :cond_b2
-    const-string p3, "BhYdIwIOAhUzCR8+CQIK"
+    const-string p3, "newSpaceCalType"
 
     .line 181
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getNewSpaceCalType()Z
 
@@ -13480,12 +12647,10 @@
     if-eq p3, v2, :cond_b5
 
     :cond_b4
-    const-string p3, "GAEFBBcMFTMfGAo4GRUHFQ=="
+    const-string p3, "protectCopyRight"
 
     .line 183
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getOpenCopyrightProtection()Z
 
@@ -13512,12 +12677,10 @@
     if-eq p3, v2, :cond_b7
 
     :cond_b6
-    const-string p3, "BwQEFQAmBQ=="
+    const-string p3, "ownerId"
 
     .line 185
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getOwnerId()I
 
@@ -13544,12 +12707,10 @@
     if-eq p3, v2, :cond_b9
 
     :cond_b8
-    const-string p3, "GxYGHBcdKBQ="
+    const-string p3, "sellerId"
 
     .line 187
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getMarketSellerId()I
 
@@ -13580,12 +12741,10 @@
     if-nez p3, :cond_bb
 
     :cond_ba
-    const-string p3, "GxYGHBcdLxkTAw=="
+    const-string p3, "sellerNick"
 
     .line 189
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getMarketSellerNick()Ljava/lang/String;
 
@@ -13608,12 +12767,10 @@
     if-eq p3, v2, :cond_bd
 
     :cond_bc
-    const-string p3, "GhYEFBcdIh8FBgc="
+    const-string p3, "renderCount"
 
     .line 191
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getRenderCount()I
 
@@ -13642,12 +12799,10 @@
     if-eqz p3, :cond_bf
 
     :cond_be
-    const-string p3, "CgEfMh4KDxQjHAEPHg=="
+    const-string p3, "bruBlendStren"
 
     .line 193
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getBruBlendStren()F
 
@@ -13674,12 +12829,10 @@
     if-eq p3, v2, :cond_c1
 
     :cond_c0
-    const-string p3, "CgEfJBcXMRkeDwMf"
+    const-string p3, "bruTexPingpu"
 
     .line 195
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getBruTexPingpu()Z
 
@@ -13706,12 +12859,10 @@
     if-eq p3, v2, :cond_c3
 
     :cond_c2
-    const-string p3, "HxIeFQAtDgIUDQE="
+    const-string p3, "waterBorder"
 
     .line 197
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getWaterEdge()Z
 
@@ -13740,12 +12891,10 @@
     if-eqz p3, :cond_c5
 
     :cond_c4
-    const-string p3, "HxIeFQAtDgIUDQE5BAAKDw=="
+    const-string p3, "waterBorderStren"
 
     .line 199
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getWaterEdgeStren()F
 
@@ -13774,12 +12923,10 @@
     if-eqz p3, :cond_c7
 
     :cond_c6
-    const-string p3, "HxIeFQAtDgIUDQEoHBc8FQIVBg=="
+    const-string p3, "waterBorderBleStren"
 
     .line 201
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getWaterEdgeBleStren()F
 
@@ -13806,12 +12953,10 @@
     if-eq p3, v2, :cond_c9
 
     :cond_c8
-    const-string p3, "BRoSMx0DLgAVBg=="
+    const-string p3, "mixColOpen"
 
     .line 203
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getMixColOpen()Z
 
@@ -13840,12 +12985,10 @@
     if-eqz p3, :cond_cb
 
     :cond_ca
-    const-string p3, "BRoSMx0DMgQCDR0="
+    const-string p3, "mixColStren"
 
     .line 205
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getMixColStren()F
 
@@ -13874,12 +13017,10 @@
     if-eqz p3, :cond_cd
 
     :cond_cc
-    const-string p3, "BRoSMx0DLRUe"
+    const-string p3, "mixColLen"
 
     .line 207
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getMixColLen()F
 
@@ -13908,12 +13049,10 @@
     if-eqz p3, :cond_cf
 
     :cond_ce
-    const-string p3, "BRoSMx0DNhEEOwcYFRw="
+    const-string p3, "mixColWatStren"
 
     .line 209
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getMixColWatStren()F
 
@@ -13942,12 +13081,10 @@
     if-eqz p3, :cond_d1
 
     :cond_d0
-    const-string p3, "BRoSMx0DLRkXAAc="
+    const-string p3, "mixColLight"
 
     .line 211
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getMixColLight()F
 
@@ -13976,12 +13113,10 @@
     if-eqz p3, :cond_d3
 
     :cond_d2
-    const-string p3, "BRoSMx0DNREADQE="
+    const-string p3, "mixColTaper"
 
     .line 213
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getMixColTaper()F
 
@@ -14012,12 +13147,10 @@
     if-eqz p3, :cond_d5
 
     :cond_d4
-    const-string p3, "CxwGHwA9AB4UKw=="
+    const-string p3, "colorRandC"
 
     .line 215
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getColorRandC()F
 
@@ -14044,12 +13177,10 @@
     if-eq p3, v2, :cond_d7
 
     :cond_d6
-    const-string p3, "BwMPHjEADR8COAEPAw=="
+    const-string p3, "openColorPres"
 
     .line 217
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getOpenColorPres()Z
 
@@ -14080,12 +13211,10 @@
     if-eqz p3, :cond_d9
 
     :cond_d8
-    const-string p3, "CxwGHwA/ExUDIA=="
+    const-string p3, "colorPresH"
 
     .line 219
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getColorPresH()F
 
@@ -14116,12 +13245,10 @@
     if-eqz p3, :cond_db
 
     :cond_da
-    const-string p3, "CxwGHwA/ExUDOw=="
+    const-string p3, "colorPresS"
 
     .line 221
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getColorPresS()F
 
@@ -14152,12 +13279,10 @@
     if-eqz p3, :cond_dd
 
     :cond_dc
-    const-string p3, "CxwGHwA/ExUDPg=="
+    const-string p3, "colorPresV"
 
     .line 223
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getColorPresV()F
 
@@ -14188,12 +13313,10 @@
     if-eqz p3, :cond_df
 
     :cond_de
-    const-string p3, "CxwGHwA/ExUDKw=="
+    const-string p3, "colorPresC"
 
     .line 225
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getColorPresC()F
 
@@ -14220,12 +13343,10 @@
     if-eq p3, v2, :cond_e1
 
     :cond_e0
-    const-string p3, "GxsLABc9DgQkEQMP"
+    const-string p3, "shapeRotType"
 
     .line 227
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getShapeRotTypeValue()I
 
@@ -14256,12 +13377,10 @@
     if-eqz p3, :cond_e3
 
     :cond_e2
-    const-string p3, "Gx4PEQAjCBcYHA=="
+    const-string p3, "smearLight"
 
     .line 229
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSmearLight()F
 
@@ -14290,12 +13409,10 @@
     if-eqz p3, :cond_e5
 
     :cond_e4
-    const-string p3, "DhoEFxcdMQIVGwA="
+    const-string p3, "fingerPress"
 
     .line 231
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getFingerPress()F
 
@@ -14322,12 +13439,10 @@
     if-eq p3, v2, :cond_e7
 
     :cond_e6
-    const-string p3, "HQAPNAcODTICHQAC"
+    const-string p3, "useDualBrush"
 
     .line 233
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getUseDualBrush()Z
 
@@ -14358,12 +13473,10 @@
     if-nez p3, :cond_e9
 
     :cond_e8
-    const-string p3, "DAYLHDAdFAMYIRc="
+    const-string p3, "dualBrushId"
 
     .line 235
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getDualBrushId()Ljava/lang/String;
 
@@ -14386,12 +13499,10 @@
     if-eq p3, v2, :cond_eb
 
     :cond_ea
-    const-string p3, "DAYLHDADBB4UJRwOFQ=="
+    const-string p3, "dualBlendMode"
 
     .line 237
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getDualBlendModeValue()I
 
@@ -14422,12 +13533,10 @@
     if-eqz p3, :cond_ed
 
     :cond_ec
-    const-string p3, "DBYaBBpd"
+    const-string p3, "depth2"
 
     .line 239
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getDepth2()F
 
@@ -14454,12 +13563,10 @@
     if-eq p3, v2, :cond_ef
 
     :cond_ee
-    const-string p3, "BwMLExsbGCMdBxweGA=="
+    const-string p3, "opacitySmooth"
 
     .line 241
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getOpacitySmooth()Z
 
@@ -14490,12 +13597,10 @@
     if-eqz p3, :cond_f1
 
     :cond_f0
-    const-string p3, "DAoEER8GAjQVGAcCQg=="
+    const-string p3, "dynamicDepth2"
 
     .line 243
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getDynamicDepth2()F
 
@@ -14522,12 +13627,10 @@
     if-eq p3, v2, :cond_f3
 
     :cond_f2
-    const-string p3, "DAoEER8GAjYcAQMy"
+    const-string p3, "dynamicFlipX"
 
     .line 245
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getShapeDynamicFlipX()Z
 
@@ -14554,12 +13657,10 @@
     if-eq p3, v2, :cond_f5
 
     :cond_f4
-    const-string p3, "DAoEER8GAjYcAQMz"
+    const-string p3, "dynamicFlipY"
 
     .line 247
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getShapeDynamicFlipY()Z
 
@@ -14587,9 +13688,8 @@
 
     .line 249
     :cond_f6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
+    move-object/16 p3, v1
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getEngineVer()I
 
@@ -14620,12 +13720,10 @@
     if-eqz p3, :cond_f9
 
     :cond_f8
-    const-string p3, "HxIeFQAtDgIUDQEuFQIbCQ=="
+    const-string p3, "waterBorderDepth"
 
     .line 251
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getWaterColorDepth()F
 
@@ -14656,12 +13754,10 @@
     if-eqz p3, :cond_fb
 
     :cond_fa
-    const-string p3, "GhwfHhYhBAMDLAoEER8GAg=="
+    const-string p3, "roundNessDynamic"
 
     .line 253
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getRoundnessDynamic()F
 
@@ -14692,12 +13788,10 @@
     if-eqz p3, :cond_fd
 
     :cond_fc
-    const-string p3, "HBYSPxQJEhUEPkE="
+    const-string p3, "texOffsetV2"
 
     .line 255
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getTexOffsetV2()F
 
@@ -14728,12 +13822,10 @@
     if-eqz p3, :cond_ff
 
     :cond_fe
-    const-string p3, "HBYSIh0bIB4XBBY="
+    const-string p3, "texRotAngle"
 
     .line 257
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getTexRotAngle()F
 
@@ -14760,12 +13852,10 @@
     if-eq p3, v1, :cond_101
 
     :cond_100
-    const-string p3, "HBYSPxQJEhUEPAoaFQ=="
+    const-string p3, "texOffsetType"
 
     .line 259
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getTexOffsetType()Z
 
@@ -14792,12 +13882,10 @@
     if-eq p3, v1, :cond_103
 
     :cond_102
-    const-string p3, "DhoEFxcdMQIVGzULFBc="
+    const-string p3, "fingerPresFade"
 
     .line 261
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getFingerPressuFade()Z
 
@@ -14828,12 +13916,10 @@
     if-eqz p3, :cond_105
 
     :cond_104
-    const-string p3, "CgEfJyEMABw="
+    const-string p3, "bruWScal"
 
     .line 263
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getBruWScale()F
 
@@ -14864,12 +13950,10 @@
     if-eqz p3, :cond_107
 
     :cond_106
-    const-string p3, "CgEfJz8OGSMTCR8="
+    const-string p3, "bruWMaxScal"
 
     .line 265
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getBruWMaxScale()F
 
@@ -14900,12 +13984,10 @@
     if-eqz p3, :cond_109
 
     :cond_108
-    const-string p3, "CxwGHwA/ExUDGz4DHiI="
+    const-string p3, "colorPressMinP"
 
     .line 267
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getColorPresMinP()F
 
@@ -14936,12 +14018,10 @@
     if-eqz p3, :cond_10b
 
     :cond_10a
-    const-string p3, "GhwfHhYhBAM9AR0="
+    const-string p3, "roundNesMin"
 
     .line 269
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getRoundnessMin()F
 
@@ -14972,12 +14052,10 @@
     if-eqz p3, :cond_10d
 
     :cond_10c
-    const-string p3, "HxoOBBo/ExUDLgYE"
+    const-string p3, "widthPresFun"
 
     .line 271
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getWidthPressFunc()F
 
@@ -15008,12 +14086,10 @@
     if-eqz p3, :cond_10f
 
     :cond_10e
-    const-string p3, "Dh8FByIdBAM2HR0="
+    const-string p3, "flowPresFun"
 
     .line 273
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getFlowPressFunc()F
 
@@ -15040,12 +14116,10 @@
     if-eq p3, v1, :cond_111
 
     :cond_110
-    const-string p3, "CxwHFTQdDh0="
+    const-string p3, "comeFrom"
 
     .line 275
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getComeFromValue()I
 
@@ -15072,12 +14146,10 @@
     if-eq p3, v1, :cond_113
 
     :cond_112
-    const-string p3, "AQArAwEGEgQyGgYZGA=="
+    const-string p3, "isAssistBrush"
 
     .line 277
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getIsAssistBrush()Z
 
@@ -15104,12 +14176,10 @@
     if-eq p3, v1, :cond_115
 
     :cond_114
-    const-string p3, "HQAPJBcXIh8cBwE="
+    const-string p3, "useTexColor"
 
     .line 279
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getUseTexColor()Z
 
@@ -15136,12 +14206,10 @@
     if-eq p3, v1, :cond_117
 
     :cond_116
-    const-string p3, "HBYSIxMCETMVBgcPAg=="
+    const-string p3, "texSampCenter"
 
     .line 281
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getTexSampCenter()Z
 
@@ -15172,12 +14240,10 @@
     if-eqz p3, :cond_119
 
     :cond_118
-    const-string p3, "HBYSNAAOBj8WDgAPBA=="
+    const-string p3, "texDragOffset"
 
     .line 283
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getTexDragOffset()F
 
@@ -15204,12 +14270,10 @@
     if-eq p3, v1, :cond_11b
 
     :cond_11a
-    const-string p3, "HBYSPxQJEhUEJBoEFSABBQ=="
+    const-string p3, "texOffsetLineRnd"
 
     .line 285
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getTexOffsetLineRnd()Z
 
@@ -15236,12 +14300,10 @@
     if-eq p3, v1, :cond_11d
 
     :cond_11c
-    const-string p3, "AQA5BAAAChUyGgY="
+    const-string p3, "isStrokeBru"
 
     .line 287
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getIsStrokeBru()Z
 
@@ -15268,12 +14330,10 @@
     if-eq p3, v1, :cond_11f
 
     :cond_11e
-    const-string p3, "HQAPIwYdDhsV"
+    const-string p3, "useStroke"
 
     .line 289
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getNoUseStroke()Z
 
@@ -15304,12 +14364,10 @@
     if-eqz p3, :cond_121
 
     :cond_120
-    const-string p3, "GwcYHxkKIwIFGxsjFA=="
+    const-string p3, "strokeBrushId"
 
     .line 291
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getStrokeBrushId()Ljava/lang/String;
 
@@ -15336,12 +14394,10 @@
     if-eqz p3, :cond_123
 
     :cond_122
-    const-string p3, "GwcYHxkKNhkUHBs="
+    const-string p3, "strokeWidth"
 
     .line 293
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getStrokeWidth()F
 
@@ -15368,12 +14424,10 @@
     if-eq p3, v1, :cond_125
 
     :cond_124
-    const-string p3, "GwcYHxkKIh8cBwEjHhY="
+    const-string p3, "strokeColorInd"
 
     .line 295
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getStrokeColorInd()Z
 
@@ -15404,12 +14458,10 @@
     if-eqz p3, :cond_127
 
     :cond_126
-    const-string p3, "DhoGHDMDERgR"
+    const-string p3, "fillAlpha"
 
     .line 297
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getFillAlpha()F
 
@@ -15436,12 +14488,10 @@
     if-eq p3, v1, :cond_129
 
     :cond_128
-    const-string p3, "Ch8fAiEbBAA="
+    const-string p3, "blurStep"
 
     .line 299
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getBlurStep()I
 
@@ -15468,12 +14518,10 @@
     if-eq p3, v1, :cond_12b
 
     :cond_12a
-    const-string p3, "Ch8fAiEGGxU="
+    const-string p3, "blurSize"
 
     .line 301
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getBlurSize()I
 
@@ -15500,12 +14548,10 @@
     if-eq p3, v1, :cond_12d
 
     :cond_12c
-    const-string p3, "GhQIMQEcCAMEKxwGIxEO"
+    const-string p3, "rgbAssistColSca"
 
     .line 303
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getRgbAssiColScal()Z
 
@@ -15532,12 +14578,10 @@
     if-eq p3, p2, :cond_135
 
     :cond_12e
-    const-string p2, "GhoIEh0B"
+    const-string p2, "ribbon"
 
     .line 305
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getRibbon()Z
 
@@ -15575,9 +14619,8 @@
 
     .line 307
     :cond_130
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getName()Ljava/lang/String;
 
@@ -15607,9 +14650,8 @@
 
     .line 309
     :cond_132
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v1
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getEngineVer()I
 
@@ -15643,9 +14685,8 @@
 
     .line 311
     :cond_134
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v2
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getCreator()Ljava/lang/String;
 
@@ -15690,11 +14731,9 @@
     .line 1
     iget-object p1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string p2, "GxYGFREbQRMfHR0eWFhGQRYCBx5KBBAwAwIFGxsuFRQOFBwESAQCFQAKQRkDKQAZGQEbIwIFGxtXQFIODxRQGBgNORZSXg=="
+    const-string p2, "select count(*) from tb_brushDefault where isAssistBrush=0 and pkgId=?"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2, v0}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -15706,11 +14745,9 @@
     :cond_0
     iget-object p1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string p2, "GxYGFREbQRMfHR0eWFhGQRYCBx5KBBAwAwIFGxs/AxcdQQcYDQEPUBscIAMDAQAeMgAaEhhNWFMLHhZPERsXIRdXTw=="
+    const-string p2, "select count(*) from tb_brushUser where isAssistBrush=0 and pkgId=?"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2, v0}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -15777,12 +14814,10 @@
     const/4 v0, 0x0
 
     :try_start_0
-    const-string v1, "GxYGFREbQVpQDgEFHVIbAy8UGhIMBFIYCRUCDVMMHx4LBAI+CR4PTU0="
+    const-string v1, "select * from tb_draft where folderName=?"
 
     .line 1
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -15804,11 +14839,9 @@
 
     invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "SBIEFFIaEhUCIRdXTw=="
+    const-string v1, " and userId=?"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -15942,12 +14975,10 @@
     const/4 v0, 0x0
 
     :try_start_0
-    const-string v1, "GxYGFREbQVpQDgEFHVIbAy8UGhIMBDQADRQVGlMdGBcdBFAWBx8OFQAmBU1P"
+    const-string v1, "select * from tb_draftFolder where folderId=?"
 
     .line 1
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -15969,11 +15000,9 @@
 
     invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "SBIEFFIaEhUCIRdXTw=="
+    const-string v1, " and userId=?"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -16109,12 +15138,10 @@
 
     invoke-direct {v0}, Landroid/content/ContentValues;-><init>()V
 
-    const-string v1, "DhwGFBcdKBQ="
+    const-string v1, "folderId"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/DraftFolderModel;->getId()Ljava/lang/String;
 
@@ -16122,12 +15149,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v1, "GBIYFRwbJx8cDBYYORY="
+    const-string v1, "parentFolderId"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/DraftFolderModel;->getParentId()Ljava/lang/String;
 
@@ -16135,12 +15160,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v1, "DhwGFBcdLxEdDQ=="
+    const-string v1, "folderName"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/DraftFolderModel;->getName()Ljava/lang/String;
 
@@ -16148,12 +15171,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v1, "CwEPEQYKNRkdDQ=="
+    const-string v1, "createTime"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/DraftFolderModel;->getCreateTime()J
 
@@ -16165,12 +15186,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
 
-    const-string v1, "BRwOGRQWNRkdDQ=="
+    const-string v1, "modifyTime"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/DraftFolderModel;->getModifyTime()J
 
@@ -16182,12 +15201,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
 
-    const-string v1, "HQAPAjsL"
+    const-string v1, "userId"
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/DraftFolderModel;->getUserId()I
 
@@ -16219,12 +15236,10 @@
     const/4 v2, 0x0
 
     :try_start_0
-    const-string v3, "GxYGFREbQRMfHR0eWFhGQRYCBx5KBBAwBQIRDgcsHx4LBAI="
+    const-string v3, "select count(*) from tb_draftFolder"
 
     .line 1
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 2
     new-instance v4, Ljava/lang/StringBuilder;
@@ -16233,11 +15248,9 @@
 
     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v3, "SAQCFQAKQQARGhYEBDQADRQVGjoOTU1PAB4USFsYFREWAhwVIRdXV1VG"
+    const-string v3, " where parentFolderId=? and (recycleId='')"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -16271,11 +15284,9 @@
 
     invoke-virtual {p2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v3, "SBIEFFIaEhUCIRdXTw=="
+    const-string v3, " and userId=?"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -16401,7 +15412,7 @@
     move p2, v1
 
     :cond_0
-    const-string v2, "SBIEFFIdDh8dIRdWTUI="
+    const-string v2, " and roomId<=0"
 
     const/4 v3, 0x0
 
@@ -16410,12 +15421,10 @@
     if-eqz p2, :cond_2
 
     :try_start_0
-    const-string p1, "GxYGFREbQRMfHR0eWFhGQRYCBx5KBBAwBQIRDgdKBxoKExVQGBIYFRwbJx8cDBYYORZSXlARBhdKAhcMGBMcDToOTVVI"
+    const-string p1, "select count(*) from tb_draft where parentFolderId=? and recycleId=''"
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     if-nez p3, :cond_1
 
@@ -16426,9 +15435,8 @@
 
     invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v2
 
     invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -16452,12 +15460,10 @@
     .catchall {:try_start_0 .. :try_end_0} :catchall_3
 
     :try_start_1
-    const-string p2, "GxYGFREbQRMfHR0eWFhGQRYCBx5KBBAwBQIRDgcsHx4LBAJQHxsPAhdPERECDR0eNh0DBRUCIRdXT1IODxRQQAEPEwsMDRU5DE5NV1IAE1ADABwdTUNG"
+    const-string p2, "select count(*) from tb_draftFolder where parentFolderId=? and (recycleId='' or show=1)"
 
     .line 4
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     .line 5
     iget-object p3, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
@@ -16509,12 +15515,10 @@
 
     :cond_2
     :try_start_2
-    const-string p2, "GxYGFREbQRMfHR0eWFhGQRYCBx5KBBAwBQIRDgdKBxoKExVQGBIYFRwbJx8cDBYYORZSXlARBhdKBQEKEzkUVUxKERwLQQIVCwoJHBcmBU1XTw=="
+    const-string p2, "select count(*) from tb_draft where parentFolderId=? and userId=? and recycleId=''"
 
     .line 6
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     if-nez p3, :cond_3
 
@@ -16525,9 +15529,8 @@
 
     invoke-virtual {p3, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v2
 
     invoke-virtual {p3, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -16567,12 +15570,10 @@
     .catchall {:try_start_2 .. :try_end_2} :catchall_3
 
     :try_start_3
-    const-string p3, "GxYGFREbQRMfHR0eWFhGQRYCBx5KBBAwBQIRDgcsHx4LBAJQHxsPAhdPERECDR0eNh0DBRUCIRdXT1IODxRQHQAPAjsLXE9QCR0OUFodBBMJCx8PORZSRldQBwFKAxoAFk1BQQ=="
+    const-string p3, "select count(*) from tb_draftFolder where parentFolderId=? and userId=? and (recycleId='' or show=1)"
 
     .line 9
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     .line 10
     iget-object v5, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
@@ -16728,12 +15729,10 @@
 
     move-result-object v1
 
-    const-string v2, "DhwGFBcdLxEdDQ=="
+    const-string v2, "folderName"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -16745,12 +15744,11 @@
 
     invoke-virtual {v1, v2}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setFolderName(Ljava/lang/String;)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v2, "CwEPEQYKNRkdDQ=="
+    const-string v2, "createTime"
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -16762,12 +15760,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setCreateTime(Ljava/lang/String;)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "CxwcFQA4CBQEAA=="
+    const-string v3, "coverWidth"
 
     .line 5
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -16779,12 +15775,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setCoverWidth(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "CxwcFQAnBBkXAAc="
+    const-string v3, "coverHeight"
 
     .line 6
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -16796,12 +15790,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setCoverHeight(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "GhIeFSYWERU="
+    const-string v3, "rateType"
 
     .line 7
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -16813,12 +15805,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setRateType(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "AQArBQYAMhEGDQ=="
+    const-string v3, "isAutoSave"
 
     .line 8
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -16844,12 +15834,10 @@
     :goto_0
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setIsAutoSave(Z)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "HQAPAjsL"
+    const-string v3, "userId"
 
     .line 9
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -16861,12 +15849,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setUserId(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "CxwHAAAKEgM8CQoPAjYOFRE="
+    const-string v3, "compressLayerData"
 
     .line 10
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -16888,12 +15874,10 @@
     :goto_1
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setCompressLayerData(Z)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "CxwHAAAKEgM8CQoPAiYWERU="
+    const-string v3, "compressLayerType"
 
     .line 11
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -16905,12 +15889,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setCompressLayerType(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "HBoeHBc="
+    const-string v3, "title"
 
     .line 12
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -16922,12 +15904,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setTitle(Ljava/lang/String;)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "CRAeGQQKKBQ="
+    const-string v3, "activeId"
 
     .line 13
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -16939,12 +15919,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setActiveId(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "CRAeGQQKLxEdDQ=="
+    const-string v3, "activeName"
 
     .line 14
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -16956,12 +15934,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setActiveName(Ljava/lang/String;)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "CxIEBhMcNhkUHBs="
+    const-string v3, "canvasWidth"
 
     .line 15
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -16973,12 +15949,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setCanvasWidth(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "CxIEBhMcKRUZDxse"
+    const-string v3, "canvasHeight"
 
     .line 16
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -16990,12 +15964,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setCanvasHeight(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "GBIDHgY7CB0V"
+    const-string v3, "paintTime"
 
     .line 17
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17007,12 +15979,10 @@
 
     invoke-virtual {v1, v6, v7}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setPaintTime(J)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "AQAvCAYKEx4RBA=="
+    const-string v3, "isExternal"
 
     .line 18
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17034,12 +16004,10 @@
     :goto_2
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setIsExternal(Z)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "GBIDHgY5BAI="
+    const-string v3, "paintVer"
 
     .line 19
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17051,12 +16019,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setPaintVer(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "DgYGHCEMExUVBg=="
+    const-string v3, "fullScreen"
 
     .line 20
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17078,12 +16044,10 @@
     :goto_3
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setFullScreen(Z)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "GxAYFRcBNhkUHBs="
+    const-string v3, "screenWidth"
 
     .line 21
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17095,12 +16059,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setScreenWidth(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "GxAYFRcBKRUZDxse"
+    const-string v3, "screenHeight"
 
     .line 22
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17112,12 +16074,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setScreenHeight(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "BRISPBMWBAIzBwYEBA=="
+    const-string v3, "maxLayerCount"
 
     .line 23
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17129,12 +16089,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setMaxLayerCount(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "BBITFQAsDgUeHA=="
+    const-string v3, "layerCount"
 
     .line 24
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17146,12 +16104,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setLayerCount(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "BRISPRcC"
+    const-string v3, "maxMem"
 
     .line 25
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17163,12 +16119,10 @@
 
     invoke-virtual {v1, v6, v7}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setMaxMem(J)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "DhoEER4iBB0="
+    const-string v3, "finalMem"
 
     .line 26
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17180,12 +16134,10 @@
 
     invoke-virtual {v1, v6, v7}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setFinalMem(J)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "AR0DBDEODwYRGyQDFAYH"
+    const-string v3, "initCanvasWidth"
 
     .line 27
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17197,12 +16149,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setInitCanvasWidth(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "AR0DBDEODwYRGzsPGRUHFQ=="
+    const-string v3, "initCanvasHeight"
 
     .line 28
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17214,12 +16164,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setInitCanvasHeight(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "AR0DBCAOFRUkEQMP"
+    const-string v3, "initRateType"
 
     .line 29
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17231,12 +16179,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setInitRateType(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "BRISMxMBFxEDOxoQFQ=="
+    const-string v3, "maxCanvasSize"
 
     .line 30
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17248,12 +16194,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setMaxCanvasSize(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "ABIZIxcbMRkTKxwfHgY="
+    const-string v3, "hasSetPicCount"
 
     .line 31
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17275,12 +16219,10 @@
     :goto_4
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setHasSetPicCount(Z)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "GBoJMx0aDwQ="
+    const-string v3, "picCount"
 
     .line 32
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17292,12 +16234,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setPicCount(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "GwoEEyIAEg=="
+    const-string v3, "syncPos"
 
     .line 33
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17309,12 +16249,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setSyncPos(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "BBIZBCEOFxUjER06HwE="
+    const-string v3, "lastSaveSynPos"
 
     .line 34
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17326,12 +16264,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setLastSaveSynPos(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "GhwFHTsL"
+    const-string v3, "roomId"
 
     .line 35
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17343,12 +16279,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setRoomId(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "BQM8FQA="
+    const-string v3, "mpVer"
 
     .line 36
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17360,12 +16294,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setMpVer(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "GwcFAhMIBDkU"
+    const-string v3, "storageId"
 
     .line 37
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17377,12 +16309,10 @@
 
     invoke-virtual {v1, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setStorageId(Ljava/lang/String;)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v3, "BRwOGRQWNRkdDQ=="
+    const-string v3, "modifyTime"
 
     .line 38
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-interface {p1, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17400,9 +16330,7 @@
 
     .line 39
     :try_start_0
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17427,12 +16355,10 @@
     :cond_5
     invoke-virtual {v1, v6, v7}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setModifyTime(J)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v2, "GBIYFRwbJx8cDBYYORY="
+    const-string v2, "parentFolderId"
 
     .line 41
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17444,12 +16370,10 @@
 
     invoke-virtual {v1, v2}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setParentFolderId(Ljava/lang/String;)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v2, "GhYJCREDBCQZBRY="
+    const-string v2, "recycleTime"
 
     .line 42
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17461,12 +16385,10 @@
 
     invoke-virtual {v1, v2, v3}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setRecycleTime(J)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v2, "BBYZAx0BLxEdDQ=="
+    const-string v2, "lessonName"
 
     .line 43
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17478,12 +16400,10 @@
 
     invoke-virtual {v1, v2}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setLessonName(Ljava/lang/String;)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v2, "BBYZAx0BKBQ="
+    const-string v2, "lessonId"
 
     .line 44
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17495,12 +16415,10 @@
 
     invoke-virtual {v1, v2}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setLessonId(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v2, "GAEFBBcMFTMfGAo4GRUHFQ=="
+    const-string v2, "protectCopyRight"
 
     .line 45
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17522,12 +16440,10 @@
     :goto_5
     invoke-virtual {v1, v2}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setIsOpenCopyrightProtection(Z)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v2, "BwQEFQAmBQ=="
+    const-string v2, "ownerId"
 
     .line 46
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17539,12 +16455,10 @@
 
     invoke-virtual {v1, v2}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setOwnerId(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v2, "GxYGHBcdKBQ="
+    const-string v2, "sellerId"
 
     .line 47
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17556,12 +16470,10 @@
 
     invoke-virtual {v1, v2}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setMarketSellerId(I)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v2, "GxYGHBcdLxkTAw=="
+    const-string v2, "sellerNick"
 
     .line 48
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17573,12 +16485,10 @@
 
     invoke-virtual {v1, v2}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->setMarketSellerNick(Ljava/lang/String;)Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;
 
-    const-string v2, "HxoNFx4WJQIRHw=="
+    const-string v2, "wigglyDraw"
 
     .line 49
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {p1, v2}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -17635,7 +16545,7 @@
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    const-string v1, "SBIEFFIdBBMJCx8PJBsCBExP"
+    const-string v1, " and recycleTime<?"
 
     const-wide/16 v2, 0x0
 
@@ -17650,12 +16560,10 @@
     if-eqz p2, :cond_1
 
     :try_start_0
-    const-string p1, "GxYGFREbQVpQDgEFHVIbAy8UGhIMBFIYCRUCDVMYFREWAhwVIRdWTlVIQREeDFMYFREWAhwVPBwaTUM="
+    const-string p1, "select * from tb_draft where recycleId<>'' and recycleTop=1"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     cmp-long p2, p3, v2
 
@@ -17668,9 +16576,8 @@
 
     invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v1
 
     invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -17703,12 +16610,10 @@
     goto :goto_0
 
     :cond_1
-    const-string p2, "GxYGFREbQVpQDgEFHVIbAy8UGhIMBFIYCRUCDVMfAxcdKBRNV1MLHhZPExUTERAGFTsLXU5XT1MLHhZPExUTERAGFSYAEU1B"
+    const-string p2, "select * from tb_draft where userId=? and recycleId<>'' and recycleTop=1"
 
     .line 5
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     cmp-long v2, p3, v2
 
@@ -17721,9 +16626,8 @@
 
     invoke-virtual {v2, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v1
 
     invoke-virtual {v2, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -17893,7 +16797,7 @@
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    const-string v1, "SBIEFFIdBBMJCx8PJBsCBExP"
+    const-string v1, " and recycleTime<?"
 
     const-wide/16 v2, 0x0
 
@@ -17908,12 +16812,10 @@
     if-eqz p2, :cond_1
 
     :try_start_0
-    const-string p1, "GxYGFREbQVpQDgEFHVIbAy8UGhIMBDQADRQVGlMdGBcdBFACDRATEx4KKBRMVlRNUBMBBVACDRATEx4KNR8AVUI="
+    const-string p1, "select * from tb_draftFolder where recycleId<>'' and recycleTop=1"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     cmp-long p2, p3, v2
 
@@ -17926,9 +16828,8 @@
 
     invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v1
 
     invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -17961,12 +16862,10 @@
     goto :goto_0
 
     :cond_1
-    const-string p2, "GxYGFREbQVpQDgEFHVIbAy8UGhIMBDQADRQVGlMdGBcdBFAFGxYYORZSXlARBhdKAhcMGBMcDToOTExIRlARBhdKAhcMGBMcDScFAE9e"
+    const-string p2, "select * from tb_draftFolder where userId=? and recycleId<>'' and recycleTop=1"
 
     .line 5
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     cmp-long v2, p3, v2
 
@@ -17979,9 +16878,8 @@
 
     invoke-virtual {v2, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, v1
 
     invoke-virtual {v2, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -18133,11 +17031,9 @@
     :try_start_0
     iget-object v1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v2, "GxYGFREbQVpQDgEFHVIbAy8UGhIMBFIYCRUCDVMYFREWAhwVIRdXTw=="
+    const-string v2, "select * from tb_draft where recycleId=?"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x1
 
@@ -18285,11 +17181,9 @@
     :try_start_0
     iget-object v1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v2, "GxYGFREbQVpQDgEFHVIbAy8UGhIMBDQADRQVGlMdGBcdBFACDRATEx4KKBRNVw=="
+    const-string v2, "select * from tb_draftFolder where recycleId=?"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x1
 
@@ -18477,12 +17371,10 @@
 
     invoke-direct {p2}, Landroid/content/ContentValues;-><init>()V
 
-    const-string v0, "BRwOGRQWNRkdDQ=="
+    const-string v0, "modifyTime"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -18497,17 +17389,13 @@
     .line 5
     iget-object v0, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v1, "HBE1FAAOBwQ2Bx8OFQA="
+    const-string v1, "tb_draftFolder"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "DhwGFBcdKBRNVw=="
+    const-string v2, "folderId=?"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x1
 
@@ -18534,7 +17422,7 @@
         }
     .end annotation
 
-    const-string v0, "AQAoBRsDBRke"
+    const-string v0, "isBuildin"
 
     const/4 v1, 0x1
 
@@ -18582,11 +17470,9 @@
     .line 5
     iget-object v4, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v6, "GxYGFREbQRkDKgYDHBYGD1wZDFMMAh0CQQQSNxEYBQEHERsXSAQCFQAKQRkUVUw="
+    const-string v6, "select isBuildin,id from tb_brushpkg where id=?"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v4, v6, v5}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -18611,9 +17497,8 @@
     if-eqz v6, :cond_3
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v0
 
     invoke-interface {v4, v6}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -18641,9 +17526,8 @@
     invoke-direct {v6}, Landroid/content/ContentValues;-><init>()V
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v0
 
     sget-object v8, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
@@ -18652,17 +17536,13 @@
     .line 11
     iget-object v7, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v8, "HBE1EgAaEhgAAxQ="
+    const-string v8, "tb_brushpkg"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
-    const-string v9, "ARdXTw=="
+    const-string v9, "id=?"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-virtual {v7, v8, v6, v9, v5}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -18738,7 +17618,7 @@
         }
     .end annotation
 
-    const-string v0, "ARdXTw=="
+    const-string v0, "id=?"
 
     if-nez p1, :cond_0
 
@@ -18786,12 +17666,10 @@
 
     invoke-direct {v5}, Landroid/content/ContentValues;-><init>()V
 
-    const-string v6, "GxwYBDsBBRUI"
+    const-string v6, "sortIndex"
 
     .line 6
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSortIndex()I
 
@@ -18806,30 +17684,24 @@
     .line 7
     iget-object v3, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v6, "HBE1EgAaEhglGxYY"
+    const-string v6, "tb_brushUser"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v0
 
     invoke-virtual {v3, v6, v5, v7, v4}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
     .line 8
     iget-object v3, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v6, "HBE1EgAaEhg0DRULBR4b"
+    const-string v6, "tb_brushDefault"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v0
 
     invoke-virtual {v3, v6, v5, v7, v4}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -18923,7 +17795,7 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_1
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    const-string v5, "ARdXTw=="
+    const-string v5, "id=?"
 
     const/4 v6, -0x1
 
@@ -18933,11 +17805,9 @@
     :try_start_1
     iget-object v4, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v7, "GxYGFREbQVpQDgEFHVIbAy8SGgYZGCccBAJQHxsPAhdPCBRNVw=="
+    const-string v7, "select * from tb_brushUser where id=?"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {v4, v7, v3}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -18959,15 +17829,12 @@
     .line 7
     iget-object v7, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v8, "HBE1EgAaEhglGxYY"
+    const-string v8, "tb_brushUser"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v5
 
     invoke-virtual {v7, v8, p1, v9, v3}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -18997,11 +17864,9 @@
     .line 10
     iget-object v7, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v8, "GxYGFREbQVpQDgEFHVIbAy8SGgYZGDYKBxEFBAdKBxoKExVQARdXTw=="
+    const-string v8, "select * from tb_brushDefault where id=?"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v7, v8, v3}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -19019,15 +17884,11 @@
     .line 12
     iget-object v6, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v7, "HBE1EgAaEhg0DRULBR4b"
+    const-string v7, "tb_brushDefault"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v6, v7, p2, v5, v3}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -19142,7 +18003,7 @@
         }
     .end annotation
 
-    const-string v0, "GxwYBDsBBRUI"
+    const-string v0, "sortIndex"
 
     const/4 v1, 0x0
 
@@ -19183,11 +18044,9 @@
     .line 5
     iget-object v5, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v6, "GxYGFREbQQMfGgcjHhYKGVwZDFMMAh0CQQQSNxEYBQEHERsXSAQCFQAKQRkUVUw="
+    const-string v6, "select sortIndex,id from tb_brushpkg where id=?"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6, v4}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -19212,9 +18071,8 @@
     if-eqz v6, :cond_1
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v0
 
     invoke-interface {v5, v6}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -19237,9 +18095,8 @@
     invoke-direct {v6}, Landroid/content/ContentValues;-><init>()V
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v0
 
     invoke-virtual {v3}, Lnet/huanci/paintlib/model/BrushPackage;->getSortIndex()I
 
@@ -19254,17 +18111,13 @@
     .line 12
     iget-object v7, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v8, "HBE1EgAaEhgAAxQ="
+    const-string v8, "tb_brushpkg"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
-    const-string v9, "ARdXTw=="
+    const-string v9, "id=?"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-virtual {v7, v8, v6, v9, v4}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -19333,12 +18186,10 @@
 
     invoke-direct {v0}, Lnet/huanci/paintlib/model/DraftFolderModel;-><init>()V
 
-    const-string v1, "BRwOGRQWNRkdDQ=="
+    const-string v1, "modifyTime"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -19350,12 +18201,10 @@
 
     invoke-virtual {v0, v1, v2}, Lnet/huanci/paintlib/model/DraftFolderModel;->setModifyTime(J)V
 
-    const-string v1, "CwEPEQYKNRkdDQ=="
+    const-string v1, "createTime"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -19367,12 +18216,10 @@
 
     invoke-virtual {v0, v1, v2}, Lnet/huanci/paintlib/model/DraftFolderModel;->setCreateTime(J)V
 
-    const-string v1, "DhwGFBcdLxEdDQ=="
+    const-string v1, "folderName"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -19384,12 +18231,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/DraftFolderModel;->setName(Ljava/lang/String;)V
 
-    const-string v1, "GBIYFRwbJx8cDBYYORY="
+    const-string v1, "parentFolderId"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -19401,12 +18246,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/DraftFolderModel;->setParentId(Ljava/lang/String;)V
 
-    const-string v1, "DhwGFBcdKBQ="
+    const-string v1, "folderId"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -19418,12 +18261,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/DraftFolderModel;->setId(Ljava/lang/String;)V
 
-    const-string v1, "HQAPAjsL"
+    const-string v1, "userId"
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -19435,12 +18276,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/DraftFolderModel;->setUserId(I)V
 
-    const-string v1, "GhYJCREDBCQZBRY="
+    const-string v1, "recycleTime"
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -19452,12 +18291,10 @@
 
     invoke-virtual {v0, v1, v2}, Lnet/huanci/paintlib/model/DraftFolderModel;->setRecycleTime(J)V
 
-    const-string v1, "GhYJCREDBDkU"
+    const-string v1, "recycleId"
 
     .line 9
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -19469,12 +18306,10 @@
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/DraftFolderModel;->setRecycleId(Ljava/lang/String;)V
 
-    const-string v1, "GxsFBw=="
+    const-string v1, "show"
 
     .line 10
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-interface {p1, v1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -19523,21 +18358,19 @@
 
     invoke-direct {v0}, Landroid/content/ContentValues;-><init>()V
 
-    const-string v10, "GhYJCREDBDkU"
+    const-string v10, "recycleId"
 
     .line 4
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v10
 
     invoke-virtual {v0, v1, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v11, "GhYJCREDBCQZBRY="
+    const-string v11, "recycleTime"
 
     .line 5
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v11
 
     invoke-static/range {p4 .. p5}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
@@ -19545,12 +18378,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
 
-    const-string v1, "GxsFBw=="
+    const-string v1, "show"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v12, 0x0
 
@@ -19560,12 +18391,11 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v13, "GhYJCREDBCQfGA=="
+    const-string v13, "recycleTop"
 
     .line 7
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v13
 
     invoke-static/range {p3 .. p3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -19576,17 +18406,13 @@
     .line 8
     iget-object v1, v6, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v2, "HBE1FAAOBwQ2Bx8OFQA="
+    const-string v2, "tb_draftFolder"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v3, "DhwGFBcdKBRNVw=="
+    const-string v3, "folderId=?"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v14, 0x1
 
@@ -19671,16 +18497,14 @@
     invoke-direct {v2}, Landroid/content/ContentValues;-><init>()V
 
     .line 15
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v10
 
     invoke-virtual {v2, v3, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 16
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v11
 
     invoke-static/range {p4 .. p5}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
@@ -19689,9 +18513,8 @@
     invoke-virtual {v2, v3, v4}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
 
     .line 17
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v13
 
     invoke-static {v12}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -19702,17 +18525,13 @@
     .line 18
     iget-object v3, v6, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v4, "HBE1FAAOBwQ="
+    const-string v4, "tb_draft"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
-    const-string v5, "DhwGFBcdLxEdDU5V"
+    const-string v5, "folderName=?"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     new-array v8, v14, [Ljava/lang/String;
 
@@ -19771,12 +18590,10 @@
     return v2
 
     :cond_0
-    const-string v1, "PScsXUo="
+    const-string v1, "UTF-8"
 
     .line 4
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo000Oo/OooOOO0;->OoooO(Ljava/io/File;Ljava/lang/String;)Ljava/lang/String;
 
@@ -19908,29 +18725,23 @@
 
     invoke-direct {v0}, Landroid/content/ContentValues;-><init>()V
 
-    const-string v1, "BhIHFQ=="
+    const-string v1, "name"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, p2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 4
     iget-object p2, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v1, "HBE1EgAaEhgAAxQ="
+    const-string v1, "tb_brushpkg"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "ARdXTw=="
+    const-string v2, "id=?"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x1
 
@@ -19975,11 +18786,9 @@
     .line 2
     iget-object v2, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v3, "GxYGFREbQVpQDgEFHVIbAy8SGgYZGDYKBxEFBAdKBxoKExVQCgYDHBYmD01B"
+    const-string v3, "select * from tb_brushDefault where buildIn=1"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -20066,12 +18875,10 @@
 .method public o00oO0O(Ljava/lang/String;)V
     .locals 9
 
-    const-string v0, "GxYGFREbQVpQDgEFHVIbAy8UGhIMBDQADRQVGlMdGBcdBFAWBx8OFQAmBU1P"
+    const-string v0, "select * from tb_draftFolder where folderId=?"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 2
     iget-object v1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
@@ -20101,12 +18908,11 @@
     .line 4
     invoke-interface {v1}, Landroid/database/Cursor;->moveToNext()Z
 
-    const-string v3, "GxsFBw=="
+    const-string v3, "show"
 
     .line 5
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v3
 
     invoke-interface {v1, v5}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -20116,12 +18922,10 @@
 
     move-result v5
 
-    const-string v6, "GhYJCREDBDkU"
+    const-string v6, "recycleId"
 
     .line 6
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-interface {v1, v6}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -20149,9 +18953,7 @@
     invoke-direct {v5}, Landroid/content/ContentValues;-><init>()V
 
     .line 9
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -20162,17 +18964,13 @@
     .line 10
     iget-object v3, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v6, "HBE1FAAOBwQ2Bx8OFQA="
+    const-string v6, "tb_draftFolder"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
-    const-string v7, "DhwGFBcdKBRNVw=="
+    const-string v7, "folderId=?"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     new-array v8, v2, [Ljava/lang/String;
 
@@ -20180,12 +18978,10 @@
 
     invoke-virtual {v3, v6, v5, v7, v8}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
-    const-string p1, "GBIYFRwbJx8cDBYYORY="
+    const-string p1, "parentFolderId"
 
     .line 11
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-interface {v1, p1}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
@@ -20280,32 +19076,26 @@
 
     invoke-direct {v4}, Landroid/content/ContentValues;-><init>()V
 
-    const-string v5, "GhYJCREDBDkU"
+    const-string v5, "recycleId"
 
     .line 6
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const-string v6, ""
 
     invoke-virtual {v4, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v5, "GhYJCREDBCQZBRY="
+    const-string v5, "recycleTime"
 
     .line 7
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "GhYJCREDBCQfGA=="
+    const-string v5, "recycleTop"
 
     .line 8
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
@@ -20317,17 +19107,13 @@
     .line 10
     iget-object v5, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v6, "HBE1FAAOBwQ="
+    const-string v6, "tb_draft"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
-    const-string v7, "DhwGFBcdLxEdDU5V"
+    const-string v7, "folderName=?"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     new-array v3, v3, [Ljava/lang/String;
 
@@ -20530,12 +19316,10 @@
 
     if-ne p3, v1, :cond_1
 
-    const-string p3, "GxYGMgAaEhg5DA=="
+    const-string p3, "selBrushId"
 
     .line 3
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {v0, p3, p2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -20546,12 +19330,10 @@
 
     if-ne p3, v2, :cond_2
 
-    const-string p3, "GxYGNQAOEhUCKgEfAxomBQ=="
+    const-string p3, "selEraserBrushId"
 
     .line 4
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {v0, p3, p2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -20562,12 +19344,10 @@
 
     if-ne p3, v2, :cond_3
 
-    const-string p3, "GxYGIx8KAAIyGgYZGDsL"
+    const-string p3, "selSmearBrushId"
 
     .line 5
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {v0, p3, p2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -20578,24 +19358,20 @@
 
     if-ne p3, v2, :cond_4
 
-    const-string p3, "GxYGIxMDIwIFGxsjFA=="
+    const-string p3, "selSalBrushId"
 
     .line 6
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {v0, p3, p2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
     goto :goto_0
 
     :cond_4
-    const-string p3, "GxYGIxMDJAIRKgEfAxomBQ=="
+    const-string p3, "selSalEraBrushId"
 
     .line 7
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {v0, p3, p2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -20603,17 +19379,13 @@
     :goto_0
     iget-object p2, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string p3, "HBE1EgAaEhgAAxQ="
+    const-string p3, "tb_brushpkg"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
-    const-string v2, "ARdXTw=="
+    const-string v2, "id=?"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     new-array v1, v1, [Ljava/lang/String;
 
@@ -20640,7 +19412,7 @@
 .method public o0OO00O(Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;)Z
     .locals 14
 
-    const-string v0, "GxYGFREbQVpQDgEFHVIbAy8SGgYZGDYKBxEFBAdKBxoKExVQARdXTw=="
+    const-string v0, "select * from tb_brushDefault where id=?"
 
     const/4 v1, 0x0
 
@@ -20666,9 +19438,8 @@
     .line 3
     iget-object v5, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v0
 
     invoke-virtual {v5, v6, v4}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -20677,9 +19448,9 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_3
     .catchall {:try_start_0 .. :try_end_0} :catchall_3
 
-    const-string v6, "ARdXTw=="
+    const-string v6, "id=?"
 
-    const-string v7, "HBE1EgAaEhg0DRULBR4b"
+    const-string v7, "tb_brushDefault"
 
     if-eqz v5, :cond_0
 
@@ -20706,13 +19477,11 @@
     .line 7
     iget-object v9, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v7
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
+    move-object/16 v11, v6
 
     invoke-virtual {v9, v10, v8, v11, v4}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -20757,9 +19526,8 @@
     .line 12
     iget-object v10, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
+    move-object/16 v11, v0
 
     invoke-virtual {v10, v11, v9}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -20793,13 +19561,11 @@
     .line 16
     iget-object v11, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v7
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v6
 
     invoke-virtual {v11, v12, v8, v13, v9}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -20850,9 +19616,7 @@
     .line 21
     iget-object v11, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v11, v0, v9}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -20886,13 +19650,9 @@
     .line 25
     iget-object v1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v1, v7, p1, v6, v9}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -21089,22 +19849,18 @@
     :catch_0
     move-exception v0
 
-    const-string v1, "GxIcFSYAJQIRDgc="
+    const-string v1, "saveToDraft"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "GAEPIxMZBDQCCRUeUBdPXFA="
+    const-string v3, "preSaveDraft e = "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -21129,11 +19885,9 @@
     :try_start_1
     iget-object v2, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v3, "GxYGFREbQVpQDgEFHVIbAy8UGhIMBFIYCRUCDVMMHx4LBAI+CR4PTU0="
+    const-string v3, "select * from tb_draft where folderName=?"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -21160,12 +19914,10 @@
 
     invoke-direct {v3}, Landroid/content/ContentValues;-><init>()V
 
-    const-string v5, "CwEPEQYKNRkdDQ=="
+    const-string v5, "createTime"
 
     .line 7
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getCreateTime()Ljava/lang/String;
 
@@ -21173,12 +19925,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v5, "DhwGFBcdLxEdDQ=="
+    const-string v5, "folderName"
 
     .line 8
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getFolderName()Ljava/lang/String;
 
@@ -21186,12 +19936,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v5, "CxwcFQA4CBQEAA=="
+    const-string v5, "coverWidth"
 
     .line 9
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getCoverWidth()I
 
@@ -21203,12 +19951,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "CxwcFQAnBBkXAAc="
+    const-string v5, "coverHeight"
 
     .line 10
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getCoverHeight()I
 
@@ -21220,12 +19966,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "GhIeFSYWERU="
+    const-string v5, "rateType"
 
     .line 11
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getRateType()I
 
@@ -21237,12 +19981,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "AQArBQYAMhEGDQ=="
+    const-string v5, "isAutoSave"
 
     .line 12
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getIsAutoSave()Z
 
@@ -21264,12 +20006,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "HQAPAjsL"
+    const-string v5, "userId"
 
     .line 13
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getUserId()I
 
@@ -21281,12 +20021,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "CxwHAAAKEgM8CQoPAjYOFRE="
+    const-string v5, "compressLayerData"
 
     .line 14
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getCompressLayerData()Z
 
@@ -21308,12 +20046,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "CxwHAAAKEgM8CQoPAiYWERU="
+    const-string v5, "compressLayerType"
 
     .line 15
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getCompressLayerType()I
 
@@ -21325,12 +20061,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "HBoeHBc="
+    const-string v5, "title"
 
     .line 16
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getTitle()Ljava/lang/String;
 
@@ -21338,12 +20072,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v5, "CRAeGQQKKBQ="
+    const-string v5, "activeId"
 
     .line 17
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getActiveId()I
 
@@ -21355,12 +20087,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "CRAeGQQKLxEdDQ=="
+    const-string v5, "activeName"
 
     .line 18
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getActiveName()Ljava/lang/String;
 
@@ -21386,12 +20116,10 @@
     :goto_3
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v5, "CxIEBhMcNhkUHBs="
+    const-string v5, "canvasWidth"
 
     .line 19
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getCanvasWidth()I
 
@@ -21403,12 +20131,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "CxIEBhMcKRUZDxse"
+    const-string v5, "canvasHeight"
 
     .line 20
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getCanvasHeight()I
 
@@ -21420,12 +20146,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "GBIDHgY7CB0V"
+    const-string v5, "paintTime"
 
     .line 21
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getPaintTime()J
 
@@ -21437,12 +20161,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
 
-    const-string v5, "AQAvCAYKEx4RBA=="
+    const-string v5, "isExternal"
 
     .line 22
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getIsExternal()Z
 
@@ -21464,12 +20186,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "BRwOGRQWNRkdDQ=="
+    const-string v5, "modifyTime"
 
     .line 23
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getModifyTime()J
 
@@ -21481,12 +20201,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
 
-    const-string v5, "GBIDHgY5BAI="
+    const-string v5, "paintVer"
 
     .line 24
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getPaintVer()I
 
@@ -21498,12 +20216,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "DgYGHCEMExUVBg=="
+    const-string v5, "fullScreen"
 
     .line 25
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getFullScreen()Z
 
@@ -21525,12 +20241,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "GxAYFRcBNhkUHBs="
+    const-string v5, "screenWidth"
 
     .line 26
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getScreenWidth()I
 
@@ -21542,12 +20256,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "GxAYFRcBKRUZDxse"
+    const-string v5, "screenHeight"
 
     .line 27
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getScreenHeight()I
 
@@ -21559,12 +20271,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "BRISPBMWBAIzBwYEBA=="
+    const-string v5, "maxLayerCount"
 
     .line 28
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getMaxLayerCount()I
 
@@ -21576,12 +20286,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "BBITFQAsDgUeHA=="
+    const-string v5, "layerCount"
 
     .line 29
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getLayerCount()I
 
@@ -21593,12 +20301,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "BRISPRcC"
+    const-string v5, "maxMem"
 
     .line 30
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getMaxMem()J
 
@@ -21610,12 +20316,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
 
-    const-string v5, "DhoEER4iBB0="
+    const-string v5, "finalMem"
 
     .line 31
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getFinalMem()J
 
@@ -21627,12 +20331,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
 
-    const-string v5, "AR0DBDEODwYRGyQDFAYH"
+    const-string v5, "initCanvasWidth"
 
     .line 32
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getInitCanvasWidth()I
 
@@ -21644,12 +20346,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "AR0DBDEODwYRGzsPGRUHFQ=="
+    const-string v5, "initCanvasHeight"
 
     .line 33
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getInitCanvasHeight()I
 
@@ -21661,12 +20361,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "AR0DBCAOFRUkEQMP"
+    const-string v5, "initRateType"
 
     .line 34
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getInitRateType()I
 
@@ -21678,12 +20376,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "BRISMxMBFxEDOxoQFQ=="
+    const-string v5, "maxCanvasSize"
 
     .line 35
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getMaxCanvasSize()I
 
@@ -21695,12 +20391,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "ABIZIxcbMRkTKxwfHgY="
+    const-string v5, "hasSetPicCount"
 
     .line 36
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getHasSetPicCount()Z
 
@@ -21712,12 +20406,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Boolean;)V
 
-    const-string v5, "GBoJMx0aDwQ="
+    const-string v5, "picCount"
 
     .line 37
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getPicCount()I
 
@@ -21729,12 +20421,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "GwoEEyIAEg=="
+    const-string v5, "syncPos"
 
     .line 38
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getSyncPos()I
 
@@ -21746,12 +20436,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "BBIZBCEOFxUjER06HwE="
+    const-string v5, "lastSaveSynPos"
 
     .line 39
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getLastSaveSynPos()I
 
@@ -21763,12 +20451,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "GhwFHTsL"
+    const-string v5, "roomId"
 
     .line 40
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getRoomId()I
 
@@ -21780,12 +20466,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "BQM8FQA="
+    const-string v5, "mpVer"
 
     .line 41
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getMpVer()I
 
@@ -21797,12 +20481,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "GwcFAhMIBDkU"
+    const-string v5, "storageId"
 
     .line 42
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getStorageId()Ljava/lang/String;
 
@@ -21810,12 +20492,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v5, "HxoNFx4WJQIRHw=="
+    const-string v5, "wigglyDraw"
 
     .line 43
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getWigglyDraw()Z
 
@@ -21839,15 +20519,14 @@
     .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_1
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
-    const-string v6, "GBIYFRwbJx8cDBYYORY="
+    const-string v6, "parentFolderId"
 
     if-nez v5, :cond_5
 
     .line 45
     :try_start_4
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v6
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getParentFolderId()Ljava/lang/String;
 
@@ -21859,19 +20538,16 @@
 
     .line 46
     :cond_5
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v6
 
     invoke-virtual {v3, v5, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
     :goto_6
-    const-string v5, "BBYZAx0BLxEdDQ=="
+    const-string v5, "lessonName"
 
     .line 47
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getLessonName()Ljava/lang/String;
 
@@ -21895,12 +20571,10 @@
     :goto_7
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v5, "BBYZAx0BKBQ="
+    const-string v5, "lessonId"
 
     .line 48
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getLessonId()I
 
@@ -21912,12 +20586,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "GAEFBBcMFTMfGAo4GRUHFQ=="
+    const-string v5, "protectCopyRight"
 
     .line 49
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getIsOpenCopyrightProtection()Z
 
@@ -21939,12 +20611,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "BwQEFQAmBQ=="
+    const-string v5, "ownerId"
 
     .line 50
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getOwnerId()I
 
@@ -21956,12 +20626,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "GxYGHBcdKBQ="
+    const-string v5, "sellerId"
 
     .line 51
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getMarketSellerId()I
 
@@ -21973,12 +20641,10 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "GxYGHBcdLxkTAw=="
+    const-string v5, "sellerNick"
 
     .line 52
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/ExportDraftInfoModel$ExportDraftInfo$Builder;->getMarketSellerNick()Ljava/lang/String;
 
@@ -21999,7 +20665,7 @@
     .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_1
     .catchall {:try_start_4 .. :try_end_4} :catchall_0
 
-    const-string v5, "HBE1FAAOBwQ="
+    const-string v5, "tb_draft"
 
     if-eqz v2, :cond_a
 
@@ -22017,15 +20683,11 @@
     .line 55
     iget-object v0, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
-    const-string v6, "DhwGFBcdLxEdDU5V"
+    const-string v6, "folderName=?"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     new-array v7, v4, [Ljava/lang/String;
 
@@ -22057,9 +20719,7 @@
     :try_start_6
     iget-object p1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {p1, v5, v0, v3}, Landroid/database/sqlite/SQLiteDatabase;->insert(Ljava/lang/String;Ljava/lang/String;Landroid/content/ContentValues;)J
 
@@ -22136,7 +20796,7 @@
         }
     .end annotation
 
-    const-string v0, "TQ=="
+    const-string v0, "%"
 
     .line 1
     new-instance v1, Ljava/util/ArrayList;
@@ -22149,11 +20809,9 @@
     :try_start_0
     iget-object v3, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v4, "GxYGFREbQVpQDgEFHVIbAy8SGgYZGCccBAJQHxsPAhdPDxEdDVMGGRkKQU9QCR0OUBscIAMDAQAeMgAaEhhNWA=="
+    const-string v4, "select * from tb_brushUser where name like ? and isAssistBrush=0"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     const/4 v5, 0x1
 
@@ -22165,17 +20823,15 @@
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v0
 
     invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v7, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
     invoke-virtual {v7, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -22319,21 +20975,17 @@
 
     invoke-direct {v7}, Landroid/content/ContentValues;-><init>()V
 
-    const-string v8, "GhYJCREDBDkU"
+    const-string v8, "recycleId"
 
     .line 8
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v7, v8, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v6, "GhYJCREDBCQZBRY="
+    const-string v6, "recycleTime"
 
     .line 9
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-static {v2, v3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
@@ -22341,12 +20993,10 @@
 
     invoke-virtual {v7, v6, v8}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
 
-    const-string v6, "GhYJCREDBCQfGA=="
+    const-string v6, "recycleTop"
 
     .line 10
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -22357,17 +21007,13 @@
     .line 11
     iget-object v6, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v8, "HBE1FAAOBwQ="
+    const-string v8, "tb_draft"
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
-    const-string v9, "DhwGFBcdLxEdDU5V"
+    const-string v9, "folderName=?"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     new-array v10, v0, [Ljava/lang/String;
 
@@ -22451,15 +21097,15 @@
 .method public o0ooOO0(Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;)Z
     .locals 11
 
-    const-string v0, "ARdXTw=="
+    const-string v0, "id=?"
 
-    const-string v1, "HBE1EgAaEhglGxYY"
+    const-string v1, "tb_brushUser"
 
-    const-string v2, "AQArAwEGEgQyGgYZGA=="
+    const-string v2, "isAssistBrush"
 
-    const-string v3, "DAYLHDAdFAMYIRc="
+    const-string v3, "dualBrushId"
 
-    const-string v4, "HQAPNAcODTICHQAC"
+    const-string v4, "useDualBrush"
 
     const/4 v5, 0x1
 
@@ -22477,9 +21123,8 @@
     invoke-direct {v7}, Landroid/content/ContentValues;-><init>()V
 
     .line 3
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v4
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getUseDualBrush()Z
 
@@ -22492,9 +21137,8 @@
     invoke-virtual {v7, v8, v9}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Boolean;)V
 
     .line 4
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v3
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getDualBrushId()Ljava/lang/String;
 
@@ -22503,9 +21147,8 @@
     invoke-virtual {v7, v8, v9}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v2
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getIsAssistBrush()Z
 
@@ -22529,13 +21172,11 @@
     .line 7
     iget-object p1, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v1
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v0
 
     invoke-virtual {p1, v9, v7, v10, v8}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -22545,9 +21186,7 @@
     invoke-direct {p1}, Landroid/content/ContentValues;-><init>()V
 
     .line 9
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {p2}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getUseDualBrush()Z
 
@@ -22560,9 +21199,7 @@
     invoke-virtual {p1, v4, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Boolean;)V
 
     .line 10
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p2}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getDualBrushId()Ljava/lang/String;
 
@@ -22571,9 +21208,7 @@
     invoke-virtual {p1, v3, v4}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 11
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p2}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getIsAssistBrush()Z
 
@@ -22597,13 +21232,9 @@
     .line 13
     iget-object p2, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p2, v1, p1, v0, v2}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -22764,23 +21395,21 @@
 
     invoke-direct {v1}, Landroid/content/ContentValues;-><init>()V
 
-    const-string v2, "GhYJCREDBDkU"
+    const-string v2, "recycleId"
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
     const-string v4, ""
 
     invoke-virtual {v1, v3, v4}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v3, "GhYJCREDBCQZBRY="
+    const-string v3, "recycleTime"
 
     .line 5
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v3
 
     const/4 v6, 0x0
 
@@ -22790,21 +21419,18 @@
 
     invoke-virtual {v1, v5, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v5, "GhYJCREDBCQfGA=="
+    const-string v5, "recycleTop"
 
     .line 6
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v5
 
     invoke-virtual {v1, v8, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    const-string v8, "GxsFBw=="
+    const-string v8, "show"
 
     .line 7
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     const/4 v9, 0x1
 
@@ -22817,17 +21443,14 @@
     .line 8
     iget-object v8, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v10, "HBE1FAAOBwQ2Bx8OFQA="
+    const-string v10, "tb_draftFolder"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
-    const-string v11, "GhYJCREDBDkUVUw="
+    const-string v11, "recycleId=?"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v11
 
     new-array v13, v9, [Ljava/lang/String;
 
@@ -22841,38 +21464,31 @@
     invoke-direct {v1}, Landroid/content/ContentValues;-><init>()V
 
     .line 10
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2, v4}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 11
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v3
 
     invoke-virtual {v1, v2, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
     .line 12
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v5
 
     invoke-virtual {v1, v2, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
     .line 13
     iget-object v2, p0, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v3, "HBE1FAAOBwQ="
+    const-string v3, "tb_draft"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v11
 
     new-array v5, v9, [Ljava/lang/String;
 
@@ -22911,27 +21527,27 @@
 
     const-string v4, "HBYSPxQJEhUEPkE="
 
-    const-string v5, "GxsLABc9DgQkEQMP"
+    const-string v5, "shapeRotType"
 
-    const-string v6, "ABwGMR4fKB4U"
+    const-string v6, "holAlpInd"
 
-    const-string v7, "ABwGHB0YIBwA"
+    const-string v7, "hollowAlp"
 
-    const-string v8, "ABwGHB0YIh8c"
+    const-string v8, "hollowCol"
 
-    const-string v9, "HQAPJBcXLhYWGxYe"
+    const-string v9, "useTexOffset"
 
-    const-string v10, "DBYaBBo="
+    const-string v10, "depth"
 
-    const-string v11, "CxwEBAAOEgQ="
+    const-string v11, "contrast"
 
-    const-string v12, "HhYY"
+    const-string v12, "ver"
 
-    const-string v13, "Gx4LHB44CBQEAA=="
+    const-string v13, "smallWidth"
 
-    const-string v14, "BRISJxsLFRg="
+    const-string v14, "maxWidth"
 
-    const-string v15, "BRoEJxsLFRg="
+    const-string v15, "minWidth"
 
     const/16 v16, 0x0
 
@@ -22997,9 +21613,8 @@
     move/from16 v20, v4
 
     .line 7
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v15
 
     invoke-virtual {v0, v4}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
@@ -23008,9 +21623,8 @@
     if-eqz v4, :cond_1
 
     .line 8
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v15
 
     invoke-virtual {v3}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getMinWidth()F
 
@@ -23031,9 +21645,8 @@
 
     .line 9
     :goto_1
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v14
 
     invoke-virtual {v0, v4}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
@@ -23042,9 +21655,8 @@
     if-eqz v4, :cond_2
 
     .line 10
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v14
 
     invoke-virtual {v3}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getMaxWidth()F
 
@@ -23058,9 +21670,8 @@
 
     .line 11
     :cond_2
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v13
 
     invoke-virtual {v0, v4}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
@@ -23069,9 +21680,8 @@
     if-eqz v4, :cond_3
 
     .line 12
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v13
 
     invoke-virtual {v3}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getSmallWidth()F
 
@@ -23085,9 +21695,8 @@
 
     .line 13
     :cond_3
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v12
 
     invoke-virtual {v0, v4}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
@@ -23096,9 +21705,8 @@
     if-eqz v4, :cond_4
 
     .line 14
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v12
 
     invoke-virtual {v3}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getVer()I
 
@@ -23112,9 +21720,8 @@
 
     .line 15
     :cond_4
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v11
 
     invoke-virtual {v0, v4}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
@@ -23123,9 +21730,8 @@
     if-eqz v4, :cond_5
 
     .line 16
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v11
 
     invoke-virtual {v3}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getContrast()I
 
@@ -23139,9 +21745,8 @@
 
     .line 17
     :cond_5
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v10
 
     invoke-virtual {v0, v4}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
@@ -23150,9 +21755,8 @@
     if-eqz v4, :cond_6
 
     .line 18
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v10
 
     invoke-virtual {v3}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getDepth()I
 
@@ -23166,9 +21770,8 @@
 
     .line 19
     :cond_6
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v9
 
     invoke-virtual {v0, v4}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
@@ -23177,9 +21780,8 @@
     if-eqz v4, :cond_8
 
     .line 20
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v9
 
     invoke-virtual {v3}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getUseTexOffset()Z
 
@@ -23203,9 +21805,8 @@
 
     .line 21
     :cond_8
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v8
 
     invoke-virtual {v0, v4}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
@@ -23214,9 +21815,8 @@
     if-eqz v4, :cond_9
 
     .line 22
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v8
 
     invoke-virtual {v3}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getHollowColor()I
 
@@ -23230,9 +21830,8 @@
 
     .line 23
     :cond_9
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v7
 
     invoke-virtual {v0, v4}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
@@ -23241,9 +21840,8 @@
     if-eqz v4, :cond_a
 
     .line 24
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v7
 
     invoke-virtual {v3}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getHollowAlpha()F
 
@@ -23257,9 +21855,8 @@
 
     .line 25
     :cond_a
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v6
 
     invoke-virtual {v0, v4}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
@@ -23268,9 +21865,8 @@
     if-eqz v4, :cond_b
 
     .line 26
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v6
 
     invoke-virtual {v3}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getHolAlpInd()Z
 
@@ -23284,9 +21880,8 @@
 
     .line 27
     :cond_b
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v5
 
     invoke-virtual {v0, v4}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
@@ -23295,9 +21890,8 @@
     if-eqz v4, :cond_c
 
     .line 28
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v5
 
     invoke-virtual {v3}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getShapeRotTypeValue()I
 
@@ -23311,9 +21905,8 @@
 
     .line 29
     :cond_c
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v18
 
     invoke-virtual {v0, v4}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
@@ -23322,9 +21915,8 @@
     if-eqz v4, :cond_d
 
     .line 30
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v18
 
     invoke-virtual {v3}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getTexOffsetV2()F
 
@@ -23338,9 +21930,8 @@
 
     .line 31
     :cond_d
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v17
 
     invoke-virtual {v0, v4}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
@@ -23349,9 +21940,8 @@
     if-eqz v0, :cond_e
 
     .line 32
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v17
 
     invoke-virtual {v3}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getTexDragOffset()F
 
@@ -23385,7 +21975,7 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    const-string v3, "ARdXTw=="
+    const-string v3, "id=?"
 
     if-eqz p3, :cond_f
 
@@ -23393,15 +21983,12 @@
     :try_start_1
     iget-object v15, v1, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v19, "HBE1EgAaEhg0DRULBR4b"
+    const-string v19, "tb_brushDefault"
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v19
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v15, v0, v2, v3, v4}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
@@ -23411,15 +21998,11 @@
     :cond_f
     iget-object v0, v1, Lo00OoooO/o0000oo;->OooO00o:Landroid/database/sqlite/SQLiteDatabase;
 
-    const-string v15, "HBE1EgAaEhglGxYY"
+    const-string v15, "tb_brushUser"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v15, v2, v3, v4}, Landroid/database/sqlite/SQLiteDatabase;->update(Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 

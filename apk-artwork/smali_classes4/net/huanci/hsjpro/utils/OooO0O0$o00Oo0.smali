@@ -50,20 +50,16 @@
     .line 2
     new-instance p1, Ljava/lang/StringBuffer;
 
-    const-string p3, "YnmP3vuHwvWXxOeP+MWA3eo="
+    const-string p3, "\n\n安装笔刷："
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-direct {p1, p3}, Ljava/lang/StringBuffer;-><init>(Ljava/lang/String;)V
 
-    const-string p3, "HBweER4sDgUeHE5K"
+    const-string p3, "totalCount= "
 
     .line 3
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1, p3}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
 

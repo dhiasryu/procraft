@@ -82,12 +82,10 @@
 .method public OooO0OO(Lnet/huanci/hsjpro/model/result/ResultBase;)V
     .locals 1
 
-    const-string p1, "jMvUlvjKh/jgjfn1n87u"
+    const-string p1, "举报成功！"
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_SUCCESS:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

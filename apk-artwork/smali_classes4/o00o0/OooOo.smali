@@ -69,11 +69,9 @@
 
     invoke-direct {v1, v2}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    const-string v2, "Gg=="
+    const-string v2, "r"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-direct {v9, v1, v2}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
@@ -353,12 +351,10 @@
 
     if-ne v2, v4, :cond_3
 
-    const-string v1, "IhIaERwsDhwfGkFaQUMsDhEEDRc="
+    const-string v1, "JapanColor2011Coated"
 
     .line 41
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     goto :goto_0
 
@@ -677,12 +673,10 @@
 
     if-eqz v1, :cond_7
 
-    const-string v0, "gP7jl9rQh+b3jMjclfT2hPXVjdfbmMbK"
+    const-string v0, "草稿文件写入失败"
 
     .line 73
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00o0/OooOo;->OooO00o:Ljava/lang/String;
 
@@ -835,11 +829,9 @@
 
     invoke-direct {v4, v13}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    const-string v7, "GgQ="
+    const-string v7, "rw"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-direct {v14, v4, v7}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
     :try_end_0
@@ -941,11 +933,9 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "Ug=="
+    const-string v2, ":"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

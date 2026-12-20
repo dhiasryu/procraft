@@ -27,11 +27,9 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "EBoEXRoODxQfHhYYXToADx8COhYJPQEIIBMEAQUDBAs="
+    const-string v0, "xin-handover-HonorRecMsgActivity"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activities/HonorRecMsgActivity;->OooOOO0:Ljava/lang/String;
 
@@ -249,11 +247,9 @@
     .line 2
     sget-object v0, Lnet/huanci/hsjpro/activities/HonorRecMsgActivity;->OooOOO0:Ljava/lang/String;
 
-    const-string v1, "Yl5HXV9CKR8eBwE4FREiEhcxCwcDBhsbGF1dRV5HUFIGDxkEPhoPBw=="
+    const-string v1, "\n-----HonorRecMsgActivity-----  initView"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -304,11 +300,9 @@
     .line 1
     new-instance v0, Landroid/os/HandlerThread;
 
-    const-string v1, "ABIEFB4KE10EAAEPERY="
+    const-string v1, "handler-thread"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Landroid/os/HandlerThread;-><init>(Ljava/lang/String;)V
 
@@ -460,12 +454,10 @@
     return-void
 
     :cond_0
-    const-string v0, "BhwOFTsL"
+    const-string v0, "nodeId"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -545,11 +537,9 @@
 
     invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v10, "Cx8LAwEhAB0VVVM="
+    const-string v10, "className= "
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -594,54 +584,45 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "ABIZORw/ABkeHE5K"
+    const-string v6, "hasInPaint= "
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v6, "HAEfFQ=="
+    const-string v6, "true"
 
-    const-string v7, "DhIGAxc="
+    const-string v7, "false"
 
     if-eqz v4, :cond_5
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v6
 
     goto :goto_1
 
     :cond_5
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v7
 
     :goto_1
     invoke-virtual {v3, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v8, "SF8CEQEiABkeKRAeGQQGFQlNSA=="
+    const-string v8, " ,hasMainActivity= "
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v3, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     if-eqz v5, :cond_6
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     goto :goto_2
 
     :cond_6
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v7
 
     :goto_2
     invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -652,12 +633,10 @@
 
     invoke-static {v0, v3}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v0, "CxwHXhoGCR8eBwFEGBMBBR8GDQFEMTE7KD8+Nz8rJTwsKS8xOCM="
+    const-string v0, "com.hihonor.handover.ACTION_LAUNCH_APP"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1}, Landroid/content/Intent;->getAction()Ljava/lang/String;
 
@@ -676,12 +655,10 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setBackgroundColor(I)V
 
-    const-string p1, "jt7Jle7Hht35jc3vlvzKh+TGjuXtlMnZT15e"
+    const-string p1, "正在等待接收文件..."
 
     .line 14
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p0, p1}, Lnet/huanci/hsjpro/activities/HonorRecMsgActivity;->o0000o0o(Ljava/lang/String;)V
 
@@ -700,12 +677,10 @@
     goto :goto_3
 
     :cond_7
-    const-string v0, "CxwHXhoGCR8eBwFEGBMBBR8GDQFEMTE7KD8+NzI6IC0rICQxNzsrPjYgNzUi"
+    const-string v0, "com.hihonor.handover.ACTION_APP_DATA_HANDOVER"
 
     .line 17
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1}, Landroid/content/Intent;->getAction()Ljava/lang/String;
 
@@ -715,7 +690,7 @@
 
     move-result v0
 
-    const-string v3, "KTA+OT0hPjEgOCwuMSYuPjgxJjclJjc9PjYiJz41Nj4uMjgxKycjJjs7OA=="
+    const-string v3, "ACTION_APP_DATA_HANDOVER_FROM_FLASHACTIVITY"
 
     if-eqz v0, :cond_a
 
@@ -726,12 +701,10 @@
 
     if-eqz v4, :cond_8
 
-    const-string p1, "juXtlMnZh/7VjufcldbeicTVh8/mlfzwhOvQh8/wlvDHh93Tje/Cl8n3huTLjMvH"
+    const-string p1, "文件接收失败，原因：您正在绘画中"
 
     .line 19
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -759,9 +732,8 @@
     if-eqz v5, :cond_9
 
     .line 22
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v3
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -803,9 +775,8 @@
 
     .line 30
     :cond_a
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v3
 
     invoke-virtual {p1}, Landroid/content/Intent;->getAction()Ljava/lang/String;
 
@@ -833,21 +804,17 @@
 .method public final o0000o0O(Landroid/content/Intent;)V
     .locals 4
 
-    const-string v0, "jt7Jle7Hh/7VjufcluTohcvGRl1E"
+    const-string v0, "正在接收文件..."
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Lnet/huanci/hsjpro/activities/HonorRecMsgActivity;->o0000o0o(Ljava/lang/String;)V
 
-    const-string v0, "BhwOFTsL"
+    const-string v0, "nodeId"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -855,12 +822,11 @@
 
     iput-object v0, p0, Lnet/huanci/hsjpro/activities/HonorRecMsgActivity;->OooO0oO:Ljava/lang/String;
 
-    const-string v0, "DBIeETEADwQVBgc="
+    const-string v0, "dataContent"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v0
 
     invoke-virtual {p1, v1}, Landroid/content/Intent;->hasExtra(Ljava/lang/String;)Z
 
@@ -873,30 +839,24 @@
 
     move-result-object v1
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    const-string v1, "EBoE"
+    const-string v1, "xin"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "GAEFExccEjkeHBYEBEhPIj8+PDokJTs7OC89OzRQ"
+    const-string v3, "processIntent: CONTINUITY_MSG:"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -944,11 +904,9 @@
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "ABIEFB0ZBAIkDR4aIxMZBA=="
+    const-string v0, "handoverTempSave"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1074,11 +1032,9 @@
     .line 3
     sget-object v0, Lnet/huanci/hsjpro/activities/HonorRecMsgActivity;->OooOOO0:Ljava/lang/String;
 
-    const-string v1, "Yl5HXV9CKR8eBwE4FREiEhcxCwcDBhsbGF1dRV5HUFIADz4VHzoEBBcBFQ=="
+    const-string v1, "\n-----HonorRecMsgActivity-----  onNewIntent"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 

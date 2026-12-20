@@ -84,12 +84,10 @@
 
     invoke-virtual {p1, v1, v0}, Lo00OOO0O/OooO;->OooO0o0(Lnet/huanci/hsjpro/model/LoginUser;I)J
 
-    const-string p1, "gMfMlf3YhPjrjcjQlvr/hPrvh8/r"
+    const-string p1, "账号创建成功！"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_SUCCESS:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -110,12 +108,10 @@
     goto :goto_0
 
     :cond_0
-    const-string p1, "gMfMlf3YhPjrjcjQldbeicTVh8/ml+bHh/jHjMzLlvPAhcjKj9rQ"
+    const-string p1, "账号创建失败，用户信息为空"
 
     .line 9
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_SUCCESS:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -137,12 +133,10 @@
 
     invoke-virtual {p1}, Landroid/app/ProgressDialog;->dismiss()V
 
-    const-string p1, "gMfMlf3YhPjrjcjQldbeicTVh8/r"
+    const-string p1, "账号创建失败！"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_SUCCESS:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

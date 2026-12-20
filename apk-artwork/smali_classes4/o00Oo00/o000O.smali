@@ -166,138 +166,108 @@
     .line 1
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    const-string v0, "ABoZBB0dGC8SGgYZGAE="
+    const-string v0, "history_brushs"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo00/o000O;->OooO00o:Ljava/lang/String;
 
-    const-string v0, "ABoZLxcdAAMvCgEf"
+    const-string v0, "his_eras_bru"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo00/o000O;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "ABoZLwECBBECNxEYBQ=="
+    const-string v0, "his_smear_bru"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo00/o000O;->OooO0OO:Ljava/lang/String;
 
-    const-string v0, "ABoZLwEODRkIBBYLFi0NEwU="
+    const-string v0, "his_salixleaf_bru"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo00/o000O;->OooO0Oo:Ljava/lang/String;
 
-    const-string v0, "ABoZLwEODRkIBBYLFi0KExEDNxEYBQ=="
+    const-string v0, "his_salixleaf_eras_bru"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo00/o000O;->OooO0o0:Ljava/lang/String;
 
-    const-string v0, "ABoZBB0dGC8SGgYZGAEwBAgACR0O"
+    const-string v0, "history_brushs_expand"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo00/o000O;->OooO0o:Ljava/lang/String;
 
-    const-string v0, "ABoZLxcXES8VGhIZ"
+    const-string v0, "his_exp_eras"
 
     .line 8
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo00/o000O;->OooO0oO:Ljava/lang/String;
 
-    const-string v0, "ABoZLxcXES8DBRYLAg=="
+    const-string v0, "his_exp_smear"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo00/o000O;->OooO0oo:Ljava/lang/String;
 
-    const-string v0, "ABoZLxcXES8DCR8DCB4KABY="
+    const-string v0, "his_exp_salixleaf"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo00/o000O;->OooO:Ljava/lang/String;
 
-    const-string v0, "ABoZLxcXES8DCR8DCB4KABYvDQELAxcd"
+    const-string v0, "his_exp_salixleaf_eraser"
 
     .line 11
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo00/o000O;->OooOO0:Ljava/lang/String;
 
-    const-string v0, "ABoZBC0NEwUDAA=="
+    const-string v0, "hist_brush"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo00/o000O;->OooOO0O:Ljava/lang/String;
 
-    const-string v0, "ABoZBC0KExEDDQE="
+    const-string v0, "hist_eraser"
 
     .line 13
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo00/o000O;->OooOO0o:Ljava/lang/String;
 
-    const-string v0, "ABoZBC0cDBURGg=="
+    const-string v0, "hist_smear"
 
     .line 14
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo00/o000O;->OooOOO0:Ljava/lang/String;
 
-    const-string v0, "ABoZBC0cABwZEB8PERQ="
+    const-string v0, "hist_salixleaf"
 
     .line 15
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo00/o000O;->OooOOO:Ljava/lang/String;
 
-    const-string v0, "ABoZBC0cABwZEB8PERQwBAIRGw=="
+    const-string v0, "hist_salixleaf_eras"
 
     .line 16
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo00/o000O;->OooOOOO:Ljava/lang/String;
 
@@ -1270,23 +1240,20 @@
 
     iput-object v0, p0, Lo00Oo00/o000O;->OooOoO:Lnet/huanci/paintlib/model/BrushPackage;
 
-    const-string v1, "ju/qmM3+hc3Pj+fC"
+    const-string v1, "最近使用"
 
     .line 12
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     invoke-virtual {v0, v2}, Lnet/huanci/paintlib/model/BrushPackage;->setName(Ljava/lang/String;)V
 
     .line 13
     iget-object v0, p0, Lo00Oo00/o000O;->OooOoO:Lnet/huanci/paintlib/model/BrushPackage;
 
-    const-string v2, "ABoZLxAdFA=="
+    const-string v2, "his_bru"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Lnet/huanci/paintlib/model/BrushPackage;->setId(Ljava/lang/String;)V
 
@@ -1340,20 +1307,17 @@
     iput-object v0, p0, Lo00Oo00/o000O;->OooOoOO:Lnet/huanci/paintlib/model/BrushPackage;
 
     .line 19
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v1
 
     invoke-virtual {v0, v3}, Lnet/huanci/paintlib/model/BrushPackage;->setName(Ljava/lang/String;)V
 
     .line 20
     iget-object v0, p0, Lo00Oo00/o000O;->OooOoOO:Lnet/huanci/paintlib/model/BrushPackage;
 
-    const-string v3, "ABoZLxcdAAM="
+    const-string v3, "his_eras"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v3}, Lnet/huanci/paintlib/model/BrushPackage;->setId(Ljava/lang/String;)V
 
@@ -1401,20 +1365,17 @@
     iput-object v0, p0, Lo00Oo00/o000O;->OooOoo0:Lnet/huanci/paintlib/model/BrushPackage;
 
     .line 26
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v1
 
     invoke-virtual {v0, v3}, Lnet/huanci/paintlib/model/BrushPackage;->setName(Ljava/lang/String;)V
 
     .line 27
     iget-object v0, p0, Lo00Oo00/o000O;->OooOoo0:Lnet/huanci/paintlib/model/BrushPackage;
 
-    const-string v3, "ABoZLwECBBEC"
+    const-string v3, "his_smear"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v3}, Lnet/huanci/paintlib/model/BrushPackage;->setId(Ljava/lang/String;)V
 
@@ -1462,20 +1423,17 @@
     iput-object v0, p0, Lo00Oo00/o000O;->OooOoo:Lnet/huanci/paintlib/model/BrushPackage;
 
     .line 33
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v1
 
     invoke-virtual {v0, v3}, Lnet/huanci/paintlib/model/BrushPackage;->setName(Ljava/lang/String;)V
 
     .line 34
     iget-object v0, p0, Lo00Oo00/o000O;->OooOoo:Lnet/huanci/paintlib/model/BrushPackage;
 
-    const-string v3, "ABoZLwEODQ=="
+    const-string v3, "his_sal"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v3}, Lnet/huanci/paintlib/model/BrushPackage;->setId(Ljava/lang/String;)V
 
@@ -1523,20 +1481,16 @@
     iput-object v0, p0, Lo00Oo00/o000O;->OooOooO:Lnet/huanci/paintlib/model/BrushPackage;
 
     .line 40
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushPackage;->setName(Ljava/lang/String;)V
 
     .line 41
     iget-object v0, p0, Lo00Oo00/o000O;->OooOooO:Lnet/huanci/paintlib/model/BrushPackage;
 
-    const-string v1, "ABoZLwEKAAID"
+    const-string v1, "his_sears"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Lnet/huanci/paintlib/model/BrushPackage;->setId(Ljava/lang/String;)V
 
@@ -1662,11 +1616,9 @@
 
     move-result-object v0
 
-    const-string v1, "ABoZLw=="
+    const-string v1, "his_"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 

@@ -48,12 +48,10 @@
 
     invoke-direct {v0}, Lnet/huanci/hsjpro/fragments/AddTextFragment;-><init>()V
 
-    const-string v1, "AR0aBQYwDBUEABwO"
+    const-string v1, "input_method"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -254,7 +252,7 @@
 
     const v0, 0x7f090684
 
-    const-string v1, "gNzdmMz8hPXVjuXtld/4jszx"
+    const-string v1, "请输入文字！"
 
     if-eq p1, v0, :cond_2
 
@@ -279,9 +277,8 @@
     if-eqz p1, :cond_1
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_WARNING:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -318,9 +315,8 @@
     if-eqz p1, :cond_3
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v1
 
     sget-object v0, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_WARNING:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 

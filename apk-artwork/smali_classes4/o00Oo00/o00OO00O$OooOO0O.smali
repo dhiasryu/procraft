@@ -73,11 +73,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "j+fClvrYhc/RjvLFmPzYhP/mjdfbmMbKjszx"
+    const-string v2, "用户信息获取失败！"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -183,12 +181,10 @@
 
     const/4 p2, 0x0
 
-    const-string v0, "j+fClvrYhc/RjvLFmPzYhP/mjdfbmMbKjszx"
+    const-string v0, "用户信息获取失败！"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-interface {p1, p2, v0}, Lo00Oo00/o00OO00O$OooOOO0;->OooO0O0(ILjava/lang/String;)V
 

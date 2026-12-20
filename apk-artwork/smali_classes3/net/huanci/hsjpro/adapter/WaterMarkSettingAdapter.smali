@@ -77,21 +77,17 @@
     .line 1
     invoke-direct {p0}, Landroidx/recyclerview/widget/RecyclerView$Adapter;-><init>()V
 
-    const-string v0, "DBYMLwUOFRUCNx4LAhk="
+    const-string v0, "def_water_mark"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/hsjpro/adapter/WaterMarkSettingAdapter;->OooO0oO:Ljava/lang/String;
 
-    const-string v0, "CRcOLwUOFRUCNx4LAhk="
+    const-string v0, "add_water_mark"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/hsjpro/adapter/WaterMarkSettingAdapter;->OooO0oo:Ljava/lang/String;
 

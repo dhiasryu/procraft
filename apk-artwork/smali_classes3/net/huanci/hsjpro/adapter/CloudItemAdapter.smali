@@ -3583,11 +3583,9 @@
 
     move-result-object v0
 
-    const-string v14, "EQoTCV8iLF0UDA=="
+    const-string v14, "yyyy-MM-dd"
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
 
     invoke-static {v0, v14}, Lo00Oo00/o0000O0O;->OooO0OO(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 

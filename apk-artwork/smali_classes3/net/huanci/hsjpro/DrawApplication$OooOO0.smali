@@ -54,12 +54,10 @@
 
     invoke-direct {p1}, Ljava/util/HashMap;-><init>()V
 
-    const-string v0, "OhYMFQAKEw=="
+    const-string v0, "Referer"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lo00OO0o0/OooOo;->Oooo0OO:Ljava/lang/String;
 

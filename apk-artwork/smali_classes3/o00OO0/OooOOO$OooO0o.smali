@@ -45,11 +45,9 @@
 
     move-result-object p1
 
-    const-string v0, "JSNeXTpBU0ZE"
+    const-string v0, "MP4-H.264"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lo00OO0/OooOOO$OooO0o;->OooO0o:Lo00OO0/OooOOO;
 

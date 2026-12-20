@@ -47,12 +47,10 @@
 
     if-eqz v0, :cond_0
 
-    const-string p1, "gNzdlfroh/3SjfvalcLghMH/juHHlubR"
+    const-string p1, "请切换到小屏播放"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -337,12 +335,10 @@
 
     if-eqz p1, :cond_0
 
-    const-string p1, "gNzdlfroh/3SjfvalcLghMH/juHHlubR"
+    const-string p1, "请切换到小屏播放"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

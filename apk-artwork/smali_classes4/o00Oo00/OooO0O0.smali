@@ -225,12 +225,10 @@
 
     if-eqz p1, :cond_0
 
-    const-string p0, "jvrUlMrihPjAgNXrlM3yhN3oj+nulenRhvn3h8/r"
+    const-string p0, "找不到要保存的图片！"
 
     .line 4
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     sget-object p1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_ERROR:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -405,13 +403,13 @@
 
     move-result v0
 
-    const-string v5, "DBIeFS0CDhQZDhoPFA=="
+    const-string v5, "date_modified"
 
-    const-string v6, "NxcLBBM="
+    const-string v6, "_data"
 
     const/4 v7, 0x4
 
-    const-string v8, "CgYJGxcbPhkU"
+    const-string v8, "bucket_id"
 
     const/4 v9, 0x3
 
@@ -425,29 +423,22 @@
 
     new-array v0, v7, [Ljava/lang/String;
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v0, v12
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v8
 
     aput-object v6, v0, v11
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     aput-object v5, v0, v10
 
-    const-string v5, "CxwfHgZHS1lQCQBKEx0aDwQ="
+    const-string v5, "count(*) as count"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     aput-object v5, v0, v9
 
@@ -457,21 +448,16 @@
     new-array v0, v9, [Ljava/lang/String;
 
     .line 6
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v0, v12
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v8
 
     aput-object v6, v0, v11
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     aput-object v5, v0, v10
 
@@ -483,15 +469,15 @@
 
     move-result v0
 
-    const-string v6, "BRoHFS0bGAAVVUxKHwBP"
+    const-string v6, "mime_type=? or "
 
     const-string v13, ""
 
-    const-string v14, "BRoHFS0bGAAVVUxKHwBPDBkdDSweCQIKXE9QBwFKHRsCBC8EEQMPTU1PDgJQ"
+    const-string v14, "mime_type=? or mime_type=? or mime_type=? or "
 
-    const-string v15, "VUxKHwBP"
+    const-string v15, "=? or "
 
-    const-string v16, "BRoHFS0bGAAV"
+    const-string v16, "mime_type"
 
     if-eqz v0, :cond_2
 
@@ -500,9 +486,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
 
     invoke-virtual {v0, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -511,54 +495,45 @@
 
     if-eqz v14, :cond_1
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v6
 
     :cond_1
     invoke-virtual {v0, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
-
-    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v6
+    move-object/16 v6, v16
 
     invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
-
-    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v6
+    move-object/16 v6, v15
 
     invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
-
-    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v6, "VUxDUBUdDgUASBETUFo="
-
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v6
+    move-object/16 v6, v16
 
     invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v15
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+
+    move-object/16 v6, v16
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v6, "=?) group by ("
+
+
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+
+    move-object/16 v6, v8
 
     invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -574,9 +549,8 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v14
 
     invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -585,48 +559,40 @@
 
     if-eqz v8, :cond_3
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v6
 
     :cond_3
     invoke-virtual {v0, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
-
-    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v6
+    move-object/16 v6, v16
 
     invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
-
-    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v6
+    move-object/16 v6, v15
 
     invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v16
 
     invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v6, "VUw="
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
+    move-object/16 v6, v15
 
-    move-result-object v6
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+
+    move-object/16 v6, v16
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v6, "=?"
+
+
 
     invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -640,17 +606,17 @@
     .line 12
     iget-boolean v0, v1, Lo00Oo00/OooO0O0;->OooO0Oo:Z
 
-    const-string v8, "AR4LFxdACRUZCw=="
+    const-string v8, "image/heic"
 
-    const-string v14, "AR4LFxdACRUZDg=="
+    const-string v14, "image/heif"
 
-    const-string v15, "AR4LFxdAFhUSGA=="
+    const-string v15, "image/webp"
 
-    const-string v16, "AR4LFxdACwAX"
+    const-string v16, "image/jpg"
 
-    const-string v17, "AR4LFxdAER4X"
+    const-string v17, "image/png"
 
-    const-string v18, "AR4LFxdACwAVDw=="
+    const-string v18, "image/jpeg"
 
     const/4 v13, 0x6
 
@@ -660,49 +626,37 @@
 
     new-array v0, v0, [Ljava/lang/String;
 
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v18
 
     aput-object v18, v0, v12
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v17
 
     aput-object v17, v0, v11
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v16
 
     aput-object v16, v0, v10
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     aput-object v15, v0, v9
 
-    const-string v9, "AR4LFxdABhkW"
+    const-string v9, "image/gif"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     aput-object v9, v0, v7
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v14
 
     const/4 v9, 0x5
 
     aput-object v7, v0, v9
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v8
 
     aput-object v7, v0, v13
 
@@ -712,39 +666,33 @@
     new-array v0, v13, [Ljava/lang/String;
 
     .line 13
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v18
 
     aput-object v13, v0, v12
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v17
 
     aput-object v13, v0, v11
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v16
 
     aput-object v13, v0, v10
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v15
 
     aput-object v13, v0, v9
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v14
 
     aput-object v9, v0, v7
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v8
 
     const/4 v8, 0x5
 
@@ -753,11 +701,10 @@
     :goto_2
     move-object v7, v0
 
-    const-string v0, "DBIeFS0CDhQZDhoPFFILBAMT"
+    const-string v0, "date_modified desc"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v0
 
     .line 14
     invoke-virtual/range {v3 .. v8}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
@@ -946,17 +893,17 @@
     .line 6
     sget v4, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    const-string v5, "DBIeFS0CDhQZDhoPFA=="
+    const-string v5, "date_modified"
 
-    const-string v6, "NxcDAwIDAAkvBhIHFQ=="
+    const-string v6, "_display_name"
 
-    const-string v7, "NxcLBBM="
+    const-string v7, "_data"
 
     const/16 v9, 0x10
 
     const/4 v10, 0x6
 
-    const-string v11, "BRoHFS0bGAAV"
+    const-string v11, "mime_type"
 
     const/4 v13, 0x4
 
@@ -971,43 +918,32 @@
     new-array v4, v10, [Ljava/lang/String;
 
     .line 7
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     aput-object v7, v4, v12
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v4, v8
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     aput-object v5, v4, v14
 
-    const-string v5, "HxoOBBo="
+    const-string v5, "width"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     aput-object v5, v4, v15
 
-    const-string v5, "ABYDFxob"
+    const-string v5, "height"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     aput-object v5, v4, v13
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v11
 
     const/4 v6, 0x5
 
@@ -1019,21 +955,15 @@
     new-array v4, v15, [Ljava/lang/String;
 
     .line 8
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     aput-object v7, v4, v12
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     aput-object v6, v4, v8
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     aput-object v5, v4, v14
 
@@ -1042,11 +972,9 @@
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "CgYJGxcbPhkUVUxKERwLQVgdAR4PLwYWERVNV1MFAlICCB0VNwcTABdSXlAfGlMHGR8KPgQJGBZXT1IAE1A="
+    const-string v6, "bucket_id=? and (mime_type=? or mime_type=? or mime_type=? or "
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1055,11 +983,9 @@
 
     if-eqz v6, :cond_3
 
-    const-string v6, "BRoHFS0bGAAVVUxKHwBP"
+    const-string v6, "mime_type=? or "
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     goto :goto_1
 
@@ -1069,43 +995,35 @@
     :goto_1
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v11
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v6, "VUxKHwBP"
+    const-string v6, "=? or "
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v6
 
     invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v11
 
     invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v11
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v6, "VUxDUA=="
+    const-string v6, "=?) "
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1116,19 +1034,19 @@
     .line 10
     iget-boolean v6, v0, Lo00Oo00/OooO0O0;->OooO0Oo:Z
 
-    const-string v11, "AR4LFxdABhkW"
+    const-string v11, "image/gif"
 
-    const-string v7, "AR4LFxdACRUZCw=="
+    const-string v7, "image/heic"
 
-    const-string v16, "AR4LFxdACRUZDg=="
+    const-string v16, "image/heif"
 
-    const-string v17, "AR4LFxdAFhUSGA=="
+    const-string v17, "image/webp"
 
-    const-string v18, "AR4LFxdACwAX"
+    const-string v18, "image/jpg"
 
-    const-string v19, "AR4LFxdAER4X"
+    const-string v19, "image/png"
 
-    const-string v20, "AR4LFxdACwAVDw=="
+    const-string v20, "image/jpeg"
 
     const/4 v9, 0x7
 
@@ -1144,47 +1062,34 @@
 
     aput-object v21, v6, v12
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v20
 
     aput-object v20, v6, v8
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v19
 
     aput-object v19, v6, v14
 
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v18
 
     aput-object v18, v6, v15
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v17
 
     aput-object v17, v6, v13
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v17
+    move-object/16 v17, v11
 
     const/16 v18, 0x5
 
     aput-object v17, v6, v18
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v16
 
     aput-object v16, v6, v10
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     aput-object v7, v6, v9
 
@@ -1200,50 +1105,41 @@
 
     aput-object v9, v6, v12
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v20
 
     aput-object v9, v6, v8
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v19
 
     aput-object v9, v6, v14
 
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v18
 
     aput-object v9, v6, v15
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v17
 
     aput-object v9, v6, v13
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v16
 
     const/16 v16, 0x5
 
     aput-object v9, v6, v16
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     aput-object v7, v6, v10
 
     :goto_2
-    const-string v7, "DBIeFS0CDhQZDhoPFFILBAMT"
+    const-string v7, "date_modified desc"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     .line 12
     invoke-virtual/range {v2 .. v7}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
@@ -1316,9 +1212,8 @@
     iput v5, v4, Lnet/huanci/hsjpro/model/ImageInfo;->height:I
 
     .line 23
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v11
 
     const/4 v7, 0x5
 
@@ -1391,17 +1286,15 @@
 
     if-eqz v1, :cond_0
 
-    const-string v1, "ju/qluTfidf2gdH7"
+    const-string v1, "最新视频"
 
     goto :goto_0
 
     :cond_0
-    const-string v1, "ju/qluTfhOvOj/rt"
+    const-string v1, "最新图片"
 
     :goto_0
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 2
     new-instance v2, Lnet/huanci/hsjpro/model/ImageFolder;
@@ -1426,33 +1319,33 @@
 
     const/16 v6, 0x1e
 
-    const-string v7, "HxoOBBo="
+    const-string v7, "width"
 
-    const-string v8, "BRoHFS0bGAAVVUxKHwBPDBkdDSweCQIKXE9QBwFKHRsCBC8EEQMPTU1PDgJQ"
+    const-string v8, "mime_type=? or mime_type=? or mime_type=? or "
 
-    const-string v11, "AR4LFxdABhkW"
+    const-string v11, "image/gif"
 
-    const-string v9, "NxcDAwIDAAkvBhIHFQ=="
+    const-string v9, "_display_name"
 
-    const-string v12, "NxcLBBM="
+    const-string v12, "_data"
 
-    const-string v13, "AR4LFxdACRUZCw=="
+    const-string v13, "image/heic"
 
-    const-string v14, "AR4LFxdACRUZDg=="
+    const-string v14, "image/heif"
 
-    const-string v15, "AR4LFxdAFhUSGA=="
+    const-string v15, "image/webp"
 
-    const-string v16, "AR4LFxdACwAX"
+    const-string v16, "image/jpg"
 
-    const-string v17, "AR4LFxdAER4X"
+    const-string v17, "image/png"
 
-    const-string v18, "AR4LFxdACwAVDw=="
+    const-string v18, "image/jpeg"
 
-    const-string v19, "VUxKHwBP"
+    const-string v19, "=? or "
 
-    const-string v20, "DBIeFS0CDhQZDhoPFA=="
+    const-string v20, "date_modified"
 
-    const-string v21, "BRoHFS0bGAAV"
+    const-string v21, "mime_type"
 
     if-lt v5, v6, :cond_3
 
@@ -1461,20 +1354,16 @@
 
     invoke-direct {v5}, Landroid/os/Bundle;-><init>()V
 
-    const-string v6, "CR0OAh0GBUoBHRYYCV8OExddGwIGXQEKDRUTHBoFHg=="
+    const-string v6, "android:query-arg-sql-selection"
 
     .line 8
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     new-instance v10, Ljava/lang/StringBuilder;
 
     invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     invoke-virtual {v10, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1483,11 +1372,9 @@
 
     if-eqz v8, :cond_1
 
-    const-string v8, "BRoHFS0bGAAVVUxKHwBP"
+    const-string v8, "mime_type=? or "
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
 
     goto :goto_1
 
@@ -1497,41 +1384,34 @@
     :goto_1
     invoke-virtual {v10, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
-
-    invoke-virtual {v10, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v8
+    move-object/16 v8, v21
 
     invoke-virtual {v10, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
-
-    invoke-virtual {v10, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v8
+    move-object/16 v8, v19
 
     invoke-virtual {v10, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v21
 
     invoke-virtual {v10, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v8, "VUw="
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
+    move-object/16 v8, v19
 
-    move-result-object v8
+    invoke-virtual {v10, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+
+    move-object/16 v8, v21
+
+    invoke-virtual {v10, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v8, "=?"
+
+
 
     invoke-virtual {v10, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1542,12 +1422,10 @@
     .line 10
     invoke-virtual {v5, v6, v8}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v6, "CR0OAh0GBUoBHRYYCV8OExddGwIGXQEKDRUTHBoFHl8OExcD"
+    const-string v6, "android:query-arg-sql-selection-args"
 
     .line 11
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     iget-boolean v8, v0, Lo00Oo00/OooO0O0;->OooO0Oo:Z
 
@@ -1557,57 +1435,50 @@
 
     new-array v8, v8, [Ljava/lang/String;
 
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v18
 
     const/16 v18, 0x0
 
     aput-object v10, v8, v18
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v17
 
     const/16 v17, 0x1
 
     aput-object v10, v8, v17
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v16
 
     const/16 v16, 0x2
 
     aput-object v10, v8, v16
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v15
 
     const/4 v15, 0x3
 
     aput-object v10, v8, v15
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v11
 
     const/4 v15, 0x4
 
     aput-object v10, v8, v15
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v14
 
     const/4 v14, 0x5
 
     aput-object v10, v8, v14
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v13
 
     const/4 v13, 0x6
 
@@ -1621,49 +1492,43 @@
     new-array v10, v8, [Ljava/lang/String;
 
     .line 12
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v18
 
     const/16 v18, 0x0
 
     aput-object v8, v10, v18
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v17
 
     const/16 v17, 0x1
 
     aput-object v8, v10, v17
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v16
 
     const/16 v16, 0x2
 
     aput-object v8, v10, v16
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v15
 
     const/4 v15, 0x3
 
     aput-object v8, v10, v15
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v14
 
     const/4 v14, 0x4
 
     aput-object v8, v10, v14
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v13
 
     const/4 v13, 0x5
 
@@ -1675,20 +1540,17 @@
     :goto_2
     invoke-virtual {v5, v6, v8}, Landroid/os/Bundle;->putStringArray(Ljava/lang/String;[Ljava/lang/String;)V
 
-    const-string v6, "CR0OAh0GBUoBHRYYCV8OExddGxwYBF8MDhwFBR0Z"
+    const-string v6, "android:query-arg-sort-columns"
 
     .line 14
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/4 v8, 0x1
 
     new-array v10, v8, [Ljava/lang/String;
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-object/16 v13, v20
 
     const/4 v14, 0x0
 
@@ -1696,32 +1558,26 @@
 
     invoke-virtual {v5, v6, v10}, Landroid/os/Bundle;->putStringArray(Ljava/lang/String;[Ljava/lang/String;)V
 
-    const-string v6, "CR0OAh0GBUoBHRYYCV8OExddGxwYBF8LCAIVCwcDHxw="
+    const-string v6, "android:query-arg-sort-direction"
 
     .line 15
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6, v8}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
-    const-string v6, "CR0OAh0GBUoBHRYYCV8OExddBBoHGQY="
+    const-string v6, "android:query-arg-limit"
 
     .line 16
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     const/16 v8, 0x64
 
     invoke-virtual {v5, v6, v8}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
-    const-string v6, "CR0OAh0GBUoBHRYYCV8OExddBxUMAxcb"
+    const-string v6, "android:query-arg-offset"
 
     .line 17
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v5, v6, v14}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
@@ -1734,49 +1590,40 @@
 
     new-array v8, v8, [Ljava/lang/String;
 
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v12
 
     aput-object v10, v8, v14
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x1
 
     aput-object v9, v8, v10
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v20
 
     const/4 v10, 0x2
 
     aput-object v9, v8, v10
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v9, 0x3
 
     aput-object v7, v8, v9
 
-    const-string v7, "ABYDFxob"
+    const-string v7, "height"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v9, 0x4
 
     aput-object v7, v8, v9
 
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v21
 
     const/4 v9, 0x5
 
@@ -1805,51 +1652,44 @@
     new-array v10, v5, [Ljava/lang/String;
 
     .line 20
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v12
 
     const/4 v12, 0x0
 
     aput-object v5, v10, v12
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v9
 
     const/4 v9, 0x1
 
     aput-object v5, v10, v9
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v20
 
     const/4 v9, 0x2
 
     aput-object v5, v10, v9
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v7
 
     const/4 v7, 0x3
 
     aput-object v5, v10, v7
 
-    const-string v5, "ABYDFxob"
+    const-string v5, "height"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v9, 0x4
 
     aput-object v5, v10, v9
 
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-object/16 v5, v21
 
     const/4 v9, 0x5
 
@@ -1863,25 +1703,22 @@
     new-array v5, v7, [Ljava/lang/String;
 
     .line 21
-    invoke-static {v12}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v12
 
     const/4 v10, 0x0
 
     aput-object v7, v5, v10
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v9
 
     const/4 v9, 0x1
 
     aput-object v7, v5, v9
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v20
 
     const/4 v9, 0x2
 
@@ -1894,9 +1731,8 @@
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v8}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v8
 
     invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1905,11 +1741,9 @@
 
     if-eqz v7, :cond_5
 
-    const-string v7, "BRoHFS0bGAAVVUxKHwBP"
+    const-string v7, "mime_type=? or "
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     goto :goto_4
 
@@ -1919,41 +1753,34 @@
     :goto_4
     invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
-
-    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v7
+    move-object/16 v7, v21
 
     invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
-
-    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v7
+    move-object/16 v7, v19
 
     invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-object/16 v7, v21
 
     invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v7, "VUw="
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
+    move-object/16 v7, v19
 
-    move-result-object v7
+    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+
+    move-object/16 v7, v21
+
+    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v7, "=?"
+
+
 
     invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1970,57 +1797,50 @@
 
     new-array v5, v5, [Ljava/lang/String;
 
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v18
 
     const/4 v9, 0x0
 
     aput-object v8, v5, v9
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v17
 
     const/4 v9, 0x1
 
     aput-object v8, v5, v9
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v16
 
     const/4 v9, 0x2
 
     aput-object v8, v5, v9
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v15
 
     const/4 v9, 0x3
 
     aput-object v8, v5, v9
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v11
 
     const/4 v9, 0x4
 
     aput-object v8, v5, v9
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v14
 
     const/4 v9, 0x5
 
     aput-object v8, v5, v9
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v13
 
     const/4 v9, 0x6
 
@@ -2034,49 +1854,43 @@
     new-array v5, v9, [Ljava/lang/String;
 
     .line 24
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v18
 
     const/4 v9, 0x0
 
     aput-object v8, v5, v9
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v17
 
     const/4 v9, 0x1
 
     aput-object v8, v5, v9
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v16
 
     const/4 v9, 0x2
 
     aput-object v8, v5, v9
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v15
 
     const/4 v9, 0x3
 
     aput-object v8, v5, v9
 
-    invoke-static {v14}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v14
 
     const/4 v9, 0x4
 
     aput-object v8, v5, v9
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v13
 
     const/4 v9, 0x5
 
@@ -2085,11 +1899,10 @@
     :goto_5
     move-object v8, v5
 
-    const-string v5, "DBIeFS0CDhQZDhoPFFILBAMTSB8DHRsbQUFAWA=="
+    const-string v5, "date_modified desc limit 100"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-object/16 v9, v5
 
     move-object v5, v6
 
@@ -2163,9 +1976,8 @@
     iput v10, v5, Lnet/huanci/hsjpro/model/ImageInfo;->height:I
 
     .line 34
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v11
 
     const/4 v12, 0x5
 

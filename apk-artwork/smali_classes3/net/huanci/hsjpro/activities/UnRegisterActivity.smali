@@ -30,11 +30,9 @@
     .line 2
     new-instance v0, Ljava/text/SimpleDateFormat;
 
-    const-string v1, "EQoTCZfW1T09ju/iFBaJ9tU="
+    const-string v1, "yyyy年MM月dd日"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
 
@@ -66,12 +64,10 @@
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v1, "HR0YFRUGEgQVGicDHRc="
+    const-string v1, "unregisterTime"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
@@ -132,11 +128,9 @@
 
     move-result-object p1
 
-    const-string v0, "HR0YFRUGEgQVGicDHRc="
+    const-string v0, "unregisterTime"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -153,11 +147,9 @@
     .line 4
     new-instance p1, Ljava/text/SimpleDateFormat;
 
-    const-string v0, "EQoTCV8iLF0UDA=="
+    const-string v0, "yyyy-MM-dd"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p1, v0}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;)V
 
@@ -375,12 +367,10 @@
 
     invoke-direct {v1}, Landroid/content/Intent;-><init>()V
 
-    const-string v2, "AQAmHxUgFAQ="
+    const-string v2, "isLogOut"
 
     .line 6
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 

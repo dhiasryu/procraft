@@ -174,12 +174,10 @@
     .line 3
     invoke-direct {p0, p1, p2, p3}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
 
-    const-string p3, "ChIEHhcd"
+    const-string p3, "banner"
 
     .line 4
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     iput-object p3, p0, Lnet/huanci/hsjpro/views/MutilsBanner;->tag:Ljava/lang/String;
 
@@ -754,7 +752,7 @@
     :cond_0
     const/4 v1, 0x3
 
-    const-string v2, "WVw="
+    const-string v2, "1/"
 
     if-ne v0, v1, :cond_1
 
@@ -765,9 +763,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -795,9 +791,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -977,11 +971,9 @@
     :try_start_0
     const-class v0, Landroidx/viewpager/widget/ViewPager;
 
-    const-string v1, "BSAJAh0DDRUC"
+    const-string v1, "mScroller"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
@@ -1298,7 +1290,7 @@
     .line 4
     iget-boolean v1, p0, Lnet/huanci/hsjpro/views/MutilsBanner;->isPadLand:Z
 
-    const-string v2, "OB8PEQEKQQMVHFMDHRMIBANQBBwLFBcdTw=="
+    const-string v2, "Please set images loader."
 
     const/4 v3, 0x0
 
@@ -1426,9 +1418,8 @@
     :cond_6
     iget-object v5, p0, Lnet/huanci/hsjpro/views/MutilsBanner;->tag:Ljava/lang/String;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v2
 
     invoke-static {v5, v6}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -1501,9 +1492,8 @@
     :cond_a
     iget-object v1, p0, Lnet/huanci/hsjpro/views/MutilsBanner;->tag:Ljava/lang/String;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v2
 
     invoke-static {v1, v4}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -1624,9 +1614,8 @@
     :cond_11
     iget-object v5, p0, Lnet/huanci/hsjpro/views/MutilsBanner;->tag:Ljava/lang/String;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v2
 
     invoke-static {v5, v6}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -1648,11 +1637,9 @@
     .line 45
     iget-object p1, p0, Lnet/huanci/hsjpro/views/MutilsBanner;->tag:Ljava/lang/String;
 
-    const-string v0, "PBsPUBsCABcVSBcLBBNPEhUESBoZUBcCEQQJRg=="
+    const-string v0, "The image data set is empty."
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -1871,11 +1858,9 @@
     :cond_5
     new-instance v0, Ljava/lang/RuntimeException;
 
-    const-string v1, "MzELHhwKEy1QRV5UUCYHBFAeHR4IFQBPDhZQHBoeHBccQREeDFMDHRMIBANQAQBKFBsJBxUCDR0e"
+    const-string v1, "[Banner] --> The number of titles and images is different"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 
@@ -2200,7 +2185,7 @@
 
     const/4 v4, 0x2
 
-    const-string v5, "Rw=="
+    const-string v5, "/"
 
     if-eq v0, v4, :cond_8
 
@@ -2260,9 +2245,8 @@
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v5
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2303,9 +2287,8 @@
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v5
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2369,11 +2352,9 @@
     :catch_0
     iget-object p1, p0, Lnet/huanci/hsjpro/views/MutilsBanner;->tag:Ljava/lang/String;
 
-    const-string v0, "OB8PEQEKQQMVHFMeGBdPMREXDScYERwcBx8CBRYYUBEDAAMD"
+    const-string v0, "Please set the PageTransformer class"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 

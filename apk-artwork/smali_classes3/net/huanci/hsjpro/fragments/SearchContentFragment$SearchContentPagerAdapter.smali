@@ -34,12 +34,10 @@
 
     new-array p1, p1, [Ljava/lang/String;
 
-    const-string p2, "j+fClvrY"
+    const-string p2, "用户"
 
     .line 3
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     const/4 v0, 0x0
 

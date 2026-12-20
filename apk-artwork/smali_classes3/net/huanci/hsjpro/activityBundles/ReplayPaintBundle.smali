@@ -49,67 +49,51 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "OhYaHBMWMREZBgcoBRwLDRU="
+    const-string v0, "ReplayPaintBundle"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activityBundles/ReplayPaintBundle;->OooO0oo:Ljava/lang/String;
 
-    const-string v0, "GhYaHBMWNQkADQ=="
+    const-string v0, "replayType"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activityBundles/ReplayPaintBundle;->OooO:Ljava/lang/String;
 
-    const-string v0, "Dh8PIBMbCQ=="
+    const-string v0, "flePath"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activityBundles/ReplayPaintBundle;->OooOO0:Ljava/lang/String;
 
-    const-string v0, "HQAPAg=="
+    const-string v0, "user"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activityBundles/ReplayPaintBundle;->OooOO0O:Ljava/lang/String;
 
-    const-string v0, "BQM="
+    const-string v0, "mp"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activityBundles/ReplayPaintBundle;->OooOO0o:Ljava/lang/String;
 
-    const-string v0, "Hhoa"
+    const-string v0, "vip"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activityBundles/ReplayPaintBundle;->OooOOO0:Ljava/lang/String;
 
-    const-string v0, "HxwYGzsL"
+    const-string v0, "workId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activityBundles/ReplayPaintBundle;->OooOOO:Ljava/lang/String;
 
-    const-string v0, "Bhw5EwAKBB4jABwe"
+    const-string v0, "noScreenShot"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/activityBundles/ReplayPaintBundle;->OooOOOO:Ljava/lang/String;
 
@@ -257,11 +241,9 @@
     :cond_1
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "ChIZFSccBAJQCxIEUBwAFVASDVMEBR4D"
+    const-string v1, "baseUser can not be null"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -271,11 +253,9 @@
     :cond_2
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "GBoJBAcdBFATCR1KHh0bQRIVSB0fHB4="
+    const-string v1, "picture can not be null"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -289,11 +269,9 @@
     :cond_4
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "GhYaHBMWNQkADVMJERxPDx8ESBEPUCAqMTwxMSw+KSIqPj4/JjY="
+    const-string v1, "replayType can not be REPLAY_TYPE_NONE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -500,11 +478,9 @@
     :cond_2
     new-instance p1, Ljava/lang/IllegalArgumentException;
 
-    const-string v0, "CxIEUBwAFVAWAR0OUAAKERwREScTABc="
+    const-string v0, "can not find replayType"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {p1, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 

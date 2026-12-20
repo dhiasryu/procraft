@@ -144,12 +144,10 @@
 
     invoke-virtual {v2, v0}, Lnet/huanci/hsjpro/model/JSModel$InstallSuccessTemplates;->setOrderId(I)V
 
-    const-string v0, "AhIcEQEMExkAHEkDHgEbABwcJhYdJBcCERwRHBY5BREMBAMDQFRPQVYcRlk="
+    const-string v0, "javascript:installNewTemplateSuccess('%1$s')"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-array v4, v3, [Ljava/lang/Object;
 
@@ -208,12 +206,10 @@
 
     invoke-virtual {v2, v0}, Lnet/huanci/hsjpro/model/JSModel$InstallSuccessBrushes;->setOrderId(I)V
 
-    const-string v0, "AhIcEQEMExkAHEkDHgEbABwcJhYdMgAaEhgjHRAJFQEcSVdVWVcZV1s="
+    const-string v0, "javascript:installNewBrushSuccess('%1$s')"
 
     .line 16
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-array v3, v3, [Ljava/lang/Object;
 

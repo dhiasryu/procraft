@@ -67,11 +67,9 @@
 
     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p0, "SBULGR4KBUpQ"
+    const-string p0, " failed: "
 
-    invoke-static {p0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
 
     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -326,18 +324,14 @@
 
     if-nez v0, :cond_2
 
-    const-string v0, "LTQmOBcDERUC"
+    const-string v0, "EGLHelper"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v2, "DRQGPRMEBDMFGgEPHgY="
+    const-string v2, "eglMakeCurrent"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, p0, Lnet/huanci/paintlib/views/GLTextureView$OooOOO0;->OooO0O0:Ljavax/microedition/khronos/egl/EGL10;
 
@@ -367,18 +361,14 @@
 
     if-ne v0, v2, :cond_4
 
-    const-string v0, "LRQGOBcDERUC"
+    const-string v0, "EglHelper"
 
     .line 14
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v2, "CwEPEQYKNhkeDBwdIwcdBxETDVMYFQYaEx4VDFMvNz4wIzE0Nz0rJDs5JC8nIT0uPyVB"
+    const-string v2, "createWindowSurface returned EGL_BAD_NATIVE_WINDOW."
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v0, v2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -389,11 +379,9 @@
     :cond_5
     new-instance v0, Ljava/lang/RuntimeException;
 
-    const-string v1, "DRQGMx0BBxkXSB0FBFIGDxkEARIGGQgKBQ=="
+    const-string v1, "eglConfig not initialized"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 
@@ -403,11 +391,9 @@
     :cond_6
     new-instance v0, Ljava/lang/RuntimeException;
 
-    const-string v1, "DRQGNBscERwREVMEHwZPCB4ZHBoLHBsVBBQ="
+    const-string v1, "eglDisplay not initialized"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 
@@ -417,11 +403,9 @@
     :cond_7
     new-instance v0, Ljava/lang/RuntimeException;
 
-    const-string v1, "DRQGUBwAFVAZBhoeGRMDCAoVDA=="
+    const-string v1, "egl not initialized"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 
@@ -655,12 +639,10 @@
     :cond_1
     iput-object v1, p0, Lnet/huanci/paintlib/views/GLTextureView$OooOOO0;->OooO0o:Ljavax/microedition/khronos/egl/EGLContext;
 
-    const-string v0, "CwEPEQYKIh8eHBYSBA=="
+    const-string v0, "createContext"
 
     .line 12
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Lnet/huanci/paintlib/views/GLTextureView$OooOOO0;->OooOO0(Ljava/lang/String;)V
 
@@ -674,11 +656,9 @@
     :cond_3
     new-instance v0, Ljava/lang/RuntimeException;
 
-    const-string v1, "DRQGORwGFRkRBBoQFVIJABkcDRc="
+    const-string v1, "eglInitialize failed"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 
@@ -688,11 +668,9 @@
     :cond_4
     new-instance v0, Ljava/lang/RuntimeException;
 
-    const-string v1, "DRQGNxcbJRkDGB8LCVIJABkcDRc="
+    const-string v1, "eglGetDisplay failed"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 

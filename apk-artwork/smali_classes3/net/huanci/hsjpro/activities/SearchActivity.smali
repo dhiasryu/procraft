@@ -110,21 +110,17 @@
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v1, "GxYLAhEHNQkADQ=="
+    const-string v1, "searchType"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string p1, "ABIZNhMMBCYVGhoMCQ=="
+    const-string p1, "hasFaceVerify"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
@@ -137,12 +133,10 @@
 
     if-lez p1, :cond_0
 
-    const-string p1, "GxYGFREbNREXGw=="
+    const-string p1, "selectTags"
 
     .line 5
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1, p3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/io/Serializable;)Landroid/content/Intent;
 
@@ -238,11 +232,9 @@
 
     move-result-object p1
 
-    const-string v0, "GxYLAhEHNQkADQ=="
+    const-string v0, "searchType"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x0
 
@@ -257,11 +249,9 @@
 
     move-result-object p1
 
-    const-string v0, "GxYGFREbNREXGw=="
+    const-string v0, "selectTags"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->getParcelableArrayListExtra(Ljava/lang/String;)Ljava/util/ArrayList;
 
@@ -274,11 +264,9 @@
 
     move-result-object p1
 
-    const-string v0, "ABIZNhMMBCYVGhoMCQ=="
+    const-string v0, "hasFaceVerify"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
 
@@ -468,12 +456,10 @@
 .method public final o0000OOo()V
     .locals 3
 
-    const-string v0, "AR0aBQYwDBUEABwO"
+    const-string v0, "input_method"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -541,12 +527,10 @@
 
     invoke-virtual {v0}, Landroid/widget/EditText;->findFocus()Landroid/view/View;
 
-    const-string v0, "AR0aBQYwDBUEABwO"
+    const-string v0, "input_method"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -585,12 +569,10 @@
 
     if-eqz v1, :cond_0
 
-    const-string v0, "juP2l8bNhPb1jd3TlMriifPNjMvQl9vV"
+    const-string v0, "搜索内容不能为空"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sget-object v1, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_WARNING:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -665,12 +647,10 @@
 
     move-result-object v1
 
-    const-string v2, "IDo5JD09OA=="
+    const-string v2, "HISTORY"
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Landroidx/fragment/app/FragmentManager;->findFragmentByTag(Ljava/lang/String;)Landroidx/fragment/app/Fragment;
 
@@ -680,12 +660,11 @@
 
     iput-object v2, p0, Lnet/huanci/hsjpro/activities/SearchActivity;->OooO0oO:Lnet/huanci/hsjpro/fragments/SearchHistoryFragment;
 
-    const-string v2, "OzYrIjEnPjM/JicvPiY="
+    const-string v2, "SEARCH_CONTENT"
 
     .line 5
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
     invoke-virtual {v0, v3}, Landroidx/fragment/app/FragmentManager;->findFragmentByTag(Ljava/lang/String;)Landroidx/fragment/app/Fragment;
 
@@ -709,12 +688,10 @@
 
     invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
 
-    const-string v3, "GxYLAhEHNQkADQ=="
+    const-string v3, "searchType"
 
     .line 8
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     iget v4, p0, Lnet/huanci/hsjpro/activities/SearchActivity;->OooOOO:I
 
@@ -730,9 +707,7 @@
     .line 10
     iget-object v3, p0, Lnet/huanci/hsjpro/activities/SearchActivity;->OooO0oo:Lnet/huanci/hsjpro/fragments/SearchContentFragment;
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v0, v3, v2}, Landroidx/fragment/app/FragmentTransaction;->add(ILandroidx/fragment/app/Fragment;Ljava/lang/String;)Landroidx/fragment/app/FragmentTransaction;
 
@@ -816,12 +791,11 @@
 
     move-result-object v1
 
-    const-string v2, "IDo5JD09OA=="
+    const-string v2, "HISTORY"
 
     .line 4
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
     invoke-virtual {v0, v3}, Landroidx/fragment/app/FragmentManager;->findFragmentByTag(Ljava/lang/String;)Landroidx/fragment/app/Fragment;
 
@@ -831,12 +805,10 @@
 
     iput-object v3, p0, Lnet/huanci/hsjpro/activities/SearchActivity;->OooO0oO:Lnet/huanci/hsjpro/fragments/SearchHistoryFragment;
 
-    const-string v3, "OzYrIjEnPjM/JicvPiY="
+    const-string v3, "SEARCH_CONTENT"
 
     .line 5
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v3}, Landroidx/fragment/app/FragmentManager;->findFragmentByTag(Ljava/lang/String;)Landroidx/fragment/app/Fragment;
 
@@ -861,9 +833,7 @@
     const v3, 0x7f09034d
 
     .line 8
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v3, v0, v2}, Landroidx/fragment/app/FragmentTransaction;->add(ILandroidx/fragment/app/Fragment;Ljava/lang/String;)Landroidx/fragment/app/FragmentTransaction;
 
@@ -955,7 +925,7 @@
     .line 3
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/SearchActivity;->OooO0oo:Lnet/huanci/hsjpro/fragments/SearchContentFragment;
 
-    const-string v0, "ju/AmfLmhcjdjMjRlM/6iPD5gdLTUQ=="
+    const-string v0, "未选中任何选项!"
 
     if-eqz p1, :cond_4
 
@@ -1009,9 +979,8 @@
     .line 12
     :cond_2
     :goto_0
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -1019,9 +988,8 @@
 
     .line 13
     :cond_3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -1029,9 +997,8 @@
 
     .line 14
     :cond_4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v0
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

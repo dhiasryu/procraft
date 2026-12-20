@@ -757,12 +757,10 @@
 
     if-gtz p1, :cond_0
 
-    const-string p1, "WJbO2Q=="
+    const-string p1, "0天"
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     return-object p1
 
@@ -783,11 +781,9 @@
 
     invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string p1, "jdfD"
+    const-string p1, "天"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1252,11 +1248,9 @@
     :cond_0
     iget-object v0, v8, Lnet/huanci/hsjpro/adapter/DraftAdapter;->OooOO0:Landroid/app/Activity;
 
-    const-string v1, "BRIDHi0LExEWHCwJHBsMCg=="
+    const-string v1, "main_draft_click"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-wide/16 v2, 0x0
 
@@ -1899,11 +1893,9 @@
     .line 23
     iget-object p1, p0, Lnet/huanci/hsjpro/adapter/DraftAdapter;->OooOO0:Landroid/app/Activity;
 
-    const-string v1, "BRIDHi0LExEWHCwYFQIDAAkvCx8DExk="
+    const-string v1, "main_draft_replay_click"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-wide/16 v2, 0x0
 
@@ -2339,12 +2331,10 @@
 
     if-eq p1, v1, :cond_19
 
-    const-string p1, "gNzPltrOh+3PjcTYlc7vhODfj/rilu/shc/tjvnOn87jhcv1jfzFlMrlhczQgPTZmMbChcnAgPPvlu7DhcrKjMn7l9nAHw=="
+    const-string p1, "该模板已开启版权保护，仅可上传至购买者本人云端~"
 
     .line 59
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -2354,7 +2344,7 @@
     :cond_15
     iget p1, p0, Lnet/huanci/hsjpro/adapter/DraftAdapter;->OooOo:I
 
-    const-string v1, "gNzPltrOh+3PjcTYlc7vhODfj/rilu/shc/tjvnOn87jhcj9jufFlv7uhczQjuHHleHJHw=="
+    const-string v1, "该模板已开启版权保护，不支持传播哦~"
 
     if-ne p1, v4, :cond_16
 
@@ -2370,9 +2360,8 @@
     if-eqz p1, :cond_19
 
     .line 62
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -2418,12 +2407,10 @@
 
     if-ne p1, v0, :cond_17
 
-    const-string p1, "gNzPltrOh+3PjcTYlc7vhODfj/rilu/shc/tjvnOn87jhcv1jfzFlMrlhczQgPTZmMbChcnAgPPvlu7DhcrKj8jyl+bUhcrhj+jyDg=="
+    const-string p1, "该模板已开启版权保护，仅可上传至购买者本人绘画云盘~"
 
     .line 66
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -2435,12 +2422,10 @@
 
     if-ne p1, v0, :cond_18
 
-    const-string p1, "gNzPmP/mhtjPjcTYlc7vhODfj/rilu/shc/tjvnOn87jhcv1jfzFlMrlhczQgPTZmMbChcnAgPPvlu7DhcrKj8jyl+bUhcrhj+jyDg=="
+    const-string p1, "该草稿已开启版权保护，仅可上传至购买者本人绘画云盘~"
 
     .line 68
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -2448,9 +2433,8 @@
 
     .line 69
     :cond_18
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, v1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -2621,12 +2605,10 @@
     .line 13
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/activityBundles/ReplayPaintBundle;->OooOOOO(Z)V
 
-    const-string v2, "OhYaHBMWMREZBgcoBRwLDRU="
+    const-string v2, "ReplayPaintBundle"
 
     .line 14
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1}, Lnet/huanci/hsjpro/activityBundles/ReplayPaintBundle;->OooO00o()Landroid/os/Bundle;
 
@@ -3512,11 +3494,9 @@
 
     invoke-virtual {v13, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v5, "gdLT"
+    const-string v5, "项"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v13, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4138,24 +4118,22 @@
     :try_end_0
     .catch Lnet/huanci/hsjpro/utils/GlideUtil$GlideException; {:try_start_0 .. :try_end_0} :catch_0
 
-    const-string v16, "HAEfFQ=="
+    const-string v16, "true"
 
-    const-string v18, "DhIGAxc="
+    const-string v18, "false"
 
     if-ne v0, v7, :cond_b
 
     .line 88
     :try_start_1
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v19
+    move-object/16 v19, v16
 
     goto :goto_7
 
     :cond_b
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v19
+    move-object/16 v19, v18
 
     :goto_7
     move-object/from16 v3, v19
@@ -4335,16 +4313,14 @@
     if-ne v0, v14, :cond_e
 
     .line 105
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v16
 
     goto :goto_a
 
     :cond_e
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v18
 
     :goto_a
     invoke-virtual {v12, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -4525,16 +4501,14 @@
     if-ne v0, v3, :cond_12
 
     .line 122
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v16
 
     goto :goto_d
 
     :cond_12
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v18
 
     :goto_d
     invoke-virtual {v10, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;

@@ -761,11 +761,9 @@
 
     if-nez v0, :cond_6
 
-    const-string v0, "RUI="
+    const-string v0, "-1"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1}, Lnet/huanci/paintlib/model/BrushModel$Brush$Builder;->getUserId()Ljava/lang/String;
 
@@ -829,11 +827,9 @@
 
     new-array v2, v3, [Ljava/lang/Object;
 
-    const-string v3, "j+fRlMr5huX8jd3yluTW"
+    const-string v3, "画世界官方"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     aput-object v3, v2, v4
 

@@ -130,12 +130,10 @@
     goto :goto_0
 
     :cond_1
-    const-string p1, "jsv6lf33hOD9j9TalMriifPNjMvQl9vV"
+    const-string p1, "渐变名称不能为空"
 
     .line 7
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

@@ -43,12 +43,10 @@
 
     invoke-direct {p1}, Landroid/content/Intent;-><init>()V
 
-    const-string v0, "HhoZGRADBCMECQcfAw=="
+    const-string v0, "visibleStatus"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lnet/huanci/hsjpro/activities/PublishSettingActivity$OooO0OO;->OooO0o:Lnet/huanci/hsjpro/activities/PublishSettingActivity;
 
@@ -56,12 +54,10 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string v0, "AhwDHjMMFRkGDQ=="
+    const-string v0, "joinActive"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lnet/huanci/hsjpro/activities/PublishSettingActivity$OooO0OO;->OooO0o:Lnet/huanci/hsjpro/activities/PublishSettingActivity;
 
@@ -69,12 +65,10 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
-    const-string v0, "IzYzLzshNTU+PCw6JTAjKCM4NycjPTc="
+    const-string v0, "KEY_INTENT_PUBLISH_TIME"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lnet/huanci/hsjpro/activities/PublishSettingActivity$OooO0OO;->OooO0o:Lnet/huanci/hsjpro/activities/PublishSettingActivity;
 

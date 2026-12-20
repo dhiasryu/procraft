@@ -39,11 +39,9 @@
     .line 1
     new-instance v0, Lnet/huanci/hsjpro/utils/ImageUtils$LongImgType;
 
-    const-string v1, "Jjw4PTMj"
+    const-string v1, "NORMAL"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -54,11 +52,9 @@
     .line 2
     new-instance v1, Lnet/huanci/hsjpro/utils/ImageUtils$LongImgType;
 
-    const-string v3, "PjY4JDssIDwvJDwkNw=="
+    const-string v3, "VERTICAL_LONG"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -69,11 +65,9 @@
     .line 3
     new-instance v3, Lnet/huanci/hsjpro/utils/ImageUtils$LongImgType;
 
-    const-string v5, "IDw4OSggLyQxJCwmPzwo"
+    const-string v5, "HORIZONTAL_LONG"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 

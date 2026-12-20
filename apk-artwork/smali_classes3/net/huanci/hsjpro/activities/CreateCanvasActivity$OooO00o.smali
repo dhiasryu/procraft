@@ -53,12 +53,10 @@
 
     invoke-direct {v2}, Ljava/util/HashMap;-><init>()V
 
-    const-string v3, "GhIeGR0="
+    const-string v3, "ratio"
 
     .line 2
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     iget-object v4, v1, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$CanvasTempleteItem;->destStr:Ljava/lang/String;
 
@@ -83,11 +81,9 @@
 
     iget-object v3, v3, Lnet/huanci/hsjpro/activities/BaseActivity;->mActivity:Landroid/app/Activity;
 
-    const-string v4, "CwEPEQYKPgACDRULEi0MDRkTAw=="
+    const-string v4, "create_prefab_click"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     const-wide/16 v5, 0x0
 

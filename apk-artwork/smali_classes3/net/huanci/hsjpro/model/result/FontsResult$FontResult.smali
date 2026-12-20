@@ -179,12 +179,10 @@
     .annotation runtime Lcom/fasterxml/jackson/annotation/JsonIgnore;
     .end annotation
 
-    const-string v0, "BBwJER4="
+    const-string v0, "local"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lnet/huanci/hsjpro/model/result/FontsResult$FontResult;->filePath:Ljava/lang/String;
 

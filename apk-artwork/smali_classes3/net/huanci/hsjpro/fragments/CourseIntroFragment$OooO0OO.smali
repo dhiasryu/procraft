@@ -49,11 +49,9 @@
     .line 1
     iget-object p1, p0, Lnet/huanci/hsjpro/fragments/CourseIntroFragment$OooO0OO;->OooO0o:Landroid/app/Activity;
 
-    const-string v0, "Cx8DABAAAAIU"
+    const-string v0, "clipboard"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/app/Activity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -61,12 +59,10 @@
 
     check-cast p1, Landroid/content/ClipboardManager;
 
-    const-string v0, "CxwfAgEKJRUECRoG"
+    const-string v0, "courseDetail"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lnet/huanci/hsjpro/fragments/CourseIntroFragment$OooO0OO;->OooO0oO:Ljava/lang/String;
 

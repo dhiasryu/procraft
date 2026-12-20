@@ -22,12 +22,10 @@
     .line 2
     iput-object p1, p0, Lnet/huanci/hsjpro/activities/TopicListActivity_ViewBinding;->OooO0O0:Lnet/huanci/hsjpro/activities/TopicListActivity;
 
-    const-string v0, "DhoPHBZPRgMVCQEJGC0KBRkEHBYSBFU="
+    const-string v0, "field 'search_edittext'"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/EditText;
 
@@ -41,12 +39,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/TopicListActivity;->search_edittext:Landroid/widget/EditText;
 
-    const-string v0, "DhoPHBZPRgMHAQMPLwAKBwIVGxs1HBMWDgUETw=="
+    const-string v0, "field 'swipe_refresh_layout'"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lcom/scwang/smartrefresh/layout/SmartRefreshLayout;
 
@@ -60,12 +56,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/TopicListActivity;->swipe_refresh_layout:Lcom/scwang/smartrefresh/layout/SmartRefreshLayout;
 
-    const-string v0, "DhoPHBZPRgYZDQQ1Hh0wBREECVQ="
+    const-string v0, "field 'view_no_data'"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/emptyview/NoDataAndErrorDataView;
 
@@ -79,12 +73,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/TopicListActivity;->view_no_data:Lnet/huanci/hsjpro/views/emptyview/NoDataAndErrorDataView;
 
-    const-string v0, "DhoPHBZPRgIGNwcFABsMElc="
+    const-string v0, "field 'rv_topics'"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/emptyview/EmptyRecyclerView;
 
@@ -98,12 +90,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/TopicListActivity;->rv_topics:Lnet/huanci/hsjpro/views/emptyview/EmptyRecyclerView;
 
-    const-string v0, "DhoPHBZPRgMVCQEJGC0KBRkEBBITHwcbRg=="
+    const-string v0, "field 'search_editlayout'"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f090ac6
 
@@ -154,11 +144,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "KhoEFBsBBgNQCR8YFRMLGFATBBYLAhcLTw=="
+    const-string v1, "Bindings already cleared."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

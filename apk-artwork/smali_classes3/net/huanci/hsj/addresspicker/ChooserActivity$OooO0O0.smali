@@ -78,12 +78,10 @@
 
     if-ge v0, v1, :cond_6
 
-    const-string v0, "gen6mOXghOzAje7q"
+    const-string v0, "隐藏地址"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1}, Lnet/huanci/hsj/addresspicker/Area;->OooO0O0()Ljava/lang/String;
 
@@ -95,12 +93,10 @@
 
     if-eqz v0, :cond_1
 
-    const-string v0, "j/LBlurw"
+    const-string v0, "火星"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Lnet/huanci/hsj/addresspicker/Area;->OooO0o0(Ljava/lang/String;)V
 

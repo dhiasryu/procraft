@@ -743,11 +743,9 @@
 
     move-result-object p1
 
-    const-string p2, "BR4LAEE="
+    const-string p2, "mmap3"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-virtual {p1, p2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -1004,11 +1002,9 @@
 
     invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p3, "BBwNAw=="
+    const-string p3, "logs"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p1, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1034,11 +1030,9 @@
 
     invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p1, "DBYJHxYKLR8XRgcSBA=="
+    const-string p1, "decodeLog.txt"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1048,12 +1042,10 @@
 
     invoke-static {p1, p3}, Lo00Oo00/o000O00O;->o0000oo0(Ljava/lang/String;Ljava/lang/String;)Z
 
-    const-string p1, "gNTJld3phN78jvv6"
+    const-string p1, "解密完成"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -1124,12 +1116,10 @@
 
     invoke-direct {p1, p0}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v3, "gNzdlfrfhsvoj+fRl+fjiO3SjcP3mN36huTLj8nVlvr5ifD1j/HTlfXUh/z5geHEn87jh/jhjMjGlcLphczqjtDqlsfkidfWjuLSlMjkhcvGjuvFleLJh93TjcvSk/Lth+jfj9jhlf/chP7LjtDqlsfkjszv"
+    const-string v3, "请到绘画界面尝试画线或者点击按钮，我们将会检测触摸事件是否正常。是立即去检测？"
 
     .line 9
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p1, v3}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOoo(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
 
@@ -1221,12 +1211,10 @@
 
     iput-boolean v3, p1, Lnet/huanci/hsjpro/DrawApplication;->OooO0oO:Z
 
-    const-string p1, "jfvdluTfh/jgjfn1n87jid/HgfTnmM30ICAgjePklu3Khuz7SQ=="
+    const-string p1, "刷新成功，请重进APP后查看!"
 
     .line 24
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

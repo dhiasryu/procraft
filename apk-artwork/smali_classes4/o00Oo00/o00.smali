@@ -47,66 +47,52 @@
 .method public static constructor <clinit>()V
     .locals 3
 
-    const-string v0, "AAceAAFVTl8DHBIeGRFBCQURGxsDGhsKTxECHFwCAxhAFhEAR1BFHwIfDhcZDgcIERVACB4UDQtVHhMZAxECVUM="
+    const-string v0, "https://static.huashijie.art/hsj/wap/#/oppogiftbag/index?navbar=0"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00;->OooO00o:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGRFBCQURGxsDGhsKTxECHFwCAxhAFhEAR1BFHwIfDhcZDgcIERVAAwIFGxtVHhMZAxECVUM="
+    const-string v0, "https://static.huashijie.art/hsj/wap/#/oppogiftbag/brush?navbar=0"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGRFBCQURGxsDGhsKTxECHFwCAxhAFhEAR1BFFxsJFRIRD1wGFRwAFx9fCgEfAxpQDxEGChIYTUI="
+    const-string v0, "https://static.huashijie.art/hsj/wap/#/giftbag/lenovo/brush?navbar=0"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00;->OooO0OO:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGRFBCQURGxsDGhsKTxECHFwCAxhAFhEAR1BFFxsJFRIRD1wGFRwAFx9fBRIeFQAGABwSGgYZGE0BAAYSCQFXQA=="
+    const-string v0, "https://static.huashijie.art/hsj/wap/#/giftbag/lenovo/materialbrush?navbar=0"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00;->OooO0Oo:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGRFBCQURGxsDGhsKTxECHFwCAxhAFhEAR1BFFxsJFRIRD1wGFRwAFx9fAR0OFQpQDxEGChIYTUI="
+    const-string v0, "https://static.huashijie.art/hsj/wap/#/giftbag/lenovo/index?navbar=0"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00;->OooO0o0:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGRFBCQURGxsDGhsKTxECHFwCAxhAFhEAR1BFFxsJFRIRD1wfFxcKThICHQACTxwOFxIRGk5a"
+    const-string v0, "https://static.huashijie.art/hsj/wap/#/giftbag/ugee/brush?navbar=0"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00;->OooO0o:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8DHBIeGRFBCQURGxsDGhsKTxECHFwCAxhAFhEAR1BFFxsJFRIRD1wfFxcKThkeDBYSTxwOFxIRGk5a"
+    const-string v0, "https://static.huashijie.art/hsj/wap/#/giftbag/ugee/index?navbar=0"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo00/o00;->OooO0oO:Ljava/lang/String;
 
@@ -120,30 +106,24 @@
     .line 9
     sput v0, Lo00Oo00/o00;->OooO:I
 
-    const-string v1, "AAceAAFVTl8DHBIeGREfEx9eBRkDHhVBAAIERxsZGl0YAABfS1wNGRQbAxEXRwsDER0CCF8SGgYZGA=="
+    const-string v1, "https://staticpro.mjing.art/hsj/wap/#/giftbag/xiaomi/brush"
 
     .line 10
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     sput-object v1, Lo00Oo00/o00;->OooOO0:Ljava/lang/String;
 
-    const-string v1, "AAceAAFVTl8DHBIeGREfEx9eBRkDHhVBAAIERxsZGl0YAABfS1wNGRQbAxEXRwsDER0CCF8SDRQDHhwKExMfBREDHhMbCB8eCgEfAxo="
+    const-string v1, "https://staticpro.mjing.art/hsj/wap/#/giftbag/xiaomi/beginnercombinationbrush"
 
     .line 11
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     sput-object v1, Lo00Oo00/o00;->OooOO0O:Ljava/lang/String;
 
-    const-string v1, "AAceAAFVTl8DHBIeGREfEx9eBRkDHhVBAAIERxsZGl0YAABfS1wNGRQbAxEXRwsDER0CCF8ZBhcPCA=="
+    const-string v1, "https://staticpro.mjing.art/hsj/wap/#/giftbag/xiaomi/index"
 
     .line 12
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     sput-object v1, Lo00Oo00/o00;->OooOO0o:Ljava/lang/String;
 
@@ -155,30 +135,24 @@
     .line 14
     sput v1, Lo00Oo00/o00;->OooOOO:I
 
-    const-string v2, "AAceAAFVTl8DHBIeGREfEx9eBRkDHhVBAAIERxsZGl0YAABfS1wNGRQbAxEXRwYNFRcXEQAVBlwIAgccCQ=="
+    const-string v2, "https://staticpro.mjing.art/hsj/wap/#/giftbag/ugeexppen/brush"
 
     .line 15
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     sput-object v2, Lo00Oo00/o00;->OooOOOO:Ljava/lang/String;
 
-    const-string v2, "AAceAAFVTl8DHBIeGREfEx9eBRkDHhVBAAIERxsZGl0YAABfS1wNGRQbAxEXRwYNFRcXEQAVBlwHEQYKExkRBBEYBQEH"
+    const-string v2, "https://staticpro.mjing.art/hsj/wap/#/giftbag/ugeexppen/materialbrush"
 
     .line 16
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     sput-object v2, Lo00Oo00/o00;->OooOOOo:Ljava/lang/String;
 
-    const-string v2, "AAceAAFVTl8DHBIeGREfEx9eBRkDHhVBAAIERxsZGl0YAABfS1wNGRQbAxEXRwYNFRcXEQAVBlwDHhYKGQ=="
+    const-string v2, "https://staticpro.mjing.art/hsj/wap/#/giftbag/ugeexppen/index"
 
     .line 17
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     sput-object v2, Lo00Oo00/o00;->OooOOo0:Ljava/lang/String;
 
@@ -659,11 +633,9 @@
     :cond_1
     new-instance v1, Ljava/text/SimpleDateFormat;
 
-    const-string v2, "EQoTCV8iLF0UDFMiOEgCDEoDGw=="
+    const-string v2, "yyyy-MM-dd HH:mm:ss"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
 
@@ -674,11 +646,9 @@
     .line 6
     new-instance v2, Ljava/text/SimpleDateFormat;
 
-    const-string v3, "EQoTCV8iLF0UDA=="
+    const-string v3, "yyyy-MM-dd"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
 

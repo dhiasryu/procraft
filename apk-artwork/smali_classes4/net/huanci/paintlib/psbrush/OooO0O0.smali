@@ -97,12 +97,10 @@
 
     if-nez v2, :cond_0
 
-    const-string v2, "RQ=="
+    const-string v2, "-"
 
     .line 9
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const-string v7, ""
 
@@ -994,11 +992,9 @@
 
     move-result-object v9
 
-    const-string v10, "RQ=="
+    const-string v10, "-"
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     invoke-virtual {v9, v10, v5}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -1138,11 +1134,9 @@
     :cond_0
     new-instance v0, Landroid/nfc/FormatException;
 
-    const-string v1, "HhYYAxsAD1AHGhwEFw=="
+    const-string v1, "version wrong"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Landroid/nfc/FormatException;-><init>(Ljava/lang/String;)V
 
@@ -1505,11 +1499,9 @@
     .line 3
     new-instance p0, Landroid/nfc/FormatException;
 
-    const-string p1, "HhYYAxsAD1AHGhwEFw=="
+    const-string p1, "version wrong"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-direct {p0, p1}, Landroid/nfc/FormatException;-><init>(Ljava/lang/String;)V
 
@@ -2454,12 +2446,10 @@
 
     if-nez v9, :cond_2
 
-    const-string v9, "RQ=="
+    const-string v9, "-"
 
     .line 15
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const-string v10, ""
 

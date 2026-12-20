@@ -120,12 +120,10 @@
 
     invoke-direct {v1}, Lnet/huanci/hsjpro/model/BaseColorModel;-><init>()V
 
-    const-string v2, "gN3alc3pifnC"
+    const-string v2, "记忆色"
 
     .line 7
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/model/BaseColorModel;->setTitle(Ljava/lang/String;)V
 
@@ -146,12 +144,10 @@
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/model/BaseColorModel;->setColors([I)V
 
-    const-string v2, "RUI="
+    const-string v2, "-1"
 
     .line 11
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Lnet/huanci/hsjpro/model/BaseColorModel;->setCardID(Ljava/lang/String;)V
 
@@ -212,18 +208,16 @@
     :cond_1
     if-eqz p1, :cond_2
 
-    const-string v0, "jsTRlfjPh/jgjfn1"
+    const-string v0, "添加成功"
 
     goto :goto_1
 
     :cond_2
-    const-string v0, "jsTRlfjPhNTBgMfP"
+    const-string v0, "添加失败"
 
     .line 18
     :goto_1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     if-eqz p1, :cond_3
 

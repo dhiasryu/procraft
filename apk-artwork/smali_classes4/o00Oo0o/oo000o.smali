@@ -39,12 +39,10 @@
     if-lt v0, v1, :cond_0
 
     :try_start_0
-    const-string v0, "BTUDHB4/ABkeHA=="
+    const-string v0, "mFillPaint"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Lcom/mob/tools/utils/ReflectHelper;->getInstanceField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 

@@ -548,11 +548,9 @@
 
     invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v0, "AR0MH1wLAAQ="
+    const-string v0, "info.dat"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -578,11 +576,9 @@
     .line 67
     new-instance v5, Ljava/io/RandomAccessFile;
 
-    const-string v0, "GgQ="
+    const-string v0, "rw"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-direct {v5, v9, v0}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
     :try_end_2
@@ -590,12 +586,10 @@
     .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
     :try_start_3
-    const-string v0, "UDZTNUBcJTY="
+    const-string v0, "8E9E23DF"
 
     .line 68
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {v0}, Ljava/lang/String;->getBytes()[B
 
@@ -1074,12 +1068,10 @@
 
     if-eqz v0, :cond_17
 
-    const-string v2, "h8/mlfzkhszZjdfbmMbKjsz8gNzdltHvh+/Vjd7ylfDHhtnKgeTelurAhODWgMXZldbw"
+    const-string v2, "，压缩失败，请检查存储空间是否足够"
 
     .line 116
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-interface {v0, v2}, Lo00OOO0O/OooOO0O$OooO0o;->onFailed(Ljava/lang/String;)V
 

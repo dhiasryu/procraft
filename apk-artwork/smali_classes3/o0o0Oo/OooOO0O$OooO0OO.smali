@@ -87,18 +87,14 @@
 
     if-nez v0, :cond_0
 
-    const-string v0, "CwATGR8ITwARBhcLABMGDwReBhYe"
+    const-string v0, "csyimg.pandapaint.net"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "AR4NXgIODxQRGBIDHgZBDxUE"
+    const-string v1, "img.pandapaint.net"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 

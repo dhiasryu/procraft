@@ -418,12 +418,11 @@
     iput-boolean v2, p0, Lnet/huanci/hsjpro/views/ExportPictureView;->OooOoOO:Z
 
     :cond_3
-    const-string v2, "DxoMLwUC"
+    const-string v2, "gif_wm"
 
     .line 23
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v2
 
     invoke-static {v6, v11}, Lo00Oo00/o00OO0OO;->OooO0OO(Ljava/lang/String;Z)Z
 
@@ -454,9 +453,7 @@
     invoke-virtual {v3, v11}, Landroidx/appcompat/widget/SwitchCompat;->setChecked(Z)V
 
     .line 27
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-static {v2, v11}, Lo00Oo00/o00OO0OO;->o000(Ljava/lang/String;Z)V
 
@@ -940,11 +937,9 @@
 
     move-result-object p2
 
-    const-string p3, "GxsLAhc/Ex8XGhYZAw=="
+    const-string p3, "shareProgress"
 
-    invoke-static {p3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p3
 
     invoke-virtual {p2, p3, v0}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;Z)Z
 

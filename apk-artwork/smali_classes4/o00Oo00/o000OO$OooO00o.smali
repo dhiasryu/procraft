@@ -55,12 +55,10 @@
         }
     .end annotation
 
-    const-string v0, "PSYjNC08MS87LSo="
+    const-string v0, "UUID_SP_KEY"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-string v1, ""
 

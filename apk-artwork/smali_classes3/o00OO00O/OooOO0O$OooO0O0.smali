@@ -112,11 +112,9 @@
     :cond_0
     iget-object p1, p0, Lo00OO00O/OooOO0O$OooO0O0;->OooO0o:Lo00OO00O/OooOO0O$OooO0o;
 
-    const-string p2, "jM72leHuhcj9jd7yle7Hjszx"
+    const-string p2, "作品不存在！"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-interface {p1, p2}, Lo00OO00O/OooOO0O$OooO0o;->onFailed(Ljava/lang/String;)V
 

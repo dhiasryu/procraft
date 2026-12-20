@@ -116,12 +116,10 @@
 .method public initData(Landroid/os/Bundle;)V
     .locals 6
 
-    const-string p1, "jt7Jle7HhPrQgM7XXlxB"
+    const-string p1, "正在加载..."
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     const/4 v0, 0x1
 
@@ -371,12 +369,10 @@
 
     invoke-interface {p2, p1}, Lnet/huanci/hsjpro/net/NetContract$Presenter;->OooO0OO(Lnet/huanci/hsjpro/net/param/IParam;)V
 
-    const-string p1, "jfvKmevLh/jgjfn1"
+    const-string p1, "删除成功"
 
     .line 9
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     sget-object p2, Lcn/painterclub/painttools/utils/ToastHelper$ToastType;->TOAST_TYPE_SUCCESS:Lcn/painterclub/painttools/utils/ToastHelper$ToastType;
 
@@ -412,11 +408,9 @@
 
     move-result-object v0
 
-    const-string v1, "j9LEldz1hPjQgerOmNzRhNT3h8/1"
+    const-string v1, "确定删除设备？"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 4
     invoke-virtual {v0, v1}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOoo(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
@@ -434,11 +428,9 @@
 
     move-result-object p1
 
-    const-string v0, "jfz8lsTn"
+    const-string v0, "取消"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v1, 0x0
 

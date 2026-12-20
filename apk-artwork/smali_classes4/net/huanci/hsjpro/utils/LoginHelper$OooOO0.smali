@@ -60,11 +60,9 @@
     .line 1
     iget-object p1, p0, Lnet/huanci/hsjpro/utils/LoginHelper$OooOO0;->OooO0o:Lnet/huanci/hsjpro/utils/LoginHelper$OooOOO0;
 
-    const-string p2, "gNzdltHvh+/Vj877l8nzjszx"
+    const-string p2, "请检查网络！"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-interface {p1, p2}, Lnet/huanci/hsjpro/utils/LoginHelper$OooOOO0;->OoooOOo(Ljava/lang/String;)V
 

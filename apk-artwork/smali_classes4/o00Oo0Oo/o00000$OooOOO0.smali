@@ -69,7 +69,7 @@
 
     move-result-object p1
 
-    const-string p2, "ChIDFAdC"
+    const-string p2, "baidu-"
 
     if-eqz p1, :cond_1
 
@@ -83,19 +83,16 @@
     invoke-direct {v0, p1}, Ljava/lang/String;-><init>([B)V
 
     .line 3
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, p2
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "LzY+XSc8JCJdIT0sP1IdBAMABx0ZFU9P"
+    const-string v2, "GET-USER-INFO response= "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -139,11 +136,9 @@
     :cond_0
     iget-object v0, p0, Lo00Oo0Oo/o00000$OooOOO0;->OooO0oO:Ljava/lang/StringBuilder;
 
-    const-string v1, "gP3dlf35huTYjvvdlM3Oh/HfjdfbmMbK"
+    const-string v1, "获取用户信息失败"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -163,11 +158,9 @@
     .line 10
     iget-object v0, p0, Lo00Oo0Oo/o00000$OooOOO0;->OooO0oO:Ljava/lang/StringBuilder;
 
-    const-string v1, "h8/m"
+    const-string v1, "，"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -180,19 +173,16 @@
     .line 11
     :cond_1
     :goto_0
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
+    move-object/16 p1, p2
 
     new-instance p2, Ljava/lang/StringBuilder;
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "LzY+XSc8JCJdIT0sP1IKEwIfGiEPEQEAD01Q"
+    const-string v0, "GET-USER-INFO errorReason= "
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

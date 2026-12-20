@@ -64,19 +64,15 @@
 .method public static constructor <clinit>()V
     .locals 2
 
-    const-string v0, "ChIDFAdC"
+    const-string v0, "baidu-"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo0Oo/o00000;->OooOOo:Ljava/lang/String;
 
-    const-string v0, "HBwBFRwwDB8UDR8="
+    const-string v0, "token_model"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lo00Oo0Oo/o00000;->OooOOoo:Ljava/lang/String;
 
@@ -101,48 +97,38 @@
     .line 1
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    const-string v0, "XEFZSURaUkU="
+    const-string v0, "42396535"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo0Oo/o00000;->OooO00o:Ljava/lang/String;
 
-    const-string v0, "DUEfPCMqAgQ3GBwSGwg3DAEVGQInPTknByYxPAAQBQA="
+    const-string v0, "e2uLQEctGpoxkzXmqeqqMMKHfVATszur"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo0Oo/o00000;->OooO0O0:Ljava/lang/String;
 
-    const-string v0, "DkUtPQoMLyokBzQYIgIJIEcHXEQNKhUOIkIzKRg4PRo="
+    const-string v0, "f6GMxcNZToGrRpfA7w47gZgaC2CAkRMh"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo0Oo/o00000;->OooO0OO:Ljava/lang/String;
 
-    const-string v0, "AAceAAFVTl8fGBYEEQIGTxIRARcfXhEADF8fCQYeGF1dT0BfBBwNGRwwEgUTCxYZAw=="
+    const-string v0, "https://openapi.baidu.com/oauth/2.0/login_success"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo0Oo/o00000;->OooO0Oo:Ljava/lang/String;
 
-    const-string v0, "RxIaAAFAhuTLjMv8l+fjMQIf"
+    const-string v0, "/apps/画世界Pro"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo0Oo/o00000;->OooO0o0:Ljava/lang/String;
 
@@ -154,12 +140,10 @@
     .line 8
     iput-object v0, p0, Lo00Oo0Oo/o00000;->OooO0oO:Ljava/lang/String;
 
-    const-string v0, "DBYc"
+    const-string v0, "dev"
 
     .line 9
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lo00Oo0Oo/o00000;->OooO0oo:Ljava/lang/String;
 
@@ -464,12 +448,10 @@
 
     if-ne p1, v0, :cond_1
 
-    const-string p1, "HBwBFRyKxcGW/fuFzP6HzseZ6POP98iI+M6V0tWNzeOI+uif1P+D9/+J98CX8ciPzec="
+    const-string p1, "token失效，请退出百度网盘，重新登录"
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     goto :goto_2
 
@@ -478,12 +460,10 @@
 
     if-ne p1, v0, :cond_2
 
-    const-string p1, "gMnBlMnSiNr8gNzrldbeicTVh8/mmN3YiPDwjfTQl+vRhMrWj877l+n3jsz8gfTnluTfhunLjc7/"
+    const-string p1, "身份验证失败，请退出百度网盘，重新登录"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     goto :goto_2
 
@@ -492,12 +472,10 @@
 
     if-ne p1, v0, :cond_3
 
-    const-string p1, "jv3PlffKhuTYjvvdluffh/3ejdfbmMbKjsz8gNzdmfLvhPfKj+rUlcjJhs3hj+jyn87jiPf9juXal+vUhM3l"
+    const-string p1, "接入用户数据失败，请退出百度网盘，重新登录"
 
     .line 3
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     goto :goto_2
 
@@ -506,12 +484,10 @@
 
     if-ne p1, v0, :cond_4
 
-    const-string p1, "jv3Plf3Mid/HjsLomM3ohcr+gdH7l8vujsz8gNzdl9rihOD+gfTnmN36jszx"
+    const-string p1, "接口请求过于频繁，请稍后重试！"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     goto :goto_2
 
@@ -531,12 +507,10 @@
 
     if-ne p1, v0, :cond_6
 
-    const-string p1, "ju7pl+nlhMfCgMztlu7wjszx"
+    const-string p1, "权益已过期！"
 
     .line 5
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     goto :goto_2
 
@@ -547,23 +521,19 @@
 
     :cond_7
     :goto_0
-    const-string p1, "juXtlMnZhcj9jd7yle7Hjszx"
+    const-string p1, "文件不存在！"
 
     .line 6
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     goto :goto_2
 
     :cond_8
     :goto_1
-    const-string p1, "jfzoluffiOTpgNzFn87jid/HgfPqlfXViPf9gNz/n87u"
+    const-string p1, "参数错误，请退出重试！"
 
     .line 7
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     :goto_2
     return-object p1
@@ -601,11 +571,9 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "ThIJExccEi8EBxgPHk8="
+    const-string v2, "&access_token="
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -622,18 +590,14 @@
 
     invoke-direct {v2}, Ljava/util/HashMap;-><init>()V
 
-    const-string v3, "PQAPAl8uBhUeHA=="
+    const-string v3, "User-Agent"
 
     .line 4
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
-    const-string v4, "GBIEXhAOCBQFRhAFHQ=="
+    const-string v4, "pan.baidu.com"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v2, v3, v4}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -799,21 +763,17 @@
 
     move-result-object p1
 
-    const-string v0, "OhIEFxc="
+    const-string v0, "Range"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "CgoeFQFS"
+    const-string v5, "bytes="
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -821,11 +781,9 @@
 
     invoke-virtual {v1, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    const-string v5, "RQ=="
+    const-string v5, "-"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -931,12 +889,10 @@
     :goto_1
     if-eqz p2, :cond_9
 
-    const-string p1, "jMvhmM/ShOzAje7qlMriifPNjMvQl9vVjszx"
+    const-string p1, "下载地址不能为空！"
 
     .line 35
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-interface {p2, p1}, Lo00OO0oo/o00oO0o;->onError(Ljava/lang/String;)V
 
@@ -950,11 +906,9 @@
     .line 1
     sget-object v0, Lo00Oo0Oo/o00000;->OooOOo:Ljava/lang/String;
 
-    const-string v1, "AR0DBDQGDRUjDBhKAwYOEwRQGhYLHA=="
+    const-string v1, "initFileSdk start real"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1011,12 +965,10 @@
 
     if-eqz p2, :cond_1
 
-    const-string p2, "AAAAAAAA"
+    const-string p2, "hsjpro"
 
     .line 6
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     iput-object p2, p0, Lo00Oo0Oo/o00000;->OooO0oO:Ljava/lang/String;
 
@@ -1066,93 +1018,75 @@
 
     invoke-direct {v0}, Landroid/net/Uri$Builder;-><init>()V
 
-    const-string v1, "AAceAAE="
+    const-string v1, "https"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/net/Uri$Builder;->scheme(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v0
 
-    const-string v1, "BwMPHhMfCF4SCRoOBVwMDh0="
+    const-string v1, "openapi.baidu.com"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 2
     invoke-virtual {v0, v1}, Landroid/net/Uri$Builder;->encodedAuthority(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v0
 
-    const-string v1, "BxIfBBo="
+    const-string v1, "oauth"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 3
     invoke-virtual {v0, v1}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v0
 
-    const-string v1, "Wl1a"
+    const-string v1, "2.0"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 4
     invoke-virtual {v0, v1}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v0
 
-    const-string v1, "HBwBFRw="
+    const-string v1, "token"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 5
     invoke-virtual {v0, v1}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v0
 
-    const-string v1, "DwELHgYwFQkADQ=="
+    const-string v1, "grant_type"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "CQYeGB0dCAoRHBoFHi0MDhQV"
+    const-string v2, "authorization_code"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 6
     invoke-virtual {v0, v1, v2}, Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v0
 
-    const-string v1, "CxwOFQ=="
+    const-string v1, "code"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 7
     invoke-virtual {v0, v1, p2}, Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object p2
 
-    const-string v0, "Cx8DFRwbPhkU"
+    const-string v0, "client_id"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lo00Oo0Oo/o00000;->OooO0O0:Ljava/lang/String;
 
@@ -1161,11 +1095,9 @@
 
     move-result-object p2
 
-    const-string v0, "Cx8DFRwbPgMVCwEPBA=="
+    const-string v0, "client_secret"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lo00Oo0Oo/o00000;->OooO0OO:Ljava/lang/String;
 
@@ -1174,11 +1106,9 @@
 
     move-result-object p2
 
-    const-string v0, "GhYOGQAKAgQvHQED"
+    const-string v0, "redirect_uri"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iget-object v1, p0, Lo00Oo0Oo/o00000;->OooO0Oo:Ljava/lang/String;
 
@@ -1197,18 +1127,14 @@
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    const-string v1, "PQAPAl8uBhUeHA=="
+    const-string v1, "User-Agent"
 
     .line 13
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "PQAPAl8uBhUeHFNHTlIuMRERO0hbXkJBUUs9IVhTSxMBBQIfARdHERwLEx8ZDEhbQUk="
+    const-string v2, "User-Agent -> APaaS;1.0.0;MI+9;android-android;11;"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1362,93 +1288,76 @@
 
     invoke-direct {p1}, Landroid/net/Uri$Builder;-><init>()V
 
-    const-string v1, "AAceAAE="
+    const-string v1, "https"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Landroid/net/Uri$Builder;->scheme(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object p1
 
-    const-string v1, "GBIEXhAOCBQFRhAFHQ=="
+    const-string v1, "pan.baidu.com"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     .line 6
     invoke-virtual {p1, v2}, Landroid/net/Uri$Builder;->encodedAuthority(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object p1
 
-    const-string v2, "GhYZBA=="
+    const-string v2, "rest"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 7
     invoke-virtual {p1, v2}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object p1
 
-    const-string v2, "Wl1a"
+    const-string v2, "2.0"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 8
     invoke-virtual {p1, v2}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object p1
 
-    const-string v2, "EAMLHg=="
+    const-string v2, "xpan"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 9
     invoke-virtual {p1, v2}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object p1
 
-    const-string v2, "DhoGFQ=="
+    const-string v2, "file"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 10
     invoke-virtual {p1, v2}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object p1
 
-    const-string v2, "BRYeGB0L"
+    const-string v2, "method"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v3, "DhoGFR8ODxEXDQE="
+    const-string v3, "filemanager"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 11
     invoke-virtual {p1, v2, v3}, Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object p1
 
-    const-string v2, "CRAJFQEcPgQfAxYE"
+    const-string v2, "access_token"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, p0, Lo00Oo0Oo/o00000;->OooO0o:Ljava/lang/String;
 
@@ -1457,34 +1366,26 @@
 
     move-result-object p1
 
-    const-string v2, "BwMPAhM="
+    const-string v2, "opera"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v3, "DBYGFQYK"
+    const-string v3, "delete"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 13
     invoke-virtual {p1, v2, v3}, Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object p1
 
-    const-string v2, "CQATHhE="
+    const-string v2, "async"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v3, "WQ=="
+    const-string v3, "1"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 14
     invoke-virtual {p1, v2, v3}, Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;
@@ -1501,11 +1402,9 @@
 
     invoke-direct {v2}, Lokhttp3/FormBody$Builder;-><init>()V
 
-    const-string v3, "DhoGFR4GEgQ="
+    const-string v3, "filelist"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 17
     invoke-virtual {v0}, Lorg/json/JSONArray;->toString()Ljava/lang/String;
@@ -1526,16 +1425,12 @@
 
     invoke-direct {v2}, Ljava/util/HashMap;-><init>()V
 
-    const-string v3, "PQAPAl8uBhUeHA=="
+    const-string v3, "User-Agent"
 
     .line 20
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v2, v3, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1638,93 +1533,76 @@
 
     invoke-direct {p1}, Landroid/net/Uri$Builder;-><init>()V
 
-    const-string v1, "AAceAAE="
+    const-string v1, "https"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1}, Landroid/net/Uri$Builder;->scheme(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object p1
 
-    const-string v1, "GBIEXhAOCBQFRhAFHQ=="
+    const-string v1, "pan.baidu.com"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     .line 8
     invoke-virtual {p1, v2}, Landroid/net/Uri$Builder;->encodedAuthority(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object p1
 
-    const-string v2, "GhYZBA=="
+    const-string v2, "rest"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 9
     invoke-virtual {p1, v2}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object p1
 
-    const-string v2, "Wl1a"
+    const-string v2, "2.0"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 10
     invoke-virtual {p1, v2}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object p1
 
-    const-string v2, "EAMLHg=="
+    const-string v2, "xpan"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 11
     invoke-virtual {p1, v2}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object p1
 
-    const-string v2, "BQYGBBsCBBQZCQ=="
+    const-string v2, "multimedia"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 12
     invoke-virtual {p1, v2}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object p1
 
-    const-string v2, "BRYeGB0L"
+    const-string v2, "method"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v3, "DhoGFR8KFRED"
+    const-string v3, "filemetas"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 13
     invoke-virtual {p1, v2, v3}, Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object p1
 
-    const-string v2, "CRAJFQEcPgQfAxYE"
+    const-string v2, "access_token"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, p0, Lo00Oo0Oo/o00000;->OooO0o:Ljava/lang/String;
 
@@ -1733,11 +1611,9 @@
 
     move-result-object p1
 
-    const-string v2, "DgADFAE="
+    const-string v2, "fsids"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -1758,17 +1634,13 @@
 
     move-result-object p1
 
-    const-string v0, "DB8DHhk="
+    const-string v0, "dlink"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v2, "WQ=="
+    const-string v2, "1"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 16
     invoke-virtual {p1, v0, v2}, Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;
@@ -1785,16 +1657,12 @@
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    const-string v2, "PQAPAl8uBhUeHA=="
+    const-string v2, "User-Agent"
 
     .line 19
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1865,12 +1733,10 @@
 
     if-eqz v0, :cond_0
 
-    const-string p1, "HBwBFRyL2f2Y686OyMiIyMqf1PI="
+    const-string p1, "token不能为空！"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -1884,93 +1750,76 @@
 
     invoke-direct {v1}, Landroid/net/Uri$Builder;-><init>()V
 
-    const-string v2, "AAceAAE="
+    const-string v2, "https"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Landroid/net/Uri$Builder;->scheme(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v1
 
-    const-string v2, "GBIEXhAOCBQFRhAFHQ=="
+    const-string v2, "pan.baidu.com"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-object/16 v3, v2
 
     .line 4
     invoke-virtual {v1, v3}, Landroid/net/Uri$Builder;->encodedAuthority(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v1
 
-    const-string v3, "GhYZBA=="
+    const-string v3, "rest"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 5
     invoke-virtual {v1, v3}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v1
 
-    const-string v3, "Wl1a"
+    const-string v3, "2.0"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 6
     invoke-virtual {v1, v3}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v1
 
-    const-string v3, "EAMLHg=="
+    const-string v3, "xpan"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 7
     invoke-virtual {v1, v3}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v1
 
-    const-string v3, "DhoGFQ=="
+    const-string v3, "file"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 8
     invoke-virtual {v1, v3}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v1
 
-    const-string v3, "BRYeGB0L"
+    const-string v3, "method"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
-    const-string v4, "BBoZBA=="
+    const-string v4, "list"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 9
     invoke-virtual {v1, v3, v4}, Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v1
 
-    const-string v3, "DBoY"
+    const-string v3, "dir"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     iget-object v4, p0, Lo00Oo0Oo/o00000;->OooO0o0:Ljava/lang/String;
 
@@ -1979,45 +1828,35 @@
 
     move-result-object v1
 
-    const-string v3, "BwEOFQA="
+    const-string v3, "order"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
-    const-string v4, "HBoHFQ=="
+    const-string v4, "time"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 11
     invoke-virtual {v1, v3, v4}, Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v1
 
-    const-string v3, "DBYZEw=="
+    const-string v3, "desc"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
-    const-string v4, "WQ=="
+    const-string v4, "1"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     .line 12
     invoke-virtual {v1, v3, v4}, Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v1
 
-    const-string v3, "GwcLAgY="
+    const-string v3, "start"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 13
     invoke-static {p2}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
@@ -2028,11 +1867,9 @@
 
     move-result-object v1
 
-    const-string v3, "BBoHGQY="
+    const-string v3, "limit"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 14
     invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
@@ -2043,11 +1880,9 @@
 
     move-result-object v0
 
-    const-string v1, "CRAJFQEcPgQfAxYE"
+    const-string v1, "access_token"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget-object v3, p0, Lo00Oo0Oo/o00000;->OooO0o:Ljava/lang/String;
 
@@ -2066,16 +1901,12 @@
 
     invoke-direct {v1}, Ljava/util/HashMap;-><init>()V
 
-    const-string v3, "PQAPAl8uBhUeHA=="
+    const-string v3, "User-Agent"
 
     .line 18
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v3, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -2146,54 +1977,45 @@
 
     invoke-direct {v0}, Landroid/net/Uri$Builder;-><init>()V
 
-    const-string v1, "AAceAAE="
+    const-string v1, "https"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/net/Uri$Builder;->scheme(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v0
 
-    const-string v1, "GBIEXhAOCBQFRhAFHQ=="
+    const-string v1, "pan.baidu.com"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     .line 2
     invoke-virtual {v0, v2}, Landroid/net/Uri$Builder;->encodedAuthority(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v0
 
-    const-string v2, "CQMD"
+    const-string v2, "api"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 3
     invoke-virtual {v0, v2}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v0
 
-    const-string v2, "GQYFBBM="
+    const-string v2, "quota"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 4
     invoke-virtual {v0, v2}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v0
 
-    const-string v2, "CRAJFQEcPgQfAxYE"
+    const-string v2, "access_token"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     iget-object v3, p0, Lo00Oo0Oo/o00000;->OooO0o:Ljava/lang/String;
 
@@ -2212,16 +2034,12 @@
 
     invoke-direct {v2}, Ljava/util/HashMap;-><init>()V
 
-    const-string v3, "PQAPAl8uBhUeHA=="
+    const-string v3, "User-Agent"
 
     .line 8
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v2, v3, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -2366,20 +2184,16 @@
     .line 1
     sget-object v0, Lo00Oo0Oo/o00000;->OooOOo:Ljava/lang/String;
 
-    const-string v1, "AR0DBCELClADHBIYBFIdBBEc"
+    const-string v1, "initSdk start real"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v0, "ChIZGRFDDxUEDBoZGw=="
+    const-string v0, "basic,netdisk"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 3
     new-instance v1, LooOO/OooO;
@@ -2559,11 +2373,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "AAceAAFVTl8ACR1EEhMGBQVeCxwHXwAKEgRfWl1aXwofAB5fBhIZTx8KFRgfDE4fGRwJDlYRCxAPAwEwFR8bDR1X"
+    const-string v1, "https://pan.baidu.com/rest/2.0/xpan/nas?method=uinfo&access_token="
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

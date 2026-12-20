@@ -154,12 +154,10 @@
         }
     .end annotation
 
-    const-string p1, "jsfRlfjHhc/RjvLFlfjPic3NjdfbmMbKjszx"
+    const-string p1, "活动信息加载失败！"
 
     .line 1
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

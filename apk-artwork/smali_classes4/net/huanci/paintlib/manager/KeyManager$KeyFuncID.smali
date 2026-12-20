@@ -205,11 +205,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v1, "LiYkMy0mJS8+Jz0v"
+    const-string v1, "FUNC_ID_NONE"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -220,11 +218,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v3, "KiE/IzowNT8/JA=="
+    const-string v3, "BRUSH_TOOL"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -235,11 +231,9 @@
     .line 3
     new-instance v3, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v5, "IT0pIjcuMjUvKiE/IzowNjk0PDs="
+    const-string v5, "INCREASE_BRUSH_WIDTH"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -250,11 +244,9 @@
     .line 4
     new-instance v5, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v7, "LDYpIjcuMjUvKiE/IzowNjk0PDs="
+    const-string v7, "DECREASE_BRUSH_WIDTH"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -265,11 +257,9 @@
     .line 5
     new-instance v7, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v9, "IT0pIjcuMjUvKiE/IzowLiAxKzo+KQ=="
+    const-string v9, "INCREASE_BRUSH_OPACITY"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -280,11 +270,9 @@
     .line 6
     new-instance v9, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v11, "LDYpIjcuMjUvKiE/IzowLiAxKzo+KQ=="
+    const-string v11, "DECREASE_BRUSH_OPACITY"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 
@@ -295,11 +283,9 @@
     .line 7
     new-instance v11, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v13, "LSEvMSEqMy8kJzwm"
+    const-string v13, "EREASER_TOOL"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/4 v14, 0x6
 
@@ -310,11 +296,9 @@
     .line 8
     new-instance v13, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v15, "Oz4vMSAwNT8/JA=="
+    const-string v15, "SMEAR_TOOL"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/4 v14, 0x7
 
@@ -325,11 +309,10 @@
     .line 9
     new-instance v15, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v16, "KzwmPyAwNT8/JA=="
+    const-string v16, "COLOR_TOOL"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v16
 
     const/16 v12, 0x8
 
@@ -340,11 +323,10 @@
     .line 10
     new-instance v14, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v17, "JTw8NS0sID4mKSA="
+    const-string v17, "MOVE_CANVAS"
 
-    invoke-static/range {v17 .. v17}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-object/16 v12, v17
 
     const/16 v10, 0x9
 
@@ -355,11 +337,10 @@
     .line 11
     new-instance v12, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v18, "OzArPDcwNCAvKzIkJjM8"
+    const-string v18, "SCALE_UP_CANVAS"
 
-    invoke-static/range {v18 .. v18}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
+    move-object/16 v10, v18
 
     const/16 v8, 0xa
 
@@ -370,11 +351,10 @@
     .line 12
     new-instance v10, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v19, "OzArPDcwJT8nJiwpMTw5ICM="
+    const-string v19, "SCALE_DOWN_CANVAS"
 
-    invoke-static/range {v19 .. v19}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-object/16 v8, v19
 
     const/16 v6, 0xb
 
@@ -385,11 +365,10 @@
     .line 13
     new-instance v8, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v20, "Lj8jIC0sID4mKSA="
+    const-string v20, "FLIP_CANVAS"
 
-    invoke-static/range {v20 .. v20}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v20
 
     const/16 v4, 0xc
 
@@ -400,11 +379,10 @@
     .line 14
     new-instance v6, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v21, "Ojw+LzEuLyYxOw=="
+    const-string v21, "ROT_CANVAS"
 
-    invoke-static/range {v21 .. v21}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v21
 
     const/16 v2, 0xd
 
@@ -415,11 +393,10 @@
     .line 15
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v22, "OzI8NQ=="
+    const-string v22, "SAVE"
 
-    invoke-static/range {v22 .. v22}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v22
 
     move-object/from16 v22, v6
 
@@ -432,11 +409,10 @@
     .line 16
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v23, "PT0uPw=="
+    const-string v23, "UNDO"
 
-    invoke-static/range {v23 .. v23}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v23
 
     move-object/from16 v23, v4
 
@@ -449,11 +425,10 @@
     .line 17
     new-instance v6, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v24, "OjYuPw=="
+    const-string v24, "REDO"
 
-    invoke-static/range {v24 .. v24}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v24
 
     move-object/from16 v24, v2
 
@@ -466,11 +441,10 @@
     .line 18
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v25, "OyQjJDEnPjUiKSAvIg=="
+    const-string v25, "SWITCH_ERASER"
 
-    invoke-static/range {v25 .. v25}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v25
 
     move-object/from16 v25, v6
 
@@ -483,11 +457,10 @@
     .line 19
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v26, "OyQjJDEnPjwxOyc1JD0gLQ=="
+    const-string v26, "SWITCH_LAST_TOOL"
 
-    invoke-static/range {v26 .. v26}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v26
 
     move-object/from16 v26, v4
 
@@ -500,11 +473,10 @@
     .line 20
     new-instance v6, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v27, "PDwlPDAuMw=="
+    const-string v27, "TOOLBAR"
 
-    invoke-static/range {v27 .. v27}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v27
 
     move-object/from16 v27, v2
 
@@ -517,11 +489,10 @@
     .line 21
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v28, "JDo7JTsr"
+    const-string v28, "LIQUID"
 
-    invoke-static/range {v28 .. v28}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v28
 
     move-object/from16 v28, v6
 
@@ -534,11 +505,10 @@
     .line 22
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v29, "JDo/KTc="
+    const-string v29, "LIUYE"
 
-    invoke-static/range {v29 .. v29}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-object/16 v6, v29
 
     move-object/from16 v29, v4
 
@@ -551,11 +521,10 @@
     .line 23
     new-instance v6, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v30, "JTw8NQ=="
+    const-string v30, "MOVE"
 
-    invoke-static/range {v30 .. v30}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-object/16 v4, v30
 
     move-object/from16 v30, v2
 
@@ -568,11 +537,9 @@
     .line 24
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v4, "OzYmNTE7KD8+"
+    const-string v4, "SELECTION"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     move-object/from16 v31, v6
 
@@ -585,11 +552,9 @@
     .line 25
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "KiYpOzc7"
+    const-string v6, "BUCKET"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v32, v2
 
@@ -602,11 +567,9 @@
     .line 26
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "ODo6NQ=="
+    const-string v6, "PIPE"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v33, v4
 
@@ -619,11 +582,9 @@
     .line 27
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "OzsrIDc="
+    const-string v6, "SHAPE"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v34, v2
 
@@ -636,11 +597,9 @@
     .line 28
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "PDYyJA=="
+    const-string v6, "TEXT"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v35, v4
 
@@ -653,11 +612,9 @@
     .line 29
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "KT0jPQ=="
+    const-string v6, "ANIM"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v36, v2
 
@@ -670,11 +627,9 @@
     .line 30
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "IT46PyA7"
+    const-string v6, "IMPORT"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v37, v4
 
@@ -687,11 +642,9 @@
     .line 31
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "OjYsNSAqLzM1"
+    const-string v6, "REFERENCE"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v38, v2
 
@@ -704,11 +657,9 @@
     .line 32
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "OyonPTc7Myk="
+    const-string v6, "SYMMETRY"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v39, v4
 
@@ -721,11 +672,9 @@
     .line 33
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "ODY4IyIqIiQ5PjY="
+    const-string v6, "PERSPECTIVE"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v40, v2
 
@@ -738,11 +687,9 @@
     .line 34
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "LjomJDc9PiQ/Jz8="
+    const-string v6, "FILTER_TOOL"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v41, v4
 
@@ -755,11 +702,9 @@
     .line 35
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "KzwmPyAwJDw1JTYkJA=="
+    const-string v6, "COLOR_ELEMENT"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v42, v2
 
@@ -772,11 +717,9 @@
     .line 36
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "KzwmPyAwIzE8KT0pNQ=="
+    const-string v6, "COLOR_BALANCE"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v43, v4
 
@@ -789,11 +732,9 @@
     .line 37
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "KyY4Jjc8"
+    const-string v6, "CURVES"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v44, v2
 
@@ -806,11 +747,9 @@
     .line 38
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "LyErNDsqLyQ="
+    const-string v6, "GRADIENT"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v45, v4
 
@@ -823,11 +762,9 @@
     .line 39
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "LzI/IyEmLj4vKj8/Ig=="
+    const-string v6, "GAUSSION_BLUR"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v46, v2
 
@@ -840,11 +777,9 @@
     .line 40
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JTw+OT0hPjI8PSE="
+    const-string v6, "MOTION_BLUR"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v47, v4
 
@@ -857,11 +792,9 @@
     .line 41
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "ODY4IyIqIiQ5PjY1Mj46Mw=="
+    const-string v6, "PERSPECTIVE_BLUR"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v48, v2
 
@@ -874,11 +807,9 @@
     .line 42
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "LyEjNA=="
+    const-string v6, "GRID"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v49, v4
 
@@ -891,11 +822,9 @@
     .line 43
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "LyErPicjJA=="
+    const-string v6, "GRANULE"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v50, v2
 
@@ -908,11 +837,9 @@
     .line 44
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "OzsrIiI="
+    const-string v6, "SHARP"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v51, v4
 
@@ -925,11 +852,9 @@
     .line 45
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "ODsrIzcwMzUmLSE5NQ=="
+    const-string v6, "PHASE_REVERSE"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v52, v2
 
@@ -942,11 +867,9 @@
     .line 46
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "LDo5IDc9Mjk/Jg=="
+    const-string v6, "DISPERSION"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v53, v4
 
@@ -959,11 +882,9 @@
     .line 47
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "KiEjNzo7PiQ/Nzw6MTEmNSk="
+    const-string v6, "BRIGHT_TO_OPACITY"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v54, v2
 
@@ -976,11 +897,9 @@
     .line 48
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "KiEjNzo7JD4="
+    const-string v6, "BRIGHTEN"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v55, v4
 
@@ -993,11 +912,9 @@
     .line 49
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "IDImNiYgLzU="
+    const-string v6, "HALFTONE"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v56, v2
 
@@ -1010,11 +927,9 @@
     .line 50
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JTw5MTss"
+    const-string v6, "MOSAIC"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v57, v4
 
@@ -1027,11 +942,9 @@
     .line 51
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JzomLyIuKD4kIT0t"
+    const-string v6, "OIL_PAINTING"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v58, v2
 
@@ -1044,11 +957,9 @@
     .line 52
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "LT4oPyE8LDU+PA=="
+    const-string v6, "EMBOSSMENT"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v59, v4
 
@@ -1061,11 +972,9 @@
     .line 53
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JDIzNSAwNT8/JA=="
+    const-string v6, "LAYER_TOOL"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v60, v2
 
@@ -1078,11 +987,9 @@
     .line 54
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JDIzNSAwIj8gMQ=="
+    const-string v6, "LAYER_COPY"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v61, v4
 
@@ -1095,11 +1002,9 @@
     .line 55
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JDIzNSAwIjw1KSE="
+    const-string v6, "LAYER_CLEAR"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v62, v2
 
@@ -1112,11 +1017,9 @@
     .line 56
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JDIzNSAwJTU8LScv"
+    const-string v6, "LAYER_DELETE"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v63, v4
 
@@ -1129,11 +1032,9 @@
     .line 57
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JDIzNSAwJzw5OCwlIjs="
+    const-string v6, "LAYER_FLIP_ORI"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v64, v2
 
@@ -1146,11 +1047,9 @@
     .line 58
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JDIzNSAwJzw5OCw8NSA7KDMxJA=="
+    const-string v6, "LAYER_FLIP_VERTICAL"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v65, v4
 
@@ -1163,11 +1062,9 @@
     .line 59
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JDIzNSAwJT8nJiwnNSAoJA=="
+    const-string v6, "LAYER_DOWN_MERGE"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v66, v2
 
@@ -1180,11 +1077,9 @@
     .line 60
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JDIzNSAwLT8zIywlIDMsKCQp"
+    const-string v6, "LAYER_LOCK_OPACITY"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v67, v4
 
@@ -1197,11 +1092,9 @@
     .line 61
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "MjI5NQ=="
+    const-string v6, "ZASE"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v68, v2
 
@@ -1214,11 +1107,9 @@
     .line 62
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "KzsrKjouLjI5KT0zJTMh"
+    const-string v6, "CHAZHAOBIANYUAN"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v69, v4
 
@@ -1231,11 +1122,9 @@
     .line 63
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "KyYlJzcmJiUqIDIkNw=="
+    const-string v6, "CUOWEIGUZHANG"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v70, v2
 
@@ -1248,11 +1137,9 @@
     .line 64
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "ODIjPiYwLDE5Jiw5NTEgLzQxOio1Mz0jLiIvOyQrIA=="
+    const-string v6, "PAINT_MAIN_SECONDARY_COLOR_SWAP"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v71, v4
 
@@ -1265,11 +1152,9 @@
     .line 65
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "PDwlPC0jKCUpLSwvIjM8JCI="
+    const-string v6, "TOOL_LIUYE_ERASER"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v72, v2
 
@@ -1282,11 +1167,9 @@
     .line 66
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "PDwlPC0tNDM7LSc1NSAuMjUi"
+    const-string v6, "TOOL_BUCKET_ERASER"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v73, v4
 
@@ -1299,11 +1182,9 @@
     .line 67
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "PDwlPC0oMzE0ITYkJC0pKDw8"
+    const-string v6, "TOOL_GRADIENT_FILL"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v74, v2
 
@@ -1316,11 +1197,9 @@
     .line 68
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "PDwlPC0sID4mKSA1Ijc8KCo1"
+    const-string v6, "TOOL_CANVAS_RESIZE"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v75, v4
 
@@ -1333,11 +1212,9 @@
     .line 69
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "PDwlPC0mLDE3LSw4NSEmOzU="
+    const-string v6, "TOOL_IMAGE_RESIZE"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v76, v2
 
@@ -1350,11 +1227,9 @@
     .line 70
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JDIzNSAwMzU+KT4v"
+    const-string v6, "LAYER_RENAME"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v77, v4
 
@@ -1367,11 +1242,9 @@
     .line 71
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JDIzNSAwMzU2LSEvPjEq"
+    const-string v6, "LAYER_REFERENCE"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v78, v2
 
@@ -1384,11 +1257,9 @@
     .line 72
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JDIzNSAwIDQ0Nz4rIzk="
+    const-string v6, "LAYER_ADD_MASK"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v79, v4
 
@@ -1401,11 +1272,9 @@
     .line 73
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JDIzNSAwLT8zIw=="
+    const-string v6, "LAYER_LOCK"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v80, v2
 
@@ -1418,11 +1287,9 @@
     .line 74
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JDIzNSAwIDQ0"
+    const-string v6, "LAYER_ADD"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v81, v4
 
@@ -1435,11 +1302,9 @@
     .line 75
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JDIzNSAwIDQ0NzQ4Pyc/"
+    const-string v6, "LAYER_ADD_GROUP"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v82, v2
 
@@ -1452,11 +1317,9 @@
     .line 76
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JDIzNSAwLDUiLzY1OSYqLCM="
+    const-string v6, "LAYER_MERGE_ITEMS"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v83, v4
 
@@ -1469,11 +1332,9 @@
     .line 77
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JDIzNSA8PiQ/NzQ4Pyc/"
+    const-string v6, "LAYERS_TO_GROUP"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v84, v2
 
@@ -1486,11 +1347,9 @@
     .line 78
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JDIzNSAwJiI/PSM1IjcjJDEjLQ=="
+    const-string v6, "LAYER_GROUP_RELEASE"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v85, v4
 
@@ -1503,11 +1362,9 @@
     .line 79
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JDIzNSAwIiI1KScvLyEqLTUzPDolPg=="
+    const-string v6, "LAYER_CREATE_SELECTION"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v86, v2
 
@@ -1520,11 +1377,9 @@
     .line 80
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JDIzNSAwMiQxJSMjPjU="
+    const-string v6, "LAYER_STAMPING"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v87, v4
 
@@ -1537,11 +1392,9 @@
     .line 81
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "JDIzNSAwIiI1KScvLzEjKCAvJTI5Ow=="
+    const-string v6, "LAYER_CREATE_CLIP_MASK"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v88, v2
 
@@ -1554,11 +1407,9 @@
     .line 82
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "ODIjPiYwMzU8LTI5NS08JDw1KycjPzw="
+    const-string v6, "PAINT_RELEASE_SELECTION"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v89, v4
 
@@ -1571,11 +1422,9 @@
     .line 83
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "ODIjPiYwMzUmLSE+LyEqLTUzPDolPg=="
+    const-string v6, "PAINT_REVERT_SELECTION"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v90, v2
 
@@ -1588,11 +1437,9 @@
     .line 84
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "PDwlPC0jKCUpLSwsOT4j"
+    const-string v6, "TOOL_LIUYE_FILL"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v91, v4
 
@@ -1605,11 +1452,9 @@
     .line 85
     new-instance v4, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "PDwlPC0tNDM7LSc1NjsjLQ=="
+    const-string v6, "TOOL_BUCKET_FILL"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v92, v2
 
@@ -1622,11 +1467,9 @@
     .line 86
     new-instance v2, Lnet/huanci/paintlib/manager/KeyManager$KeyFuncID;
 
-    const-string v6, "LiYkMy0mJS81Jjc="
+    const-string v6, "FUNC_ID_END"
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     move-object/from16 v93, v4
 

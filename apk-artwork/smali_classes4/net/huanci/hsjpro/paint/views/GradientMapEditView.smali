@@ -2222,9 +2222,9 @@
 
     move-result-object v2
 
-    const-string v3, "jubalv/BiOTpgNzFn87u"
+    const-string v3, "数据错误！"
 
-    const-string v4, "EBoE"
+    const-string v4, "xin"
 
     if-eqz v2, :cond_7
 
@@ -3795,13 +3795,11 @@
     .line 107
     :cond_6
     :goto_2
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v4
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v3
 
     invoke-static {v1, v2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -3810,13 +3808,11 @@
     .line 108
     :cond_7
     :goto_3
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-object/16 v1, v4
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v3
 
     invoke-static {v1, v2}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -6299,12 +6295,10 @@
     goto :goto_0
 
     :cond_0
-    const-string v0, "jMvnmPHShtfLgerOlu7vhOD+jMvqlMrFh/7Xjfvcl/DWjszx"
+    const-string v0, "不能移除最后一个控制点！"
 
     .line 17
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

@@ -180,12 +180,10 @@
     .line 1
     invoke-direct {p0}, Lnet/huanci/hsjpro/activities/BaseActivity;-><init>()V
 
-    const-string v0, "ChIDFAdCFxkVHw=="
+    const-string v0, "baidu-view"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/hsjpro/activities/BackupActivity;->OooO0o:Ljava/lang/String;
 
@@ -224,12 +222,10 @@
     .line 9
     iput v0, p0, Lnet/huanci/hsjpro/activities/BackupActivity;->OooOOO0:I
 
-    const-string v0, "ChIDFAcwBxkcDSwfAB4AABQvDhIDHA=="
+    const-string v0, "baidu_file_upload_fail"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/hsjpro/activities/BackupActivity;->OooOOO:Ljava/lang/String;
 
@@ -308,12 +304,10 @@
     .line 23
     iput v0, p0, Lnet/huanci/hsjpro/activities/BackupActivity;->OoooooO:I
 
-    const-string v0, "ChIDFAcrBAMbIR0MHzQdABcdDR0e"
+    const-string v0, "baiduDeskInfoFragment"
 
     .line 24
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/hsjpro/activities/BackupActivity;->ooOO:Ljava/lang/String;
 
@@ -1189,12 +1183,10 @@
 
     invoke-virtual {p1, v0}, Lnet/huanci/hsjpro/views/emptyview/EmptyRecyclerView;->setEmptyView(Lo00Oo/o000O;)V
 
-    const-string p1, "HBwBFRwwDB8UDR8="
+    const-string p1, "token_model"
 
     .line 4
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     const-string v0, ""
 
@@ -1537,12 +1529,10 @@
 
     if-eqz v0, :cond_2
 
-    const-string v1, "WFY="
+    const-string v1, "0%"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -1659,12 +1649,10 @@
 
     :cond_8
     :goto_1
-    const-string p1, "jdftlMnShNTBgMfPn87jh+b3jMjcmNXMhP77j8/DldbeicTVh8/r"
+    const-string p1, "备份失败，文件解压缩失败！"
 
     .line 21
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -1879,11 +1867,9 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "juXtlMnZhPjngNLClfjPic3NjdfbmMbKjsz8"
+    const-string v2, "文件列表加载失败，"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1919,11 +1905,9 @@
     .line 1
     iget-object v0, p0, Lnet/huanci/hsjpro/activities/BackupActivity;->OooO0o:Ljava/lang/String;
 
-    const-string v1, "DxYeIQcAFRFQGAEP"
+    const-string v1, "getQuota pre"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v0, v1}, Lo0000O0/OooO0O0;->OooO00o(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -2002,12 +1986,10 @@
 
     invoke-virtual {v1}, Lo00OoooO/o0000oo;->OooOo00()Z
 
-    const-string v1, "GhYZBB0dBC8RGywIAgccCS8IBQ=="
+    const-string v1, "restore_as_brush_xm"
 
     .line 7
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-static {v1, v0}, Lo00Oo00/o00OO0OO;->o000(Ljava/lang/String;Z)V
 
@@ -2140,12 +2122,10 @@
 
     if-eqz v4, :cond_6
 
-    const-string v5, "NF0="
+    const-string v5, "\\."
 
     .line 4
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -2205,11 +2185,9 @@
 
     if-lt v4, v8, :cond_3
 
-    const-string v4, "WENb"
+    const-string v4, "001"
 
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     aget-object v6, v5, v6
 
@@ -2418,12 +2396,10 @@
 
     move-result-object v0
 
-    const-string v1, "NF0="
+    const-string v1, "\\."
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -2470,12 +2446,10 @@
     :goto_0
     if-nez v0, :cond_2
 
-    const-string p1, "jubalv/BiOTpgNzFn87u"
+    const-string p1, "数据错误！"
 
     .line 7
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -2628,11 +2602,9 @@
 
     invoke-direct {p1, p0}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v0, "jd7ylfDHhtnKgeTelMriicbDh8/mlvPNhNT9jdftlMnShNTBgMfPn87u"
+    const-string v0, "存储空间不足，恢复备份失败！"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 20
     invoke-virtual {p1, v0}, Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;->OooOOoo(Ljava/lang/String;)Lnet/huanci/hsjpro/dialog/CommonDialog$Builder;
@@ -3396,12 +3368,10 @@
     goto :goto_0
 
     :cond_0
-    const-string p1, "jubalv/Bhcj9jd3mlufbjsz8juTKlsH6h/HSjdfn"
+    const-string p1, "数据不完整，无法恢复"
 
     .line 5
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-static {p1}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

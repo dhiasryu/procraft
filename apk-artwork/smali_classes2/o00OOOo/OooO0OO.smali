@@ -853,12 +853,10 @@
 
     if-eqz v0, :cond_3
 
-    const-string v1, "PDc1MzouLz41JCwjNA=="
+    const-string v1, "TD_CHANNEL_ID"
 
     .line 63
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
 
@@ -895,12 +893,10 @@
 
     if-eqz v0, :cond_5
 
-    const-string v1, "DBYc"
+    const-string v1, "dev"
 
     .line 65
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 

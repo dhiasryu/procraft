@@ -22,12 +22,10 @@
     .line 2
     iput-object p1, p0, Lnet/huanci/hsjpro/activities/DeviceManagerActivity_ViewBinding;->OooO0O0:Lnet/huanci/hsjpro/activities/DeviceManagerActivity;
 
-    const-string v0, "DhoPHBZPRgIcNwcFAC0MDh4EDR0eVw=="
+    const-string v0, "field 'rl_top_content'"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/TopBar;
 
@@ -41,12 +39,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/DeviceManagerActivity;->rl_top_content:Lnet/huanci/hsjpro/views/TopBar;
 
-    const-string v0, "DhoPHBZPRgIVCwoGFQAZCBUHTw=="
+    const-string v0, "field 'recylerview'"
 
     .line 4
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/emptyview/EmptyRecyclerView;
 
@@ -60,12 +56,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/DeviceManagerActivity;->recylerview:Lnet/huanci/hsjpro/views/emptyview/EmptyRecyclerView;
 
-    const-string v0, "DhoPHBZPRgYZDQQ1Hh0wBREECVQ="
+    const-string v0, "field 'view_no_data'"
 
     .line 5
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Lnet/huanci/hsjpro/views/emptyview/NoDataAndErrorDataView;
 
@@ -79,12 +73,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/DeviceManagerActivity;->view_no_data:Lnet/huanci/hsjpro/views/emptyview/NoDataAndErrorDataView;
 
-    const-string v0, "DhoPHBZPRhMfBgcPHgY5CBUHTw=="
+    const-string v0, "field 'contentView'"
 
     .line 6
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const v1, 0x7f090349
 
@@ -94,12 +86,10 @@
 
     iput-object v0, p1, Lnet/huanci/hsjpro/activities/DeviceManagerActivity;->contentView:Landroid/view/View;
 
-    const-string v0, "DhoPHBZPRgQGNxoEBAAARg=="
+    const-string v0, "field 'tv_intro'"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const-class v1, Landroid/widget/TextView;
 
@@ -154,11 +144,9 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "KhoEFBsBBgNQCR8YFRMLGFATBBYLAhcLTw=="
+    const-string v1, "Bindings already cleared."
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

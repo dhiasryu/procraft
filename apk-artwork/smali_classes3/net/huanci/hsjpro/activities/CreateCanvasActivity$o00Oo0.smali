@@ -332,12 +332,10 @@
     goto/16 :goto_2
 
     :cond_1
-    const-string v5, "UUlbRg=="
+    const-string v5, "9:16"
 
     .line 10
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     iget-object v6, v2, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$CanvasTempleteItem;->destStr:Ljava/lang/String;
 
@@ -361,12 +359,10 @@
     goto/16 :goto_2
 
     :cond_2
-    const-string v5, "W0le"
+    const-string v5, "3:4"
 
     .line 11
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     iget-object v9, v2, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$CanvasTempleteItem;->destStr:Ljava/lang/String;
 
@@ -389,12 +385,10 @@
     goto :goto_0
 
     :cond_3
-    const-string v5, "WUlb"
+    const-string v5, "1:1"
 
     .line 12
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     iget-object v11, v2, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$CanvasTempleteItem;->destStr:Ljava/lang/String;
 
@@ -419,12 +413,10 @@
     goto :goto_2
 
     :cond_4
-    const-string v5, "WUVQSQ=="
+    const-string v5, "16:9"
 
     .line 15
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     iget-object v12, v2, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$CanvasTempleteItem;->destStr:Ljava/lang/String;
 
@@ -446,12 +438,10 @@
     goto :goto_2
 
     :cond_5
-    const-string v5, "XElZ"
+    const-string v5, "4:3"
 
     .line 16
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     iget-object v6, v2, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$CanvasTempleteItem;->destStr:Ljava/lang/String;
 
@@ -549,13 +539,13 @@
 
     move-result v5
 
-    const-string v6, "jcLllcv6"
+    const-string v6, "屏幕"
 
-    const-string v9, "juvklM3Ohvn3"
+    const-string v9, "明信片"
 
-    const-string v10, "jejUlcPt"
+    const-string v10, "图层"
 
-    const-string v11, "GAs="
+    const-string v11, "px"
 
     const v12, 0x7f110187
 
@@ -649,9 +639,7 @@
 
     if-eqz v12, :cond_9
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     goto :goto_3
 
@@ -686,9 +674,7 @@
 
     invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     invoke-virtual {v11, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -716,9 +702,7 @@
 
     iget-object v8, v2, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$CanvasTempleteItem;->destStr:Ljava/lang/String;
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-virtual {v8, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -728,9 +712,7 @@
 
     iget-object v8, v2, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$CanvasTempleteItem;->destStr:Ljava/lang/String;
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v8, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -914,9 +896,7 @@
 
     if-eqz v12, :cond_f
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     goto :goto_6
 
@@ -958,9 +938,7 @@
 
     invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-static {v10}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v10
 
     invoke-virtual {v11, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -981,9 +959,7 @@
 
     iget-object v8, v2, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$CanvasTempleteItem;->destStr:Ljava/lang/String;
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     invoke-virtual {v8, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -993,9 +969,7 @@
 
     iget-object v8, v2, Lnet/huanci/hsjpro/activities/CreateCanvasActivity$CanvasTempleteItem;->destStr:Ljava/lang/String;
 
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v8, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 

@@ -67,19 +67,15 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "CxIeFTsL"
+    const-string v0, "cateId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/fragments/SelectDraftFragment;->Oooo00o:Ljava/lang/String;
 
-    const-string v0, "DgELFx8KDwQ5DA=="
+    const-string v0, "fragmentId"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/fragments/SelectDraftFragment;->Oooo0:Ljava/lang/String;
 
@@ -115,12 +111,10 @@
     .line 6
     iput v0, p0, Lnet/huanci/hsjpro/fragments/SelectDraftFragment;->OooOoo:I
 
-    const-string v0, "HBYHAB4OFRUvDBYeERsD"
+    const-string v0, "template_detail"
 
     .line 7
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     iput-object v0, p0, Lnet/huanci/hsjpro/fragments/SelectDraftFragment;->OooOooo:Ljava/lang/String;
 
@@ -318,11 +312,9 @@
 
     invoke-virtual {v4, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    const-string v3, "RhsZGg=="
+    const-string v3, ".hsj"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -379,12 +371,10 @@
     goto/16 :goto_0
 
     :cond_1
-    const-string v2, "jtvLl/vnhcj7gM7XldbeicTV"
+    const-string v2, "模版下载失败"
 
     .line 15
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v9, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -410,12 +400,10 @@
 
     move-result v3
 
-    const-string v4, "jtvLl/vnhcj7gM7XldbeicTVh8/mFQAdIh8UDUk="
+    const-string v4, "模版下载失败，errCode:"
 
     .line 19
-    invoke-static {v4}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
 
     invoke-virtual {v9, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -444,24 +432,20 @@
 
     if-nez v3, :cond_3
 
-    const-string v3, "VD4PAwEOBhVO"
+    const-string v3, "<Message>"
 
     .line 24
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     .line 25
     invoke-virtual {v2, v3}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
     move-result v4
 
-    const-string v5, "VFwnFQEcABcVVg=="
+    const-string v5, "</Message>"
 
     .line 26
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     invoke-virtual {v2, v5}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
@@ -500,12 +484,10 @@
 
     if-le v5, v6, :cond_3
 
-    const-string v6, "h8/mFQAdLAMXUg=="
+    const-string v6, "，errMsg:"
 
     .line 30
-    invoke-static {v6}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
 
     invoke-virtual {v9, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -662,11 +644,9 @@
 
     invoke-virtual {v9, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "h8/m"
+    const-string v2, "，"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     .line 41
     invoke-virtual {v9, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -811,11 +791,9 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "RA=="
+    const-string v3, ","
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1439,22 +1417,18 @@
 
     div-int/2addr v0, v2
 
-    const-string v1, "EBoE"
+    const-string v1, "xin"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "HxoOBBpSQQ=="
+    const-string v3, "width= "
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1641,12 +1615,10 @@
 
     invoke-direct {v2}, Landroid/os/Bundle;-><init>()V
 
-    const-string v3, "HBYHAB4OFRU5DA=="
+    const-string v3, "templateId"
 
     .line 8
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/SelectDraftResult$SelectDraftItem;->getId()I
 
@@ -1900,12 +1872,11 @@
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    const-string v1, "HBYHAB4OFRUvAQcPHS0MDRkTAw=="
+    const-string v1, "template_item_click"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-object/16 v2, v1
 
     invoke-virtual {p1}, Lnet/huanci/hsjpro/model/result/SelectDraftResult$SelectDraftItem;->getChargeType()I
 
@@ -1915,17 +1886,15 @@
 
     if-ne v3, v4, :cond_1
 
-    const-string v3, "jfbnmMbW"
+    const-string v3, "免费"
 
     goto :goto_0
 
     :cond_1
-    const-string v3, "jM/wleP3hPX9gMfT"
+    const-string v3, "会员免费"
 
     :goto_0
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v2, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1934,9 +1903,7 @@
 
     move-result-object v2
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const-wide/16 v3, 0x0
 

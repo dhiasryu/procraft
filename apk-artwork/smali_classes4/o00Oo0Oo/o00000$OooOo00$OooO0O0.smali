@@ -111,14 +111,13 @@
     :goto_0
     iget-object v0, p0, Lo00Oo0Oo/o00000$OooOo00$OooO0O0;->OooO0o:Lnet/huanci/hsjpro/model/baidu/SdkCloudFileInfo;
 
-    const-string v1, "juXtlMnZhPjngNLCmPzYhP/mjdfbmMbKjszx"
+    const-string v1, "文件列表获取失败！"
 
     if-nez v0, :cond_5
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v1
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -134,12 +133,10 @@
 
     if-ne v0, v2, :cond_6
 
-    const-string v0, "juXtlMnZh/jmj+jElc/6h+fQju7pmNzQiOfeh8/r"
+    const-string v0, "文件或目录无权访问！"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 
@@ -188,9 +185,8 @@
 
     .line 16
     :cond_8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-object/16 v0, v1
 
     invoke-static {v0}, Lcn/painterclub/painttools/utils/ToastHelper;->OooO0o(Ljava/lang/String;)V
 

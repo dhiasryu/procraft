@@ -29,12 +29,10 @@
 
     invoke-direct {p0}, Lokhttp3/WebSocketListener;-><init>()V
 
-    const-string p1, "LRACHyUKAyMfCxgPBD4GEgQVBhYY"
+    const-string p1, "EchoWebSocketListener"
 
     .line 2
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     iput-object p1, p0, Lo00OOOOo/OooO00o$OooO0OO;->OooO00o:Ljava/lang/String;
 
@@ -86,12 +84,10 @@
 .method public onClosing(Lokhttp3/WebSocket;ILjava/lang/String;)V
     .locals 2
 
-    const-string v0, "BhwYHRMDQRMcBwAP"
+    const-string v0, "normal close"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/16 v1, 0x3e8
 

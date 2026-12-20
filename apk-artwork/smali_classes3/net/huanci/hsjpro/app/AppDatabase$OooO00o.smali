@@ -37,11 +37,9 @@
 .method public final OooO00o(Landroid/content/Context;)Lnet/huanci/hsjpro/app/AppDatabase;
     .locals 2
 
-    const-string v0, "CxwEBBcXFQ=="
+    const-string v0, "context"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -62,12 +60,10 @@
 
     const-class v0, Lnet/huanci/hsjpro/app/AppDatabase;
 
-    const-string v1, "AAAAAAAAPgIfBx41FBA="
+    const-string v1, "hsjpro_room_db"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     .line 4
     invoke-static {p1, v0, v1}, Landroidx/room/Room;->databaseBuilder(Landroid/content/Context;Ljava/lang/Class;Ljava/lang/String;)Landroidx/room/RoomDatabase$Builder;
@@ -79,11 +75,9 @@
 
     move-result-object p1
 
-    const-string v0, "DBIeERAOEhUyHRoGFBcdSXpQSFNKUFJPg/DWSFNKUFJPQVBQSFNKUFJPQVleCgYDHBZHSA=="
+    const-string v0, "databaseBuilder(\n       …                ).build()"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o0(Ljava/lang/Object;Ljava/lang/String;)V
 

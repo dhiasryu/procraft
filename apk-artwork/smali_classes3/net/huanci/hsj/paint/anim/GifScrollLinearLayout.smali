@@ -3671,11 +3671,9 @@
     .line 8
     iget-object p1, p0, Lnet/huanci/hsj/paint/anim/GifScrollLinearLayout;->gif_rv:Landroidx/recyclerview/widget/RecyclerView;
 
-    const-string v0, "CR8aGBM="
+    const-string v0, "alpha"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     const/4 v2, 0x2
 

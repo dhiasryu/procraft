@@ -77,19 +77,15 @@
 .method public constructor <init>(Lnet/huanci/paintlib/views/PaintView;Lnet/huanci/paintlib/anim/model/AnimController;)V
     .locals 10
 
-    const-string v0, "GBIDHgY5CBUH"
+    const-string v0, "paintView"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "CR0DHTEADwQCBx8GFQA="
+    const-string v0, "animController"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -215,11 +211,9 @@
 .method public static final OooOOO0(Lnet/huanci/paintlib/anim/model/frame/OooO0o;IIILo00Ooo0o/o00oO0o;Lcom/bumptech/glide/load/data/DataFetcher$DataCallback;)V
     .locals 2
 
-    const-string v0, "HBsDA1Zf"
+    const-string v0, "this$0"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p4, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -259,11 +253,9 @@
     .line 3
     new-instance p0, Ljava/lang/Exception;
 
-    const-string p1, "DxYeJAAOAhs2GhIHFTAGFR0RGFMPAgAAEw=="
+    const-string p1, "getTrackFrameBitmap error"
 
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p1
 
     invoke-direct {p0, p1}, Ljava/lang/Exception;-><init>(Ljava/lang/String;)V
 
@@ -277,11 +269,9 @@
 .method public static final OooOOo0(Lo00Ooo0o/o00oO0o;Z)V
     .locals 1
 
-    const-string v0, "HBsDA1Zf"
+    const-string v0, "this$0"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -579,11 +569,9 @@
     .line 1
     new-instance p1, Ljava/lang/Exception;
 
-    const-string p2, "DxYeJAAOAhs2GhIHFTAGFR0RGFMMAhMCBDMfBgcPHgYjCAMESBYYAh0d"
+    const-string p2, "getTrackFrameBitmap frameContentList error"
 
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     invoke-direct {p1, p2}, Ljava/lang/Exception;-><init>(Ljava/lang/String;)V
 
@@ -631,11 +619,9 @@
         }
     .end annotation
 
-    const-string v0, "HAELExkjCAME"
+    const-string v0, "trackList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -863,11 +849,9 @@
         }
     .end annotation
 
-    const-string v0, "HAELExkjCAME"
+    const-string v0, "trackList"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 

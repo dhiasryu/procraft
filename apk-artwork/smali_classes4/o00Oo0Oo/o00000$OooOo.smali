@@ -52,11 +52,9 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "jfvKmevLhNTBgMfPn87j"
+    const-string v1, "删除失败，"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -89,12 +87,10 @@
 
     move-result-object p1
 
-    const-string p2, "jfvKmevLhNTBgMfPn87u"
+    const-string p2, "删除失败！"
 
     .line 2
-    invoke-static {p2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
 
     const/4 v0, 0x1
 
@@ -152,12 +148,11 @@
 
     if-ne v1, v2, :cond_1
 
-    const-string p1, "juXtlMnZhcj9jd7yle7Hjszx"
+    const-string p1, "文件不存在！"
 
     .line 10
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, p1
 
     goto :goto_0
 
@@ -171,12 +166,11 @@
 
     if-ne v1, v2, :cond_2
 
-    const-string p1, "ju/jlffZhcvmjc/olt/KhcvLjfnLlt/MhOzYjvrNmNPjjsz8gNzdl9rihOD+gfTnmN36jszx"
+    const-string p1, "有其他异步任务正在执行，请稍后重试！"
 
     .line 12
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, p1
 
     goto :goto_0
 
@@ -190,12 +184,11 @@
 
     if-ne v1, v2, :cond_3
 
-    const-string p1, "juXtlMnZhOD9ge70lsH6jszx"
+    const-string p1, "文件名非法！"
 
     .line 14
-    invoke-static {p1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p2
+    move-object/16 p2, p1
 
     goto :goto_0
 

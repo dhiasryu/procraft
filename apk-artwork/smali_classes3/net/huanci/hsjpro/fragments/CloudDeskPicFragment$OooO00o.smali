@@ -167,12 +167,10 @@
 
     check-cast v6, Landroid/widget/TextView;
 
-    const-string v7, "jejUl/vohsv0jePnl9Xf"
+    const-string v7, "图片组名称"
 
     .line 11
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 

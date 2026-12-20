@@ -123,12 +123,10 @@
 .method public static constructor <clinit>()V
     .locals 1
 
-    const-string v0, "LhwGFBcdLx8yGgYZGBcc"
+    const-string v0, "FolderNoBrushes"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     sput-object v0, Lnet/huanci/hsjpro/adapter/BrushGroupAdapter2;->Oooo0OO:Ljava/lang/String;
 

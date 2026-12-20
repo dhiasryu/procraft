@@ -47,23 +47,19 @@
 
     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
 
-    const-string v1, "AR0eFRwbMRkTJRwOFR4jCAME"
+    const-string v1, "intentPicModelList"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget-object v2, p0, Lnet/huanci/hsjpro/activities/LocalImageActivity$OooOOO;->OooO0o:Ljava/util/ArrayList;
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/io/Serializable;)Landroid/content/Intent;
 
-    const-string v1, "DhYPFBAOAhs="
+    const-string v1, "feedback"
 
     .line 3
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     iget-object v2, p0, Lnet/huanci/hsjpro/activities/LocalImageActivity$OooOOO;->OooO0oO:Lnet/huanci/hsjpro/activities/LocalImageActivity;
 

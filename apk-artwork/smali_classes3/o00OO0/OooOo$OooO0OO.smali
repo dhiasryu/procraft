@@ -38,11 +38,9 @@
 .method public onAnimationCancel(Landroid/animation/Animator;)V
     .locals 1
 
-    const-string v0, "CR0DHRMbDgI="
+    const-string v0, "animator"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -52,11 +50,9 @@
 .method public onAnimationEnd(Landroid/animation/Animator;)V
     .locals 1
 
-    const-string v0, "CR0DHRMbDgI="
+    const-string v0, "animator"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -66,11 +62,9 @@
 .method public onAnimationRepeat(Landroid/animation/Animator;)V
     .locals 1
 
-    const-string v0, "CR0DHRMbDgI="
+    const-string v0, "animator"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -80,11 +74,9 @@
 .method public onAnimationStart(Landroid/animation/Animator;)V
     .locals 1
 
-    const-string v0, "CR0DHRMbDgI="
+    const-string v0, "animator"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/o00Oo0;->OooO0o(Ljava/lang/Object;Ljava/lang/String;)V
 

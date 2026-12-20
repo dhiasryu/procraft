@@ -74,11 +74,9 @@
     .line 3
     iget-object p1, p0, Lnet/huanci/hsjpro/activities/ProfileActivity$OooO0OO;->OooO0oO:Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;
 
-    const-string v0, "ju/qldb1hP/agPDXmMz8hPXVXUOOyNiKzOeXxNWFzPM="
+    const-string v0, "最多只能输入50个字符！"
 
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Lnet/huanci/hsjpro/views/CompatibalTextInputLayut;->setError(Ljava/lang/String;)V
 

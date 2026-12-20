@@ -1840,12 +1840,10 @@
 
     check-cast v2, Ljava/lang/String;
 
-    const-string v3, "Rh4aQw=="
+    const-string v3, ".mp3"
 
     .line 12
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
@@ -1853,11 +1851,9 @@
 
     if-nez v3, :cond_2
 
-    const-string v3, "RhILEw=="
+    const-string v3, ".aac"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v2, v3}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
@@ -1868,11 +1864,9 @@
     :cond_2
     check-cast v1, Ljava/lang/String;
 
-    const-string v3, "Rw=="
+    const-string v3, "/"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v1, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -2138,22 +2132,18 @@
 
     if-nez v0, :cond_4
 
-    const-string v0, "OBIDHgYuEQA5BhUFOBMBBRwVGg=="
+    const-string v0, "PaintAppInfoHandler"
 
     .line 10
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "GAEPIxMZBDQCCRUeUAAKEgQfGhZKABMdBB4ESE5K"
+    const-string v2, "preSaveDraft restore parent = "
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

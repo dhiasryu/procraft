@@ -131,23 +131,19 @@
     if-lt v0, v2, :cond_0
 
     :try_start_0
-    const-string v0, "CR0OAh0GBV4fG105CQEbBB0gGhwaFQAbCBUD"
+    const-string v0, "android.os.SystemProperties"
 
     .line 2
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v0
 
-    const-string v2, "DxYe"
+    const-string v2, "get"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     const/4 v3, 0x1
 
@@ -168,12 +164,10 @@
 
     new-array v2, v3, [Ljava/lang/Object;
 
-    const-string v3, "GRYHBVwHFl4dCRoEGxcWEg=="
+    const-string v3, "qemu.hw.mainkeys"
 
     .line 5
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     aput-object v3, v2, v6
 
@@ -207,24 +201,18 @@
 
     move-result-object p0
 
-    const-string v0, "BhIcGRUOFRkfBiwIEQAwCRUZDxse"
+    const-string v0, "navigation_bar_height"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
-    const-string v1, "DBoHFRw="
+    const-string v1, "dimen"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "CR0OAh0GBQ=="
+    const-string v2, "android"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {p0, v0, v1, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
@@ -257,24 +245,18 @@
 
     move-result-object v0
 
-    const-string v1, "CxwEFhsIPgMYBwQkEQQGBhEEARwEMhMd"
+    const-string v1, "config_showNavigationBar"
 
     .line 2
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
-    const-string v2, "ChwFHA=="
+    const-string v2, "bool"
 
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
-    const-string v3, "CR0OAh0GBQ=="
+    const-string v3, "android"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
@@ -294,12 +276,10 @@
 
     move-result-object v0
 
-    const-string v1, "WQ=="
+    const-string v1, "1"
 
     .line 5
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -312,12 +292,10 @@
     goto :goto_0
 
     :cond_0
-    const-string v1, "WA=="
+    const-string v1, "0"
 
     .line 6
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -523,12 +501,10 @@
     .locals 3
 
     :try_start_0
-    const-string v0, "CxwHXhMBBQIfARdEGRwbBAIeCR9EIlYLCB0VBg=="
+    const-string v0, "com.android.internal.R$dimen"
 
     .line 1
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
@@ -539,12 +515,10 @@
 
     move-result-object v1
 
-    const-string v2, "GwcLBAccPhIRGiwCFRsICQQ="
+    const-string v2, "status_bar_height"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 

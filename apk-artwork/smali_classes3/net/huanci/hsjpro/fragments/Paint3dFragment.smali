@@ -159,12 +159,10 @@
 
     invoke-direct {v1}, Landroid/os/Bundle;-><init>()V
 
-    const-string v2, "AQAlABcBUjQ="
+    const-string v2, "isOpen3D"
 
     .line 3
-    invoke-static {v2}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
 
     invoke-virtual {v1, v2, p0}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 
@@ -330,12 +328,10 @@
 
     iput-object p1, p0, Lnet/huanci/hsjpro/fragments/Paint3dFragment;->OooOoO:Landroid/widget/TextView;
 
-    const-string v0, "j9rQmeXbifP8jurF"
+    const-string v0, "空间背景"
 
     .line 13
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -564,11 +560,9 @@
 
     move-result-object v0
 
-    const-string v1, "AQAlABcBUjQ="
+    const-string v1, "isOpen3D"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
 
@@ -1158,12 +1152,10 @@
     goto :goto_0
 
     :cond_0
-    const-string v0, "j9LEldz1hPjQgerOlt/LhMnDge7IleL4jszv"
+    const-string v0, "确定删除此平面吗？"
 
     .line 3
-    invoke-static {v0}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
 
     .line 4
     :goto_0

@@ -85,12 +85,10 @@
 
     iput v1, v0, Lnet/huanci/hsjpro/watermark/WaterMarkParams;->yOffset:F
 
-    const-string v1, "HxIeFQAiAAIbOBIYER8c"
+    const-string v1, "waterMarkParams"
 
     .line 8
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     invoke-virtual {p1, v1, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/io/Serializable;)Landroid/content/Intent;
 

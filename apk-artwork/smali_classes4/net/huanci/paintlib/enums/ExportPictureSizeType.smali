@@ -42,11 +42,9 @@
     .line 1
     new-instance v0, Lnet/huanci/paintlib/enums/ExportPictureSizeType;
 
-    const-string v1, "BwEDFxsB"
+    const-string v1, "origin"
 
-    invoke-static {v1}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -57,11 +55,9 @@
     .line 2
     new-instance v1, Lnet/huanci/paintlib/enums/ExportPictureSizeType;
 
-    const-string v3, "N0ZbQgI="
+    const-string v3, "_512p"
 
-    invoke-static {v3}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
 
     const/4 v4, 0x1
 
@@ -72,11 +68,9 @@
     .line 3
     new-instance v3, Lnet/huanci/paintlib/enums/ExportPictureSizeType;
 
-    const-string v5, "N0JaQkYf"
+    const-string v5, "_1024p"
 
-    invoke-static {v5}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
 
     const/4 v6, 0x2
 
@@ -87,11 +81,9 @@
     .line 4
     new-instance v5, Lnet/huanci/paintlib/enums/ExportPictureSizeType;
 
-    const-string v7, "N0EB"
+    const-string v7, "_2k"
 
-    invoke-static {v7}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
 
     const/4 v8, 0x3
 
@@ -102,11 +94,9 @@
     .line 5
     new-instance v7, Lnet/huanci/paintlib/enums/ExportPictureSizeType;
 
-    const-string v9, "NwAPHBQwBRUWAR0PFA=="
+    const-string v9, "_self_defined"
 
-    invoke-static {v9}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
 
     const/4 v10, 0x4
 
@@ -117,11 +107,9 @@
     .line 6
     new-instance v9, Lnet/huanci/paintlib/enums/ExportPictureSizeType;
 
-    const-string v11, "NxdZL0VdUQ=="
+    const-string v11, "_d3_720"
 
-    invoke-static {v11}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
 
     const/4 v12, 0x5
 
@@ -132,11 +120,9 @@
     .line 7
     new-instance v11, Lnet/huanci/paintlib/enums/ExportPictureSizeType;
 
-    const-string v13, "NxdZL0NfWUA="
+    const-string v13, "_d3_1080"
 
-    invoke-static {v13}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
 
     const/4 v14, 0x6
 
@@ -147,11 +133,9 @@
     .line 8
     new-instance v13, Lnet/huanci/paintlib/enums/ExportPictureSizeType;
 
-    const-string v15, "NxdZL0AE"
+    const-string v15, "_d3_2k"
 
-    invoke-static {v15}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v15
 
     const/4 v14, 0x7
 
@@ -162,11 +146,10 @@
     .line 9
     new-instance v15, Lnet/huanci/paintlib/enums/ExportPictureSizeType;
 
-    const-string v16, "NxdZL0YE"
+    const-string v16, "_d3_4k"
 
-    invoke-static/range {v16 .. v16}, Lo00OO000/OooO0o;->OooO00o(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v14
+    move-object/16 v14, v16
 
     const/16 v12, 0x8
 
