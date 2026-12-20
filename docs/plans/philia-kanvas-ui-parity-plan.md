@@ -132,3 +132,9 @@ Catatan: layar komunitas/cloud/kursus di APK bergantung pada server `net.huanci.
 7. Fase 8: Polish, screenshot comparison, verifikasi akhir.
 
 Setiap fase diakhiri commit, push ke `Philia-kanvas-New-UI`, build CI, dan laporan singkat hasil serta selisih yang tersisa.
+
+## Catatan untuk Fase 8 (Polish): perbaikan dari ProCraft v0.0.9-beta
+Dari https://github.com/bearcraft-studios/procraft/releases/tag/v0.0.9-beta (hotfix #1, 14 Des 2026). Dikerjakan di Polish, setelah semua UI/layout selesai. Bandingkan dulu dengan kode Philia lewat riwayat commit.
+- Tinggi (Android/HP): goresan macet / app beku di Mali (Mali-G57 berhenti ±10 layer); layer panel membeku di 70+ layer; kuas basah/tekstur memori naik atau crash; drag opacity kehabisan memori; riwayat undo besar memanaskan perangkat; rekaman time-lapse memenuhi penyimpanan; pena tidak menggambar setelah hover; goresan jari hilang setelah pena; panel Android terus bergulir; geser navigasi meninggalkan goresan.
+- Sedang: Vulkan gagal di OpenGL ES; kanvas kosong di sebagian HP (Vulkan/PowerVR); Liquify dan lukis 3D kosong di HP tertentu; Xclipse kehilangan tepi lembut; pustaka kuas membeku di perangkat lama; bar di bawah lubang kamera; Curves Alpha memilih Blue; gambar potong/salin masuk clipboard keyboard; buka karya besar lebih cepat.
+- Ide: undo/redo berulang saat ditahan; Automatic Full Screen; versi lama karya bisa dikembalikan.
