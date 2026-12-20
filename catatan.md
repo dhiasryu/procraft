@@ -308,3 +308,9 @@ Branch: `Philia-kanvas-New-UI`
 - Semua tombol memanggil fungsi `CanvasViewModel` yang sama dengan bar lama. Bar lama tetap ada di kode; `PAINT_FRAME` (PaintChrome.kt) true = pakai kerangka baru, false = bar lama.
 - Ikon baru disalin: ic_brush, ic_eraser, ic_left_setting(_tag), ic_paint_setting, ic_layer. Semua diberi tint (aksen `#F65776` untuk yang aktif).
 - Belum: menu tahan tool dari bar kiri (layout_left_tool_popwindow), gaya slider asli (brush_width_seekbar), top bar mode lain (bg_left_view), panel kuas (4b). Belum dikompilasi lokal.
+
+## 2026-12-20 — Fase 4a (lanjutan): bar kiri seperti screenshot asli
+- Bar kiri default asli: Paint (dengan tanda sudut), Smudge, Erase, warna, Import, Symmetry, Guides, 3D, lalu tombol menu "lainnya". Tool lain (pipet, referensi, liquify, daun, move, seleksi, filter, ember, gradien, bentuk, teks, animasi) ada di menu grid dua kolom dan bisa dipasang ke bar lewat tombol titik tiga (mode Done). Pilihan disimpan di prefs `paint_bar`.
+- Bar kanan atas: garis pemisah dihapus.
+- Tombol terhubung: Eyedropper, Liquify, Move, Selection, Filter, Paint Bucket (isi layer), Shape (quickshape), Text, Symmetry, Guides. Belum: Reference, Willow Leaf, Gradient Fill, Animation, Import, 3D (muncul pesan "not available yet").
+- Ikon dari apk-artwork; ic_symmetry_lock dan ic_persp_grid hanya tebakan untuk Symmetry/Guides (cek bandingkan dengan screenshot).
