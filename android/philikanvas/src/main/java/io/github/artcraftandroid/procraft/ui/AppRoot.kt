@@ -204,7 +204,11 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                     )
                 }
             }
-            if (barsShown > 0f) {
+            // the frame of the original (activity_paint.xml): its top bar and left bar in place of the first bars
+            if (barsShown > 0f && PAINT_FRAME) {
+                PaintChrome(vm, Modifier.graphicsLayer { alpha = barsShown })
+            }
+            if (barsShown > 0f && !PAINT_FRAME) {
                 // the top bar slides up off the screen and the side bar out to its side as they fade
                 val fade = Modifier.graphicsLayer { alpha = barsShown }
                 val up = Modifier.graphicsLayer { translationY = -size.height * (1f - barsShown) }
@@ -663,7 +667,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             // a colour dragged out goes over everything
             DropDot(vm)
             // phone: bottom toolbar on narrow screens (adaptive layout, scaffold)
-            if (phone) {
+            if (phone && !PAINT_FRAME) {
                 PhoneBottomBar(Modifier.align(Alignment.BottomCenter).onGloballyPositioned { vm.sideBarOnWindow = it.boundsInWindow() }) {
                     PhoneActionButtons(vm)
                     PhoneToolButtons(vm)

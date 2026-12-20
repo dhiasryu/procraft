@@ -302,3 +302,9 @@ Branch: `Philia-kanvas-New-UI`
 - `standard_presets` (Rust, crates/core/src/presets.rs): 9:16, 3:4, 1:1, 16:9, 4:3, Screen, A4, A5, A6, Postcard, Watercolor, Ink (PPI 300, sRGB). Watercolor/Ink belum bertekstur (butuh engine).
 - Daftar tersimpan lama masih berisi 6 preset lama; GalleryCreate.kt menyembunyikannya dari My Canvas (`isOldStandard`).
 - Tes `sizes_come_out_in_pixels_and_as_the_list_shows_them` disesuaikan. Belum dijalankan lokal (CI Rust).
+
+## 2026-12-20 — Fase 4a: kerangka editor
+- File baru `ui/PaintChrome.kt`: bar kanan atas (undo, redo, garis, layer, setting, tutup; tinggi 40dp) dan bar kiri (tool Paint/Smudge/Erase, Selection/Transform/Adjustments, warna, kuas, slider ukuran dan opacity; lebar 40dp) seperti `activity_paint.xml`, `layout_paint_top_setting.xml`, `layout_paint_left_setting.xml`.
+- Semua tombol memanggil fungsi `CanvasViewModel` yang sama dengan bar lama. Bar lama tetap ada di kode; `PAINT_FRAME` (PaintChrome.kt) true = pakai kerangka baru, false = bar lama.
+- Ikon baru disalin: ic_brush, ic_eraser, ic_left_setting(_tag), ic_paint_setting, ic_layer. Semua diberi tint (aksen `#F65776` untuk yang aktif).
+- Belum: menu tahan tool dari bar kiri (layout_left_tool_popwindow), gaya slider asli (brush_width_seekbar), top bar mode lain (bg_left_view), panel kuas (4b). Belum dikompilasi lokal.

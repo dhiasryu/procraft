@@ -54,6 +54,19 @@ Catatan:
 - Untuk Philia, pakai build terbaru (commit `5a4a5117` atau sesudahnya).
 - Tidak perlu: Animation dan Template (belum aktif di Philia).
 
+## Fase 4a — Kerangka editor (di dalam kanvas)
+
+Buka kanvas kosong. Ambil di asli dan di Philia, nama sama di kedua folder. Tema `gelap` dulu; `terang` kalau sempat.
+
+| Layar | Nama |
+|---|---|
+| Kanvas kosong, semua bar terlihat, tanpa panel terbuka | `f4a-kerangka-gelap` |
+| Sama, tapi tombol undo/redo aktif (setelah satu goresan) | `f4a-undo-gelap` |
+| Tahan salah satu tool di bar kiri (menu tool) | `f4a-menu-tool-gelap` |
+| Slider ukuran ditahan (panel nilai terbuka) | `f4a-slider-ukuran-gelap` |
+| Tombol setting (kanan atas) ditekan | `f4a-setting-gelap` |
+| Tombol layer (kanan atas) ditekan | `f4a-layer-gelap` |
+
 ## Cara unggah
 github.com → repo `procraft` → branch `Philia-kanvas-New-UI` → buka folder → Add file → Upload files → Commit.
 Setelah itu bilang ke Claude: gambar sudah diunggah.
