@@ -31,6 +31,29 @@ Tema: `terang` atau `gelap`.
 
 Tambahkan `-terang` atau `-gelap` di akhir nama.
 
+## Daftar Fase 3 (Buat Kanvas)
+Buka dari tombol + di tengah bottom bar. Ambil di asli dan di Philia, nama sama di kedua folder.
+
+| Layar | Nama |
+|---|---|
+| Halaman utama, tab Preset Canvas (daftar preset) | `f3-buat-preset` |
+| Halaman utama, tab My Canvas, kosong | `f3-buat-saya-kosong` |
+| Halaman utama, tab My Canvas, ada isi | `f3-buat-saya-isi` |
+| My Canvas, menu Edit/Delete (tahan item) | `f3-buat-saya-menu` |
+| Form ukuran, bagian atas (Background, warna latar, kertas) | `f3-form-atas` |
+| Form ukuran, bagian bawah (Canvas Info, Width, Height, PPI, Unit, Color, tombol Create) | `f3-form-bawah` |
+| Form ukuran, dropdown Preset Canvas terbuka | `f3-form-preset` |
+| Form ukuran, dropdown Unit terbuka | `f3-form-unit` |
+| Form ukuran, dropdown Color terbuka | `f3-form-warna` |
+| Form ukuran, pemilih warna latar | `f3-form-latar` |
+| Tombol Lab (kanan atas) setelah ditekan | `f3-lab` |
+
+Catatan:
+- Ambil tiap layar di tema `terang` dan `gelap` (tambahkan di akhir nama), sama seperti Fase 2.
+- Kalau form panjang dan perlu digulir, ambil `f3-form-atas` di posisi paling atas dan `f3-form-bawah` di posisi paling bawah.
+- Untuk Philia, pakai build terbaru (commit `5a4a5117` atau sesudahnya).
+- Tidak perlu: Animation dan Template (belum aktif di Philia).
+
 ## Cara unggah
 github.com → repo `procraft` → branch `Philia-kanvas-New-UI` → buka folder → Add file → Upload files → Commit.
 Setelah itu bilang ke Claude: gambar sudah diunggah.
