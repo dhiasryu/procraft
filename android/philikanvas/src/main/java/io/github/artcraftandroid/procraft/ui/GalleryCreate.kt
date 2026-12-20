@@ -200,7 +200,7 @@ private fun PresetLists(vm: CanvasViewModel, onEdit: (Int) -> Unit) {
             val shown = if (mine) own.map { it.index to it.value } else StandardPresets.map { -1 to it }
             // canvas_templete_item.xml in its wide form (cards 124dp wide, 22dp apart), as many to a row as fit
             LazyVerticalGrid(
-                columns = GridCells.Adaptive(124.dp),
+                columns = GridCells.Adaptive(112.dp),
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(22.dp),
@@ -297,9 +297,9 @@ private fun MenuAction(label: String, icon: Int, modifier: Modifier, onClick: ()
 
 @Composable
 private fun ListTab(label: String, selected: Boolean, size: androidx.compose.ui.unit.TextUnit = 12.sp, onClick: () -> Unit) {
-    Column(Modifier.clickable(onClick = onClick)) {
+    Column(Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Max).clickable(onClick = onClick)) {
         // item_text_color_selector: the accent when selected, else paint_setting_item_sub_text_color
-        Text(label, color = if (selected) Ak.Accent else c(0xFF666666, 0xFF646466), fontSize = size, fontWeight = FontWeight.Bold)
+        Text(label, color = if (selected) Ak.Accent else c(0xFF666666, 0xFF646466), fontSize = size, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
         Box(Modifier.padding(top = 7.dp).height(1.67.dp).fillMaxWidth().background(if (selected) Ak.Accent else Color.Transparent))
     }
 }
@@ -410,7 +410,7 @@ private fun SizeForm(vm: CanvasViewModel, start: CanvasPreset, editIndex: Int?, 
             // rv_paper: six papers, 66dp each, the picked one framed in the accent colour
             Row(Modifier.padding(top = 28.dp).horizontalScroll(rememberScrollState()).offset(x = (-4).dp)) {
                 Papers.forEachIndexed { i, p ->
-                    Column(Modifier.padding(horizontal = 4.dp).width(74.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Column(Modifier.width(75.dp).padding(horizontal = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Box(
                             Modifier.size(66.dp).clip(RowShape).background(Color.White).clickable {
                                 paper = i

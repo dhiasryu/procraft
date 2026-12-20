@@ -292,3 +292,8 @@ Branch: `Philia-kanvas-New-UI`
 - Form ukuran sekarang dialog (activity_create_canvas_detail_2.xml): tab Normal/Pixel Canvas, 6 kertas, Canvas Info, PPI/Unit/Color, Create, Save This Canvas, tombol tutup.
 - Kertas hanya tampilan (butuh engine). Pixel Canvas, Animation, Template belum ada.
 - Screenshot asli disimpan di docs/screenshots/asli/f3-*.jpg.
+
+## 2026-12-20 — Fase 3: perbaikan dari screenshot build
+- Tab (Preset/My Canvas, Normal/Pixel Canvas) lebar 0 karena garis bawah fillMaxWidth; sekarang lebar sesuai teks (IntrinsicSize.Max).
+- Deretan kertas: lebar item 75dp (tadi 82dp, terpotong). Kolom grid adaptif min 112dp (4 kolom di layar 605dp).
+- Catatan: daftar preset bawaan (Square, 4K, ...) beda dari aplikasi asli (9:16, 3:4, 1:1, 16:9, 4:3, Screen, A4, A5, A6, Postcard, Watercolor, Ink); ada di Rust standard_presets.
