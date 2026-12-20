@@ -43,7 +43,7 @@ private val Ink get() = if (Pc.light) Color(0xFF444444) else Color(0xFFEEEEEE)
 
 private val PanelWidth = 160.dp
 private val HeaderHeight = 34.dp
-private val CellHeight = 50.dp
+private val CellHeight = 53.dp
 
 @Composable
 internal fun SliderPresetPanel(vm: CanvasViewModel, which: CanvasViewModel.SliderPanel, modifier: Modifier) {

@@ -1,6 +1,17 @@
 package io.github.artcraftandroid.procraft.ui
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.Switch
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableFloatStateOf
 import io.github.artcraftandroid.procraft.core.QuickAction
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
@@ -72,7 +83,14 @@ private val LineInk get() = if (Pc.light) Color(0xFFD9D9D9) else Color(0xFF38383
 private val TopHeight = 40.dp
 private val LeftWidth = 40.dp
 private val IconSize = 22.dp
-private val ItemHeight = 32.dp
+private val ItemHeight = 38.dp
+
+/** brush_fast_setting_seekbar_h as measured on the original (its sliders' frame; 12dp of it is padding below the track). */
+private val SeekFrame = 205.dp
+private val SeekPad = 12.dp
+
+/** paint_left_setting_view_margin_bottom. */
+private val BarBottomMargin = 37.dp
 private val BarCorner = 8.dp
 
 /** The editor wears the original's frame (see PaintChrome); false brings back the first bars. */
@@ -83,53 +101,97 @@ internal const val PAINT_FRAME = true
 fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val prefs = remember(context) { context.getSharedPreferences("paint_bar", android.content.Context.MODE_PRIVATE) }
-    // the tools of the bar beyond the four that stay; the original starts with import, symmetry, guides and 3D
-    val pinned = remember {
+    // every tool in the order the person put them, and which of them are on the bar; the original starts
+    // with import, symmetry, guides and 3D on it
+    val order = remember {
         mutableStateListOf<String>().also { list ->
-            val saved = prefs.getString("pinned", null)
+            val saved = prefs.getString("order", null)?.split(',')?.filter { n -> BarTool.entries.any { it.name == n } } ?: emptyList()
+            list.addAll(saved)
+            list.addAll(BarTool.entries.map { it.name }.filter { it !in saved })
+        }
+    }
+    val on = remember {
+        mutableStateListOf<String>().also { list ->
+            val saved = prefs.getString("on", null)
             list.addAll(saved?.split(',')?.filter { it.isNotEmpty() } ?: BarTool.entries.filter { it.pinned }.map { it.name })
         }
     }
+    fun save() = prefs.edit().putString("order", order.joinToString(",")).putString("on", on.joinToString(",")).apply()
     var more by remember { mutableStateOf(false) }
-    var editing by remember { mutableStateOf(false) }
-    fun save() = prefs.edit().putString("pinned", pinned.joinToString(",")).apply()
-    Box(modifier.fillMaxSize()) {
-        PaintLeftBar(vm, pinned.toList(), Modifier.align(Alignment.CenterStart).onGloballyPositioned { vm.sideBarOnWindow = it.boundsInWindow() }) {
-            more = !more
-            editing = false
-        }
+    var custom by remember { mutableStateOf(false) }
+    // where the grid button is, and how big the menu and the frame are, to set the menu beside the button
+    var gridMiddle by remember { mutableFloatStateOf(0f) }
+    var rootTop by remember { mutableFloatStateOf(0f) }
+    var rootHeight by remember { mutableIntStateOf(0) }
+    var menuHeight by remember { mutableIntStateOf(0) }
+    val density = LocalDensity.current
+    Box(
+        modifier.fillMaxSize().onGloballyPositioned {
+            rootTop = it.positionInWindow().y
+            rootHeight = it.size.height
+        },
+    ) {
+        PaintLeftBar(
+            vm, order.filter { it in on }.map { BarTool.valueOf(it) },
+            Modifier.align(Alignment.CenterStart).onGloballyPositioned { vm.sideBarOnWindow = it.boundsInWindow() },
+            onGrid = { gridMiddle = it },
+        ) { more = !more }
         PaintTopBar(vm, Modifier.align(Alignment.TopEnd).padding(top = Pc.barDrop))
         if (more) {
             // a tap outside closes the menu
             Box(
-                Modifier.fillMaxSize().clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) {
-                    more = false
-                    editing = false
-                },
+                Modifier.fillMaxSize().clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) { more = false },
             )
+            val low = with(density) { (Pc.barDrop + TopHeight).roundToPx() }
+            val high = rootHeight - with(density) { BarBottomMargin.roundToPx() } - menuHeight
             MoreTools(
-                pinned = pinned.toList(),
-                editing = editing,
-                onEdit = { editing = !editing },
-                modifier = Modifier.align(Alignment.CenterStart).offset(x = LeftWidth + 6.dp),
-            ) { tool ->
-                if (editing) {
-                    if (tool.name in pinned) pinned.remove(tool.name) else pinned.add(tool.name)
-                    save()
-                } else {
+                tools = order.map { BarTool.valueOf(it) },
+                modifier = Modifier
+                    .offset {
+                        // beside the grid button, its middle at the button's, kept on the screen
+                        val y = (gridMiddle - rootTop - menuHeight / 2f).toInt().coerceIn(low, maxOf(low, high))
+                        IntOffset((LeftWidth + 6.dp).roundToPx(), y)
+                    }
+                    .onSizeChanged { menuHeight = it.height },
+                onCustomize = {
                     more = false
-                    tool.run(vm)
-                }
+                    custom = true
+                },
+            ) { tool ->
+                more = false
+                tool.run(vm)
             }
         }
-        // a slider's panel hangs beside the left bar, by the slider it belongs to
+        if (custom) {
+            Box(
+                Modifier.fillMaxSize().clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) { custom = false },
+            )
+            CustomizeTools(
+                order = order.map { BarTool.valueOf(it) },
+                on = on.toList(),
+                modifier = Modifier.align(Alignment.Center),
+                onToggle = { tool ->
+                    if (tool.name in on) on.remove(tool.name) else on.add(tool.name)
+                    save()
+                },
+                onMove = { tool, by ->
+                    val from = order.indexOf(tool.name)
+                    val to = (from + by).coerceIn(0, order.size - 1)
+                    if (from >= 0 && to != from) {
+                        order.removeAt(from)
+                        order.add(to, tool.name)
+                        save()
+                    }
+                },
+                onClose = { custom = false },
+            )
+        }
+        // a slider's panel sits by its slider, its foot on the track's foot
         vm.sliderPanel?.let { which ->
-            // the panel sits by the slider it belongs to, its middle at the slider's middle
-            val half = Pc.SliderHeight / 2
-            val fromBottom = if (which == CanvasViewModel.SliderPanel.SIZE) 12.dp + Pc.SliderHeight + 8.dp + half else 12.dp + half
+            val below = if (which == CanvasViewModel.SliderPanel.SIZE) SeekFrame else 0.dp
             SliderPresetPanel(
                 vm, which,
-                Modifier.align(Alignment.BottomStart).offset(x = LeftWidth, y = -(fromBottom - 95.dp).coerceAtLeast(0.dp)),
+                Modifier.align(Alignment.BottomStart).offset(x = LeftWidth, y = -(BarBottomMargin + SeekPad + below)),
             )
         }
     }
@@ -212,111 +274,206 @@ private fun TopIcon(icon: Int, label: String, enabled: Boolean = true, selected:
     }
 }
 
-/** rl_left_setting_root: the tools, the colour and the brush above, the two sliders below. */
+/** rl_left_setting_root: the tools above, the two sliders below. */
 @Composable
-private fun PaintLeftBar(vm: CanvasViewModel, pinned: List<String>, modifier: Modifier, onMore: () -> Unit) {
+private fun PaintLeftBar(vm: CanvasViewModel, shown: List<BarTool>, modifier: Modifier, onGrid: (Float) -> Unit, onMore: () -> Unit) {
     // the layers and colour panels take the highlight from the current tool while open
     val panelOpen = vm.panel == Panel.LAYERS || vm.panel == Panel.COLOR || vm.transforming || vm.selecting || vm.adjustment != null
     Column(
-        modifier.width(LeftWidth).fillMaxHeight().padding(top = Pc.barDrop + TopHeight)
-            .clip(RoundedCornerShape(topEnd = BarCorner, bottomEnd = BarCorner)).background(BarFill).keepsItsTouches()
-            .verticalScroll(rememberScrollState()),
+        modifier.width(LeftWidth).fillMaxHeight().padding(top = Pc.barDrop + TopHeight + 6.dp, bottom = BarBottomMargin)
+            .clip(RoundedCornerShape(topEnd = BarCorner, bottomEnd = BarCorner)).background(BarFill).keepsItsTouches(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // the brush wears a small mark at its corner, as the original's does
-        Box(Modifier.fillMaxWidth()) {
-            LeftTool(
-                R.mipmap.ic_brush, null, "Paint",
-                selected = vm.adjustPencil || (!panelOpen && vm.tool == ToolKind.PAINT),
-                onHold = { vm.toolHeld(ToolKind.PAINT) },
-            ) { vm.toolPressed(ToolKind.PAINT) }
-            Image(
-                painter = painterResource(R.mipmap.ic_left_setting_tag),
-                contentDescription = null,
-                modifier = Modifier.align(Alignment.BottomEnd).padding(end = 4.dp, bottom = 5.dp).size(5.dp),
-                colorFilter = ColorFilter.tint(if (!panelOpen && vm.tool == ToolKind.PAINT) Ak.Accent else IconInk),
-            )
-        }
-        LeftTool(
-            R.mipmap.ic_tumo, null, "Smudge",
-            selected = !panelOpen && vm.tool == ToolKind.SMUDGE,
-            onHold = { vm.toolHeld(ToolKind.SMUDGE) },
-        ) { vm.toolPressed(ToolKind.SMUDGE) }
-        LeftTool(
-            R.mipmap.ic_eraser, null, "Erase",
-            selected = !panelOpen && vm.tool == ToolKind.ERASE,
-            onHold = { vm.toolHeld(ToolKind.ERASE) },
-        ) { vm.toolPressed(ToolKind.ERASE) }
-        // the colour: held, the one before; dragged out onto the canvas, it fills there
-        val rgb = vm.colorRgb()
-        Box(
-            Modifier.fillMaxWidth().height(ItemHeight).dropSource(vm, onHold = { vm.previousColor() }) { vm.toggle(Panel.COLOR) },
-            contentAlignment = Alignment.Center,
+        Column(
+            Modifier.weight(1f).fillMaxWidth().padding(top = 5.dp).verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            // the brush wears a small mark at its corner, as the original's does
+            Box(Modifier.fillMaxWidth()) {
+                LeftTool(
+                    R.mipmap.ic_brush, null, "Paint",
+                    selected = vm.adjustPencil || (!panelOpen && vm.tool == ToolKind.PAINT),
+                    onHold = { vm.toolHeld(ToolKind.PAINT) },
+                ) { vm.toolPressed(ToolKind.PAINT) }
+                Image(
+                    painter = painterResource(R.mipmap.ic_left_setting_tag),
+                    contentDescription = null,
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(end = 4.dp, bottom = 6.dp).size(5.dp),
+                    colorFilter = ColorFilter.tint(if (!panelOpen && vm.tool == ToolKind.PAINT) Ak.Accent else IconInk),
+                )
+            }
+            LeftTool(
+                R.mipmap.ic_tumo, null, "Smudge",
+                selected = !panelOpen && vm.tool == ToolKind.SMUDGE,
+                onHold = { vm.toolHeld(ToolKind.SMUDGE) },
+            ) { vm.toolPressed(ToolKind.SMUDGE) }
+            LeftTool(
+                R.mipmap.ic_eraser, null, "Erase",
+                selected = !panelOpen && vm.tool == ToolKind.ERASE,
+                onHold = { vm.toolHeld(ToolKind.ERASE) },
+            ) { vm.toolPressed(ToolKind.ERASE) }
+            // the colour: held, the one before; dragged out onto the canvas, it fills there
+            val rgb = vm.colorRgb()
             Box(
-                Modifier.size(IconSize - 2.dp).clip(CircleShape).background(CanvasSpace.color(rgb))
-                    .border(1.dp, IconInk.copy(alpha = 0.5f), CircleShape),
-            )
+                Modifier.fillMaxWidth().height(ItemHeight).dropSource(vm, onHold = { vm.previousColor() }) { vm.toggle(Panel.COLOR) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    Modifier.size(IconSize - 2.dp).clip(CircleShape).background(CanvasSpace.color(rgb))
+                        .border(1.dp, IconInk.copy(alpha = 0.5f), CircleShape),
+                )
+            }
+            // the tools the person put on the bar, in the order they set
+            shown.forEach { tool ->
+                LeftTool(tool.icon, null, tool.label, selected = tool.active(vm)) { tool.run(vm) }
+            }
+            // ic_left_setting: the four squares open the menu of the tools
+            Box(
+                Modifier.fillMaxWidth().height(ItemHeight).onGloballyPositioned {
+                    onGrid(it.positionInWindow().y + it.size.height / 2f)
+                }.clickable(onClick = onMore),
+                contentAlignment = Alignment.Center,
+            ) {
+                Image(
+                    painter = painterResource(R.mipmap.ic_left_setting),
+                    contentDescription = "Tools",
+                    modifier = Modifier.size(IconSize),
+                    colorFilter = ColorFilter.tint(IconInk),
+                )
+            }
         }
-        // the tools the person put on the bar, in the original's order
-        BarTool.entries.filter { it.name in pinned }.forEach { tool ->
-            LeftTool(tool.icon, null, tool.label, selected = tool.active(vm)) { tool.run(vm) }
+        // seekbars_view: size (S), then opacity (O), 205dp each with 12dp of it below the track
+        Box(Modifier.size(24.dp, SeekFrame).padding(bottom = SeekPad)) {
+            BrushSlider(vm.size, vm::changeSize, Modifier, sliderHooks(vm, CanvasViewModel.SliderPanel.SIZE), vm.sizeNotches, SeekFrame - SeekPad, "S")
         }
-        // the menu of all the tools, where the bar is changed
-        LeftTool(null, PcIcons.Adjustments, "More tools", selected = false) { onMore() }
-        // seekbars_view: size, then opacity
-        Box(Modifier.padding(top = 8.dp)) {
-            BrushSlider(vm.size, vm::changeSize, Modifier, sliderHooks(vm, CanvasViewModel.SliderPanel.SIZE), vm.sizeNotches)
-        }
-        Box(Modifier.padding(top = 8.dp, bottom = 12.dp)) {
-            BrushSlider(vm.opacity, vm::changeOpacity, Modifier, sliderHooks(vm, CanvasViewModel.SliderPanel.OPACITY), vm.opacityNotches)
+        Box(Modifier.size(24.dp, SeekFrame).padding(bottom = SeekPad)) {
+            BrushSlider(vm.opacity, vm::changeOpacity, Modifier, sliderHooks(vm, CanvasViewModel.SliderPanel.OPACITY), vm.opacityNotches, SeekFrame - SeekPad, "O")
         }
     }
 }
 
-/** The menu of the tools (layout_left_tool_popwindow): two to a row, icon over name; the dots at the foot change the bar. */
+/** layout_left_tool_popwindow: every tool, two to a row, icon over name; a touch runs it. The dots at the foot open the list that sets the bar. */
 @Composable
 private fun MoreTools(
-    pinned: List<String>,
-    editing: Boolean,
-    onEdit: () -> Unit,
+    tools: List<BarTool>,
     modifier: Modifier,
+    onCustomize: () -> Unit,
     onTool: (BarTool) -> Unit,
 ) {
     Column(
-        modifier.width(144.dp).clip(RoundedCornerShape(8.dp)).background(if (Pc.light) Color(0xFFF6F6F6) else Color(0xFF262626))
+        modifier.width(120.dp).clip(RoundedCornerShape(8.dp)).background(if (Pc.light) Color(0xFFF6F6F6) else Color(0xFF262626))
             .keepsItsTouches().padding(top = 4.dp),
     ) {
-        BarTool.entries.chunked(2).forEach { row ->
+        tools.chunked(2).forEach { row ->
             Row(Modifier.fillMaxWidth()) {
                 row.forEach { tool ->
-                    val on = tool.name in pinned
                     Column(
                         Modifier.weight(1f).height(60.dp).clickable { onTool(tool) },
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        val tint = ColorFilter.tint(if (editing && on) Ak.Accent else IconInk)
-                        if (tool.icon != null) {
-                            Image(painterResource(tool.icon), tool.label, Modifier.size(IconSize), colorFilter = tint)
-                        } else {
-                            Box(Modifier.size(IconSize - 4.dp).border(1.5.dp, if (editing && on) Ak.Accent else IconInk, RoundedCornerShape(2.dp)))
-                        }
-                        Text(
-                            tool.label,
-                            color = if (editing && on) Ak.Accent else IconInk,
-                            fontSize = 10.sp,
-                            maxLines = 1,
-                            modifier = Modifier.padding(top = 4.dp),
-                        )
+                        ToolGlyph(tool, IconInk)
+                        Text(tool.label, color = IconInk, fontSize = 10.sp, maxLines = 1, modifier = Modifier.padding(top = 4.dp))
                     }
                 }
             }
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(LineInk))
-        Box(Modifier.fillMaxWidth().height(40.dp).clickable(onClick = onEdit), contentAlignment = Alignment.Center) {
-            Text(if (editing) "Done" else "\u2022 \u2022 \u2022", color = if (editing) Ak.Accent else IconInk, fontSize = 14.sp)
+        // ic_dailog_setting
+        Box(Modifier.fillMaxWidth().height(ItemHeight).clickable(onClick = onCustomize), contentAlignment = Alignment.Center) {
+            Image(
+                painter = painterResource(R.mipmap.ic_dailog_setting),
+                contentDescription = "Customize",
+                modifier = Modifier.size(IconSize),
+                colorFilter = ColorFilter.tint(IconInk),
+            )
         }
+    }
+}
+
+/** A tool's picture: its icon, or for the shape a square outline (the original draws it as a vector). */
+@Composable
+private fun ToolGlyph(tool: BarTool, tint: Color) {
+    if (tool.icon != null) {
+        Image(painterResource(tool.icon), tool.label, Modifier.size(IconSize), colorFilter = ColorFilter.tint(tint))
+    } else {
+        Box(Modifier.size(IconSize - 4.dp).border(1.5.dp, tint, RoundedCornerShape(2.dp)))
+    }
+}
+
+/**
+ * The list that sets which tools are on the bar: a title, a close button, a switch for each tool and under them
+ * "Long press and drag to sort". A tool held and dragged up or down changes places.
+ */
+@Composable
+private fun CustomizeTools(
+    order: List<BarTool>,
+    on: List<String>,
+    modifier: Modifier,
+    onToggle: (BarTool) -> Unit,
+    onMove: (BarTool, Int) -> Unit,
+    onClose: () -> Unit,
+) {
+    val rowHeight = 40.dp
+    var dragging by remember { mutableStateOf<BarTool?>(null) }
+    Column(
+        modifier.width(324.dp).clip(RoundedCornerShape(8.dp)).background(if (Pc.light) Color(0xFFF6F6F6) else Color(0xFF2F2F2F))
+            .keepsItsTouches().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 12.dp),
+    ) {
+        Row(Modifier.fillMaxWidth().height(32.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("Customize Toolbar Shortcuts", color = IconInk, fontSize = 16.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f), maxLines = 1)
+            Image(
+                painter = painterResource(R.mipmap.ic_close_circle),
+                contentDescription = "Close",
+                modifier = Modifier.size(24.dp).clickable(onClick = onClose).padding(1.dp),
+                colorFilter = ColorFilter.tint(IconInk),
+            )
+        }
+        order.forEach { tool ->
+            val rowPx = with(androidx.compose.ui.platform.LocalDensity.current) { rowHeight.toPx() }
+            var carried by remember(tool) { mutableFloatStateOf(0f) }
+            Row(
+                Modifier.fillMaxWidth().height(rowHeight)
+                    .background(if (dragging == tool) IconInk.copy(alpha = 0.12f) else Color.Transparent)
+                    .pointerInput(tool) {
+                        detectDragGesturesAfterLongPress(
+                            onDragStart = { dragging = tool; carried = 0f },
+                            onDragEnd = { dragging = null },
+                            onDragCancel = { dragging = null },
+                            onDrag = { change, amount ->
+                                change.consume()
+                                carried += amount.y
+                                // a row's height dragged: one place on
+                                while (carried > rowPx) {
+                                    onMove(tool, 1)
+                                    carried -= rowPx
+                                }
+                                while (carried < -rowPx) {
+                                    onMove(tool, -1)
+                                    carried += rowPx
+                                }
+                            },
+                        )
+                    },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                ToolGlyph(tool, IconInk)
+                Text(tool.label, color = IconInk, fontSize = 14.sp, modifier = Modifier.padding(start = 12.dp).weight(1f), maxLines = 1)
+                Switch(
+                    checked = tool.name in on,
+                    onCheckedChange = { onToggle(tool) },
+                    modifier = Modifier.scale(0.75f),
+                    colors = SwitchDefaults.colors(checkedTrackColor = Ak.Accent),
+                )
+            }
+            Box(Modifier.fillMaxWidth().height(1.dp).background(LineInk.copy(alpha = 0.6f)))
+        }
+        Text(
+            "Long press and drag to sort",
+            color = IconInk.copy(alpha = 0.6f),
+            fontSize = 12.sp,
+            modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 14.dp, bottom = 4.dp),
+        )
     }
 }
 

@@ -626,7 +626,11 @@ internal fun SliderPanel(vm: CanvasViewModel, which: CanvasViewModel.SliderPanel
  * the thumb shows a blue bar.
  */
 @Composable
-fun BrushSlider(value: Float, onChange: (Float) -> Unit, modifier: Modifier = Modifier, panel: SliderPanelHooks? = null, notches: List<Float> = emptyList(), height: Dp = Pc.SliderHeight) {
+fun BrushSlider(value: Float, onChange: (Float) -> Unit, modifier: Modifier = Modifier, panel: SliderPanelHooks? = null, notches: List<Float> = emptyList(), height: Dp = Pc.SliderHeight, label: String? = null) {
+    // with a label the slider is the original's: a 24dp track, its thumb a ring holding the letter
+    val thumbHeight = if (label != null) 24.dp else Pc.ThumbHeight
+    val thumbWidth = if (label != null) 24.dp else Pc.ThumbWidth
+    val thumbInset = if (label != null) 0.dp else Pc.ThumbInset
     val current by rememberUpdatedState(value)
     val change by rememberUpdatedState(onChange)
     val hooks by rememberUpdatedState(panel)
@@ -634,14 +638,14 @@ fun BrushSlider(value: Float, onChange: (Float) -> Unit, modifier: Modifier = Mo
     fun near(v: Float, reach: Float = CanvasViewModel.NOTCH_NEAR) =
         marks.filter { kotlin.math.abs(it - v) < reach }.minByOrNull { kotlin.math.abs(it - v) }
     Box(
-        modifier.size(Pc.SliderWidth, height)
+        modifier.size(if (label != null) 24.dp else Pc.SliderWidth, height)
             .pointerInput(height) {
-                val travel = (height - Pc.ThumbHeight - Pc.ThumbInset * 2).toPx()
+                val travel = (height - thumbHeight - thumbInset * 2).toPx()
                 awaitEachGesture {
                     val down = awaitFirstDown()
                     down.consume()
-                    val inset = Pc.ThumbInset.toPx()
-                    val half = Pc.ThumbHeight.toPx() / 2f
+                    val inset = thumbInset.toPx()
+                    val half = thumbHeight.toPx() / 2f
                     // the thumb's reach either side of its middle, in the slider's values
                     val reach = half / travel
                     // where a point on the track stands for (the thumb's middle there)
@@ -726,10 +730,23 @@ fun BrushSlider(value: Float, onChange: (Float) -> Unit, modifier: Modifier = Mo
                 }
             }
             .drawBehind {
-                val inset = Pc.ThumbInset.toPx()
-                val thumb = Size(Pc.ThumbWidth.toPx(), Pc.ThumbHeight.toPx())
+                val inset = thumbInset.toPx()
+                val thumb = Size(thumbWidth.toPx(), thumbHeight.toPx())
                 val at = Offset((size.width - thumb.width) / 2f, inset + (size.height - thumb.height - inset * 2) * (1f - value))
                 val knob = RoundRect(at.x, at.y, at.x + thumb.width, at.y + thumb.height, CornerRadius(thumb.height / 2f))
+                if (label != null) {
+                    // the original's: a plain rounded track, the notches across it, and a ring for a thumb
+                    drawRoundRect(Pc.SliderTrack, Offset.Zero, size, CornerRadius(8.dp.toPx()))
+                    val span = size.height - thumb.height
+                    for (n in notches) {
+                        val y = thumb.height / 2f + span * (1f - n)
+                        drawLine(Color(0x55FFFFFF), Offset(size.width * 0.3f, y), Offset(size.width * 0.7f, y), 1.dp.toPx())
+                    }
+                    val centre = Offset(size.width / 2f, at.y + thumb.height / 2f)
+                    drawCircle(Color(0xFF303030), thumb.width / 2f - 0.5.dp.toPx(), centre)
+                    drawCircle(Color(0xFFA0A0A0), thumb.width / 2f - 1.dp.toPx(), centre, style = Stroke(1.5.dp.toPx()))
+                    return@drawBehind
+                }
                 // the track has a window where the thumb is, so the thumb shows over the bar alone;
                 // a lighter rim runs round it
                 val corner = Pc.SliderCorner.toPx()
@@ -769,7 +786,17 @@ fun BrushSlider(value: Float, onChange: (Float) -> Unit, modifier: Modifier = Mo
                     drawRoundRect(Pc.Accent, Offset((size.width - bar.width) / 2f, at.y + (thumb.height - bar.height) / 2f), bar, CornerRadius(bar.height / 2f))
                 }
             },
-    )
+    ) {
+        if (label != null) {
+            // tv_seekbar_type: its letter, in the ring
+            Box(
+                Modifier.size(24.dp).offset(y = (height - thumbHeight) * (1f - value)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(label, color = Color(0xFFC8C8C8), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
 }
 
 /** Liquify's ring: its reach as a thin dark circle with a light edge, a fine cross in its middle. */

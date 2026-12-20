@@ -319,3 +319,10 @@ Branch: `Philia-kanvas-New-UI`
 - `ui/SliderPresets.kt`: panel slider seperti asli: baris nilai dengan panah kiri/kanan dan tombol +, lalu grid 3 kolom berisi nilai tersimpan (titik sebesar nilainya + angka). Ketuk sel = slider ke nilai itu; + menyimpan nilai sekarang (atau menghapusnya bila sudah tersimpan). Berlaku untuk ukuran dan opacity.
 - Nilai tersimpan = notch slider yang sudah ada di engine (`toggleNotch`), jadi tanda di slider dan grid satu daftar, dan ikut tersimpan di pustaka kuas.
 - Angka yang tampil masih persen (seperti Philia sebelumnya), bukan piksel seperti asli. Panel pratinjau lama (`SliderPanel` di Chrome.kt) tidak dipakai di kerangka baru.
+
+## 2026-12-21 — Fase 4a (perbaikan): bar kiri, menu tool, panel kustom
+- Slider ukuran dan opacity kini seperti asli: lintasan 24dp, jempol cincin berisi huruf "S"/"O", di dasar bar kiri (tinggi bingkai 205dp, 12dp padding bawah). `BrushSlider` punya parameter `label`.
+- Tombol empat kotak (`ic_left_setting`) kembali. Ketuk = menu tool (dua kolom, ketuk tool = jalankan), di sebelah tombol, tengah sejajar tombol.
+- Titik tiga di dasar menu (`ic_dailog_setting`) membuka panel sendiri "Customize Toolbar Shortcuts": satu baris per tool dengan switch, tombol X, teks "Long press and drag to sort". Tahan lalu seret = ubah urutan. Pilihan (`on`) dan urutan (`order`) disimpan di prefs `paint_bar`. Default aktif: Import, Symmetry, Guides, 3D.
+- Mode edit lama di menu dihapus. Tinggi item bar 38dp. Panel preset sejajar lintasannya.
+- Belum dikompilasi lokal (hanya cek kurung). Prefs lama `pinned` tidak dipakai lagi.
