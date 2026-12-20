@@ -314,3 +314,8 @@ Branch: `Philia-kanvas-New-UI`
 - Bar kanan atas: garis pemisah dihapus.
 - Tombol terhubung: Eyedropper, Liquify, Move, Selection, Filter, Paint Bucket (isi layer), Shape (quickshape), Text, Symmetry, Guides. Belum: Reference, Willow Leaf, Gradient Fill, Animation, Import, 3D (muncul pesan "not available yet").
 - Ikon dari apk-artwork; ic_symmetry_lock dan ic_persp_grid hanya tebakan untuk Symmetry/Guides (cek bandingkan dengan screenshot).
+
+## 2026-12-20 — Fase 4a: panel preset ukuran dan opacity
+- `ui/SliderPresets.kt`: panel slider seperti asli: baris nilai dengan panah kiri/kanan dan tombol +, lalu grid 3 kolom berisi nilai tersimpan (titik sebesar nilainya + angka). Ketuk sel = slider ke nilai itu; + menyimpan nilai sekarang (atau menghapusnya bila sudah tersimpan). Berlaku untuk ukuran dan opacity.
+- Nilai tersimpan = notch slider yang sudah ada di engine (`toggleNotch`), jadi tanda di slider dan grid satu daftar, dan ikut tersimpan di pustaka kuas.
+- Angka yang tampil masih persen (seperti Philia sebelumnya), bukan piksel seperti asli. Panel pratinjau lama (`SliderPanel` di Chrome.kt) tidak dipakai di kerangka baru.

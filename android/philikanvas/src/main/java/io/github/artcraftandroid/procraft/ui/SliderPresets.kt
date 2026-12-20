@@ -1,0 +1,129 @@
+package io.github.artcraftandroid.procraft.ui
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.graphics.ColorFilter
+import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
+import io.github.artcraftandroid.procraft.core.sideSliderShownPercent
+
+// The panel of the size and opacity sliders as the original has it: a row of the value with an arrow
+// each side and a plus, then a grid, three across, of the values saved. The plus saves the value as it
+// stands (again, it takes it away); a saved one is a dot as big as its value over its number, and a
+// touch on it takes the slider there. The saved values are the slider's notches, so the slider's marks
+// and this grid are the same list.
+
+private val PanelFill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF262626)
+private val CellFill get() = if (Pc.light) Color(0xFFE2E2E2) else Color(0xFF333333)
+private val Ink get() = if (Pc.light) Color(0xFF444444) else Color(0xFFEEEEEE)
+
+private val PanelWidth = 160.dp
+private val HeaderHeight = 34.dp
+private val CellHeight = 50.dp
+
+@Composable
+internal fun SliderPresetPanel(vm: CanvasViewModel, which: CanvasViewModel.SliderPanel, modifier: Modifier) {
+    val size = which == CanvasViewModel.SliderPanel.SIZE
+    val value = if (size) vm.size else vm.opacity
+    val notches = (if (size) vm.sizeNotches else vm.opacityNotches).sorted()
+    val onNotch = vm.notchAt(size, value) != null
+    val canSave = vm.canSaveNotch(size)
+    val set: (Float) -> Unit = if (size) vm::changeSize else vm::changeOpacity
+    fun shown(v: Float) = sideSliderShownPercent(size, v)
+
+    Column(
+        modifier.width(PanelWidth).clip(RoundedCornerShape(topEnd = 8.dp, bottomEnd = 8.dp)).background(PanelFill)
+            // a touch on it keeps it up
+            .onGloballyPositioned { vm.sliderPanelOnWindow = it.boundsInWindow() },
+    ) {
+        Row(Modifier.fillMaxWidth().height(HeaderHeight).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Arrow("\u25C0") { set((value - 0.01f).coerceIn(0f, 1f)) }
+            Text(
+                "${shown(value)}",
+                color = Ink,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.width(54.dp),
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            )
+            Arrow("\u25B6") { set((value + 0.01f).coerceIn(0f, 1f)) }
+            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
+                if (onNotch || canSave) {
+                    Image(
+                        painter = rememberVectorPainter(if (onNotch) PcIcons.NotchRemove else PcIcons.NotchAdd),
+                        contentDescription = if (onNotch) "Remove" else "Save",
+                        modifier = Modifier.size(28.dp).clickable { vm.toggleNotch(size) }.padding(2.dp),
+                        colorFilter = ColorFilter.tint(Ink),
+                    )
+                }
+            }
+        }
+        // nine cells at least, more rows as the saved values grow
+        val rows = maxOf(3, (notches.size + 2) / 3)
+        Column(Modifier.height(CellHeight * 3).verticalScroll(rememberScrollState())) {
+            repeat(rows) { r ->
+                Row(Modifier.fillMaxWidth()) {
+                    repeat(3) { c ->
+                        val v = notches.getOrNull(r * 3 + c)
+                        Cell(v, size, selected = v != null && kotlin.math.abs(v - value) < 0.0005f, text = v?.let { "${shown(it)}" }) {
+                            v?.let(set)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Arrow(glyph: String, onClick: () -> Unit) {
+    Box(Modifier.size(28.dp).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+        Text(glyph, color = Ink, fontSize = 13.sp)
+    }
+}
+
+/** One saved value: a dot as big as it (up to 36dp), its number below; empty cells stay blank. */
+@Composable
+private fun androidx.compose.foundation.layout.RowScope.Cell(value: Float?, size: Boolean, selected: Boolean, text: String?, onClick: () -> Unit) {
+    Column(
+        Modifier.weight(1f).height(CellHeight).padding(0.5.dp).background(if (selected) Color(0x33F65776) else CellFill)
+            .clickable(enabled = value != null, onClick = onClick),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        if (value != null) {
+            // the dot's room is 36dp high, so the numbers line up
+            Box(Modifier.height(32.dp), contentAlignment = Alignment.Center) {
+                val dot = if (size) (2f + 30f * value).dp else 20.dp
+                Box(
+                    Modifier.size(dot).clip(CircleShape)
+                        .background(Ink.copy(alpha = if (size) 1f else (0.15f + 0.85f * value))),
+                )
+            }
+            Text(text ?: "", color = Ink, fontSize = 11.sp, maxLines = 1)
+        }
+    }
+}

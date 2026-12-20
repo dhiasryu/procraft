@@ -124,8 +124,13 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         }
         // a slider's panel hangs beside the left bar, by the slider it belongs to
         vm.sliderPanel?.let { which ->
-            val rise = if (which == CanvasViewModel.SliderPanel.SIZE) 0.dp else Pc.SliderHeight
-            SliderPanel(vm, which, Modifier.align(Alignment.CenterStart).offset(x = LeftWidth + 8.dp, y = rise - Pc.SliderHeight / 2))
+            // the panel sits by the slider it belongs to, its middle at the slider's middle
+            val half = Pc.SliderHeight / 2
+            val fromBottom = if (which == CanvasViewModel.SliderPanel.SIZE) 12.dp + Pc.SliderHeight + 8.dp + half else 12.dp + half
+            SliderPresetPanel(
+                vm, which,
+                Modifier.align(Alignment.BottomStart).offset(x = LeftWidth, y = -(fromBottom - 95.dp).coerceAtLeast(0.dp)),
+            )
         }
     }
 }
