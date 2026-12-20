@@ -8,6 +8,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -204,6 +205,7 @@ private fun PresetLists(vm: CanvasViewModel, onEdit: (Int) -> Unit) {
                             ).padding(horizontal = 12.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
+                            PresetTag(p.width, p.height)
                             Text(
                                 p.name,
                                 color = InputText,
@@ -211,7 +213,7 @@ private fun PresetLists(vm: CanvasViewModel, onEdit: (Int) -> Unit) {
                                 fontWeight = FontWeight.Bold,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f).padding(end = 4.dp),
+                                modifier = Modifier.weight(1f).padding(start = 10.dp, end = 4.dp),
                             )
                             Text(CanvasPreset.chip(p.profile), color = Sub2Text, fontSize = 10.sp, modifier = Modifier.padding(end = 6.dp))
                             Text(p.label, color = SubText, fontSize = 12.sp, maxLines = 1, modifier = Modifier.padding(end = 2.dp))
@@ -241,6 +243,30 @@ private fun PresetLists(vm: CanvasViewModel, onEdit: (Int) -> Unit) {
     }
 }
 
+/**
+ * iv_tag of canvas_templete_item_phone.xml: a 20dp box with an outline of the canvas's shape, as
+ * the original's adapter draws it (1.33dp outline in normal_text_color, corner 0.67dp; the long
+ * side 20dp and the short side at least 10dp, a square 18dp).
+ */
+@Composable
+private fun PresetTag(width: Int, height: Int) {
+    val w: Float
+    val h: Float
+    if (width == height) {
+        w = 18f
+        h = 18f
+    } else if (width > height) {
+        w = 20f
+        h = maxOf(10f, 20f * height / width)
+    } else {
+        h = 20f
+        w = maxOf(10f, 20f * width / height)
+    }
+    Box(Modifier.size(20.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(w.dp, h.dp).border(1.33.dp, Words, RoundedCornerShape(0.67.dp)))
+    }
+}
+
 @Composable
 private fun MenuAction(label: String, icon: Int, modifier: Modifier, onClick: () -> Unit) {
     Row(
@@ -261,8 +287,9 @@ private fun MenuAction(label: String, icon: Int, modifier: Modifier, onClick: ()
 @Composable
 private fun ListTab(label: String, selected: Boolean, onClick: () -> Unit) {
     Column(Modifier.clickable(onClick = onClick)) {
-        Text(label, color = if (selected) Ak.Accent else IvTint, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-        Box(Modifier.padding(top = 7.dp).height(2.dp).fillMaxWidth().background(if (selected) Ak.Accent else Color.Transparent))
+        // item_text_color_selector: the accent when selected, else paint_setting_item_sub_text_color
+        Text(label, color = if (selected) Ak.Accent else c(0xFF666666, 0xFF646466), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+        Box(Modifier.padding(top = 7.dp).height(1.67.dp).fillMaxWidth().background(if (selected) Ak.Accent else Color.Transparent))
     }
 }
 

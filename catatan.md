@@ -281,3 +281,8 @@ Branch: `Philia-kanvas-New-UI`
 - Form ukuran: Background (warna latar bisa dipilih; Paper belum ada), Canvas Info: Preset Canvas (dropdown), Width, Height, batas ukuran dan jumlah layer maksimum (dari inti: `layersFor`), PPI, Unit (px/mm/cm/in, nilai ikut dikonversi), Color (sRGB / Display P3), Create, Save This Canvas (simpan ke My Canvas).
 - VM: `addPreset`, `replacePreset`, `createCustomCanvas`.
 - Belum atau tebakan: ikon tag di item preset (di asli diatur lewat kode), sudut dan warna baris form, garis bawah tab, kertas (paper) dan template.
+
+## 2026-12-20 — Fase 3: perbaikan dari smali apk-artwork
+- Item preset: ikon tag 20dp di kiri nama (garis luar 1,33dp berbentuk rasio kanvas; sisi panjang 20dp, sisi pendek minimal 10dp, kotak 18dp) sesuai `CreateCanvasActivity$o00Oo0`; nama dimulai 10dp setelah tag.
+- Tab Preset/My Canvas: warna normal `#666666` (terang), garis bawah 1,67dp.
+- Cara kerja: layout XML dan smali dijadikan sumber utama; screenshot asli hanya untuk uji akhir.
