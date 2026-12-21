@@ -56,13 +56,31 @@ internal fun SliderPresetPanel(vm: CanvasViewModel, which: CanvasViewModel.Slide
     // the size panel shows pixels, as the original does; the opacity panel a percent
     fun shown(v: Float) = if (size) (vm.sizePixels(v) ?: sideSliderShownPercent(true, v)) else sideSliderShownPercent(false, v)
 
+    // an arrow moves the size by one pixel (the slider is curved, so its place is searched), the opacity by one percent
+    fun step(dir: Int): Float {
+        if (!size) return (value + dir * 0.01f).coerceIn(0f, 1f)
+        val now = vm.sizePixels(value) ?: return (value + dir * 0.01f).coerceIn(0f, 1f)
+        val target = now + dir
+        var lo = 0f
+        var hi = 1f
+        repeat(24) {
+            val mid = (lo + hi) / 2f
+            val px = vm.sizePixels(mid) ?: now
+            // the first place that reaches the target going up, the last that does not pass it going down
+            if ((dir > 0 && px >= target) || (dir < 0 && px > target)) hi = mid else lo = mid
+        }
+        val found = if (dir > 0) hi else lo
+        // at the ends the slider stays
+        return if (dir > 0) maxOf(found, value).coerceIn(0f, 1f) else minOf(found, value).coerceIn(0f, 1f)
+    }
+
     Column(
         modifier.width(PanelWidth).clip(RoundedCornerShape(topEnd = 8.dp, bottomEnd = 8.dp)).background(PanelFill)
             // a touch on it keeps it up
             .onGloballyPositioned { vm.sliderPanelOnWindow = it.boundsInWindow() },
     ) {
         Row(Modifier.fillMaxWidth().height(HeaderHeight).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            Arrow("\u25C0") { set((value - 0.01f).coerceIn(0f, 1f)) }
+            Arrow("\u25C0") { set(step(-1)) }
             Text(
                 "${shown(value)}",
                 color = Ink,
@@ -71,7 +89,7 @@ internal fun SliderPresetPanel(vm: CanvasViewModel, which: CanvasViewModel.Slide
                 modifier = Modifier.width(54.dp),
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             )
-            Arrow("\u25B6") { set((value + 0.01f).coerceIn(0f, 1f)) }
+            Arrow("\u25B6") { set(step(1)) }
             Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
                 if (onNotch || canSave) {
                     Image(
