@@ -121,9 +121,15 @@ apk-artwork/
 | `assets/gdt_plugin/gdtadv2/assets/yaq2.sec` | 9,7 KB | Payload terobfuscated (teks huruf L/I/Z/J); bukan zip/dex |
 | `assets/zlsioh.dat` | 56 KB | Data biner ber-entropi tinggi; tidak ada decoder/referensi teks di kode |
 | `assets/predict/estimate.hdb` | 87 KB | Model biner untuk prediksi kuas/stroke (`predict/estimate.hdb` dirujuk dari kode SDK pen engine) |
-| `assets/brushpkgs/`, `assets/tex/`, `assets/paper/`, `assets/cms/`, `assets/shaders/`, `assets/org/` | - | Aset data/gambar/shader, bukan kode |
+| `assets/brushpkgs/` | 3.1 MB | Paket kuas bawaan; 18 file `pkg0/setting*` terenkripsi `AES/CBC/PKCS5Padding` (Base64) dengan key di `BRUSH_SETTINGS_KEY.md` |
+| `assets/tex/`, `assets/paper/`, `assets/cms/`, `assets/shaders/`, `assets/org/` | - | Aset data/gambar/shader, bukan kode |
 | `assets/optparam*.cfg`, `assets/gradient`, `assets/temps`, `assets/ShareSDK.xml`, `supplierconfig.json`, `output.json` | - | Data konfigurasi/binary tuning, bukan kode |
 | `res/` | - | Resource XML sudah berupa teks yang bisa diedit; gambar tetap biner |
+
+### 3.7 Enkripsi setting kuas
+- File `assets/brushpkgs/pkg0/setting*` (18 file, termasuk `setting5` dan `setting_old`) berisi Base64 dari ciphertext `AES/CBC/PKCS5Padding` dengan IV tetap `00..0f`.
+- Key diambil dari `NativeAPI.nativeCreateSecretKey()` (native `libPaintLib.so`, fungsi `dumbii`): rahasia ``voqtazo`ujaggjjuc``, lalu diulang 4x dan diambil `substring(5, 37)` -> key AES-256 ``zo`ujaggjjucvoqtazo`ujaggjjucvoq``.
+- Semua file berhasil didekripsi menjadi JSON (`brushesDefaultJson`). Detail dan contoh dekripsi: `BRUSH_SETTINGS_KEY.md`.
 
 ## 4. Panduan edit cepat
 
@@ -135,6 +141,7 @@ apk-artwork/
 | Jaringan/API | `smali_classes3/net/huanci/hsjpro/net/` | `NetPresenter`, `CloudDraftV2NetPresenter`, param API |
 | Engine gambar | `smali_classes4/net/huanci/paintlib/` | Mulai dari `views/PaintView.smali`, `manager/`, `model/` |
 | Kuas/filter/warna | `paintlib/psbrush/`, `paintlib/filter/`, `paintlib/model/BrushModel*` | Format kuas & model data |
+| Setting kuas terenkripsi | `assets/brushpkgs/pkg0/setting*` | Key & cara dekripsi: `BRUSH_SETTINGS_KEY.md` |
 | Login/VIP/pay | `net/`, `utils/LoginHelper`, `MemberPayActivity`, `VipCenterActivity` | Cek alur di `FASE1_UI_MAPPING.md` bagian 7 |
 | Iklan/SDK | `FlashActivity`, `DrawApplication`, `assets/gdt_plugin/`, `assets/wm7.18.20-src/` | Plugin GDT edit di smali/java; Wangmai di `wm7.18.20-src/` |
 | Analisis/patch native | `native-code/` | Pseudocode referensi; biner asli di `lib/` |
