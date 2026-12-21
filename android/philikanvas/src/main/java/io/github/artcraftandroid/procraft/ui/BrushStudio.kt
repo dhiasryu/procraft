@@ -416,7 +416,7 @@ private fun BlendPicker(vm: CanvasViewModel, c: StudioControl.Picker) {
 }
 
 /** The pages a dual brush's second has: the first alone has the rest, which go for the pair. */
-private val SecondPages = setOf("Stroke path", "Stabilization", "Taper", "Shape", "Grain", "Rendering", "Dynamics", "Stylus", "Properties")
+internal val SecondPages = setOf("Stroke path", "Stabilization", "Taper", "Shape", "Grain", "Rendering", "Dynamics", "Stylus", "Properties")
 /** The two parts heading the pages' card: each this tall, this far apart; the bar by the one shown. */
 private val PartHeight = 61.dp
 private val PartGap = 3.dp
@@ -669,7 +669,7 @@ fun BrushStudio(vm: CanvasViewModel) {
         vm.studioOpen,
         enter = androidx.compose.animation.slideInVertically(Motion.studioIn()) { it },
         exit = androidx.compose.animation.slideOutVertically(Motion.studioOut()) { it },
-    ) { Studio(vm) }
+    ) { if (PAINT_FRAME) PaintBrushSettings(vm) else Studio(vm) }
 }
 
 @Composable
@@ -844,7 +844,7 @@ private fun StudioSettings(vm: CanvasViewModel, modifier: Modifier) {
 }
 
 @Composable
-private fun StudioControlView(vm: CanvasViewModel, c: StudioControl) {
+internal fun StudioControlView(vm: CanvasViewModel, c: StudioControl) {
     when (c) {
         is StudioControl.Slider -> {
             val enabled = c.enabledBy?.let { (key, choice) -> vm.studio(key).roundToInt() == choice } ?: true
