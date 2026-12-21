@@ -345,3 +345,4 @@ Branch: `Philia-kanvas-New-UI`
 
 ## 2026-12-21 — README akar dihapus
 - `README.md` di akar (halaman depan ProCraft asli: ikon, badge, tautan rilis upstream) dihapus atas permintaan pengguna. Tidak dipakai build/CI/dokumen lain; lisensi tetap di `LICENSE-APACHE`, `LICENSE-MIT`, `NOTICE`. Bisa dipulihkan dari riwayat git. README di subfolder (`sdk/`, `plugins/`, `crates/*`) tidak diubah.
+- `README.md` baru dibuat khusus Philia Kanvas (tujuan branch, struktur folder, bacaan awal, build, lisensi).
