@@ -659,8 +659,8 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             FloatableBottom(
                 vm,
                 io.github.artcraftandroid.procraft.core.LayoutPiece.SELECTION,
-                vm.selecting && !vm.barsHidden,
-                goesWith = { if (vm.selecting && !vm.barsHidden) SelectionPopover(vm, maxWidth, maxHeight) },
+                vm.selecting && !vm.barsHidden && !PAINT_FRAME,
+                goesWith = { if (vm.selecting && !vm.barsHidden && !PAINT_FRAME) SelectionPopover(vm, maxWidth, maxHeight) },
             ) { SelectionToolbar(vm, maxWidth) }
             GuideEditor(vm)
             LightingStudio(vm)
