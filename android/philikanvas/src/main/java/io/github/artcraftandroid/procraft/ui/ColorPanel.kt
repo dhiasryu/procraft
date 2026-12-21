@@ -356,7 +356,7 @@ fun ColorPanel(vm: CanvasViewModel, arrowX: Dp, screenHeight: Dp, modifier: Modi
                             else -> Disc(c, compact = true, m = m)
                         }
                         // the picker's shape (the original's "..."), and the colour into the palette (its droplet-plus)
-                        if (vm.colorMode == ColorMode.DISC || vm.colorMode == ColorMode.CLASSIC) ShapeAndAdd(vm, c)
+                        if (vm.colorMode == ColorMode.DISC) ShapeAndAdd(vm, c)
                     }
                 }
             } else when (vm.colorMode) {
@@ -365,7 +365,10 @@ fun ColorPanel(vm: CanvasViewModel, arrowX: Dp, screenHeight: Dp, modifier: Modi
                 ColorMode.HARMONY -> Harmony(vm, c, short = short)
                 else -> Classic(c, square = if (short) (screenHeight - ShortClassicRest).coerceIn(150.dp, 344.dp) else 344.dp, m = m)
             }
-            if (short) {
+            // the values page of the original carries neither the memory colours nor the base colours
+            if (beside && vm.colorMode == ColorMode.VALUE) {
+                Unit
+            } else if (short) {
                 ShortBottom(vm, c)
             } else {
                 History(vm, c, if (beside) "Memory colours" else "History")
@@ -2208,17 +2211,18 @@ private val Modes = listOf(
 
 private val PanelModes = listOf(
     Triple(ColorMode.DISC, PcIcons.ModeDisc, "Disc"),
-    Triple(ColorMode.HARMONY, PcIcons.ModeHarmony, "Harmony"),
+    Triple(ColorMode.CLASSIC, PcIcons.ModeClassic, "Classic"),
     Triple(ColorMode.PALETTES, PcIcons.ModePalettes, "Palettes"),
     Triple(ColorMode.VALUE, PcIcons.ModeValue, "Value"),
+    Triple(ColorMode.HARMONY, PcIcons.ModeHarmony, "Harmony"),
 )
 
 @Composable
 private fun ModeTabs(vm: CanvasViewModel) {
     Row(Modifier.fillMaxWidth().height(70.dp)) {
-        // the original's four tabs: the disc, the second (harmony here, Philia's own, kept), the colour cards (grid) and the values
+        // the original's four tabs (disc, square, colour cards, values) and Philia's own Harmony, kept, last
         for ((mode, icon, label) in PanelModes) {
-            ModeTab(icon, label, selected = vm.colorMode == mode || (mode == ColorMode.DISC && vm.colorMode == ColorMode.CLASSIC), Modifier.weight(1f)) { vm.colorMode = mode }
+            ModeTab(icon, label, selected = vm.colorMode == mode, Modifier.weight(1f)) { vm.colorMode = mode }
         }
     }
 }

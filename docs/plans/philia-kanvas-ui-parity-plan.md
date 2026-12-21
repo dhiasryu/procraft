@@ -23,7 +23,7 @@ Daftar kerja lengkap (centang per butir, aturan, fakta teknis): `docs/plans/phil
 | 3 | Buat Kanvas + daftar preset asli | Selesai (disetujui pengguna) |
 | 4a | Kerangka editor: top bar, bar kiri, slider S/O, preset ukuran/opacity, menu tool, panel Customize | Kode selesai, tata letak disetujui. Belum: Reference, Willow Leaf, Gradient, Animation, Import, 3D (butuh engine/panel); ikon Symmetry/Guides tebakan; opacity preset persen |
 | 4b | Panel kuas + kuas bawaan apk-artwork | Sebagian: 232 kuas apk-artwork dikonversi dan diimpor otomatis (belum dites). Belum: panel kuas UI, tekstur bentuk/grain asli (terenkripsi), kuas ganda/cat basah, penghapusan kuas lama |
-| 4c | Panel warna | Tahap 1-2 (posisi, 4 tab, 310dp, menu bentuk); sisa setelan warna |
+| 4c | Panel warna | Tahap 1-5 (posisi, 5 tab, 310dp, menu bentuk, kartu warna); sisa: ikon tetes, centang default, menu set, setelan warna |
 | 4d-4j | Layer, seleksi, filter, teks, simetri/perspektif, GIF/ekspor, 3D | Belum |
 | 5-7 | Pengaturan (tema manual), Profil, layar lain | Belum |
 | 8 | Polish (+ perbaikan ProCraft v0.0.9-beta, sisa tebakan Fase 2, replay,perbaikan fitur yang belum bekerja dengan baik/belum dibuat, verifikasi hal yang kurang pada philia kanvas bedasarkan apk-artwork) | Belum |
