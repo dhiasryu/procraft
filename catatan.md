@@ -326,3 +326,4 @@ Branch: `Philia-kanvas-New-UI`
 - Titik tiga di dasar menu (`ic_dailog_setting`) membuka panel sendiri "Customize Toolbar Shortcuts": satu baris per tool dengan switch, tombol X, teks "Long press and drag to sort". Tahan lalu seret = ubah urutan. Pilihan (`on`) dan urutan (`order`) disimpan di prefs `paint_bar`. Default aktif: Import, Symmetry, Guides, 3D.
 - Mode edit lama di menu dihapus. Tinggi item bar 38dp. Panel preset sejajar lintasannya.
 - Belum dikompilasi lokal (hanya cek kurung). Prefs lama `pinned` tidak dipakai lagi.
+- Perbaikan: slider S/O naik (margin bawah bar 37dp + 40dp ruang bar navigasi yang di app asli ada, di Philia tidak). Tombol Shape kini tampil di bar (tak punya berkas ikon, digambar kotak seperti di menu).

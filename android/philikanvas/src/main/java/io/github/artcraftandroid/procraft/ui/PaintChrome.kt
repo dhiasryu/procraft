@@ -89,8 +89,8 @@ private val ItemHeight = 38.dp
 private val SeekFrame = 205.dp
 private val SeekPad = 12.dp
 
-/** paint_left_setting_view_margin_bottom. */
-private val BarBottomMargin = 37.dp
+/** paint_left_setting_view_margin_bottom (37dp) plus the room the original's navigation bar takes under the bar; Philia draws edge to edge. */
+private val BarBottomMargin = 77.dp
 private val BarCorner = 8.dp
 
 /** The editor wears the original's frame (see PaintChrome); false brings back the first bars. */
@@ -325,7 +325,14 @@ private fun PaintLeftBar(vm: CanvasViewModel, shown: List<BarTool>, modifier: Mo
             }
             // the tools the person put on the bar, in the order they set
             shown.forEach { tool ->
-                LeftTool(tool.icon, null, tool.label, selected = tool.active(vm)) { tool.run(vm) }
+                if (tool.icon != null) {
+                    LeftTool(tool.icon, null, tool.label, selected = tool.active(vm)) { tool.run(vm) }
+                } else {
+                    // the shape has no picture file: drawn as the menu draws it
+                    Box(Modifier.fillMaxWidth().height(ItemHeight).clickable { tool.run(vm) }, contentAlignment = Alignment.Center) {
+                        ToolGlyph(tool, if (tool.active(vm)) Ak.Accent else IconInk)
+                    }
+                }
             }
             // ic_left_setting: the four squares open the menu of the tools
             Box(
