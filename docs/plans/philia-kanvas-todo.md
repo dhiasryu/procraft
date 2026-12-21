@@ -81,6 +81,11 @@ Belum:
 - [ ] Panel riwayat. (Fix macet panel layer 70+ ada di Polish.)
 
 ### Fase 4e: seleksi, transformasi, referensi, gradien
+**Survei XML (tanpa kode):**
+- `layout_xuanqu_setting_view`: dua panel. `view1` 280dp (seleksi): saklar tongkat ajaib (`magic_stick_sampler_switch_view`), tombol bentuk (lasso, `ic_xuan_qu`) dan tambah (`ic_xuanqu_add`), lalu teks Invert, Copy, Cut, Setting. `view2` 415dp (transformasi): saklar, menu deformasi, Create canvas, Align, Interpolation, Flip horizontal/vertical, Reset, Cancel, OK.
+- `layout_xuanqu_more_setting`: menu kecil (Invert, saklar Sawtooth optimize). `layout_xuanqu_move`: empat kotak panah (kiri, atas, kanan, bawah) untuk geser halus. `layout_xuanqu_select`: daftar pilihan.
+- Reference: `layout_pic_reference`. Gradient: `layout_gradient_opt`, `layout_gradient_map`, `item_gradient`, `dialog_gradient_fill_guide`.
+- Screenshot yang dibutuhkan (nama `f4e-...` di `docs/screenshots/asli/`): panel seleksi terbuka, panel transformasi, panel Reference, panel Gradient Fill.
 - [ ] `layout_xuanqu_setting_view`, `layout_xuanqu_move`, crop, transform. Tool Move/Selection di bar sudah memanggil fungsi lama.
 - [ ] Reference (`ic_facsimile`), Gradient Fill (`ic_gradient_fill_line`).
 
