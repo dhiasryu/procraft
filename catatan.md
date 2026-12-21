@@ -330,3 +330,8 @@ Branch: `Philia-kanvas-New-UI`
 - Aksi tahan di bar kiri (Paint, Smudge, Erase, warna) dihapus: di app asli tidak ada.
 - Tombol empat kotak kini di luar guliran tool, tepat di atas slider S; jarak grid, S, O, dasar bar semua 12dp. Hanya daftar tool yang menggulir.
 - Panel preset ukuran kini menampilkan piksel (engine: `slider_size_pixels` di `crates/core/src/brushes.rs`, Kotlin `vm.sizePixels`). Opacity tetap persen. Belum dikompilasi/dites lokal.
+
+## 2026-12-21 — Fase 4b: kunci enkripsi setting kuas
+- Hasil reverse `libPaintLib.so` masuk ke `apk-artwork/BRUSH_SETTINGS_KEY.md`: `NativeAPI.nativeCreateSecretKey()` (fungsi `dumbii`) mengembalikan rahasia ``voqtazo`ujaggjjuc``; key AES-256 turunannya ``zo`ujaggjjucvoqtazo`ujaggjjucvoq`` (rahasia diulang 4x, `substring(5, 37)`), IV `00..0f`, mode `AES/CBC/PKCS5Padding`.
+- Semua 18 file `apk-artwork/assets/brushpkgs/pkg0/setting*` terdekripsi jadi JSON valid (`brushesDefaultJson`).
+- Update mapping di `apk-artwork/Mapping.md`, `apk-artwork/FASE1_UI_MAPPING.md`, dan anotasi `dumbii`/`JNI_OnLoad` di `apk-artwork/native-code/arm64-v8a/libPaintLib.c`.

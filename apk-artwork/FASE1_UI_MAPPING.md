@@ -246,7 +246,7 @@ cn.sharesdk.wechat.utils.WechatHandlerActivity
 |---|---|---|
 | `assets/tex/` | 14.9 MB | Tekstur kuas/kertas (15 MB) |
 | `assets/paper/` | 4.8 MB | Preset kertas (4,8 MB) |
-| `assets/brushpkgs/` | 3.1 MB | Paket kuas bawaan |
+| `assets/brushpkgs/` | 3.1 MB | Paket kuas bawaan; `pkg0/setting*` terenkripsi AES-CBC, key di `BRUSH_SETTINGS_KEY.md` |
 | `assets/gdt_plugin/` | 31 MB | Plugin iklan GDT: `gdtadv2.jar` utuh + hasil urai `gdtadv2/` |
 | `assets/cms/` | 1.9 MB | Profil warna ICC/CMYK |
 | `assets/shaders/` | 647 KB | Shader OpenGL |
@@ -943,6 +943,7 @@ Cara pakai: cari ID tombol di layout/popup (mis. `tv_png`), cocokkan dengan tabe
 - Animasi/GIF/video: `paintlib/anim/`, `paintlib/video/`, `video/encoder/`, ffmpeg, layout `layout_gif_setting.xml`, `gif_make_view.xml`, `anim_make_view.xml`, `activity_replay.xml`.
 - 3D: `paintlib/module/D3/`, layout `layout_3d_*`, `layout_preview_3d.xml`, `top_3d_*`.
 - Kuas: `paintlib/psbrush/`, `paintlib/model/BrushModel*.smali`, `assets/brushpkgs/`, `assets/tex/`, `assets/shaders/`.
+- Setting kuas `assets/brushpkgs/pkg0/setting*` terenkripsi `AES/CBC/PKCS5Padding`; key dari `NativeAPI.nativeCreateSecretKey()` (`libPaintLib.so`, fungsi `dumbii`), detail di `BRUSH_SETTINGS_KEY.md`.
 - Stylus: `paintlib/huaweipencilengine/`, receiver di manifest (Huawei/Honor/Lenovo/Samsung/Xiaomi double-click).
 - Kandidat fitur offline: gambar, layer, kuas, filter, kanvas, ekspor lokal (PNG/JPG/PSD/TIFF/HSJ/GIF/MP4) — ada di kode `PaintActivity`/`PaintView`; belum diuji runtime.
 - Pseudocode native pendukung engine/fitur: `native-code/arm64-v8a/` dan `native-code/armeabi-v7a/` (lihat `Mapping.md`).
@@ -961,7 +962,7 @@ Cara pakai: cari ID tombol di layout/popup (mis. `tv_png`), cocokkan dengan tabe
 - **Terverifikasi dari file**: komponen/izin/layout/smali, peta ID-layout, baris handler, switch MainActivity, daftar `.so`, build apktool sukses (exit 0, `unzip -t` OK) setelah `original/` dan `unknown/` dihapus.
 - **Belum diverifikasi runtime**: perilaku klik, splash/iklan, login, VIP/pay, cloud, publikasi, kestabilan setelah SDK/jaringan dimatikan (APK tidak dijalankan sesuai aturan).
 - **Native `.so`**: seluruh biner aplikasi, library plugin, dan dylib pendukung diekspor ke `native-code/` (`.c` + `.functions.tsv`). Itu pseudocode editable untuk analisis/patching, bukan source C yang langsung bisa dikompilasi ulang; biner asli tetap di `lib/` dan `assets/gdt_plugin/gdtadv2/lib/`.
-- **Obfuscation/enkripsi**: nama kelas/metode masih acak; string aplikasi utama sudah didekripsi inline. Payload SDK yang tetap tidak terbaca (`yaq.sec`, `yaq2.sec`, `zlsioh.dat`, `estimate.hdb`) dijelaskan di `Mapping.md`.
+- **Obfuscation/enkripsi**: nama kelas/metode masih acak; string aplikasi utama sudah didekripsi inline. Setting kuas `assets/brushpkgs/pkg0/setting*` sudah bisa didekripsi dengan key dari `libPaintLib.so` (lihat `BRUSH_SETTINGS_KEY.md`). Payload SDK yang tetap tidak terbaca (`yaq.sec`, `yaq2.sec`, `zlsioh.dat`, `estimate.hdb`) dijelaskan di `Mapping.md`.
 - **Kode Java**: kode aplikasi utama hanya dalam smali; Java plugin tertanam tersedia di folder plugin masing-masing, dengan fallback smali untuk metode yang tidak terbaca di Java.
 - **Tanpa jejak lama**: folder `original/` dan `unknown/` dihapus; komentar/header alat dekompilasi dibersihkan dan nama file APK di `apktool.yml` dinetralkan.
 

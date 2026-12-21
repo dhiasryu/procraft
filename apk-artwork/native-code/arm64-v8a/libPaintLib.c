@@ -587,6 +587,8 @@ void _JNIEnv::CallStaticObjectMethod(_jclass *param_1,_jmethodID *param_2,...)
 
 
 /* ===== 0x1107d8  dumbii  (636 bytes) ===== */
+/* Registered by JNI_OnLoad as net.huanci.hsj.model.NativeAPI.nativeCreateSecretKey().
+   Returns secret key for brush setting AES: voqtazo`ujaggjjuc (see BRUSH_SETTINGS_KEY.md). */
 
 void dumbii(long *param_1)
 {
@@ -2551,6 +2553,8 @@ LAB_00112700:
 
 
 /* ===== 0x1130a4  JNI_OnLoad  (1212 bytes) ===== */
+/* Registers nativeCreateSecretKey (net/huanci/hsj/model/NativeAPI) -> dumbii via RegisterNatives.
+   Decoded method/signature/class: nativeCreateSecretKey / ()Ljava/lang/String; / net/huanci/hsj/model/NativeAPI. */
 
 void JNI_OnLoad(long *param_1)
 {

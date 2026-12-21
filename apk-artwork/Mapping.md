@@ -121,10 +121,11 @@ apk-artwork/
 | `assets/gdt_plugin/gdtadv2/assets/yaq2.sec` | 9,7 KB | Payload terobfuscated (teks huruf L/I/Z/J); bukan zip/dex |
 | `assets/zlsioh.dat` | 56 KB | Data biner ber-entropi tinggi; tidak ada decoder/referensi teks di kode |
 | `assets/predict/estimate.hdb` | 87 KB | Model biner untuk prediksi kuas/stroke (`predict/estimate.hdb` dirujuk dari kode SDK pen engine) |
-| `assets/brushpkgs/` | 3.1 MB | Paket kuas bawaan; 18 file `pkg0/setting*` terenkripsi `AES/CBC/PKCS5Padding` (Base64) dengan key di `BRUSH_SETTINGS_KEY.md` |
 | `assets/tex/`, `assets/paper/`, `assets/cms/`, `assets/shaders/`, `assets/org/` | - | Aset data/gambar/shader, bukan kode |
 | `assets/optparam*.cfg`, `assets/gradient`, `assets/temps`, `assets/ShareSDK.xml`, `supplierconfig.json`, `output.json` | - | Data konfigurasi/binary tuning, bukan kode |
 | `res/` | - | Resource XML sudah berupa teks yang bisa diedit; gambar tetap biner |
+
+Catatan: `assets/brushpkgs/` (3.1 MB) bukan lagi data opaque; 18 file `pkg0/setting*` dapat didekripsi menjadi JSON. Lihat bagian 3.7.
 
 ### 3.7 Enkripsi setting kuas
 - File `assets/brushpkgs/pkg0/setting*` (18 file, termasuk `setting5` dan `setting_old`) berisi Base64 dari ciphertext `AES/CBC/PKCS5Padding` dengan IV tetap `00..0f`.
@@ -164,4 +165,4 @@ Urutan build:
 - **Terverifikasi**: isi folder, jumlah file, hasil dekripsi string, hasil urai plugin/DEX/APK/DB, ekspor pseudocode native, build APK (exit 0), dan `unzip -t` berhasil.
 - **Tidak diverifikasi**: perilaku aplikasi saat runtime (klik, login, iklan, VIP, cloud, ekspor, stabilitas) karena APK tidak dijalankan.
 - **Batas native**: `.c` adalah pseudocode editable untuk analisis, bukan source yang siap dikompilasi ulang.
-- **Batas data**: empat file opaque di bagian 3.6 memerlukan dekripsi runtime atau format proprietary; tidak diubah.
+- **Batas data**: empat file opaque di bagian 3.6 (`yaq.sec`, `yaq2.sec`, `zlsioh.dat`, `estimate.hdb`) memerlukan dekripsi runtime atau format proprietary; tidak diubah.
