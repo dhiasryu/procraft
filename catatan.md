@@ -362,3 +362,6 @@ Branch: `Philia-kanvas-New-UI`
 ## 2026-12-21 — Panel kuas: menu tahan
 - Tahan kartu kuas: Rename, Duplicate, Share, Delete (di set Recent, Delete = keluarkan dari Recent). Tahan nama set: Rename, Duplicate, Share, Delete (Recent tanpa menu). Ganti nama lewat dialog; hapus lewat dialog konfirmasi. Semua lewat fungsi `CanvasViewModel` yang sama dengan panel lama.
 - Belum: geser kuas ke kiri/kanan, seret ke set lain, pilih banyak, ikon set, gaya menu seperti asli (sekarang `DropdownMenu` bawaan), Reset kuas bawaan yang diubah, pin dari menu. Belum dikompilasi lokal.
+
+## 2026-12-21 — Fase 4c: survei layout panel warna
+- Dibaca `view_palette_quse`, `layout_quse_setting`, `layout_quse_type_switch_setting`, `palette_type_layout`; ringkasan di `docs/plans/philia-kanvas-todo.md` bagian 4c. Belum ada kode. 4b dikerjakan AI lain (panel kuas); jangan disentuh.
