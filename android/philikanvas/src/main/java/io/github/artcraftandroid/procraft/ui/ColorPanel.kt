@@ -368,12 +368,12 @@ fun ColorPanel(vm: CanvasViewModel, arrowX: Dp, screenHeight: Dp, modifier: Modi
             if (short) {
                 ShortBottom(vm, c)
             } else {
-                History(vm, c)
+                History(vm, c, if (beside) "Memory colours" else "History")
                 vm.palettes.getOrNull(vm.defaultPalette)?.let { p ->
                     Box(Modifier.fillMaxWidth().height(44.dp)) {
-                        Text(p.name, color = Pc.PanelTitle, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.padding(start = 21.dp, top = 13.dp))
+                        Text(if (beside) "Base colours" else p.name, color = Pc.PanelTitle, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.padding(start = 21.dp, top = 13.dp))
                     }
-                    SwatchGrid(vm, c, vm.defaultPalette, p, Modifier.padding(horizontal = 8.dp))
+                    SwatchGrid(vm, c, vm.defaultPalette, p, Modifier.padding(horizontal = 8.dp), rows = if (beside) 2 else 3)
                 }
             }
         }
@@ -1728,9 +1728,9 @@ private fun NewPaletteButton(vm: CanvasViewModel) {
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun SwatchGrid(vm: CanvasViewModel, c: ColorPick, index: Int, p: Palette, modifier: Modifier, droppable: Boolean = true) {
+private fun SwatchGrid(vm: CanvasViewModel, c: ColorPick, index: Int, p: Palette, modifier: Modifier, droppable: Boolean = true, rows: Int = 3) {
     Column(modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))) {
-        for (row in 0 until 3) {
+        for (row in 0 until rows) {
             Row {
                 for (col in 0 until 10) {
                     val slot = row * 10 + col
@@ -2080,9 +2080,9 @@ private fun colourAlong(colours: List<Color>, t: Float): Color {
 }
 
 @Composable
-private fun History(vm: CanvasViewModel, c: ColorPick) {
+private fun History(vm: CanvasViewModel, c: ColorPick, title: String = "History") {
     Box(Modifier.fillMaxWidth().height(44.dp)) {
-        Text("History", color = Pc.PanelTitle, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 21.dp, top = 13.dp))
+        Text(title, color = Pc.PanelTitle, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 21.dp, top = 13.dp))
         Box(
             Modifier.align(Alignment.TopEnd).padding(top = 11.dp, end = 16.dp).size(86.dp, 22.5.dp).clip(RoundedCornerShape(7.dp))
                 .background(Pc.SetCell).clickable { vm.clearHistory() },

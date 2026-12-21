@@ -374,3 +374,6 @@ Branch: `Philia-kanvas-New-UI`
 ## 2026-12-21 — Fase 4c (tahap 2): lebar 310dp, menu bentuk, tombol tambah
 - Panel warna di sisi bar kiri lebar 310dp (`BesideWidth`). Halaman Disc/Value/Harmony/Classic memakai ukuran picker kompak (260dp) di tengah panel, dengan model warna Philia tetap jalan. Di bawah Disc/Classic: tombol "•••" (menu Circle/Square, Classic kembali lewat sini) dan tombol "+" (taruh warna ke slot kosong pertama palet bawaan). Di bawahnya tetap History + palet bawaan. Tab Disc menyala juga saat Classic. Palettes memakai daftar kompak.
 - Belum: nama baris asli "Memory colours"/"Base colours", setelan warna (`layout_quse_setting`), ukuran tepat 300dp tinggi picker. Belum dikompilasi lokal.
+
+## 2026-12-21 — Fase 4c (tahap 3): nama baris
+- Di panel warna sisi bar kiri: "History" jadi "Memory colours", nama palet jadi "Base colours" dengan 2 baris (asli: 2 baris x 10). Dari screenshot: tab asli = lingkaran, buku, grid, slider; `f4c-panel-warna-setelan.jpg` ternyata tab slider (ke-4), bukan setelan. Tab grid belum terlihat. Belum dikompilasi lokal.
