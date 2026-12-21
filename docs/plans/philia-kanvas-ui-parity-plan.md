@@ -1,7 +1,7 @@
 # Rencana Revisi Adaptasi UI & Fitur apk-artwork -> Philia Kanvas
 
 Branch kerja: `Philia-kanvas-New-UI`
-Status: rencana revisi setelah Fase 2 (belum dieksekusi, menunggu persetujuan)
+Status: berjalan. Fase 2 dan 3 selesai; Fase 4 (editor) sedang dikerjakan. Tabel progres di bawah diperbarui tiap langkah; rincian per tanggal ada di `catatan.md`.
 
 ## 1. Kenapa hasil Fase 2 masih jauh dari mirip
 
@@ -11,7 +11,26 @@ Status: rencana revisi setelah Fase 2 (belum dieksekusi, menunggu persetujuan)
 - **Isi tab Draft dan Temukan** belum memakai layar apk-artwork (`activity_draft.xml`, `MainFragment2`), baru memakai galeri lama dan daftar preset sederhana.
 - **Menu drawer belum terhubung** ke layar masing-masing.
 - **Tema dan komponen** masih campuran gaya lama `Pc.*` dengan Material default.
-- **Fase 3 sampai 8 belum dikerjakan.**
+- (Keadaan di atas adalah keadaan awal revisi; progres terkini ada di tabel berikut.)
+
+## Progres (diperbarui 2026-12-21)
+
+| Fase | Isi | Status |
+|---|---|---|
+| 2 (revisi) | Drawer, bottom bar, tab Draft/Temukan, folder | Selesai (disetujui pengguna). Sisa tebakan ke Polish |
+| 3 | Buat Kanvas + daftar preset asli | Selesai (disetujui pengguna) |
+| 4a | Kerangka editor: top bar, bar kiri, slider S/O, preset ukuran/opacity, menu tool, panel Customize | Kode selesai, tata letak disetujui. Belum: Reference, Willow Leaf, Gradient, Animation, Import, 3D (butuh engine/panel); ikon Symmetry/Guides tebakan; opacity preset persen |
+| 4b | Panel kuas + kuas bawaan apk-artwork | Sebagian: 232 kuas apk-artwork dikonversi dan diimpor otomatis (belum dites). Belum: panel kuas UI, tekstur bentuk/grain asli (terenkripsi), kuas ganda/cat basah, penghapusan kuas lama |
+| 4c-4j | Warna, layer, seleksi, filter, teks, simetri/perspektif, GIF/ekspor, 3D | Belum |
+| 5-7 | Pengaturan (tema manual), Profil, layar lain | Belum |
+| 8 | Polish (+ perbaikan ProCraft v0.0.9-beta, sisa tebakan Fase 2, replay) | Belum |
+
+Keputusan pengguna yang berlaku untuk Fase 4:
+- Tata letak, UI, dan fitur mengikuti apk-artwork. Isi panel warna tetap versi Philia (hanya bentuk/tata letak boleh mengikuti).
+- Parameter kuas digabung (Philia + apk-artwork) supaya lengkap; tampilan panel mengikuti apk-artwork. Kuas bawaan diganti dengan set apk-artwork bila terbukti jalan. Impor `.brush`/`.brushset` harus tetap bisa.
+- Aksi tahan di bar kiri tidak ada di app asli, jadi dihapus.
+- Cara kerja: cek `apk-artwork` (layout, values, smali) dulu; baru bila kurang tanya atau minta screenshot.
+- Fix dari ProCraft v0.0.9-beta masuk ke Fase 8 saja.
 
 ## 2. Prinsip kerja baru (wajib diikuti semua fase)
 
