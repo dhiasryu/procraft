@@ -365,3 +365,8 @@ Branch: `Philia-kanvas-New-UI`
 
 ## 2026-12-21 — Fase 4c: survei layout panel warna
 - Dibaca `view_palette_quse`, `layout_quse_setting`, `layout_quse_type_switch_setting`, `palette_type_layout`; ringkasan di `docs/plans/philia-kanvas-todo.md` bagian 4c. Belum ada kode. 4b dikerjakan AI lain (panel kuas); jangan disentuh.
+
+## 2026-12-21 — Fase 4c (tahap 1): panel warna di sisi bar kiri
+- `PaintChrome`: panel warna dipasang di sebelah bar kiri (atas = atas bar, panah kiri menunjuk titik warna); ketuk di luar menutup. `AppRoot` tidak menggambarnya lagi bila `PAINT_FRAME`.
+- `ColorPanel`: parameter `side` (`ArrowSide`). Tab bawah jadi 4 seperti asli: Disc, Palettes, Harmony (dipertahankan, permintaan Ias), Value. Halaman Classic tidak punya tab; mode Classic yang tersimpan dialihkan ke Disc di panel ini (panel kompak Custom Canvas tetap lengkap).
+- Belum: lebar 310dp (sekarang 376dp, isi picker berukuran tetap 344dp), menu bentuk pemilih (kotak/segitiga/lingkaran), tombol "tambah warna", baris "Memory colours / Clear" dan "Base colours" gaya asli (sekarang History + palet bawaan), halaman setelan warna (`layout_quse_setting`: mode HSV/RGB, sensitivitas, dll). Belum dikompilasi lokal.

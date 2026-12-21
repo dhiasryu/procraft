@@ -203,6 +203,22 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                     .heightIn(max = 807.dp),
             )
         }
+        // the colour panel (view_palette_quse) beside the left bar, its arrow at the colour dot; a tap outside closes it
+        if (vm.panel == Panel.COLOR) {
+            Box(
+                Modifier.fillMaxSize().clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) { vm.closePanels() },
+            )
+            val barTop = Pc.barDrop + TopHeight + 6.dp
+            val height = with(density) { rootHeight.toDp() }
+            // the dot is the bar's fourth item: 5 down, three of ItemHeight, then its middle
+            ColorPanel(
+                vm,
+                arrowX = 5.dp + ItemHeight * 3 + ItemHeight / 2,
+                screenHeight = height - barTop + Pc.BarHeight,
+                modifier = Modifier.align(Alignment.TopStart).padding(start = LeftWidth, top = barTop),
+                side = ArrowSide.LEFT,
+            )
+        }
         // a slider's panel sits by its slider, its foot on the track's foot
         vm.sliderPanel?.let { which ->
             val below = if (which == CanvasViewModel.SliderPanel.SIZE) SeekFrame else 0.dp

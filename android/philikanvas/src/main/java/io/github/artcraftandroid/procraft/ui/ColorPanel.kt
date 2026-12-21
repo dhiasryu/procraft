@@ -269,7 +269,9 @@ private fun ColourTrack.paints(): List<Color> = colours.map { rgbColor(it.toInt(
  * the pickers to fit.
  */
 @Composable
-fun ColorPanel(vm: CanvasViewModel, arrowX: Dp, screenHeight: Dp, modifier: Modifier = Modifier, background: Boolean = false) {
+fun ColorPanel(vm: CanvasViewModel, arrowX: Dp, screenHeight: Dp, modifier: Modifier = Modifier, background: Boolean = false, side: ArrowSide = ArrowSide.TOP) {
+    // beside the left bar (the new frame) the square page has no tab of its own: the disc stands in for it
+    if (side == ArrowSide.LEFT) androidx.compose.runtime.LaunchedEffect(vm.colorMode) { if (vm.colorMode == ColorMode.CLASSIC) vm.colorMode = ColorMode.DISC }
     val short = screenHeight < ShortScreen
     // short, the disc reaches up into the header's last 7
     val headerHeight = if (short && vm.colorMode == ColorMode.DISC) 57.dp else 64.dp
@@ -291,7 +293,7 @@ fun ColorPanel(vm: CanvasViewModel, arrowX: Dp, screenHeight: Dp, modifier: Modi
     val undocking = !background && vm.colorsUndocking
     val look = LocalPanelLook.current
     ProvidePanelLook(if (undocking) PanelLook(0f, look.scale, look.pivot) else look) {
-    Popover(PanelWidth, arrowX, (if (background) modifier else modifier.onGloballyPositioned { vm.dropAvoid = it.boundsInRoot().translate(-corner) }).heightIn(max = screenHeight - Pc.BarHeight - 25.dp).alpha(if (undocking) 0f else 1f)) {
+    Popover(PanelWidth, arrowX, (if (background) modifier else modifier.onGloballyPositioned { vm.dropAvoid = it.boundsInRoot().translate(-corner) }).heightIn(max = screenHeight - Pc.BarHeight - 25.dp).alpha(if (undocking) 0f else 1f), side = side) {
         Box {
             if (background) {
                 PanelHeader("Background", start = 20.dp, end = 12.dp, height = headerHeight, chevron = false) {
@@ -2181,10 +2183,18 @@ private val Modes = listOf(
     Triple(ColorMode.PALETTES, PcIcons.ModePalettes, "Palettes"),
 )
 
+private val PanelModes = listOf(
+    Triple(ColorMode.DISC, PcIcons.ModeDisc, "Disc"),
+    Triple(ColorMode.PALETTES, PcIcons.ModePalettes, "Palettes"),
+    Triple(ColorMode.HARMONY, PcIcons.ModeHarmony, "Harmony"),
+    Triple(ColorMode.VALUE, PcIcons.ModeValue, "Value"),
+)
+
 @Composable
 private fun ModeTabs(vm: CanvasViewModel) {
     Row(Modifier.fillMaxWidth().height(70.dp)) {
-        for ((mode, icon, label) in Modes) {
+        // the original's four tabs: the disc, the palettes, harmony (Philia's own, kept) and the values
+        for ((mode, icon, label) in PanelModes) {
             ModeTab(icon, label, selected = vm.colorMode == mode, Modifier.weight(1f)) { vm.colorMode = mode }
         }
     }
