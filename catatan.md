@@ -335,3 +335,10 @@ Branch: `Philia-kanvas-New-UI`
 - Hasil reverse `libPaintLib.so` masuk ke `apk-artwork/BRUSH_SETTINGS_KEY.md`: `NativeAPI.nativeCreateSecretKey()` (fungsi `dumbii`) mengembalikan rahasia ``voqtazo`ujaggjjuc``; key AES-256 turunannya ``zo`ujaggjjucvoqtazo`ujaggjjucvoq`` (rahasia diulang 4x, `substring(5, 37)`), IV `00..0f`, mode `AES/CBC/PKCS5Padding`.
 - Semua 18 file `apk-artwork/assets/brushpkgs/pkg0/setting*` terdekripsi jadi JSON valid (`brushesDefaultJson`).
 - Update mapping di `apk-artwork/Mapping.md`, `apk-artwork/FASE1_UI_MAPPING.md`, dan anotasi `dumbii`/`JNI_OnLoad` di `apk-artwork/native-code/arm64-v8a/libPaintLib.c`.
+
+## 2026-12-21 — Fase 4b (awal): kuas bawaan apk-artwork masuk ke Philia
+- `tools/convert.py` + `tools/names.py`: membuka 18 paket kuas apk-artwork (key di `apk-artwork/BRUSH_SETTINGS_KEY.md`), menerjemahkan nama paket dan kuas ke Inggris, lalu menulis file set Philia (`procraft_brush_set`) ke `android/philikanvas/src/main/assets/brushes/` (18 file, 232 kuas; kuas `assistBrush` dilewati). Jalankan dari akar repo: `python3 tools/convert.py android/philikanvas/src/main/assets/brushes`.
+- Peta parameter: spacing, ukuran (min/max, dalam satuan kontrol engine), opacity, flow, hardness, tekanan (ukuran/opacity), taper pena, streamline, roundness, sudut/acak bentuk, jitter jarak, jumlah/sebar, grain (kedalaman, skala). Tekanan dan jitter adalah perkiraan; belum dibandingkan dengan hasil goresan asli.
+- Belum: gambar bentuk dan tekstur asli (`textures/`, `tex/` terenkripsi dengan skema lain; sementara pakai bentuk/grain bawaan Philia), kuas ganda (dual), cat basah/water, border/outline, warna acak. Kuas yang butuh itu hanya mendekati.
+- `CanvasViewModel.addStockBrushSets`: pertama kali jalan, 18 set ini diimpor ke pustaka (di atas set Philia lama) lewat `importBrushFile`, lalu pustaka disimpan. Penanda `stock_sets_added_v1` di prefs `brushes`. Set Philia lama belum dihapus; dihapus setelah kuas baru terbukti jalan. Belum dikompilasi/dites.
+- Panel kuas UI ala apk-artwork: belum dikerjakan.

@@ -4618,6 +4618,29 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         // the library as kept, with what shipped since joining it, and the brushes in use as left;
         // else edits kept by versions before the library was
         if (!s.openBrushes(brushesDir.path)) brushPrefs.getString(BRUSH_CHANGES, null)?.let { s.applyBrushChanges(it) }
+        addStockBrushSets(s)
+    }
+
+    /**
+     * The sets of brushes shipped in `assets/brushes` (the original app's default brushes, made by
+     * `tools/convert.py`), joined to the library once, on top. They come in last first, so the first
+     * ends up at the top; the library is kept again with them in it.
+     */
+    private fun addStockBrushSets(s: CanvasSession) {
+        if (brushPrefs.getBoolean(STOCK_SETS_ADDED, false)) return
+        val assets = getApplication<Application>().assets
+        val files = runCatching {
+            org.json.JSONArray(assets.open("brushes/index.json").use { it.readBytes().decodeToString() })
+        }.getOrNull() ?: return
+        var added = 0
+        for (i in files.length() - 1 downTo 0) {
+            val text = runCatching { assets.open("brushes/" + files.getString(i)).use { it.readBytes().decodeToString() } }.getOrNull() ?: continue
+            if (s.importBrushFile(0u, text) != null) added++
+        }
+        if (added > 0) {
+            s.saveBrushLibraryFile(brushLibraryFile.path)
+            brushPrefs.edit().putBoolean(STOCK_SETS_ADDED, true).apply()
+        }
     }
 
     private fun start(s: CanvasSession, dir: File, brushesLoaded: Boolean = false) {
@@ -11580,6 +11603,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
 
         /** And how many brushes of each shipped set the kept library had had the chance to hold. */
         const val BRUSHES_SEEN = "brushes_seen"
+        private const val STOCK_SETS_ADDED = "stock_sets_added_v1"
         const val MAX_CANVAS_EDGE = 16384
         /** How much smaller than fitted to the screen the canvas is while cropping. */
         /** The reference window: its first place and picture size, its limits, and how sharp and how often its canvas is read. */
