@@ -403,3 +403,7 @@ Branch: `Philia-kanvas-New-UI`
 ## 2026-12-22 — Fase 4e (tahap 2): bar transformasi gaya asli
 - Baru `ui/PaintTransformBar.kt` (415dp, dari `f4e-transformasi.jpg` dan view2): tab Standard (Uniform), Free (Freeform), Distort, Warp; tombol Align (Snapping), Interpolation, Horizontal, Vertical, Reset, Cancel, OK. Align dan Interpolation membuka panel di atas bar (`SnappingMenu`, `InterpolationMenu`, kini `internal`). Dipasang di `PaintChrome` bila `vm.transforming`; toolbar melayang lama disembunyikan bila `PAINT_FRAME`.
 - Belum: empat tombol panah geser halus di kanan atas (`layout_xuanqu_move`), "Create canvas" (`tv_create_canvas`), Rotate 45 dan Fit to Canvas milik Philia (belum punya tombol di bar baru), Advanced Mesh untuk Warp. Belum dikompilasi lokal.
+
+## 2026-12-22 — Fase 4e (tahap 3): tombol Reference
+- Tombol Reference di bar kiri kini membuka/menutup jendela Reference Philia (`QuickAction.REFERENCE`, menyala bila `vm.referenceOn`). Dari `f4e-reference.jpg` jendela asli: kecil, judul "Reference" dengan gerigi dan X, kisi gambar, tab Image/Canvas, pegangan ubah ukuran; Ias bilang cara kerjanya hampir sama dengan Philia, jadi `ReferenceUi.kt` dipakai apa adanya. Belum: penyamaan tampilan jendela dengan asli.
+- Gradient Fill tetap "not available yet": engine belum punya isi gradien interaktif (butuh engine). Asli: bar bawah tab Current layer/Reference layer/All layers, tombol Linear, Radial, Settings. Belum dikompilasi lokal.

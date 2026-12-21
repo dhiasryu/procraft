@@ -258,6 +258,7 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
     fun run(vm: CanvasViewModel) {
         when (this) {
             EYEDROPPER -> vm.runQuickAction(QuickAction.EYEDROPPER, Offset.Zero)
+            REFERENCE -> vm.runQuickAction(QuickAction.REFERENCE, Offset.Zero)
             LIQUIFY -> vm.runQuickAction(QuickAction.LIQUIFY, Offset.Zero)
             MOVE -> vm.toggleTransform()
             SELECTION -> vm.toggleSelecting()
@@ -268,12 +269,13 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
             SYMMETRY -> vm.runQuickAction(QuickAction.GUIDE_SYMMETRY, Offset.Zero)
             GUIDES -> vm.openGuideEditor()
             // needs the engine or its own panel: the button is here, the function comes later
-            REFERENCE, LEAF, GRADIENT, ANIMATION, IMPORT, THREE_D -> vm.showNotice("$label is not available yet")
+            LEAF, GRADIENT, ANIMATION, IMPORT, THREE_D -> vm.showNotice("$label is not available yet")
         }
     }
 
     fun active(vm: CanvasViewModel) = when (this) {
         MOVE -> vm.transforming
+        REFERENCE -> vm.referenceOn
         SELECTION -> vm.selecting || vm.hasSelection
         FILTER -> vm.panel == Panel.ADJUSTMENTS || vm.adjustment != null || vm.opacityLayer != null || vm.recoloring
         else -> false
