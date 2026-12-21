@@ -346,3 +346,9 @@ Branch: `Philia-kanvas-New-UI`
 ## 2026-12-21 — README akar dihapus
 - `README.md` di akar (halaman depan ProCraft asli: ikon, badge, tautan rilis upstream) dihapus atas permintaan pengguna. Tidak dipakai build/CI/dokumen lain; lisensi tetap di `LICENSE-APACHE`, `LICENSE-MIT`, `NOTICE`. Bisa dipulihkan dari riwayat git. README di subfolder (`sdk/`, `plugins/`, `crates/*`) tidak diubah.
 - `README.md` baru dibuat khusus Philia Kanvas (tujuan branch, struktur folder, bacaan awal, build, lisensi).
+
+## 2026-12-21 — Fase 4b: panel kuas ala apk-artwork (kerangka)
+- File baru `ui/PaintBrushPanel.kt`, dari `select_pen_view_1.xml` dan `brush_preview_img_view.xml`: gelembung 340dp (`select_pen_view_width`, sw450dp), header 40dp (judul "Brushes" 16sp tebal, ikon cari dan setelan kuas), kolom set 90dp di kiri (12dp dari tepi), baris kuas 43dp (goresan contoh, nama 11sp kiri bawah, ukuran 9sp kanan bawah), bar bawah 40dp (Get Brushes di kiri; tambah, folder, menu di kanan). Ikon baru disalin: ic_brush_setting, brush_add, ic_cloud_market, ic_gif_menu, ic_pin.
+- Terhubung: pilih set (`vm.showSet`), set Recent, pilih kuas (`vm.chooseBrush`; ketuk lagi kuas yang dipakai = buka studio), pencarian lintas set, tombol setelan = studio kuas, + = `vm.newBrush`, folder = `vm.newBrushSet`, menu = impor dari berkas (`vm.pickBrushFile`).
+- Dipasang di `PaintChrome` (di sebelah bar kiri; ketuk di luar menutup). `AppRoot` tidak lagi menggambar `BrushLibrary` bila `PAINT_FRAME`. `BrushLibrary` lama tetap dipakai panel melayang (`FloatingPanels`).
+- Tebakan (tidak ada di XML): tinggi panel (maks 460dp), warna set/kuas terpilih (aksen), jarak baris 2dp, fungsi tiga ikon bar bawah, ukuran hanya tampil untuk kuas yang dipakai. Belum ada: Get Brushes (pesan "not available yet"), geser/tahan kuas (hapus, duplikat, ganti nama, pindah set), menu set, pin (`ic_pin`), kunci riwayat. Belum dikompilasi lokal (hanya cek kurung).

@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -185,6 +186,18 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                     }
                 },
                 onClose = { custom = false },
+            )
+        }
+        // the brush panel (select_pen_view_1) beside the left bar; a tap outside closes it
+        if (vm.panel == Panel.BRUSHES) {
+            Box(
+                Modifier.fillMaxSize().clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) { vm.closePanels() },
+            )
+            PaintBrushPanel(
+                vm,
+                Modifier.align(Alignment.CenterStart)
+                    .padding(start = LeftWidth + 6.dp, top = Pc.barDrop + TopHeight + 6.dp, bottom = 20.dp)
+                    .heightIn(max = 460.dp),
             )
         }
         // a slider's panel sits by its slider, its foot on the track's foot

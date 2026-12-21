@@ -521,7 +521,8 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                             LayersPanel(vm, arrowX, at.heightIn(max = room - Pc.BarHeight - Pc.PopoverGap))
                         }
                         Panel.COLOR -> ColorPanel(vm, arrowX, room, at)
-                        Panel.BRUSHES -> BrushLibrary(vm, arrowX, at.height(room - Pc.BarHeight - 25.dp))
+                        // the new frame draws the brush panel itself (PaintChrome, PaintBrushPanel)
+                        Panel.BRUSHES -> if (!PAINT_FRAME) { BrushLibrary(vm, arrowX, at.height(room - Pc.BarHeight - 25.dp)) } else Unit
                         // ending 25 above the screen's edge, their rows scrolling (as measured)
                         Panel.ACTIONS -> ActionsPanel(vm, arrowX, at.heightIn(max = room - Pc.BarHeight - 25.dp))
                         Panel.ADJUSTMENTS -> AdjustmentsPanel(vm, arrowX, at.heightIn(max = room - Pc.BarHeight - 25.dp))
