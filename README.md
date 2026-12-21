@@ -16,7 +16,7 @@ Fase 2 (galeri, drawer) dan Fase 3 (Buat Kanvas) selesai. Fase 4 (editor di dala
 | `android/app` | App tablet ProCraft lama. Tidak diubah untuk Philia Kanvas |
 | `crates/engine`, `crates/gpu`, `crates/core` | Mesin Rust: dokumen, kuas, render GPU, jembatan ke Kotlin (uniffi) |
 | `crates/craft-plugin-host`, `plugins/`, `sdk/` | Sistem plugin dari ProCraft |
-| `apk-artwork/` | Bahan adaptasi: hasil dekompilasi aplikasi acuan. Bukan bagian app |
+| `apk-artwork/` | Bahan adaptasi: Data acuan utama aplikasi. Bukan bagian app |
 | `tools/` | Skrip bantu, mis. `convert.py` (kuas bawaan acuan menjadi set kuas Philia) |
 | `docs/` | Rencana, catatan teknis, screenshot perbandingan |
 
