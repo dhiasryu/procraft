@@ -173,7 +173,7 @@ internal fun RecentDeletedPage(vm: CanvasViewModel, onBack: () -> Unit) {
             Box(Modifier.fillMaxWidth().height(1.dp).background(Ak.Line))
             val any = selected.isNotEmpty()
             Box(
-                Modifier.fillMaxWidth().height(52.dp).background(Ak.Bg).navigationBarsPadding()
+                Modifier.fillMaxWidth().background(Ak.Bg).navigationBarsPadding().height(52.dp)
                     .clickable(enabled = any) {
                         vm.restoreEntries(trashed.filter { it.dir.name in selected })
                         endSelect()

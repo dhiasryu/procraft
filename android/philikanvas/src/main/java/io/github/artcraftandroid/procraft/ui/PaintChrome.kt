@@ -193,11 +193,14 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             Box(
                 Modifier.fillMaxSize().clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) { vm.closePanels() },
             )
+            // its top is the left bar's top, the original's panel running down beside the bar (807dp as measured)
+            val barTop = Pc.barDrop + TopHeight + 6.dp
+            BrushPanelArrow(Modifier.align(Alignment.TopStart).padding(start = LeftWidth, top = barTop + 17.dp))
             PaintBrushPanel(
                 vm,
-                Modifier.align(Alignment.CenterStart)
-                    .padding(start = LeftWidth + 6.dp, top = Pc.barDrop + TopHeight + 6.dp, bottom = 20.dp)
-                    .heightIn(max = 460.dp),
+                Modifier.align(Alignment.TopStart)
+                    .padding(start = LeftWidth + 8.dp, top = barTop, bottom = 20.dp)
+                    .heightIn(max = 807.dp),
             )
         }
         // a slider's panel sits by its slider, its foot on the track's foot

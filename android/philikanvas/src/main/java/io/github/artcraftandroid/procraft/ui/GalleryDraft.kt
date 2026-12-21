@@ -390,7 +390,7 @@ internal fun DraftTab(
         if (mode == PickMode.SELECT) {
             // the action bar of fragment_main.xml: five icon buttons with a label under each
             Box(Modifier.fillMaxWidth().height(1.dp).background(Ak.Line))
-            Row(Modifier.fillMaxWidth().height(52.dp).background(Ak.Bg).navigationBarsPadding()) {
+            Row(Modifier.fillMaxWidth().background(Ak.Bg).navigationBarsPadding().height(52.dp)) {
                 DraftAction(R.mipmap.ic_main_export, "Export", enabled = pick.artworks.isNotEmpty()) {
                     scope.launch {
                         vm.shareFromGallery(pick.artworks, "PNG")?.let { (files, mime) ->

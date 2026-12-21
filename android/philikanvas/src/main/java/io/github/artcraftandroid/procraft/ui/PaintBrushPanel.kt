@@ -17,6 +17,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.DropdownMenu
@@ -61,20 +64,20 @@ private val PanelCorner = 8.dp
 private val HeaderHeight = 40.dp
 private val FootHeight = 40.dp
 private val SetsColumnWidth = 90.dp
-private val SetsColumnStart = 12.dp
+private val SetsColumnStart = 16.dp
 private val BrushListStart = 95.dp
-private val BrushRowHeight = 43.dp
-private val BrushRowGap = 2.dp
+private val BrushRowHeight = 60.dp
+private val BrushRowGap = 3.dp
 private val SetRowHeight = 43.dp
 
-private val PanelFill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xF2262626)
+private val PanelFill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF2F2F2F)
+private val CardFill get() = if (Pc.light) Color(0xFFE2E2E2) else Color(0xFF404040)
+private val CardNameInk get() = if (Pc.light) Color(0xFF555555) else Color(0xFFAAAAAA)
 private val TitleInk get() = if (Pc.light) Color(0xFF222222) else Color(0xFFEEEEEE)
 private val ItemInk get() = if (Pc.light) Color(0xFF444444) else Color(0xFFDDDDDD)
 private val LineInk get() = if (Pc.light) Color(0xFFD9D9D9) else Color(0xFF383838)
 private val SearchFill get() = if (Pc.light) Color(0xFFE2E2E2) else Color(0xFF333333)
-private val RowFill = Color.White
-private val RowNameInk = Color(0xFF333333)
-private val RowSizeInk = Color(0xFF888888)
+private val HintInk = Color(0xFF888888)
 
 /** The brush panel; [modifier] places it (it is as high as the room it is given, up to its own most). */
 @Composable
@@ -111,6 +114,14 @@ internal fun PaintBrushPanel(vm: CanvasViewModel, modifier: Modifier = Modifier)
                 )
                 Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically) {
                     HeaderIcon(R.mipmap.ic_brush_search, "Search") { searching = true }
+                    // set_pen_pin: pins the brush in use in the Recent set (or lets it go)
+                    HeaderIcon(R.mipmap.ic_pin, "Pin", tint = false) {
+                        val now = vm.currentBrush
+                        if (now == null) return@HeaderIcon
+                        val pinned = vm.recentBrushes.any { it.set == now.set && it.index == now.index && it.pinned }
+                        vm.pinRecentBrush(now, !pinned)
+                        vm.readRecentBrushes()
+                    }
                     HeaderIcon(R.mipmap.ic_brush_setting, "Brush settings") { vm.openStudio() }
                 }
             } else {
@@ -125,7 +136,7 @@ internal fun PaintBrushPanel(vm: CanvasViewModel, modifier: Modifier = Modifier)
                         modifier = Modifier.padding(start = 3.dp).size(24.dp).padding(4.dp),
                     )
                     Box(Modifier.weight(1f).padding(start = 2.dp, end = 6.dp), contentAlignment = Alignment.CenterStart) {
-                        if (query.isEmpty()) Text("Search", color = RowSizeInk, fontSize = 12.sp, maxLines = 1)
+                        if (query.isEmpty()) Text("Search", color = HintInk, fontSize = 12.sp, maxLines = 1)
                         BasicTextField(
                             query, onValueChange = { query = it }, singleLine = true,
                             textStyle = TextStyle(color = TitleInk, fontSize = 12.sp),
@@ -143,12 +154,14 @@ internal fun PaintBrushPanel(vm: CanvasViewModel, modifier: Modifier = Modifier)
         }
         // the lists: the sets (brush_group_recyclerView) and the brushes (brush_recyclerView)
         Box(Modifier.weight(1f, fill = true).fillMaxWidth()) {
-            LazyColumn(
+            LazyVerticalGrid(
+                GridCells.Fixed(2),
                 Modifier.fillMaxSize(),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(start = BrushListStart, end = 8.dp, top = 2.dp, bottom = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(BrushRowGap),
+                horizontalArrangement = Arrangement.spacedBy(BrushRowGap),
             ) {
-                items(listed, key = { "${it.set}-${it.index}" }) { b ->
+                gridItems(listed, key = { "${it.set}-${it.index}" }) { b ->
                     BrushRow(vm, b, tints)
                 }
             }
@@ -212,9 +225,9 @@ private fun androidx.compose.foundation.lazy.LazyListScope.itemsIndexedSets(name
 }
 
 @Composable
-private fun HeaderIcon(res: Int, description: String, onClick: () -> Unit) {
+private fun HeaderIcon(res: Int, description: String, tint: Boolean = true, onClick: () -> Unit) {
     Image(
-        painterResource(res), description, colorFilter = ColorFilter.tint(TitleInk),
+        painterResource(res), description, colorFilter = if (tint) ColorFilter.tint(TitleInk) else null,
         modifier = Modifier.size(40.dp).clickable(onClick = onClick).padding(8.dp),
     )
 }
@@ -232,23 +245,25 @@ private fun FootIcon(res: Int, description: String, pad: androidx.compose.ui.uni
 private fun SetRow(name: String, selected: Boolean, onClick: () -> Unit) {
     Box(Modifier.fillMaxWidth().height(SetRowHeight).clickable(onClick = onClick), contentAlignment = Alignment.CenterStart) {
         Text(
-            name, color = if (selected) Pc.Accent else ItemInk, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+            name, color = if (selected) Pc.Accent else ItemInk, fontSize = 12.sp, fontWeight = FontWeight.Medium,
             maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 4.dp),
         )
     }
 }
 
-/** brush_preview_img_view: the sample stroke over a white cell 43dp high, the name at its foot left, the size at its foot right. */
+/** brush_preview_img_view_2: a card 60dp high, the sample stroke over it, the name at its top left; the brush in use has a ring. */
 @Composable
 private fun BrushRow(vm: CanvasViewModel, b: BrushInfo, tints: Pair<Color?, Color?>) {
     val key = "${b.set}-${b.index}"
     val preview = vm.previews[key]
     LaunchedEffect(key, preview == null, vm.previewRound) { if (preview == null) vm.loadPreview(b) }
     val selected = vm.highlighted(b)
-    val tint = (if (selected) tints.second else tints.first) ?: Color.Black
+    // the samples are drawn white: kept so on the dark interface, dark on the light one, or in a plugin's colour
+    val tint = (if (selected) tints.second else tints.first) ?: Color.Black.takeIf { Pc.light }
+    val shape = RoundedCornerShape(4.dp)
     Box(
-        Modifier.fillMaxWidth().height(BrushRowHeight).clip(RoundedCornerShape(4.dp)).background(RowFill)
-            .then(if (selected) Modifier.border(1.5.dp, Pc.Accent, RoundedCornerShape(4.dp)) else Modifier)
+        Modifier.fillMaxWidth().height(BrushRowHeight).clip(shape).background(CardFill)
+            .then(if (selected) Modifier.border(1.5.dp, Pc.Accent, shape) else Modifier)
             .clickable {
                 // the brush in use opens in the studio; another becomes the brush
                 val inUse = vm.highlighted(b)
@@ -258,23 +273,29 @@ private fun BrushRow(vm: CanvasViewModel, b: BrushInfo, tints: Pair<Color?, Colo
     ) {
         preview?.let {
             Image(
-                it, contentDescription = null, contentScale = ContentScale.Crop,
-                colorFilter = ColorFilter.tint(tint, androidx.compose.ui.graphics.BlendMode.Modulate),
-                modifier = Modifier.fillMaxSize(),
+                it, contentDescription = null, contentScale = ContentScale.Fit,
+                colorFilter = tint?.let { c -> ColorFilter.tint(c, androidx.compose.ui.graphics.BlendMode.Modulate) },
+                modifier = Modifier.fillMaxSize().padding(top = 8.dp),
             )
         }
         Text(
-            b.name, color = RowNameInk, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.align(Alignment.BottomStart).padding(start = 6.dp, bottom = 3.dp),
+            b.name, color = CardNameInk, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.align(Alignment.TopStart).padding(start = 6.dp, top = 3.dp, end = 4.dp),
         )
-        // the size is shown for the brush in use only (the engine gives it for the slider's place)
-        if (selected) {
-            vm.sizePixels(vm.size)?.let { px ->
-                Text(
-                    "${px.toInt()}", color = RowSizeInk, fontSize = 9.sp, maxLines = 1,
-                    modifier = Modifier.align(Alignment.BottomEnd).padding(end = 6.dp, bottom = 3.dp),
-                )
-            }
+    }
+}
+
+/** The little arrow at the panel's left edge, pointing at the Paint button. */
+@Composable
+internal fun BrushPanelArrow(modifier: Modifier = Modifier) {
+    val fill = PanelFill
+    androidx.compose.foundation.Canvas(modifier.size(8.dp, 16.dp)) {
+        val path = androidx.compose.ui.graphics.Path().apply {
+            moveTo(size.width, 0f)
+            lineTo(0f, size.height / 2f)
+            lineTo(size.width, size.height)
+            close()
         }
+        drawPath(path, fill)
     }
 }
