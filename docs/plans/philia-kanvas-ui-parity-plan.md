@@ -15,6 +15,8 @@ Status: berjalan. Fase 2 dan 3 selesai; Fase 4 (editor) sedang dikerjakan. Tabel
 
 ## Progres (diperbarui 2026-12-21)
 
+Daftar kerja lengkap (centang per butir, aturan, fakta teknis): `docs/plans/philia-kanvas-todo.md`.
+
 | Fase | Isi | Status |
 |---|---|---|
 | 2 (revisi) | Drawer, bottom bar, tab Draft/Temukan, folder | Selesai (disetujui pengguna). Sisa tebakan ke Polish |

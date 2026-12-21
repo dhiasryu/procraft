@@ -19,6 +19,7 @@ Aturan kerja utama ada di `AGENT.md`. Baca dan ikuti semuanya.
 
 ## Dokumen yang harus dibaca dulu
 - `docs/plans/philia-kanvas-ui-parity-plan.md`: rencana adaptasi UI, 8 fase, aturan "layout-first 1:1 dari XML". Urutan: drawer + bottom bar + tab (Fase 2 revisi) → Buat Kanvas → Editor → Pengaturan → Profil → Layar lain → Polish.
+- `docs/plans/philia-kanvas-todo.md`: daftar kerja lengkap per fase, aturan kerja, dan fakta teknis untuk melanjutkan di chat baru. Baca ini pertama.
 - `docs/plans/philia-kanvas-memory-plan.md`: hemat memori, undo ke berkas.
 - `docs/references/ibis-paint-x-analysis.md`: analisis Ibis Paint.
 - `rencana-timelapse-stroke.md`: timelapse dari log goresan (dikerjakan di branch `timelapse-stroke`).
