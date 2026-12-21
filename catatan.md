@@ -342,3 +342,6 @@ Branch: `Philia-kanvas-New-UI`
 - Belum: gambar bentuk dan tekstur asli (`textures/`, `tex/` terenkripsi dengan skema lain; sementara pakai bentuk/grain bawaan Philia), kuas ganda (dual), cat basah/water, border/outline, warna acak. Kuas yang butuh itu hanya mendekati.
 - `CanvasViewModel.addStockBrushSets`: pertama kali jalan, 18 set ini diimpor ke pustaka (di atas set Philia lama) lewat `importBrushFile`, lalu pustaka disimpan. Penanda `stock_sets_added_v1` di prefs `brushes`. Set Philia lama belum dihapus; dihapus setelah kuas baru terbukti jalan. Belum dikompilasi/dites.
 - Panel kuas UI ala apk-artwork: belum dikerjakan.
+
+## 2026-12-21 — README akar dihapus
+- `README.md` di akar (halaman depan ProCraft asli: ikon, badge, tautan rilis upstream) dihapus atas permintaan pengguna. Tidak dipakai build/CI/dokumen lain; lisensi tetap di `LICENSE-APACHE`, `LICENSE-MIT`, `NOTICE`. Bisa dipulihkan dari riwayat git. README di subfolder (`sdk/`, `plugins/`, `crates/*`) tidak diubah.
