@@ -1,6 +1,7 @@
 package io.github.artcraftandroid.procraft.ui
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Switch
@@ -293,7 +294,6 @@ private fun PaintLeftBar(vm: CanvasViewModel, shown: List<BarTool>, modifier: Mo
                 LeftTool(
                     R.mipmap.ic_brush, null, "Paint",
                     selected = vm.adjustPencil || (!panelOpen && vm.tool == ToolKind.PAINT),
-                    onHold = { vm.toolHeld(ToolKind.PAINT) },
                 ) { vm.toolPressed(ToolKind.PAINT) }
                 Image(
                     painter = painterResource(R.mipmap.ic_left_setting_tag),
@@ -305,17 +305,15 @@ private fun PaintLeftBar(vm: CanvasViewModel, shown: List<BarTool>, modifier: Mo
             LeftTool(
                 R.mipmap.ic_tumo, null, "Smudge",
                 selected = !panelOpen && vm.tool == ToolKind.SMUDGE,
-                onHold = { vm.toolHeld(ToolKind.SMUDGE) },
             ) { vm.toolPressed(ToolKind.SMUDGE) }
             LeftTool(
                 R.mipmap.ic_eraser, null, "Erase",
                 selected = !panelOpen && vm.tool == ToolKind.ERASE,
-                onHold = { vm.toolHeld(ToolKind.ERASE) },
             ) { vm.toolPressed(ToolKind.ERASE) }
             // the colour: held, the one before; dragged out onto the canvas, it fills there
             val rgb = vm.colorRgb()
             Box(
-                Modifier.fillMaxWidth().height(ItemHeight).dropSource(vm, onHold = { vm.previousColor() }) { vm.toggle(Panel.COLOR) },
+                Modifier.fillMaxWidth().height(ItemHeight).dropSource(vm, onHold = {}) { vm.toggle(Panel.COLOR) },
                 contentAlignment = Alignment.Center,
             ) {
                 Box(
@@ -334,21 +332,22 @@ private fun PaintLeftBar(vm: CanvasViewModel, shown: List<BarTool>, modifier: Mo
                     }
                 }
             }
-            // ic_left_setting: the four squares open the menu of the tools
-            Box(
-                Modifier.fillMaxWidth().height(ItemHeight).onGloballyPositioned {
-                    onGrid(it.positionInWindow().y + it.size.height / 2f)
-                }.clickable(onClick = onMore),
-                contentAlignment = Alignment.Center,
-            ) {
-                Image(
-                    painter = painterResource(R.mipmap.ic_left_setting),
-                    contentDescription = "Tools",
-                    modifier = Modifier.size(IconSize),
-                    colorFilter = ColorFilter.tint(IconInk),
-                )
-            }
         }
+        // ic_left_setting: the four squares open the menu of the tools
+        Box(
+            Modifier.fillMaxWidth().height(ItemHeight).onGloballyPositioned {
+                onGrid(it.positionInWindow().y + it.size.height / 2f)
+            }.clickable(onClick = onMore),
+            contentAlignment = Alignment.Center,
+        ) {
+            Image(
+                painter = painterResource(R.mipmap.ic_left_setting),
+                contentDescription = "Tools",
+                modifier = Modifier.size(IconSize),
+                colorFilter = ColorFilter.tint(IconInk),
+            )
+        }
+        Spacer(Modifier.height(SeekPad))
         // seekbars_view: size (S), then opacity (O), 205dp each with 12dp of it below the track
         Box(Modifier.size(24.dp, SeekFrame).padding(bottom = SeekPad)) {
             BrushSlider(vm.size, vm::changeSize, Modifier, sliderHooks(vm, CanvasViewModel.SliderPanel.SIZE), vm.sizeNotches, SeekFrame - SeekPad, "S")

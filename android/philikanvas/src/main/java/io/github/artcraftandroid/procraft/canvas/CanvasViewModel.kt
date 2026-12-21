@@ -8385,6 +8385,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     var opacityNotches by mutableStateOf<List<Float>>(emptyList())
         private set
 
+    /** The brush's size, in canvas pixels, with the size slider at [value] (0..1); null with no canvas open. */
+    fun sizePixels(value: Float): Int? = session?.sliderSizePixels(value)?.let { Math.round(it) }
+
     /** The notch [value] is on, of the size or opacity slider's ([size]), if any. */
     fun notchAt(size: Boolean, value: Float): Float? = session?.sliderNotchAt(size, value)
 

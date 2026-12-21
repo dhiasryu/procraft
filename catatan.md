@@ -327,3 +327,6 @@ Branch: `Philia-kanvas-New-UI`
 - Mode edit lama di menu dihapus. Tinggi item bar 38dp. Panel preset sejajar lintasannya.
 - Belum dikompilasi lokal (hanya cek kurung). Prefs lama `pinned` tidak dipakai lagi.
 - Perbaikan: slider S/O naik (margin bawah bar 37dp + 40dp ruang bar navigasi yang di app asli ada, di Philia tidak). Tombol Shape kini tampil di bar (tak punya berkas ikon, digambar kotak seperti di menu).
+- Aksi tahan di bar kiri (Paint, Smudge, Erase, warna) dihapus: di app asli tidak ada.
+- Tombol empat kotak kini di luar guliran tool, tepat di atas slider S; jarak grid, S, O, dasar bar semua 12dp. Hanya daftar tool yang menggulir.
+- Panel preset ukuran kini menampilkan piksel (engine: `slider_size_pixels` di `crates/core/src/brushes.rs`, Kotlin `vm.sizePixels`). Opacity tetap persen. Belum dikompilasi/dites lokal.

@@ -53,7 +53,8 @@ internal fun SliderPresetPanel(vm: CanvasViewModel, which: CanvasViewModel.Slide
     val onNotch = vm.notchAt(size, value) != null
     val canSave = vm.canSaveNotch(size)
     val set: (Float) -> Unit = if (size) vm::changeSize else vm::changeOpacity
-    fun shown(v: Float) = sideSliderShownPercent(size, v)
+    // the size panel shows pixels, as the original does; the opacity panel a percent
+    fun shown(v: Float) = if (size) (vm.sizePixels(v) ?: sideSliderShownPercent(true, v)) else sideSliderShownPercent(false, v)
 
     Column(
         modifier.width(PanelWidth).clip(RoundedCornerShape(topEnd = 8.dp, bottomEnd = 8.dp)).background(PanelFill)
