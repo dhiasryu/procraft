@@ -337,7 +337,7 @@ fun ColorPanel(vm: CanvasViewModel, arrowX: Dp, screenHeight: Dp, modifier: Modi
         }
         if (vm.colorMode == ColorMode.PALETTES) {
             if (beside) {
-                Box(Modifier.fillMaxWidth().padding(vertical = 4.dp), contentAlignment = Alignment.TopCenter) { Box(Modifier.width(CompactWidth)) { CompactPalettes(vm, c) } }
+                Box(Modifier.fillMaxWidth().padding(vertical = 4.dp), contentAlignment = Alignment.TopCenter) { Box(Modifier.width(BesideWidth - 20.dp)) { BesidePalettes(vm, c, (screenHeight - 230.dp).coerceIn(200.dp, 560.dp)) } }
             } else {
                 Palettes(vm, c, (screenHeight - PalettesRest).coerceIn(40.dp, if (short) 458.dp else 577.dp))
             }
@@ -2208,15 +2208,15 @@ private val Modes = listOf(
 
 private val PanelModes = listOf(
     Triple(ColorMode.DISC, PcIcons.ModeDisc, "Disc"),
-    Triple(ColorMode.PALETTES, PcIcons.ModePalettes, "Palettes"),
     Triple(ColorMode.HARMONY, PcIcons.ModeHarmony, "Harmony"),
+    Triple(ColorMode.PALETTES, PcIcons.ModePalettes, "Palettes"),
     Triple(ColorMode.VALUE, PcIcons.ModeValue, "Value"),
 )
 
 @Composable
 private fun ModeTabs(vm: CanvasViewModel) {
     Row(Modifier.fillMaxWidth().height(70.dp)) {
-        // the original's four tabs: the disc, the palettes, harmony (Philia's own, kept) and the values
+        // the original's four tabs: the disc, the second (harmony here, Philia's own, kept), the colour cards (grid) and the values
         for ((mode, icon, label) in PanelModes) {
             ModeTab(icon, label, selected = vm.colorMode == mode || (mode == ColorMode.DISC && vm.colorMode == ColorMode.CLASSIC), Modifier.weight(1f)) { vm.colorMode = mode }
         }
@@ -2320,5 +2320,23 @@ private fun ShapeAndAdd(vm: CanvasViewModel, c: ColorPick) {
             },
             contentAlignment = Alignment.Center,
         ) { Text("+", color = Pc.PanelTitle, fontSize = 20.sp) }
+    }
+}
+
+/** The colour cards beside the left bar (the grid tab): each set's name, then its swatches, one set after another. */
+@Composable
+private fun BesidePalettes(vm: CanvasViewModel, c: ColorPick, height: Dp) {
+    LazyColumn(
+        Modifier.fillMaxWidth().height(height),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        flingBehavior = rememberScrollFling(),
+        overscrollEffect = rememberScrollEdges(),
+    ) {
+        itemsIndexed(vm.palettes) { i, p ->
+            Column(Modifier.fillMaxWidth()) {
+                Text(p.name, color = Pc.PanelTitle, fontSize = 13.sp, maxLines = 1, modifier = Modifier.padding(start = 2.dp, bottom = 4.dp))
+                SwatchGrid(vm, c, i, p, Modifier, droppable = false, rows = 3)
+            }
+        }
     }
 }

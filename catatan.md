@@ -377,3 +377,7 @@ Branch: `Philia-kanvas-New-UI`
 
 ## 2026-12-21 — Fase 4c (tahap 3): nama baris
 - Di panel warna sisi bar kiri: "History" jadi "Memory colours", nama palet jadi "Base colours" dengan 2 baris (asli: 2 baris x 10). Dari screenshot: tab asli = lingkaran, buku, grid, slider; `f4c-panel-warna-setelan.jpg` ternyata tab slider (ke-4), bukan setelan. Tab grid belum terlihat. Belum dikompilasi lokal.
+
+## 2026-12-21 — Fase 4c (tahap 4): tab kartu warna
+- Dari `f4c-tab-setelan-warna.jpg`: tab ke-3 asli (grid) = "色卡" (kartu warna): judul + ikon tetes + "+", baris "Basic colours (default)" dengan kotak centang, lalu tiap set (nama + menu "...") 10x2. Urutan tab asli: lingkaran, buku, grid (kartu warna), slider. Tab buku belum diketahui isinya.
+- Philia: tab diurutkan Disc, Harmony (di slot buku, dugaan), Palettes (grid), Value. Halaman Palettes sisi bar kiri = daftar set dengan nama dan 3 baris, tinggi menyesuaikan layar. Belum: kotak centang default, menu "..." per set, ikon tetes. Halaman setelan warna (`layout_quse_setting`: HSV/RGB, tahan ambil warna, sensitivitas, optimalkan, reset opasitas, tambah memori, global) belum ada jalur masuknya di UI asli yang terlihat; tanya Ias.
