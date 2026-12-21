@@ -665,11 +665,20 @@ private val PadBehind get() = if (Pc.light) Color(0xFFF3F3F3) else Color(0xFF1F1
  */
 @Composable
 fun BrushStudio(vm: CanvasViewModel) {
+    // the original's frame stacks the settings as a panel over the brush panel; no slide up
+    if (PAINT_FRAME) {
+        androidx.compose.animation.AnimatedVisibility(
+            vm.studioOpen,
+            enter = androidx.compose.animation.fadeIn(),
+            exit = androidx.compose.animation.fadeOut(),
+        ) { PaintBrushSettings(vm) }
+        return
+    }
     androidx.compose.animation.AnimatedVisibility(
         vm.studioOpen,
         enter = androidx.compose.animation.slideInVertically(Motion.studioIn()) { it },
         exit = androidx.compose.animation.slideOutVertically(Motion.studioOut()) { it },
-    ) { if (PAINT_FRAME) PaintBrushSettings(vm) else Studio(vm) }
+    ) { Studio(vm) }
 }
 
 @Composable

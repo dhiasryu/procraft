@@ -82,8 +82,8 @@ private val IconInk get() = if (Pc.light) Color(0xFF444444) else Color(0xFFDDDDD
 /** layout_line: the thin divider. */
 private val LineInk get() = if (Pc.light) Color(0xFFD9D9D9) else Color(0xFF383838)
 
-private val TopHeight = 40.dp
-private val LeftWidth = 40.dp
+internal val TopHeight = 40.dp
+internal val LeftWidth = 40.dp
 private val IconSize = 22.dp
 private val ItemHeight = 38.dp
 
