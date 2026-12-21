@@ -451,7 +451,7 @@ internal fun ToolbarButton(
     }
 }
 
-private fun interpolationName(i: Interpolation, short: Boolean): String = when (i) {
+internal fun interpolationName(i: Interpolation, short: Boolean): String = when (i) {
     Interpolation.NEAREST -> if (short) "Nearest" else "Nearest Neighbor"
     Interpolation.BILINEAR -> "Bilinear"
     Interpolation.BICUBIC -> "Bicubic"
@@ -536,7 +536,7 @@ internal fun MenuLabel(text: String, color: Color = MenuText, modifier: Modifier
 }
 
 @Composable
-private fun InterpolationMenu(vm: CanvasViewModel) {
+internal fun InterpolationMenu(vm: CanvasViewModel) {
     MenuTitle("Interpolation")
     Spacer(Modifier.height(10.dp))
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(MenuGroupCorner)).background(MenuGroup)) {
@@ -561,7 +561,7 @@ private fun InterpolationMenu(vm: CanvasViewModel) {
 }
 
 @Composable
-private fun SnappingMenu(vm: CanvasViewModel) {
+internal fun SnappingMenu(vm: CanvasViewModel) {
     val g = vm.guides
     MenuTitle("Settings")
     Spacer(Modifier.height(4.dp))

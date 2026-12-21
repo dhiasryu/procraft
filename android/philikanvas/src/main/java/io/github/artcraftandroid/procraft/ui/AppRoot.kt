@@ -382,8 +382,8 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             FloatableBottom(
                 vm,
                 io.github.artcraftandroid.procraft.core.LayoutPiece.TRANSFORM,
-                vm.transforming && !vm.barsHidden,
-                goesWith = { if (vm.transforming && !vm.barsHidden) TransformPopover(vm, maxWidth, maxHeight) },
+                vm.transforming && !vm.barsHidden && !PAINT_FRAME,
+                goesWith = { if (vm.transforming && !vm.barsHidden && !PAINT_FRAME) TransformPopover(vm, maxWidth, maxHeight) },
             ) { TransformToolbar(vm, maxWidth) }
             BrushCursor(vm)
             // the Reference window floats over the bars and the canvas's own marks; the panels,
