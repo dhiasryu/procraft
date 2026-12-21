@@ -358,3 +358,7 @@ Branch: `Philia-kanvas-New-UI`
 - `PaintBrushPanel.kt` diubah ke itu: `LazyVerticalGrid` 2 kolom, kartu 60dp (`brush_preview_img_view_2`), ikon pin (`ic_pin`, menyematkan kuas yang dipakai di Recent), `BrushPanelArrow`. Ukuran tidak lagi tampil di kartu. `PaintChrome`: panel dipasang dari atas bar kiri.
 - Bug bar aksi mode pilih (draft) tertutup bar navigasi HP: tinggi 52dp dikunci sebelum `navigationBarsPadding()`, jadi padding memakan isi bar. Urutan diganti: `background().navigationBarsPadding().height(52.dp)` di `GalleryDraft.kt` dan `GalleryTrash.kt` (pola yang sama).
 - Belum dikompilasi lokal. Belum cocok: ikon bar kiri Philia (asli punya urutan tool lain), ikon "campur warna" di kartu, geser/tahan kuas.
+
+## 2026-12-21 — Panel kuas: menu tahan
+- Tahan kartu kuas: Rename, Duplicate, Share, Delete (di set Recent, Delete = keluarkan dari Recent). Tahan nama set: Rename, Duplicate, Share, Delete (Recent tanpa menu). Ganti nama lewat dialog; hapus lewat dialog konfirmasi. Semua lewat fungsi `CanvasViewModel` yang sama dengan panel lama.
+- Belum: geser kuas ke kiri/kanan, seret ke set lain, pilih banyak, ikon set, gaya menu seperti asli (sekarang `DropdownMenu` bawaan), Reset kuas bawaan yang diubah, pin dari menu. Belum dikompilasi lokal.

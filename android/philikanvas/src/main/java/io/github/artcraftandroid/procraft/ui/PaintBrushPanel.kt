@@ -22,6 +22,12 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextButton
+import kotlinx.coroutines.launch
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
@@ -79,6 +85,9 @@ private val LineInk get() = if (Pc.light) Color(0xFFD9D9D9) else Color(0xFF38383
 private val SearchFill get() = if (Pc.light) Color(0xFFE2E2E2) else Color(0xFF333333)
 private val HintInk = Color(0xFF888888)
 
+/** A name being edited: a brush's (or, [brush] null, the set [set]'s). */
+private class Rename(val brush: BrushInfo?, val set: Int, val text: String)
+
 /** The brush panel; [modifier] places it (it is as high as the room it is given, up to its own most). */
 @Composable
 internal fun PaintBrushPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
@@ -101,6 +110,13 @@ internal fun PaintBrushPanel(vm: CanvasViewModel, modifier: Modifier = Modifier)
         else -> sets.getOrNull(vm.shownSet)?.brushes.orEmpty()
     }
     val tints = remember(vm.colorRgb(), vm.pluginLooks) { vm.previewTints() }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var renaming by remember { mutableStateOf<Rename?>(null) }
+    var deleting by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
+    val shareBrushes: (BrushInfo?) -> Unit = { b ->
+        scope.launch { vm.brushFileToShare(b)?.let { shareFile(context, it, "application/octet-stream") } }
+    }
 
     Column(
         modifier.width(PanelWidth).clip(RoundedCornerShape(PanelCorner)).background(PanelFill).keepsItsTouches(),
@@ -162,25 +178,69 @@ internal fun PaintBrushPanel(vm: CanvasViewModel, modifier: Modifier = Modifier)
                 horizontalArrangement = Arrangement.spacedBy(BrushRowGap),
             ) {
                 gridItems(listed, key = { "${it.set}-${it.index}" }) { b ->
-                    BrushRow(vm, b, tints)
+                    BrushRow(
+                        vm, b, tints,
+                        onRename = { renaming = Rename(b, 0, b.name) },
+                        onShare = { shareBrushes(b) },
+                        onDelete = {
+                            deleting = if (recent) {
+                                "Remove this brush from Recent?" to { vm.clearRecentBrush(b) }
+                            } else {
+                                "Delete this brush?" to { vm.deleteBrush(b) }
+                            }
+                        },
+                    )
                 }
             }
             LazyColumn(Modifier.width(SetsColumnWidth).fillMaxHeight().padding(start = SetsColumnStart)) {
                 item {
-                    SetRow("Recent", recent && query.isBlank()) {
+                    SetRow("Recent", recent && query.isBlank(), null) {
                         query = ""
                         searching = false
                         vm.showSet(RECENT_SET)
                     }
                 }
                 itemsIndexedSets(sets.map { it.name }) { i, name ->
-                    SetRow(name, !recent && vm.shownSet == i && query.isBlank()) {
+                    SetRow(
+                        name, !recent && vm.shownSet == i && query.isBlank(),
+                        SetActions(
+                            rename = { renaming = Rename(null, i, name) },
+                            duplicate = { vm.duplicateBrushSet(i) },
+                            share = { shareBrushes(null) },
+                            delete = { deleting = "Delete this set and its brushes?" to { vm.deleteBrushSet(i) } },
+                        ),
+                    ) {
                         query = ""
                         searching = false
                         vm.showSet(i)
                     }
                 }
             }
+        }
+        renaming?.let { r ->
+            var text by remember(r) { mutableStateOf(r.text) }
+            AlertDialog(
+                onDismissRequest = { renaming = null },
+                title = { Text("Rename") },
+                text = { OutlinedTextField(text, onValueChange = { text = it }, singleLine = true) },
+                confirmButton = {
+                    TextButton(onClick = {
+                        val name = text.trim()
+                        renaming = null
+                        if (name.isEmpty()) return@TextButton
+                        if (r.brush != null) vm.renameBrush(r.brush, name) else vm.renameBrushSet(r.set, name)
+                    }) { Text("OK") }
+                },
+                dismissButton = { TextButton(onClick = { renaming = null }) { Text("Cancel") } },
+            )
+        }
+        deleting?.let { (ask, act) ->
+            AlertDialog(
+                onDismissRequest = { deleting = null },
+                title = { Text(ask) },
+                confirmButton = { TextButton(onClick = { deleting = null; act() }) { Text("Delete", color = Color(0xFFFF3A46)) } },
+                dismissButton = { TextButton(onClick = { deleting = null }) { Text("Cancel") } },
+            )
         }
         // brush_opt_layout
         Box(Modifier.fillMaxWidth().height(1.dp).background(LineInk))
@@ -240,20 +300,42 @@ private fun FootIcon(res: Int, description: String, pad: androidx.compose.ui.uni
     )
 }
 
-/** item_brush_group_name: the set's name, 12sp bold, in a row 43dp high; the one shown in the accent colour. */
+/** What a held set offers (the Recent set offers none). */
+private class SetActions(val rename: () -> Unit, val duplicate: () -> Unit, val share: () -> Unit, val delete: () -> Unit)
+
+/** item_brush_group_name: the set's name, 12sp, in a row 43dp high; the one shown in the accent colour. Held, it offers [actions]. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun SetRow(name: String, selected: Boolean, onClick: () -> Unit) {
-    Box(Modifier.fillMaxWidth().height(SetRowHeight).clickable(onClick = onClick), contentAlignment = Alignment.CenterStart) {
+private fun SetRow(name: String, selected: Boolean, actions: SetActions?, onClick: () -> Unit) {
+    var menu by remember { mutableStateOf(false) }
+    Box(
+        Modifier.fillMaxWidth().height(SetRowHeight)
+            .combinedClickable(onClick = onClick, onLongClick = { if (actions != null) menu = true }),
+        contentAlignment = Alignment.CenterStart,
+    ) {
         Text(
             name, color = if (selected) Pc.Accent else ItemInk, fontSize = 12.sp, fontWeight = FontWeight.Medium,
             maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 4.dp),
         )
+        if (actions != null) {
+            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                DropdownMenuItem(text = { Text("Rename") }, onClick = { menu = false; actions.rename() })
+                DropdownMenuItem(text = { Text("Duplicate") }, onClick = { menu = false; actions.duplicate() })
+                DropdownMenuItem(text = { Text("Share") }, onClick = { menu = false; actions.share() })
+                DropdownMenuItem(text = { Text("Delete", color = Color(0xFFFF3A46)) }, onClick = { menu = false; actions.delete() })
+            }
+        }
     }
 }
 
 /** brush_preview_img_view_2: a card 60dp high, the sample stroke over it, the name at its top left; the brush in use has a ring. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun BrushRow(vm: CanvasViewModel, b: BrushInfo, tints: Pair<Color?, Color?>) {
+private fun BrushRow(
+    vm: CanvasViewModel, b: BrushInfo, tints: Pair<Color?, Color?>,
+    onRename: () -> Unit, onShare: () -> Unit, onDelete: () -> Unit,
+) {
+    var menu by remember { mutableStateOf(false) }
     val key = "${b.set}-${b.index}"
     val preview = vm.previews[key]
     LaunchedEffect(key, preview == null, vm.previewRound) { if (preview == null) vm.loadPreview(b) }
@@ -264,13 +346,22 @@ private fun BrushRow(vm: CanvasViewModel, b: BrushInfo, tints: Pair<Color?, Colo
     Box(
         Modifier.fillMaxWidth().height(BrushRowHeight).clip(shape).background(CardFill)
             .then(if (selected) Modifier.border(1.5.dp, Pc.Accent, shape) else Modifier)
-            .clickable {
-                // the brush in use opens in the studio; another becomes the brush
-                val inUse = vm.highlighted(b)
-                vm.chooseBrush(b)
-                if (inUse) vm.openStudio()
-            },
+            .combinedClickable(
+                onClick = {
+                    // the brush in use opens in the studio; another becomes the brush
+                    val inUse = vm.highlighted(b)
+                    vm.chooseBrush(b)
+                    if (inUse) vm.openStudio()
+                },
+                onLongClick = { menu = true },
+            ),
     ) {
+        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+            DropdownMenuItem(text = { Text("Rename") }, onClick = { menu = false; onRename() })
+            DropdownMenuItem(text = { Text("Duplicate") }, onClick = { menu = false; vm.duplicateBrush(b) })
+            DropdownMenuItem(text = { Text("Share") }, onClick = { menu = false; onShare() })
+            DropdownMenuItem(text = { Text("Delete", color = Color(0xFFFF3A46)) }, onClick = { menu = false; onDelete() })
+        }
         preview?.let {
             Image(
                 it, contentDescription = null, contentScale = ContentScale.Fit,
