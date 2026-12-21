@@ -135,6 +135,8 @@ import io.github.artcraftandroid.procraft.core.oklabValueSlid
 import io.github.artcraftandroid.procraft.core.oklabValueTracks
 
 private val PanelWidth = 376.dp
+/** The panel beside the left bar, as the original's (310). */
+private val BesideWidth = 310.dp
 
 /** Screens shorter than this (landscape) get the short colour panel: no history, the rest tighter. */
 private val ShortScreen = 900.dp
@@ -270,9 +272,10 @@ private fun ColourTrack.paints(): List<Color> = colours.map { rgbColor(it.toInt(
  */
 @Composable
 fun ColorPanel(vm: CanvasViewModel, arrowX: Dp, screenHeight: Dp, modifier: Modifier = Modifier, background: Boolean = false, side: ArrowSide = ArrowSide.TOP) {
-    // beside the left bar (the new frame) the square page has no tab of its own: the disc stands in for it
-    if (side == ArrowSide.LEFT) androidx.compose.runtime.LaunchedEffect(vm.colorMode) { if (vm.colorMode == ColorMode.CLASSIC) vm.colorMode = ColorMode.DISC }
+
     val short = screenHeight < ShortScreen
+    // beside the left bar: the original's 310 wide, the pages at the compact picker's size, centred
+    val beside = side == ArrowSide.LEFT && !background
     // short, the disc reaches up into the header's last 7
     val headerHeight = if (short && vm.colorMode == ColorMode.DISC) 57.dp else 64.dp
     val c: ColorPick = if (background) {
@@ -293,7 +296,7 @@ fun ColorPanel(vm: CanvasViewModel, arrowX: Dp, screenHeight: Dp, modifier: Modi
     val undocking = !background && vm.colorsUndocking
     val look = LocalPanelLook.current
     ProvidePanelLook(if (undocking) PanelLook(0f, look.scale, look.pivot) else look) {
-    Popover(PanelWidth, arrowX, (if (background) modifier else modifier.onGloballyPositioned { vm.dropAvoid = it.boundsInRoot().translate(-corner) }).heightIn(max = screenHeight - Pc.BarHeight - 25.dp).alpha(if (undocking) 0f else 1f), side = side) {
+    Popover(if (beside) BesideWidth else PanelWidth, arrowX, (if (background) modifier else modifier.onGloballyPositioned { vm.dropAvoid = it.boundsInRoot().translate(-corner) }).heightIn(max = screenHeight - Pc.BarHeight - 25.dp).alpha(if (undocking) 0f else 1f), side = side) {
         Box {
             if (background) {
                 PanelHeader("Background", start = 20.dp, end = 12.dp, height = headerHeight, chevron = false) {
@@ -330,13 +333,33 @@ fun ColorPanel(vm: CanvasViewModel, arrowX: Dp, screenHeight: Dp, modifier: Modi
             }
             Box(Modifier.align(Alignment.TopCenter).padding(top = 4.dp).size(40.dp, 4.dp).clip(CircleShape).background(Pc.Grabber))
             if (!background) UndockHandle(vm, Modifier.align(Alignment.TopCenter))
-            if (vm.colorMode == ColorMode.HARMONY) HarmonyKindButton(vm)
+            if (vm.colorMode == ColorMode.HARMONY && !beside) HarmonyKindButton(vm)
         }
         if (vm.colorMode == ColorMode.PALETTES) {
-            Palettes(vm, c, (screenHeight - PalettesRest).coerceIn(40.dp, if (short) 458.dp else 577.dp))
+            if (beside) {
+                Box(Modifier.fillMaxWidth().padding(vertical = 4.dp), contentAlignment = Alignment.TopCenter) { Box(Modifier.width(CompactWidth)) { CompactPalettes(vm, c) } }
+            } else {
+                Palettes(vm, c, (screenHeight - PalettesRest).coerceIn(40.dp, if (short) 458.dp else 577.dp))
+            }
         } else Column(Modifier.weight(1f, fill = false).kineticVerticalScroll(rememberScrollState())) {
             // on a screen too short for it all the picker scrolls, the tabs staying
-            when (vm.colorMode) {
+            if (beside) {
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                    Column(Modifier.width(CompactWidth)) {
+                        when (vm.colorMode) {
+                            ColorMode.VALUE -> Value(c, compact = true, inks = vm.inks, m = m)
+                            ColorMode.HARMONY -> {
+                                HarmonyKindButton(vm, start = 14.dp, top = 0.dp, menuX = 0.dp)
+                                Harmony(vm, c, compact = true)
+                            }
+                            ColorMode.CLASSIC -> Classic(c, compact = true, m = m)
+                            else -> Disc(c, compact = true, m = m)
+                        }
+                        // the picker's shape (the original's "..."), and the colour into the palette (its droplet-plus)
+                        if (vm.colorMode == ColorMode.DISC || vm.colorMode == ColorMode.CLASSIC) ShapeAndAdd(vm, c)
+                    }
+                }
+            } else when (vm.colorMode) {
                 ColorMode.DISC -> Disc(c, short = short, m = m)
                 ColorMode.VALUE -> Value(c, short = short, inks = vm.inks, m = m)
                 ColorMode.HARMONY -> Harmony(vm, c, short = short)
@@ -2195,7 +2218,7 @@ private fun ModeTabs(vm: CanvasViewModel) {
     Row(Modifier.fillMaxWidth().height(70.dp)) {
         // the original's four tabs: the disc, the palettes, harmony (Philia's own, kept) and the values
         for ((mode, icon, label) in PanelModes) {
-            ModeTab(icon, label, selected = vm.colorMode == mode, Modifier.weight(1f)) { vm.colorMode = mode }
+            ModeTab(icon, label, selected = vm.colorMode == mode || (mode == ColorMode.DISC && vm.colorMode == ColorMode.CLASSIC), Modifier.weight(1f)) { vm.colorMode = mode }
         }
     }
 }
@@ -2271,5 +2294,31 @@ private suspend fun PointerInputScope.track(onMove: (Float, Float) -> Unit) {
             send(c.position)
             c.consume()
         }
+    }
+}
+
+/** Under the picker beside the left bar: the "..." that picks its shape (circle or square) and the button that adds the colour to the palette. */
+@Composable
+private fun ShapeAndAdd(vm: CanvasViewModel, c: ColorPick) {
+    var menu by remember { mutableStateOf(false) }
+    Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp).padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box {
+            Box(
+                Modifier.size(34.dp).clip(CircleShape).background(Pc.SetCell).clickable { menu = true },
+                contentAlignment = Alignment.Center,
+            ) { Text("\u2022\u2022\u2022", color = Pc.PanelTitle, fontSize = 13.sp) }
+            androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                androidx.compose.material3.DropdownMenuItem(text = { Text("Circle") }, onClick = { vm.colorMode = ColorMode.DISC; menu = false })
+                androidx.compose.material3.DropdownMenuItem(text = { Text("Square") }, onClick = { vm.colorMode = ColorMode.CLASSIC; menu = false })
+            }
+        }
+        Spacer(Modifier.weight(1f))
+        Box(
+            Modifier.size(34.dp).clip(CircleShape).background(Pc.SetCell).clickable {
+                val slot = vm.palettes.getOrNull(vm.defaultPalette)?.colors?.indexOfFirst { it == null } ?: -1
+                if (slot >= 0) vm.setSwatch(vm.defaultPalette, slot, c.rgb()) else vm.showNotice("The palette is full")
+            },
+            contentAlignment = Alignment.Center,
+        ) { Text("+", color = Pc.PanelTitle, fontSize = 20.sp) }
     }
 }

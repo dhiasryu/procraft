@@ -370,3 +370,7 @@ Branch: `Philia-kanvas-New-UI`
 - `PaintChrome`: panel warna dipasang di sebelah bar kiri (atas = atas bar, panah kiri menunjuk titik warna); ketuk di luar menutup. `AppRoot` tidak menggambarnya lagi bila `PAINT_FRAME`.
 - `ColorPanel`: parameter `side` (`ArrowSide`). Tab bawah jadi 4 seperti asli: Disc, Palettes, Harmony (dipertahankan, permintaan Ias), Value. Halaman Classic tidak punya tab; mode Classic yang tersimpan dialihkan ke Disc di panel ini (panel kompak Custom Canvas tetap lengkap).
 - Belum: lebar 310dp (sekarang 376dp, isi picker berukuran tetap 344dp), menu bentuk pemilih (kotak/segitiga/lingkaran), tombol "tambah warna", baris "Memory colours / Clear" dan "Base colours" gaya asli (sekarang History + palet bawaan), halaman setelan warna (`layout_quse_setting`: mode HSV/RGB, sensitivitas, dll). Belum dikompilasi lokal.
+
+## 2026-12-21 — Fase 4c (tahap 2): lebar 310dp, menu bentuk, tombol tambah
+- Panel warna di sisi bar kiri lebar 310dp (`BesideWidth`). Halaman Disc/Value/Harmony/Classic memakai ukuran picker kompak (260dp) di tengah panel, dengan model warna Philia tetap jalan. Di bawah Disc/Classic: tombol "•••" (menu Circle/Square, Classic kembali lewat sini) dan tombol "+" (taruh warna ke slot kosong pertama palet bawaan). Di bawahnya tetap History + palet bawaan. Tab Disc menyala juga saat Classic. Palettes memakai daftar kompak.
+- Belum: nama baris asli "Memory colours"/"Base colours", setelan warna (`layout_quse_setting`), ukuran tepat 300dp tinggi picker. Belum dikompilasi lokal.
