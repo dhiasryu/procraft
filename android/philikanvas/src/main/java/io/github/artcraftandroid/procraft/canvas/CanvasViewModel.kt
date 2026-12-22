@@ -9830,6 +9830,48 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         if (switchModes(ModeButton.Adjustments)) toggle(Panel.ADJUSTMENTS)
     }
 
+    /** A tool's button pressed while an adjustment (Liquify, say) is open: the adjustment ends, keeping its work, and the tool goes on. */
+    fun leaveAdjustment() {
+        if (adjustment != null) endAdjustment(true)
+    }
+
+    /** The Liquify button: closes Liquify when it is open, otherwise opens it (ending any other mode). */
+    fun toggleLiquify() {
+        if (adjustment == Adjustment.LIQUIFY) endAdjustment(true) else startAdjustment(Adjustment.LIQUIFY)
+    }
+
+    /** The Filter button: Liquify open gives way to it, the filter's own adjustment closes as before. */
+    fun filterPressed() {
+        if (adjustment == Adjustment.LIQUIFY) endAdjustment(true)
+        adjustmentsPressed()
+    }
+
+    /** The eyedropper button: pressed again, it lets the next touch paint again. */
+    fun toggleEyedropper() {
+        if (pickNext) {
+            pickNext = false
+        } else {
+            leaveAdjustment()
+            runQuickAction(QuickAction.EYEDROPPER, Offset.Zero)
+        }
+    }
+
+    /** The guides button: pressed again, the guide editor closes keeping the guide. */
+    fun toggleGuideEditor() {
+        if (guideEditing) closeGuideEditor(true) else {
+            leaveAdjustment()
+            openGuideEditor()
+        }
+    }
+
+    /** The text button: pressed again, the text being edited is done. */
+    fun toggleText() {
+        if (textInfo != null) endText(true) else {
+            leaveAdjustment()
+            addText()
+        }
+    }
+
     // ---- selection ----
 
     /** The selection button: opens the selection tool, or closes it letting go of the selection. */

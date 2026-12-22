@@ -274,17 +274,17 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
     /** What the button does: the Philia function where there is one, otherwise a note that it is not there yet. */
     fun run(vm: CanvasViewModel) {
         when (this) {
-            EYEDROPPER -> vm.runQuickAction(QuickAction.EYEDROPPER, Offset.Zero)
+            EYEDROPPER -> vm.toggleEyedropper()
             REFERENCE -> vm.runQuickAction(QuickAction.REFERENCE, Offset.Zero)
-            LIQUIFY -> vm.runQuickAction(QuickAction.LIQUIFY, Offset.Zero)
+            LIQUIFY -> vm.toggleLiquify()
             MOVE -> vm.toggleTransform()
             SELECTION -> vm.toggleSelecting()
-            FILTER -> vm.adjustmentsPressed()
-            BUCKET -> vm.runQuickAction(QuickAction.FILL_LAYER, Offset.Zero)
-            SHAPE -> vm.runQuickAction(QuickAction.QUICKSHAPE, Offset.Zero)
-            TEXT -> vm.addText()
-            SYMMETRY -> vm.runQuickAction(QuickAction.GUIDE_SYMMETRY, Offset.Zero)
-            GUIDES -> vm.openGuideEditor()
+            FILTER -> vm.filterPressed()
+            BUCKET -> { vm.leaveAdjustment(); vm.runQuickAction(QuickAction.FILL_LAYER, Offset.Zero) }
+            SHAPE -> { vm.leaveAdjustment(); vm.runQuickAction(QuickAction.QUICKSHAPE, Offset.Zero) }
+            TEXT -> vm.toggleText()
+            SYMMETRY -> { vm.leaveAdjustment(); vm.runQuickAction(QuickAction.GUIDE_SYMMETRY, Offset.Zero) }
+            GUIDES -> vm.toggleGuideEditor()
             // needs the engine or its own panel: the button is here, the function comes later
             GRADIENT -> {
                 vm.gradientOpen = !vm.gradientOpen

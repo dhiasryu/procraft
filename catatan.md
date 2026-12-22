@@ -460,3 +460,7 @@ Branch: `Philia-kanvas-New-UI`
 ## 2026-12-22 — Header setelan kuas dan tombol tool
 - `PaintBrushSettings.kt`: tombol + dan × satu `RingButton` (32dp, garis 1.5dp, digambar di tengah). Dulu + berupa teks (miring ke bawah) dan × beda ukuran.
 - `CanvasViewModel.toolPressed`: setelan kuas yang menumpuk di panel kuas ikut tertutup saat tombol tool ditekan lagi (dulu hanya panel kuas yang tertutup, setelannya tetap).
+
+## 2026-12-22 — Tombol alat: tekan lagi menutup, alat lain menggantikan
+- `CanvasViewModel`: `toggleLiquify`, `filterPressed`, `toggleEyedropper`, `toggleGuideEditor`, `toggleText`, `leaveAdjustment`. Liquify ditekan lagi menutupnya (hasil disimpan). Liquify terbuka lalu alat lain ditekan: Liquify ditutup dan alat itu jalan.
+- `PaintChrome.kt` `BarTool.run` memakai fungsi itu. Move, Selection, Referensi, Symmetry sudah toggle dari aturan `mode_switch` di core.
