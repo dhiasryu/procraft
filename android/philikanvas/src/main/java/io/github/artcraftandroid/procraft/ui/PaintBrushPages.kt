@@ -20,6 +20,8 @@ internal sealed class ARow {
     /** A setting the engine does not have yet. */
     class Missing(val label: String, val kind: MissingKind, val options: List<String> = emptyList()) : ARow()
     class Note(val text: String) : ARow()
+    /** The size or opacity slider of the left bar (the brush in use), the same one: moved here it moves there. */
+    class Live(val opacity: Boolean) : ARow()
 }
 
 internal enum class MissingKind { SLIDER, TOGGLE, PICK, FIELD }
@@ -59,7 +61,7 @@ internal val ASLI_PAGES: List<APage> by lazy {
         // 线条
         APage("Line", listOf(
             ASection("Line properties", listOf(
-                s("max_size", "Brush size", Shown.SIZE), s("max_opacity", "Opacity"), s("flow", "Flow"), s("spacing", "Spacing"), missingToggle("Ribbon"),
+                ARow.Live(false), ARow.Live(true), s("flow", "Flow"), s("spacing", "Spacing"), missingToggle("Ribbon"),
             )),
             ASection("Dynamics", listOf(s("jitter_size", "Size random"), s("jitter_opacity", "Flow random"), s("spacing_jitter", "Spacing random"))),
             ASection("Jitter correction", listOf(s("streamline", "Smoothing"), s("stabilization", "Stabilization"), s("motion_filtering", "Motion filtering"))),
@@ -165,7 +167,7 @@ internal val ASLI_PAGES: List<APage> by lazy {
                 ARow.Pick("cursor_outline", "Paint style", listOf("None", "Contrast", "Active color")),
                 ARow.Pick("hover_fill", "Hover style", listOf("None", "Shape", "All")),
             )),
-            ASection("Brush attributes", listOf(s("max_size", "Brush maximum size", Shown.SIZE), t("orient_to_screen", "Orient to screen"), s("smudge_pull", "Smudge pull"))),
+            ASection("Brush attributes", listOf(s("max_size", "Brush maximum size", Shown.SIZE), s("max_opacity", "Brush maximum opacity"), t("orient_to_screen", "Orient to screen"), s("smudge_pull", "Smudge pull"))),
             ASection("More", listOf(
                 studio(StudioControl.Disclosure("Metallic", listOf(
                     StudioControl.Slider("metallic_amount", "Amount", Shown.METAL), StudioControl.Source("Metallic Source", SourceKind.METALLIC),

@@ -125,6 +125,11 @@ private fun RowView(vm: CanvasViewModel, row: ARow) {
         is ARow.Pick -> ListBox(row.label, row.options, vm.studio(row.key).roundToInt(), true) { vm.setStudio(row.key, it.toFloat()) }
         is ARow.Blend -> BlendField(vm, row)
         is ARow.Studio -> StudioRow(vm, row.control)
+        is ARow.Live -> {
+            val v = if (row.opacity) vm.opacity else vm.size
+            val text = if (row.opacity) "${(v * 100).roundToInt()}%" else vm.sizePixels(v)?.toString() ?: "${(v * 100).roundToInt()}%"
+            SliderRow(if (row.opacity) "Opacity" else "Brush size", v, Shown.PERCENT, 16f, true, null, text, typable = row.opacity) { if (row.opacity) vm.changeOpacity(it) else vm.changeSize(it) }
+        }
         is ARow.Missing -> when (row.kind) {
             MissingKind.SLIDER -> SliderRow(row.label, 0f, Shown.PERCENT, 16f, false, null) { }
             MissingKind.TOGGLE -> SwitchRow(row.label, false, false) { }
@@ -136,7 +141,7 @@ private fun RowView(vm: CanvasViewModel, row: ARow) {
 }
 
 @Composable
-private fun SliderRow(label: String, value: Float, shown: Shown, most: Float, enabled: Boolean, extras: KeypadExtras?, onChange: (Float) -> Unit) {
+private fun SliderRow(label: String, value: Float, shown: Shown, most: Float, enabled: Boolean, extras: KeypadExtras?, text: String? = null, typable: Boolean = true, onChange: (Float) -> Unit) {
     val both = shown == Shown.BOTH || shown == Shown.FOLLOW || shown == Shown.GRADE
     var typing by remember { mutableStateOf(false) }
     var pill by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
@@ -147,11 +152,11 @@ private fun SliderRow(label: String, value: Float, shown: Shown, most: Float, en
             Box(
                 Modifier.defaultMinSize(minWidth = 58.dp).height(24.dp).onGloballyPositioned { pill = it.boundsInWindow() }.clip(RoundedCornerShape(12.dp))
                     .background(if (typing) Pc.Accent else PillFill)
-                    .then(if (enabled) Modifier.clickable { typing = true } else Modifier).padding(horizontal = 10.dp),
+                    .then(if (enabled && typable) Modifier.clickable { typing = true } else Modifier).padding(horizontal = 10.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                val text = if (enabled || value != 0f) shownValue(value, shown, most) else "—"
-                Text(text, color = if (typing) Color.White else if (enabled) PillInk else OffInk, fontSize = 11.sp, maxLines = 1)
+                val shownText = text ?: if (enabled || value != 0f) shownValue(value, shown, most) else "—"
+                Text(shownText, color = if (typing) Color.White else if (enabled) PillInk else OffInk, fontSize = 11.sp, maxLines = 1)
                 if (typing) PillKeypad(label, pill, shown, most, extras, { onChange(it) }) { typing = false }
             }
         }

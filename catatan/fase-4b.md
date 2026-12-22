@@ -73,3 +73,9 @@
 
 ## 2026-12-22 — Perbaiki build setelan kuas
 - `PaintBrushControls.kt`: import `fillMaxSize` kurang (SourceCard). Build 51017202643 gagal.
+
+## 2026-12-22 — Setelan kuas: Brush size dan Opacity terhubung ke bar kiri
+- Salah paham sebelumnya: baris "Brush size" di halaman Line saya ikat ke `max_size` (ujung atas rentang ukuran kuas), jadi geser ke tengah malah mengubah rentang dan nilainya tampak terbalik. Sekarang baris itu adalah slider ukuran bar kiri (`vm.size`, tampil dalam piksel) dan "Opacity" adalah slider opacity bar kiri (`vm.opacity`): satu nilai, dua tempat.
+- `max_size` tetap ada di Attributes ("Brush maximum size"), `min_size` di Pressure ("Minimum diameter"). `max_opacity` kembali di Attributes.
+- Preview goresan menyesuaikan diri otomatis dari rentang ukuran (engine), jadi tidak berubah saat slider ukuran bar kiri digeser; ia berubah saat max/min size diubah.
+- Ukuran dalam piksel tidak bisa diketik (keypad hanya persen); opacity bisa.
