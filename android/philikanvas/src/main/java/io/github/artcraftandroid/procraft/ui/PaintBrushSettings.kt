@@ -31,6 +31,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
@@ -86,11 +88,7 @@ internal fun PaintBrushSettings(vm: CanvasViewModel) {
                     Box(Modifier.size(52.dp, 30.dp).clip(RoundedCornerShape(15.dp)).background(ChipFill), contentAlignment = Alignment.Center) {
                         Image(painterResource(R.mipmap.ic_brush), vm.studioName, colorFilter = ColorFilter.tint(HeadInk), modifier = Modifier.size(20.dp))
                     }
-                    Box(
-                        Modifier.padding(start = 6.dp).size(30.dp).clip(CircleShape).border(1.dp, TabInk, CircleShape)
-                            .clickable { vm.showNotice("A second brush is not available here yet") },
-                        contentAlignment = Alignment.Center,
-                    ) { Text("+", color = IconInk, fontSize = 20.sp) }
+                    RingButton(Modifier.padding(start = 8.dp), plus = true) { vm.showNotice("A second brush is not available here yet") }
                     Box(Modifier.weight(1f))
                     Box {
                         Image(
@@ -101,13 +99,7 @@ internal fun PaintBrushSettings(vm: CanvasViewModel) {
                             DropdownMenuItem(text = { Text("Cancel changes") }, onClick = { menu = false; vm.closeStudio(keep = false) })
                         }
                     }
-                    Box(
-                        Modifier.padding(start = 8.dp).size(28.dp).clip(CircleShape).border(1.5.dp, IconInk, CircleShape)
-                            .clickable { vm.closeStudio(keep = true) },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Image(painterResource(R.mipmap.ic_close), "Close", colorFilter = ColorFilter.tint(IconInk), modifier = Modifier.size(16.dp))
-                    }
+                    RingButton(Modifier.padding(start = 8.dp), plus = false) { vm.closeStudio(keep = true) }
                 }
                 Row(Modifier.fillMaxSize()) {
                     // the pages down the left; the open one on a chip
@@ -173,5 +165,25 @@ private fun PageControls(vm: CanvasViewModel, page: APage) {
         Modifier.fillMaxSize().kineticVerticalScroll(rememberScrollState()).padding(bottom = 24.dp),
     ) {
         AsliPageView(vm, page)
+    }
+}
+
+/** The header's round buttons, one size and one stroke: a plus (a second brush) or a cross (close), both drawn so they sit in the middle. */
+@Composable
+private fun RingButton(modifier: Modifier, plus: Boolean, onClick: () -> Unit) {
+    val ink = IconInk
+    Canvas(modifier.size(32.dp).clip(CircleShape).clickable(onClick = onClick)) {
+        val w = 1.5.dp.toPx()
+        val c = Offset(size.width / 2f, size.height / 2f)
+        drawCircle(ink, size.minDimension / 2f - w / 2f, c, style = Stroke(w))
+        val r = 6.dp.toPx()
+        if (plus) {
+            drawLine(ink, Offset(c.x - r, c.y), Offset(c.x + r, c.y), w, cap = StrokeCap.Round)
+            drawLine(ink, Offset(c.x, c.y - r), Offset(c.x, c.y + r), w, cap = StrokeCap.Round)
+        } else {
+            val d = r * 0.8f
+            drawLine(ink, Offset(c.x - d, c.y - d), Offset(c.x + d, c.y + d), w, cap = StrokeCap.Round)
+            drawLine(ink, Offset(c.x - d, c.y + d), Offset(c.x + d, c.y - d), w, cap = StrokeCap.Round)
+        }
     }
 }

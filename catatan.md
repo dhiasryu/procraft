@@ -456,3 +456,7 @@ Branch: `Philia-kanvas-New-UI`
 
 ## 2026-12-22 — Perbaiki build 4d
 - `PaintLayerPanel.kt:415`: `r.switchOn` bertipe `Boolean?`, `SettingRow.checked` butuh `Boolean`. Jadi `r.switchOn == true`. Build gagal run 50994233906.
+
+## 2026-12-22 — Header setelan kuas dan tombol tool
+- `PaintBrushSettings.kt`: tombol + dan × satu `RingButton` (32dp, garis 1.5dp, digambar di tengah). Dulu + berupa teks (miring ke bawah) dan × beda ukuran.
+- `CanvasViewModel.toolPressed`: setelan kuas yang menumpuk di panel kuas ikut tertutup saat tombol tool ditekan lagi (dulu hanya panel kuas yang tertutup, setelannya tetap).

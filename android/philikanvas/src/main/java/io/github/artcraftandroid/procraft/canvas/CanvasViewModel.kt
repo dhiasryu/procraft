@@ -5796,6 +5796,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun toolPressed(tool: ToolKind) {
+        // the brush settings stacked over the brush panel close with it: the tool's button closes what its tool opened
+        if (studioOpen && panel == Panel.BRUSHES) closeStudio(true)
         // leaving a mode for a tool keeps what it made, and only picks the tool
         if (!switchModes(ModeButton.Tool)) {
             select(tool)
