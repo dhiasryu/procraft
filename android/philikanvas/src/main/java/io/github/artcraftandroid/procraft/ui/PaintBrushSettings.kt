@@ -76,7 +76,7 @@ private val IconInk get() = if (Pc.light) Color(0xFF444444) else Color(0xFFDDDDD
 private val SettingsWidth = 405.dp
 private val SettingsMaxHeight = 779.dp
 private val HeaderHeight = 47.dp
-private val TabsWidth = 88.dp
+private val TabsWidth = 103.dp
 private val StrokeHeight = 70.dp
 
 /**
@@ -125,20 +125,20 @@ internal fun PaintBrushSettings(vm: CanvasViewModel) {
                 }
                 Row(Modifier.fillMaxSize()) {
                     // the pages down the left; the open one on a chip
-                    Column(Modifier.width(TabsWidth).fillMaxHeight().padding(start = 19.dp, top = 4.dp)) {
+                    Column(Modifier.width(TabsWidth).fillMaxHeight().padding(start = 16.dp, top = 4.dp)) {
                         PAGES.forEachIndexed { i, p ->
                             val on = page == i
                             Box(
-                                Modifier.width(69.dp).height(39.dp).padding(bottom = 0.dp).clip(RoundedCornerShape(6.dp))
+                                Modifier.width(72.dp).height(33.dp).clip(RoundedCornerShape(6.dp))
                                     .background(if (on) ChipFill else Color.Transparent).clickable { page = i },
                                 contentAlignment = Alignment.CenterStart,
                             ) {
-                                Text(p.name, color = if (on) TabOnInk else TabInk, fontSize = 12.sp, maxLines = 1, modifier = Modifier.padding(start = 10.dp))
+                                Text(p.name, color = if (on) TabOnInk else TabInk, fontSize = 12.sp, maxLines = 1, modifier = Modifier.padding(start = 8.dp))
                             }
-                            androidx.compose.foundation.layout.Spacer(Modifier.height(12.dp))
+                            androidx.compose.foundation.layout.Spacer(Modifier.height(10.dp))
                         }
                     }
-                    Column(Modifier.fillMaxSize().padding(end = 19.dp)) {
+                    Column(Modifier.fillMaxSize().padding(end = 16.dp)) {
                         StrokeView(vm)
                         PageControls(vm, PAGES[page])
                     }
@@ -195,13 +195,13 @@ private fun PageControls(vm: CanvasViewModel, page: Page) {
                     Text(it, color = HeadInk, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.padding(start = 2.dp, top = 18.dp, bottom = 6.dp))
                 }
                 section.controls.forEach { control ->
-                    Box(Modifier.padding(vertical = 3.dp)) { StudioControlView(vm, control) }
+                    Box(Modifier.padding(vertical = 3.dp)) { AsliControl(vm, control) }
                 }
             }
             // the rows plugins that are on add to Properties, each under its own label
             if (tab.name == "Properties") for (row in vm.pluginBrushControls()) {
                 Text(row.label, color = HeadInk, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.padding(start = 2.dp, top = 18.dp, bottom = 6.dp))
-                StudioControlView(vm, StudioControl.Choice(row.key, row.choices))
+                AsliControl(vm, StudioControl.Choice(row.key, row.choices))
             }
         }
     }

@@ -619,7 +619,7 @@ private val ModeListInk = Color(0xFF393939)
 private val ModeListGlyph = Color(0xFF7F7F7F)
 
 /** A slider's value as it reads. */
-private fun shownValue(v: Float, shown: Shown, most: Float = 16f): String {
+internal fun shownValue(v: Float, shown: Shown, most: Float = 16f): String {
     // between ends that read by name, a value never rounds onto an end (0.996 reads 99%)
     val between = "${(v * 100).roundToInt().coerceIn(1, 99)}%"
     val belowTop = "${(v * 100).roundToInt().coerceAtMost(99)}%"
@@ -1234,7 +1234,7 @@ class KeypadExtras(
 )
 
 /** What studio control [key]'s keypad offers besides typing, as its brush holds it; none if nothing. */
-private fun keypadExtras(vm: CanvasViewModel, key: String): KeypadExtras? {
+internal fun keypadExtras(vm: CanvasViewModel, key: String): KeypadExtras? {
     val e = sliderExtras(key)
     if (!e.pressure && !e.tilt) return null
     return KeypadExtras(
