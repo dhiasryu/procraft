@@ -33,8 +33,8 @@ private val BarFill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF2F2F2
 private val TabFill get() = if (Pc.light) Color(0xFFE0E0E0) else Color(0xFF3A3A3A)
 private val Ink get() = if (Pc.light) Color(0xFF444444) else Color(0xFFDDDDDD)
 
-/** The transform bar's width in the original (view2, 415). */
-private val BarWidth = 415.dp
+/** The transform bar: the original's (view2) 415, widened for the two buttons Philia has besides. */
+private val BarWidth = 468.dp
 
 /**
  * The transform tool's bottom bar as the original draws it (layout_xuanqu_setting_view, view2): the
@@ -46,6 +46,8 @@ private val BarWidth = 415.dp
 fun PaintTransformBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     val popup = vm.transformPopup
     Box(modifier.fillMaxSize()) {
+        // the four arrows that nudge the picture (layout_xuanqu_move); the engine has no nudge yet
+        NudgePad(vm, Modifier.align(Alignment.TopEnd).padding(top = Pc.barDrop + TopHeight + 60.dp, end = 12.dp))
         Column(
             Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 21.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -68,7 +70,11 @@ fun PaintTransformBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                     }
                 }
                 Row(Modifier.fillMaxWidth().height(52.dp)) {
-                    Box(Modifier.weight(1f)) { TfButton(PcIcons.Snapping, "Align", selected = popup == TransformPopup.SNAPPING) { vm.transformPopup = if (popup == TransformPopup.SNAPPING) TransformPopup.NONE else TransformPopup.SNAPPING } }
+                    if (vm.transformKind == TransformKind.WARP) {
+                        Box(Modifier.weight(1f)) { TfButton(PcIcons.AdvancedMesh, "Mesh", selected = vm.advancedMesh) { vm.toggleAdvancedMesh() } }
+                    } else {
+                        Box(Modifier.weight(1f)) { TfButton(PcIcons.Snapping, "Align", selected = popup == TransformPopup.SNAPPING) { vm.transformPopup = if (popup == TransformPopup.SNAPPING) TransformPopup.NONE else TransformPopup.SNAPPING } }
+                    }
                     Box(Modifier.weight(1f)) {
                         TfButton(PcIcons.Interpolation, interpolationName(vm.interpolation, short = true), selected = popup == TransformPopup.INTERPOLATION) {
                             vm.transformPopup = if (popup == TransformPopup.INTERPOLATION) TransformPopup.NONE else TransformPopup.INTERPOLATION
@@ -76,6 +82,8 @@ fun PaintTransformBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                     }
                     Box(Modifier.weight(1f)) { TfButton(PcIcons.FlipHorizontal, "Horizontal") { vm.transformAction(TransformAction.FLIP_HORIZONTAL) } }
                     Box(Modifier.weight(1f)) { TfButton(PcIcons.FlipVertical, "Vertical") { vm.transformAction(TransformAction.FLIP_VERTICAL) } }
+                    Box(Modifier.weight(1f)) { TfButton(PcIcons.Rotate45, "Rotate 45") { vm.transformAction(TransformAction.ROTATE45) } }
+                    Box(Modifier.weight(1f)) { TfButton(PcIcons.FitToCanvas, "Fit") { vm.transformAction(TransformAction.FIT_TO_CANVAS) } }
                     Box(Modifier.weight(1f)) { TfButton(PcIcons.TransformReset, "Reset") { vm.transformAction(TransformAction.RESET) } }
                     Box(Modifier.weight(1f)) { TfButton(PcIcons.CancelAdjust, "Cancel") { vm.endTransform(false) } }
                     Box(Modifier.weight(1f)) { TfButton(PcIcons.DoneTick, "OK") { vm.endTransform(true) } }
@@ -100,5 +108,28 @@ private fun TfButton(icon: ImageVector, label: String, selected: Boolean = false
             Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(28.dp))
             Text(label, color = tint, fontSize = 10.sp, maxLines = 1, textAlign = TextAlign.Center)
         }
+    }
+}
+
+/** The nudge pad: up, left, right and down, 35 across each. Needs the engine (nothing moves the picture by a step yet). */
+@Composable
+private fun NudgePad(vm: CanvasViewModel, modifier: Modifier) {
+    val cell = 35.dp
+    val say = { vm.showNotice("Nudge needs the engine") }
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        NudgeKey("\u25B2", cell, say)
+        Row {
+            NudgeKey("\u25C0", cell, say)
+            Box(Modifier.size(cell))
+            NudgeKey("\u25B6", cell, say)
+        }
+        NudgeKey("\u25BC", cell, say)
+    }
+}
+
+@Composable
+private fun NudgeKey(glyph: String, size: androidx.compose.ui.unit.Dp, onClick: () -> Unit) {
+    Box(Modifier.padding(2.dp).size(size).clip(RoundedCornerShape(6.dp)).background(BarFill).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+        Text(glyph, color = Ink, fontSize = 11.sp)
     }
 }

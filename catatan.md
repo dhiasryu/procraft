@@ -407,3 +407,7 @@ Branch: `Philia-kanvas-New-UI`
 ## 2026-12-22 — Fase 4e (tahap 3): tombol Reference
 - Tombol Reference di bar kiri kini membuka/menutup jendela Reference Philia (`QuickAction.REFERENCE`, menyala bila `vm.referenceOn`). Dari `f4e-reference.jpg` jendela asli: kecil, judul "Reference" dengan gerigi dan X, kisi gambar, tab Image/Canvas, pegangan ubah ukuran; Ias bilang cara kerjanya hampir sama dengan Philia, jadi `ReferenceUi.kt` dipakai apa adanya. Belum: penyamaan tampilan jendela dengan asli.
 - Gradient Fill tetap "not available yet": engine belum punya isi gradien interaktif (butuh engine). Asli: bar bawah tab Current layer/Reference layer/All layers, tombol Linear, Radial, Settings. Belum dikompilasi lokal.
+
+## 2026-12-22 — Fase 4e (tahap 4): sisa transformasi dan tampilan Gradient
+- Bar transformasi: ditambah tombol Philia Rotate 45 dan Fit (bar jadi 468dp), tombol Mesh (Advanced Mesh) menggantikan Align saat tab Warp, dan empat tombol panah geser halus di kanan atas (tampilan saja; tekan = pesan "Nudge needs the engine", engine belum punya geser per langkah). Fungsi transformasi Philia tidak diubah.
+- Baru `ui/PaintGradientBar.kt` (dari `f4e-gradient.jpg`, `layout_gradient_opt`): tab Current layer / Reference layer / All layers, tombol Linear, Radial, Settings. Tombol Gradient di bar kiri menyala dan membuka bar ini (`vm.gradientOpen`); isi gradien belum ada (butuh engine), Settings juga. Belum: Create canvas di transformasi, daftar gradien (`item_gradient`, `layout_gradient_map`). Belum dikompilasi lokal.

@@ -223,6 +223,8 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         if (vm.selecting && !vm.barsHidden) PaintSelectionBar(vm)
         // the transform tool's bottom bar (xuanqu view2), in place of the old floating toolbar
         if (vm.transforming && !vm.barsHidden) PaintTransformBar(vm)
+        // the gradient fill's bar (layout_gradient_opt): its look only, for now
+        if (vm.gradientOpen && !vm.selecting && !vm.transforming && !vm.barsHidden) PaintGradientBar(vm)
         // a slider's panel sits by its slider, its foot on the track's foot
         vm.sliderPanel?.let { which ->
             val below = if (which == CanvasViewModel.SliderPanel.SIZE) SeekFrame else 0.dp
@@ -269,13 +271,18 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
             SYMMETRY -> vm.runQuickAction(QuickAction.GUIDE_SYMMETRY, Offset.Zero)
             GUIDES -> vm.openGuideEditor()
             // needs the engine or its own panel: the button is here, the function comes later
-            LEAF, GRADIENT, ANIMATION, IMPORT, THREE_D -> vm.showNotice("$label is not available yet")
+            GRADIENT -> {
+                vm.gradientOpen = !vm.gradientOpen
+                if (vm.gradientOpen) vm.showNotice("Gradient fill needs the engine; the bar is a preview")
+            }
+            LEAF, ANIMATION, IMPORT, THREE_D -> vm.showNotice("$label is not available yet")
         }
     }
 
     fun active(vm: CanvasViewModel) = when (this) {
         MOVE -> vm.transforming
         REFERENCE -> vm.referenceOn
+        GRADIENT -> vm.gradientOpen
         SELECTION -> vm.selecting || vm.hasSelection
         FILTER -> vm.panel == Panel.ADJUSTMENTS || vm.adjustment != null || vm.opacityLayer != null || vm.recoloring
         else -> false

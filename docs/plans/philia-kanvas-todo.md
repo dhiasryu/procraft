@@ -86,8 +86,8 @@ Belum:
 - `layout_xuanqu_more_setting`: menu kecil (Invert, saklar Sawtooth optimize). `layout_xuanqu_move`: empat kotak panah (kiri, atas, kanan, bawah) untuk geser halus. `layout_xuanqu_select`: daftar pilihan.
 - Reference: `layout_pic_reference`. Gradient: `layout_gradient_opt`, `layout_gradient_map`, `item_gradient`, `dialog_gradient_fill_guide`.
 - Screenshot yang dibutuhkan (nama `f4e-...` di `docs/screenshots/asli/`): panel seleksi terbuka, panel transformasi, panel Reference, panel Gradient Fill.
-- [ ] `layout_xuanqu_setting_view`, `layout_xuanqu_move`, crop, transform. Tool Move/Selection di bar sudah memanggil fungsi lama.
-- [ ] Reference (`ic_facsimile`), Gradient Fill (`ic_gradient_fill_line`).
+- [x] Bar seleksi (`PaintSelectionBar.kt`), bar transformasi (`PaintTransformBar.kt`), tombol Reference (jendela Philia), bar Gradient (`PaintGradientBar.kt`, tampilan saja).
+- [ ] Sisa 4e: isi Gradient Fill (butuh engine) + daftar gradien, Cut seleksi (butuh engine), geser halus transformasi (butuh engine), Create canvas, crop, penyamaan jendela Reference dengan asli.
 
 ### Fase 4f: filter dan kurva
 - [ ] `FilterActivity`, `layout_filter_setting`, `layout_filter_pattern`.

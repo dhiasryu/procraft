@@ -1408,6 +1408,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         }
     /** The feather popover's amount, 0..1. */
     var featherAmount by mutableFloatStateOf(0f)
+
+    /** The gradient fill's bar is open (its look only: the engine has no gradient fill yet). */
+    var gradientOpen by mutableStateOf(false)
         private set
     var savedSelections by mutableStateOf(0)
         private set
