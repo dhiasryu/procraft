@@ -1654,14 +1654,11 @@ impl CanvasSession {
                 })
                 .collect()
         };
-        let made = || self.shared.lock().canvas.as_deref().map_or(0, procraft_gpu::Canvas::steps_made);
-        let before = made();
         self.close_polygon(window, join);
-        // the step that closed it, to open it again by undo while the tool is open
-        let step = self.shared.lock().canvas.as_deref().and_then(procraft_gpu::Canvas::undo_step);
+        // (what closed it is not opened again by undo: undo takes the selection back and leaves it so, as in the original)
         let mut t = self.touches();
         t.freehand_reopened = None;
-        t.freehand_closed = step.filter(|_| made() > before).map(|step| ClosedFreehand { step, path, steps });
+        t.freehand_closed = None;
     }
 
     /// A transform open (each touch works its box) or not.
