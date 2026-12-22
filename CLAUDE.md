@@ -24,7 +24,7 @@ Aturan kerja utama ada di `AGENT.md`. Baca dan ikuti semuanya.
 - `docs/references/ibis-paint-x-analysis.md`: analisis Ibis Paint.
 - `rencana-timelapse-stroke.md`: timelapse dari log goresan (dikerjakan di branch `timelapse-stroke`).
 - `rencana-3d.md`: ide fitur 3D ringan (belum dikerjakan).
-- `catatan.md`: log perubahan per tanggal. Tambah entri baru di bawah setelah kerja.
+- `catatan.md`: daftar isi log perubahan. Log ada di `catatan/fase-*.md`, satu berkas per fase. Tambah entri baru di bawah berkas fase yang dikerjakan, jangan ke `catatan.md`.
 
 ## Aturan penting dari rencana UI (ringkas)
 - Jangan ubah: logo, nama app, package, engine Rust, bahasa. Teks pakai string Philia Kanvas, bukan teks Mandarin.

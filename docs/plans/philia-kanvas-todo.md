@@ -2,7 +2,7 @@
 
 Dokumen ini membuat chat baru bisa lanjut tanpa riwayat chat lama. Baca bersama:
 `CLAUDE.md`, `AGENT.md`, `docs/plans/philia-kanvas-ui-parity-plan.md` (tabel progres di atas),
-`catatan.md` (log per tanggal), `apk-artwork/FASE1_UI_MAPPING.md`, `apk-artwork/BRUSH_SETTINGS_KEY.md`.
+`catatan.md` (daftar isi; log per fase di `catatan/`), `apk-artwork/FASE1_UI_MAPPING.md`, `apk-artwork/BRUSH_SETTINGS_KEY.md`.
 
 Tanda: `[x]` selesai, `[ ]` belum, `[~]` sebagian atau perkiraan.
 
@@ -24,7 +24,7 @@ Tanda: `[x]` selesai, `[ ]` belum, `[~]` sebagian atau perkiraan.
 - Engine hanya dipanggil lewat `CanvasViewModel`. Fitur butuh engine yang belum ada: siapkan UI, tandai "butuh engine".
 - Rust: tanpa `unwrap`/`expect`/`panic`/indexing di luar tes. Fungsi bantu di blok `#[uniffi::export]` ikut diekspor ke Kotlin; taruh fungsi biasa di luar blok itu. Job "Rust" di `ci.yml` sudah lama merah; jangan dijadikan ukuran.
 - Urutan kerja yang disetujui: cek `apk-artwork` dulu (layout XML, `values`, smali). Baru bila kurang, tanya atau minta screenshot. Jangan menebak dari screenshot lebih dulu.
-- Setelah tiap langkah: tambah entri di `catatan.md`, perbarui tabel progres di plan, cek jumlah kurung kurawal/biasa seimbang pada file Kotlin yang diubah (tidak ada kompilator lokal).
+- Setelah tiap langkah: tambah entri di `catatan/fase-X.md`, perbarui tabel progres di plan, cek jumlah kurung kurawal/biasa seimbang pada file Kotlin yang diubah (tidak ada kompilator lokal).
 - Pekerjaan tidak boleh disebut selesai sebelum CI hijau dan pengguna menyetujui hasilnya (screenshot di `docs/screenshots/asli|philia`, daftar di `docs/screenshots/README.md`).
 - Fix dari ProCraft v0.0.9-beta hanya di Fase 8. Tema: ikut sistem secara default, manual terang/gelap di pengaturan (Fase 5); aksen `#F65776`.
 - Perangkat pengguna: Samsung A04s, DPI layar diatur 600 (layout ≈605dp lebar, jadi varian `sw600dp` yang dipakai; screenshot 720px lebar ≈1,2 px/dp). Layar penuh (immersive); app asli menampilkan bar sistem, jadi margin bawah bar kiri ditambah 40dp.

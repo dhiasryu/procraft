@@ -2,8 +2,6 @@
 
 Tanggal: 2026-12-22. Branch: Philia-kanvas-New-UI.
 
-(Tempel ke bawah `catatan.md`; berkas itu terlalu besar untuk ditulis ulang lewat API.)
-
 ## Yang dikerjakan
 - `PaintLayerPanel.kt` baru: panel layer ala `layout_layer_manager.xml`, `fragment_layer.xml`, `item_layer.xml`, `item_layer_bg.xml`, `layout_layer_setting.xml`.
 - Kepala: tombol tambah di kiri. Di kanan: grup, kunci, clipping mask, alpha lock, onion skin. Dengan layer terpilih (swipe kanan): grup, gabung, hapus.
@@ -19,3 +17,6 @@ Tanggal: 2026-12-22. Branch: Philia-kanvas-New-UI.
 - Angkat layer ke luar panel, scroll otomatis saat geser, jepit dua baris untuk gabung: belum.
 - Ukuran (lebar 280dp, tinggi baris 52dp) tebakan: `layer_manger_view_width` dan `item_layergroup_height` tidak ada di `values-sw600dp`. Cocokkan dengan screenshot acuan.
 - Belum dicek compile. Cek CI `philikanvas.yml`.
+
+## 2026-12-22 — Perbaiki build 4d
+- `PaintLayerPanel.kt:415`: `r.switchOn` bertipe `Boolean?`, `SettingRow.checked` butuh `Boolean`. Jadi `r.switchOn == true`. Build gagal run 50994233906.

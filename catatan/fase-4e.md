@@ -1,0 +1,36 @@
+# Catatan: Fase 4e: seleksi, transformasi, referensi
+
+## 2026-12-22 — Fase 4e (tahap 1): bar seleksi gaya asli
+- Dari `f4e-seleksi.jpg`: bar seleksi asli = kotak gelap 280dp x 58dp di bawah tengah, lima tombol (Lasso, Add, Invert, Copy, Cut) ikon dan nama kecil, terpilih berwarna aksen, tanda sudut kecil di tombol yang membuka menu; chip "Clear selection" di kanan atas bawah bar atas. Transformasi (`f4e-transformasi.jpg`): tab Standard/Free/Distort/Warp lalu Align, Interpolation, Flip H, Flip V, Reset, Cancel, OK, plus empat tombol panah geser halus di kanan atas. Gradient (`f4e-gradient.jpg`): tab Current layer/Reference layer/All layers, lalu Linear, Radial, Settings. Reference (`f4e-reference.jpg`): jendela kecil "Reference" dengan gerigi dan X, kisi gambar, tab Image/Canvas, pegangan ubah ukuran.
+- Baru `ui/PaintSelectionBar.kt`, dipasang di `PaintChrome` bila `vm.selecting`; toolbar melayang lama disembunyikan bila `PAINT_FRAME`. Tombol bentuk membuka menu (Automatic, Freehand, Rectangle, Ellipse); Add membuka menu Add/Remove; tombol "More" memuat fitur Philia (Feather, Save & Load, Color Fill, X-Ray). Cut: belum ada fungsi ("not available yet"). Belum dikompilasi lokal.
+- Berikutnya: bar transformasi, gradient, Reference.
+
+## 2026-12-22 — Fase 4e (tahap 2): bar transformasi gaya asli
+- Baru `ui/PaintTransformBar.kt` (415dp, dari `f4e-transformasi.jpg` dan view2): tab Standard (Uniform), Free (Freeform), Distort, Warp; tombol Align (Snapping), Interpolation, Horizontal, Vertical, Reset, Cancel, OK. Align dan Interpolation membuka panel di atas bar (`SnappingMenu`, `InterpolationMenu`, kini `internal`). Dipasang di `PaintChrome` bila `vm.transforming`; toolbar melayang lama disembunyikan bila `PAINT_FRAME`.
+- Belum: empat tombol panah geser halus di kanan atas (`layout_xuanqu_move`), "Create canvas" (`tv_create_canvas`), Rotate 45 dan Fit to Canvas milik Philia (belum punya tombol di bar baru), Advanced Mesh untuk Warp. Belum dikompilasi lokal.
+
+## 2026-12-22 — Fase 4e (tahap 3): tombol Reference
+- Tombol Reference di bar kiri kini membuka/menutup jendela Reference Philia (`QuickAction.REFERENCE`, menyala bila `vm.referenceOn`). Dari `f4e-reference.jpg` jendela asli: kecil, judul "Reference" dengan gerigi dan X, kisi gambar, tab Image/Canvas, pegangan ubah ukuran; Ias bilang cara kerjanya hampir sama dengan Philia, jadi `ReferenceUi.kt` dipakai apa adanya. Belum: penyamaan tampilan jendela dengan asli.
+- Gradient Fill tetap "not available yet": engine belum punya isi gradien interaktif (butuh engine). Asli: bar bawah tab Current layer/Reference layer/All layers, tombol Linear, Radial, Settings. Belum dikompilasi lokal.
+
+## 2026-12-22 — Fase 4e (tahap 4): sisa transformasi dan tampilan Gradient
+- Bar transformasi: ditambah tombol Philia Rotate 45 dan Fit (bar jadi 468dp), tombol Mesh (Advanced Mesh) menggantikan Align saat tab Warp, dan empat tombol panah geser halus di kanan atas (tampilan saja; tekan = pesan "Nudge needs the engine", engine belum punya geser per langkah). Fungsi transformasi Philia tidak diubah.
+- Baru `ui/PaintGradientBar.kt` (dari `f4e-gradient.jpg`, `layout_gradient_opt`): tab Current layer / Reference layer / All layers, tombol Linear, Radial, Settings. Tombol Gradient di bar kiri menyala dan membuka bar ini (`vm.gradientOpen`); isi gradien belum ada (butuh engine), Settings juga. Belum: Create canvas di transformasi, daftar gradien (`item_gradient`, `layout_gradient_map`). Belum dikompilasi lokal.
+
+## 2026-12-22 — Seleksi: cara pakai seperti apk-artwork
+- Laporan Ias: tampilan dan isi menu seleksi sudah bagus, cara pakainya kurang nyaman. Jawaban Ias tentang lasso asli: mode seleksi meredupkan kanvas; mengusap dari titik awal membentuk bentuk; setelah jari diangkat seleksi langsung jadi; Add dan Remove sama saja dengan Philia.
+- `CanvasSurfaceView.onTouchEvent`: saat `vm.selecting` dan kind Freehand, ACTION_UP memanggil `vm.closeFreehand()` (tak perlu lagi mengetuk titik awal). `PaintChrome`: kanvas diredupkan (hitam 35%) selama mode seleksi belum punya seleksi. Belum dikompilasi lokal; perlu dicoba di HP (apakah redupnya pas, apakah lasso menutup benar).
+
+## 2026-12-22 — Lasso: menutup di engine saat jari diangkat
+- Pemanggilan `closeFreehand()` dari Kotlin saat ACTION_UP (commit `39ac453d`) dibuang; Ias bilang lasso masih tidak enak. Sebab dugaan: sentuhan diproses engine di utas lain, jadi Kotlin bisa menutup sebelum titik terakhir masuk. Kini `crates/core/src/touch.rs` (`select_step`, cabang Freehand): `done && moved` memanggil `close_freehand()` lalu mengirim `FreehandChanged` dan `SelectionChanged`. Ketuk titik demi titik dan ketuk titik awal untuk menutup tetap ada.
+- Tes Rust yang memeriksa jalur tetap terbuka setelah jari diangkat (`tests.rs` sekitar baris 13493, 13531, 7058) kini tidak sesuai dan harus direvisi (job Rust CI sudah merah, belum diperbaiki). Belum dikompilasi lokal.
+
+## 2026-12-22 — Seleksi: tampilan seperti asli (redup rata + semut berbaris)
+- Screenshot Ias (lasso Philia): kanvas penuh garis serong, tiap bentuk lasso punya garis putus-putus sendiri yang bertumpuk, jauh beda dari asli (`f4e-seleksi.jpg`: luar seleksi redup abu rata, dalam putih, satu garis semut hitam-putih di tepi gabungan). Juga: garis ikut zoom.
+- Kode asli: logika lasso ada di `libPaintLib.so` (simbol dilucuti, hanya 7 fungsi JNI bernama; sisi Java hanya memanggil), jadi perilaku ditiru dari screenshot dan cerita Ias, bukan dari kode.
+- Engine: `SelectionDisplay::Dim` baru (`selection.rs`, `frame.rs`, `lib.rs`: `DIM_COVERAGE` 0.4, `ANT_PERIOD_PT` 14). Bentuknya pita dengan periode 1e6 (hanya gelap rata) supaya shader pita dan mesh tidak diubah. Tepi seleksi bergaris (`selection.wgsl`): semut hitam-putih bergeser, ~2 piksel layar, tetap berukuran layar saat zoom (bagian shader mengukur dalam piksel jendela, jadi tak ikut zoom). Garis tepi dipakai untuk seluruh gabungan seleksi, bukan bentuk per bentuk.
+- Kotlin: `showSelectionLook` memakai `DIM` selama alat seleksi terbuka; `SelectionOverlay` tak lagi menggambar garis putus-putus per bentuk; redup kanvas sebelum ada seleksi 0.4. Belum dikompilasi lokal. Perlu dicek di HP: apakah garis tepi masih ikut zoom (bila ya, sebutkan persisnya apa yang membesar).
+
+## 2026-12-22 — Lasso: seleksi terbentuk langsung saat menggores
+- Ias: di apk asli seleksi langsung terbentuk saat jari menggores (sebelumnya baru jadi setelah jari diangkat). `crates/core/src/touch.rs`: `preview_freehand` (tiap ≤40 ms saat jalur tumbuh) membuat seleksi dari jalur yang ditutup dan digabung ke seleksi sebelum goresan (`selection_before`, tanpa langkah undo); saat jari diangkat seleksi sementara dikembalikan lalu `close_freehand()` mencatatnya sebagai satu langkah. Add/Remove ikut. Tidak berlaku di mode model 3D.
+- Kotlin: garis jalur lasso tidak digambar lagi; redup kanvas awal tidak ganda saat menggores. Catatan: membuat topeng poligon seluas kanvas tiap 40 ms bisa berat di kanvas besar; bila terasa lambat, naikkan batas 40 ms atau kerjakan hanya di kotak pembatas jalur. Belum dikompilasi lokal.

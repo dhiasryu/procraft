@@ -27,7 +27,7 @@ Nama lama "Procraft" masih ada di kode (package `io.github.artcraftandroid.procr
 1. [`CLAUDE.md`](CLAUDE.md) dan [`AGENT.md`](AGENT.md): aturan kerja di branch ini.
 2. [`docs/plans/philia-kanvas-todo.md`](docs/plans/philia-kanvas-todo.md): daftar kerja per fase dan fakta teknis.
 3. [`docs/plans/philia-kanvas-ui-parity-plan.md`](docs/plans/philia-kanvas-ui-parity-plan.md): rencana adaptasi dan tabel progres.
-4. [`catatan.md`](catatan.md): log perubahan per tanggal.
+4. [`catatan.md`](catatan.md): daftar isi log perubahan (berkas per fase di `catatan/`).
 
 ## Build
 
