@@ -155,6 +155,13 @@ Catatan: layar komunitas/cloud/kursus di APK bergantung pada server `net.huanci.
 6. Fase 7: Layar lain.
 7. Fase 8: Polish, screenshot comparison, verifikasi akhir.
 
+### 3.10 Fase 9 (usulan) — Engine dan optimasi
+Belum dimulai; butuh keputusan Ias untuk mencabut aturan 3 ("engine tidak diubah") khusus fase ini.
+- Kumpulkan semua item "butuh engine" dari 4b sampai 4j (`docs/plans/philia-kanvas-todo.md`) dan kerjakan di Rust: kuas ganda (pakai `Brush.secondary`), cat basah campuran, border, warna acak, rotasi acak, Hollow, Ribbon, tekstur terenkripsi, preview goresan yang mengikuti slider ukuran, isi Gradient Fill, Cut seleksi, geser halus transformasi.
+- Tiru fitur lewat perilaku yang teramati dan nama parameter di `apk-artwork/BRUSH_SETTINGS_KEY.md`. Jangan menyalin kode atau binary `libPaintLib.so` ke repo, dan jangan menerjemahkan pseudocode `native-code/` baris demi baris. Yang boleh diambil: gagasan umum, lalu ditulis sendiri.
+- Analisis apk-artwork untuk optimasi (survei smali dan daftar fungsi native; mis. `libtrack_prediction` untuk prediksi goresan, `libcolormanager`/`liblcms2` untuk warna, `libzstd` untuk berkas). Tulis temuan di `docs/references/apk-artwork-optimasi.md`, uji tiap ide di Philia Kanvas, ukur sebelum dipakai.
+- Hasil goresan tidak akan sama persis pikselnya dengan apk-artwork; targetnya mendekati.
+
 Setiap fase diakhiri commit, push ke `Philia-kanvas-New-UI`, build CI, dan laporan singkat hasil serta selisih yang tersisa.
 
 ## Catatan untuk Fase 8 (Polish): perbaikan dari ProCraft v0.0.9-beta

@@ -114,6 +114,9 @@ Belum:
 ### Fase 7: layar lain
 - [ ] Bagian 3.8 di plan (replay, ide gambar, kursus lokal, dsb.).
 
+### Fase 9 (usulan): engine dan optimasi
+- [ ] Belum dimulai. Perlu persetujuan Ias untuk mengubah engine. Isi dan syaratnya di bagian 3.10 plan (`philia-kanvas-ui-parity-plan.md`): kumpulkan semua item "butuh engine", tiru lewat perilaku (bukan salin kode apk-artwork), survei optimasi dari apk-artwork ke `docs/references/apk-artwork-optimasi.md`.
+
 ### Fase 8: polish
 - [ ] Perbaikan dari ProCraft v0.0.9-beta (catatan di plan): Mali GPU stalls, panel layer 70+ layer macet, memori cat basah, pena setelah hover, dsb. Fokus perangkat Android.
 - [ ] Sisa tebakan Fase 2: dialog Sort dan "Use Guide", folder berisi 3 item, tampilan di dalam folder, mode pilih, drawer, pencarian. Ikon awan dibiarkan. Fungsi replay di draft.
