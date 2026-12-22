@@ -451,3 +451,5 @@ Branch: `Philia-kanvas-New-UI`
 ## 2026-12-22 — Lasso: seleksi terbentuk langsung saat menggores
 - Ias: di apk asli seleksi langsung terbentuk saat jari menggores (sebelumnya baru jadi setelah jari diangkat). `crates/core/src/touch.rs`: `preview_freehand` (tiap ≤40 ms saat jalur tumbuh) membuat seleksi dari jalur yang ditutup dan digabung ke seleksi sebelum goresan (`selection_before`, tanpa langkah undo); saat jari diangkat seleksi sementara dikembalikan lalu `close_freehand()` mencatatnya sebagai satu langkah. Add/Remove ikut. Tidak berlaku di mode model 3D.
 - Kotlin: garis jalur lasso tidak digambar lagi; redup kanvas awal tidak ganda saat menggores. Catatan: membuat topeng poligon seluas kanvas tiap 40 ms bisa berat di kanvas besar; bila terasa lambat, naikkan batas 40 ms atau kerjakan hanya di kotak pembatas jalur. Belum dikompilasi lokal.
+## 2026-12-22 — Panel kuas tetap terbuka saat sentuh kanvas
+- `CanvasSurfaceView.kt`: engine diberi tahu "tidak ada panel terbuka" selagi panel kuas terbuka (PAINT_FRAME). Dulu engine menutup panel saat ketuk/geser di kanvas.
