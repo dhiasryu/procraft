@@ -1,0 +1,21 @@
+# Catatan Fase 4d (Layer)
+
+Tanggal: 2026-12-22. Branch: Philia-kanvas-New-UI.
+
+(Tempel ke bawah `catatan.md`; berkas itu terlalu besar untuk ditulis ulang lewat API.)
+
+## Yang dikerjakan
+- `PaintLayerPanel.kt` baru: panel layer ala `layout_layer_manager.xml`, `fragment_layer.xml`, `item_layer.xml`, `item_layer_bg.xml`, `layout_layer_setting.xml`.
+- Kepala: tombol tambah di kiri. Di kanan: grup, kunci, clipping mask, alpha lock, onion skin. Dengan layer terpilih (swipe kanan): grup, gabung, hapus.
+- Baris: mata (tap tampil/sembunyi, tahan solo), garis, thumbnail, nama, info mode dan opasitas bila tidak penuh, kunci, panah grup. Tap menjadikan layer aktif, tap layer aktif membuka setelan. Tahan dan geser menukar urutan. Geser kanan memilih.
+- Baris latar di bawah.
+- Halaman setelan: opasitas, mode campur, opsi layer (nama, mask, clipping, alpha lock, referensi, rasterize, gabung ke bawah, dan lain-lain), duplikat, hapus.
+- `PaintChrome.kt`: tombol Layers di bar atas membuka panel baru. `AppRoot.kt` tidak diubah.
+
+## Belum
+- Panel riwayat (daftar undo) belum dibuat. Belum dicek apakah engine punya daftar riwayat.
+- Onion skin: tombol ada, fungsi menunggu Fase 4i (animasi).
+- Tombol + tidak menawarkan jenis layer plugin dan layer filter (panel lama masih punya).
+- Angkat layer ke luar panel, scroll otomatis saat geser, jepit dua baris untuk gabung: belum.
+- Ukuran (lebar 280dp, tinggi baris 52dp) tebakan: `layer_manger_view_width` dan `item_layergroup_height` tidak ada di `values-sw600dp`. Cocokkan dengan screenshot acuan.
+- Belum dicek compile. Cek CI `philikanvas.yml`.

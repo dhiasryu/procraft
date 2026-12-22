@@ -11,6 +11,7 @@ import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableFloatStateOf
 import io.github.artcraftandroid.procraft.core.QuickAction
@@ -121,6 +122,9 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     fun save() = prefs.edit().putString("order", order.joinToString(",")).putString("on", on.joinToString(",")).apply()
     var more by remember { mutableStateOf(false) }
     var custom by remember { mutableStateOf(false) }
+    // the layer manager (phase 4d), opened by the top bar's layers button; it closes when another panel opens
+    var layersOpen by remember { mutableStateOf(false) }
+    LaunchedEffect(vm.panel) { if (vm.panel != null) layersOpen = false }
     // where the grid button is, and how big the menu and the frame are, to set the menu beside the button
     var gridMiddle by remember { mutableFloatStateOf(0f) }
     var rootTop by remember { mutableFloatStateOf(0f) }
@@ -140,7 +144,18 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             Modifier.align(Alignment.CenterStart).onGloballyPositioned { vm.sideBarOnWindow = it.boundsInWindow() },
             onGrid = { gridMiddle = it },
         ) { more = !more }
-        PaintTopBar(vm, Modifier.align(Alignment.TopEnd).padding(top = Pc.barDrop))
+        PaintTopBar(
+            vm,
+            layersOpen = layersOpen,
+            onLayers = {
+                layersOpen = !layersOpen
+                if (layersOpen) vm.closePanels()
+            },
+            modifier = Modifier.align(Alignment.TopEnd).padding(top = Pc.barDrop),
+        )
+        if (layersOpen && !vm.barsHidden) {
+            PaintLayerPanel(vm, Modifier.align(Alignment.TopEnd).padding(top = Pc.barDrop + TopHeight + 4.dp, end = 4.dp))
+        }
         if (more) {
             // a tap outside closes the menu
             Box(
@@ -298,7 +313,7 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
 
 /** top_setting_rootView: undo, redo, a line, layers, settings and close, in a bar 40dp high. */
 @Composable
-private fun PaintTopBar(vm: CanvasViewModel, modifier: Modifier) {
+private fun PaintTopBar(vm: CanvasViewModel, layersOpen: Boolean, onLayers: () -> Unit, modifier: Modifier) {
     Row(
         modifier.height(TopHeight).clip(RoundedCornerShape(bottomStart = BarCorner)).background(BarFill).keepsItsTouches()
             .padding(horizontal = 6.dp),
@@ -306,7 +321,7 @@ private fun PaintTopBar(vm: CanvasViewModel, modifier: Modifier) {
     ) {
         TopIcon(R.mipmap.ic_undo, "Undo", enabled = vm.canUndo) { vm.undo() }
         TopIcon(R.mipmap.ic_redo, "Redo", enabled = vm.canRedo) { vm.redo() }
-        TopIcon(R.mipmap.ic_layer, "Layers", selected = vm.panel == Panel.LAYERS) { vm.toggle(Panel.LAYERS) }
+        TopIcon(R.mipmap.ic_layer, "Layers", selected = layersOpen || vm.panel == Panel.LAYERS, onClick = onLayers)
         TopIcon(R.mipmap.ic_paint_setting, "Settings", selected = vm.panel == Panel.ACTIONS) { vm.toggle(Panel.ACTIONS) }
         TopIcon(R.mipmap.ic_close, "Close") { vm.closeArtwork() }
     }
