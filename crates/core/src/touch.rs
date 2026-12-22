@@ -3543,8 +3543,8 @@ impl CanvasSession {
     }
 
     /// A step of the selection tool's touch at `at` (`done` as it lifts): a rectangle or ellipse
-    /// dragged out; a freehand path drawn (or tapped point by point, closed by a tap on its first
-    /// point; held still, it stays as drawn); a colour picked where it went down, its threshold
+    /// dragged out; a freehand path drawn (closed into the selection as the stroke lifts; or tapped
+    /// point by point, closed by a tap on its first point; held still, it stays as drawn); a colour picked where it went down, its threshold
     /// slid left and right, faster the faster it goes.
     fn select_step(&self, at: (f32, f32), ms: f64, done: bool, out: &mut Vec<TouchCommand>) {
         let mut t = self.touches();
@@ -3619,6 +3619,12 @@ impl CanvasSession {
                         t.freehand.push(p);
                     }
                     out.push(TouchCommand::FreehandChanged);
+                } else if done && moved {
+                    // a stroke lifted: the path closes into the selection at once, as the original's lasso does
+                    // (a path of fewer than three points is dropped)
+                    self.close_freehand();
+                    out.push(TouchCommand::FreehandChanged);
+                    out.push(TouchCommand::SelectionChanged);
                 } else if moved && to_window.is_none_or(|w| dist((w.x, w.y), at) >= FREEHAND_STEP * scale) {
                     let mut t = self.touches();
                     if t.freehand.is_empty()

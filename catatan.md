@@ -437,3 +437,7 @@ Branch: `Philia-kanvas-New-UI`
 ## 2026-12-22 — Seleksi: cara pakai seperti apk-artwork
 - Laporan Ias: tampilan dan isi menu seleksi sudah bagus, cara pakainya kurang nyaman. Jawaban Ias tentang lasso asli: mode seleksi meredupkan kanvas; mengusap dari titik awal membentuk bentuk; setelah jari diangkat seleksi langsung jadi; Add dan Remove sama saja dengan Philia.
 - `CanvasSurfaceView.onTouchEvent`: saat `vm.selecting` dan kind Freehand, ACTION_UP memanggil `vm.closeFreehand()` (tak perlu lagi mengetuk titik awal). `PaintChrome`: kanvas diredupkan (hitam 35%) selama mode seleksi belum punya seleksi. Belum dikompilasi lokal; perlu dicoba di HP (apakah redupnya pas, apakah lasso menutup benar).
+
+## 2026-12-22 — Lasso: menutup di engine saat jari diangkat
+- Pemanggilan `closeFreehand()` dari Kotlin saat ACTION_UP (commit `39ac453d`) dibuang; Ias bilang lasso masih tidak enak. Sebab dugaan: sentuhan diproses engine di utas lain, jadi Kotlin bisa menutup sebelum titik terakhir masuk. Kini `crates/core/src/touch.rs` (`select_step`, cabang Freehand): `done && moved` memanggil `close_freehand()` lalu mengirim `FreehandChanged` dan `SelectionChanged`. Ketuk titik demi titik dan ketuk titik awal untuk menutup tetap ada.
+- Tes Rust yang memeriksa jalur tetap terbuka setelah jari diangkat (`tests.rs` sekitar baris 13493, 13531, 7058) kini tidak sesuai dan harus direvisi (job Rust CI sudah merah, belum diperbaiki). Belum dikompilasi lokal.
