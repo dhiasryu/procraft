@@ -424,3 +424,6 @@ Branch: `Philia-kanvas-New-UI`
 - `PaintBrushControls.kt`: baris geser 60dp (jempol abu, pil nilai), saklar tipis, daftar berbingkai dengan centang, kolom blend dengan daftar pilihan, judul seksi dengan saklar.
 - `PaintBrushSettings.kt`: tab dan isi memakai `ASLI_PAGES`. Kontrol Philia yang tak punya padanan masuk seksi "More".
 - Belum: ketik angka di pil, ketuk lintasan, kuas ganda (+), parameter khusus apk-artwork. Belum dikompilasi lokal.
+
+## 2026-12-22 — Panel kuas tidak tutup saat sentuh luar
+- `PaintChrome.kt`: scrim penutup panel kuas dibuang. Di apk-artwork panel tetap terbuka saat area luar disentuh. Tutup lewat tombol kuas (toggle) atau alat lain.

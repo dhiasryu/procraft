@@ -188,11 +188,9 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                 onClose = { custom = false },
             )
         }
-        // the brush panel (select_pen_view_1) beside the left bar; a tap outside closes it
+        // the brush panel (select_pen_view_1) beside the left bar; a tap outside does not close it (the original keeps it
+        // open): the brush tool's button closes it, and so do the other tools
         if (vm.panel == Panel.BRUSHES) {
-            Box(
-                Modifier.fillMaxSize().clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) { vm.closePanels() },
-            )
             // its top is the left bar's top, the original's panel running down beside the bar (807dp as measured)
             val barTop = Pc.barDrop + TopHeight + 6.dp
             BrushPanelArrow(Modifier.align(Alignment.TopStart).padding(start = LeftWidth, top = barTop + 17.dp))
