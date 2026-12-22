@@ -51,15 +51,22 @@ fn fs_selection(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
     // the line, a window pixel wide whatever the zoom: a pixel under a tenth selected beside one
     // at a tenth or more, in the fill's colour where the selection shows covered by one, else dark
     if (su.mode.z > 0.5 && selected < 0.1) {
-        let across = vec2<f32>(su.m0.x, su.m0.y);
-        let down = vec2<f32>(su.m0.z, su.m0.w);
+        // (a pixel and a half each side: a line about two across)
+        let across = vec2<f32>(su.m0.x, su.m0.y) * 1.5;
+        let down = vec2<f32>(su.m0.z, su.m0.w) * 1.5;
         let near = max(
             max(textureSampleLevel(mask, smp, u + across, 0.0).r, textureSampleLevel(mask, smp, u - across, 0.0).r),
             max(textureSampleLevel(mask, smp, u + down, 0.0).r, textureSampleLevel(mask, smp, u - down, 0.0).r),
         );
         if (near >= 0.1) {
             // (multiplied, black is black too)
-            return vec4<f32>(select(vec3<f32>(EDGE_INK), c, mode == 2 || su.mode.w > 0.5), 1.0);
+            var ink = vec3<f32>(EDGE_INK);
+            // the selection tool's look (bands too long to show): marching ants, dark and light by turns
+            if (su.m1.z > 100000.0) {
+                let ant = fract((p.x + p.y + su.m1.w) / 14.0);
+                ink = vec3<f32>(select(0.08, 0.96, ant > 0.5));
+            }
+            return vec4<f32>(select(ink, c, mode == 2 || su.mode.w > 0.5), 1.0);
         }
     }
     if (mode == 3) {

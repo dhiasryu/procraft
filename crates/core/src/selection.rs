@@ -31,6 +31,8 @@ impl From<SelectionJoin> for Combine {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
 pub enum SelectionDisplay {
     Stripes,
+    /// What is not selected dimmed flat, a line of marching ants along the edge: the selection tool's look.
+    Dim,
     Tint,
     Fill,
     ColourFill,

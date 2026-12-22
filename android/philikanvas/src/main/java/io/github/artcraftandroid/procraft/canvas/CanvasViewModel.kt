@@ -10481,6 +10481,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         val look = when {
             selecting && colorFill -> SelectionDisplay.COLOUR_FILL
             selecting && selectionKind == SelectionKind.AUTOMATIC -> SelectionDisplay.TINT
+            selecting -> SelectionDisplay.DIM
             else -> SelectionDisplay.STRIPES
         }
         session?.setSelectionDisplay(look)

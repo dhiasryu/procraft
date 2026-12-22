@@ -230,9 +230,8 @@ fun SelectionOverlay(vm: CanvasViewModel, barTop: Dp) {
     val path = vm.freehand
     val threshold = vm.thresholdDrag
     val taken = vm.takenBox
-    val outlines = vm.selectionOutlines
     val mark = vm.selectMarkAt
-    if (drag == null && path.isEmpty() && threshold == null && taken.size != 8 && outlines.isEmpty() && mark == null) return
+    if (drag == null && path.isEmpty() && threshold == null && taken.size != 8 && mark == null) return
     Canvas(Modifier.fillMaxSize()) {
         // where the pen or a pointer hovers: the tool's mark, four short bars round a gap, thin and
         // dark over a light edge
@@ -249,18 +248,7 @@ fun SelectionOverlay(vm: CanvasViewModel, barTop: Dp) {
                 }
             }
         }
-        // the shapes joined to the selection while the tool is open: their paths, dashed
-        for (outline in outlines) {
-            if (outline.size < 2) continue
-            val points = outline.map { vm.canvasToWindow(it) }
-            dashed(
-                Path().apply {
-                    moveTo(points[0].x, points[0].y)
-                    for (p in points.drop(1)) lineTo(p.x, p.y)
-                    close()
-                },
-            )
-        }
+        // (the shapes joined to the selection show no paths of their own: the engine's marching ants run along the selection's edge)
         // the strokes the selection takes on a plugin's layer: their box, as the transform box shows
         if (taken.size == 8) {
             val m = vm.viewMatrix

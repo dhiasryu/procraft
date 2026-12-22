@@ -492,6 +492,10 @@ pub(crate) const WINDOW_SIGMA_PT: f32 = 1.9;
 #[cfg_attr(not(target_os = "android"), allow(dead_code))]
 /// How dark the bands over what is not selected are, at full selection mask visibility.
 pub(crate) const STRIPE_COVERAGE: f32 = 0.25;
+/// How dark what is not selected shows in the selection tool (the original's greys a white canvas to about 60%).
+pub(crate) const DIM_COVERAGE: f32 = 0.4;
+/// How far apart the marching ants' dark and light run along the selection's edge (points).
+pub(crate) const ANT_PERIOD_PT: f32 = 14.0;
 /// What is selected is multiplied by this while selecting by colour, and covered by the other
 /// while the threshold is dragged (sRGB).
 #[cfg_attr(not(target_os = "android"), allow(dead_code))]

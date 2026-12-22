@@ -9,7 +9,7 @@ use procraft_gpu::{Backdrop, Gpu, SelectionLook, Stripes, Target, wgpu};
 
 use crate::selection::SelectionDisplay;
 use crate::{
-    BACKDROP_SIGMA_PT, SELECTION_FILL, SELECTION_TINT, STRIPE_COVERAGE, STRIPE_PERIOD_PT, STRIPE_SPEED_PT, State,
+    ANT_PERIOD_PT, BACKDROP_SIGMA_PT, DIM_COVERAGE, SELECTION_FILL, SELECTION_TINT, STRIPE_COVERAGE, STRIPE_PERIOD_PT, STRIPE_SPEED_PT, State,
 };
 
 impl State {
@@ -81,10 +81,18 @@ impl State {
         SelectionLook::Stripes(Stripes { period, drift, coverage: STRIPE_COVERAGE * self.selection_visibility })
     }
 
+    /// What is not selected dimmed flat (bands with a period too long to show: only their dark), the ants on its edge drifting.
+    fn dim_shown(&self, started: Instant) -> SelectionLook {
+        let s = self.display_scale;
+        let drift = (started.elapsed().as_secs_f32() * STRIPE_SPEED_PT * s) % (ANT_PERIOD_PT * s);
+        SelectionLook::Stripes(Stripes { period: 1.0e6, drift, coverage: DIM_COVERAGE * self.selection_visibility })
+    }
+
     /// How the selection looks, `started` being when drawing began.
     fn selection_shown(&self, started: Instant, screen: Profile) -> SelectionLook {
         match self.selection_display {
             SelectionDisplay::Stripes => self.stripes_shown(started),
+            SelectionDisplay::Dim => self.dim_shown(started),
             SelectionDisplay::Tint => SelectionLook::Tint(Profile::Srgb.convert(SELECTION_TINT, screen)),
             SelectionDisplay::Fill => SelectionLook::Fill(Profile::Srgb.convert(SELECTION_FILL, screen)),
             // the paint colour is in the canvas's colours (a model shows it over what is selected)
@@ -165,7 +173,9 @@ impl State {
         if let Some(canvas) = self.canvas.as_mut() {
             canvas.set_fill_preview(fill_preview.filter(|_| flat));
             // the line where the selection fades out, while its feathering is dragged
-            canvas.set_selection_edge(self.feather_edge && self.selection.is_some() && self.transform.is_none());
+            canvas.set_selection_edge(
+                (self.feather_edge || self.selection_display == SelectionDisplay::Dim) && self.selection.is_some() && self.transform.is_none(),
+            );
         }
         // while a transform is open the selection shows no bands: its box shows what moves
         let banded = self.transform.is_none();
