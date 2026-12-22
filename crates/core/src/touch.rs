@@ -724,6 +724,8 @@ pub(crate) struct Touches {
     freehand_steps: Vec<(usize, bool)>,
     freehand_undone: Vec<(Vec<(f32, f32)>, bool)>,
     freehand_stepped: bool,
+    /// When the selection a freehand stroke would make was last shown while it is drawn (ms).
+    freehand_preview_ms: f64,
     /// The freehand path last closed into a selection, with the undo step that closed it: undone
     /// with the tool open, the path opens again as it was, to take back a step at a time. Once
     /// opened again so, kept in `freehand_reopened` until redo closes it again.
@@ -880,6 +882,7 @@ impl Default for Touches {
             freehand_steps: Vec::new(),
             freehand_undone: Vec::new(),
             freehand_stepped: false,
+            freehand_preview_ms: 0.0,
             freehand_closed: None,
             freehand_reopened: None,
             select_hover: None,
@@ -3620,8 +3623,14 @@ impl CanvasSession {
                     }
                     out.push(TouchCommand::FreehandChanged);
                 } else if done && moved {
-                    // a stroke lifted: the path closes into the selection at once, as the original's lasso does
-                    // (a path of fewer than three points is dropped)
+                    // a stroke lifted: the selection it showed as it was drawn goes, and the path closes into
+                    // the selection as one step (a path of fewer than three points is dropped)
+                    {
+                        let mut st = self.shared.lock();
+                        if let Some(before) = st.selection_before.take() {
+                            st.selection = before;
+                        }
+                    }
                     self.close_freehand();
                     out.push(TouchCommand::FreehandChanged);
                     out.push(TouchCommand::SelectionChanged);
@@ -3630,6 +3639,8 @@ impl CanvasSession {
                     if t.freehand.is_empty()
                         && let Some(first) = first_canvas
                     {
+                        // (a new stroke: what the last one showed before it was lifted is not its base)
+                        self.shared.lock().selection_before = None;
                         t.freehand_step(false);
                         t.freehand.push(first);
                     }
@@ -3637,6 +3648,8 @@ impl CanvasSession {
                         t.freehand_step(false);
                         t.freehand.push(p);
                     }
+                    drop(t);
+                    self.preview_freehand(ms);
                     out.push(TouchCommand::FreehandChanged);
                 }
             }
@@ -3659,6 +3672,37 @@ impl CanvasSession {
                 }
             }
         }
+    }
+
+    /// While a freehand stroke is drawn, the selection it would make already shows, as the original's lasso
+    /// does: the selection from before the stroke with the path closed and joined, made again as the path
+    /// grows (at most every 40 ms). The stroke's lift puts it back and settles it as one step.
+    fn preview_freehand(&self, ms: f64) {
+        let (path, join) = {
+            let mut t = self.touches();
+            if ms - t.freehand_preview_ms < 40.0 {
+                return;
+            }
+            t.freehand_preview_ms = ms;
+            let path: Vec<procraft_engine::geom::Vec2> =
+                t.freehand.iter().map(|&(x, y)| procraft_engine::geom::Vec2::new(x, y)).collect();
+            (path, t.selecting.map_or(crate::SelectionJoin::Add, |s| s.join))
+        };
+        if path.len() < 3 {
+            return;
+        }
+        let mut guard = self.shared.lock();
+        let st = &mut *guard;
+        if st.scene_shown() {
+            return;
+        }
+        if st.selection_before.is_none() {
+            st.selection_before = Some(st.selection.clone());
+        }
+        st.selection = st.selection_before.clone().flatten();
+        let shape = procraft_engine::selection::Mask::polygon(st.doc.width(), st.doc.height(), &path);
+        st.join(shape, join, false);
+        self.shared.frame(st);
     }
 
     /// Selects by colour at `at` with `threshold`: `live` while it is being slid (shown filled),

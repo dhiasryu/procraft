@@ -271,15 +271,7 @@ fun SelectionOverlay(vm: CanvasViewModel, barTop: Dp) {
             }
             dashed(outline)
         }
-        if (path.isNotEmpty()) {
-            val points = path.map { vm.canvasToWindow(it) }
-            val line = Path().apply {
-                moveTo(points[0].x, points[0].y)
-                for (p in points.drop(1)) lineTo(p.x, p.y)
-            }
-            dashed(line)
-            drawCircle(StartDot, 5.5.dp.toPx(), points[0])
-        }
+        // (the freehand path shows no line of its own: the selection it makes shows as it is drawn)
         threshold?.let { (p, _) ->
             // a thin cross where the colour is picked
             val arm = 8.dp.toPx()
