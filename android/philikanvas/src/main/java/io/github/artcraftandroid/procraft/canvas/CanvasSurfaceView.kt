@@ -427,6 +427,9 @@ class CanvasSurfaceView(context: Context, private val vm: CanvasViewModel) : Sur
             io.github.artcraftandroid.procraft.AppLog.e("touch", "a touch failed in the core; its touches let go", fault)
             runCatching { s.touchCancel() }
         }
+        // the freehand selection closes into a selection as the finger lifts, as the original's lasso does
+        // (a path of fewer than three points is dropped)
+        if (vm.selecting && vm.selectionKind == SelectionKind.FREEHAND && e.actionMasked == MotionEvent.ACTION_UP) vm.closeFreehand()
         // Layer opacity: the shared touches drag it; the band shows it as they go
         if (vm.opacityLayer != null) vm.layerOpacityTouched(e.actionMasked == MotionEvent.ACTION_UP || e.actionMasked == MotionEvent.ACTION_CANCEL)
         return true

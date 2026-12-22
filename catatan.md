@@ -433,3 +433,7 @@ Branch: `Philia-kanvas-New-UI`
 - Semua slider lewat satu gaya baru (`ThinSlider`), termasuk yang punya kurva tekanan/tilt. Rentang dua arah (-1..1) kini benar (dulu terpotong di 0).
 - Ketuk pil nilai membuka keypad asli (`PillKeypad` di `BrushStudio.kt`). Ketuk lintasan memindah jempol.
 - Tertunda: tombol + (kuas ganda, menu aslinya tidak ditemukan), baris "butuh engine", gaya ulang kartu Source/Taper/kurva tekanan.
+
+## 2026-12-22 — Seleksi: cara pakai seperti apk-artwork
+- Laporan Ias: tampilan dan isi menu seleksi sudah bagus, cara pakainya kurang nyaman. Jawaban Ias tentang lasso asli: mode seleksi meredupkan kanvas; mengusap dari titik awal membentuk bentuk; setelah jari diangkat seleksi langsung jadi; Add dan Remove sama saja dengan Philia.
+- `CanvasSurfaceView.onTouchEvent`: saat `vm.selecting` dan kind Freehand, ACTION_UP memanggil `vm.closeFreehand()` (tak perlu lagi mengetuk titik awal). `PaintChrome`: kanvas diredupkan (hitam 35%) selama mode seleksi belum punya seleksi. Belum dikompilasi lokal; perlu dicoba di HP (apakah redupnya pas, apakah lasso menutup benar).
