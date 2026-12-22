@@ -1120,11 +1120,6 @@ impl CanvasSession {
         self.shared.touches.lock().unwrap_or_else(|e| e.into_inner())
     }
 
-    /// Whether the selection tool is open (its touches select).
-    pub(crate) fn selection_tool_open(&self) -> bool {
-        self.touches().selecting.is_some()
-    }
-
     /// Undo (`undo`) or redo with the selection tool's freehand path open: its last step (a
     /// stretch drawn or a point tapped) taken back, the rest of the path still open, or the last
     /// taken back put back. The step's name; none with no step to take back (or put back), when

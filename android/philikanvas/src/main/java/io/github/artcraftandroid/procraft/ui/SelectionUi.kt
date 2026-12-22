@@ -264,13 +264,7 @@ fun SelectionOverlay(vm: CanvasViewModel, barTop: Dp) {
             drawPath(edge, Dash, style = Stroke(width, pathEffect = PathEffect.dashPathEffect(floatArrayOf(dash, dash), 0f)))
             for (c in corners) node(c, NodeBlue, 1f)
         }
-        drag?.let { (a, b) ->
-            val outline = Path().apply {
-                val r = Rect(minOf(a.x, b.x), minOf(a.y, b.y), maxOf(a.x, b.x), maxOf(a.y, b.y))
-                if (vm.selectionKind == SelectionKind.ELLIPSE) addOval(r) else addRect(r)
-            }
-            dashed(outline)
-        }
+        // (a rectangle or ellipse being dragged shows no line either: the selection and its ants come when the finger lifts)
         // (the freehand path shows no line of its own: the selection it makes shows as it is drawn)
         threshold?.let { (p, _) ->
             // a thin cross where the colour is picked

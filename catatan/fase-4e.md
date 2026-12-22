@@ -34,3 +34,9 @@
 ## 2026-12-22 — Lasso: seleksi terbentuk langsung saat menggores
 - Ias: di apk asli seleksi langsung terbentuk saat jari menggores (sebelumnya baru jadi setelah jari diangkat). `crates/core/src/touch.rs`: `preview_freehand` (tiap ≤40 ms saat jalur tumbuh) membuat seleksi dari jalur yang ditutup dan digabung ke seleksi sebelum goresan (`selection_before`, tanpa langkah undo); saat jari diangkat seleksi sementara dikembalikan lalu `close_freehand()` mencatatnya sebagai satu langkah. Add/Remove ikut. Tidak berlaku di mode model 3D.
 - Kotlin: garis jalur lasso tidak digambar lagi; redup kanvas awal tidak ganda saat menggores. Catatan: membuat topeng poligon seluas kanvas tiap 40 ms bisa berat di kanvas besar; bila terasa lambat, naikkan batas 40 ms atau kerjakan hanya di kotak pembatas jalur. Belum dikompilasi lokal.
+
+### 2026-12-22: lasso, Add/Remove, redup, garis seleksi
+- Add/Remove: fitur lama "bentuk menunggu" (goresan lasso digabung ulang saat mode diganti) dibuang. `select_window_polygon` (`crates/core/src/selection.rs`) kini langsung menggabung sesuai mode dan tidak menyimpan `selection_pending`. Ganti mode hanya memengaruhi goresan berikutnya. Gejala lama: Remove setelah Add menghapus seleksi, goresan ke-2 dst ikut berubah.
+- Redup: `dim_shown` (`frame.rs`) tidak lagi dikali `selection_visibility`; tetap `DIM_COVERAGE` 0.4 sebelum dan sesudah seleksi.
+- Garis seleksi (semut berjalan) tidak tampil saat jari menggores (`selection_before` terisi): baru muncul saat jari diangkat. Garis putus kotak/elips saat seret dibuang di `SelectionUi.kt`. Kotak/elips tidak punya pratinjau langsung (hanya muncul saat jari diangkat).
+- `selection_tool_open` (tak terpakai) dihapus dari `touch.rs`. Tes Rust yang mengandalkan bentuk menunggu belum disesuaikan (job Rust sudah merah).

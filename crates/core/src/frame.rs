@@ -85,7 +85,7 @@ impl State {
     fn dim_shown(&self, started: Instant) -> SelectionLook {
         let s = self.display_scale;
         let drift = (started.elapsed().as_secs_f32() * STRIPE_SPEED_PT * s) % (ANT_PERIOD_PT * s);
-        SelectionLook::Stripes(Stripes { period: 1.0e6, drift, coverage: DIM_COVERAGE * self.selection_visibility })
+        SelectionLook::Stripes(Stripes { period: 1.0e6, drift, coverage: DIM_COVERAGE })
     }
 
     /// How the selection looks, `started` being when drawing began.
@@ -174,7 +174,9 @@ impl State {
             canvas.set_fill_preview(fill_preview.filter(|_| flat));
             // the line where the selection fades out, while its feathering is dragged
             canvas.set_selection_edge(
-                (self.feather_edge || self.selection_display == SelectionDisplay::Dim) && self.selection.is_some() && self.transform.is_none(),
+                (self.feather_edge || (self.selection_display == SelectionDisplay::Dim && self.selection_before.is_none()))
+                    && self.selection.is_some()
+                    && self.transform.is_none(),
             );
         }
         // while a transform is open the selection shows no bands: its box shows what moves

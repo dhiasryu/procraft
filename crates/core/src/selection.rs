@@ -699,42 +699,21 @@ impl CanvasSession {
 
 impl CanvasSession {
     /// The polygon through `window` (window points) joins the selection `join`'s way, as an undo
-    /// step called `fresh` when it makes a new one. A `freehand` shape waits to be settled while
-    /// the selection tool is open, its path shown dashed (see
-    /// [`CanvasSession::settle_selection_shapes`]); a rectangle or ellipse settles at once, and
-    /// those waiting with it.
-    fn select_window_polygon(&self, window: &[Vec2], join: SelectionJoin, fresh: &str, freehand: bool) {
-        // (read before the canvas is held: the touches are held first where both are)
-        let tool_open = self.selection_tool_open();
+    /// step called `fresh` when it makes a new one. Every shape joins as the mode says when it is
+    /// made and stays so: changing between Add and Remove afterwards only changes the next shape,
+    /// as in the original (`_freehand` no longer makes a shape wait to be settled).
+    fn select_window_polygon(&self, window: &[Vec2], join: SelectionJoin, fresh: &str, _freehand: bool) {
         let mut guard = self.shared.lock();
         let st = &mut *guard;
-        let (shape, outline) = if st.scene_shown() {
+        let shape = if st.scene_shown() {
             let Some(shape) = st.scene_mask(window) else { return };
-            (shape, None)
+            shape
         } else {
             let Some(points) = st.to_canvas_points(window) else { return };
-            (Mask::polygon(st.doc.width(), st.doc.height(), &points), Some(points))
+            Mask::polygon(st.doc.width(), st.doc.height(), &points)
         };
-        // shapes waiting that joined the other way are settled as they are first
-        if st.selection_pending.as_ref().is_some_and(|(_, joined)| *joined != join) {
-            st.settle_shapes();
-        }
-        // the selection before the first shape that waits
-        let before = (freehand && tool_open && st.selection_pending.is_none()).then(|| st.selection.clone());
         st.join_as(shape, join, Some(fresh));
-        let waits = freehand && tool_open && st.selection.is_some();
-        match outline.filter(|_| waits) {
-            // its path shows dashed while the tool is open, until it is settled
-            Some(points) => {
-                if let Some(before) = before {
-                    st.selection_pending = Some((before, join));
-                }
-                st.selection_outlines.push(points);
-            }
-            None => {
-                st.settle_shapes();
-            }
-        }
+        st.settle_shapes();
         self.shared.frame(st);
     }
 
