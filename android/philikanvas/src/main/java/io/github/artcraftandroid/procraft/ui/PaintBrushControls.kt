@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -310,6 +311,13 @@ private fun StudioRow(vm: CanvasViewModel, c: StudioControl) {
             SwitchRow("Link tip sizes", linked, true) { vm.setStudio(c.link, if (it) 1f else 0f) }
         }
         is StudioControl.Disclosure -> DisclosureRows(vm, c)
+        StudioControl.PressureCurve -> Box(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+            PressureCurve(
+                vm.studioCurve, modifier = Modifier.fillMaxWidth().aspectRatio(1f), grid = ListEdge, edge = ListEdge, fill = PillFill,
+                corner = 8.dp, line = Pc.Accent, lineWidth = 1.5.dp, handle = 6.dp to 3.5.dp, onChange = vm::changeStudioCurve,
+            )
+        }
+        StudioControl.About -> AsliAbout(vm)
         else -> Box(Modifier.padding(vertical = 3.dp)) { StudioControlView(vm, c) }
     }
 }
@@ -356,4 +364,58 @@ private fun DisclosureRows(vm: CanvasViewModel, c: StudioControl.Disclosure) {
         Icon(PcIcons.ChevronRight, contentDescription = null, tint = PillInk, modifier = Modifier.size(18.dp).rotate(if (open) 90f else 0f))
     }
     if (open) c.controls.forEach { StudioRow(vm, it) }
+}
+
+/** The About page as the original has it: "Brush info" over a card (name, creator), the source in grey, and a Reset brush button. */
+@Composable
+private fun AsliAbout(vm: CanvasViewModel) {
+    val about = vm.studioAbout
+    var renaming by remember { mutableStateOf(false) }
+    var asking by remember { mutableStateOf<Boolean?>(null) }
+    var typed by remember { mutableStateOf("") }
+    val author = about?.author?.takeIf { it.isNotBlank() } ?: "Philia Kanvas"
+    Text("Brush info", color = TitleInk, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 2.dp, top = 6.dp, bottom = 10.dp))
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(PillFill).padding(horizontal = 14.dp)) {
+        Box(Modifier.fillMaxWidth().height(48.dp).clickable { typed = vm.studioName; renaming = true }.padding(horizontal = 12.dp), contentAlignment = Alignment.CenterStart) {
+            Text("Brush name: ${vm.studioName}", color = NameInk, fontSize = 13.sp, maxLines = 1)
+        }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(ListEdge))
+        Box(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 12.dp), contentAlignment = Alignment.CenterStart) {
+            Text("Creator: $author", color = NameInk, fontSize = 13.sp, maxLines = 1)
+        }
+    }
+    Text("Source: $author", color = OffInk, fontSize = 11.sp, modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+    AboutButton("Create new reset point") { asking = true }
+    Spacer(Modifier.height(10.dp))
+    AboutButton("Reset brush") { asking = false }
+    about?.resetMade?.let { made ->
+        val day = java.util.Date(made * 1000)
+        val at = java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT).format(day) + ", " + java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(day)
+        Text("Last reset point: $at", color = OffInk, fontSize = 11.sp, modifier = Modifier.padding(start = 2.dp, top = 8.dp))
+    }
+    if (renaming) androidx.compose.material3.AlertDialog(
+        onDismissRequest = { renaming = false },
+        title = { Text("Rename brush") },
+        text = { androidx.compose.material3.OutlinedTextField(typed, { typed = it }, singleLine = true) },
+        confirmButton = { androidx.compose.material3.TextButton(onClick = { renaming = false; typed.trim().takeIf { it.isNotEmpty() }?.let(vm::renameStudio) }) { Text("OK") } },
+        dismissButton = { androidx.compose.material3.TextButton(onClick = { renaming = false }) { Text("Cancel") } },
+    )
+    asking?.let { make ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { asking = null },
+            title = { Text(if (make) "New reset point?" else "Reset this brush?") },
+            text = { Text(if (make) "Resetting the brush will bring it back to how it is now. It can't be undone." else "It goes back to its last reset point, or to how it came. It can't be undone.") },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = { asking = null; if (make) vm.newResetPoint() else vm.resetStudio() }) { Text(if (make) "Make" else "Reset") }
+            },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { asking = null }) { Text("Cancel") } },
+        )
+    }
+}
+
+@Composable
+private fun AboutButton(label: String, onClick: () -> Unit) {
+    Box(Modifier.fillMaxWidth().height(42.dp).clip(RoundedCornerShape(8.dp)).background(PillFill).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+        Text(label, color = NameInk, fontSize = 13.sp, maxLines = 1)
+    }
 }
