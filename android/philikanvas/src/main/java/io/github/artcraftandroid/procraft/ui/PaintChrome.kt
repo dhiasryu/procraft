@@ -137,8 +137,7 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             rootHeight = it.size.height
         },
     ) {
-        // the selection tool dims the canvas until there is a selection (the original shows it so)
-        if (vm.selecting && !vm.hasSelection && vm.freehand.isEmpty() && !vm.barsHidden) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.4f)))
+        // (the selection tool's dim is the engine's: it covers the canvas whenever nothing is selected)
         PaintLeftBar(
             vm, order.filter { it in on }.map { BarTool.valueOf(it) },
             Modifier.align(Alignment.CenterStart).onGloballyPositioned { vm.sideBarOnWindow = it.boundsInWindow() },

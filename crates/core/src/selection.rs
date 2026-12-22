@@ -80,8 +80,11 @@ impl State {
     /// Shows the selection on the canvas (or none when nothing is selected).
     pub(crate) fn show_selection(&mut self) {
         let mask = self.selection.as_ref().filter(|m| !m.is_empty());
+        // the selection tool dims the whole canvas while nothing is selected: an empty mask shown, the selection itself still none
+        let none = (mask.is_none() && self.selection_display == SelectionDisplay::Dim)
+            .then(|| vec![0u8; self.doc.width() as usize * self.doc.height() as usize]);
         if let (Some(canvas), Some(gpu)) = (self.canvas.as_mut(), self.gpu.as_ref()) {
-            canvas.set_selection(gpu, mask.map(|m| m.data.as_slice()));
+            canvas.set_selection(gpu, mask.map(|m| m.data.as_slice()).or(none.as_deref()));
         }
         if mask.is_none() {
             self.selection = None;
@@ -294,7 +297,7 @@ impl State {
         self.let_go_of_colour_drag();
         let (w, h) = (self.doc.width(), self.doc.height());
         self.selection =
-            self.canvas.as_ref().and_then(|c| c.selection()).map(|c| Mask { width: w, height: h, data: c.to_vec() });
+            self.canvas.as_ref().and_then(|c| c.selection()).map(|c| Mask { width: w, height: h, data: c.to_vec() }).filter(|m| !m.is_empty());
         self.feather_base = None;
         // the shapes' paths no longer go with what is selected
         self.settle_shapes();
@@ -419,6 +422,7 @@ impl CanvasSession {
     pub fn set_selection_display(&self, display: SelectionDisplay) {
         let mut st = self.shared.lock();
         st.selection_display = display;
+        st.show_selection();
         self.shared.frame(&mut st);
     }
 
