@@ -418,3 +418,9 @@ Branch: `Philia-kanvas-New-UI`
 - Tab: lebar kolom 103dp, chip 72x33dp, jarak 10dp (43dp per tab), teks 12sp, tepi 16dp (asli: kolom isi mulai 103dp dari tepi panel, lebar 286dp).
 - File baru `ui/PaintBrushControls.kt`: baris asli untuk geser (60dp: nama 14sp kiri, pil nilai kanan, lintasan tipis 1,5dp dengan ring sebagai jempol; bergerak setelah jari bergeser ke samping, geser vertikal tetap menggulir), baris switch (aksen Philia), dan daftar pilihan berbingkai tipis dengan baris terpilih diangkat dan bercentang. Kontrol lain, dan geser yang punya kurva tekanan/miring sendiri, tetap `StudioControlView`. `shownValue` dan `keypadExtras` jadi `internal`.
 - Belum: ketuk nilai untuk mengetik angka (ada di geser Philia lama), ketuk lintasan langsung memindah jempol, kartu sumber bentuk (Shape Source) bergaya asli, warna jempol/lintasan dicocokkan lagi. Belum dikompilasi lokal.
+
+## 2026-12-22 — Setelan kuas: delapan halaman sesuai screenshot asli
+- `PaintBrushPages.kt`: model halaman (`ASLI_PAGES`) dibangun baris demi baris dari `docs/screenshots/asli/f4b-tab-*.jpg`. Baris terikat ke kunci studio Philia; baris tanpa kunci engine jadi `Missing` (redup, "needs engine").
+- `PaintBrushControls.kt`: baris geser 60dp (jempol abu, pil nilai), saklar tipis, daftar berbingkai dengan centang, kolom blend dengan daftar pilihan, judul seksi dengan saklar.
+- `PaintBrushSettings.kt`: tab dan isi memakai `ASLI_PAGES`. Kontrol Philia yang tak punya padanan masuk seksi "More".
+- Belum: ketik angka di pil, ketuk lintasan, kuas ganda (+), parameter khusus apk-artwork. Belum dikompilasi lokal.

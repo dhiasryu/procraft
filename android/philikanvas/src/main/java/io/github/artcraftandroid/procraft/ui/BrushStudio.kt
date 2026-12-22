@@ -568,7 +568,7 @@ private const val MODE_ROWS_SHOWN = 11
  * [centreY]; a tap picks one, a tap outside it closes it ([onDone] with null).
  */
 @Composable
-private fun BlendModeList(modes: List<io.github.artcraftandroid.procraft.core.BlendModeInfo>, current: Int, centreY: Float, left: Dp? = null, onDone: (Int?) -> Unit) {
+internal fun BlendModeList(modes: List<io.github.artcraftandroid.procraft.core.BlendModeInfo>, current: Int, centreY: Float, left: Dp? = null, onDone: (Int?) -> Unit) {
     val density = LocalDensity.current
     val chosen = modes.indexOfFirst { it.id.toInt() == current }.coerceAtLeast(0)
     val shown = minOf(MODE_ROWS_SHOWN, modes.size)

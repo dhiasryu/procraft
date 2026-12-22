@@ -52,20 +52,6 @@ import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
 // gathered under the original's pages in PAGES; the original's own settings (apk-artwork
 // brush_*_params_setting_view) come in beside them as the engine takes them.
 
-/** An original page: its name, and the studio tabs whose controls it shows, in order. */
-private class Page(val name: String, val tabs: List<String>)
-
-private val PAGES = listOf(
-    Page("Tip", listOf("Shape")),
-    Page("Line", listOf("Stroke path", "Stabilization", "Taper", "Dynamics")),
-    Page("Texture", listOf("Grain")),
-    Page("Render", listOf("Rendering", "Wet Mix")),
-    Page("Color", listOf("Color dynamics")),
-    Page("Pressure", listOf("Stylus")),
-    Page("Attributes", listOf("Properties", "Materials", "Preview")),
-    Page("About", listOf("About this brush")),
-)
-
 private val PanelFill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF262626)
 private val ChipFill get() = if (Pc.light) Color(0xFFDADADA) else Color(0xFF3A3A3A)
 private val TabInk get() = if (Pc.light) Color(0xFF666666) else Color(0xFF9A9A9A)
@@ -126,7 +112,7 @@ internal fun PaintBrushSettings(vm: CanvasViewModel) {
                 Row(Modifier.fillMaxSize()) {
                     // the pages down the left; the open one on a chip
                     Column(Modifier.width(TabsWidth).fillMaxHeight().padding(start = 16.dp, top = 4.dp)) {
-                        PAGES.forEachIndexed { i, p ->
+                        ASLI_PAGES.forEachIndexed { i, p ->
                             val on = page == i
                             Box(
                                 Modifier.width(72.dp).height(33.dp).clip(RoundedCornerShape(6.dp))
@@ -140,7 +126,7 @@ internal fun PaintBrushSettings(vm: CanvasViewModel) {
                     }
                     Column(Modifier.fillMaxSize().padding(end = 16.dp)) {
                         StrokeView(vm)
-                        PageControls(vm, PAGES[page])
+                        PageControls(vm, ASLI_PAGES[page])
                     }
                 }
             }
@@ -180,29 +166,12 @@ private fun StrokeView(vm: CanvasViewModel) {
     }
 }
 
-/** The open page's controls: the sections of each studio tab it gathers, scrolling. */
+/** The open page's sections and their rows, scrolling under the stroke. */
 @Composable
-private fun PageControls(vm: CanvasViewModel, page: Page) {
-    val tabs = page.tabs.mapNotNull { n -> STUDIO_TABS.firstOrNull { it.name == n } }
+private fun PageControls(vm: CanvasViewModel, page: APage) {
     Column(
-        Modifier.fillMaxSize().kineticVerticalScroll(remember(page) { androidx.compose.foundation.ScrollState(0) }).padding(bottom = 24.dp),
+        Modifier.fillMaxSize().kineticVerticalScroll(rememberScrollState()).padding(bottom = 24.dp),
     ) {
-        tabs.forEach { tab ->
-            tab.sections.forEach { section ->
-                val about = section.controls.firstOrNull() == StudioControl.About
-                val title = section.title ?: vm.studioName.takeIf { about }
-                title?.let {
-                    Text(it, color = HeadInk, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.padding(start = 2.dp, top = 18.dp, bottom = 6.dp))
-                }
-                section.controls.forEach { control ->
-                    Box(Modifier.padding(vertical = 3.dp)) { AsliControl(vm, control) }
-                }
-            }
-            // the rows plugins that are on add to Properties, each under its own label
-            if (tab.name == "Properties") for (row in vm.pluginBrushControls()) {
-                Text(row.label, color = HeadInk, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.padding(start = 2.dp, top = 18.dp, bottom = 6.dp))
-                AsliControl(vm, StudioControl.Choice(row.key, row.choices))
-            }
-        }
+        AsliPageView(vm, page)
     }
 }

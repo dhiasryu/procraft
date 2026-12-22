@@ -8,89 +8,159 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.horizontalDrag
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
 import kotlin.math.roundToInt
 
-// The controls of the brush settings drawn as the original's rows are (view_brush_setting.xml and the
-// screenshot docs/screenshots/asli/f4b-tab-brush-setting.jpg): a 60dp slider row (the name at the left, the
-// value in a small pill at the right, a thin track with a ring for a thumb under them), a switch row, and a
-// list in a thin frame with the chosen row lifted and ticked. Every other control, and a slider with a
-// pressure curve or tilt of its own, is the studio's (StudioControlView).
+// The rows of the brush settings drawn as the original draws them (screenshots
+// docs/screenshots/asli/f4b-tab-*.jpg): a slider row 60dp high (name at the left, the value in a pill at the
+// right, a thin track with a grey disc under them), switch rows, lists in a thin frame with the chosen row
+// lifted and ticked, a blend mode as a field with a chevron, and section titles that may carry a switch.
+// The page's rows are in PaintBrushPages.kt.
 
-private val NameInk get() = if (Pc.light) Color(0xFF3A3A3A) else Color(0xFFCFCFCF)
-private val OffInk get() = if (Pc.light) Color(0xFFAAAAAA) else Color(0xFF666666)
+private val NameInk get() = if (Pc.light) Color(0xFF3A3A3A) else Color(0xFFBDBDBD)
+private val OffInk get() = if (Pc.light) Color(0xFFB0B0B0) else Color(0xFF5A5A5A)
+private val TitleInk get() = if (Pc.light) Color(0xFF1E1E1E) else Color(0xFFEDEDED)
 private val PillFill get() = if (Pc.light) Color(0xFFE2E2E2) else Color(0xFF333333)
 private val PillInk get() = if (Pc.light) Color(0xFF555555) else Color(0xFFBBBBBB)
-private val TrackInk get() = if (Pc.light) Color(0xFFC4C4C4) else Color(0xFF5A5A5A)
-private val ThumbFill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF303030)
-private val ThumbRing get() = if (Pc.light) Color(0xFF888888) else Color(0xFF8A8A8A)
-private val ListEdge get() = if (Pc.light) Color(0xFFCFCFCF) else Color(0xFF444444)
-private val ListChosen get() = if (Pc.light) Color(0xFFDADADA) else Color(0xFF3A3A3A)
-private val ListInk get() = if (Pc.light) Color(0xFF666666) else Color(0xFF9A9A9A)
-private val ListChosenInk get() = if (Pc.light) Color(0xFF111111) else Color(0xFFF2F2F2)
+private val TrackInk get() = if (Pc.light) Color(0xFFC4C4C4) else Color(0xFF6A6A6A)
+private val ThumbFill get() = if (Pc.light) Color(0xFFBBBBBB) else Color(0xFF6E6E6E)
+private val ThumbRing get() = if (Pc.light) Color(0xFF888888) else Color(0xFF4A4A4A)
+private val ListEdge get() = if (Pc.light) Color(0xFFD2D2D2) else Color(0xFF3C3C3C)
+private val ListChosen get() = if (Pc.light) Color(0xFFDADADA) else Color(0xFF383838)
+private val ListInk get() = if (Pc.light) Color(0xFF777777) else Color(0xFF858585)
+private val ListChosenInk get() = if (Pc.light) Color(0xFF111111) else Color(0xFFF0F0F0)
+private val FieldFill get() = if (Pc.light) Color(0xFFE2E2E2) else Color(0xFF333333)
+private val SwitchOffTrack get() = if (Pc.light) Color(0xFFD0D0D0) else Color(0xFF3A3A3A)
+private val SwitchOffKnob get() = if (Pc.light) Color(0xFF9A9A9A) else Color(0xFF8A8A8A)
 
+/** A page: its sections, titled, each with its rows. */
 @Composable
-internal fun AsliControl(vm: CanvasViewModel, c: StudioControl) {
-    when (c) {
-        is StudioControl.Slider -> {
-            val extras = remember(c.key) { keypadExtras(vm, c.key) }
-            if (extras == null) AsliSlider(vm, c) else StudioControlView(vm, c)
-        }
-        is StudioControl.Toggle -> AsliToggle(vm, c)
-        is StudioControl.Choice -> AsliChoice(vm, c)
-        else -> StudioControlView(vm, c)
+internal fun AsliPageView(vm: CanvasViewModel, page: APage) {
+    page.sections.forEachIndexed { k, section ->
+        val about = section.rows.firstOrNull().let { it is ARow.Studio && it.control == StudioControl.About }
+        if (section.title != null || section.switchMissing || section.switch != null) SectionTitle(vm, section, first = k == 0)
+        else if (k > 0) Spacer(Modifier.height(10.dp))
+        if (about) Spacer(Modifier.height(4.dp))
+        // a section that has a switch of its own that is off dims its rows (the engine's own on/off: none yet)
+        section.rows.forEach { row -> RowView(vm, row) }
+    }
+    // plugins that are on add rows to Attributes
+    if (page.name == "Attributes") for (row in vm.pluginBrushControls()) {
+        SectionTitle(vm, ASection(row.label, emptyList()), first = false)
+        RowView(vm, ARow.Pick(row.key, null, row.choices))
     }
 }
 
 @Composable
-private fun AsliSlider(vm: CanvasViewModel, c: StudioControl.Slider) {
-    val enabled = c.enabledBy?.let { (key, choice) -> vm.studio(key).roundToInt() == choice } ?: true
-    val v = vm.studio(c.key).coerceIn(0f, 1f)
-    val most = if (c.shown == Shown.SIZE) vm.studio("most_size") else 16f
-    Column(Modifier.fillMaxWidth().height(60.dp)) {
-        Row(Modifier.fillMaxWidth().height(32.dp).padding(start = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(c.label, color = if (enabled) NameInk else OffInk, fontSize = 14.sp, maxLines = 1, modifier = Modifier.weight(1f))
-            androidx.compose.foundation.layout.Box(
-                Modifier.defaultMinSize(minWidth = 48.dp).height(24.dp).clip(RoundedCornerShape(12.dp)).background(PillFill).padding(horizontal = 10.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(shownValue(v, c.shown, most), color = if (enabled) PillInk else OffInk, fontSize = 12.sp, maxLines = 1)
+private fun SectionTitle(vm: CanvasViewModel, section: ASection, first: Boolean) {
+    val about = section.rows.firstOrNull().let { it is ARow.Studio && it.control == StudioControl.About }
+    val title = section.title ?: vm.studioName.takeIf { about } ?: ""
+    Row(Modifier.fillMaxWidth().height(if (first) 40.dp else 54.dp).padding(top = if (first) 0.dp else 14.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(title, color = TitleInk, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f).padding(start = 2.dp))
+        if (section.switch != null) {
+            val on = vm.studio(section.switch) >= 0.5f
+            AsliSwitch(on, true) { vm.setStudio(section.switch, if (it) 1f else 0f) }
+        } else if (section.switchMissing) {
+            AsliSwitch(false, false) { }
+        }
+    }
+}
+
+@Composable
+private fun RowView(vm: CanvasViewModel, row: ARow) {
+    when (row) {
+        is ARow.Slider -> {
+            val extras = remember(row.key) { keypadExtras(vm, row.key) }
+            if (extras == null) {
+                val enabled = row.enabledBy?.let { (key, choice) -> vm.studio(key).roundToInt() == choice } ?: true
+                val most = if (row.shown == Shown.SIZE) vm.studio("most_size") else 16f
+                val v = vm.studio(row.key).coerceIn(0f, 1f)
+                SliderRow(row.label, v, shownValue(v, row.shown, most), enabled) { vm.setStudio(row.key, it) }
+            } else {
+                StudioControlView(vm, StudioControl.Slider(row.key, row.label, row.shown, row.enabledBy))
             }
         }
-        ThinSlider(v, enabled, Modifier.fillMaxWidth()) { vm.setStudio(c.key, it) }
+        is ARow.Toggle -> {
+            val enabled = row.enabledBy?.let { (key, choice) -> vm.studio(key).roundToInt() == choice } ?: true
+            SwitchRow(row.label, vm.studio(row.key) >= 0.5f, enabled) { vm.setStudio(row.key, if (it) 1f else 0f) }
+        }
+        is ARow.Pick -> ListBox(row.label, row.options, vm.studio(row.key).roundToInt(), true) { vm.setStudio(row.key, it.toFloat()) }
+        is ARow.Blend -> BlendField(vm, row)
+        is ARow.Studio -> Box(Modifier.padding(vertical = 3.dp)) { StudioControlView(vm, row.control) }
+        is ARow.BrushSize -> {
+            if (row.opacity) {
+                val v = vm.opacity
+                SliderRow("Opacity", v, "${(v * 100).roundToInt()}%", true) { vm.changeOpacity(it) }
+            } else {
+                val v = vm.size
+                SliderRow("Brush size", v, vm.sizePixels(v)?.toString() ?: "${(v * 100).roundToInt()}%", true) { vm.changeSize(it) }
+            }
+        }
+        is ARow.Missing -> when (row.kind) {
+            MissingKind.SLIDER -> SliderRow(row.label, 0f, "—", false) { }
+            MissingKind.TOGGLE -> SwitchRow(row.label, false, false) { }
+            MissingKind.PICK -> ListBox(row.label, row.options, 0, false) { }
+            MissingKind.FIELD -> FieldRow(row.label, "Philia", false) { }
+        }
+        is ARow.Note -> Text(row.text, color = OffInk, fontSize = 10.sp, modifier = Modifier.padding(start = 2.dp, bottom = 4.dp))
     }
 }
 
-/** A thin track with a ring for a thumb; it follows a finger once that has moved sideways (a vertical move scrolls the page). */
+@Composable
+private fun SliderRow(label: String, value: Float, shown: String, enabled: Boolean, onChange: (Float) -> Unit) {
+    Column(Modifier.fillMaxWidth().height(60.dp)) {
+        Row(Modifier.fillMaxWidth().height(32.dp).padding(start = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(label, color = if (enabled) NameInk else OffInk, fontSize = 13.sp, maxLines = 1, modifier = Modifier.weight(1f))
+            Box(
+                Modifier.defaultMinSize(minWidth = 58.dp).height(24.dp).clip(RoundedCornerShape(12.dp)).background(PillFill).padding(horizontal = 10.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(shown, color = if (enabled) PillInk else OffInk, fontSize = 11.sp, maxLines = 1)
+            }
+        }
+        ThinSlider(value, enabled, Modifier.fillMaxWidth(), onChange)
+    }
+}
+
+/** A thin track with a grey disc; it follows a finger once that has moved sideways (a vertical move scrolls the page). */
 @Composable
 private fun ThinSlider(value: Float, enabled: Boolean, modifier: Modifier, onChange: (Float) -> Unit) {
     val change by rememberUpdatedState(onChange)
@@ -118,43 +188,95 @@ private fun ThinSlider(value: Float, enabled: Boolean, modifier: Modifier, onCha
     ) {
         val r = 10.dp.toPx()
         val y = size.height / 2f
-        drawLine(track, Offset(r, y), Offset(size.width - r, y), 1.5.dp.toPx(), cap = StrokeCap.Round, alpha = if (enabled) 1f else 0.4f)
+        val a = if (enabled) 1f else 0.45f
+        drawLine(track, Offset(r, y), Offset(size.width - r, y), 1.5.dp.toPx(), cap = StrokeCap.Round, alpha = a)
         val x = r + value.coerceIn(0f, 1f) * (size.width - 2 * r)
-        drawCircle(fill, r - 1.dp.toPx(), Offset(x, y), alpha = if (enabled) 1f else 0.4f)
-        drawCircle(ring, r - 1.dp.toPx(), Offset(x, y), style = Stroke(2.dp.toPx()), alpha = if (enabled) 1f else 0.4f)
+        drawCircle(fill, r - 1.dp.toPx(), Offset(x, y), alpha = a)
+        drawCircle(ring, r - 1.dp.toPx(), Offset(x, y), style = Stroke(2.dp.toPx()), alpha = a)
+    }
+}
+
+/** The original's switch: a thin track with a bigger knob, grey when off, in the accent colour when on. */
+@Composable
+private fun AsliSwitch(on: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
+    val offTrack = SwitchOffTrack
+    val offKnob = SwitchOffKnob
+    val accent = Pc.Accent
+    Canvas(
+        Modifier.size(44.dp, 24.dp).then(if (enabled) Modifier.clickable { onChange(!on) } else Modifier),
+    ) {
+        val a = if (enabled) 1f else 0.45f
+        val th = 14.dp.toPx()
+        val kr = 10.dp.toPx()
+        drawRoundRect(if (on) accent.copy(alpha = 0.45f) else offTrack, Offset(2.dp.toPx(), (size.height - th) / 2f), Size(size.width - 4.dp.toPx(), th), CornerRadius(th / 2f), alpha = a)
+        val cx = if (on) size.width - kr - 2.dp.toPx() else kr + 2.dp.toPx()
+        drawCircle(if (on) accent else offKnob, kr, Offset(cx, size.height / 2f), alpha = a)
     }
 }
 
 @Composable
-private fun AsliToggle(vm: CanvasViewModel, c: StudioControl.Toggle) {
-    val enabled = c.enabledBy?.let { (key, choice) -> vm.studio(key).roundToInt() == choice } ?: true
-    val on = vm.studio(c.key) >= 0.5f
-    Row(Modifier.fillMaxWidth().height(44.dp).padding(start = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(c.label, color = if (enabled) NameInk else OffInk, fontSize = 14.sp, maxLines = 1, modifier = Modifier.weight(1f))
-        Switch(
-            on, onCheckedChange = { vm.setStudio(c.key, if (it) 1f else 0f) }, enabled = enabled,
-            colors = SwitchDefaults.colors(
-                checkedTrackColor = Pc.Accent, checkedThumbColor = Color.White, checkedBorderColor = Color.Transparent,
-                uncheckedTrackColor = TrackInk, uncheckedThumbColor = Color(0xFFBBBBBB), uncheckedBorderColor = Color.Transparent,
-            ),
-        )
+private fun SwitchRow(label: String, on: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth().height(40.dp).padding(start = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, color = if (enabled) NameInk else OffInk, fontSize = 13.sp, maxLines = 1, modifier = Modifier.weight(1f))
+        AsliSwitch(on, enabled, onChange)
     }
 }
 
 @Composable
-private fun AsliChoice(vm: CanvasViewModel, c: StudioControl.Choice) {
-    val chosen = vm.studio(c.key).roundToInt()
-    Column(Modifier.fillMaxWidth().border(1.dp, ListEdge, RoundedCornerShape(6.dp)).padding(3.dp)) {
-        c.options.forEachIndexed { i, label ->
+private fun ListBox(label: String?, options: List<String>, chosen: Int, enabled: Boolean, onPick: (Int) -> Unit) {
+    if (label != null) Text(label, color = if (enabled) NameInk else OffInk, fontSize = 13.sp, maxLines = 1, modifier = Modifier.padding(start = 2.dp, top = 6.dp, bottom = 6.dp))
+    Column(Modifier.fillMaxWidth().padding(bottom = 6.dp).border(1.dp, ListEdge, RoundedCornerShape(6.dp)).padding(3.dp)) {
+        options.forEachIndexed { i, text ->
             val on = i == chosen
             Row(
                 Modifier.fillMaxWidth().height(30.dp).clip(RoundedCornerShape(4.dp)).background(if (on) ListChosen else Color.Transparent)
-                    .clickable { vm.setStudio(c.key, i.toFloat()) }.padding(start = 14.dp, end = 8.dp),
+                    .then(if (enabled) Modifier.clickable { onPick(i) } else Modifier).padding(start = 14.dp, end = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(label, color = if (on) ListChosenInk else ListInk, fontSize = 12.sp, maxLines = 1, modifier = Modifier.weight(1f))
-                if (on) Icon(PcIcons.MenuTick, contentDescription = null, tint = ListChosenInk, modifier = Modifier.requiredSize(28.dp))
+                Text(
+                    text, color = if (!enabled) OffInk else if (on) ListChosenInk else ListInk, fontSize = 11.sp, maxLines = 1,
+                    fontWeight = if (on && enabled) FontWeight.Medium else FontWeight.Normal, modifier = Modifier.weight(1f),
+                )
+                if (on) Icon(PcIcons.MenuTick, contentDescription = null, tint = if (enabled) ListChosenInk else OffInk, modifier = Modifier.requiredSize(28.dp))
             }
+        }
+    }
+}
+
+/** A label at the left and a field at the right (a rounded box, the value in it, a chevron): a blend mode, the engine. */
+@Composable
+private fun FieldRow(label: String, value: String, enabled: Boolean, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().height(46.dp).padding(start = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, color = if (enabled) NameInk else OffInk, fontSize = 13.sp, maxLines = 1, modifier = Modifier.width(100.dp))
+        Row(
+            Modifier.weight(1f).height(36.dp).clip(RoundedCornerShape(6.dp)).background(FieldFill)
+                .then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier).padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(value, color = if (enabled) PillInk else OffInk, fontSize = 11.sp, maxLines = 1, modifier = Modifier.weight(1f))
+            Canvas(Modifier.size(10.dp, 6.dp)) {
+                val c = if (enabled) PillInk else OffInk
+                drawLine(c, Offset(0f, 0f), Offset(size.width / 2f, size.height), 1.5.dp.toPx(), cap = StrokeCap.Round)
+                drawLine(c, Offset(size.width, 0f), Offset(size.width / 2f, size.height), 1.5.dp.toPx(), cap = StrokeCap.Round)
+            }
+        }
+    }
+}
+
+@Composable
+private fun BlendField(vm: CanvasViewModel, row: ARow.Blend) {
+    var open by remember { mutableStateOf(false) }
+    var at by remember { mutableFloatStateOf(0f) }
+    val current = vm.studio(row.key).roundToInt()
+    val modes = if (row.key == "grain_blend") vm.grainBlendModeList else vm.brushBlendModeList
+    val name = (modes + vm.blendModeList).firstOrNull { it.id.toInt() == current }?.name ?: "Normal"
+    Box(Modifier.onGloballyPositioned { at = it.boundsInWindow().center.y }) {
+        FieldRow(row.label, name, true) { open = true }
+    }
+    if (open) {
+        BlendModeList(modes, current, at) { picked ->
+            open = false
+            picked?.let { vm.setStudio(row.key, it.toFloat()) }
         }
     }
 }
