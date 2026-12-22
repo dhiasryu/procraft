@@ -1064,7 +1064,7 @@ private fun AboutBrush(vm: CanvasViewModel) {
 }
 
 /** Whether this is a material's source (white all over when it has no image). */
-private fun SourceKind.material() = this == SourceKind.METALLIC || this == SourceKind.ROUGHNESS
+internal fun SourceKind.material() = this == SourceKind.METALLIC || this == SourceKind.ROUGHNESS
 
 /**
  * A card titled [StudioControl.Disclosure.label] that a tap on its title opens, its chevron turned
@@ -1580,7 +1580,7 @@ private val KNOB_INSET = 5.dp
  * half way.
  */
 @Composable
-private fun TaperBar(start: Float, end: Float, onStart: (Float) -> Unit, onEnd: (Float) -> Unit) {
+internal fun TaperBar(start: Float, end: Float, onStart: (Float) -> Unit, onEnd: (Float) -> Unit) {
     val s by rememberUpdatedState(start)
     val e by rememberUpdatedState(end)
     val setStart by rememberUpdatedState(onStart)

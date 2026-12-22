@@ -1,6 +1,8 @@
 package io.github.artcraftandroid.procraft.ui
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.ui.draw.rotate
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -13,6 +15,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -119,7 +122,7 @@ private fun RowView(vm: CanvasViewModel, row: ARow) {
         }
         is ARow.Pick -> ListBox(row.label, row.options, vm.studio(row.key).roundToInt(), true) { vm.setStudio(row.key, it.toFloat()) }
         is ARow.Blend -> BlendField(vm, row)
-        is ARow.Studio -> Box(Modifier.padding(vertical = 3.dp)) { StudioControlView(vm, row.control) }
+        is ARow.Studio -> StudioRow(vm, row.control)
         is ARow.Missing -> when (row.kind) {
             MissingKind.SLIDER -> SliderRow(row.label, 0f, Shown.PERCENT, 16f, false, null) { }
             MissingKind.TOGGLE -> SwitchRow(row.label, false, false) { }
@@ -285,4 +288,72 @@ private fun BlendField(vm: CanvasViewModel, row: ARow.Blend) {
             picked?.let { vm.setStudio(row.key, it.toFloat()) }
         }
     }
+}
+
+/** A studio control in the panel's own style where the original has a look for it; the rest as the studio draws them. */
+@Composable
+private fun StudioRow(vm: CanvasViewModel, c: StudioControl) {
+    when (c) {
+        is StudioControl.Slider -> RowView(vm, ARow.Slider(c.key, c.label, c.shown, c.enabledBy))
+        is StudioControl.Toggle -> RowView(vm, ARow.Toggle(c.key, c.label, c.enabledBy))
+        is StudioControl.Choice -> RowView(vm, ARow.Pick(c.key, null, c.options))
+        is StudioControl.Picker -> RowView(vm, ARow.Blend(c.key, c.label))
+        is StudioControl.Source -> SourceCard(vm, c)
+        is StudioControl.TaperBar -> {
+            val linked = vm.studio(c.link) >= 0.5f
+            Box(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+                TaperBar(
+                    vm.studio(c.start), vm.studio(c.end),
+                    { vm.setStudio(c.start, it); if (linked) vm.setStudio(c.end, it) },
+                ) { vm.setStudio(c.end, it); if (linked) vm.setStudio(c.start, it) }
+            }
+            SwitchRow("Link tip sizes", linked, true) { vm.setStudio(c.link, if (it) 1f else 0f) }
+        }
+        is StudioControl.Disclosure -> DisclosureRows(vm, c)
+        else -> Box(Modifier.padding(vertical = 3.dp)) { StudioControlView(vm, c) }
+    }
+}
+
+/** A source (shape, grain, material): its image on a tile at the left, beside two boxes: its name and Edit, which opens the editor. */
+@Composable
+private fun SourceCard(vm: CanvasViewModel, c: StudioControl.Source) {
+    val open = { vm.sourceEditing = c.kind }
+    val image = vm.studioSourcesBig[c.kind] ?: vm.studioSources[c.kind]
+    val material = c.kind.material()
+    val edge = ListEdge
+    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp).height(106.dp)) {
+        Box(Modifier.size(106.dp).clip(RoundedCornerShape(8.dp)).background(if (material && image == null) Color.White else PillFill).clickable(onClick = open)) {
+            image?.let { Image(it, contentDescription = null, contentScale = androidx.compose.ui.layout.ContentScale.Fit, modifier = Modifier.fillMaxSize()) }
+            // the round tip: a white disc
+            if (image == null && !material) Box(Modifier.fillMaxSize(0.7f).align(Alignment.Center).clip(CircleShape).background(Color.White))
+            // the corner mark of a tile that opens
+            Canvas(Modifier.align(Alignment.BottomEnd).padding(6.dp).size(9.dp)) {
+                drawLine(PillInk, Offset(size.width, 0f), Offset(0f, size.height), 1.dp.toPx())
+                drawLine(PillInk, Offset(0f, size.height), Offset(size.width, size.height), 1.dp.toPx())
+                drawLine(PillInk, Offset(size.width, 0f), Offset(size.width, size.height), 1.dp.toPx())
+            }
+        }
+        Column(Modifier.padding(start = 12.dp).weight(1f).fillMaxHeight(), verticalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceBetween) {
+            Box(Modifier.fillMaxWidth().height(32.dp).border(1.dp, edge, RoundedCornerShape(6.dp)).padding(horizontal = 12.dp), contentAlignment = Alignment.CenterStart) {
+                Text(c.label, color = ListInk, fontSize = 11.sp, maxLines = 1)
+            }
+            Box(
+                Modifier.fillMaxWidth().height(32.dp).border(1.dp, edge, RoundedCornerShape(6.dp)).clip(RoundedCornerShape(6.dp)).clickable(onClick = open).padding(horizontal = 12.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text("Edit", color = ListInk, fontSize = 11.sp, maxLines = 1)
+            }
+        }
+    }
+}
+
+/** A group the studio folds away (Metallic, Roughness): a title with a chevron, its rows in the panel's style beneath. */
+@Composable
+private fun DisclosureRows(vm: CanvasViewModel, c: StudioControl.Disclosure) {
+    var open by remember { mutableStateOf(false) }
+    Row(Modifier.fillMaxWidth().height(46.dp).clickable { open = !open }.padding(start = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(c.label, color = TitleInk, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f))
+        Icon(PcIcons.ChevronRight, contentDescription = null, tint = PillInk, modifier = Modifier.size(18.dp).rotate(if (open) 90f else 0f))
+    }
+    if (open) c.controls.forEach { StudioRow(vm, it) }
 }

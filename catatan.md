@@ -464,3 +464,6 @@ Branch: `Philia-kanvas-New-UI`
 ## 2026-12-22 — Tombol alat: tekan lagi menutup, alat lain menggantikan
 - `CanvasViewModel`: `toggleLiquify`, `filterPressed`, `toggleEyedropper`, `toggleGuideEditor`, `toggleText`, `leaveAdjustment`. Liquify ditekan lagi menutupnya (hasil disimpan). Liquify terbuka lalu alat lain ditekan: Liquify ditutup dan alat itu jalan.
 - `PaintChrome.kt` `BarTool.run` memakai fungsi itu. Move, Selection, Referensi, Symmetry sudah toggle dari aturan `mode_switch` di core.
+
+## 2026-12-22 — Setelan kuas: kartu lama digayakan ulang
+- `PaintBrushControls.kt` `StudioRow`: Source jadi ubin gambar 106dp dengan dua kotak (nama, Edit); Taper memakai bar lama dengan saklar "Link tip sizes" gaya baru; Metallic/Roughness jadi judul dengan panah, isinya baris gaya baru. Kurva tekanan, tilt, Roundness, preview, dan About masih gaya lama.
