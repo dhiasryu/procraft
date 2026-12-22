@@ -412,7 +412,7 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
                 LayerOption.COMBINE_DOWN -> { { vm.combineDown(l) } }
                 LayerOption.MERGE_MASK -> { { vm.mergeMask(l) } }
             }
-            SettingRow(r.label, checked = r.switchOn, enabled = r.enabled, onClick = act)
+            SettingRow(r.label, checked = r.switchOn == true, enabled = r.enabled, onClick = act)
         }
         if (l.kind != LayerType.MASK) SettingRow("Duplicate") { vm.duplicate(l) }
         // the only layer can't go: it is cleared instead

@@ -453,3 +453,6 @@ Branch: `Philia-kanvas-New-UI`
 - Kotlin: garis jalur lasso tidak digambar lagi; redup kanvas awal tidak ganda saat menggores. Catatan: membuat topeng poligon seluas kanvas tiap 40 ms bisa berat di kanvas besar; bila terasa lambat, naikkan batas 40 ms atau kerjakan hanya di kotak pembatas jalur. Belum dikompilasi lokal.
 ## 2026-12-22 — Panel kuas tetap terbuka saat sentuh kanvas
 - `CanvasSurfaceView.kt`: engine diberi tahu "tidak ada panel terbuka" selagi panel kuas terbuka (PAINT_FRAME). Dulu engine menutup panel saat ketuk/geser di kanvas.
+
+## 2026-12-22 — Perbaiki build 4d
+- `PaintLayerPanel.kt:415`: `r.switchOn` bertipe `Boolean?`, `SettingRow.checked` butuh `Boolean`. Jadi `r.switchOn == true`. Build gagal run 50994233906.
