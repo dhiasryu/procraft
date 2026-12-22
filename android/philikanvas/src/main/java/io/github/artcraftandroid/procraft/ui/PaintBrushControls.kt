@@ -108,15 +108,10 @@ private fun SectionTitle(vm: CanvasViewModel, section: ASection, first: Boolean)
 private fun RowView(vm: CanvasViewModel, row: ARow) {
     when (row) {
         is ARow.Slider -> {
+            val enabled = row.enabledBy?.let { (key, choice) -> vm.studio(key).roundToInt() == choice } ?: true
+            val most = if (row.shown == Shown.SIZE) vm.studio("most_size") else 16f
             val extras = remember(row.key) { keypadExtras(vm, row.key) }
-            if (extras == null) {
-                val enabled = row.enabledBy?.let { (key, choice) -> vm.studio(key).roundToInt() == choice } ?: true
-                val most = if (row.shown == Shown.SIZE) vm.studio("most_size") else 16f
-                val v = vm.studio(row.key).coerceIn(0f, 1f)
-                SliderRow(row.label, v, shownValue(v, row.shown, most), enabled) { vm.setStudio(row.key, it) }
-            } else {
-                StudioControlView(vm, StudioControl.Slider(row.key, row.label, row.shown, row.enabledBy))
-            }
+            SliderRow(row.label, vm.studio(row.key), row.shown, most, enabled, extras) { vm.setStudio(row.key, it) }
         }
         is ARow.Toggle -> {
             val enabled = row.enabledBy?.let { (key, choice) -> vm.studio(key).roundToInt() == choice } ?: true
@@ -125,17 +120,8 @@ private fun RowView(vm: CanvasViewModel, row: ARow) {
         is ARow.Pick -> ListBox(row.label, row.options, vm.studio(row.key).roundToInt(), true) { vm.setStudio(row.key, it.toFloat()) }
         is ARow.Blend -> BlendField(vm, row)
         is ARow.Studio -> Box(Modifier.padding(vertical = 3.dp)) { StudioControlView(vm, row.control) }
-        is ARow.BrushSize -> {
-            if (row.opacity) {
-                val v = vm.opacity
-                SliderRow("Opacity", v, "${(v * 100).roundToInt()}%", true) { vm.changeOpacity(it) }
-            } else {
-                val v = vm.size
-                SliderRow("Brush size", v, vm.sizePixels(v)?.toString() ?: "${(v * 100).roundToInt()}%", true) { vm.changeSize(it) }
-            }
-        }
         is ARow.Missing -> when (row.kind) {
-            MissingKind.SLIDER -> SliderRow(row.label, 0f, "—", false) { }
+            MissingKind.SLIDER -> SliderRow(row.label, 0f, Shown.PERCENT, 16f, false, null) { }
             MissingKind.TOGGLE -> SwitchRow(row.label, false, false) { }
             MissingKind.PICK -> ListBox(row.label, row.options, 0, false) { }
             MissingKind.FIELD -> FieldRow(row.label, "Philia", false) { }
@@ -145,36 +131,50 @@ private fun RowView(vm: CanvasViewModel, row: ARow) {
 }
 
 @Composable
-private fun SliderRow(label: String, value: Float, shown: String, enabled: Boolean, onChange: (Float) -> Unit) {
+private fun SliderRow(label: String, value: Float, shown: Shown, most: Float, enabled: Boolean, extras: KeypadExtras?, onChange: (Float) -> Unit) {
+    val both = shown == Shown.BOTH || shown == Shown.FOLLOW || shown == Shown.GRADE
+    var typing by remember { mutableStateOf(false) }
+    var pill by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
     Column(Modifier.fillMaxWidth().height(60.dp)) {
         Row(Modifier.fillMaxWidth().height(32.dp).padding(start = 2.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(label, color = if (enabled) NameInk else OffInk, fontSize = 13.sp, maxLines = 1, modifier = Modifier.weight(1f))
+            // a tap on the value types it on a keypad beside it (the pill in the accent colour meanwhile)
             Box(
-                Modifier.defaultMinSize(minWidth = 58.dp).height(24.dp).clip(RoundedCornerShape(12.dp)).background(PillFill).padding(horizontal = 10.dp),
+                Modifier.defaultMinSize(minWidth = 58.dp).height(24.dp).onGloballyPositioned { pill = it.boundsInWindow() }.clip(RoundedCornerShape(12.dp))
+                    .background(if (typing) Pc.Accent else PillFill)
+                    .then(if (enabled) Modifier.clickable { typing = true } else Modifier).padding(horizontal = 10.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(shown, color = if (enabled) PillInk else OffInk, fontSize = 11.sp, maxLines = 1)
+                val text = if (enabled || value != 0f) shownValue(value, shown, most) else "—"
+                Text(text, color = if (typing) Color.White else if (enabled) PillInk else OffInk, fontSize = 11.sp, maxLines = 1)
+                if (typing) PillKeypad(label, pill, shown, most, extras, { onChange(it) }) { typing = false }
             }
         }
-        ThinSlider(value, enabled, Modifier.fillMaxWidth(), onChange)
+        ThinSlider(value, both, enabled, Modifier.fillMaxWidth(), onChange)
     }
 }
 
-/** A thin track with a grey disc; it follows a finger once that has moved sideways (a vertical move scrolls the page). */
+/**
+ * A thin track with a grey disc. A tap puts the disc there; a finger that has moved sideways drags it (a vertical move
+ * scrolls the page). A two-way slider (-1..1) has a tick at its middle.
+ */
 @Composable
-private fun ThinSlider(value: Float, enabled: Boolean, modifier: Modifier, onChange: (Float) -> Unit) {
+private fun ThinSlider(value: Float, both: Boolean, enabled: Boolean, modifier: Modifier, onChange: (Float) -> Unit) {
     val change by rememberUpdatedState(onChange)
     var width by remember { mutableFloatStateOf(1f) }
     val track = TrackInk
     val fill = ThumbFill
     val ring = ThumbRing
     Canvas(
-        modifier.height(28.dp).onSizeChanged { width = it.width.toFloat() }.pointerInput(enabled) {
+        modifier.height(28.dp).onSizeChanged { width = it.width.toFloat() }.pointerInput(enabled, both) {
             if (!enabled) return@pointerInput
             awaitEachGesture {
                 val down = awaitFirstDown()
                 val r = 10.dp.toPx()
-                fun at(x: Float) = change(((x - r) / (width - 2 * r).coerceAtLeast(1f)).coerceIn(0f, 1f))
+                fun at(x: Float) {
+                    val t = ((x - r) / (width - 2 * r).coerceAtLeast(1f)).coerceIn(0f, 1f)
+                    change(if (both) t * 2f - 1f else t)
+                }
                 val moved = awaitHorizontalTouchSlopOrCancellation(down.id) { ch, _ -> ch.consume() }
                 if (moved != null) {
                     at(moved.position.x)
@@ -182,6 +182,10 @@ private fun ThinSlider(value: Float, enabled: Boolean, modifier: Modifier, onCha
                         it.consume()
                         at(it.position.x)
                     }
+                } else {
+                    // lifted without moving and not taken by the scrolling page: a tap
+                    val up = currentEvent.changes.firstOrNull { it.id == down.id }
+                    if (up != null && !up.pressed && !up.isConsumed) at(down.position.x)
                 }
             }
         },
@@ -190,7 +194,9 @@ private fun ThinSlider(value: Float, enabled: Boolean, modifier: Modifier, onCha
         val y = size.height / 2f
         val a = if (enabled) 1f else 0.45f
         drawLine(track, Offset(r, y), Offset(size.width - r, y), 1.5.dp.toPx(), cap = StrokeCap.Round, alpha = a)
-        val x = r + value.coerceIn(0f, 1f) * (size.width - 2 * r)
+        if (both) drawLine(track, Offset(size.width / 2f, y - 6.dp.toPx()), Offset(size.width / 2f, y + 6.dp.toPx()), 1.dp.toPx(), alpha = a)
+        val t = (if (both) (value + 1f) / 2f else value).coerceIn(0f, 1f)
+        val x = r + t * (size.width - 2 * r)
         drawCircle(fill, r - 1.dp.toPx(), Offset(x, y), alpha = a)
         drawCircle(ring, r - 1.dp.toPx(), Offset(x, y), style = Stroke(2.dp.toPx()), alpha = a)
     }

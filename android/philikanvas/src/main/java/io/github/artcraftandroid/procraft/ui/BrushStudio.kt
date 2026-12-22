@@ -1353,6 +1353,12 @@ private fun typedNumber(shown: Shown, most: Float): Typed = when (shown) {
     Shown.SIZE -> Typed((most * 100f).roundToInt(), false) { n -> ((n / 100f) / most.coerceAtLeast(1e-3f)).coerceIn(0f, 1f).toDouble().pow(1.0 / 2.2).toFloat() }
 }
 
+/** The keypad of a slider's value pill, for sliders drawn elsewhere (the brush settings panel); [pill] is the pill's bounds in the window. */
+@Composable
+internal fun PillKeypad(label: String, pill: androidx.compose.ui.geometry.Rect, shown: Shown, most: Float, extras: KeypadExtras?, onChange: (Float) -> Unit, onDismiss: () -> Unit) {
+    SliderKeypad(label, pill, typedNumber(shown, most), onChange, extras, onDismiss)
+}
+
 private val KeypadFill = Color(0xFFD5D5D5)
 private val KeypadKey = Color(0xFFE6E6E6)
 private val KeypadInk = Color(0xFF1D1D1D)

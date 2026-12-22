@@ -427,3 +427,9 @@ Branch: `Philia-kanvas-New-UI`
 
 ## 2026-12-22 — Panel kuas tidak tutup saat sentuh luar
 - `PaintChrome.kt`: scrim penutup panel kuas dibuang. Di apk-artwork panel tetap terbuka saat area luar disentuh. Tutup lewat tombol kuas (toggle) atau alat lain.
+
+## 2026-12-22 — Setelan kuas: slider, preview, ketik angka
+- Baris "Brush size" dan "Opacity" (halaman Line) kini memakai kunci studio `max_size` dan `max_opacity`. Dulu mengubah kuas yang sedang dipakai, jadi preview tidak berubah.
+- Semua slider lewat satu gaya baru (`ThinSlider`), termasuk yang punya kurva tekanan/tilt. Rentang dua arah (-1..1) kini benar (dulu terpotong di 0).
+- Ketuk pil nilai membuka keypad asli (`PillKeypad` di `BrushStudio.kt`). Ketuk lintasan memindah jempol.
+- Tertunda: tombol + (kuas ganda, menu aslinya tidak ditemukan), baris "butuh engine", gaya ulang kartu Source/Taper/kurva tekanan.

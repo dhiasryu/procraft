@@ -17,8 +17,6 @@ internal sealed class ARow {
     class Blend(val key: String, val label: String) : ARow()
     /** One of the studio's own controls, as it is (a source card, the taper bar, the pressure curve, ...). */
     class Studio(val control: StudioControl) : ARow()
-    /** The size and opacity of the brush in use (the sliders of the left bar). */
-    class BrushSize(val opacity: Boolean) : ARow()
     /** A setting the engine does not have yet. */
     class Missing(val label: String, val kind: MissingKind, val options: List<String> = emptyList()) : ARow()
     class Note(val text: String) : ARow()
@@ -61,7 +59,7 @@ internal val ASLI_PAGES: List<APage> by lazy {
         // 线条
         APage("Line", listOf(
             ASection("Line properties", listOf(
-                ARow.BrushSize(false), ARow.BrushSize(true), s("flow", "Flow"), s("spacing", "Spacing"), missingToggle("Ribbon"),
+                s("max_size", "Brush size", Shown.SIZE), s("max_opacity", "Opacity"), s("flow", "Flow"), s("spacing", "Spacing"), missingToggle("Ribbon"),
             )),
             ASection("Dynamics", listOf(s("jitter_size", "Size random"), s("jitter_opacity", "Flow random"), s("spacing_jitter", "Spacing random"))),
             ASection("Jitter correction", listOf(s("streamline", "Smoothing"), s("stabilization", "Stabilization"), s("motion_filtering", "Motion filtering"))),
@@ -169,7 +167,6 @@ internal val ASLI_PAGES: List<APage> by lazy {
             )),
             ASection("Brush attributes", listOf(s("max_size", "Brush maximum size", Shown.SIZE), t("orient_to_screen", "Orient to screen"), s("smudge_pull", "Smudge pull"))),
             ASection("More", listOf(
-                s("max_opacity", "Maximum opacity"),
                 studio(StudioControl.Disclosure("Metallic", listOf(
                     StudioControl.Slider("metallic_amount", "Amount", Shown.METAL), StudioControl.Source("Metallic Source", SourceKind.METALLIC),
                     StudioControl.Slider("metallic_scale", "Scale"),
