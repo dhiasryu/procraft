@@ -470,3 +470,6 @@ Branch: `Philia-kanvas-New-UI`
 
 ## 2026-12-22 — Setelan kuas: About dan kurva tekanan
 - `PaintBrushControls.kt`: About ala asli ("Brush info", kartu nama dan pembuat, "Source", tombol Reset brush; tombol titik reset Philia tetap ada). Kurva tekanan digambar gelap dengan garis aksen. Tilt, Roundness, dan kartu preview masih gaya lama.
+
+## 2026-12-22 — Perbaiki build setelan kuas
+- `PaintBrushControls.kt`: import `fillMaxSize` kurang (SourceCard). Build 51017202643 gagal.
