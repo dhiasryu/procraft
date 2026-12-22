@@ -1641,10 +1641,13 @@ impl CanvasSession {
         if path.len() < 3 {
             return;
         }
+        // a stroke drawn fast has far-apart samples: its corners are rounded (a path tapped point by point stays as tapped)
+        let drawn = if steps.iter().any(|&(_, tapped)| tapped) { path.clone() } else { smooth_freehand(&path) };
         let window: Vec<f32> = {
             let st = self.shared.lock();
             let Some(view) = st.view else { return };
-            path.iter()
+            drawn
+                .iter()
                 .flat_map(|&(x, y)| {
                     let p = view.to_screen().apply(procraft_engine::geom::Vec2::new(x, y));
                     [p.x, p.y]
@@ -3679,8 +3682,9 @@ impl CanvasSession {
                 return;
             }
             t.freehand_preview_ms = ms;
+            let raw = if t.freehand_steps.iter().any(|&(_, tapped)| tapped) { t.freehand.clone() } else { smooth_freehand(&t.freehand) };
             let path: Vec<procraft_engine::geom::Vec2> =
-                t.freehand.iter().map(|&(x, y)| procraft_engine::geom::Vec2::new(x, y)).collect();
+                raw.iter().map(|&(x, y)| procraft_engine::geom::Vec2::new(x, y)).collect();
             (path, t.selecting.map_or(crate::SelectionJoin::Add, |s| s.join))
         };
         if path.len() < 3 {
@@ -4003,6 +4007,38 @@ impl CanvasSession {
 
 /// The touches' state, kept with the session's.
 pub(crate) type TouchState = Mutex<Touches>;
+
+/// Segments each curve of a smoothed freehand path is cut into.
+const SMOOTH_SEGMENTS: usize = 6;
+
+/// A freehand path drawn with the finger, its corners rounded: through the midpoints of its
+/// segments, each point the control of the curve that turns at it (it never swings past the
+/// points the finger gave). Paths of fewer than three points stay as they are.
+fn smooth_freehand(path: &[(f32, f32)]) -> Vec<(f32, f32)> {
+    let [first, .., last] = path else { return path.to_vec() };
+    if path.len() < 3 {
+        return path.to_vec();
+    }
+    let mid = |a: (f32, f32), b: (f32, f32)| ((a.0 + b.0) * 0.5, (a.1 + b.1) * 0.5);
+    let mut out = Vec::with_capacity(path.len() * SMOOTH_SEGMENTS);
+    out.push(*first);
+    let mut from = *first;
+    for w in path.windows(3) {
+        let [_, control, b] = w else { continue };
+        let end = mid(*control, *b);
+        for i in 1..=SMOOTH_SEGMENTS {
+            let t = i as f32 / SMOOTH_SEGMENTS as f32;
+            let u = 1.0 - t;
+            out.push((
+                u * u * from.0 + 2.0 * u * t * control.0 + t * t * end.0,
+                u * u * from.1 + 2.0 * u * t * control.1 + t * t * end.1,
+            ));
+        }
+        from = end;
+    }
+    out.push(*last);
+    out
+}
 
 #[cfg(test)]
 mod tests {
