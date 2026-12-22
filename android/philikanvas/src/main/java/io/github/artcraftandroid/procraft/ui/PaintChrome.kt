@@ -284,7 +284,14 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
         REFERENCE -> vm.referenceOn
         GRADIENT -> vm.gradientOpen
         SELECTION -> vm.selecting || vm.hasSelection
-        FILTER -> vm.panel == Panel.ADJUSTMENTS || vm.adjustment != null || vm.opacityLayer != null || vm.recoloring
+        // (liquify is an adjustment too, but it lights its own button, not the filter's)
+        FILTER -> vm.panel == Panel.ADJUSTMENTS || (vm.adjustment != null && vm.adjustment != io.github.artcraftandroid.procraft.core.Adjustment.LIQUIFY) || vm.opacityLayer != null || vm.recoloring
+        LIQUIFY -> vm.adjustment == io.github.artcraftandroid.procraft.core.Adjustment.LIQUIFY
+        EYEDROPPER -> vm.pickNext
+        TEXT -> vm.textInfo != null
+        SHAPE -> vm.quickShapeEditing || vm.quickShape != null
+        SYMMETRY -> vm.guide?.on == true && vm.guide?.kind == io.github.artcraftandroid.procraft.core.GuideType.SYMMETRY
+        GUIDES -> vm.guideEditing
         else -> false
     }
 }
