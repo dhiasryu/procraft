@@ -10598,12 +10598,44 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         transformPopup = TransformPopup.NONE
         refreshView()
         transforming = true
+        transformCopy = null
+    }
+
+    /** The copy the transform works on while New layer is on (the original's "create canvas"): Cancel takes it away again. */
+    var transformCopy by mutableStateOf<ULong?>(null)
+        private set
+
+    /** New layer in the transform bar: the change goes to a copy (of the selection, else of the layer), the original staying. The transform starts over. */
+    fun toggleTransformNewLayer() {
+        val s = session ?: return
+        if (!transforming) return
+        s.transformEnd(false)
+        val copy = transformCopy
+        if (copy != null) {
+            s.deleteLayer(copy)
+            transformCopy = null
+        } else {
+            val current = layers.firstOrNull { it.current }
+            transformCopy = if (hasSelection) s.copySelectionToLayer() else current?.let { s.duplicateLayer(it.id) }
+            if (transformCopy == null) message = noRoom()
+        }
+        refresh()
+        transformBox = s.transformBegin()
+        if (transformBox == null) {
+            endTransform(false)
+            return
+        }
+        transformBox = s.transformSetKind(transformKind) ?: transformBox
+        showDone("New layer " + if (transformCopy != null) "on" else "off")
     }
 
     /** Ends transform: [commit] keeps the change as one undo step, otherwise the layer goes back. */
     fun endTransform(commit: Boolean) {
         if (!transforming) return
         session?.transformEnd(commit)
+        val copy = transformCopy
+        transformCopy = null
+        if (!commit && copy != null) session?.deleteLayer(copy)
         // the core lets the box go too, so undo goes on to the artwork's own steps
         session?.setTouchTransforming(null)
         transforming = false

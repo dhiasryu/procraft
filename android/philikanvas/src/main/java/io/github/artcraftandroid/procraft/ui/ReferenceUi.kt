@@ -38,6 +38,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import io.github.artcraftandroid.procraft.R
+import androidx.compose.ui.res.painterResource
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
@@ -62,15 +66,11 @@ private val BarFill get() = if (Pc.light) Color(0xFFEDEDED) else Color(0xDE1E1E1
 private val PictureFill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF333333)
 private val GrabLine get() = if (Pc.light) Color(0xFF909090) else Color(0x80BFBFBF)
 private val TitleInk get() = if (Pc.light) Color(0xFF3A3A3A) else Color(0xFFC5C5C5)
-private val CloseFill get() = if (Pc.light) Color(0xFFFAFAFA) else Color(0x94181818)
-private val CloseEdge get() = if (Pc.light) Color(0xFFE0E0E0) else Color(0x80515151)
-private val CloseInk get() = if (Pc.light) Color(0xFF595959) else Color(0xFFA5A5A5)
-private val SegmentTrack get() = if (Pc.light) Color(0xFFD7D7D7) else Color(0x17FFFFFF)
 private val ImportFill get() = if (Pc.light) Color(0xFFD7D7D7) else Color(0xFF4D4D4D)
 private val Muted get() = if (Pc.light) Color(0xFF3B3B3B) else Color(0xFFAAAAAA)
-private val TopBarHeight = 64.dp
-private val BottomBarHeight = 45.dp
-private val ReferenceCorner = 24.dp
+private val TopBarHeight = 42.dp
+private val BottomBarHeight = 40.dp
+private val ReferenceCorner = 8.dp
 private val HandleSide = 60.dp
 /** How far down from the window's top a drag moves it, the bars shown or not. */
 private val GrabHeight = 16.dp
@@ -126,6 +126,7 @@ private fun ReferenceWindowContent(vm: CanvasViewModel, w: CanvasViewModel.Refer
     val config = LocalConfiguration.current
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(20)) { uris -> if (uris.isNotEmpty()) w.importPictures(uris) }
     val picture = w.shown
+    var menu by remember { mutableStateOf(false) }
     val tall = TopBarHeight + picture.height + BottomBarHeight
     // the first time in the middle near the bottom of the screen; then kept on it, and no bigger
     SideEffect {
@@ -226,27 +227,32 @@ private fun ReferenceWindowContent(vm: CanvasViewModel, w: CanvasViewModel.Refer
             }.background(BarFill)
             val (topSlide, bottomSlide) = with(density) { -TopBarHeight.toPx() * (1f - barsShown) to (BottomBarHeight.toPx() + 1f) * (1f - barsShown) }
             Box(Modifier.offset { IntOffset(0, topSlide.roundToInt()) }.fillMaxWidth().height(TopBarHeight).clipToBounds().overPicture(topSlide).ownTouches()) {
-                Text("Reference", color = TitleInk, fontSize = 22.sp, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.align(Alignment.TopStart).padding(start = 20.dp, top = 10.dp))
-                Row(Modifier.align(Alignment.CenterEnd).padding(end = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (w.mode == CanvasViewModel.ReferenceMode.IMAGE && w.images.isNotEmpty()) {
-                        Text("Clear", color = Pc.Accent, fontSize = 15.sp, modifier = Modifier.clickable { w.clear() }.padding(6.dp))
-                        Text("Import", color = Pc.Accent, fontSize = 15.sp, modifier = Modifier.clickable { pick.launch(PickVisualMediaRequest(mediaType = ActivityResultContracts.PickVisualMedia.ImageOnly, maxItems = 20)) }.padding(6.dp))
-                    }
+                Text("Reference", color = TitleInk, fontSize = 13.sp, maxLines = 1, modifier = Modifier.align(Alignment.CenterStart).padding(start = 12.dp, top = 6.dp))
+                Row(Modifier.align(Alignment.CenterEnd).padding(end = 6.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     // another window, while a plugin lets more be open
                     if (vm.referenceWindows.size < vm.referenceWindowsAllowed) {
-                        Box(
-                            Modifier.padding(end = 8.dp).size(43.dp).clip(CircleShape).background(CloseFill).border(1.dp, CloseEdge, CircleShape)
-                                .clickable { vm.addReferenceWindow(w) },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(PcIcons.Add, contentDescription = "Another reference window", tint = CloseInk, modifier = Modifier.size(28.dp))
+                        Box(Modifier.size(32.dp).clickable { vm.addReferenceWindow(w) }, contentAlignment = Alignment.Center) {
+                            Icon(PcIcons.Add, contentDescription = "Another reference window", tint = TitleInk, modifier = Modifier.size(20.dp))
                         }
                     }
-                    Box(
-                        Modifier.size(43.dp).clip(CircleShape).background(CloseFill).border(1.dp, CloseEdge, CircleShape).clickable { vm.closeReferenceWindow(w) },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(PcIcons.Cross, contentDescription = "Close", tint = CloseInk, modifier = Modifier.size(20.dp))
+                    // the gear: Import and Clear for pictures
+                    if (w.mode == CanvasViewModel.ReferenceMode.IMAGE) {
+                        Box(Modifier.size(32.dp).clickable { menu = !menu }, contentAlignment = Alignment.Center) {
+                            Icon(painterResource(R.mipmap.pot_seting), contentDescription = "Reference settings", tint = if (menu) Pc.Accent else TitleInk, modifier = Modifier.size(20.dp))
+                            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                                DropdownMenuItem(text = { Text("Import images") }, onClick = {
+                                    menu = false
+                                    pick.launch(PickVisualMediaRequest(mediaType = ActivityResultContracts.PickVisualMedia.ImageOnly, maxItems = 20))
+                                })
+                                DropdownMenuItem(text = { Text("Clear") }, enabled = w.images.isNotEmpty(), onClick = {
+                                    menu = false
+                                    w.clear()
+                                })
+                            }
+                        }
+                    }
+                    Box(Modifier.size(32.dp).clickable { vm.closeReferenceWindow(w) }, contentAlignment = Alignment.Center) {
+                        Icon(painterResource(R.mipmap.ic_close_circle), contentDescription = "Close", tint = TitleInk, modifier = Modifier.size(20.dp))
                     }
                 }
             }
@@ -255,24 +261,25 @@ private fun ReferenceWindowContent(vm: CanvasViewModel, w: CanvasViewModel.Refer
                 Modifier.align(Alignment.BottomStart).offset { IntOffset(0, bottomSlide.roundToInt()) }.fillMaxWidth().height(BottomBarHeight).clipToBounds().overPicture(bottomTop).ownTouches(),
                 contentAlignment = Alignment.Center,
             ) {
-                Row(
-                    Modifier.width(270.dp).height(35.dp).clip(CircleShape).background(SegmentTrack).padding(2.dp),
-                    horizontalArrangement = Arrangement.spacedBy(11.dp),
-                ) {
-                    // on a model the third is the model itself; no Face without face tracking
-                    val kinds = listOf(CanvasViewModel.ReferenceMode.CANVAS to "Canvas", CanvasViewModel.ReferenceMode.IMAGE to "Image") +
+                Row(horizontalArrangement = Arrangement.spacedBy(36.dp), verticalAlignment = Alignment.CenterVertically) {
+                    // on a model the third is the model itself
+                    val kinds = listOf(CanvasViewModel.ReferenceMode.IMAGE to "Image", CanvasViewModel.ReferenceMode.CANVAS to "Canvas") +
                         listOfNotNull((CanvasViewModel.ReferenceMode.MODEL to "3D").takeIf { vm.modelOpen && w.index == 0 })
                     for ((mode, label) in kinds) {
-                        val on = w.mode == mode
-                        Box(
-                            Modifier.weight(1f).fillMaxHeight().clip(CircleShape).background(if (on) Pc.Accent else Color.Transparent)
-                                .clickable { w.changeMode(mode) },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(label, color = if (on) Color.White else TitleInk, fontSize = 15.sp, maxLines = 1)
+                        val tint = if (w.mode == mode) Pc.Accent else TitleInk
+                        Row(Modifier.fillMaxHeight().clickable { w.changeMode(mode) }, verticalAlignment = Alignment.CenterVertically) {
+                            val icon = when (mode) {
+                                CanvasViewModel.ReferenceMode.IMAGE -> R.mipmap.save_to_photo
+                                CanvasViewModel.ReferenceMode.CANVAS -> R.mipmap.ic_reference_canvas
+                                CanvasViewModel.ReferenceMode.MODEL -> R.mipmap.ic_3d
+                            }
+                            Icon(painterResource(icon), contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
+                            Text(label, color = tint, fontSize = 11.sp, maxLines = 1, modifier = Modifier.padding(start = 3.dp))
                         }
                     }
                 }
+                // the corner's grip (the size handle lies over it)
+                Icon(painterResource(R.mipmap.ic_linmo_move_tag), contentDescription = null, tint = GrabLine, modifier = Modifier.align(Alignment.BottomEnd).padding(3.dp).size(12.dp))
             }
             // the grab line stays when the bars go, and dragging by it moves the window
             Box(

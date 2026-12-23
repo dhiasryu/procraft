@@ -205,6 +205,8 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                 }
             }
             // the frame of the original (activity_paint.xml): its top bar and left bar in place of the first bars
+            // the Reference window lies just over the canvas: every bar, panel and menu of the frame opens over it
+            if (PAINT_FRAME) ReferenceWindow(vm)
             if (barsShown > 0f && PAINT_FRAME) {
                 PaintChrome(vm, Modifier.graphicsLayer { alpha = barsShown })
             }
@@ -388,7 +390,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             BrushCursor(vm)
             // the Reference window floats over the bars and the canvas's own marks; the panels,
             // menus and pages opened later come over it
-            ReferenceWindow(vm)
+            if (!PAINT_FRAME) ReferenceWindow(vm)
             // the colour panel dragged out by its grabber: a window over the canvas until closed,
             // under the panels, which open over it
             FloatingColors(vm, maxWidth, maxHeight)

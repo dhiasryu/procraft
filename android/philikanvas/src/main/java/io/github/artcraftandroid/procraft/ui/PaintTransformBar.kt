@@ -24,9 +24,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.artcraftandroid.procraft.R
 import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
 import io.github.artcraftandroid.procraft.canvas.TransformPopup
 import io.github.artcraftandroid.procraft.core.TransformAction
@@ -36,8 +38,8 @@ private val BarFill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF2F2F2
 private val TabFill get() = if (Pc.light) Color(0xFFE0E0E0) else Color(0xFF3A3A3A)
 private val Ink get() = if (Pc.light) Color(0xFF444444) else Color(0xFFDDDDDD)
 
-/** The transform bar: the original's (view2) 415, widened for the two buttons Philia has besides. */
-private val BarWidth = 468.dp
+/** The transform bar: the original's (view2) 415, widened for the buttons Philia has besides. */
+private val BarWidth = 515.dp
 
 /** On while the transform tool is only borrowed for an instant (a layer's flip): its bar is not shown. */
 internal object QuietTransform {
@@ -79,6 +81,7 @@ fun PaintTransformBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                     }
                 }
                 Row(Modifier.fillMaxWidth().height(52.dp)) {
+                    Box(Modifier.weight(1f)) { NewLayerButton(vm.transformCopy != null) { vm.toggleTransformNewLayer() } }
                     if (vm.transformKind == TransformKind.WARP) {
                         Box(Modifier.weight(1f)) { TfButton(PcIcons.AdvancedMesh, "Mesh", selected = vm.advancedMesh) { vm.toggleAdvancedMesh() } }
                     } else {
@@ -116,6 +119,18 @@ private fun TfButton(icon: ImageVector, label: String, selected: Boolean = false
         Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(28.dp))
             Text(label, color = tint, fontSize = 10.sp, maxLines = 1, textAlign = TextAlign.Center)
+        }
+    }
+}
+
+/** The original's first button (tv_create_canvas, "New layer"): lit while the change goes to a copy. */
+@Composable
+private fun NewLayerButton(on: Boolean, onClick: () -> Unit) {
+    val tint = if (on) Pc.Accent else Ink
+    Box(Modifier.fillMaxSize().clickable(onClick = onClick)) {
+        Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(painterResource(R.mipmap.ic_create_canvas), contentDescription = "New layer", tint = tint, modifier = Modifier.size(28.dp))
+            Text("New layer", color = tint, fontSize = 10.sp, maxLines = 1, textAlign = TextAlign.Center)
         }
     }
 }

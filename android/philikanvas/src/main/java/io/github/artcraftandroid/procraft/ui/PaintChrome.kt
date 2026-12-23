@@ -152,6 +152,13 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             },
             modifier = Modifier.align(Alignment.TopEnd).padding(top = Pc.barDrop),
         )
+        // the tools' bottom bars come before every panel and menu, which open over them
+        // the selection tool's bottom bar (xuanqu view1), in place of the old floating toolbar
+        if (vm.selecting && !vm.barsHidden) PaintSelectionBar(vm)
+        // the transform tool's bottom bar (xuanqu view2), in place of the old floating toolbar
+        if (vm.transforming && !vm.barsHidden) PaintTransformBar(vm)
+        // the gradient fill's bar (layout_gradient_opt): its look only, for now
+        if (vm.gradientOpen && !vm.selecting && !vm.transforming && !vm.barsHidden) PaintGradientBar(vm)
         if (layersOpen && !vm.barsHidden) {
             PaintLayerPanel(vm, Modifier.align(Alignment.TopEnd).padding(top = Pc.barDrop + TopHeight + 4.dp, end = 4.dp))
         }
@@ -233,12 +240,6 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                 side = ArrowSide.LEFT,
             )
         }
-        // the selection tool's bottom bar (xuanqu view1), in place of the old floating toolbar
-        if (vm.selecting && !vm.barsHidden) PaintSelectionBar(vm)
-        // the transform tool's bottom bar (xuanqu view2), in place of the old floating toolbar
-        if (vm.transforming && !vm.barsHidden) PaintTransformBar(vm)
-        // the gradient fill's bar (layout_gradient_opt): its look only, for now
-        if (vm.gradientOpen && !vm.selecting && !vm.transforming && !vm.barsHidden) PaintGradientBar(vm)
         // a slider's panel sits by its slider, its foot on the track's foot
         vm.sliderPanel?.let { which ->
             val below = if (which == CanvasViewModel.SliderPanel.SIZE) SeekFrame else 0.dp
