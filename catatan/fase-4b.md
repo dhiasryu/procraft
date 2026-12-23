@@ -101,3 +101,8 @@
 - Daftar blend mode (`BlendModeList`), keypad angka slider, menu pad, dan callout di `BrushStudio.kt` memakai warna terang tetap. Sekarang getter `if (Pc.light) terang else gelap`.
 - `BrushMaterial` (di `PaintBrushControls.kt`): `MaterialTheme` yang ikut `Pc.light`. Membungkus panel kuas dan setelan kuas, jadi `DropdownMenu`, `AlertDialog`, dan kotak ketik ikut tema juga. Sebelumnya `MaterialTheme` aplikasi selalu gelap.
 - Belum dikompilasi lokal. Cek di CI: ganti tema, buka daftar blend, keypad, menu tahan, dialog ganti nama.
+
+## 2026-12-23 — Gulir otomatis daftar set, tilt ikut tema
+- Saat menyeret, daftar set di kiri juga menggulir sendiri dekat tepi atas/bawah (dulu hanya grid kuas).
+- `DarkTilt`/`LightTilt` di `BrushStudio.kt` memakai warna tetap; sekarang ikut `Pc.light`.
+- Belum dikompilasi lokal. Cek di CI.

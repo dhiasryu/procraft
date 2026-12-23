@@ -1646,9 +1646,11 @@ private val TaperBarFill get() = if (Pc.light) Color(0xFFDCDCDC) else Color(0xFF
  */
 internal class TiltLook(val box: Color, val quarter: Color, val arc: Color, val line: Color, val label: Color, val off: Color, val fill: Boolean = true)
 
-private val DarkTilt = TiltLook(Color(0xFF1B1B1B), Color(0xFF262626), Color(0xFF4A4A4A), Color(0xFF6E6E6E), Color(0xFF8E8E8E), Color(0xFF6E6E6E))
+private val DarkTilt get() = if (Pc.light) TiltLook(Color(0xFFFFFFFF), Color(0xFFEDEDED), Color(0xFFBDBDBD), Color(0xFF8A8A8A), Color(0xFF808080), Color(0xFFAAAAAA))
+    else TiltLook(Color(0xFF1B1B1B), Color(0xFF262626), Color(0xFF4A4A4A), Color(0xFF6E6E6E), Color(0xFF8E8E8E), Color(0xFF6E6E6E))
 /** In the keypads: the disc darker than the box round it, as measured. */
-private val LightTilt = TiltLook(Color(0xFFE6E6E6), Color(0xFFDADADA), Color(0xFFABABAB), Color(0xFF797979), Color(0xFFAAAAAA), Color(0xFFAAAAAA), fill = false)
+private val LightTilt get() = if (Pc.light) TiltLook(Color(0xFFE6E6E6), Color(0xFFDADADA), Color(0xFFABABAB), Color(0xFF797979), Color(0xFFAAAAAA), Color(0xFFAAAAAA), fill = false)
+    else TiltLook(Color(0xFF3C3C3C), Color(0xFF333333), Color(0xFF5A5A5A), Color(0xFF9A9A9A), Color(0xFF9A9A9A), Color(0xFF6E6E6E), fill = false)
 
 /**
  * The tilt angle: a quarter disc from the bottom-left corner with a line at the angle (0 flat, 1

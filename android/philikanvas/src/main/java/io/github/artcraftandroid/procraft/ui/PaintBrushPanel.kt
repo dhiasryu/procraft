@@ -139,6 +139,8 @@ private fun PaintBrushPanelBody(vm: CanvasViewModel, modifier: Modifier) {
     var origin by remember { mutableStateOf(Offset.Zero) }
     var setsOrigin by remember { mutableStateOf(Offset.Zero) }
     val gridState = rememberLazyGridState()
+    val setsState = androidx.compose.foundation.lazy.rememberLazyListState()
+    var setsColumn by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
     val density = LocalDensity.current
     val canMove = !recent && query.isBlank()
     // what the held brush is over now: a set's row, a brush (which half), or the list
@@ -163,20 +165,26 @@ private fun PaintBrushPanelBody(vm: CanvasViewModel, modifier: Modifier) {
         kotlinx.coroutines.delay(900)
         if (drag.brush != null) vm.showSet(over)
     }
-    // near the top or the foot of the grid the held brush scrolls it
-    LaunchedEffect(drag.brush != null) {
-        if (drag.brush == null) return@LaunchedEffect
+    // near the top or the foot of the grid or of the sets, what is held scrolls that list
+    LaunchedEffect(drag.active) {
+        if (!drag.active) return@LaunchedEffect
         val edge = with(density) { 56.dp.toPx() }
+        fun step(list: androidx.compose.ui.geometry.Rect, y: Float) = when {
+            list.height <= 0f -> 0f
+            y < list.top + edge -> -18f
+            y > list.bottom - edge -> 18f
+            else -> 0f
+        }
         while (true) {
-            val grid = drag.gridBounds
-            val y = drag.at.y
-            val by = when {
-                grid.height <= 0f -> 0f
-                y < grid.top + edge -> -18f
-                y > grid.bottom - edge -> 18f
-                else -> 0f
+            val at = drag.at
+            // a set only moves among the sets; a brush scrolls the list it is over
+            if (drag.set != null || at.x < setsColumn.right) {
+                val by = step(setsColumn, at.y)
+                if (by != 0f) setsState.scrollBy(by)
+            } else {
+                val by = step(drag.gridBounds, at.y)
+                if (by != 0f) gridState.scrollBy(by)
             }
-            if (by != 0f) gridState.scrollBy(by)
             kotlinx.coroutines.delay(16)
         }
     }
@@ -285,7 +293,8 @@ private fun PaintBrushPanelBody(vm: CanvasViewModel, modifier: Modifier) {
                 }
             }
             LazyColumn(
-                Modifier.width(SetsColumnWidth).fillMaxHeight().onGloballyPositioned { setsOrigin = it.positionInWindow() }.holdAndDrag(
+                state = setsState,
+                modifier = Modifier.width(SetsColumnWidth).fillMaxHeight().onGloballyPositioned { setsOrigin = it.positionInWindow(); setsColumn = it.boundsInWindow() }.holdAndDrag(
                     hit = { p -> drag.setBounds.entries.firstOrNull { it.value.contains(p + setsOrigin) }?.key?.let { "s$it" } },
                     onHold = { menuKey = it },
                     onLift = { key, p ->
