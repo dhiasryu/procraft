@@ -129,28 +129,46 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         vm.addLayer()
     }
 
-    // A layer's flip is the Move tool's: it is taken up, flipped and put down at once.
+    // A layer's flip is the Move tool's: taken up, flipped and put down in one go, its bar kept off the screen.
     var flipWanted by remember { mutableStateOf<TransformAction?>(null) }
     val transforming = vm.transforming
+
+    fun finishFlip(action: TransformAction) {
+        vm.transformAction(action)
+        vm.endTransform(true)
+    }
+
+    // only when the tool did not come up at once
     LaunchedEffect(flipWanted, transforming) {
         val action = flipWanted ?: return@LaunchedEffect
         if (transforming) {
-            vm.transformAction(action)
-            vm.endTransform(true)
+            finishFlip(action)
             flipWanted = null
         } else {
-            // the tool did not come up (nothing to move, say): don't flip some later transform
+            // it never came up (nothing to move, say): don't flip some later transform
             delay(1500)
             flipWanted = null
         }
     }
+    // the bar may show again once the tool is down
+    LaunchedEffect(flipWanted, transforming) {
+        if (flipWanted == null && !transforming) QuietTransform.on = false
+    }
+    DisposableEffect(Unit) { onDispose { QuietTransform.on = false } }
 
     fun flip(action: TransformAction) {
         if (vm.transforming) {
             vm.transformAction(action)
+            return
+        }
+        QuietTransform.on = true
+        vm.toggleTransform()
+        // up already: all done before the screen is drawn again
+        if (vm.transforming) {
+            finishFlip(action)
+            if (!vm.transforming) QuietTransform.on = false
         } else {
             flipWanted = action
-            vm.toggleTransform()
         }
     }
 

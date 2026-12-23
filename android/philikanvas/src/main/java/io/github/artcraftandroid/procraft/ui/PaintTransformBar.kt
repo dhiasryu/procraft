@@ -16,6 +16,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -36,6 +39,11 @@ private val Ink get() = if (Pc.light) Color(0xFF444444) else Color(0xFFDDDDDD)
 /** The transform bar: the original's (view2) 415, widened for the two buttons Philia has besides. */
 private val BarWidth = 468.dp
 
+/** On while the transform tool is only borrowed for an instant (a layer's flip): its bar is not shown. */
+internal object QuietTransform {
+    var on by mutableStateOf(false)
+}
+
 /**
  * The transform tool's bottom bar as the original draws it (layout_xuanqu_setting_view, view2): the
  * four ways as tabs (standard, free, distort, warp), then snapping, interpolation, the flips, reset,
@@ -44,6 +52,7 @@ private val BarWidth = 468.dp
  */
 @Composable
 fun PaintTransformBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
+    if (QuietTransform.on) return
     val popup = vm.transformPopup
     Box(modifier.fillMaxSize()) {
         // the four arrows that nudge the picture (layout_xuanqu_move); the engine has no nudge yet
