@@ -52,6 +52,8 @@ import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
 import io.github.artcraftandroid.procraft.core.LayerInfo
 import io.github.artcraftandroid.procraft.core.LayerOption
 import io.github.artcraftandroid.procraft.core.LayerType
+import io.github.artcraftandroid.procraft.core.TransformAction
+import kotlinx.coroutines.delay
 
 // Phase 4d: the layer manager as the original lays it out (layout_layer_manager.xml, fragment_layer.xml,
 // item_layer.xml, item_layer_bg.xml, layout_layer_setting.xml), sized from the reference screenshot
@@ -127,6 +129,31 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         vm.addLayer()
     }
 
+    // A layer's flip is the Move tool's: it is taken up, flipped and put down at once.
+    var flipWanted by remember { mutableStateOf<TransformAction?>(null) }
+    val transforming = vm.transforming
+    LaunchedEffect(flipWanted, transforming) {
+        val action = flipWanted ?: return@LaunchedEffect
+        if (transforming) {
+            vm.transformAction(action)
+            vm.endTransform(true)
+            flipWanted = null
+        } else {
+            // the tool did not come up (nothing to move, say): don't flip some later transform
+            delay(1500)
+            flipWanted = null
+        }
+    }
+
+    fun flip(action: TransformAction) {
+        if (vm.transforming) {
+            vm.transformAction(action)
+        } else {
+            flipWanted = action
+            vm.toggleTransform()
+        }
+    }
+
     val setting = settingFor?.let { id -> vm.layers.firstOrNull { it.id == id } }
     // the layer the settings were for is gone (deleted, merged): back to the list
     LaunchedEffect(setting == null) { if (setting == null) settingFor = null }
@@ -166,7 +193,7 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             Box(Modifier.padding(end = 93.dp).size(16.dp, 8.dp).clip(ArrowUp).background(PanelFill))
             Column(Modifier.width(PanelWidth).clip(RoundedCornerShape(8.dp)).background(PanelFill).keepsItsTouches()) {
                 if (setting != null) {
-                    LayerSettingPage(vm, setting, onBack = { settingFor = null })
+                    LayerSettingPage(vm, setting, onBack = { settingFor = null }, onFlip = { flip(it) })
                 } else {
                     LayerHead(
                         vm, selecting,
@@ -334,7 +361,7 @@ private fun LayerBackgroundRow(vm: CanvasViewModel) {
  * opacity; then the rows in the original's order. Philia's own options follow under a line.
  */
 @Composable
-private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Unit) {
+private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Unit, onFlip: (TransformAction) -> Unit) {
     var renaming by remember { mutableStateOf(false) }
     var blending by remember(l.id) { mutableStateOf(false) }
     var opacity by remember(l.id) { mutableFloatStateOf(l.opacity) }
@@ -470,8 +497,8 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
             Option(LayerOption.CLEAR, "Clear", res = R.mipmap.ic_clear)
             Option(LayerOption.RENAME, "Rename", res = R.mipmap.ic_layer_rename_small)
             SettingRow("Delete", trash, enabled = !alone) { delete() }
-            SettingRow("Flip horizontal", vec = PcIcons.FlipHorizontal) { vm.showNotice("Layer flip is not wired yet; use Move, then Horizontal") }
-            SettingRow("Flip vertical", vec = PcIcons.FlipVertical) { vm.showNotice("Layer flip is not wired yet; use Move, then Vertical") }
+            SettingRow("Flip horizontal", vec = PcIcons.FlipHorizontal, enabled = !l.locked) { onFlip(TransformAction.FLIP_HORIZONTAL) }
+            SettingRow("Flip vertical", vec = PcIcons.FlipVertical, enabled = !l.locked) { onFlip(TransformAction.FLIP_VERTICAL) }
             Option(LayerOption.REFERENCE, "Reference", res = R.mipmap.ic_facsimile)
             Option(LayerOption.MERGE_DOWN, "Merge down", res = R.mipmap.ic_down_merges)
             SettingRow("Merge visible", vec = LayerIcons.MergeVisible) { vm.showNotice("Merge visible needs the engine") }
