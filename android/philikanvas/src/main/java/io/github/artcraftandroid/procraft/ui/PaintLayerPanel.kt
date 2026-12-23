@@ -41,11 +41,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
@@ -55,11 +58,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import io.github.artcraftandroid.procraft.R
 import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
 import io.github.artcraftandroid.procraft.core.LayerInfo
 import io.github.artcraftandroid.procraft.core.LayerOption
 import io.github.artcraftandroid.procraft.core.LayerType
+import io.github.artcraftandroid.procraft.core.RowDrop
 import io.github.artcraftandroid.procraft.core.TransformAction
 import kotlinx.coroutines.delay
 
@@ -106,11 +111,11 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     var deletingChosen by remember { mutableStateOf(false) }
     // the row swiped open to show its buttons
     var swiped by remember { mutableStateOf<ULong?>(null) }
-    // the current layer swiped right: the engine never "picks" the current one, so the panel keeps this itself
-    var marked by remember { mutableStateOf(false) }
     var dragId by remember { mutableStateOf<ULong?>(null) }
     var drag by remember { mutableStateOf<RowDrag?>(null) }
     var dragUnit by remember { mutableStateOf(emptySet<ULong>()) }
+    // where the held row was when it was taken up
+    var heldFrom by remember { mutableStateOf<Rect?>(null) }
     val rowDragging = remember { arrayOfNulls<io.github.artcraftandroid.procraft.core.RowDragging>(1) }
     val rows = remember { mutableMapOf<ULong, Rect>() }
     val rowGap = with(LocalDensity.current) { 1.dp.toPx() }
@@ -194,10 +199,22 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     // the layer the settings were for is gone (deleted, merged): back to the list
     LaunchedEffect(setting == null) { if (setting == null) settingFor = null }
 
+    /** The folder the held row is over (its middle part; its edges still put rows above or below it). */
+    fun folderUnder(): LayerInfo? {
+        val d = drag ?: return null
+        val from = heldFrom ?: return null
+        val y = from.center.y + d.moved + d.scrolled
+        return vm.layers.firstOrNull { g ->
+            g.kind == LayerType.GROUP && g.id !in dragUnit && !vm.hidden(g) &&
+                rows[g.id]?.let { y > it.top + it.height * 0.15f && y < it.bottom - it.height * 0.15f } == true
+        }
+    }
+
     fun dragStart(l: LayerInfo) {
         swiped = null
         val unit = vm.movingWith(l) + l.id
         dragId = l.id
+        heldFrom = rows[l.id]
         drag = RowDrag(l.id, unit.mapNotNull { k -> rows[k]?.let { k to it } }.toMap())
         dragUnit = unit
         rowDragging[0]?.close()
@@ -207,6 +224,7 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     fun dragStop() {
         dragId = null
         drag = null
+        heldFrom = null
         dragUnit = emptySet()
         rowDragging[0]?.close()
         rowDragging[0] = null
@@ -214,13 +232,20 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
 
     fun dragEnd(l: LayerInfo) {
         drag?.takeIf { it.id == l.id }?.let { d ->
-            val at = System.nanoTime() / 1e9
-            rowDragging[0]?.moved(vm.shownRows(d.rowsNow(rows)), rowGap, d.middle(), at)?.let { vm.dropRow(l, it.place) }
+            val folder = folderUnder()
+            if (folder != null) {
+                // let go on a folder: into it
+                vm.dropRow(l, RowDrop.Onto(folder.id))
+            } else {
+                val at = System.nanoTime() / 1e9
+                rowDragging[0]?.moved(vm.shownRows(d.rowsNow(rows)), rowGap, d.middle(), at)?.let { vm.dropRow(l, it.place) }
+            }
         }
         dragStop()
     }
 
-    val selecting = vm.anyPicked || marked
+    // the current layer counts as selected already: the selection shows once a second one is
+    val selecting = vm.anyPicked
     // the settings page is always the full panel
     val small = pinned && setting == null
 
@@ -240,47 +265,56 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                             prefs.edit().putBoolean("pinned", pinned).apply()
                         },
                         onNewFolder = { newFolder() },
-                        onGroup = {
-                            vm.groupPicked()
-                            marked = false
-                        },
-                        onMerge = {
-                            vm.mergePicked()
-                            marked = false
-                        },
+                        onGroup = { vm.groupPicked() },
+                        onMerge = { vm.mergePicked() },
                         onDeleteChosen = { deletingChosen = true },
                     )
                     Box(Modifier.fillMaxWidth().height(1.dp).background(PanelLine))
                     val shown = vm.layers.filter { !vm.hidden(it) }
+                    val onto = folderUnder()?.id
                     LazyColumn(Modifier.heightIn(max = ListMax)) {
                         itemsIndexed(shown, key = { _, l -> l.id.toLong() }) { _, l ->
                             val dragging = l.id in dragUnit
                             DisposableEffect(l.id) { onDispose { rows.remove(l.id) } }
-                            PaintLayerRow(
-                                // the small panel's rows are thumbnails only
-                                vm, if (pinned) l.copy(name = "", opacity = 1f) else l, dragging,
-                                open = swiped == l.id,
-                                shift = { drag?.let { it.moved + it.scrolled } ?: 0f },
-                                onPos = { rows[l.id] = it },
-                                onTap = {
-                                    if (swiped != null) {
-                                        swiped = null
-                                    } else if (selecting || !l.current) {
-                                        marked = false
-                                        vm.selectLayer(l.id)
-                                    } else {
-                                        settingFor = l.id
+                            // the held row goes see-through; the others held with it are gathered into it
+                            Column(
+                                Modifier
+                                    .zIndex(if (l.id == dragId) 1f else 0f)
+                                    .graphicsLayer {
+                                        alpha = if (!dragging) 1f else if (l.id == dragId) 0.65f else 0f
+                                        // no buffer of its own: that would cut off the row once it leaves its place
+                                        compositingStrategy = CompositingStrategy.ModulateAlpha
                                     }
-                                },
-                                onSwipeLeft = { swiped = l.id },
-                                // selected, or unselected
-                                onSwipeRight = { if (l.current) marked = !marked else vm.pickLayer(l) },
-                                onSwipeDone = { swiped = null },
-                                onDragStart = { dragStart(l) },
-                                onDrag = { dy -> drag = drag?.takeIf { it.id == l.id }?.movedBy(dy) },
-                                onDragEnd = { dragEnd(l) },
-                                onDragCancel = { dragStop() },
-                            )
+                                    .drawWithContent {
+                                        drawContent()
+                                        if (l.id == onto) drawRect(CurrentFill.copy(alpha = 0.4f))
+                                    },
+                            ) {
+                                PaintLayerRow(
+                                    // the small panel's rows are thumbnails only
+                                    vm, if (pinned) l.copy(name = "", opacity = 1f) else l, dragging,
+                                    open = swiped == l.id,
+                                    shift = { drag?.let { it.moved + it.scrolled } ?: 0f },
+                                    onPos = { rows[l.id] = it },
+                                    onTap = {
+                                        if (swiped != null) {
+                                            swiped = null
+                                        } else if (selecting || !l.current) {
+                                            vm.selectLayer(l.id)
+                                        } else {
+                                            settingFor = l.id
+                                        }
+                                    },
+                                    onSwipeLeft = { swiped = l.id },
+                                    // selected, or unselected; the current one is selected as it is
+                                    onSwipeRight = { if (!l.current) vm.pickLayer(l) },
+                                    onSwipeDone = { swiped = null },
+                                    onDragStart = { dragStart(l) },
+                                    onDrag = { dy -> drag = drag?.takeIf { it.id == l.id }?.movedBy(dy) },
+                                    onDragEnd = { dragEnd(l) },
+                                    onDragCancel = { dragStop() },
+                                )
+                            }
                         }
                     }
                     LayerBackgroundRow(vm)
@@ -308,14 +342,7 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             icon = PcIcons.Trash,
             onCancel = { deletingChosen = false },
             onAction = {
-                if (vm.chosenLocked()) {
-                    vm.lockedDeleteTold = true
-                } else if (vm.anyPicked) {
-                    vm.deletePicked()
-                } else {
-                    vm.layers.firstOrNull { it.current }?.let { vm.deleteAsking(it) }
-                }
-                marked = false
+                if (vm.chosenLocked()) vm.lockedDeleteTold = true else vm.deletePicked()
                 deletingChosen = false
             },
         )
