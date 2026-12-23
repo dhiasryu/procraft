@@ -1,5 +1,8 @@
 package io.github.artcraftandroid.procraft.ui
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -101,6 +104,12 @@ private val ArrowUp = GenericShape { size, _ ->
     close()
 }
 
+/**
+ * Rows taken up to be moved. [from] is where the held one was; [rest] the other rows shown with where they were;
+ * [tops] where each of those stands once the rows taken up have closed together.
+ */
+private class Hold(val id: ULong, val from: Rect, val rest: List<Pair<LayerInfo, Rect>>, val tops: List<Float>)
+
 /** The layer manager, hung under the top bar at the right. */
 @Composable
 fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
@@ -111,15 +120,15 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     var deletingChosen by remember { mutableStateOf(false) }
     // the row swiped open to show its buttons
     var swiped by remember { mutableStateOf<ULong?>(null) }
-    var dragId by remember { mutableStateOf<ULong?>(null) }
-    var drag by remember { mutableStateOf<RowDrag?>(null) }
+    var hold by remember { mutableStateOf<Hold?>(null) }
     var dragUnit by remember { mutableStateOf(emptySet<ULong>()) }
-    // where the held row was when it was taken up
-    var heldFrom by remember { mutableStateOf<Rect?>(null) }
-    val rowDragging = remember { arrayOfNulls<io.github.artcraftandroid.procraft.core.RowDragging>(1) }
+    // how far the finger has taken the held row, where the gap is open, and the folder under it
+    var moved by remember { mutableFloatStateOf(0f) }
+    var gapAt by remember { mutableIntStateOf(0) }
+    var slot by remember { mutableStateOf<RowDrop>(RowDrop.Stays) }
+    var onto by remember { mutableStateOf<ULong?>(null) }
     val rows = remember { mutableMapOf<ULong, Rect>() }
     val rowGap = with(LocalDensity.current) { 1.dp.toPx() }
-    DisposableEffect(Unit) { onDispose { rowDragging[0]?.close() } }
 
     // An empty folder, as the original's button makes it. The engine only groups layers, and keeps a group whose
     // layers go: so a new layer is added, grouped, then taken out again, each step once the last one shows.
@@ -199,47 +208,81 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     // the layer the settings were for is gone (deleted, merged): back to the list
     LaunchedEffect(setting == null) { if (setting == null) settingFor = null }
 
-    /** The folder the held row is over (its middle part; its edges still put rows above or below it). */
-    fun folderUnder(): LayerInfo? {
-        val d = drag ?: return null
-        val from = heldFrom ?: return null
-        val y = from.center.y + d.moved + d.scrolled
-        return vm.layers.firstOrNull { g ->
-            g.kind == LayerType.GROUP && g.id !in dragUnit && !vm.hidden(g) &&
-                rows[g.id]?.let { y > it.top + it.height * 0.15f && y < it.bottom - it.height * 0.15f } == true
+    fun dragStart(l: LayerInfo) {
+        swiped = null
+        val from = rows[l.id] ?: return
+        val unit = vm.movingWith(l) + l.id
+        val shown = vm.layers.filter { !vm.hidden(it) }.mapNotNull { row -> rows[row.id]?.let { row to it } }
+        val rest = shown.filter { it.first.id !in unit }
+        var y = shown.firstOrNull()?.second?.top ?: from.top
+        val tops = rest.map { (_, r) ->
+            val top = y
+            y += r.height + rowGap
+            top
+        }
+        dragUnit = unit.toSet()
+        moved = 0f
+        onto = null
+        slot = RowDrop.Stays
+        // the gap opens where the held row was
+        gapAt = shown.takeWhile { it.first.id != l.id }.count { it.first.id !in unit }
+        hold = Hold(l.id, from, rest, tops)
+    }
+
+    /** The finger has moved the held row by [dy]: find the folder under it, or where the gap goes. */
+    fun dragBy(l: LayerInfo, dy: Float) {
+        val h = hold?.takeIf { it.id == l.id } ?: return
+        moved += dy
+        if (h.rest.isEmpty()) return
+        val y = h.from.center.y + moved
+        val room = h.from.height + rowGap
+        fun topOf(i: Int) = h.tops[i] + if (i >= gapAt) room else 0f
+        val last = h.rest.lastIndex
+        val under = h.rest.indices.firstOrNull { y >= topOf(it) && y < topOf(it) + h.rest[it].second.height }
+        if (under != null) {
+            val row = h.rest[under].first
+            val top = topOf(under)
+            val height = h.rest[under].second.height
+            // a folder's middle takes the rows in; its edges put them above or below it
+            if (row.kind == LayerType.GROUP && y > top + height * 0.15f && y < top + height * 0.85f) {
+                onto = row.id
+                return
+            }
+            onto = null
+            val upper = y < top + height / 2f
+            val at = if (upper) under else under + 1
+            gapAt = at
+            slot = if (upper) {
+                RowDrop.Above(row.id)
+            } else if (under == last) {
+                RowDrop.Bottom
+            } else {
+                RowDrop.Above(h.rest[at].first.id)
+            }
+        } else {
+            onto = null
+            if (y < h.tops[0]) {
+                gapAt = 0
+                slot = RowDrop.Above(h.rest[0].first.id)
+            } else if (y >= topOf(last) + h.rest[last].second.height + if (gapAt > last) room else 0f) {
+                gapAt = h.rest.size
+                slot = RowDrop.Bottom
+            }
         }
     }
 
-    fun dragStart(l: LayerInfo) {
-        swiped = null
-        val unit = vm.movingWith(l) + l.id
-        dragId = l.id
-        heldFrom = rows[l.id]
-        drag = RowDrag(l.id, unit.mapNotNull { k -> rows[k]?.let { k to it } }.toMap())
-        dragUnit = unit
-        rowDragging[0]?.close()
-        rowDragging[0] = vm.dragRows(l.id)
-    }
-
     fun dragStop() {
-        dragId = null
-        drag = null
-        heldFrom = null
+        hold = null
+        onto = null
+        moved = 0f
         dragUnit = emptySet()
-        rowDragging[0]?.close()
-        rowDragging[0] = null
     }
 
     fun dragEnd(l: LayerInfo) {
-        drag?.takeIf { it.id == l.id }?.let { d ->
-            val folder = folderUnder()
-            if (folder != null) {
-                // let go on a folder: into it
-                vm.dropRow(l, RowDrop.Onto(folder.id))
-            } else {
-                val at = System.nanoTime() / 1e9
-                rowDragging[0]?.moved(vm.shownRows(d.rowsNow(rows)), rowGap, d.middle(), at)?.let { vm.dropRow(l, it.place) }
-            }
+        if (hold?.id == l.id) {
+            val folder = onto
+            val place = if (folder != null) RowDrop.Onto(folder) else slot
+            if (place != RowDrop.Stays) vm.dropRow(l, place)
         }
         dragStop()
     }
@@ -271,17 +314,28 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                     )
                     Box(Modifier.fillMaxWidth().height(1.dp).background(PanelLine))
                     val shown = vm.layers.filter { !vm.hidden(it) }
-                    val onto = folderUnder()?.id
                     LazyColumn(Modifier.heightIn(max = ListMax)) {
                         itemsIndexed(shown, key = { _, l -> l.id.toLong() }) { _, l ->
+                            val h = hold
+                            val held = h?.id == l.id
                             val dragging = l.id in dragUnit
                             DisposableEffect(l.id) { onDispose { rows.remove(l.id) } }
-                            // the held row goes see-through; the others held with it are gathered into it
+                            // the other rows close up where the taken ones were and open a gap where they will land
+                            val i = h?.rest?.indexOfFirst { it.first.id == l.id } ?: -1
+                            val aside = if (h != null && i >= 0) {
+                                h.tops[i] + (if (i >= gapAt) h.from.height + rowGap else 0f) - h.rest[i].second.top
+                            } else {
+                                0f
+                            }
+                            // once let go the list itself is in its new order: no sliding back then
+                            val shownAside by animateFloatAsState(aside, if (h == null) snap() else spring(), label = "aside")
                             Column(
                                 Modifier
-                                    .zIndex(if (l.id == dragId) 1f else 0f)
+                                    .zIndex(if (held) 1f else 0f)
                                     .graphicsLayer {
-                                        alpha = if (!dragging) 1f else if (l.id == dragId) 0.65f else 0f
+                                        translationY = if (h == null || dragging) 0f else shownAside
+                                        // the held row goes see-through; the others held with it are gathered into it
+                                        alpha = if (!dragging) 1f else if (held) 0.65f else 0f
                                         // no buffer of its own: that would cut off the row once it leaves its place
                                         compositingStrategy = CompositingStrategy.ModulateAlpha
                                     }
@@ -294,8 +348,9 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                                     // the small panel's rows are thumbnails only
                                     vm, if (pinned) l.copy(name = "", opacity = 1f) else l, dragging,
                                     open = swiped == l.id,
-                                    shift = { drag?.let { it.moved + it.scrolled } ?: 0f },
-                                    onPos = { rows[l.id] = it },
+                                    shift = { if (hold?.id == l.id) moved else 0f },
+                                    // the places are those from before the rows were taken up
+                                    onPos = { if (hold == null) rows[l.id] = it },
                                     onTap = {
                                         if (swiped != null) {
                                             swiped = null
@@ -310,7 +365,7 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                                     onSwipeRight = { if (!l.current) vm.pickLayer(l) },
                                     onSwipeDone = { swiped = null },
                                     onDragStart = { dragStart(l) },
-                                    onDrag = { dy -> drag = drag?.takeIf { it.id == l.id }?.movedBy(dy) },
+                                    onDrag = { dy -> dragBy(l, dy) },
                                     onDragEnd = { dragEnd(l) },
                                     onDragCancel = { dragStop() },
                                 )
