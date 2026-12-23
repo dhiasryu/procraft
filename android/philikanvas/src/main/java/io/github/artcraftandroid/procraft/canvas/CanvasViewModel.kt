@@ -4622,6 +4622,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         // else edits kept by versions before the library was
         if (!s.openBrushes(brushesDir.path)) brushPrefs.getString(BRUSH_CHANGES, null)?.let { s.applyBrushChanges(it) }
         addStockBrushSets(s)
+        removeOldBrushSets(s)
     }
 
     /**
@@ -4644,6 +4645,13 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             s.saveBrushLibraryFile(brushLibraryFile.path)
             brushPrefs.edit().putBoolean(STOCK_SETS_ADDED, true).apply()
         }
+    }
+
+    /** Once the sets above are in, the brushes Philia came with before them leave the library (the user's own stay). */
+    private fun removeOldBrushSets(s: CanvasSession) {
+        if (!brushPrefs.getBoolean(STOCK_SETS_ADDED, false) || brushPrefs.getBoolean(OLD_SETS_REMOVED, false)) return
+        s.deleteShippedSets()
+        if (s.saveBrushLibraryFile(brushLibraryFile.path)) brushPrefs.edit().putBoolean(OLD_SETS_REMOVED, true).apply()
     }
 
     private fun start(s: CanvasSession, dir: File, brushesLoaded: Boolean = false) {
@@ -11704,6 +11712,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         /** And how many brushes of each shipped set the kept library had had the chance to hold. */
         const val BRUSHES_SEEN = "brushes_seen"
         private const val STOCK_SETS_ADDED = "stock_sets_added_v1"
+        private const val OLD_SETS_REMOVED = "old_sets_removed_v1"
         const val MAX_CANVAS_EDGE = 16384
         /** How much smaller than fitted to the screen the canvas is while cropping. */
         /** The reference window: its first place and picture size, its limits, and how sharp and how often its canvas is read. */

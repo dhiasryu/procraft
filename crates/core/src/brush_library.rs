@@ -1942,6 +1942,45 @@ impl CanvasSession {
         true
     }
 
+    /// Deletes the brushes the app came with from the sets they shipped in (by the set's name),
+    /// and each such set left with none. Brushes of the user's own or imported, and shipped ones
+    /// moved to another set, stay. How many went.
+    pub fn delete_shipped_sets(&self) -> u32 {
+        let mut guard = self.shared.lock();
+        let st = &mut *guard;
+        let names: Vec<String> = LibrarySet::shipped(&st.shipped).into_iter().map(|s| s.name).collect();
+        // where each brush is after, by where it was
+        let mut places: Vec<Vec<Option<(usize, usize)>>> = Vec::new();
+        let mut kept: Vec<LibrarySet> = Vec::new();
+        let mut gone = 0u32;
+        for mut set in std::mem::take(&mut st.library) {
+            let shipped = set.plugin.is_none() && names.contains(&set.name);
+            let brushes = std::mem::take(&mut set.brushes);
+            let mut origins = std::mem::take(&mut set.origins).into_iter();
+            let mut map = Vec::with_capacity(brushes.len());
+            let mut lost = false;
+            for brush in brushes {
+                let origin = origins.next().flatten();
+                if shipped && origin.is_some() {
+                    map.push(None);
+                    lost = true;
+                    gone += 1;
+                } else {
+                    map.push(Some((kept.len(), set.brushes.len())));
+                    set.brushes.push(brush);
+                    set.origins.push(origin);
+                }
+            }
+            places.push(map);
+            if !(lost && set.brushes.is_empty()) {
+                kept.push(set);
+            }
+        }
+        st.library = kept;
+        st.move_brush_refs(|(s, i)| places.get(s).and_then(|m| m.get(i)).copied().flatten());
+        gone
+    }
+
     /// Moves a set to place `to` (counted without it there), its brushes with it; a tool that used
     /// one of them keeps it.
     pub fn move_brush_set(&self, set: u32, to: u32) -> bool {

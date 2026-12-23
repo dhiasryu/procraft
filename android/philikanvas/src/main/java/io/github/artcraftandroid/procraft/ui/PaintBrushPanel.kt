@@ -143,6 +143,9 @@ private fun PaintBrushPanelBody(vm: CanvasViewModel, modifier: Modifier) {
     var setsColumn by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
     val density = LocalDensity.current
     val canMove = !recent && query.isBlank()
+    // brushes picked to be moved together (by their keys); gone once the list or the library changes
+    var picked by remember { mutableStateOf(emptySet<String>()) }
+    LaunchedEffect(sets, vm.shownSet, query) { if (!drag.active) picked = emptySet() }
     // what the held brush is over now: a set's row, a brush (which half), or the list
     fun brushOver(at: Offset): BrushDropOver? {
         drag.setBounds.entries.firstOrNull { it.value.contains(at) }?.let { return BrushDropOver.OnSet(it.key.toUInt()) }
@@ -157,7 +160,7 @@ private fun PaintBrushPanelBody(vm: CanvasViewModel, modifier: Modifier) {
     }
     val overSet = if (!drag.active) null else drag.setBounds.entries.firstOrNull { it.value.contains(drag.at) }?.key?.takeIf { it != drag.set }
     // into another set they go as copies
-    val copies = drag.brush?.let { b -> brushOver(drag.at)?.let { over -> brushDropPlace(b.set, listOf(b.index), over)?.copies } } == true
+    val copies = drag.brush?.let { b -> brushOver(drag.at)?.let { over -> brushDropPlace(b.set, drag.carried.map { it.index }, over)?.copies } } == true
     // held over another set a moment, the brush opens it, to be let go among its brushes
     LaunchedEffect(overSet, drag.brush != null) {
         val over = overSet ?: return@LaunchedEffect
@@ -243,6 +246,12 @@ private fun PaintBrushPanelBody(vm: CanvasViewModel, modifier: Modifier) {
                 }
             }
         }
+        if (picked.isNotEmpty()) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("${picked.size} selected: hold and drag to move", color = TitleInk, fontSize = 11.sp, modifier = Modifier.weight(1f))
+                Text("Done", color = Pc.Accent, fontSize = 13.sp, modifier = Modifier.clickable { picked = emptySet() }.padding(8.dp))
+            }
+        }
         // the lists: the sets (brush_group_recyclerView) and the brushes (brush_recyclerView)
         Box(Modifier.weight(1f, fill = true).fillMaxWidth().onGloballyPositioned { origin = it.positionInWindow() }) {
             LazyVerticalGrid(
@@ -258,15 +267,19 @@ private fun PaintBrushPanelBody(vm: CanvasViewModel, modifier: Modifier) {
                             drag.at = p + origin
                             drag.grab = drag.at - cell.topLeft
                             drag.size = cell.size
+                            drag.carried = if (key in picked) listed.filter { "${it.set}-${it.index}" in picked } else listOf(b)
                             drag.brush = b
                         }
                     },
                     onMove = { p -> if (drag.brush != null) drag.at = p + origin },
                     onDrop = {
-                        val b = drag.brush
+                        val held = drag.carried
                         val over = brushOver(drag.at)
                         drag.clear()
-                        if (b != null && over != null) vm.dropBrushesOver(listOf(b), over)
+                        if (held.isNotEmpty() && over != null) {
+                            picked = emptySet()
+                            vm.dropBrushesOver(held, over)
+                        }
                     },
                     onCancel = { drag.clear() },
                 ),
@@ -280,6 +293,12 @@ private fun PaintBrushPanelBody(vm: CanvasViewModel, modifier: Modifier) {
                         vm, b, tints, drag,
                         menuOpen = menuKey == "b${b.set}-${b.index}",
                         closeMenu = { menuKey = null },
+                        picked = "${b.set}-${b.index}" in picked,
+                        onPick = if (picked.isEmpty()) null else ({
+                            val k = "${b.set}-${b.index}"
+                            picked = if (k in picked) picked - k else picked + k
+                        }),
+                        onSelect = if (canMove) ({ picked = setOf("${b.set}-${b.index}") }) else null,
                         onRename = { renaming = Rename(b, 0, b.name) },
                         onShare = { shareBrushes(b) },
                         onDelete = {
@@ -496,7 +515,11 @@ private fun SetRow(
 @Composable
 private fun BrushRow(
     vm: CanvasViewModel, b: BrushInfo, tints: Pair<Color?, Color?>, drag: BrushPanelDrag, menuOpen: Boolean, closeMenu: () -> Unit,
-    onRename: () -> Unit, onShare: () -> Unit, onDelete: () -> Unit,
+    onRename: () -> Unit, onShare: () -> Unit, onDelete: (,
+    picked: Boolean = false,
+    onPick: (() -> Unit)? = null,
+    onSelect: (() -> Unit)? = null,
+) -> Unit,
 ) {
     val key = "${b.set}-${b.index}"
     DisposableEffect(key) { onDispose { drag.cellBounds.remove(key) } }
@@ -508,9 +531,13 @@ private fun BrushRow(
     val shape = RoundedCornerShape(4.dp)
     Box(
         Modifier.fillMaxWidth().height(BrushRowHeight).onGloballyPositioned { drag.cellBounds[key] = it.boundsInWindow() }
-            .alpha(if (drag.brush?.let { "${it.set}-${it.index}" } == key) 0.3f else 1f).clip(shape).background(CardFill)
-            .then(if (selected) Modifier.border(1.5.dp, Pc.Accent, shape) else Modifier)
+            .alpha(if (drag.carried.any { "${it.set}-${it.index}" == key }) 0.3f else 1f).clip(shape).background(CardFill)
+            .then(if (selected || picked) Modifier.border(if (picked) 2.5.dp else 1.5.dp, Pc.Accent, shape) else Modifier)
             .clickable {
+                if (onPick != null) {
+                    onPick()
+                    return@clickable
+                }
                 // the brush in use opens in the studio; another becomes the brush
                 val inUse = vm.highlighted(b)
                 vm.chooseBrush(b)
@@ -519,6 +546,7 @@ private fun BrushRow(
     ) {
         DropdownMenu(expanded = menuOpen, onDismissRequest = closeMenu) {
             DropdownMenuItem(text = { Text("Rename") }, onClick = { closeMenu(); onRename() })
+            if (onSelect != null) DropdownMenuItem(text = { Text("Select") }, onClick = { closeMenu(); onSelect() })
             DropdownMenuItem(text = { Text("Duplicate") }, onClick = { closeMenu(); vm.duplicateBrush(b) })
             DropdownMenuItem(text = { Text("Share") }, onClick = { closeMenu(); onShare() })
             DropdownMenuItem(text = { Text("Delete", color = Color(0xFFFF3A46)) }, onClick = { closeMenu(); onDelete() })

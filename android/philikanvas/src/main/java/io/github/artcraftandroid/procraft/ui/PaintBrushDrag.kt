@@ -24,6 +24,8 @@ internal class BrushPanelDrag {
     /** The brush or the set (its place) held, none when nothing is. */
     var brush by mutableStateOf<BrushInfo?>(null)
     var set by mutableStateOf<Int?>(null)
+    /** The brushes going with [brush], it among them (more than one when several were picked). */
+    var carried by mutableStateOf<List<BrushInfo>>(emptyList())
 
     /** Where the finger is (window pixels), where on the item it took hold, and the item's size. */
     var at by mutableStateOf(Offset.Zero)
@@ -40,6 +42,7 @@ internal class BrushPanelDrag {
     fun clear() {
         brush = null
         set = null
+        carried = emptyList()
     }
 }
 

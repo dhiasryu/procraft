@@ -106,3 +106,10 @@
 - Saat menyeret, daftar set di kiri juga menggulir sendiri dekat tepi atas/bawah (dulu hanya grid kuas).
 - `DarkTilt`/`LightTilt` di `BrushStudio.kt` memakai warna tetap; sekarang ikut `Pc.light`.
 - Belum dikompilasi lokal. Cek di CI.
+
+## 2026-12-23 — Hapus kuas bawaan Philia lama, pilih banyak kuas
+- Core: `delete_shipped_sets` (`brush_library.rs`) membuang kuas bawaan lama dari set asalnya dan set yang jadi kosong. Kuas buatan/impor sendiri, dan kuas bawaan yang sudah dipindah ke set lain, tetap.
+- `CanvasViewModel.removeOldBrushSets`: sekali jalan setelah set apk-artwork masuk (penanda `old_sets_removed_v1`). Core tetap sama untuk app tablet (hanya Philia yang memanggil).
+- Panel kuas: menu tahan punya "Select". Ketuk untuk menambah/membuang pilihan, tahan lalu seret salah satu untuk memindah semuanya.
+- Willow Leaf ditunda: di apk-artwork itu jenis kuas tersendiri (berkas dan folder sendiri, mode hapus/isi), kemungkinan butuh engine.
+- Belum dikompilasi/dites lokal. Cek di CI dan di HP.
