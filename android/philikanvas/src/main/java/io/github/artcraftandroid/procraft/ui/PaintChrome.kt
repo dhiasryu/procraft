@@ -124,7 +124,18 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     var custom by remember { mutableStateOf(false) }
     // the layer manager (phase 4d), opened by the top bar's layers button; it closes when another panel opens
     var layersOpen by remember { mutableStateOf(false) }
-    LaunchedEffect(vm.panel) { if (vm.panel != null) layersOpen = false }
+    // the filter list (phase 4f); it takes the place of the first adjustments menu
+    var filtersOpen by remember { mutableStateOf(false) }
+    LaunchedEffect(vm.panel) {
+        if (vm.panel == Panel.ADJUSTMENTS) {
+            filtersOpen = !filtersOpen
+            layersOpen = false
+            vm.closePanels()
+        } else if (vm.panel != null) {
+            layersOpen = false
+            filtersOpen = false
+        }
+    }
     // where the grid button is, and how big the menu and the frame are, to set the menu beside the button
     var gridMiddle by remember { mutableFloatStateOf(0f) }
     var rootTop by remember { mutableFloatStateOf(0f) }
@@ -142,6 +153,7 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             more = false
             custom = false
             layersOpen = false
+            filtersOpen = false
             if (!vm.barsHidden) PaintTransformBar(vm)
             return@Box
         }
@@ -156,7 +168,10 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             layersOpen = layersOpen,
             onLayers = {
                 layersOpen = !layersOpen
-                if (layersOpen) vm.closePanels()
+                if (layersOpen) {
+                    filtersOpen = false
+                    vm.closePanels()
+                }
             },
             modifier = Modifier.align(Alignment.TopEnd).padding(top = Pc.barDrop),
         )
@@ -167,6 +182,15 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         if (vm.gradientOpen && !vm.selecting && !vm.transforming && !vm.barsHidden) PaintGradientBar(vm)
         if (layersOpen && !vm.barsHidden) {
             PaintLayerPanel(vm, Modifier.align(Alignment.TopEnd).padding(top = Pc.barDrop + TopHeight + 4.dp, end = 4.dp))
+        }
+        if (filtersOpen && !vm.barsHidden) {
+            Box(
+                Modifier.fillMaxSize().clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) { filtersOpen = false },
+            )
+            PaintFilterMenu(
+                vm,
+                Modifier.align(Alignment.BottomEnd).padding(top = Pc.barDrop + TopHeight + 4.dp, end = 30.dp, bottom = 30.dp),
+            ) { filtersOpen = false }
         }
         if (more) {
             // a tap outside closes the menu
