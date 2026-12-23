@@ -118,3 +118,7 @@
 - Engine sudah punya kuas ganda; hanya disambung. + membuka daftar kuas di set yang sama; yang dipilih disalin lalu digabung (aslinya tetap).
 - Setelah ganda: chip 1/2 memilih bagian (bagian 2: Tip, Line, Texture, Render); menu punya Combine mode dan Uncombine brushes.
 - Belum dikompilasi lokal. Cek di CI.
+
+## 2026-12-23 — Menu panel kuas bergaya panel
+- `PaintBrushMenus.kt`: `PanelMenu` dan `PanelChoice` menggantikan `DropdownMenu` Material dan dialog daftar (kuas kedua, combine mode). Gaya sama dengan daftar di setelan kuas. Dialog ganti nama/hapus/reset memakai warna dan sudut panel.
+- Belum dikompilasi lokal. Cek di CI.

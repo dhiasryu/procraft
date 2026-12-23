@@ -118,13 +118,13 @@ private fun PaintBrushSettingsBody(vm: CanvasViewModel) {
                             painterResource(R.mipmap.ic_gif_menu), "More", colorFilter = ColorFilter.tint(IconInk),
                             modifier = Modifier.size(36.dp).clickable { menu = true }.padding(6.dp),
                         )
-                        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                        PanelMenu(menu, { menu = false }, buildList {
                             if (vm.studioDual) {
-                                DropdownMenuItem(text = { Text("Combine mode") }, onClick = { menu = false; choosingMode = true })
-                                DropdownMenuItem(text = { Text("Uncombine brushes") }, onClick = { menu = false; vm.uncombineStudio() })
+                                add(PanelItem("Combine mode") { menu = false; choosingMode = true })
+                                add(PanelItem("Uncombine brushes") { menu = false; vm.uncombineStudio() })
                             }
-                            DropdownMenuItem(text = { Text("Cancel changes") }, onClick = { menu = false; vm.closeStudio(keep = false) })
-                        }
+                            add(PanelItem("Cancel changes") { menu = false; vm.closeStudio(keep = false) })
+                        })
                     }
                     RingButton(Modifier.padding(start = 8.dp), plus = false) { vm.closeStudio(keep = true) }
                 }
@@ -154,13 +154,13 @@ private fun PaintBrushSettingsBody(vm: CanvasViewModel) {
             // over the panel, shaped as it is laid
             SourceEditor(vm)
             if (choosingSecond) {
-                ChoiceDialog("Choose a second brush", vm.secondBrushChoices().map { it.name to it }, { choosingSecond = false }) {
+                PanelChoice("Choose a second brush", vm.secondBrushChoices().map { it.name to it }, null, "No other brush in this set", { choosingSecond = false }) {
                     choosingSecond = false
                     vm.addSecondBrush(it)
                 }
             }
             if (choosingMode) {
-                ChoiceDialog("Combine mode", vm.combineBlendModeList.map { it.name to it.id.toInt() }, { choosingMode = false }) {
+                PanelChoice("Combine mode", vm.combineBlendModeList.map { it.name to it.id.toInt() }, vm.studioCombineMode, "", { choosingMode = false }) {
                     choosingMode = false
                     vm.changeStudioCombineMode(it)
                 }
@@ -231,20 +231,3 @@ private fun RingButton(modifier: Modifier, plus: Boolean, onClick: () -> Unit) {
 
 /** The last of the pages a dual brush's second brush has (Tip, Line, Texture, Render). */
 private const val SECOND_LAST_PAGE = 3
-
-@Composable
-private fun <T> ChoiceDialog(title: String, choices: List<Pair<String, T>>, onDismiss: () -> Unit, onPick: (T) -> Unit) {
-    androidx.compose.material3.AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(title) },
-        text = {
-            Column(Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState())) {
-                if (choices.isEmpty()) Text("No other brush in this set")
-                for ((name, value) in choices) {
-                    Text(name, fontSize = 15.sp, modifier = Modifier.fillMaxWidth().clickable { onPick(value) }.padding(vertical = 10.dp))
-                }
-            }
-        },
-        confirmButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text("Cancel") } },
-    )
-}
