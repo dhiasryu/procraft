@@ -141,7 +141,10 @@ internal val MenuLine get() = if (Pc.light) Color(0xFFE2E2E2) else Color(0xFF373
 internal val MenuText: Color get() = if (Pc.light) Color(0xFF393939) else Color(0xFFC5C5C5)
 internal val MenuGroupCorner = 13.dp
 
-/** The transform box over the canvas: dashed edges, its nodes, the rotate node and the box-turning node. */
+/** The transform box's line and nodes: a quiet grey that reads on light and dark pictures. */
+private val BoxEdge = Color(0xFF9A9A9A)
+
+/** The transform box over the canvas: a thin line round it, its nodes, the rotate node and the box-turning node. */
 @Composable
 fun TransformOverlay(vm: CanvasViewModel) {
     val box = vm.transformBox ?: return
@@ -183,14 +186,13 @@ fun TransformOverlay(vm: CanvasViewModel) {
             for (i in 1..3) lineTo(c[i].x, c[i].y)
             close()
         }
-        val dash = 5.dp.toPx()
+        // one thin solid line, as the original draws it (a dashed one crawls as the view zooms)
         val width = 1.dp.toPx()
-        drawPath(edge, DashGap, style = Stroke(width, pathEffect = PathEffect.dashPathEffect(floatArrayOf(dash, dash), dash)))
-        drawPath(edge, Dash, style = Stroke(width, pathEffect = PathEffect.dashPathEffect(floatArrayOf(dash, dash), 0f)))
-        drawLine(RotateLine, shown.edges[0], rotate, width)
-        drawLine(TurnLine, shown.edges[2], turn, width)
-        c.forEachIndexed { i, p -> node(p, NodeBlue, scale(TransformHandle.Corner(i.toUByte()))) }
-        shown.edges.forEachIndexed { i, p -> node(p, NodeBlue, scale(TransformHandle.Edge(i.toUByte()))) }
+        drawPath(edge, BoxEdge, style = Stroke(width))
+        drawLine(BoxEdge, shown.edges[0], rotate, width)
+        drawLine(BoxEdge, shown.edges[2], turn, width)
+        c.forEachIndexed { i, p -> node(p, BoxEdge, scale(TransformHandle.Corner(i.toUByte()))) }
+        shown.edges.forEachIndexed { i, p -> node(p, BoxEdge, scale(TransformHandle.Edge(i.toUByte()))) }
         node(rotate, RotateGreen, scale(TransformHandle.Rotate))
         // the box-turning node is a square, turned with the box
         val k = scale(TransformHandle.TurnBox)
