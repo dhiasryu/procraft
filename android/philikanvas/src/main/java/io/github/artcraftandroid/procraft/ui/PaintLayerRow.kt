@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -57,6 +58,7 @@ import androidx.compose.ui.zIndex
 import io.github.artcraftandroid.procraft.R
 import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
 import io.github.artcraftandroid.procraft.core.LayerInfo
+import io.github.artcraftandroid.procraft.core.LayerOption
 import io.github.artcraftandroid.procraft.core.LayerType
 import kotlin.math.exp
 import kotlin.math.ln
@@ -118,6 +120,9 @@ internal fun PaintLayerRow(
     val dragged by rememberUpdatedState(onDrag)
     val dragEnded by rememberUpdatedState(onDragEnd)
     val dragCancelled by rememberUpdatedState(onDragCancel)
+    // tv_mutil_count: how many layers go with the one held
+    var carried by remember(l.id) { mutableStateOf(0) }
+    val reference = !mask && vm.layerOptions(l).any { it.option == LayerOption.REFERENCE && it.switchOn == true }
 
     val buttons = if (mask) SwipeWidth else SwipeWidth * 2
     val density = LocalDensity.current
@@ -174,13 +179,22 @@ internal fun PaintLayerRow(
                 .pointerInput(l.id) {
                     if (mask) return@pointerInput
                     detectDragGesturesAfterLongPress(
-                        onDragStart = { dragStarted() },
+                        onDragStart = {
+                            dragStarted()
+                            carried = (vm.movingWith(l) + l.id).toSet().size
+                        },
                         onDrag = { change, amount ->
                             change.consume()
                             dragged(amount.y)
                         },
-                        onDragEnd = { dragEnded() },
-                        onDragCancel = { dragCancelled() },
+                        onDragEnd = {
+                            carried = 0
+                            dragEnded()
+                        },
+                        onDragCancel = {
+                            carried = 0
+                            dragCancelled()
+                        },
                     )
                 }
                 .draggable(
@@ -255,10 +269,16 @@ internal fun PaintLayerRow(
                 }
                 Column(Modifier.weight(1f).padding(start = 8.dp)) {
                     Text(l.name, color = ink, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (reference) Text("Reference", color = ink, fontSize = 10.sp, maxLines = 1)
                     // bg_blend: the blend and opacity, shown when the opacity is not full
                     if (!mask && l.opacity < 0.995f) {
                         val mode = vm.blendModeList.firstOrNull { it.id == l.blend }?.name ?: "Normal"
                         Text("$mode  ${(l.opacity * 100).toInt()}%", color = ink, fontSize = 10.sp, maxLines = 1, modifier = Modifier.padding(top = 4.dp))
+                    }
+                }
+                if (carried > 1) {
+                    Box(Modifier.padding(end = 6.dp).size(20.dp).clip(CircleShape).background(DeleteFill), contentAlignment = Alignment.Center) {
+                        Text("$carried", color = Color.White, fontSize = 11.sp, maxLines = 1)
                     }
                 }
                 // ll_lock_opacity
