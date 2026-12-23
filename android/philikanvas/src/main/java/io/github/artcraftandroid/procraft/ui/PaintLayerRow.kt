@@ -39,7 +39,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.FilterQuality
@@ -79,13 +82,26 @@ private val SwipeWidth = 70.dp
 private val PullLimit = 96.dp
 private val PullSelects = 32.dp
 
-private val PanelFill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF333333)
+private val PanelFill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF2F2F2F)
 private val PanelInk get() = if (Pc.light) Color(0xFF444444) else Color(0xFFDDDDDD)
-private val PanelLine get() = if (Pc.light) Color(0xFFD9D9D9) else Color(0xFF2A2A2A)
+private val PanelLine get() = if (Pc.light) Color(0xFFD9D9D9) else Color(0xFF3D3D3D)
 private val CurrentFill = Color(0xFF0079FF)
 private val PickedFill = Color(0xFF3F4E5F)
 private val CopyFill = Color(0xFF555555)
 private val DeleteFill = Color(0xFFB35F45)
+private val CheckerGrey = Color(0xFFEBEBEB)
+
+/** The white and light grey squares behind a thumbnail's clear parts, as the original's. */
+private fun Modifier.checker(): Modifier = background(Color.White).drawBehind {
+    val cell = size.width / 4f
+    for (x in 0 until 4) {
+        var y = 0
+        while (y * cell < size.height) {
+            if ((x + y) % 2 == 0) drawRect(CheckerGrey, Offset(x * cell, y * cell), Size(cell, cell))
+            y++
+        }
+    }
+}
 
 /**
  * item_layer: the eye (tapped, shown or hidden; held, shown alone), a line, the thumbnail and the name; a group has
@@ -241,7 +257,7 @@ internal fun PaintLayerRow(
                 if (l.clipped) {
                     Image(
                         painterResource(R.mipmap.ic_down_merges), contentDescription = "Clipped",
-                        modifier = Modifier.padding(end = 2.dp).size(12.dp), colorFilter = ColorFilter.tint(ink),
+                        modifier = Modifier.padding(end = 2.dp).size(14.dp), colorFilter = ColorFilter.tint(ink),
                     )
                 }
                 if (group) {
@@ -253,11 +269,8 @@ internal fun PaintLayerRow(
                         modifier = Modifier.size(25.dp), colorFilter = ColorFilter.tint(ink),
                     )
                 } else {
-                    Box(
-                        Modifier.size(43.dp).clip(RoundedCornerShape(4.dp))
-                            .background(if (mask) Color.White else Pc.ThumbBackground),
-                        contentAlignment = Alignment.Center,
-                    ) {
+                    val thumb = Modifier.size(43.dp).clip(RoundedCornerShape(4.dp))
+                    Box(if (mask) thumb.background(Color.White) else thumb.checker(), contentAlignment = Alignment.Center) {
                         if (l.text) {
                             Icon(PcIcons.TextLayer, contentDescription = null, tint = Pc.TextLayerGlyph, modifier = Modifier.fillMaxHeight())
                         } else {
@@ -319,7 +332,7 @@ private fun SwipeButton(label: String, fill: Color, onClick: () -> Unit) {
 
 @Composable
 private fun RowBadge(icon: Int, label: String, ink: Color) {
-    Image(painterResource(icon), label, Modifier.padding(end = 4.dp).size(20.dp), colorFilter = ColorFilter.tint(ink))
+    Image(painterResource(icon), label, Modifier.padding(end = 4.dp).size(22.dp), colorFilter = ColorFilter.tint(ink))
 }
 
 @Composable
@@ -327,6 +340,6 @@ internal fun LayerEye(on: Boolean, ink: Color) {
     Image(
         painterResource(if (on) R.mipmap.ic_eye_open else R.mipmap.ic_eye_close),
         contentDescription = if (on) "Shown" else "Hidden",
-        modifier = Modifier.size(18.dp), colorFilter = ColorFilter.tint(ink),
+        modifier = Modifier.size(20.dp), colorFilter = ColorFilter.tint(ink),
     )
 }
