@@ -10685,6 +10685,18 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         transformBox = session?.transformApply(action) ?: transformBox
     }
 
+    /** One of the transform's arrows: the content a canvas pixel that way on the screen ([dx], [dy] is -1, 0 or 1). */
+    fun nudgeTransform(dx: Int, dy: Int) {
+        val box = transformBox ?: return
+        if (!transforming || box.corners.size < 8) return
+        // the box's centre on the screen, and a point far off it the arrow's way
+        val (a, b, c, d) = viewMatrix
+        val x = (box.corners[0] + box.corners[2] + box.corners[4] + box.corners[6]) / 4f
+        val y = (box.corners[1] + box.corners[3] + box.corners[5] + box.corners[7]) / 4f
+        val at = Offset(a * x + c * y + viewMatrix[4] + dx * 10000f, b * x + d * y + viewMatrix[5] + dy * 10000f)
+        transformBox = session?.transformNudge(at.x, at.y) ?: transformBox
+    }
+
     /** The box after a drag step on the canvas. */
     fun transformMoved(box: TransformBox?) {
         if (box != null) transformBox = box

@@ -49,15 +49,15 @@ internal object QuietTransform {
 /**
  * The transform tool's bottom bar as the original draws it (layout_xuanqu_setting_view, view2): the
  * four ways as tabs (standard, free, distort, warp), then snapping, interpolation, the flips, reset,
- * cancel and OK. Snapping and interpolation open a panel over the bar. Missing: the four arrows that
- * nudge by a step (layout_xuanqu_move).
+ * cancel and OK. Snapping and interpolation open a panel over the bar. The four arrows move the content
+ * a pixel (layout_xuanqu_move).
  */
 @Composable
 fun PaintTransformBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     if (QuietTransform.on) return
     val popup = vm.transformPopup
     Box(modifier.fillMaxSize()) {
-        // the four arrows that nudge the picture (layout_xuanqu_move); the engine has no nudge yet
+        // the four arrows that nudge the picture a pixel (layout_xuanqu_move)
         NudgePad(vm, Modifier.align(Alignment.TopEnd).padding(top = Pc.barDrop + TopHeight + 60.dp, end = 12.dp))
         Column(
             Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 21.dp),
@@ -135,19 +135,18 @@ private fun NewLayerButton(on: Boolean, onClick: () -> Unit) {
     }
 }
 
-/** The nudge pad: up, left, right and down, 35 across each. Needs the engine (nothing moves the picture by a step yet). */
+/** The nudge pad: up, left, right and down, 35 across each. */
 @Composable
 private fun NudgePad(vm: CanvasViewModel, modifier: Modifier) {
     val cell = 35.dp
-    val say = { vm.showNotice("Nudge needs the engine") }
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        NudgeKey("\u25B2", cell, say)
+        NudgeKey("\u25B2", cell) { vm.nudgeTransform(0, -1) }
         Row {
-            NudgeKey("\u25C0", cell, say)
+            NudgeKey("\u25C0", cell) { vm.nudgeTransform(-1, 0) }
             Box(Modifier.size(cell))
-            NudgeKey("\u25B6", cell, say)
+            NudgeKey("\u25B6", cell) { vm.nudgeTransform(1, 0) }
         }
-        NudgeKey("\u25BC", cell, say)
+        NudgeKey("\u25BC", cell) { vm.nudgeTransform(0, 1) }
     }
 }
 

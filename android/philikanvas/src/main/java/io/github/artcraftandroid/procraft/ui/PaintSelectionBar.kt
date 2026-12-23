@@ -116,7 +116,7 @@ fun PaintSelectionBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                         DropdownMenuItem(text = { Text("Save & Load") }, enabled = has || drawing, onClick = { vm.openSelectionPopup(SelectionPopup.SAVED); moreMenu = false })
                         DropdownMenuItem(text = { Text(if (vm.colorFill) "Color Fill: on" else "Color Fill: off") }, onClick = { vm.toggleColorFill(); moreMenu = false })
                         if (vm.modelOpen) DropdownMenuItem(text = { Text(if (vm.selectionXRay) "X-Ray: on" else "X-Ray: off") }, onClick = { vm.toggleSelectionXRay(); moreMenu = false })
-                        DropdownMenuItem(text = { Text("Cut (not available yet)") }, enabled = false, onClick = {})
+                        DropdownMenuItem(text = { Text("Cut") }, enabled = has, onClick = { moreMenu = false; vm.cutLayer() })
                     }
                 }
             }
