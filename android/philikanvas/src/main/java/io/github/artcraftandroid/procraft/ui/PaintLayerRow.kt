@@ -1,7 +1,7 @@
 package io.github.artcraftandroid.procraft.ui
 
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -59,12 +59,14 @@ import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
 import io.github.artcraftandroid.procraft.core.LayerInfo
 import io.github.artcraftandroid.procraft.core.LayerType
 import kotlin.math.exp
+import kotlin.math.ln
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 // One row of the layer manager (item_layer.xml) and its swipes. The row follows the finger: to the right it
-// pulls against a spring and goes back when let go (selecting the layer if pulled far enough), to the left it
-// draws Duplicate and Delete in behind it.
+// pulls against a spring and goes back when let go, without bouncing (selecting the layer if pulled far enough),
+// to the left it draws Duplicate and Delete in behind it.
 
 private val RowHeight = 52.dp
 private val GroupHeight = 40.dp
@@ -73,7 +75,7 @@ private val SwipeWidth = 70.dp
 
 /** As far as the row can be pulled to the right, and how far it must be for the layer to be selected. */
 private val PullLimit = 96.dp
-private val PullSelects = 44.dp
+private val PullSelects = 32.dp
 
 private val PanelFill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF333333)
 private val PanelInk get() = if (Pc.light) Color(0xFF444444) else Color(0xFFDDDDDD)
@@ -122,23 +124,40 @@ internal fun PaintLayerRow(
     val buttonsPx = with(density) { buttons.toPx() }
     val limitPx = with(density) { PullLimit.toPx() }
     val selectsPx = with(density) { PullSelects.toPx() }
+    val flungPx = with(density) { 800.dp.toPx() }
     // where the row is, left (negative) or right of its place, and where the finger has taken it
-    val slide = remember(l.id) { Animatable(0f) }
+    var slide by remember(l.id) { mutableFloatStateOf(0f) }
     var finger by remember(l.id) { mutableFloatStateOf(0f) }
     var startedOpen by remember(l.id) { mutableStateOf(false) }
+    // the one animation moving the row, and where to (NaN while the finger has it)
+    var gliding by remember(l.id) { mutableStateOf<Job?>(null) }
+    var heading by remember(l.id) { mutableFloatStateOf(0f) }
     val scope = rememberCoroutineScope()
-    val uncovered by remember(l.id) { derivedStateOf { slide.value < -0.5f } }
-    val settle = spring<Float>(dampingRatio = 0.85f, stiffness = Spring.StiffnessMediumLow)
-    val bounce = spring<Float>(dampingRatio = 0.6f, stiffness = Spring.StiffnessMediumLow)
+    val uncovered by remember(l.id) { derivedStateOf { slide < -0.5f } }
+    // critically damped: back like a spring, never past
+    val settle = spring<Float>(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow)
+
+    fun glide(to: Float, velocity: Float = 0f) {
+        gliding?.cancel()
+        heading = to
+        gliding = scope.launch {
+            animate(slide, to, velocity, settle) { v, _ -> slide = v.coerceIn(-buttonsPx, limitPx) }
+        }
+    }
 
     // shut from outside (a tap, another row swiped) or opened
-    LaunchedEffect(open, buttonsPx) { slide.animateTo(if (open) -buttonsPx else 0f, settle) }
+    LaunchedEffect(open, buttonsPx) {
+        val to = if (open) -buttonsPx else 0f
+        if (heading != to) glide(to)
+    }
 
+    // the row is moved here and now: a snap queued for later could cancel the way back and leave it stuck
     val swipe = rememberDraggableState { delta ->
+        gliding?.cancel()
+        heading = Float.NaN
         finger += delta
         // to the right it gets harder the further it is pulled; to the left it stops at the buttons
-        val at = if (finger > 0f) limitPx * (1f - exp(-finger / limitPx)) else finger.coerceAtLeast(-buttonsPx)
-        scope.launch { slide.snapTo(at) }
+        slide = if (finger > 0f) limitPx * (1f - exp(-finger / limitPx)) else finger.coerceAtLeast(-buttonsPx)
     }
 
     Box(
@@ -150,7 +169,7 @@ internal fun PaintLayerRow(
     ) {
         Row(
             Modifier.fillMaxWidth().fillMaxHeight()
-                .offset { IntOffset(slide.value.roundToInt(), 0) }
+                .offset { IntOffset(slide.roundToInt(), 0) }
                 .background(PanelFill)
                 .pointerInput(l.id) {
                     if (mask) return@pointerInput
@@ -168,23 +187,26 @@ internal fun PaintLayerRow(
                     swipe,
                     Orientation.Horizontal,
                     onDragStarted = {
+                        gliding?.cancel()
                         startedOpen = open
-                        finger = slide.value
+                        // caught on its way back: the pull that shows it where it is
+                        finger = if (slide > 0f) -limitPx * ln(1f - (slide / limitPx).coerceAtMost(0.99f)) else slide
                         // another row that was open shuts
                         if (!open) onSwipeDone()
                     },
                     onDragStopped = { velocity ->
-                        val flung = with(density) { 800.dp.toPx() }
                         if (startedOpen) {
-                            val stay = slide.value < -buttonsPx / 2 && velocity < flung
+                            val stay = slide < -buttonsPx / 2 && velocity < flungPx
+                            glide(if (stay) -buttonsPx else 0f, if (stay) velocity else 0f)
                             if (!stay) onSwipeDone()
-                            slide.animateTo(if (stay) -buttonsPx else 0f, settle, velocity)
-                        } else if (slide.value < 0f && (slide.value < -buttonsPx / 3 || velocity < -flung)) {
+                        } else if (slide < 0f && (slide < -buttonsPx / 3 || velocity < -flungPx)) {
+                            glide(-buttonsPx, velocity)
                             onSwipeLeft()
-                            slide.animateTo(-buttonsPx, settle, velocity)
                         } else {
-                            if (slide.value > selectsPx) onSwipeRight()
-                            slide.animateTo(0f, bounce)
+                            val selects = slide > selectsPx || (slide > 0f && velocity > flungPx)
+                            // on its way back first, then the selection
+                            glide(0f)
+                            if (selects) onSwipeRight()
                         }
                     },
                 )
@@ -249,7 +271,7 @@ internal fun PaintLayerRow(
         if (uncovered) {
             Row(
                 Modifier.align(Alignment.CenterEnd)
-                    .offset { IntOffset((buttonsPx + slide.value).roundToInt().coerceAtLeast(0), 0) }
+                    .offset { IntOffset((buttonsPx + slide).roundToInt().coerceAtLeast(0), 0) }
                     .fillMaxHeight(),
             ) {
                 if (!mask) {
