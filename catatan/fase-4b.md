@@ -113,3 +113,8 @@
 - Panel kuas: menu tahan punya "Select". Ketuk untuk menambah/membuang pilihan, tahan lalu seret salah satu untuk memindah semuanya.
 - Willow Leaf ditunda: di apk-artwork itu jenis kuas tersendiri (berkas dan folder sendiri, mode hapus/isi), kemungkinan butuh engine.
 - Belum dikompilasi/dites lokal. Cek di CI dan di HP.
+
+## 2026-12-23 — Fase 9 (bagian 4b): tombol + kuas ganda
+- Engine sudah punya kuas ganda; hanya disambung. + membuka daftar kuas di set yang sama; yang dipilih disalin lalu digabung (aslinya tetap).
+- Setelah ganda: chip 1/2 memilih bagian (bagian 2: Tip, Line, Texture, Render); menu punya Combine mode dan Uncombine brushes.
+- Belum dikompilasi lokal. Cek di CI.

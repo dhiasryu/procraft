@@ -8309,6 +8309,37 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         padMenuOpen = false
     }
 
+    /** The brushes the studio's brush can take as its second: the others of its set, dual ones left out. */
+    fun secondBrushChoices(): List<BrushInfo> {
+        val s = session ?: return emptyList()
+        val c = currentBrush ?: return emptyList()
+        return brushSets.getOrNull(c.set.toInt())?.brushes.orEmpty().filter { it.index != c.index && !s.brushIsDual(it.set, it.index) }
+    }
+
+    /**
+     * The studio's brush takes a copy of [second] as its second brush (the one picked stays in the set),
+     * and the studio opens on the pair. The studio's edits so far are kept.
+     */
+    fun addSecondBrush(second: BrushInfo) {
+        val s = session ?: return
+        closeStudio(keep = true)
+        val c = currentBrush ?: return
+        if (second.set != c.set) return
+        // the copy goes in where the picked one is, pushing it and what follows along
+        val copy = s.duplicateBrush(second.set, second.index) ?: return
+        val first = if (c.index >= copy) c.index + 1u else c.index
+        val refusal = s.combineRefusal(c.set, first, copy)
+        if (refusal != null || !s.combineBrushes(c.set, first, copy)) {
+            s.deleteBrush(c.set, copy)
+            libraryChanged()
+            showNotice(refusal ?: "These brushes can't be combined")
+        } else {
+            currentBrush = s.currentBrush()
+            libraryChanged()
+        }
+        openStudio()
+    }
+
     /** The dual brush the studio has open parted into its two brushes: the studio closes keeping its edits, and the second follows the first in the set. */
     fun uncombineStudio() {
         val s = session ?: return

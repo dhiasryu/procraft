@@ -1,5 +1,6 @@
 package io.github.artcraftandroid.procraft.ui
 
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -79,6 +80,8 @@ internal fun PaintBrushSettings(vm: CanvasViewModel) {
 @Composable
 private fun PaintBrushSettingsBody(vm: CanvasViewModel) {
     var menu by remember { mutableStateOf(false) }
+    var choosingSecond by remember { mutableStateOf(false) }
+    var choosingMode by remember { mutableStateOf(false) }
     var page by remember { mutableStateOf(0) }
     androidx.compose.runtime.CompositionLocalProvider(LocalStudioSideBySide provides false) {
         Box(Modifier.fillMaxSize()) {
@@ -93,7 +96,22 @@ private fun PaintBrushSettingsBody(vm: CanvasViewModel) {
                     Box(Modifier.size(52.dp, 30.dp).clip(RoundedCornerShape(15.dp)).background(ChipFill), contentAlignment = Alignment.Center) {
                         Image(painterResource(R.mipmap.ic_brush), vm.studioName, colorFilter = ColorFilter.tint(HeadInk), modifier = Modifier.size(20.dp))
                     }
-                    RingButton(Modifier.padding(start = 8.dp), plus = true) { vm.showNotice("A second brush is not available here yet") }
+                    if (vm.studioDual) {
+                        // which of the two brushes the pages show
+                        for ((n, second) in listOf(false, true).withIndex()) {
+                            val on = vm.studioSecond == second
+                            Box(
+                                Modifier.padding(start = 8.dp).size(32.dp).clip(RoundedCornerShape(16.dp))
+                                    .background(if (on) Pc.Accent else ChipFill).clickable {
+                                        vm.showStudioPart(second)
+                                        if (second && page > SECOND_LAST_PAGE) page = 0
+                                    },
+                                contentAlignment = Alignment.Center,
+                            ) { Text("${n + 1}", color = if (on) Color.White else HeadInk, fontSize = 14.sp) }
+                        }
+                    } else {
+                        RingButton(Modifier.padding(start = 8.dp), plus = true) { choosingSecond = true }
+                    }
                     Box(Modifier.weight(1f))
                     Box {
                         Image(
@@ -101,6 +119,10 @@ private fun PaintBrushSettingsBody(vm: CanvasViewModel) {
                             modifier = Modifier.size(36.dp).clickable { menu = true }.padding(6.dp),
                         )
                         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                            if (vm.studioDual) {
+                                DropdownMenuItem(text = { Text("Combine mode") }, onClick = { menu = false; choosingMode = true })
+                                DropdownMenuItem(text = { Text("Uncombine brushes") }, onClick = { menu = false; vm.uncombineStudio() })
+                            }
                             DropdownMenuItem(text = { Text("Cancel changes") }, onClick = { menu = false; vm.closeStudio(keep = false) })
                         }
                     }
@@ -110,6 +132,8 @@ private fun PaintBrushSettingsBody(vm: CanvasViewModel) {
                     // the pages down the left; the open one on a chip
                     Column(Modifier.width(TabsWidth).fillMaxHeight().padding(start = 16.dp, top = 4.dp)) {
                         ASLI_PAGES.forEachIndexed { i, p ->
+                            // the second brush has its own tip, line, texture and rendering only
+                            if (vm.studioSecond && i > SECOND_LAST_PAGE) return@forEachIndexed
                             val on = page == i
                             Box(
                                 Modifier.width(72.dp).height(33.dp).clip(RoundedCornerShape(6.dp))
@@ -129,6 +153,18 @@ private fun PaintBrushSettingsBody(vm: CanvasViewModel) {
             }
             // over the panel, shaped as it is laid
             SourceEditor(vm)
+            if (choosingSecond) {
+                ChoiceDialog("Choose a second brush", vm.secondBrushChoices().map { it.name to it }, { choosingSecond = false }) {
+                    choosingSecond = false
+                    vm.addSecondBrush(it)
+                }
+            }
+            if (choosingMode) {
+                ChoiceDialog("Combine mode", vm.combineBlendModeList.map { it.name to it.id.toInt() }, { choosingMode = false }) {
+                    choosingMode = false
+                    vm.changeStudioCombineMode(it)
+                }
+            }
         }
     }
 }
@@ -191,4 +227,24 @@ private fun RingButton(modifier: Modifier, plus: Boolean, onClick: () -> Unit) {
             drawLine(ink, Offset(c.x - d, c.y + d), Offset(c.x + d, c.y - d), w, cap = StrokeCap.Round)
         }
     }
+}
+
+/** The last of the pages a dual brush's second brush has (Tip, Line, Texture, Render). */
+private const val SECOND_LAST_PAGE = 3
+
+@Composable
+private fun <T> ChoiceDialog(title: String, choices: List<Pair<String, T>>, onDismiss: () -> Unit, onPick: (T) -> Unit) {
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = {
+            Column(Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState())) {
+                if (choices.isEmpty()) Text("No other brush in this set")
+                for ((name, value) in choices) {
+                    Text(name, fontSize = 15.sp, modifier = Modifier.fillMaxWidth().clickable { onPick(value) }.padding(vertical = 10.dp))
+                }
+            }
+        },
+        confirmButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text("Cancel") } },
+    )
 }
