@@ -1,6 +1,7 @@
 package io.github.artcraftandroid.procraft.ui
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
@@ -9,52 +10,46 @@ import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
 import io.github.artcraftandroid.procraft.core.LayerOption
 
-// Outline icons for the layer manager's buttons and rows that have no picture file in the app.
+// Icons for the layer manager's buttons and rows that have no picture file in the app (or only a small one).
+// Drawn to fill their box, so they read at the original's size.
 
-private fun outline(name: String, path: String): ImageVector =
+private fun builder(name: String) =
     ImageVector.Builder(name = name, defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f)
-        .addPath(
-            pathData = addPathNodes(path),
-            stroke = SolidColor(Color.Black),
-            strokeLineWidth = 1.8f,
-            strokeLineCap = StrokeCap.Round,
-            strokeLineJoin = StrokeJoin.Round,
-        )
-        .build()
+
+private fun ImageVector.Builder.line(path: String) = addPath(
+    pathData = addPathNodes(path),
+    stroke = SolidColor(Color.Black),
+    strokeLineWidth = 1.9f,
+    strokeLineCap = StrokeCap.Round,
+    strokeLineJoin = StrokeJoin.Round,
+)
+
+private fun ImageVector.Builder.solid(path: String) = addPath(
+    pathData = addPathNodes(path),
+    pathFillType = PathFillType.EvenOdd,
+    fill = SolidColor(Color.Black),
+    stroke = SolidColor(Color.Black),
+    strokeLineWidth = 1.2f,
+    strokeLineJoin = StrokeJoin.Round,
+)
+
+private fun outline(name: String, path: String): ImageVector = builder(name).line(path).build()
 
 internal object LayerIcons {
-    val MergePicked = outline("MergePicked", "M8 5H4V20H20V5H16 M12 3V14 M8 10L12 14L16 10")
-    val Copy = outline("Copy", "M9 9H20V20H9Z M5 15H4V4H15V5")
+    val MergePicked = outline("MergePicked", "M8 4H4V21H20V4H16 M12 2V14 M8 10L12 14L16 10")
+    val Copy = outline("Copy", "M7 3H15L20 8V17H7Z M4 7V21H16")
+    val FlipHorizontal = builder("LayerFlipH").line("M9 4L2 20H9Z").solid("M15 4L22 20H15Z").build()
+    val FlipVertical = builder("LayerFlipV").line("M4 9L20 2V9Z").solid("M4 15L20 22V15Z").build()
+    val Reference = builder("LayerReference").line("M19 10V3H4V21H10").solid("M12 17L17 12L22 17L17 22Z").build()
     val MaskOff = outline("MaskOff", "M4 4H20V20H4Z M4 20L20 4")
-    val MergeVisible = outline("MergeVisible", "M2 9Q12 0 22 9Q12 18 2 9Z M12 7V11 M8 18L12 22L16 18")
-    val AddMask = outline("AddMask", "M3 5H21V19H3Z M12 8A4 4 0 1 0 12 16A4 4 0 1 0 12 8Z")
+    val MergeVisible = outline("Unify", "M14 21H5V3H19V9 M11 16Q17 9 23 16Q17 23 11 16Z M17 15V17")
+    val AddMask = builder("AddMask").solid("M3 3H21V21H3Z M12 7A5 5 0 1 0 12 17A5 5 0 1 0 12 7Z").build()
     val Invert = outline("Invert", "M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3Z M12 3V21 M12 8H19 M12 12H21 M12 16H19")
     val ApplyMask = outline("ApplyMask", "M3 5H21V19H3Z M8 12L11 15L16 9")
     val Ungroup = outline("Ungroup", "M3 6H9L11 8H21V19H3Z M9 13.5H15")
-    val Fill = outline("Fill", "M5 11L12 4L19 11L12 18Z M5 11H19 M20 16Q17 21 20 21Q23 21 20 16Z")
-    val Assist = outline("Assist", "M3 21L21 3 M3 12H12 M12 21V12 M16 16H21V21H16Z")
     val EditText = outline("EditText", "M5 6V4H19V6 M12 4V20 M9 20H15")
     val Filter = outline("Filter", "M3 5H21L14 13V20L10 18V13Z")
-    val Rasterize = outline("Rasterize", "M4 4H10V10H4Z M14 4H20V10H14Z M4 14H10V20H4Z M14 14H20V20H14Z")
-    val Recolour = outline("Recolour", "M12 3Q20 12 18 16A6.5 6.5 0 0 1 6 16Q4 12 12 3Z")
-    val Brush = outline("Brush", "M20 4L10 14 M9 14Q5 14 5 18L3 21Q10 22 11 16Z")
-    val Down = outline("Down", "M12 4V16 M7 11L12 16L17 11 M5 20H19")
 
     /** The icon of one of Philia's own rows. */
-    fun of(option: LayerOption): ImageVector = when (option) {
-        LayerOption.COPY, LayerOption.RENAME -> Copy
-        LayerOption.FILL, LayerOption.CLEAR -> Fill
-        LayerOption.DRAWING_ASSIST -> Assist
-        LayerOption.INVERT -> Invert
-        LayerOption.EDIT_TEXT -> EditText
-        LayerOption.FILTER_SETTINGS -> Filter
-        LayerOption.RASTERIZE -> Rasterize
-        LayerOption.RECOLOUR -> Recolour
-        LayerOption.APPLY_BRUSH -> Brush
-        LayerOption.MASK -> AddMask
-        LayerOption.MERGE_MASK -> ApplyMask
-        LayerOption.UNGROUP -> Ungroup
-        LayerOption.FLATTEN, LayerOption.MERGE_DOWN, LayerOption.COMBINE_DOWN -> Down
-        LayerOption.SELECT, LayerOption.ALPHA_LOCK, LayerOption.CLIPPING_MASK, LayerOption.REFERENCE -> ApplyMask
-    }
+    fun of(option: LayerOption): ImageVector = if (option == LayerOption.EDIT_TEXT) EditText else Filter
 }

@@ -17,12 +17,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -76,7 +76,9 @@ private val HeadHeight = 40.dp
 private val BgHeight = 40.dp
 private val EyeWidth = 30.dp
 private val ListMax = 400.dp
-private val SettingsMax = 640.dp
+
+/** Tall enough for all the original's rows with none cut off (it scrolls on a shorter screen). */
+private val SettingsMax = 760.dp
 
 private val PanelFill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF2F2F2F)
 private val PanelInk get() = if (Pc.light) Color(0xFF444444) else Color(0xFFDDDDDD)
@@ -371,7 +373,7 @@ private fun LayerHead(
 private fun HeadIcon(icon: Int, label: String, on: Boolean = false, enabled: Boolean = true, width: Dp = 32.dp, onClick: () -> Unit) {
     Box(Modifier.size(width, HeadHeight).clickable(enabled = enabled, onClick = onClick), contentAlignment = Alignment.Center) {
         Image(
-            painterResource(icon), contentDescription = label, modifier = Modifier.size(22.dp),
+            painterResource(icon), contentDescription = label, modifier = Modifier.size(24.dp),
             colorFilter = ColorFilter.tint((if (on) Ak.Accent else PanelInk).copy(alpha = if (enabled) 1f else 0.35f)),
         )
     }
@@ -396,18 +398,17 @@ private fun LayerBackgroundRow(vm: CanvasViewModel) {
 
 /**
  * headview_setting and layout_layer_setting: a back arrow and the title; the colour tag and blend mode boxes; the
- * opacity; then the original's rows in its order, each always there (greyed when it can't be used). What Philia has
- * besides is folded away under "More".
+ * opacity; then the original's rows in its order and nothing more, each always there (greyed when it can't be
+ * used). A text or filter layer keeps the one row that opens its own editing.
  */
 @Composable
 private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Unit, onFlip: (TransformAction) -> Unit) {
     var renaming by remember { mutableStateOf(false) }
     var blending by remember(l.id) { mutableStateOf(false) }
     var opacity by remember(l.id) { mutableFloatStateOf(l.opacity) }
-    var showMore by remember(l.id) { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth().height(HeadHeight), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(40.dp, HeadHeight).clickable { if (blending) blending = false else onBack() }, contentAlignment = Alignment.Center) {
-            Image(painterResource(R.mipmap.ic_left_arrow), "Back", Modifier.size(20.dp), colorFilter = ColorFilter.tint(PanelInk))
+            Image(painterResource(R.mipmap.ic_left_arrow), "Back", Modifier.size(22.dp), colorFilter = ColorFilter.tint(PanelInk))
         }
         if (renaming) {
             InlineName(l.name, PanelInk, 15.sp, Modifier.weight(1f)) {
@@ -464,21 +465,11 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
         }
     }
 
-    // the options that have a row in the original's order; the others are under "More"
-    val used = if (l.kind == LayerType.MASK) {
-        setOf(LayerOption.CLEAR, LayerOption.INVERT, LayerOption.MERGE_MASK)
-    } else {
-        setOf(
-            LayerOption.CLEAR, LayerOption.RENAME, LayerOption.REFERENCE, LayerOption.MERGE_DOWN, LayerOption.MASK,
-            LayerOption.SELECT, LayerOption.ALPHA_LOCK, LayerOption.CLIPPING_MASK, LayerOption.UNGROUP, LayerOption.FLATTEN,
-        )
-    }
-
     /** A row of the original's that one of Philia's options does; greyed where the layer doesn't offer it. */
     @Composable
-    fun Option(option: LayerOption, label: String, res: Int? = null, vec: ImageVector? = null) {
+    fun Option(option: LayerOption, label: String, res: Int? = null, vec: ImageVector? = null, icon: Dp = 20.dp) {
         val r = options[option]
-        SettingRow(label, res, vec, checked = r?.switchOn == true, enabled = r?.enabled == true) { run(option) }
+        SettingRow(label, res, vec, icon, checked = r?.switchOn == true, enabled = r?.enabled == true) { run(option) }
     }
 
     Column(Modifier.heightIn(max = SettingsMax).verticalScroll(rememberScrollState()).padding(bottom = 8.dp)) {
@@ -523,48 +514,43 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
         // the only layer can't go: it is cleared instead
         val alone = vm.layers.count { it.kind != LayerType.MASK } == 1
         val delete = { vm.deleteAsking(l) }
+        // the picture files with room around their drawing are shown larger than their row's box
         val trash = R.mipmap.ic_delete_for_base_color_small
 
         if (l.kind == LayerType.MASK) {
             // layer_mask_layout
             SettingRow("Disable mask", vec = LayerIcons.MaskOff) { vm.showNotice("Disable mask needs the engine") }
-            SettingRow("Delete mask", trash) { delete() }
-            Option(LayerOption.CLEAR, "Clear mask", res = R.mipmap.ic_eraser)
+            SettingRow("Delete mask", trash, icon = 26.dp) { delete() }
+            Option(LayerOption.CLEAR, "Clear mask", res = R.mipmap.ic_eraser, icon = 22.dp)
             Option(LayerOption.INVERT, "Invert mask", vec = LayerIcons.Invert)
             Option(LayerOption.MERGE_MASK, "Apply mask", vec = LayerIcons.ApplyMask)
-            SettingRow("Filter", R.mipmap.ic_filter) { vm.filterPressed() }
+            SettingRow("Filter", R.mipmap.ic_filter, icon = 22.dp) { vm.filterPressed() }
         } else {
             // layer_or_group_layout, in the original's order
             SettingRow("Copy layer", vec = LayerIcons.Copy) { vm.duplicate(l) }
-            Option(LayerOption.CLEAR, "Clear layer", res = R.mipmap.ic_eraser)
-            Option(LayerOption.RENAME, "Rename", res = R.mipmap.ic_layer_rename_small)
-            SettingRow("Delete layer", trash, enabled = !alone) { delete() }
-            SettingRow("Flip horizontal", vec = PcIcons.FlipHorizontal, enabled = !l.locked) { onFlip(TransformAction.FLIP_HORIZONTAL) }
-            SettingRow("Flip vertical", vec = PcIcons.FlipVertical, enabled = !l.locked) { onFlip(TransformAction.FLIP_VERTICAL) }
-            Option(LayerOption.REFERENCE, "Reference", res = R.mipmap.ic_facsimile)
+            Option(LayerOption.CLEAR, "Clear layer", res = R.mipmap.ic_eraser, icon = 22.dp)
+            Option(LayerOption.RENAME, "Rename", res = R.mipmap.ic_layer_rename_small, icon = 26.dp)
+            SettingRow("Delete layer", trash, icon = 26.dp, enabled = !alone) { delete() }
+            SettingRow("Flip horizontal", vec = LayerIcons.FlipHorizontal, enabled = !l.locked) { onFlip(TransformAction.FLIP_HORIZONTAL) }
+            SettingRow("Flip vertical", vec = LayerIcons.FlipVertical, enabled = !l.locked) { onFlip(TransformAction.FLIP_VERTICAL) }
+            Option(LayerOption.REFERENCE, "Reference", vec = LayerIcons.Reference)
             Option(LayerOption.MERGE_DOWN, "Merge down", vec = LayerIcons.MergePicked)
             // greyed in the original for a plain layer; the engine has nothing for it yet
             SettingRow("Unify layer visibility", vec = LayerIcons.MergeVisible, enabled = false) {}
             Option(LayerOption.MASK, "Add layer mask", vec = LayerIcons.AddMask)
-            Option(LayerOption.SELECT, "Create selection", res = R.mipmap.ic_xuan_qu)
-            Option(LayerOption.ALPHA_LOCK, "Lock transparency", res = R.mipmap.ic_opacity)
-            Option(LayerOption.CLIPPING_MASK, "Create clipping mask", res = R.mipmap.ic_down_merges)
-            SettingRow("Filter", R.mipmap.ic_filter) { vm.filterPressed() }
+            Option(LayerOption.SELECT, "Create selection", res = R.mipmap.ic_xuan_qu, icon = 22.dp)
+            Option(LayerOption.ALPHA_LOCK, "Lock transparency", res = R.mipmap.ic_opacity, icon = 26.dp)
+            Option(LayerOption.CLIPPING_MASK, "Create clipping mask", res = R.mipmap.ic_down_merges, icon = 26.dp)
+            SettingRow("Filter", R.mipmap.ic_filter, icon = 22.dp) { vm.filterPressed() }
             // a group's own two
             if (l.kind == LayerType.GROUP) {
                 Option(LayerOption.UNGROUP, "Ungroup", vec = LayerIcons.Ungroup)
                 Option(LayerOption.FLATTEN, "Merge group", vec = LayerIcons.MergePicked)
             }
-        }
-
-        // what Philia has besides the original's rows
-        val more = options.values.filter { it.option !in used }
-        if (more.isNotEmpty()) {
-            Box(Modifier.padding(vertical = 4.dp).fillMaxWidth().height(1.dp).background(PanelLine))
-            SettingRow(if (showMore) "Less" else "More", vec = if (showMore) PcIcons.ChevronDown else PcIcons.ChevronRight) { showMore = !showMore }
-            if (showMore) {
-                for (r in more) {
-                    SettingRow(r.label, vec = LayerIcons.of(r.option), checked = r.switchOn == true, enabled = r.enabled) { run(r.option) }
+            // only there on the kind of layer it edits
+            for (own in listOf(LayerOption.EDIT_TEXT, LayerOption.FILTER_SETTINGS)) {
+                options[own]?.let { r ->
+                    SettingRow(r.label, vec = LayerIcons.of(own), enabled = r.enabled) { run(own) }
                 }
             }
         }
@@ -607,12 +593,13 @@ private fun OpacityLine(value: Float, onChange: (Float) -> Unit, onDone: () -> U
     }
 }
 
-/** A row of layout_layer_setting: 40dp, an icon, 17dp, the name. */
+/** A row of layout_layer_setting: 40dp, an icon in a 20dp place, 17dp, the name. */
 @Composable
 private fun SettingRow(
     label: String,
     res: Int? = null,
     vec: ImageVector? = null,
+    icon: Dp = 20.dp,
     checked: Boolean = false,
     enabled: Boolean = true,
     onClick: () -> Unit,
@@ -624,9 +611,9 @@ private fun SettingRow(
     ) {
         Box(Modifier.size(20.dp), contentAlignment = Alignment.Center) {
             if (res != null) {
-                Image(painterResource(res), null, Modifier.size(20.dp), colorFilter = ColorFilter.tint(color))
+                Image(painterResource(res), null, Modifier.requiredSize(icon), colorFilter = ColorFilter.tint(color))
             } else if (vec != null) {
-                Icon(vec, contentDescription = null, tint = color, modifier = Modifier.size(20.dp))
+                Icon(vec, contentDescription = null, tint = color, modifier = Modifier.requiredSize(icon))
             }
         }
         Text(label, color = color, fontSize = 14.sp, modifier = Modifier.padding(start = 17.dp).weight(1f), maxLines = 1)
