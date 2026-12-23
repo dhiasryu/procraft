@@ -27,7 +27,14 @@ internal sealed class ARow {
 internal enum class MissingKind { SLIDER, TOGGLE, PICK, FIELD }
 
 /** A titled group of rows; [switch] is a studio key that the title's switch sets, or none. */
-internal class ASection(val title: String?, val rows: List<ARow>, val switch: String? = null, val switchMissing: Boolean = false)
+internal class ASection(val title: String?, val rows: List<ARow>, val switch: String? = null, val switchMissing: Boolean = false, val drives: ASwitch? = null)
+
+/**
+ * A section's switch the engine has no flag for: the section is on while any of [keys] is not zero. Off, it
+ * keeps their values aside and sets them to zero; on, it gives them back (the first time, the first key gets
+ * [start]).
+ */
+internal class ASwitch(val keys: List<String>, val start: Float)
 
 internal class APage(val name: String, val sections: List<ASection>)
 
@@ -67,11 +74,11 @@ internal val ASLI_PAGES: List<APage> by lazy {
             ASection("Jitter correction", listOf(s("streamline", "Smoothing"), s("stabilization", "Stabilization"), s("motion_filtering", "Motion filtering"))),
             ASection("Scatter", listOf(
                 s("scatter", "Scatter", Shown.TWICE), missingToggle("Two axes"), s("count", "Count", Shown.COUNT), s("count_jitter", "Count random"),
-            ), switchMissing = true),
+            ), drives = ASwitch(listOf("scatter", "count_jitter"), 0.5f)),
             ASection("Taper", listOf(
                 studio(StudioControl.TaperBar("pen_taper_start", "pen_taper_end", "pen_taper_link")),
                 s("pen_taper_size", "Size strength"), s("pen_taper_opacity", "Opacity strength"), t("pen_tip_animation", "Tail animation"),
-            ), switchMissing = true),
+            ), drives = ASwitch(listOf("pen_taper_start", "pen_taper_end"), 0.3f)),
             ASection("More", listOf(
                 s("jitter_lateral", "Jitter lateral"), s("jitter_linear", "Jitter linear"), s("falloff", "Fall off"),
                 s("streamline_pressure", "Streamline pressure"), s("motion_expression", "Motion expression"),
@@ -92,7 +99,7 @@ internal val ASLI_PAGES: List<APage> by lazy {
                 s("grain_scale", "Scale"), s("grain_brightness", "Brightness", Shown.BOTH), s("grain_contrast", "Contrast", Shown.BOTH),
                 s("grain_depth", "Depth"), s("grain_depth_jitter", "Depth jitter"),
                 ARow.Blend("grain_blend", "Blend mode"),
-            ), switchMissing = true),
+            ), drives = ASwitch(listOf("grain_depth"), 1.0f)),
             ASection("More", listOf(
                 s("grain_movement", "Movement", Shown.MOVEMENT), s("grain_zoom", "Zoom", Shown.ZOOM), s("grain_rotation", "Rotation", Shown.FOLLOW),
                 s("grain_depth_min", "Depth minimum"),
@@ -107,13 +114,13 @@ internal val ASLI_PAGES: List<APage> by lazy {
             )),
             ASection("Edge blend", listOf(
                 ARow.Blend("burnt_blend", "Blend mode"), missingSlider("Brightness"), s("burnt_edges", "Strength"),
-            ), switchMissing = true),
-            ASection("Wet edge", listOf(s("wet_edges", "Strength"), missingSlider("Depth")), switchMissing = true),
+            ), drives = ASwitch(listOf("burnt_edges"), 0.5f)),
+            ASection("Wet edge", listOf(s("wet_edges", "Strength"), missingSlider("Depth")), drives = ASwitch(listOf("wet_edges"), 0.5f)),
             ASection("Color mix", listOf(
                 ARow.Note("Turning it on limits jitter correction, symmetry and taper"),
                 s("wet_dilution", "Dilution"), s("wet_charge", "Charge", Shown.CHARGE), s("wet_attack", "Attack"), s("wet_pull", "Pull"),
                 s("wet_grade", "Grade", Shown.GRADE), s("wet_blur", "Blur"), s("wet_blur_jitter", "Blur jitter"), s("wet_jitter", "Wetness jitter"),
-            ), switchMissing = true),
+            ), drives = ASwitch(listOf("wet_dilution"), 0.5f)),
             ASection("More", listOf(
                 ARow.Pick("rendering_mode", "Rendering mode", listOf("Light Glaze", "Uniformed Glaze", "Intense Glaze", "Heavy Glaze", "Uniform Blending", "Intense Blending")),
                 t("alpha_threshold", "Alpha threshold"), s("alpha_threshold_amount", "Threshold amount", enabledBy = "alpha_threshold" to 1),
@@ -125,11 +132,11 @@ internal val ASLI_PAGES: List<APage> by lazy {
             ASection("Color dynamics", listOf(
                 s("stamp_hue", "Hue"), s("stamp_saturation", "Saturation"), s("stamp_lightness", "Brightness"), s("stamp_secondary", "Secondary color"),
                 missingToggle("Apply per nib"),
-            ), switchMissing = true),
+            ), drives = ASwitch(listOf("stamp_hue", "stamp_saturation", "stamp_lightness", "stamp_secondary"), 0.3f)),
             ASection("Color pressure", listOf(
                 s("pressure_hue", "Hue", Shown.BOTH), s("pressure_saturation", "Saturation", Shown.BOTH), s("pressure_brightness", "Brightness", Shown.BOTH),
                 s("pressure_secondary", "Secondary color"), missingSlider("Minimum pressure"),
-            ), switchMissing = true),
+            ), drives = ASwitch(listOf("pressure_hue", "pressure_saturation", "pressure_brightness", "pressure_secondary"), 0.3f)),
             ASection("Shape assist color", emptyList(), switchMissing = true),
             ASection("More", listOf(
                 s("stamp_darkness", "Stamp darkness"),
@@ -146,13 +153,13 @@ internal val ASLI_PAGES: List<APage> by lazy {
             ASection("Size pressure", listOf(
                 ARow.Missing("Pressure method", MissingKind.PICK, listOf("Percent", "Absolute")),
                 s("min_size", "Minimum diameter", Shown.SIZE), s("pressure_size", "Pressure influence", Shown.BOTH),
-            ), switchMissing = true),
+            ), drives = ASwitch(listOf("pressure_size"), 0.5f)),
             ASection("Flow pressure", listOf(
                 s("min_opacity", "Minimum"), s("pressure_opacity", "Pressure influence", Shown.BOTH), missingToggle("Flow smoothing"),
             )),
-            ASection("Transfer", listOf(s("pressure_flow", "Minimum opacity")), switchMissing = true),
+            ASection("Transfer", listOf(s("pressure_flow", "Minimum opacity")), drives = ASwitch(listOf("pressure_flow"), 0.5f)),
             ASection("Finger pressure", listOf(s("hover_pressure", "Strength"), missingToggle("Fade in and out"))),
-            ASection("Speed simulates pen pressure", emptyList(), switchMissing = true),
+            ASection("Speed simulates pen pressure", emptyList(), drives = ASwitch(listOf("speed_size"), 0.5f)),
             ASection("More", listOf(
                 studio(StudioControl.PressureCurve), s("pressure_bleed", "Pressure bleed"),
                 studio(StudioControl.TiltAngle), s("tilt_opacity", "Tilt opacity"), s("tilt_gradation", "Tilt gradation"), s("tilt_bleed", "Tilt bleed"),

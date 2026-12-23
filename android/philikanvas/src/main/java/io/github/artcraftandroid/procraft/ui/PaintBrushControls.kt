@@ -81,7 +81,7 @@ private val SwitchOffKnob get() = if (Pc.light) Color(0xFF9A9A9A) else Color(0xF
 internal fun AsliPageView(vm: CanvasViewModel, page: APage) {
     page.sections.forEachIndexed { k, section ->
         val about = section.rows.firstOrNull().let { it is ARow.Studio && it.control == StudioControl.About }
-        if (section.title != null || section.switchMissing || section.switch != null) SectionTitle(vm, section, first = k == 0)
+        if (section.title != null || section.switchMissing || section.switch != null || section.drives != null) SectionTitle(vm, section, first = k == 0)
         else if (k > 0) Spacer(Modifier.height(10.dp))
         if (about) Spacer(Modifier.height(4.dp))
         // a section that has a switch of its own that is off dims its rows (the engine's own on/off: none yet)
@@ -94,6 +94,9 @@ internal fun AsliPageView(vm: CanvasViewModel, page: APage) {
     }
 }
 
+/** What a section's switch put aside when it went off, by brush and key. */
+private val sectionMemory = mutableMapOf<String, Float>()
+
 @Composable
 private fun SectionTitle(vm: CanvasViewModel, section: ASection, first: Boolean) {
     val about = section.rows.firstOrNull().let { it is ARow.Studio && it.control == StudioControl.About }
@@ -103,6 +106,21 @@ private fun SectionTitle(vm: CanvasViewModel, section: ASection, first: Boolean)
         if (section.switch != null) {
             val on = vm.studio(section.switch) >= 0.5f
             AsliSwitch(on, true) { vm.setStudio(section.switch, if (it) 1f else 0f) }
+        } else if (section.drives != null) {
+            val d = section.drives
+            val on = d.keys.any { kotlin.math.abs(vm.studio(it)) > 0.001f }
+            AsliSwitch(on, true) { turnOn ->
+                val memory = "${vm.studioName}/"
+                if (turnOn) {
+                    val back = d.keys.map { sectionMemory["$memory$it"] ?: 0f }
+                    if (back.all { it == 0f }) vm.setStudio(d.keys.first(), d.start) else d.keys.forEachIndexed { i, k -> vm.setStudio(k, back[i]) }
+                } else {
+                    d.keys.forEach { k ->
+                        sectionMemory["$memory$k"] = vm.studio(k)
+                        vm.setStudio(k, 0f)
+                    }
+                }
+            }
         } else if (section.switchMissing) {
             AsliSwitch(false, false) { }
         }

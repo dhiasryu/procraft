@@ -91,3 +91,8 @@
 - `PaintBrushPanel.kt`: kartu kuas bisa dipindah ke tempat lain di set yang sama, ke set lain (jadi salinan, ditandai plus hijau), atau ke akhir daftar; set bisa dipindah urutannya. Kuas yang diseret ke atas baris set membuka set itu setelah 900 ms. Dekat tepi atas/bawah grid, grid menggulir sendiri. Aturan jatuh memakai `dropBrushesOver` dan `brushDropPlace` dari core (sama dengan perpustakaan lama). Menu tahan tetap muncul saat jari ditahan diam; begitu digeser menu menutup dan kartu terangkat.
 - Tidak bisa dipindah: kuas di set Recent dan saat pencarian aktif (menu tetap ada). Belum ada pilih-banyak.
 - Belum dikompilasi lokal.
+
+## 2026-12-23 — Saklar seksi hidup dari nilai engine yang sudah ada
+- `PaintBrushPages.kt`: `ASection.drives = ASwitch(keys, start)` untuk 11 seksi yang di asli punya saklar tapi di engine tidak punya bendera: Scatter, Taper, Texture, Edge blend, Wet edge, Color mix, Color dynamics, Color pressure, Size pressure, Transfer, Speed simulates pen pressure. Seksi "menyala" bila salah satu kunci tidak nol.
+- `PaintBrushControls.kt`: mematikan saklar menyimpan nilai kunci itu di memori (per kuas, selama aplikasi hidup) lalu menolkan; menyalakan mengembalikannya, atau pertama kali memberi kunci pertama nilai awal (`start`). Baris di dalam seksi tidak dikunci: menggeser dari nol menyalakan seksi.
+- Tersisa tak aktif: "Shape assist color" (belum ada fitur setara di engine).
