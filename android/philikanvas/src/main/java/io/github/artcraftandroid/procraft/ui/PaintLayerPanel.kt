@@ -1,13 +1,9 @@
 package io.github.artcraftandroid.procraft.ui
 
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -37,7 +33,6 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,21 +40,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.FilterQuality
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.boundsInWindow
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.zIndex
 import io.github.artcraftandroid.procraft.R
 import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
 import io.github.artcraftandroid.procraft.core.LayerInfo
@@ -69,17 +56,14 @@ import io.github.artcraftandroid.procraft.core.LayerType
 // Phase 4d: the layer manager as the original lays it out (layout_layer_manager.xml, fragment_layer.xml,
 // item_layer.xml, item_layer_bg.xml, layout_layer_setting.xml), sized from the reference screenshot
 // docs/screenshots/asli/f4a-layer-gelap.jpg: an arrow to the layers button, a head with the add button on
-// the left and the layer buttons on the right, the rows (eye, a line, thumbnail, name), the background row
-// at the foot, and a settings page in place of the list. Every action goes through CanvasViewModel.
+// the left and the layer buttons on the right, the rows (PaintLayerRow.kt), the background row at the foot,
+// and a settings page in place of the list. Every action goes through CanvasViewModel.
 // What has no function yet says so in a notice ("needs the engine").
 
 private val PanelWidth = 320.dp
 private val HeadHeight = 40.dp
-private val RowHeight = 52.dp
-private val GroupHeight = 40.dp
 private val BgHeight = 40.dp
 private val EyeWidth = 30.dp
-private val SwipeWidth = 70.dp
 private val ListMax = 400.dp
 
 private val PanelFill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF333333)
@@ -87,9 +71,6 @@ private val PanelInk get() = if (Pc.light) Color(0xFF444444) else Color(0xFFDDDD
 private val PanelLine get() = if (Pc.light) Color(0xFFD9D9D9) else Color(0xFF2A2A2A)
 private val FieldFill get() = if (Pc.light) Color(0xFFE2E2E2) else Color(0xFF262626)
 private val CurrentFill = Color(0xFF0079FF)
-private val PickedFill = Color(0xFF3F4E5F)
-private val CopyFill = Color(0xFF555555)
-private val DeleteFill = Color(0xFFB35F45)
 
 private val ArrowUp = GenericShape { size, _ ->
     moveTo(0f, size.height)
@@ -222,16 +203,8 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                                     }
                                 },
                                 onSwipeLeft = { swiped = l.id },
-                                // shut if open, otherwise selected (or unselected)
-                                onSwipeRight = {
-                                    if (swiped == l.id) {
-                                        swiped = null
-                                    } else if (l.current) {
-                                        marked = !marked
-                                    } else {
-                                        vm.pickLayer(l)
-                                    }
-                                },
+                                // selected, or unselected
+                                onSwipeRight = { if (l.current) marked = !marked else vm.pickLayer(l) },
                                 onSwipeDone = { swiped = null },
                                 onDragStart = { dragStart(l) },
                                 onDrag = { dy -> drag = drag?.takeIf { it.id == l.id }?.movedBy(dy) },
@@ -339,182 +312,13 @@ private fun HeadIcon(icon: Int, label: String, on: Boolean = false, enabled: Boo
     }
 }
 
-/**
- * item_layer: the eye (tapped, shown or hidden; held, shown alone), a line, the thumbnail and the name; a group has
- * its arrow and then its folder. A tap makes it current (the current one's, its settings), held and dragged it
- * changes place, swiped right it is selected, swiped left it slides over to show Duplicate and Delete.
- */
-@Composable
-private fun PaintLayerRow(
-    vm: CanvasViewModel,
-    l: LayerInfo,
-    dragging: Boolean,
-    open: Boolean,
-    shift: () -> Float,
-    onPos: (Rect) -> Unit,
-    onTap: () -> Unit,
-    onSwipeLeft: () -> Unit,
-    onSwipeRight: () -> Unit,
-    onSwipeDone: () -> Unit,
-    onDragStart: () -> Unit,
-    onDrag: (Float) -> Unit,
-    onDragEnd: () -> Unit,
-    onDragCancel: () -> Unit,
-) {
-    val group = l.kind == LayerType.GROUP
-    val mask = l.kind == LayerType.MASK
-    // the highlight starts after the eye's column, as the original's
-    val fill = if (l.current) CurrentFill else if (l.picked) PickedFill else PanelFill
-    val ink = if (l.current || l.picked) Color.White else PanelInk
-    val height = if (group) GroupHeight else RowHeight
-    // the gesture blocks below live as long as the row: they must call what is current, not what was first given
-    val swipeLeft by rememberUpdatedState(onSwipeLeft)
-    val swipeRight by rememberUpdatedState(onSwipeRight)
-    val dragStarted by rememberUpdatedState(onDragStart)
-    val dragged by rememberUpdatedState(onDrag)
-    val dragEnded by rememberUpdatedState(onDragEnd)
-    val dragCancelled by rememberUpdatedState(onDragCancel)
-    val buttons = if (mask) SwipeWidth else SwipeWidth * 2
-    val slid by animateDpAsState(if (open) buttons else 0.dp, label = "swipe")
-    Box(
-        Modifier.fillMaxWidth().height(height)
-            .onGloballyPositioned { onPos(it.boundsInWindow()) }
-            .zIndex(if (dragging) 1f else 0f)
-            .graphicsLayer { translationY = if (dragging) shift() else 0f },
-    ) {
-        Row(
-            Modifier.fillMaxWidth().fillMaxHeight()
-                .offset(x = -slid)
-                .background(PanelFill)
-                .pointerInput(l.id) {
-                    if (mask) return@pointerInput
-                    detectDragGesturesAfterLongPress(
-                        onDragStart = { dragStarted() },
-                        onDrag = { change, amount ->
-                            change.consume()
-                            dragged(amount.y)
-                        },
-                        onDragEnd = { dragEnded() },
-                        onDragCancel = { dragCancelled() },
-                    )
-                }
-                .pointerInput(l.id) {
-                    var total = 0f
-                    detectHorizontalDragGestures(
-                        onDragStart = { total = 0f },
-                        onHorizontalDrag = { change, amount ->
-                            change.consume()
-                            total += amount
-                        },
-                        onDragEnd = {
-                            if (total > 40.dp.toPx()) swipeRight() else if (total < -40.dp.toPx()) swipeLeft()
-                        },
-                    )
-                }
-                .clickable(onClick = onTap),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            // iv_visible_eye, then iv_layer_line
-            Box(
-                Modifier.width(EyeWidth).fillMaxHeight().pointerInput(l) {
-                    detectTapGestures(onTap = { vm.toggleVisible(l) }, onLongPress = { vm.toggleSolo(l) })
-                },
-                contentAlignment = Alignment.Center,
-            ) { Eye(l.visible && !l.soloedOut, PanelInk) }
-            Box(Modifier.width(1.dp).fillMaxHeight().background(PanelLine))
-            Row(Modifier.weight(1f).fillMaxHeight().background(fill), verticalAlignment = Alignment.CenterVertically) {
-                Spacer(Modifier.width(10.dp + 14.dp * l.depth.toInt()))
-                // iv_mask: the small mark of a clipping mask
-                if (l.clipped) {
-                    Image(
-                        painterResource(R.mipmap.ic_down_merges), contentDescription = "Clipped",
-                        modifier = Modifier.padding(end = 2.dp).size(12.dp), colorFilter = ColorFilter.tint(ink),
-                    )
-                }
-                if (group) {
-                    Box(Modifier.size(24.dp, height).clickable { vm.toggleCollapsed(l) }, contentAlignment = Alignment.Center) {
-                        Icon(if (l.collapsed) PcIcons.ChevronRight else PcIcons.ChevronDown, contentDescription = if (l.collapsed) "Open" else "Close", tint = ink, modifier = Modifier.size(14.dp))
-                    }
-                    Image(
-                        painterResource(if (l.collapsed) R.mipmap.ic_folder else R.mipmap.ic_folder_open), contentDescription = null,
-                        modifier = Modifier.size(25.dp), colorFilter = ColorFilter.tint(ink),
-                    )
-                } else {
-                    Box(
-                        Modifier.size(43.dp).clip(RoundedCornerShape(4.dp))
-                            .background(if (mask) Color.White else Pc.ThumbBackground),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        if (l.text) {
-                            Icon(PcIcons.TextLayer, contentDescription = null, tint = Pc.TextLayerGlyph, modifier = Modifier.fillMaxHeight())
-                        } else {
-                            vm.thumbnails[l.id]?.let {
-                                Image(it, contentDescription = null, contentScale = ContentScale.Fit, filterQuality = FilterQuality.None, modifier = Modifier.fillMaxHeight().fillMaxWidth())
-                            }
-                        }
-                    }
-                }
-                Column(Modifier.weight(1f).padding(start = 8.dp)) {
-                    Text(l.name, color = ink, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    // bg_blend: the blend and opacity, shown when the opacity is not full
-                    if (!mask && l.opacity < 0.995f) {
-                        val mode = vm.blendModeList.firstOrNull { it.id == l.blend }?.name ?: "Normal"
-                        Text("$mode  ${(l.opacity * 100).toInt()}%", color = ink, fontSize = 10.sp, maxLines = 1, modifier = Modifier.padding(top = 4.dp))
-                    }
-                }
-                // ll_lock_opacity
-                if (l.locked) RowBadge(R.mipmap.ic_lock, "Locked", ink)
-                if (l.alphaLock) RowBadge(R.mipmap.ic_opacity, "Alpha locked", ink)
-                Spacer(Modifier.width(10.dp))
-            }
-        }
-        // the buttons come in from the right as the row slides away
-        if (slid > 0.dp) {
-            Row(Modifier.align(Alignment.CenterEnd).offset(x = buttons - slid).fillMaxHeight()) {
-                if (!mask) {
-                    SwipeButton("Duplicate", CopyFill) {
-                        onSwipeDone()
-                        vm.duplicate(l)
-                    }
-                }
-                SwipeButton("Delete", DeleteFill) {
-                    onSwipeDone()
-                    if (vm.layers.count { it.kind != LayerType.MASK } == 1) vm.clear(l) else vm.deleteAsking(l)
-                }
-            }
-        }
-    }
-    Box(Modifier.fillMaxWidth().height(1.dp).background(PanelLine))
-}
-
-@Composable
-private fun SwipeButton(label: String, fill: Color, onClick: () -> Unit) {
-    Box(Modifier.width(SwipeWidth).fillMaxHeight().background(fill).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
-        Text(label, color = Color.White, fontSize = 13.sp, maxLines = 1)
-    }
-}
-
-@Composable
-private fun RowBadge(icon: Int, label: String, ink: Color) {
-    Image(painterResource(icon), label, Modifier.padding(end = 4.dp).size(20.dp), colorFilter = ColorFilter.tint(ink))
-}
-
-@Composable
-private fun Eye(on: Boolean, ink: Color) {
-    Image(
-        painterResource(if (on) R.mipmap.ic_eye_open else R.mipmap.ic_eye_close),
-        contentDescription = if (on) "Shown" else "Hidden",
-        modifier = Modifier.size(18.dp), colorFilter = ColorFilter.tint(ink),
-    )
-}
-
 /** item_layer_bg: the background colour's row, at the foot. */
 @Composable
 private fun LayerBackgroundRow(vm: CanvasViewModel) {
     val bg = vm.background
     Row(Modifier.fillMaxWidth().height(BgHeight), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.width(EyeWidth).fillMaxHeight().clickable { vm.toggleBackground() }, contentAlignment = Alignment.Center) {
-            Eye(bg.visible, PanelInk)
+            LayerEye(bg.visible, PanelInk)
         }
         Box(Modifier.width(1.dp).fillMaxHeight().background(PanelLine))
         Row(Modifier.weight(1f).fillMaxHeight().clickable { vm.pickBackground() }, verticalAlignment = Alignment.CenterVertically) {
