@@ -96,3 +96,8 @@
 - `PaintBrushPages.kt`: `ASection.drives = ASwitch(keys, start)` untuk 11 seksi yang di asli punya saklar tapi di engine tidak punya bendera: Scatter, Taper, Texture, Edge blend, Wet edge, Color mix, Color dynamics, Color pressure, Size pressure, Transfer, Speed simulates pen pressure. Seksi "menyala" bila salah satu kunci tidak nol.
 - `PaintBrushControls.kt`: mematikan saklar menyimpan nilai kunci itu di memori (per kuas, selama aplikasi hidup) lalu menolkan; menyalakan mengembalikannya, atau pertama kali memberi kunci pertama nilai awal (`start`). Baris di dalam seksi tidak dikunci: menggeser dari nol menyalakan seksi.
 - Tersisa tak aktif: "Shape assist color" (belum ada fitur setara di engine).
+
+## 2026-12-23 — Menu pilihan setelan kuas ikut tema gelap/terang
+- Daftar blend mode (`BlendModeList`), keypad angka slider, menu pad, dan callout di `BrushStudio.kt` memakai warna terang tetap. Sekarang getter `if (Pc.light) terang else gelap`.
+- `BrushMaterial` (di `PaintBrushControls.kt`): `MaterialTheme` yang ikut `Pc.light`. Membungkus panel kuas dan setelan kuas, jadi `DropdownMenu`, `AlertDialog`, dan kotak ketik ikut tema juga. Sebelumnya `MaterialTheme` aplikasi selalu gelap.
+- Belum dikompilasi lokal. Cek di CI: ganti tema, buka daftar blend, keypad, menu tahan, dialog ganti nama.

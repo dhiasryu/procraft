@@ -105,6 +105,12 @@ private class Rename(val brush: BrushInfo?, val set: Int, val text: String)
 /** The brush panel; [modifier] places it (it is as high as the room it is given, up to its own most). */
 @Composable
 internal fun PaintBrushPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
+    // menus and dialogs of the panel follow the interface theme, light or dark
+    BrushMaterial { PaintBrushPanelBody(vm, modifier) }
+}
+
+@Composable
+private fun PaintBrushPanelBody(vm: CanvasViewModel, modifier: Modifier) {
     var searching by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
     var footMenu by remember { mutableStateOf(false) }

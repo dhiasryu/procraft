@@ -443,3 +443,13 @@ private fun AboutButton(label: String, onClick: () -> Unit) {
         Text(label, color = NameInk, fontSize = 13.sp, maxLines = 1)
     }
 }
+
+/** The panels' own menus and dialogs (a menu held, a rename, a reset) in the colours of the interface, light or dark. */
+@Composable
+internal fun BrushMaterial(content: @Composable () -> Unit) {
+    androidx.compose.material3.MaterialTheme(
+        colorScheme = if (Pc.light) androidx.compose.material3.lightColorScheme(primary = Pc.Accent) else androidx.compose.material3.darkColorScheme(primary = Pc.Accent),
+        typography = androidx.compose.material3.MaterialTheme.typography,
+        content = content,
+    )
+}

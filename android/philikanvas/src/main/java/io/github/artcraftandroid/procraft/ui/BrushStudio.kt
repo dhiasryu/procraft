@@ -535,8 +535,8 @@ private fun StudioParts(vm: CanvasViewModel) {
 private val CalloutWidth = 104.dp
 private val CalloutHeight = 36.dp
 private val CalloutDrop = 10.dp
-private val CalloutFill = Color(0xFFE9E9E9)
-private val CalloutInk = Color(0xFF1C1C1C)
+private val CalloutFill get() = if (Pc.light) Color(0xFFE9E9E9) else Color(0xFF2E2E2E)
+private val CalloutInk get() = if (Pc.light) Color(0xFF1C1C1C) else Color(0xFFEDEDED)
 
 /** A part as a card: blue when it shows; tapped, it shows, the cards staying; held, [onHold] gets where (in the window). */
 @Composable
@@ -613,10 +613,10 @@ internal fun BlendModeList(modes: List<io.github.artcraftandroid.procraft.core.B
     }
 }
 
-private val ModeListFill = Color(0xFFE1E1E1)
-private val ModeListLine = Color(0xFFCDCDCD)
-private val ModeListInk = Color(0xFF393939)
-private val ModeListGlyph = Color(0xFF7F7F7F)
+private val ModeListFill get() = if (Pc.light) Color(0xFFE1E1E1) else Color(0xFF2A2A2A)
+private val ModeListLine get() = if (Pc.light) Color(0xFFCDCDCD) else Color(0xFF3C3C3C)
+private val ModeListInk get() = if (Pc.light) Color(0xFF393939) else Color(0xFFDDDDDD)
+private val ModeListGlyph get() = if (Pc.light) Color(0xFF7F7F7F) else Color(0xFF9A9A9A)
 
 /** A slider's value as it reads. */
 internal fun shownValue(v: Float, shown: Shown, most: Float = 16f): String {
@@ -1127,10 +1127,10 @@ private val AboutName get() = if (Pc.light) Color(0xFF2A2A2A) else Color(0xFFE0E
 private val AboutRowInk get() = if (Pc.light) Color(0xFF4A4A4A) else Color(0xFFBBBBBB)
 private val AboutSignature get() = if (Pc.light) Color(0xFFA8A8A8) else Color(0xFF595959)
 
-private val PadMenuFill = Color(0xFFC1C1C1)
-private val PadMenuGroup = Color(0xFFD3D3D3)
-private val PadMenuText = Color(0xFF393939)
-private val PadMenuLine = Color(0xFFBDBDBD)
+private val PadMenuFill get() = if (Pc.light) Color(0xFFC1C1C1) else Color(0xFF2E2E2E)
+private val PadMenuGroup get() = if (Pc.light) Color(0xFFD3D3D3) else Color(0xFF3A3A3A)
+private val PadMenuText get() = if (Pc.light) Color(0xFF393939) else Color(0xFFDDDDDD)
+private val PadMenuLine get() = if (Pc.light) Color(0xFFBDBDBD) else Color(0xFF444444)
 
 /**
  * The drawing pad's settings: preview size, the pad's colour, and clearing or resetting. It opens
@@ -1359,9 +1359,9 @@ internal fun PillKeypad(label: String, pill: androidx.compose.ui.geometry.Rect, 
     SliderKeypad(label, pill, typedNumber(shown, most), onChange, extras, onDismiss)
 }
 
-private val KeypadFill = Color(0xFFD5D5D5)
-private val KeypadKey = Color(0xFFE6E6E6)
-private val KeypadInk = Color(0xFF1D1D1D)
+private val KeypadFill get() = if (Pc.light) Color(0xFFD5D5D5) else Color(0xFF2E2E2E)
+private val KeypadKey get() = if (Pc.light) Color(0xFFE6E6E6) else Color(0xFF3C3C3C)
+private val KeypadInk get() = if (Pc.light) Color(0xFF1D1D1D) else Color(0xFFEDEDED)
 private val KeypadWidth = 275.dp
 private val KeypadHeight = 360.dp
 /**
@@ -1374,13 +1374,13 @@ private fun keypadHeight(tabs: Int) = when (tabs) {
     else -> 386.dp
 }
 private fun keypadKeyHeight(tabs: Int) = if (tabs > 1) 64.dp else 66.dp
-private val KeypadTabs = Color(0xFFC1C1C1)
+private val KeypadTabs get() = if (Pc.light) Color(0xFFC1C1C1) else Color(0xFF3A3A3A)
 private val KeypadTabChosen = Color(0xFF0A8CFD)
-private val KeypadTabInk = Color(0xFF393939)
-private val KeypadGraph = Color(0xFFE2E2E2)
-private val KeypadGraphEdge = Color(0xFF999999)
-private val KeypadGraphGrid = Color(0xFFD0D0D0)
-private val KeypadSwitchOff = Color(0xFFC2C1C5)
+private val KeypadTabInk get() = if (Pc.light) Color(0xFF393939) else Color(0xFFDDDDDD)
+private val KeypadGraph get() = if (Pc.light) Color(0xFFE2E2E2) else Color(0xFF333333)
+private val KeypadGraphEdge get() = if (Pc.light) Color(0xFF999999) else Color(0xFF6A6A6A)
+private val KeypadGraphGrid get() = if (Pc.light) Color(0xFFD0D0D0) else Color(0xFF444444)
+private val KeypadSwitchOff get() = if (Pc.light) Color(0xFFC2C1C5) else Color(0xFF555555)
 
 /** A slider keypad's pages: typing the value, the slider's own pressure curve, its own tilt. */
 private enum class KeypadPage { NUMERIC, PRESSURE, TILT }

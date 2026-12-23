@@ -73,6 +73,11 @@ private val StrokeHeight = 70.dp
  */
 @Composable
 internal fun PaintBrushSettings(vm: CanvasViewModel) {
+    BrushMaterial { PaintBrushSettingsBody(vm) }
+}
+
+@Composable
+private fun PaintBrushSettingsBody(vm: CanvasViewModel) {
     var menu by remember { mutableStateOf(false) }
     var page by remember { mutableStateOf(0) }
     androidx.compose.runtime.CompositionLocalProvider(LocalStudioSideBySide provides false) {
