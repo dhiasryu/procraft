@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
 import io.github.artcraftandroid.procraft.core.LayerOption
 
-// Outline icons for the layer settings' rows that have no picture file in the app.
+// Outline icons for the layer manager's buttons and rows that have no picture file in the app.
 
 private fun outline(name: String, path: String): ImageVector =
     ImageVector.Builder(name = name, defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f)
@@ -23,6 +23,7 @@ private fun outline(name: String, path: String): ImageVector =
         .build()
 
 internal object LayerIcons {
+    val MergePicked = outline("MergePicked", "M8 5H4V20H20V5H16 M12 3V14 M8 10L12 14L16 10")
     val Copy = outline("Copy", "M9 9H20V20H9Z M5 15H4V4H15V5")
     val MaskOff = outline("MaskOff", "M4 4H20V20H4Z M4 20L20 4")
     val MergeVisible = outline("MergeVisible", "M2 9Q12 0 22 9Q12 18 2 9Z M12 7V11 M8 18L12 22L16 18")
