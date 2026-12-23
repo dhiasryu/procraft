@@ -23,3 +23,7 @@ Tanggal: 2026-12-22. Branch: Philia-kanvas-New-UI.
 
 ## 2026-12-23 — Perbaiki build (diperbaiki dari chat 4b)
 - `PaintLayerRow.kt:177`: `800.dp.toPx()` di dalam `onDragStopped` tidak punya `Density`. Jadi `with(density) { 800.dp.toPx() }`. Error ini dari commit `e79a4424` (4d), bukan dari perubahan preview. Build 51232721808 gagal karena ini; Rust (engine/core) sudah terkompilasi.
+
+## 2026-12-23 — Hapus tanpa konfirmasi, seret banyak layer
+- Tombol hapus di kepala mode pilih langsung menghapus (undo mengembalikan). Peringatan layer terkunci tetap.
+- Tahan dan seret beberapa layer: daftar memendek, baris yang dipegang melayang (dengan jumlah), garis biru menandai tempat jatuh. Transparansi baris yang dipegang 50%. Belum dicek compile.

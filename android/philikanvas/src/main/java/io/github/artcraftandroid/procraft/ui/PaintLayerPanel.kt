@@ -47,6 +47,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.CompositingStrategy
@@ -54,6 +55,10 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -69,6 +74,7 @@ import io.github.artcraftandroid.procraft.core.LayerOption
 import io.github.artcraftandroid.procraft.core.LayerType
 import io.github.artcraftandroid.procraft.core.RowDrop
 import io.github.artcraftandroid.procraft.core.TransformAction
+import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 
 // Phase 4d: the layer manager as the original lays it out (layout_layer_manager.xml, fragment_layer.xml,
@@ -117,7 +123,6 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     val prefs = remember(context) { context.getSharedPreferences("paint_layers", android.content.Context.MODE_PRIVATE) }
     var pinned by remember { mutableStateOf(prefs.getBoolean("pinned", false)) }
     var settingFor by remember { mutableStateOf<ULong?>(null) }
-    var deletingChosen by remember { mutableStateOf(false) }
     // the row swiped open to show its buttons
     var swiped by remember { mutableStateOf<ULong?>(null) }
     var hold by remember { mutableStateOf<Hold?>(null) }
@@ -128,6 +133,8 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     var slot by remember { mutableStateOf<RowDrop>(RowDrop.Stays) }
     var onto by remember { mutableStateOf<ULong?>(null) }
     val rows = remember { mutableMapOf<ULong, Rect>() }
+    // where the panel's box stands, to place the row that floats over it
+    var origin by remember { mutableStateOf(Offset.Zero) }
     val rowGap = with(LocalDensity.current) { 1.dp.toPx() }
 
     // An empty folder, as the original's button makes it. The engine only groups layers, and keeps a group whose
@@ -235,7 +242,8 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         moved += dy
         if (h.rest.isEmpty()) return
         val y = h.from.center.y + moved
-        val room = h.from.height + rowGap
+        // several rows taken up: the list closes right up, no gap is held open
+        val room = if (dragUnit.size > 1) 0f else h.from.height + rowGap
         fun topOf(i: Int) = h.tops[i] + if (i >= gapAt) room else 0f
         val last = h.rest.lastIndex
         val under = h.rest.indices.firstOrNull { y >= topOf(it) && y < topOf(it) + h.rest[it].second.height }
@@ -293,7 +301,10 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     val small = pinned && setting == null
 
     // the caller leaves 4dp at the right; the original's panel touches the screen's edge
-    Box(modifier.offset(x = 4.dp, y = if (small) (-2).dp else 0.dp)) {
+    Box(
+        modifier.offset(x = 4.dp, y = if (small) (-2).dp else 0.dp)
+            .onGloballyPositioned { origin = it.boundsInWindow().topLeft },
+    ) {
         Column(horizontalAlignment = Alignment.End) {
             // bb_arrowTo layers_iv: the arrow under the top bar's layers button (the pinned panel has none)
             if (!small) Box(Modifier.padding(end = 93.dp).size(16.dp, 8.dp).clip(ArrowUp).background(PanelFill))
@@ -310,7 +321,7 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                         onNewFolder = { newFolder() },
                         onGroup = { vm.groupPicked() },
                         onMerge = { vm.mergePicked() },
-                        onDeleteChosen = { deletingChosen = true },
+                        onDeleteChosen = { if (vm.chosenLocked()) vm.lockedDeleteTold = true else vm.deletePicked() },
                     )
                     Box(Modifier.fillMaxWidth().height(1.dp).background(PanelLine))
                     val shown = vm.layers.filter { !vm.hidden(it) }
@@ -319,10 +330,11 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                             val h = hold
                             val held = h?.id == l.id
                             val dragging = l.id in dragUnit
+                            val many = dragUnit.size > 1
                             DisposableEffect(l.id) { onDispose { rows.remove(l.id) } }
                             // the other rows close up where the taken ones were and open a gap where they will land
                             val i = h?.rest?.indexOfFirst { it.first.id == l.id } ?: -1
-                            val aside = if (h != null && i >= 0) {
+                            val aside = if (h != null && i >= 0 && !many) {
                                 h.tops[i] + (if (i >= gapAt) h.from.height + rowGap else 0f) - h.rest[i].second.top
                             } else {
                                 0f
@@ -331,17 +343,31 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                             val shownAside by animateFloatAsState(aside, if (h == null) snap() else spring(), label = "aside")
                             Column(
                                 Modifier
+                                    // several taken up: they leave the list, which gets shorter. The held one stays
+                                    // placed (at no height) so its gesture lives on; its floating copy is below
+                                    .layout { measurable, constraints ->
+                                        val p = measurable.measure(constraints)
+                                        layout(p.width, if (many && dragging) 0 else p.height) { p.place(0, 0) }
+                                    }
                                     .zIndex(if (held) 1f else 0f)
                                     .graphicsLayer {
                                         translationY = if (h == null || dragging) 0f else shownAside
                                         // the held row goes see-through; the others held with it are gathered into it
-                                        alpha = if (!dragging) 1f else if (held) 0.65f else 0f
+                                        alpha = if (!dragging) 1f else if (held && !many) 0.5f else 0f
                                         // no buffer of its own: that would cut off the row once it leaves its place
                                         compositingStrategy = CompositingStrategy.ModulateAlpha
                                     }
                                     .drawWithContent {
                                         drawContent()
                                         if (l.id == onto) drawRect(CurrentFill.copy(alpha = 0.4f))
+                                        // with no gap, a line shows where the rows will land
+                                        if (many && onto == null) {
+                                            val line = 3.dp.toPx()
+                                            if ((slot as? RowDrop.Above)?.target == l.id) drawRect(CurrentFill, size = Size(size.width, line))
+                                            if (slot == RowDrop.Bottom && h?.rest?.lastOrNull()?.first?.id == l.id) {
+                                                drawRect(CurrentFill, Offset(0f, size.height - line), Size(size.width, line))
+                                            }
+                                        }
                                     },
                             ) {
                                 PaintLayerRow(
@@ -376,6 +402,25 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                 }
             }
         }
+        // the held row, floating over the shortened list (outside the panel's clip)
+        val h = hold
+        val top = vm.layers.firstOrNull { it.id == h?.id }
+        if (h != null && top != null && dragUnit.size > 1) {
+            val width = with(LocalDensity.current) { h.from.width.toDp() }
+            Column(
+                Modifier
+                    .offset { IntOffset((h.from.left - origin.x).roundToInt(), (h.from.top - origin.y + moved).roundToInt()) }
+                    .width(width)
+                    .graphicsLayer { alpha = 0.5f },
+            ) {
+                PaintLayerRow(
+                    vm, if (pinned) top.copy(name = "", opacity = 1f) else top, dragging = false,
+                    open = false, shift = { 0f }, onPos = {}, onTap = {}, onSwipeLeft = {}, onSwipeRight = {},
+                    onSwipeDone = {}, onDragStart = {}, onDrag = {}, onDragEnd = {}, onDragCancel = {},
+                    count = dragUnit.size,
+                )
+            }
+        }
         // a locked layer can't be deleted
         Alert(
             if (vm.lockedDeleteTold) Unit else null,
@@ -387,19 +432,6 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             alone = true,
             onCancel = { vm.lockedDeleteTold = false },
             onAction = { vm.lockedDeleteTold = false },
-        )
-        // the head's delete, with layers picked, asks first
-        Alert(
-            if (deletingChosen) Unit else null,
-            title = { "Delete these layers?" },
-            message = { "Undo brings them back." },
-            action = "Delete",
-            icon = PcIcons.Trash,
-            onCancel = { deletingChosen = false },
-            onAction = {
-                if (vm.chosenLocked()) vm.lockedDeleteTold = true else vm.deletePicked()
-                deletingChosen = false
-            },
         )
     }
 }

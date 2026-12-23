@@ -124,6 +124,8 @@ internal fun PaintLayerRow(
     onDrag: (Float) -> Unit,
     onDragEnd: () -> Unit,
     onDragCancel: () -> Unit,
+    // how many layers the badge says (the floating copy of a held row)
+    count: Int = 0,
 ) {
     val group = l.kind == LayerType.GROUP
     val mask = l.kind == LayerType.MASK
@@ -289,9 +291,10 @@ internal fun PaintLayerRow(
                         Text("$mode  ${(l.opacity * 100).toInt()}%", color = ink, fontSize = 10.sp, maxLines = 1, modifier = Modifier.padding(top = 4.dp))
                     }
                 }
-                if (carried > 1) {
+                val badge = if (count > 0) count else carried
+                if (badge > 1) {
                     Box(Modifier.padding(end = 6.dp).size(20.dp).clip(CircleShape).background(DeleteFill), contentAlignment = Alignment.Center) {
-                        Text("$carried", color = Color.White, fontSize = 11.sp, maxLines = 1)
+                        Text("$badge", color = Color.White, fontSize = 11.sp, maxLines = 1)
                     }
                 }
                 // ll_lock_opacity
