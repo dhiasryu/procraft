@@ -4287,6 +4287,10 @@ impl CanvasSession {
         }
         if let Some(view) = st.view.as_mut() {
             view.gesture(Vec2::new(pivot_x, pivot_y), Vec2::new(pan_x, pan_y), scale, rotation);
+            // told at once: while a heavy frame holds the canvas, `view_matrix` gives what was last
+            // kept, and what is drawn over the canvas (the transform's box) would lag the pinch
+            let m = view.to_screen();
+            self.shared.seen.lock().view_matrix = Some(vec![m.a, m.b, m.c, m.d, m.e, m.f]);
             self.shared.frame(&mut st);
         }
     }
