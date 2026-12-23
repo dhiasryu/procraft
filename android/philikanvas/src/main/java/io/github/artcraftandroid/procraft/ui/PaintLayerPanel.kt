@@ -33,6 +33,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -76,6 +77,7 @@ private val RowHeight = 52.dp
 private val GroupHeight = 40.dp
 private val BgHeight = 40.dp
 private val EyeWidth = 30.dp
+private val SwipeWidth = 56.dp
 private val ListMax = 400.dp
 
 private val PanelFill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF333333)
@@ -84,6 +86,8 @@ private val PanelLine get() = if (Pc.light) Color(0xFFD9D9D9) else Color(0xFF2A2
 private val FieldFill get() = if (Pc.light) Color(0xFFE2E2E2) else Color(0xFF262626)
 private val CurrentFill = Color(0xFF0079FF)
 private val PickedFill = Color(0xFF2C5281)
+private val CopyFill = Color(0xFF5A5A5A)
+private val DeleteFill = Color(0xFFFF453A)
 
 private val ArrowUp = GenericShape { size, _ ->
     moveTo(0f, size.height)
@@ -97,6 +101,8 @@ private val ArrowUp = GenericShape { size, _ ->
 fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     var settingFor by remember { mutableStateOf<ULong?>(null) }
     var deletingChosen by remember { mutableStateOf(false) }
+    // the row swiped open to show its buttons
+    var swiped by remember { mutableStateOf<ULong?>(null) }
     var dragId by remember { mutableStateOf<ULong?>(null) }
     var drag by remember { mutableStateOf<RowDrag?>(null) }
     var dragUnit by remember { mutableStateOf(emptySet<ULong>()) }
@@ -105,11 +111,43 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     val rowGap = with(LocalDensity.current) { 1.dp.toPx() }
     DisposableEffect(Unit) { onDispose { rowDragging[0]?.close() } }
 
+    // An empty folder, as the original's button makes it. The engine only groups layers, and keeps a group whose
+    // layers go: so a new layer is added, grouped, then taken out again, each step once the last one shows.
+    var folderStep by remember { mutableIntStateOf(0) }
+    var folderBefore by remember { mutableStateOf(emptySet<ULong>()) }
+    var folderChild by remember { mutableStateOf<ULong?>(null) }
+    var childDepth by remember { mutableIntStateOf(0) }
+    val shape = vm.layers.map { Triple(it.id, it.current, it.depth.toInt()) }
+    LaunchedEffect(folderStep, shape) {
+        if (folderStep == 1) {
+            vm.layers.firstOrNull { it.current && it.id !in folderBefore }?.let {
+                folderChild = it.id
+                childDepth = it.depth.toInt()
+                folderStep = 2
+                vm.groupPicked()
+            }
+        } else if (folderStep == 2) {
+            vm.layers.firstOrNull { it.id == folderChild }?.let {
+                if (it.depth.toInt() > childDepth) {
+                    folderStep = 0
+                    vm.deleteAsking(it)
+                }
+            }
+        }
+    }
+
+    fun newFolder() {
+        folderBefore = vm.layers.map { it.id }.toSet()
+        folderStep = 1
+        vm.addLayer()
+    }
+
     val setting = settingFor?.let { id -> vm.layers.firstOrNull { it.id == id } }
     // the layer the settings were for is gone (deleted, merged): back to the list
     LaunchedEffect(setting == null) { if (setting == null) settingFor = null }
 
     fun dragStart(l: LayerInfo) {
+        swiped = null
         val unit = vm.movingWith(l) + l.id
         dragId = l.id
         drag = RowDrag(l.id, unit.mapNotNull { k -> rows[k]?.let { k to it } }.toMap())
@@ -143,7 +181,7 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                 if (setting != null) {
                     LayerSettingPage(vm, setting, onBack = { settingFor = null })
                 } else {
-                    LayerHead(vm, onDeleteChosen = { deletingChosen = true })
+                    LayerHead(vm, onNewFolder = { newFolder() }, onDeleteChosen = { deletingChosen = true })
                     Box(Modifier.fillMaxWidth().height(1.dp).background(PanelLine))
                     val shown = vm.layers.filter { !vm.hidden(it) }
                     LazyColumn(Modifier.heightIn(max = ListMax)) {
@@ -152,11 +190,22 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                             DisposableEffect(l.id) { onDispose { rows.remove(l.id) } }
                             PaintLayerRow(
                                 vm, l, dragging,
+                                open = swiped == l.id,
                                 shift = { drag?.let { it.moved + it.scrolled } ?: 0f },
                                 onPos = { rows[l.id] = it },
                                 onTap = {
-                                    if (vm.anyPicked || !l.current) vm.selectLayer(l.id) else settingFor = l.id
+                                    if (swiped != null) {
+                                        swiped = null
+                                    } else if (vm.anyPicked || !l.current) {
+                                        vm.selectLayer(l.id)
+                                    } else {
+                                        settingFor = l.id
+                                    }
                                 },
+                                onSwipeLeft = { swiped = l.id },
+                                // back shut if open, otherwise picked (or unpicked)
+                                onSwipeRight = { if (swiped == l.id) swiped = null else vm.pickLayer(l) },
+                                onSwipeDone = { swiped = null },
                                 onDragStart = { dragStart(l) },
                                 onDrag = { dy -> drag = drag?.takeIf { it.id == l.id }?.movedBy(dy) },
                                 onDragEnd = { dragEnd(l) },
@@ -201,7 +250,7 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
  * delete, otherwise iv_folder, iv_lock, iv_clip_mask, iv_lock_opacity, layer_manager_pin, iv_yangcongpi.
  */
 @Composable
-private fun LayerHead(vm: CanvasViewModel, onDeleteChosen: () -> Unit) {
+private fun LayerHead(vm: CanvasViewModel, onNewFolder: () -> Unit, onDeleteChosen: () -> Unit) {
     val current = vm.layers.firstOrNull { it.current }
     var pinned by remember { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth().height(HeadHeight).padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -212,7 +261,7 @@ private fun LayerHead(vm: CanvasViewModel, onDeleteChosen: () -> Unit) {
             HeadIcon(R.mipmap.ic_down_merges, "Merge") { vm.mergePicked() }
             HeadIcon(R.mipmap.ic_delete_for_base_color_small, "Delete", onClick = onDeleteChosen)
         } else {
-            HeadIcon(R.mipmap.ic_folder, "Group") { vm.showNotice("Swipe layers right to pick them, then group") }
+            HeadIcon(R.mipmap.ic_folder, "New folder", onClick = onNewFolder)
             val locked = current?.locked == true
             HeadIcon(if (locked) R.mipmap.ic_lock_selected else R.mipmap.ic_lock, "Lock", on = locked, enabled = current != null) {
                 current?.let { vm.toggleLocked(it) }
@@ -249,16 +298,20 @@ private fun HeadIcon(icon: Int, label: String, on: Boolean = false, enabled: Boo
 /**
  * item_layer: the eye (tapped, shown or hidden; held, shown alone), a line, the thumbnail and the name; a group has
  * its arrow and then its folder. A tap makes it current (the current one's, its settings), held and dragged it
- * changes place, swiped right it is picked.
+ * changes place, swiped right it is picked, swiped left it shows Copy and Delete.
  */
 @Composable
 private fun PaintLayerRow(
     vm: CanvasViewModel,
     l: LayerInfo,
     dragging: Boolean,
+    open: Boolean,
     shift: () -> Float,
     onPos: (Rect) -> Unit,
     onTap: () -> Unit,
+    onSwipeLeft: () -> Unit,
+    onSwipeRight: () -> Unit,
+    onSwipeDone: () -> Unit,
     onDragStart: () -> Unit,
     onDrag: (Float) -> Unit,
     onDragEnd: () -> Unit,
@@ -270,90 +323,121 @@ private fun PaintLayerRow(
     val fill = if (l.current) CurrentFill else if (l.picked) PickedFill else PanelFill
     val ink = if (l.current || l.picked) Color.White else PanelInk
     val height = if (group) GroupHeight else RowHeight
-    Row(
+    Box(
         Modifier.fillMaxWidth().height(height)
             .onGloballyPositioned { onPos(it.boundsInWindow()) }
             .zIndex(if (dragging) 1f else 0f)
-            .graphicsLayer { translationY = if (dragging) shift() else 0f }
-            .background(PanelFill)
-            .pointerInput(l.id) {
-                if (mask) return@pointerInput
-                detectDragGesturesAfterLongPress(
-                    onDragStart = { onDragStart() },
-                    onDrag = { change, amount ->
-                        change.consume()
-                        onDrag(amount.y)
-                    },
-                    onDragEnd = onDragEnd,
-                    onDragCancel = onDragCancel,
-                )
-            }
-            .pointerInput(l.id) {
-                var total = 0f
-                detectHorizontalDragGestures(
-                    onDragStart = { total = 0f },
-                    onHorizontalDrag = { _, amount -> total += amount },
-                    onDragEnd = { if (total > 60.dp.toPx()) vm.pickLayer(l) },
-                )
-            }
-            .clickable(onClick = onTap),
-        verticalAlignment = Alignment.CenterVertically,
+            .graphicsLayer { translationY = if (dragging) shift() else 0f },
     ) {
-        // iv_visible_eye, then iv_layer_line
-        Box(
-            Modifier.width(EyeWidth).fillMaxHeight().pointerInput(l) {
-                detectTapGestures(onTap = { vm.toggleVisible(l) }, onLongPress = { vm.toggleSolo(l) })
-            },
-            contentAlignment = Alignment.Center,
-        ) { Eye(l.visible && !l.soloedOut, PanelInk) }
-        Box(Modifier.width(1.dp).fillMaxHeight().background(PanelLine))
-        Row(Modifier.weight(1f).fillMaxHeight().background(fill), verticalAlignment = Alignment.CenterVertically) {
-            Spacer(Modifier.width(10.dp + 14.dp * l.depth.toInt()))
-            // iv_mask: the small mark of a clipping mask
-            if (l.clipped) {
-                Image(
-                    painterResource(R.mipmap.ic_down_merges), contentDescription = "Clipped",
-                    modifier = Modifier.padding(end = 2.dp).size(12.dp), colorFilter = ColorFilter.tint(ink),
-                )
-            }
-            if (group) {
-                Box(Modifier.size(24.dp, height).clickable { vm.toggleCollapsed(l) }, contentAlignment = Alignment.Center) {
-                    Icon(if (l.collapsed) PcIcons.ChevronRight else PcIcons.ChevronDown, contentDescription = if (l.collapsed) "Open" else "Close", tint = ink, modifier = Modifier.size(14.dp))
+        // the buttons under the row, seen when it is swiped left
+        if (open) {
+            Row(Modifier.align(Alignment.CenterEnd).fillMaxHeight()) {
+                if (!mask) {
+                    SwipeButton("Copy", CopyFill) {
+                        onSwipeDone()
+                        vm.duplicate(l)
+                    }
                 }
-                Image(
-                    painterResource(if (l.collapsed) R.mipmap.ic_folder else R.mipmap.ic_folder_open), contentDescription = null,
-                    modifier = Modifier.size(25.dp), colorFilter = ColorFilter.tint(ink),
-                )
-            } else {
-                Box(
-                    Modifier.size(43.dp).clip(RoundedCornerShape(4.dp))
-                        .background(if (mask) Color.White else Pc.ThumbBackground),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    if (l.text) {
-                        Icon(PcIcons.TextLayer, contentDescription = null, tint = Pc.TextLayerGlyph, modifier = Modifier.fillMaxHeight())
-                    } else {
-                        vm.thumbnails[l.id]?.let {
-                            Image(it, contentDescription = null, contentScale = ContentScale.Fit, filterQuality = FilterQuality.None, modifier = Modifier.fillMaxHeight().fillMaxWidth())
+                SwipeButton("Delete", DeleteFill) {
+                    onSwipeDone()
+                    if (vm.layers.count { it.kind != LayerType.MASK } == 1) vm.clear(l) else vm.deleteAsking(l)
+                }
+            }
+        }
+        Row(
+            Modifier.fillMaxWidth().fillMaxHeight()
+                .offset(x = if (!open) 0.dp else if (mask) -SwipeWidth else -(SwipeWidth * 2))
+                .background(PanelFill)
+                .pointerInput(l.id) {
+                    if (mask) return@pointerInput
+                    detectDragGesturesAfterLongPress(
+                        onDragStart = { onDragStart() },
+                        onDrag = { change, amount ->
+                            change.consume()
+                            onDrag(amount.y)
+                        },
+                        onDragEnd = onDragEnd,
+                        onDragCancel = onDragCancel,
+                    )
+                }
+                .pointerInput(l.id) {
+                    var total = 0f
+                    detectHorizontalDragGestures(
+                        onDragStart = { total = 0f },
+                        onHorizontalDrag = { _, amount -> total += amount },
+                        onDragEnd = {
+                            if (total > 40.dp.toPx()) onSwipeRight() else if (total < -40.dp.toPx()) onSwipeLeft()
+                        },
+                    )
+                }
+                .clickable(onClick = onTap),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            // iv_visible_eye, then iv_layer_line
+            Box(
+                Modifier.width(EyeWidth).fillMaxHeight().pointerInput(l) {
+                    detectTapGestures(onTap = { vm.toggleVisible(l) }, onLongPress = { vm.toggleSolo(l) })
+                },
+                contentAlignment = Alignment.Center,
+            ) { Eye(l.visible && !l.soloedOut, PanelInk) }
+            Box(Modifier.width(1.dp).fillMaxHeight().background(PanelLine))
+            Row(Modifier.weight(1f).fillMaxHeight().background(fill), verticalAlignment = Alignment.CenterVertically) {
+                Spacer(Modifier.width(10.dp + 14.dp * l.depth.toInt()))
+                // iv_mask: the small mark of a clipping mask
+                if (l.clipped) {
+                    Image(
+                        painterResource(R.mipmap.ic_down_merges), contentDescription = "Clipped",
+                        modifier = Modifier.padding(end = 2.dp).size(12.dp), colorFilter = ColorFilter.tint(ink),
+                    )
+                }
+                if (group) {
+                    Box(Modifier.size(24.dp, height).clickable { vm.toggleCollapsed(l) }, contentAlignment = Alignment.Center) {
+                        Icon(if (l.collapsed) PcIcons.ChevronRight else PcIcons.ChevronDown, contentDescription = if (l.collapsed) "Open" else "Close", tint = ink, modifier = Modifier.size(14.dp))
+                    }
+                    Image(
+                        painterResource(if (l.collapsed) R.mipmap.ic_folder else R.mipmap.ic_folder_open), contentDescription = null,
+                        modifier = Modifier.size(25.dp), colorFilter = ColorFilter.tint(ink),
+                    )
+                } else {
+                    Box(
+                        Modifier.size(43.dp).clip(RoundedCornerShape(4.dp))
+                            .background(if (mask) Color.White else Pc.ThumbBackground),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (l.text) {
+                            Icon(PcIcons.TextLayer, contentDescription = null, tint = Pc.TextLayerGlyph, modifier = Modifier.fillMaxHeight())
+                        } else {
+                            vm.thumbnails[l.id]?.let {
+                                Image(it, contentDescription = null, contentScale = ContentScale.Fit, filterQuality = FilterQuality.None, modifier = Modifier.fillMaxHeight().fillMaxWidth())
+                            }
                         }
                     }
                 }
-            }
-            Column(Modifier.weight(1f).padding(start = 8.dp)) {
-                Text(l.name, color = ink, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                // bg_blend: the blend and opacity, shown when the opacity is not full
-                if (!mask && l.opacity < 0.995f) {
-                    val mode = vm.blendModeList.firstOrNull { it.id == l.blend }?.name ?: "Normal"
-                    Text("$mode  ${(l.opacity * 100).toInt()}%", color = ink, fontSize = 10.sp, maxLines = 1, modifier = Modifier.padding(top = 4.dp))
+                Column(Modifier.weight(1f).padding(start = 8.dp)) {
+                    Text(l.name, color = ink, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    // bg_blend: the blend and opacity, shown when the opacity is not full
+                    if (!mask && l.opacity < 0.995f) {
+                        val mode = vm.blendModeList.firstOrNull { it.id == l.blend }?.name ?: "Normal"
+                        Text("$mode  ${(l.opacity * 100).toInt()}%", color = ink, fontSize = 10.sp, maxLines = 1, modifier = Modifier.padding(top = 4.dp))
+                    }
                 }
+                // ll_lock_opacity
+                if (l.locked) RowBadge(R.mipmap.ic_lock, "Locked", ink)
+                if (l.alphaLock) RowBadge(R.mipmap.ic_opacity, "Alpha locked", ink)
+                // a picked row wears a tick
+                if (l.picked) Icon(PcIcons.Tick, contentDescription = "Picked", tint = ink, modifier = Modifier.padding(end = 4.dp).size(18.dp))
+                Spacer(Modifier.width(10.dp))
             }
-            // ll_lock_opacity
-            if (l.locked) RowBadge(R.mipmap.ic_lock, "Locked", ink)
-            if (l.alphaLock) RowBadge(R.mipmap.ic_opacity, "Alpha locked", ink)
-            Spacer(Modifier.width(10.dp))
         }
     }
     Box(Modifier.fillMaxWidth().height(1.dp).background(PanelLine))
+}
+
+@Composable
+private fun SwipeButton(label: String, fill: Color, onClick: () -> Unit) {
+    Box(Modifier.width(SwipeWidth).fillMaxHeight().background(fill).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+        Text(label, color = Color.White, fontSize = 12.sp, maxLines = 1)
+    }
 }
 
 @Composable
@@ -516,15 +600,15 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
 
         if (l.kind == LayerType.MASK) {
             // layer_mask_layout
-            SettingRow("Disable mask") { vm.showNotice("Disable mask needs the engine") }
+            SettingRow("Disable mask", vec = LayerIcons.MaskOff) { vm.showNotice("Disable mask needs the engine") }
             SettingRow("Delete mask", trash) { delete() }
             Option(LayerOption.CLEAR, "Clear mask", res = R.mipmap.ic_clear)
-            Option(LayerOption.INVERT, "Invert mask")
-            Option(LayerOption.MERGE_MASK, "Apply mask")
+            Option(LayerOption.INVERT, "Invert mask", vec = LayerIcons.Invert)
+            Option(LayerOption.MERGE_MASK, "Apply mask", vec = LayerIcons.ApplyMask)
             SettingRow("Filter", R.mipmap.ic_filter) { vm.filterPressed() }
         } else {
             // layer_or_group_layout, in the original's order
-            SettingRow("Copy") { vm.duplicate(l) }
+            SettingRow("Copy", vec = LayerIcons.Copy) { vm.duplicate(l) }
             Option(LayerOption.CLEAR, "Clear", res = R.mipmap.ic_clear)
             Option(LayerOption.RENAME, "Rename", res = R.mipmap.ic_layer_rename_small)
             SettingRow("Delete", trash, enabled = !alone) { delete() }
@@ -532,13 +616,13 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
             SettingRow("Flip vertical", vec = PcIcons.FlipVertical) { vm.showNotice("Layer flip is not wired yet; use Move, then Vertical") }
             Option(LayerOption.REFERENCE, "Reference", res = R.mipmap.ic_facsimile)
             Option(LayerOption.MERGE_DOWN, "Merge down", res = R.mipmap.ic_down_merges)
-            SettingRow("Merge visible") { vm.showNotice("Merge visible needs the engine") }
-            Option(LayerOption.MASK, "Add layer mask")
+            SettingRow("Merge visible", vec = LayerIcons.MergeVisible) { vm.showNotice("Merge visible needs the engine") }
+            Option(LayerOption.MASK, "Add layer mask", vec = LayerIcons.AddMask)
             Option(LayerOption.SELECT, "Select contents", res = R.mipmap.ic_xuan_qu)
             Option(LayerOption.ALPHA_LOCK, "Alpha lock", res = R.mipmap.ic_opacity)
             Option(LayerOption.CLIPPING_MASK, "Clipping mask", res = R.mipmap.ic_down_merges)
             SettingRow("Filter", R.mipmap.ic_filter) { vm.filterPressed() }
-            Option(LayerOption.UNGROUP, "Ungroup", res = R.mipmap.ic_folder_open)
+            Option(LayerOption.UNGROUP, "Ungroup", vec = LayerIcons.Ungroup)
             Option(LayerOption.FLATTEN, "Merge group", res = R.mipmap.ic_down_merges)
         }
 
@@ -547,13 +631,13 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
         if (more.isNotEmpty()) {
             Box(Modifier.padding(vertical = 4.dp).fillMaxWidth().height(1.dp).background(PanelLine))
             for (r in more) {
-                SettingRow(r.label, checked = r.switchOn == true, enabled = r.enabled) { run(r.option) }
+                SettingRow(r.label, vec = LayerIcons.of(r.option), checked = r.switchOn == true, enabled = r.enabled) { run(r.option) }
             }
         }
     }
 }
 
-/** A row of layout_layer_setting: 40dp, an icon (or its room), 15dp, the name. */
+/** A row of layout_layer_setting: 40dp, an icon, 15dp, the name. */
 @Composable
 private fun SettingRow(
     label: String,

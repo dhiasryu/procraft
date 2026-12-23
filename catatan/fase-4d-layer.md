@@ -2,18 +2,16 @@
 
 ## 2026-12-23: dirapikan mengikuti apk-artwork
 
-File: `ui/PaintLayerPanel.kt` (commit 17f85aa). Acuan: `fragment_layer.xml`, `item_layer.xml`,
+File: `ui/PaintLayerPanel.kt`, `ui/PaintLayerIcons.kt`. Acuan: `fragment_layer.xml`, `item_layer.xml`,
 `layout_layer_setting.xml`, dan screenshot `f4a-layer-gelap.jpg`.
 
-Belum pernah dikompilasi dan belum dilihat di perangkat.
+Putaran 1 (commit 17f85aa): ukuran, tombol kepala, baris, halaman setelan.
 
-Yang berubah:
-- Lebar 320dp, ada panah ke tombol layer, menempel tepi kanan.
-- Tombol kepala memakai ikon asli: tambah, folder, kunci, clipping, alpha lock, pin, onion skin.
-- Baris: sorotan biru mulai setelah kolom mata, ikon mata asli, panah grup di kiri folder,
-  tanda clipping, ikon kunci dan alpha lock di kanan.
-- Baris background 40dp.
-- Halaman setelan: kotak tag warna dan blend mode, lalu opacity, lalu daftar aksi sesuai urutan asli.
+Putaran 2 (belum dicek di build dan perangkat):
+- Tombol folder membuat folder kosong (tambah layer, grup, lalu hapus isinya: 3 langkah di undo).
+- Geser kanan memilih layer (ada centang), geser kiri menampilkan Copy dan Delete.
+  Isi tombol geser kiri ini perkiraan, belum dicocokkan dengan aplikasi asli.
+- Semua baris menu punya ikon (ikon gambar sendiri untuk yang tidak ada PNG-nya).
 
 ## Hanya tampilan, butuh engine
 - Onion skin (menunggu Animasi)
@@ -22,9 +20,10 @@ Yang berubah:
 - Disable mask
 
 ## Hanya tampilan, belum disambungkan
-- Flip horizontal/vertical per layer: engine flip ada di tool Transformasi, belum dipanggil dari panel.
-- Pin: panel memang sudah tetap terbuka, tombol baru menyalakan status.
+- Flip horizontal/vertical per layer: engine flip ada di tool Transformasi.
+- Pin: panel memang sudah tetap terbuka.
 
 ## Belum sama dengan asli
-- Mask masih baris terpisah (asli: thumbnail di samping layer induk).
-- Label "Reference" di bawah nama layer belum ada.
+- Mask masih baris terpisah (asli: thumbnail di samping layer induk, dengan ikon tautan).
+- Label "Reference" di bawah nama layer.
+- Angka jumlah layer saat menyeret banyak layer.
