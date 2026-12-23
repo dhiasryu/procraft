@@ -1,9 +1,12 @@
 package io.github.artcraftandroid.procraft.ui
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -33,14 +36,19 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -56,22 +64,24 @@ import io.github.artcraftandroid.procraft.core.TransformAction
 import kotlinx.coroutines.delay
 
 // Phase 4d: the layer manager as the original lays it out (layout_layer_manager.xml, fragment_layer.xml,
-// item_layer.xml, item_layer_bg.xml, layout_layer_setting.xml), sized from the reference screenshot
-// docs/screenshots/asli/f4a-layer-gelap.jpg: an arrow to the layers button, a head with the add button on
-// the left and the layer buttons on the right, the rows (PaintLayerRow.kt), the background row at the foot,
-// and a settings page in place of the list. Every action goes through CanvasViewModel.
-// What has no function yet says so in a notice ("needs the engine").
+// item_layer.xml, item_layer_bg.xml, layout_layer_setting.xml), sized from screenshots of the original:
+// an arrow to the layers button, a head with the add button on the left and the layer buttons on the right,
+// the rows (PaintLayerRow.kt), the background row at the foot, and a settings page in place of the list.
+// Pinned, it is the original's small panel: add, folder and pin over rows without names.
+// Every action goes through CanvasViewModel. What has no function yet says so in a notice.
 
 private val PanelWidth = 320.dp
+private val PinnedWidth = 168.dp
 private val HeadHeight = 40.dp
 private val BgHeight = 40.dp
 private val EyeWidth = 30.dp
 private val ListMax = 400.dp
+private val SettingsMax = 640.dp
 
-private val PanelFill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF333333)
+private val PanelFill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF2F2F2F)
 private val PanelInk get() = if (Pc.light) Color(0xFF444444) else Color(0xFFDDDDDD)
-private val PanelLine get() = if (Pc.light) Color(0xFFD9D9D9) else Color(0xFF2A2A2A)
-private val FieldFill get() = if (Pc.light) Color(0xFFE2E2E2) else Color(0xFF262626)
+private val PanelLine get() = if (Pc.light) Color(0xFFD9D9D9) else Color(0xFF3D3D3D)
+private val FieldFill get() = if (Pc.light) Color(0xFFE2E2E2) else Color(0xFF393939)
 private val CurrentFill = Color(0xFF0079FF)
 
 private val ArrowUp = GenericShape { size, _ ->
@@ -84,6 +94,9 @@ private val ArrowUp = GenericShape { size, _ ->
 /** The layer manager, hung under the top bar at the right. */
 @Composable
 fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val prefs = remember(context) { context.getSharedPreferences("paint_layers", android.content.Context.MODE_PRIVATE) }
+    var pinned by remember { mutableStateOf(prefs.getBoolean("pinned", false)) }
     var settingFor by remember { mutableStateOf<ULong?>(null) }
     var deletingChosen by remember { mutableStateOf(false) }
     // the row swiped open to show its buttons
@@ -203,18 +216,24 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     }
 
     val selecting = vm.anyPicked || marked
+    // the settings page is always the full panel
+    val small = pinned && setting == null
 
     // the caller leaves 4dp at the right; the original's panel touches the screen's edge
-    Box(modifier.offset(x = 4.dp)) {
+    Box(modifier.offset(x = 4.dp, y = if (small) (-2).dp else 0.dp)) {
         Column(horizontalAlignment = Alignment.End) {
-            // bb_arrowTo layers_iv: the arrow under the top bar's layers button
-            Box(Modifier.padding(end = 93.dp).size(16.dp, 8.dp).clip(ArrowUp).background(PanelFill))
-            Column(Modifier.width(PanelWidth).clip(RoundedCornerShape(8.dp)).background(PanelFill).keepsItsTouches()) {
+            // bb_arrowTo layers_iv: the arrow under the top bar's layers button (the pinned panel has none)
+            if (!small) Box(Modifier.padding(end = 93.dp).size(16.dp, 8.dp).clip(ArrowUp).background(PanelFill))
+            Column(Modifier.width(if (small) PinnedWidth else PanelWidth).clip(RoundedCornerShape(8.dp)).background(PanelFill).keepsItsTouches()) {
                 if (setting != null) {
                     LayerSettingPage(vm, setting, onBack = { settingFor = null }, onFlip = { flip(it) })
                 } else {
                     LayerHead(
-                        vm, selecting,
+                        vm, selecting, pinned,
+                        onPin = {
+                            pinned = !pinned
+                            prefs.edit().putBoolean("pinned", pinned).apply()
+                        },
                         onNewFolder = { newFolder() },
                         onGroup = {
                             vm.groupPicked()
@@ -233,7 +252,8 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                             val dragging = l.id in dragUnit
                             DisposableEffect(l.id) { onDispose { rows.remove(l.id) } }
                             PaintLayerRow(
-                                vm, l, dragging,
+                                // the small panel's rows are thumbnails only
+                                vm, if (pinned) l.copy(name = "", opacity = 1f) else l, dragging,
                                 open = swiped == l.id,
                                 shift = { drag?.let { it.moved + it.scrolled } ?: 0f },
                                 onPos = { rows[l.id] = it },
@@ -299,19 +319,21 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
 
 /**
  * headview: the add button at the left; at the right iv_folder, iv_lock, iv_clip_mask, iv_lock_opacity,
- * layer_manager_pin, iv_yangcongpi. With layers selected (head_view_mutil_select) only group, merge and delete.
+ * layer_manager_pin, iv_yangcongpi; pinned, only the folder and the pin. With layers selected
+ * (head_view_mutil_select) only group, merge and delete.
  */
 @Composable
 private fun LayerHead(
     vm: CanvasViewModel,
     selecting: Boolean,
+    pinned: Boolean,
+    onPin: () -> Unit,
     onNewFolder: () -> Unit,
     onGroup: () -> Unit,
     onMerge: () -> Unit,
     onDeleteChosen: () -> Unit,
 ) {
     val current = vm.layers.firstOrNull { it.current }
-    var pinned by remember { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth().height(HeadHeight).padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         if (selecting) {
             Spacer(Modifier.weight(1f))
@@ -321,28 +343,26 @@ private fun LayerHead(
             }
             HeadIcon(R.mipmap.ic_delete_for_base_color_small, "Delete", onClick = onDeleteChosen)
         } else {
-            HeadIcon(R.mipmap.ic_add, "New layer", width = 44.dp) { vm.addLayer() }
+            HeadIcon(R.mipmap.ic_add, "New layer", width = 40.dp) { vm.addLayer() }
             Spacer(Modifier.weight(1f))
             HeadIcon(R.mipmap.ic_folder, "New folder", onClick = onNewFolder)
-            val locked = current?.locked == true
-            HeadIcon(if (locked) R.mipmap.ic_lock_selected else R.mipmap.ic_lock, "Lock", on = locked, enabled = current != null) {
-                current?.let { vm.toggleLocked(it) }
+            if (!pinned) {
+                val locked = current?.locked == true
+                HeadIcon(if (locked) R.mipmap.ic_lock_selected else R.mipmap.ic_lock, "Lock", on = locked, enabled = current != null) {
+                    current?.let { vm.toggleLocked(it) }
+                }
+                val clipped = current?.clipped == true
+                HeadIcon(if (clipped) R.mipmap.ic_down_merge_selected else R.mipmap.ic_down_merges, "Clipping mask", on = clipped, enabled = current != null) {
+                    current?.let { vm.toggleClipped(it) }
+                }
+                val alpha = current?.alphaLock == true
+                HeadIcon(if (alpha) R.mipmap.ic_opacity_selected else R.mipmap.ic_opacity, "Alpha lock", on = alpha, enabled = current != null) {
+                    current?.let { vm.toggleAlphaLock(it) }
+                }
             }
-            val clipped = current?.clipped == true
-            HeadIcon(if (clipped) R.mipmap.ic_down_merge_selected else R.mipmap.ic_down_merges, "Clipping mask", on = clipped, enabled = current != null) {
-                current?.let { vm.toggleClipped(it) }
-            }
-            val alpha = current?.alphaLock == true
-            HeadIcon(if (alpha) R.mipmap.ic_opacity_selected else R.mipmap.ic_opacity, "Alpha lock", on = alpha, enabled = current != null) {
-                current?.let { vm.toggleAlphaLock(it) }
-            }
-            // the panel already stays open over the canvas, so the pin only shows its state
-            HeadIcon(R.mipmap.ic_pin, "Pin", on = pinned) {
-                pinned = !pinned
-                vm.showNotice("Pin is a preview for now")
-            }
+            HeadIcon(R.mipmap.ic_pin, "Pin", on = pinned, onClick = onPin)
             // the onion skin belongs to the animation phase
-            HeadIcon(R.mipmap.ic_yangcongpi, "Onion skin") { vm.showNotice("Onion skin needs the engine (Animation)") }
+            if (!pinned) HeadIcon(R.mipmap.ic_yangcongpi, "Onion skin") { vm.showNotice("Onion skin needs the engine (Animation)") }
         }
     }
 }
@@ -376,13 +396,15 @@ private fun LayerBackgroundRow(vm: CanvasViewModel) {
 
 /**
  * headview_setting and layout_layer_setting: a back arrow and the title; the colour tag and blend mode boxes; the
- * opacity; then the rows in the original's order. Philia's own options follow under a line.
+ * opacity; then the original's rows in its order, each always there (greyed when it can't be used). What Philia has
+ * besides is folded away under "More".
  */
 @Composable
 private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Unit, onFlip: (TransformAction) -> Unit) {
     var renaming by remember { mutableStateOf(false) }
     var blending by remember(l.id) { mutableStateOf(false) }
     var opacity by remember(l.id) { mutableFloatStateOf(l.opacity) }
+    var showMore by remember(l.id) { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth().height(HeadHeight), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(40.dp, HeadHeight).clickable { if (blending) blending = false else onBack() }, contentAlignment = Alignment.Center) {
             Image(painterResource(R.mipmap.ic_left_arrow), "Back", Modifier.size(20.dp), colorFilter = ColorFilter.tint(PanelInk))
@@ -442,7 +464,7 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
         }
     }
 
-    // the options that have a row in the original's order; the others follow under a line
+    // the options that have a row in the original's order; the others are under "More"
     val used = if (l.kind == LayerType.MASK) {
         setOf(LayerOption.CLEAR, LayerOption.INVERT, LayerOption.MERGE_MASK)
     } else {
@@ -452,14 +474,14 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
         )
     }
 
-    /** A row for one of Philia's options, under the original's name; left out where the layer doesn't offer it. */
+    /** A row of the original's that one of Philia's options does; greyed where the layer doesn't offer it. */
     @Composable
     fun Option(option: LayerOption, label: String, res: Int? = null, vec: ImageVector? = null) {
-        val r = options[option] ?: return
-        SettingRow(label, res, vec, checked = r.switchOn == true, enabled = r.enabled) { run(option) }
+        val r = options[option]
+        SettingRow(label, res, vec, checked = r?.switchOn == true, enabled = r?.enabled == true) { run(option) }
     }
 
-    Column(Modifier.heightIn(max = ListMax + 60.dp).verticalScroll(rememberScrollState()).padding(bottom = 8.dp)) {
+    Column(Modifier.heightIn(max = SettingsMax).verticalScroll(rememberScrollState()).padding(bottom = 8.dp)) {
         Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 12.dp)) {
             // tag_color_bg_view: the engine has no colour tag
             Row(
@@ -467,7 +489,7 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
                     .clickable { vm.showNotice("Colour tag needs the engine") },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(Modifier.padding(start = 10.dp).size(14.dp).border(1.5.dp, PanelInk, CircleShape))
+                Box(Modifier.padding(start = 10.dp).size(14.dp).border(1.5.dp, PanelInk, RoundedCornerShape(4.dp)))
                 Spacer(Modifier.weight(1f))
                 Image(painterResource(R.mipmap.ic_right), null, Modifier.padding(end = 3.dp).size(15.dp), colorFilter = ColorFilter.tint(PanelInk))
             }
@@ -478,16 +500,18 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
                     .clickable { blending = true }.padding(start = 10.dp, end = 3.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Blend mode", color = PanelInk, fontSize = 14.sp, modifier = Modifier.weight(1f), maxLines = 1)
+                Text("Blend mode", color = PanelInk, fontSize = 13.sp, modifier = Modifier.weight(1f), maxLines = 1)
                 Text(vm.blendModeList.firstOrNull { it.id == l.blend }?.name ?: "Normal", color = PanelInk, fontSize = 12.sp, maxLines = 1)
                 Image(painterResource(R.mipmap.ic_right), null, Modifier.padding(start = 3.dp).size(15.dp), colorFilter = ColorFilter.tint(PanelInk))
             }
         }
-        Row(Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp).fillMaxWidth()) {
+        Row(Modifier.padding(start = 18.dp, end = 18.dp, top = 10.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text("Opacity", color = PanelInk, fontSize = 13.sp, modifier = Modifier.weight(1f))
-            Text(if (opacity >= 0.995f) "Max" else "${(opacity * 100).toInt()}%", color = PanelInk, fontSize = 13.sp)
+            Box(Modifier.size(50.dp, 23.dp).clip(RoundedCornerShape(12.dp)).background(FieldFill), contentAlignment = Alignment.Center) {
+                Text("${(opacity * 100).toInt()}%", color = PanelInk, fontSize = 12.sp, maxLines = 1)
+            }
         }
-        OpacitySlider(
+        OpacityLine(
             opacity,
             onChange = {
                 opacity = it
@@ -505,42 +529,85 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
             // layer_mask_layout
             SettingRow("Disable mask", vec = LayerIcons.MaskOff) { vm.showNotice("Disable mask needs the engine") }
             SettingRow("Delete mask", trash) { delete() }
-            Option(LayerOption.CLEAR, "Clear mask", res = R.mipmap.ic_clear)
+            Option(LayerOption.CLEAR, "Clear mask", res = R.mipmap.ic_eraser)
             Option(LayerOption.INVERT, "Invert mask", vec = LayerIcons.Invert)
             Option(LayerOption.MERGE_MASK, "Apply mask", vec = LayerIcons.ApplyMask)
             SettingRow("Filter", R.mipmap.ic_filter) { vm.filterPressed() }
         } else {
             // layer_or_group_layout, in the original's order
-            SettingRow("Copy", vec = LayerIcons.Copy) { vm.duplicate(l) }
-            Option(LayerOption.CLEAR, "Clear", res = R.mipmap.ic_clear)
+            SettingRow("Copy layer", vec = LayerIcons.Copy) { vm.duplicate(l) }
+            Option(LayerOption.CLEAR, "Clear layer", res = R.mipmap.ic_eraser)
             Option(LayerOption.RENAME, "Rename", res = R.mipmap.ic_layer_rename_small)
-            SettingRow("Delete", trash, enabled = !alone) { delete() }
+            SettingRow("Delete layer", trash, enabled = !alone) { delete() }
             SettingRow("Flip horizontal", vec = PcIcons.FlipHorizontal, enabled = !l.locked) { onFlip(TransformAction.FLIP_HORIZONTAL) }
             SettingRow("Flip vertical", vec = PcIcons.FlipVertical, enabled = !l.locked) { onFlip(TransformAction.FLIP_VERTICAL) }
             Option(LayerOption.REFERENCE, "Reference", res = R.mipmap.ic_facsimile)
-            Option(LayerOption.MERGE_DOWN, "Merge down", res = R.mipmap.ic_down_merges)
-            SettingRow("Merge visible", vec = LayerIcons.MergeVisible) { vm.showNotice("Merge visible needs the engine") }
+            Option(LayerOption.MERGE_DOWN, "Merge down", vec = LayerIcons.MergePicked)
+            // greyed in the original for a plain layer; the engine has nothing for it yet
+            SettingRow("Unify layer visibility", vec = LayerIcons.MergeVisible, enabled = false) {}
             Option(LayerOption.MASK, "Add layer mask", vec = LayerIcons.AddMask)
-            Option(LayerOption.SELECT, "Select contents", res = R.mipmap.ic_xuan_qu)
-            Option(LayerOption.ALPHA_LOCK, "Alpha lock", res = R.mipmap.ic_opacity)
-            Option(LayerOption.CLIPPING_MASK, "Clipping mask", res = R.mipmap.ic_down_merges)
+            Option(LayerOption.SELECT, "Create selection", res = R.mipmap.ic_xuan_qu)
+            Option(LayerOption.ALPHA_LOCK, "Lock transparency", res = R.mipmap.ic_opacity)
+            Option(LayerOption.CLIPPING_MASK, "Create clipping mask", res = R.mipmap.ic_down_merges)
             SettingRow("Filter", R.mipmap.ic_filter) { vm.filterPressed() }
-            Option(LayerOption.UNGROUP, "Ungroup", vec = LayerIcons.Ungroup)
-            Option(LayerOption.FLATTEN, "Merge group", res = R.mipmap.ic_down_merges)
+            // a group's own two
+            if (l.kind == LayerType.GROUP) {
+                Option(LayerOption.UNGROUP, "Ungroup", vec = LayerIcons.Ungroup)
+                Option(LayerOption.FLATTEN, "Merge group", vec = LayerIcons.MergePicked)
+            }
         }
 
         // what Philia has besides the original's rows
         val more = options.values.filter { it.option !in used }
         if (more.isNotEmpty()) {
             Box(Modifier.padding(vertical = 4.dp).fillMaxWidth().height(1.dp).background(PanelLine))
-            for (r in more) {
-                SettingRow(r.label, vec = LayerIcons.of(r.option), checked = r.switchOn == true, enabled = r.enabled) { run(r.option) }
+            SettingRow(if (showMore) "Less" else "More", vec = if (showMore) PcIcons.ChevronDown else PcIcons.ChevronRight) { showMore = !showMore }
+            if (showMore) {
+                for (r in more) {
+                    SettingRow(r.label, vec = LayerIcons.of(r.option), checked = r.switchOn == true, enabled = r.enabled) { run(r.option) }
+                }
             }
         }
     }
 }
 
-/** A row of layout_layer_setting: 40dp, an icon, 15dp, the name. */
+/** The original's opacity slider: a thin line and a ring for a thumb. */
+@Composable
+private fun OpacityLine(value: Float, onChange: (Float) -> Unit, onDone: () -> Unit) {
+    val change by rememberUpdatedState(onChange)
+    val done by rememberUpdatedState(onDone)
+    val ink = PanelInk.copy(alpha = 0.6f)
+    val thumb = FieldFill
+    val radius = with(LocalDensity.current) { 9.dp.toPx() }
+    fun at(x: Float, width: Int) = ((x - radius) / (width - 2 * radius)).coerceIn(0f, 1f)
+    Canvas(
+        Modifier.fillMaxWidth().padding(horizontal = 18.dp).height(32.dp)
+            .pointerInput(Unit) {
+                detectTapGestures(onTap = {
+                    change(at(it.x, size.width))
+                    done()
+                })
+            }
+            .pointerInput(Unit) {
+                detectHorizontalDragGestures(
+                    onDragEnd = { done() },
+                    onDragCancel = { done() },
+                    onHorizontalDrag = { c, _ ->
+                        c.consume()
+                        change(at(c.position.x, size.width))
+                    },
+                )
+            },
+    ) {
+        val y = size.height / 2f
+        val x = radius + (size.width - 2 * radius) * value
+        drawLine(ink, Offset(0f, y), Offset(size.width, y), strokeWidth = 2.dp.toPx())
+        drawCircle(thumb, radius, Offset(x, y))
+        drawCircle(ink, radius, Offset(x, y), style = Stroke(1.5.dp.toPx()))
+    }
+}
+
+/** A row of layout_layer_setting: 40dp, an icon, 17dp, the name. */
 @Composable
 private fun SettingRow(
     label: String,
@@ -552,17 +619,17 @@ private fun SettingRow(
 ) {
     val color = if (enabled) PanelInk else PanelInk.copy(alpha = 0.35f)
     Row(
-        Modifier.fillMaxWidth().height(40.dp).clickable(enabled = enabled, onClick = onClick).padding(horizontal = 18.dp),
+        Modifier.fillMaxWidth().height(40.dp).clickable(enabled = enabled, onClick = onClick).padding(horizontal = 20.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(18.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(20.dp), contentAlignment = Alignment.Center) {
             if (res != null) {
-                Image(painterResource(res), null, Modifier.size(18.dp), colorFilter = ColorFilter.tint(color))
+                Image(painterResource(res), null, Modifier.size(20.dp), colorFilter = ColorFilter.tint(color))
             } else if (vec != null) {
-                Icon(vec, contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
+                Icon(vec, contentDescription = null, tint = color, modifier = Modifier.size(20.dp))
             }
         }
-        Text(label, color = color, fontSize = 14.sp, modifier = Modifier.padding(start = 15.dp).weight(1f), maxLines = 1)
+        Text(label, color = color, fontSize = 14.sp, modifier = Modifier.padding(start = 17.dp).weight(1f), maxLines = 1)
         if (checked) Icon(PcIcons.Tick, contentDescription = null, tint = color, modifier = Modifier.size(16.dp))
     }
 }
