@@ -515,11 +515,10 @@ private fun SetRow(
 @Composable
 private fun BrushRow(
     vm: CanvasViewModel, b: BrushInfo, tints: Pair<Color?, Color?>, drag: BrushPanelDrag, menuOpen: Boolean, closeMenu: () -> Unit,
-    onRename: () -> Unit, onShare: () -> Unit, onDelete: (,
+    onRename: () -> Unit, onShare: () -> Unit, onDelete: () -> Unit,
     picked: Boolean = false,
     onPick: (() -> Unit)? = null,
     onSelect: (() -> Unit)? = null,
-) -> Unit,
 ) {
     val key = "${b.set}-${b.index}"
     DisposableEffect(key) { onDispose { drag.cellBounds.remove(key) } }
