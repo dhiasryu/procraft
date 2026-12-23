@@ -174,7 +174,7 @@ internal fun PaintLayerRow(
                         if (!open) onSwipeDone()
                     },
                     onDragStopped = { velocity ->
-                        val flung = 800.dp.toPx()
+                        val flung = with(density) { 800.dp.toPx() }
                         if (startedOpen) {
                             val stay = slide.value < -buttonsPx / 2 && velocity < flung
                             if (!stay) onSwipeDone()

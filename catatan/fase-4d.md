@@ -20,3 +20,6 @@ Tanggal: 2026-12-22. Branch: Philia-kanvas-New-UI.
 
 ## 2026-12-22 — Perbaiki build 4d
 - `PaintLayerPanel.kt:415`: `r.switchOn` bertipe `Boolean?`, `SettingRow.checked` butuh `Boolean`. Jadi `r.switchOn == true`. Build gagal run 50994233906.
+
+## 2026-12-23 — Perbaiki build (diperbaiki dari chat 4b)
+- `PaintLayerRow.kt:177`: `800.dp.toPx()` di dalam `onDragStopped` tidak punya `Density`. Jadi `with(density) { 800.dp.toPx() }`. Error ini dari commit `e79a4424` (4d), bukan dari perubahan preview. Build 51232721808 gagal karena ini; Rust (engine/core) sudah terkompilasi.
