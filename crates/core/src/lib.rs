@@ -2225,6 +2225,8 @@ pub(crate) struct Shared {
     /// How many times the brush studio has asked for its brush's sample stroke: the newest ask
     /// is the one drawn (see [`CanvasSession::studio_preview`]).
     pub(crate) studio_previews: std::sync::atomic::AtomicU64,
+    /// The size slider (0..1, as f32 bits) the studio's sample stroke follows; none while it is NaN.
+    pub(crate) studio_follow: std::sync::atomic::AtomicU32,
     /// The same for a dual brush's first part and its second (see
     /// [`CanvasSession::studio_part_preview`]).
     pub(crate) studio_part_previews: (std::sync::atomic::AtomicU64, std::sync::atomic::AtomicU64),
@@ -3461,6 +3463,7 @@ impl CanvasSession {
                 touches: Mutex::new(touch::Touches::default()),
                 pad_sync: Mutex::new(studio::PadSync::default()),
                 studio_previews: std::sync::atomic::AtomicU64::new(0),
+                studio_follow: std::sync::atomic::AtomicU32::new(f32::NAN.to_bits()),
                 studio_part_previews: Default::default(),
                 previews_drawn: std::sync::atomic::AtomicU64::new(0),
                 preview_drawn_at: std::sync::atomic::AtomicU64::new(0),

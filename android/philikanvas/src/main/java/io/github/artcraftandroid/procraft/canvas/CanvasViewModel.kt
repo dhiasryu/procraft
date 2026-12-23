@@ -7994,6 +7994,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         // the brush library stays open under it, so Cancel and Done go back to it
         if (panel != Panel.BRUSHES) closePanels()
         studioName = s.studioBegin()
+        // the sample stroke is drawn at the size the left bar's slider is at
+        s.setStudioPreviewSize(size)
         studioDual = s.studioIsDual()
         studioSecond = false
         otherPartTab = 0
@@ -8310,6 +8312,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** Closes the studio: [keep] keeps the edits, otherwise the brush goes back to how it opened. */
     fun closeStudio(keep: Boolean) {
         session?.studioEnd(keep)
+        session?.setStudioPreviewSize(null)
         // a new brush cancelled is thrown away
         if (!keep && studioNew) currentBrush?.let { session?.deleteBrush(it.set, it.index) }
         studioNew = false
@@ -8405,6 +8408,11 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     fun changeSize(value: Float) {
         size = value
         session?.setBrushSize(value)
+        // with the brush settings open, their stroke follows it
+        if (studioOpen) {
+            session?.setStudioPreviewSize(value)
+            refreshStudioPreview()
+        }
     }
 
     /** The current brush's saved sizes and opacities: the side sliders' notches (0..1). */

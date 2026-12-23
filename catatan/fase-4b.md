@@ -79,3 +79,9 @@
 - `max_size` tetap ada di Attributes ("Brush maximum size"), `min_size` di Pressure ("Minimum diameter"). `max_opacity` kembali di Attributes.
 - Preview goresan menyesuaikan diri otomatis dari rentang ukuran (engine), jadi tidak berubah saat slider ukuran bar kiri digeser; ia berubah saat max/min size diubah.
 - Ukuran dalam piksel tidak bisa diketik (keypad hanya persen); opacity bisa.
+
+## 2026-12-22 — Preview goresan mengikuti slider ukuran (perubahan engine kecil, izin Ias)
+- `crates/engine/src/preview.rs`: `size_share` memakai ukuran slider bila salinan kuas membawa `preview_follow_on` dan `preview_follow` (0..1). Diameter = ukuran kuas di slider itu (kurva `SIZE_CURVE`), dibatasi 120 px supaya goresan contoh muat. Tes baru `a_followed_slider_sets_the_stroke_size_and_none_leaves_it`.
+- `crates/core`: `CanvasSession::set_studio_preview_size(Option<f32>)` menyimpan slider di `studio_follow` (atomic). `studio_preview` memberi salinan kuas dua kunci itu; kuas yang tersimpan tidak berubah. Tanda tangan `studio_preview` tidak berubah (app tablet tidak terpengaruh).
+- `CanvasViewModel`: slider diberikan saat studio dibuka, saat `changeSize` (studio terbuka), dan dikosongkan saat studio ditutup; preview digambar ulang.
+- Belum dijalankan: Rust tidak bisa dikompilasi di sini (tanpa jaringan); hanya CI yang menguji.

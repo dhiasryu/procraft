@@ -787,12 +787,28 @@ impl CanvasSession {
         if self.shared.studio_previews.load(SeqCst) != ask {
             return None;
         }
-        let brush = {
+        let mut brush = {
             let st = self.shared.lock();
             let (set, index) = st.studio.as_ref()?.0;
             st.library.get(set)?.brushes.get(index)?.clone()
         };
+        // drawn at the size the left bar's slider is at, on this copy only
+        let follow = f32::from_bits(self.shared.studio_follow.load(SeqCst));
+        if follow.is_finite() {
+            brush.set_setting(preview::FOLLOW_ON, 1.0);
+            brush.set_setting(preview::FOLLOW_SLIDER, follow);
+        }
         self.sample_stroke(brush, width, height, false, None)
+    }
+
+    /// Has the studio's sample stroke drawn at the size the size slider (0..1) gives the brush, as
+    /// the left bar's slider moves; none (or not a number) lets it choose its own size again. The
+    /// stroke is drawn when next asked for ([`CanvasSession::studio_preview`]); the brush itself
+    /// is not changed.
+    pub fn set_studio_preview_size(&self, slider: Option<f32>) {
+        use std::sync::atomic::Ordering::SeqCst;
+        let bits = slider.filter(|s| s.is_finite()).map_or(f32::NAN, |s| s.clamp(0.0, 1.0)).to_bits();
+        self.shared.studio_follow.store(bits, SeqCst);
     }
 
     /// The same of the first or `second` part alone of the dual brush open in the studio, the

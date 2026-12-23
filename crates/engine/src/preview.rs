@@ -90,9 +90,36 @@ pub fn samples(brush: &Brush) -> Vec<Sample> {
 /// less for brushes so big they would not fit, more for small ones (to be seen) and for those
 /// that thin out with speed (the stroke is fast).
 pub fn size_share(brush: &Brush) -> f32 {
+    if let Some(followed) = followed_share(brush) {
+        return followed;
+    }
     let units = size_units(brush);
     let small = if units < 4.0 { (0.1 - units.min(0.08)) * 9.5 } else { 0.0 };
     share(brush, units, small)
+}
+
+/// The settings a copy of a brush carries when its sample stroke is to be drawn at the size a size
+/// slider is at (the studio's stroke following the left bar's slider): the switch and the slider,
+/// 0..1. Only ever set on a copy that is drawn and dropped, never on a brush that is kept.
+pub const FOLLOW_ON: &str = "preview_follow_on";
+pub const FOLLOW_SLIDER: &str = "preview_follow";
+
+/// The widest the stroke is drawn when it follows a slider (canvas pixels): the wave swings 60
+/// either way, so a stamp much wider than this would run off the preview.
+const FOLLOW_MOST: f32 = 120.0;
+
+/// The size share (0..1 from the least size to the most) of the diameter the brush has at the
+/// slider it was asked to follow, held to [`FOLLOW_MOST`]; none when it follows none.
+fn followed_share(brush: &Brush) -> Option<f32> {
+    if brush.setting(FOLLOW_ON) < 0.5 {
+        return None;
+    }
+    let slider = brush.setting(FOLLOW_SLIDER).clamp(0.0, 1.0);
+    let most = brush.biggest();
+    let least = brush.min_size.min(most);
+    let range = (most - least).max(1e-3);
+    let wanted = (least + range * slider.powf(crate::brush::SIZE_CURVE)).min(FOLLOW_MOST.max(least));
+    Some(((wanted - least) / range).clamp(0.0, 1.0))
 }
 
 /// The size the studio's drawing pad draws at, from the brush's least (0) to its most (1): its
@@ -220,6 +247,22 @@ fn fit_alike(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_followed_slider_sets_the_stroke_size_and_none_leaves_it() {
+        let mut b = Brush::round_pen();
+        let own = diameter(&b);
+        b.set_setting(FOLLOW_SLIDER, 1.0);
+        assert!((diameter(&b) - own).abs() < 1e-4, "off until switched on");
+        b.set_setting(FOLLOW_ON, 1.0);
+        let (small, big) = {
+            let mut c = b.clone();
+            c.set_setting(FOLLOW_SLIDER, 0.0);
+            (diameter(&c), diameter(&b))
+        };
+        assert!(big > small, "{small} {big}");
+        assert!(big <= FOLLOW_MOST.max(b.min_size) + 1e-3, "{big}");
+    }
 
     #[test]
     fn the_wave_crosses_the_canvas() {
