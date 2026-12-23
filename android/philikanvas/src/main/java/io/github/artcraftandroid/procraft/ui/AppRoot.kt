@@ -90,7 +90,8 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             vm.selectionPopup != SelectionPopup.NONE -> vm.selectionPopup = SelectionPopup.NONE
             vm.selecting -> vm.closeSelecting()
             vm.adjustment != null -> vm.endAdjustment(true)
-            vm.transforming -> vm.endTransform(true)
+            // transform mode is left by its own Cancel or OK only
+            vm.transforming -> vm.showNotice("Tap Cancel or OK")
             vm.panel != Panel.NONE -> vm.closePanels()
             else -> {
                 val now = System.currentTimeMillis()
@@ -378,7 +379,8 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             DropBandUi(vm)
             // a full-screen page covers the timeline, as it covers the canvas; the panels open over it
             val pageOver = vm.canvasInfoOpen || vm.gestureControlsOpen || vm.cropRect != null || vm.timeLapseReplaying ||
-                vm.animatedExport != null || vm.modelAnimatedExport != null
+                vm.animatedExport != null || vm.modelAnimatedExport != null ||
+                (PAINT_FRAME && vm.transforming && !QuietTransform.on)
             if (!vm.barsHidden && !pageOver) AnimationBar(vm)
             // the bottom toolbars rise from below the screen, and drop away
             FloatableBottom(

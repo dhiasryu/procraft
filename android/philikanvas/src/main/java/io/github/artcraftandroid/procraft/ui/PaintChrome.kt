@@ -137,6 +137,14 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             rootHeight = it.size.height
         },
     ) {
+        // transform mode has the screen to itself (the original's): its bar and arrows only, until Cancel or OK
+        if (vm.transforming && !QuietTransform.on) {
+            more = false
+            custom = false
+            layersOpen = false
+            if (!vm.barsHidden) PaintTransformBar(vm)
+            return@Box
+        }
         // (the selection tool's dim is the engine's: it covers the canvas whenever nothing is selected)
         PaintLeftBar(
             vm, order.filter { it in on }.map { BarTool.valueOf(it) },
@@ -155,8 +163,6 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         // the tools' bottom bars come before every panel and menu, which open over them
         // the selection tool's bottom bar (xuanqu view1), in place of the old floating toolbar
         if (vm.selecting && !vm.barsHidden) PaintSelectionBar(vm)
-        // the transform tool's bottom bar (xuanqu view2), in place of the old floating toolbar
-        if (vm.transforming && !vm.barsHidden) PaintTransformBar(vm)
         // the gradient fill's bar (layout_gradient_opt): its look only, for now
         if (vm.gradientOpen && !vm.selecting && !vm.transforming && !vm.barsHidden) PaintGradientBar(vm)
         if (layersOpen && !vm.barsHidden) {

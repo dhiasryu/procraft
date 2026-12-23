@@ -92,7 +92,7 @@ fun BoxScope.ReferenceWindow(vm: CanvasViewModel) {
             // draws into a buffer its own size and the window sits away from the corner. Crop and
             // Resize puts it away while it is open, and it comes back after
             androidx.compose.animation.AnimatedVisibility(
-                w.on && vm.cropRect == null,
+                w.on && vm.cropRect == null && !(vm.transforming && !QuietTransform.on),
                 Modifier.matchParentSize(),
                 enter = androidx.compose.animation.fadeIn(Motion.referenceFade()),
                 exit = androidx.compose.animation.fadeOut(Motion.referenceFade()),
