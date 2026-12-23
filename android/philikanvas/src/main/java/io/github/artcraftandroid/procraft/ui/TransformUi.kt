@@ -141,10 +141,7 @@ internal val MenuLine get() = if (Pc.light) Color(0xFFE2E2E2) else Color(0xFF373
 internal val MenuText: Color get() = if (Pc.light) Color(0xFF393939) else Color(0xFFC5C5C5)
 internal val MenuGroupCorner = 13.dp
 
-/** The transform box's line and nodes: a quiet grey that reads on light and dark pictures. */
-private val BoxEdge = Color(0xFF9A9A9A)
-
-/** The transform box over the canvas: a thin line round it, its nodes, the rotate node and the box-turning node. */
+/** What the app draws over a transform: a warp's mesh, and the lines the box snapped onto (the box and its nodes are the engine's). */
 @Composable
 fun TransformOverlay(vm: CanvasViewModel) {
     val box = vm.transformBox ?: return
@@ -152,56 +149,13 @@ fun TransformOverlay(vm: CanvasViewModel) {
         WarpOverlay(vm, box)
         return
     }
-    val density = LocalDensity.current.density
-    val shown = boxOnScreen(box, vm.viewMatrix, density) ?: return
-    // a rotate or box-turning node let go away from its place springs back
-    val letGo = vm.transformLetGo
-    val back = remember(letGo) { Animatable(0f) }
-    LaunchedEffect(letGo) {
-        if (letGo != null) {
-            back.animateTo(1f, tween(HANDLE_RETURN_MS))
-            vm.transformLetGo = null
-        }
-    }
-    val held = vm.transformHeld
-    // the rotate and box-turning nodes follow the touch while held
-    fun placed(handle: TransformHandle, rest: Offset): Offset = when {
-        held?.first == handle -> held.second
-        letGo?.first == handle -> lerp(letGo.second, rest, back.value)
-        else -> rest
-    }
-    val rotate = placed(TransformHandle.Rotate, shown.rotate)
-    val turn = placed(TransformHandle.TurnBox, shown.turn)
-    fun scale(handle: TransformHandle) = if (held?.first == handle) HELD_SCALE else 1f
+    // the box, its sticks and nodes are drawn by the engine with the canvas (so they never trail a pinch)
     val m = vm.viewMatrix
     Canvas(Modifier.fillMaxSize()) {
-        // the lines the box snapped onto, across the canvas, while it is held (under the box)
+        // the lines the box snapped onto, across the canvas, while it is held
         val snaps = box.snapLines
         for (i in 0 until snaps.size / 4) {
             drawLine(SnapGuide, toScreen(snaps[4 * i], snaps[4 * i + 1], m), toScreen(snaps[4 * i + 2], snaps[4 * i + 3], m), 1.dp.toPx())
-        }
-        val c = shown.corners
-        val edge = Path().apply {
-            moveTo(c[0].x, c[0].y)
-            for (i in 1..3) lineTo(c[i].x, c[i].y)
-            close()
-        }
-        // one thin solid line, as the original draws it (a dashed one crawls as the view zooms)
-        val width = 1.dp.toPx()
-        drawPath(edge, BoxEdge, style = Stroke(width))
-        drawLine(BoxEdge, shown.edges[0], rotate, width)
-        drawLine(BoxEdge, shown.edges[2], turn, width)
-        c.forEachIndexed { i, p -> node(p, BoxEdge, scale(TransformHandle.Corner(i.toUByte()))) }
-        shown.edges.forEachIndexed { i, p -> node(p, BoxEdge, scale(TransformHandle.Edge(i.toUByte()))) }
-        node(rotate, RotateGreen, scale(TransformHandle.Rotate))
-        // the box-turning node is a square, turned with the box
-        val k = scale(TransformHandle.TurnBox)
-        rotateRad(atan2(shown.up.x, -shown.up.y), turn) {
-            shadow(turn, 5.5.dp.toPx() * k)
-            val outer = 11.dp.toPx() * k
-            drawRoundRect(Color.White, turn - Offset(outer / 2, outer / 2), Size(outer, outer), CornerRadius(2.5.dp.toPx() * k))
-            val inner = 8.dp.toPx() * k
-            drawRoundRect(TurnOrange, turn - Offset(inner / 2, inner / 2), Size(inner, inner), CornerRadius(1.dp.toPx() * k))
         }
     }
 }

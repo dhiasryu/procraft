@@ -170,7 +170,18 @@ impl State {
         // (a model or the drawing pad as a sphere shows the canvas as its layers are)
         let flat = !self.scene_shown() && self.sphere.is_none();
         let crisp_from = self.crisp_from(self.display_scale);
+        // the transform's box is drawn with the canvas (a warp's mesh is drawn by the app)
+        let handles = self.transform_box().filter(|_| flat && self.transform_mode != procraft_engine::transform::TransformMode::Warp).and_then(|b| {
+            let m = to_screen?;
+            let density = self.interface_scale();
+            let s = crate::transform::screen_box(b.corners, vec![m.a, m.b, m.c, m.d, m.e, m.f], density)?;
+            let [x0, y0, x1, y1, x2, y2, x3, y3] = s.corners[..] else { return None };
+            let [rx, ry] = s.rotate[..] else { return None };
+            let [tx, ty] = s.turn[..] else { return None };
+            Some(([[x0, y0], [x1, y1], [x2, y2], [x3, y3], [rx, ry], [tx, ty]], density))
+        });
         if let Some(canvas) = self.canvas.as_mut() {
+            canvas.set_transform_box(handles);
             canvas.set_fill_preview(fill_preview.filter(|_| flat));
             // the line where the selection fades out, while its feathering is dragged
             canvas.set_selection_edge(

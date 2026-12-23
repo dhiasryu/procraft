@@ -3931,6 +3931,8 @@ struct ScreenPipelines {
     veil: HashMap<wgpu::TextureFormat, wgpu::RenderPipeline>,
     /// The line round the canvas.
     border: HashMap<wgpu::TextureFormat, wgpu::RenderPipeline>,
+    /// The transform's box.
+    transform_box: HashMap<wgpu::TextureFormat, wgpu::RenderPipeline>,
 }
 
 pub struct Canvas {
@@ -4282,6 +4284,9 @@ pub struct Canvas {
     /// The line where the selection fades out to a tenth shows (see
     /// [`Canvas::set_selection_edge`]).
     selection_edge: bool,
+    /// The transform's box to draw over the canvas: its corners, rotate node and turn node
+    /// (window pixels), and the pixels a point.
+    transform_box: Option<([[f32; 2]; 6], f32)>,
     /// Counts the undo steps ever made, so that a change since some moment shows.
     steps_made: u64,
     /// Whether the pixels each step changes (other than a stroke's) are kept to be taken (see
@@ -4812,6 +4817,7 @@ impl Canvas {
             veil: None,
             fill_preview: None,
             selection_edge: false,
+            transform_box: None,
             steps_made: 0,
             noting_steps: false,
             note_stroke: false,
@@ -8366,6 +8372,11 @@ impl Canvas {
     /// look, or alone where it has none (Color Fill's fill showing it).
     pub fn set_selection_edge(&mut self, shown: bool) {
         self.selection_edge = shown;
+    }
+
+    /// The transform's box to draw from now on (none: no box).
+    pub fn set_transform_box(&mut self, shown: Option<([[f32; 2]; 6], f32)>) {
+        self.transform_box = shown;
     }
 
     /// Copies `layer` aside to transform it (ending a transform still open, kept).
@@ -14563,6 +14574,7 @@ impl Canvas {
             frost,
             veil: veil_pipelines,
             border: border_pipelines,
+            transform_box: box_pipelines,
             ..
         } = &mut self.screen;
         let pipeline = display.entry(target.format).or_insert_with(|| {
@@ -14801,6 +14813,50 @@ impl Canvas {
             });
             pass.set_pipeline(pipeline);
             pass.set_bind_group(0, &selection.bind, &[]);
+            pass.set_bind_group(1, &self.uniform_bind, &[offset]);
+            pass.draw(0..3, 0..1);
+        }
+
+        // the transform's box, in the same frame as the canvas it lies on
+        if let Some((points, density)) = self.transform_box {
+            let pipeline = box_pipelines.entry(target.format).or_insert_with(|| {
+                crate::render_pipeline(
+                    device,
+                    &wgpu::RenderPipelineDescriptor {
+                        label: Some("transform box"),
+                        layout: Some(&*display_pipeline_layout),
+                        vertex: wgpu::VertexState {
+                            module: selection_module,
+                            entry_point: Some("vs_selection"),
+                            compilation_options: Default::default(),
+                            buffers: &[],
+                        },
+                        primitive: wgpu::PrimitiveState::default(),
+                        depth_stencil: None,
+                        multisample: wgpu::MultisampleState::default(),
+                        fragment: Some(wgpu::FragmentState {
+                            module: selection_module,
+                            entry_point: Some("fs_box"),
+                            compilation_options: Default::default(),
+                            targets: &[Some(wgpu::ColorTargetState {
+                                format: target.format,
+                                blend: Some(PREMULTIPLIED_OVER),
+                                write_mask: wgpu::ColorWrites::ALL,
+                            })],
+                        }),
+                        multiview_mask: None,
+                        cache: kept,
+                    },
+                )
+            });
+            let [c0, c1, c2, c3, rotate, turn] = points;
+            let offset = uniforms.push(&SelectionUniform {
+                m0: [c0[0], c0[1], c1[0], c1[1]],
+                m1: [c2[0], c2[1], c3[0], c3[1]],
+                v: [rotate[0], rotate[1], turn[0], turn[1]],
+                mode: [density, if srgb { 1.0 } else { 0.0 }, 0.0, 0.0],
+            });
+            pass.set_pipeline(pipeline);
             pass.set_bind_group(1, &self.uniform_bind, &[offset]);
             pass.draw(0..3, 0..1);
         }

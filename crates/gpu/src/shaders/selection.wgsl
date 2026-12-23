@@ -85,3 +85,60 @@ fn fs_selection(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
     let a = (1.0 - selected) * su.v.w;
     return vec4<f32>(vec3<f32>(light * a), a);
 }
+
+// The transform's box, drawn with the canvas so it never trails a pinch: a thin line round it, the
+// two sticks, and its nodes. The uniform holds window pixels: m0 and m1 the four corners, v the
+// rotate node and the box-turning node, mode (pixels a point, 1 when the target encodes sRGB itself).
+
+fn segment(p: vec2<f32>, a: vec2<f32>, b: vec2<f32>) -> f32 {
+    let ab = b - a;
+    let t = clamp(dot(p - a, ab) / max(dot(ab, ab), 1e-4), 0.0, 1.0);
+    return distance(p, a + ab * t);
+}
+
+@fragment
+fn fs_box(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
+    let p = pos.xy;
+    let c0 = su.m0.xy;
+    let c1 = su.m0.zw;
+    let c2 = su.m1.xy;
+    let c3 = su.m1.zw;
+    let rotate = su.v.xy;
+    let turn = su.v.zw;
+    let d = su.mode.x;
+    let top = (c0 + c1) * 0.5;
+    let bottom = (c2 + c3) * 0.5;
+    var edge_d = min(min(segment(p, c0, c1), segment(p, c1, c2)), min(segment(p, c2, c3), segment(p, c3, c0)));
+    edge_d = min(edge_d, min(segment(p, top, rotate), segment(p, bottom, turn)));
+    let grey = vec3<f32>(0.6);
+    var color = grey;
+    var alpha = clamp(0.5 * d - edge_d + 0.5, 0.0, 1.0);
+    var near = min(min(distance(p, c0), distance(p, c1)), min(distance(p, c2), distance(p, c3)));
+    near = min(near, min(min(distance(p, top), distance(p, bottom)), min(distance(p, (c1 + c2) * 0.5), distance(p, (c3 + c0) * 0.5))));
+    var dot_color = grey;
+    let to_rotate = distance(p, rotate);
+    let to_turn = distance(p, turn);
+    if (to_rotate < near) {
+        near = to_rotate;
+        dot_color = vec3<f32>(0.2, 0.75, 0.35);
+    }
+    if (to_turn < near) {
+        near = to_turn;
+        dot_color = vec3<f32>(1.0, 0.55, 0.1);
+    }
+    // a white disc 5.5 points round, its coloured middle 3.5
+    let disc = clamp(5.5 * d - near + 0.5, 0.0, 1.0);
+    let middle = clamp(3.5 * d - near + 0.5, 0.0, 1.0);
+    let ring = clamp(5.5 * d + 0.7 * d - near + 0.5, 0.0, 1.0) - disc;
+    color = mix(color, vec3<f32>(0.35), ring);
+    alpha = max(alpha, ring * 0.5);
+    color = mix(color, mix(vec3<f32>(1.0), dot_color, middle), disc);
+    alpha = max(alpha, disc);
+    if (alpha <= 0.0) {
+        discard;
+    }
+    if (su.mode.y > 0.5) {
+        color = srgb_to_linear(color);
+    }
+    return vec4<f32>(color * alpha, alpha);
+}
