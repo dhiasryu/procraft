@@ -85,3 +85,9 @@
 - `crates/core`: `CanvasSession::set_studio_preview_size(Option<f32>)` menyimpan slider di `studio_follow` (atomic). `studio_preview` memberi salinan kuas dua kunci itu; kuas yang tersimpan tidak berubah. Tanda tangan `studio_preview` tidak berubah (app tablet tidak terpengaruh).
 - `CanvasViewModel`: slider diberikan saat studio dibuka, saat `changeSize` (studio terbuka), dan dikosongkan saat studio ditutup; preview digambar ulang.
 - Belum dijalankan: Rust tidak bisa dikompilasi di sini (tanpa jaringan); hanya CI yang menguji.
+
+## 2026-12-23 — Panel kuas: tahan lalu seret kuas dan set
+- `ui/PaintBrushDrag.kt` baru: `BrushPanelDrag` (kuas atau set yang dipegang, posisi jari, batas kartu/baris di layar) dan `Modifier.holdAndDrag` (penahan di tahap Initial: tahan diam = menu, lalu geser = angkat; lepas = jatuhkan). Dipasang di grid kuas dan kolom set, jadi tetap hidup saat kartu keluar dari layar karena grid menggulir.
+- `PaintBrushPanel.kt`: kartu kuas bisa dipindah ke tempat lain di set yang sama, ke set lain (jadi salinan, ditandai plus hijau), atau ke akhir daftar; set bisa dipindah urutannya. Kuas yang diseret ke atas baris set membuka set itu setelah 900 ms. Dekat tepi atas/bawah grid, grid menggulir sendiri. Aturan jatuh memakai `dropBrushesOver` dan `brushDropPlace` dari core (sama dengan perpustakaan lama). Menu tahan tetap muncul saat jari ditahan diam; begitu digeser menu menutup dan kartu terangkat.
+- Tidak bisa dipindah: kuas di set Recent dan saat pencarian aktif (menu tetap ada). Belum ada pilih-banyak.
+- Belum dikompilasi lokal.

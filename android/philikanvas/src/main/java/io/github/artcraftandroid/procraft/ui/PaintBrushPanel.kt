@@ -15,6 +15,20 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.runtime.mutableFloatStateOf
+import kotlin.math.roundToInt
+import io.github.artcraftandroid.procraft.core.BrushDropOver
+import io.github.artcraftandroid.procraft.core.brushDropPlace
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -113,6 +127,53 @@ internal fun PaintBrushPanel(vm: CanvasViewModel, modifier: Modifier = Modifier)
     val context = androidx.compose.ui.platform.LocalContext.current
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     var renaming by remember { mutableStateOf<Rename?>(null) }
+    // a brush or a set held and dragged; which one's menu is open ("b<set>-<index>" or "s<place>")
+    val drag = remember { BrushPanelDrag() }
+    var menuKey by remember { mutableStateOf<String?>(null) }
+    var origin by remember { mutableStateOf(Offset.Zero) }
+    var setsOrigin by remember { mutableStateOf(Offset.Zero) }
+    val gridState = rememberLazyGridState()
+    val density = LocalDensity.current
+    val canMove = !recent && query.isBlank()
+    // what the held brush is over now: a set's row, a brush (which half), or the list
+    fun brushOver(at: Offset): BrushDropOver? {
+        drag.setBounds.entries.firstOrNull { it.value.contains(at) }?.let { return BrushDropOver.OnSet(it.key.toUInt()) }
+        val showing = vm.shownSet.takeIf { it != RECENT_SET && it in sets.indices } ?: return null
+        for ((k, r) in drag.cellBounds) {
+            if (!r.contains(at)) continue
+            val index = k.substringAfter('-').toIntOrNull() ?: continue
+            return BrushDropOver.OnBrush(showing.toUInt(), index.toUInt(), at.x > r.center.x)
+        }
+        if (drag.gridBounds.contains(at)) return BrushDropOver.InList(showing.toUInt(), listed.size.toUInt())
+        return null
+    }
+    val overSet = if (!drag.active) null else drag.setBounds.entries.firstOrNull { it.value.contains(drag.at) }?.key?.takeIf { it != drag.set }
+    // into another set they go as copies
+    val copies = drag.brush?.let { b -> brushOver(drag.at)?.let { over -> brushDropPlace(b.set, listOf(b.index), over)?.copies } } == true
+    // held over another set a moment, the brush opens it, to be let go among its brushes
+    LaunchedEffect(overSet, drag.brush != null) {
+        val over = overSet ?: return@LaunchedEffect
+        if (drag.brush == null || over == vm.shownSet) return@LaunchedEffect
+        kotlinx.coroutines.delay(900)
+        if (drag.brush != null) vm.showSet(over)
+    }
+    // near the top or the foot of the grid the held brush scrolls it
+    LaunchedEffect(drag.brush != null) {
+        if (drag.brush == null) return@LaunchedEffect
+        val edge = with(density) { 56.dp.toPx() }
+        while (true) {
+            val grid = drag.gridBounds
+            val y = drag.at.y
+            val by = when {
+                grid.height <= 0f -> 0f
+                y < grid.top + edge -> -18f
+                y > grid.bottom - edge -> 18f
+                else -> 0f
+            }
+            if (by != 0f) gridState.scrollBy(by)
+            kotlinx.coroutines.delay(16)
+        }
+    }
     var deleting by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
     val shareBrushes: (BrushInfo?) -> Unit = { b ->
         scope.launch { vm.brushFileToShare(b)?.let { shareFile(context, it, "application/octet-stream") } }
@@ -169,17 +230,42 @@ internal fun PaintBrushPanel(vm: CanvasViewModel, modifier: Modifier = Modifier)
             }
         }
         // the lists: the sets (brush_group_recyclerView) and the brushes (brush_recyclerView)
-        Box(Modifier.weight(1f, fill = true).fillMaxWidth()) {
+        Box(Modifier.weight(1f, fill = true).fillMaxWidth().onGloballyPositioned { origin = it.positionInWindow() }) {
             LazyVerticalGrid(
                 GridCells.Fixed(2),
-                Modifier.fillMaxSize(),
+                Modifier.fillMaxSize().onGloballyPositioned { drag.gridBounds = it.boundsInWindow() }.holdAndDrag(
+                    hit = { p -> drag.cellBounds.entries.firstOrNull { it.value.contains(p + origin) }?.key },
+                    onHold = { menuKey = "b$it" },
+                    onLift = { key, p ->
+                        val b = listed.firstOrNull { "${it.set}-${it.index}" == key }
+                        val cell = drag.cellBounds[key]
+                        if (canMove && b != null && cell != null) {
+                            menuKey = null
+                            drag.at = p + origin
+                            drag.grab = drag.at - cell.topLeft
+                            drag.size = cell.size
+                            drag.brush = b
+                        }
+                    },
+                    onMove = { p -> if (drag.brush != null) drag.at = p + origin },
+                    onDrop = {
+                        val b = drag.brush
+                        val over = brushOver(drag.at)
+                        drag.clear()
+                        if (b != null && over != null) vm.dropBrushesOver(listOf(b), over)
+                    },
+                    onCancel = { drag.clear() },
+                ),
+                state = gridState,
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(start = BrushListStart, end = 8.dp, top = 2.dp, bottom = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(BrushRowGap),
                 horizontalArrangement = Arrangement.spacedBy(BrushRowGap),
             ) {
                 gridItems(listed, key = { "${it.set}-${it.index}" }) { b ->
                     BrushRow(
-                        vm, b, tints,
+                        vm, b, tints, drag,
+                        menuOpen = menuKey == "b${b.set}-${b.index}",
+                        closeMenu = { menuKey = null },
                         onRename = { renaming = Rename(b, 0, b.name) },
                         onShare = { shareBrushes(b) },
                         onDelete = {
@@ -192,9 +278,33 @@ internal fun PaintBrushPanel(vm: CanvasViewModel, modifier: Modifier = Modifier)
                     )
                 }
             }
-            LazyColumn(Modifier.width(SetsColumnWidth).fillMaxHeight().padding(start = SetsColumnStart)) {
+            LazyColumn(
+                Modifier.width(SetsColumnWidth).fillMaxHeight().onGloballyPositioned { setsOrigin = it.positionInWindow() }.holdAndDrag(
+                    hit = { p -> drag.setBounds.entries.firstOrNull { it.value.contains(p + setsOrigin) }?.key?.let { "s$it" } },
+                    onHold = { menuKey = it },
+                    onLift = { key, p ->
+                        val i = key.drop(1).toIntOrNull()
+                        val row = i?.let { drag.setBounds[it] }
+                        if (i != null && row != null) {
+                            menuKey = null
+                            drag.at = p + setsOrigin
+                            drag.grab = drag.at - row.topLeft
+                            drag.size = row.size
+                            drag.set = i
+                        }
+                    },
+                    onMove = { p -> if (drag.set != null) drag.at = p + setsOrigin },
+                    onDrop = {
+                        val from = drag.set
+                        val to = drag.setBounds.entries.firstOrNull { it.value.contains(drag.at) }?.key
+                        drag.clear()
+                        if (from != null && to != null) vm.moveBrushSet(from, to)
+                    },
+                    onCancel = { drag.clear() },
+                ).padding(start = SetsColumnStart),
+            ) {
                 item {
-                    SetRow("Recent", recent && query.isBlank(), null) {
+                    SetRow("Recent", recent && query.isBlank(), null, -1, false, false, {}, null) {
                         query = ""
                         searching = false
                         vm.showSet(RECENT_SET)
@@ -203,6 +313,7 @@ internal fun PaintBrushPanel(vm: CanvasViewModel, modifier: Modifier = Modifier)
                 itemsIndexedSets(sets.map { it.name }) { i, name ->
                     SetRow(
                         name, !recent && vm.shownSet == i && query.isBlank(),
+                        drag, i, overSet == i, menuKey == "s$i", { menuKey = null },
                         SetActions(
                             rename = { renaming = Rename(null, i, name) },
                             duplicate = { vm.duplicateBrushSet(i) },
@@ -213,6 +324,37 @@ internal fun PaintBrushPanel(vm: CanvasViewModel, modifier: Modifier = Modifier)
                         query = ""
                         searching = false
                         vm.showSet(i)
+                    }
+                }
+            }
+            // the held brush or set follows the finger
+            if (drag.active) {
+                val ghost = drag.at - drag.grab - origin
+                Box(
+                    Modifier.offset { IntOffset(ghost.x.roundToInt(), ghost.y.roundToInt()) }
+                        .size(with(density) { drag.size.width.toDp() }, with(density) { drag.size.height.toDp() }),
+                ) {
+                    drag.brush?.let { b ->
+                        Box(Modifier.matchParentSize().clip(RoundedCornerShape(4.dp)).background(CardFill).border(1.5.dp, Pc.Accent, RoundedCornerShape(4.dp))) {
+                            vm.previews["${b.set}-${b.index}"]?.let {
+                                Image(
+                                    it, contentDescription = null, contentScale = ContentScale.Fit,
+                                    colorFilter = (tints.second ?: Color.Black.takeIf { Pc.light })?.let { c -> ColorFilter.tint(c, androidx.compose.ui.graphics.BlendMode.Modulate) },
+                                    modifier = Modifier.fillMaxSize().padding(top = 8.dp),
+                                )
+                            }
+                            Text(b.name, color = CardNameInk, fontSize = 10.sp, maxLines = 1, modifier = Modifier.align(Alignment.TopStart).padding(start = 6.dp, top = 3.dp, end = 4.dp))
+                        }
+                        // over another set they would be copied into: a plus on the corner
+                        if (copies) Box(
+                            Modifier.align(Alignment.TopEnd).offset(8.dp, (-8).dp).size(22.dp).clip(RoundedCornerShape(11.dp)).background(Color(0xFF34C759)),
+                            contentAlignment = Alignment.Center,
+                        ) { Text("+", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold) }
+                    }
+                    drag.set?.let { i ->
+                        Box(Modifier.matchParentSize().clip(RoundedCornerShape(6.dp)).background(CardFill), contentAlignment = Alignment.CenterStart) {
+                            Text(sets.getOrNull(i)?.name.orEmpty(), color = Pc.Accent, fontSize = 12.sp, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 8.dp))
+                        }
                     }
                 }
             }
@@ -306,11 +448,17 @@ private class SetActions(val rename: () -> Unit, val duplicate: () -> Unit, val 
 /** item_brush_group_name: the set's name, 12sp, in a row 43dp high; the one shown in the accent colour. Held, it offers [actions]. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun SetRow(name: String, selected: Boolean, actions: SetActions?, onClick: () -> Unit) {
-    var menu by remember { mutableStateOf(false) }
+private fun SetRow(
+    name: String, selected: Boolean, drag: BrushPanelDrag?, place: Int, over: Boolean, menu: Boolean, closeMenu: () -> Unit,
+    actions: SetActions?, onClick: () -> Unit,
+) {
+    if (drag != null) DisposableEffect(place) { onDispose { drag.setBounds.remove(place) } }
     Box(
         Modifier.fillMaxWidth().height(SetRowHeight)
-            .combinedClickable(onClick = onClick, onLongClick = { if (actions != null) menu = true }),
+            .then(if (drag != null) Modifier.onGloballyPositioned { drag.setBounds[place] = it.boundsInWindow() } else Modifier)
+            .alpha(if (drag?.set == place) 0.3f else 1f)
+            .background(if (over) Pc.Accent.copy(alpha = 0.3f) else Color.Transparent)
+            .clickable(onClick = onClick),
         contentAlignment = Alignment.CenterStart,
     ) {
         Text(
@@ -318,11 +466,11 @@ private fun SetRow(name: String, selected: Boolean, actions: SetActions?, onClic
             maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 4.dp),
         )
         if (actions != null) {
-            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                DropdownMenuItem(text = { Text("Rename") }, onClick = { menu = false; actions.rename() })
-                DropdownMenuItem(text = { Text("Duplicate") }, onClick = { menu = false; actions.duplicate() })
-                DropdownMenuItem(text = { Text("Share") }, onClick = { menu = false; actions.share() })
-                DropdownMenuItem(text = { Text("Delete", color = Color(0xFFFF3A46)) }, onClick = { menu = false; actions.delete() })
+            DropdownMenu(expanded = menu, onDismissRequest = closeMenu) {
+                DropdownMenuItem(text = { Text("Rename") }, onClick = { closeMenu(); actions.rename() })
+                DropdownMenuItem(text = { Text("Duplicate") }, onClick = { closeMenu(); actions.duplicate() })
+                DropdownMenuItem(text = { Text("Share") }, onClick = { closeMenu(); actions.share() })
+                DropdownMenuItem(text = { Text("Delete", color = Color(0xFFFF3A46)) }, onClick = { closeMenu(); actions.delete() })
             }
         }
     }
@@ -332,11 +480,11 @@ private fun SetRow(name: String, selected: Boolean, actions: SetActions?, onClic
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun BrushRow(
-    vm: CanvasViewModel, b: BrushInfo, tints: Pair<Color?, Color?>,
+    vm: CanvasViewModel, b: BrushInfo, tints: Pair<Color?, Color?>, drag: BrushPanelDrag, menuOpen: Boolean, closeMenu: () -> Unit,
     onRename: () -> Unit, onShare: () -> Unit, onDelete: () -> Unit,
 ) {
-    var menu by remember { mutableStateOf(false) }
     val key = "${b.set}-${b.index}"
+    DisposableEffect(key) { onDispose { drag.cellBounds.remove(key) } }
     val preview = vm.previews[key]
     LaunchedEffect(key, preview == null, vm.previewRound) { if (preview == null) vm.loadPreview(b) }
     val selected = vm.highlighted(b)
@@ -344,23 +492,21 @@ private fun BrushRow(
     val tint = (if (selected) tints.second else tints.first) ?: Color.Black.takeIf { Pc.light }
     val shape = RoundedCornerShape(4.dp)
     Box(
-        Modifier.fillMaxWidth().height(BrushRowHeight).clip(shape).background(CardFill)
+        Modifier.fillMaxWidth().height(BrushRowHeight).onGloballyPositioned { drag.cellBounds[key] = it.boundsInWindow() }
+            .alpha(if (drag.brush?.let { "${it.set}-${it.index}" } == key) 0.3f else 1f).clip(shape).background(CardFill)
             .then(if (selected) Modifier.border(1.5.dp, Pc.Accent, shape) else Modifier)
-            .combinedClickable(
-                onClick = {
-                    // the brush in use opens in the studio; another becomes the brush
-                    val inUse = vm.highlighted(b)
-                    vm.chooseBrush(b)
-                    if (inUse) vm.openStudio()
-                },
-                onLongClick = { menu = true },
-            ),
+            .clickable {
+                // the brush in use opens in the studio; another becomes the brush
+                val inUse = vm.highlighted(b)
+                vm.chooseBrush(b)
+                if (inUse) vm.openStudio()
+            },
     ) {
-        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-            DropdownMenuItem(text = { Text("Rename") }, onClick = { menu = false; onRename() })
-            DropdownMenuItem(text = { Text("Duplicate") }, onClick = { menu = false; vm.duplicateBrush(b) })
-            DropdownMenuItem(text = { Text("Share") }, onClick = { menu = false; onShare() })
-            DropdownMenuItem(text = { Text("Delete", color = Color(0xFFFF3A46)) }, onClick = { menu = false; onDelete() })
+        DropdownMenu(expanded = menuOpen, onDismissRequest = closeMenu) {
+            DropdownMenuItem(text = { Text("Rename") }, onClick = { closeMenu(); onRename() })
+            DropdownMenuItem(text = { Text("Duplicate") }, onClick = { closeMenu(); vm.duplicateBrush(b) })
+            DropdownMenuItem(text = { Text("Share") }, onClick = { closeMenu(); onShare() })
+            DropdownMenuItem(text = { Text("Delete", color = Color(0xFFFF3A46)) }, onClick = { closeMenu(); onDelete() })
         }
         preview?.let {
             Image(
