@@ -42,8 +42,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextButton
 import kotlinx.coroutines.launch
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -396,6 +394,7 @@ private fun PaintBrushPanelBody(vm: CanvasViewModel, modifier: Modifier) {
         renaming?.let { r ->
             var text by remember(r) { mutableStateOf(r.text) }
             AlertDialog(
+                containerColor = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF262626), shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
                 onDismissRequest = { renaming = null },
                 title = { Text("Rename") },
                 text = { OutlinedTextField(text, onValueChange = { text = it }, singleLine = true) },
@@ -412,6 +411,7 @@ private fun PaintBrushPanelBody(vm: CanvasViewModel, modifier: Modifier) {
         }
         deleting?.let { (ask, act) ->
             AlertDialog(
+                containerColor = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF262626), shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
                 onDismissRequest = { deleting = null },
                 title = { Text(ask) },
                 confirmButton = { TextButton(onClick = { deleting = null; act() }) { Text("Delete", color = Color(0xFFFF3A46)) } },
@@ -440,15 +440,7 @@ private fun PaintBrushPanelBody(vm: CanvasViewModel, modifier: Modifier) {
                 // more: importing from files
                 Box {
                     FootIcon(R.mipmap.ic_gif_menu, "More", 6.dp, 3.dp, start = 6.dp) { footMenu = true }
-                    DropdownMenu(expanded = footMenu, onDismissRequest = { footMenu = false }) {
-                        DropdownMenuItem(
-                            text = { Text("Import from Files") },
-                            onClick = {
-                                footMenu = false
-                                vm.pickBrushFile?.invoke()
-                            },
-                        )
-                    }
+                    PanelMenu(footMenu, { footMenu = false }, listOf(PanelItem("Import from Files") { footMenu = false; vm.pickBrushFile?.invoke() }))
                 }
             }
         }
@@ -500,12 +492,12 @@ private fun SetRow(
             maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 4.dp),
         )
         if (actions != null) {
-            DropdownMenu(expanded = menu, onDismissRequest = closeMenu) {
-                DropdownMenuItem(text = { Text("Rename") }, onClick = { closeMenu(); actions.rename() })
-                DropdownMenuItem(text = { Text("Duplicate") }, onClick = { closeMenu(); actions.duplicate() })
-                DropdownMenuItem(text = { Text("Share") }, onClick = { closeMenu(); actions.share() })
-                DropdownMenuItem(text = { Text("Delete", color = Color(0xFFFF3A46)) }, onClick = { closeMenu(); actions.delete() })
-            }
+            PanelMenu(menu, closeMenu, listOf(
+                PanelItem("Rename") { closeMenu(); actions.rename() },
+                PanelItem("Duplicate") { closeMenu(); actions.duplicate() },
+                PanelItem("Share") { closeMenu(); actions.share() },
+                PanelItem("Delete", danger = true) { closeMenu(); actions.delete() },
+            ))
         }
     }
 }
@@ -543,13 +535,13 @@ private fun BrushRow(
                 if (inUse) vm.openStudio()
             },
     ) {
-        DropdownMenu(expanded = menuOpen, onDismissRequest = closeMenu) {
-            DropdownMenuItem(text = { Text("Rename") }, onClick = { closeMenu(); onRename() })
-            if (onSelect != null) DropdownMenuItem(text = { Text("Select") }, onClick = { closeMenu(); onSelect() })
-            DropdownMenuItem(text = { Text("Duplicate") }, onClick = { closeMenu(); vm.duplicateBrush(b) })
-            DropdownMenuItem(text = { Text("Share") }, onClick = { closeMenu(); onShare() })
-            DropdownMenuItem(text = { Text("Delete", color = Color(0xFFFF3A46)) }, onClick = { closeMenu(); onDelete() })
-        }
+        PanelMenu(menuOpen, closeMenu, buildList {
+            add(PanelItem("Rename") { closeMenu(); onRename() })
+            if (onSelect != null) add(PanelItem("Select") { closeMenu(); onSelect() })
+            add(PanelItem("Duplicate") { closeMenu(); vm.duplicateBrush(b) })
+            add(PanelItem("Share") { closeMenu(); onShare() })
+            add(PanelItem("Delete", danger = true) { closeMenu(); onDelete() })
+        })
         preview?.let {
             Image(
                 it, contentDescription = null, contentScale = ContentScale.Fit,

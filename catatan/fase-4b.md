@@ -122,3 +122,7 @@
 ## 2026-12-23 — Menu panel kuas bergaya panel
 - `PaintBrushMenus.kt`: `PanelMenu` dan `PanelChoice` menggantikan `DropdownMenu` Material dan dialog daftar (kuas kedua, combine mode). Gaya sama dengan daftar di setelan kuas. Dialog ganti nama/hapus/reset memakai warna dan sudut panel.
 - Belum dikompilasi lokal. Cek di CI.
+
+## 2026-12-24 — Lanjutan menu panel kuas
+- Entri sebelumnya baru separuh terpasang (skrip berhenti di tengah): menu tahan kuas/set, menu impor, dan warna dialog di panel kuas belum ikut. Sekarang sudah.
+- Belum dikompilasi lokal. Cek di CI.
