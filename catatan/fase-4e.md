@@ -83,3 +83,7 @@
 - Centang ada di luar ujung akhir garis, ikut geser dan zoom, tetap di dalam layar.
 - `pour_gradient` memakai dithering supaya transisi panjang tidak bergaris.
 - Garis membaca `viewMatrix` seperti overlay transformasi.
+
+## 2026-12-24: garis gradasi diam di layar
+- Permintaan Ias: garis, ujung, dan centang tidak ikut geser/zoom. Warna yang sudah diisi tetap di gambar.
+- Ganti setting mengisi ulang di tempat yang sama pada gambar; menyeret ujung memakai posisi garis di layar.

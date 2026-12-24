@@ -1486,11 +1486,16 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         private set
     private var gradientLayer: ULong? = null
 
+    /** The line's handles as shown (window points): they stay put while the canvas is moved and zoomed. */
+    var gradientHandles by mutableStateOf<Pair<Offset, Offset>?>(null)
+        private set
+
     /** A new line dragged from window point [from] to [to]: it takes the place of the one being set. */
     fun fillGradient(from: Offset, to: Offset) {
         takeBackGradient()
         // (says why, when the layer takes no paint)
         if (currentTakesChanges(paint = true)) layGradient(from, to)
+        gradientHandles = if (gradientLine != null) from to to else null
         refresh()
         if (layersShown) refreshThumbnails()
     }
