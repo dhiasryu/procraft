@@ -1425,18 +1425,50 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** The colours filled with: [GRADIENT_TO_CLEAR], [GRADIENT_TO_WHITE], or a place in [gradients]. */
     var gradientFillChoice by mutableStateOf(GRADIENT_TO_CLEAR)
 
-    /** The gradient fill's colours as the core takes them: position, red, green, blue, alpha each. */
-    private fun gradientFillStops(): List<Float> {
-        fun stop(at: Float, rgb: Int, alpha: Float) =
-            listOf(at, ((rgb shr 16) and 0xFF) / 255f, ((rgb shr 8) and 0xFF) / 255f, (rgb and 0xFF) / 255f, alpha)
-        val kept = gradients.getOrNull(gradientFillChoice)
-        if (kept != null) return kept.stops.flatMap { (at, argb) -> stop(at, argb.toInt(), 1f) }
-        val colour = colorRgb()
-        val end = if (gradientFillChoice == GRADIENT_TO_WHITE) stop(1f, 0xFFFFFF, 1f) else stop(1f, colour, 0f)
-        return stop(0f, colour, 1f) + end
+    /** The colours picked at the line's two ends (0xRRGGBB), over the chosen ones; none until picked. */
+    var gradientStartRgb by mutableStateOf<Int?>(null)
+    var gradientEndRgb by mutableStateOf<Int?>(null)
+
+    /** Takes colours from the list: those picked at the ends go. */
+    fun chooseGradientColours(choice: Int) {
+        gradientFillChoice = choice
+        gradientStartRgb = null
+        gradientEndRgb = null
     }
 
-    /** The gradient laid and still being set: its line (window points) and layer. None once kept. */
+    /** The colours filled with, in order: position, 0xRRGGBB and opacity of each stop. */
+    private fun gradientFillColours(): List<Triple<Float, Int, Float>> {
+        val kept = gradients.getOrNull(gradientFillChoice)
+        val colour = colorRgb()
+        val chosen = when {
+            kept != null -> kept.stops.sortedBy { it.first }.map { (at, argb) -> Triple(at, argb.toInt() and 0xFFFFFF, 1f) }
+            gradientFillChoice == GRADIENT_TO_WHITE -> listOf(Triple(0f, colour, 1f), Triple(1f, 0xFFFFFF, 1f))
+            else -> listOf(Triple(0f, colour, 1f), Triple(1f, gradientEndRgb ?: gradientStartRgb ?: colour, 0f))
+        }
+        return chosen.mapIndexed { i, stop ->
+            val start = gradientStartRgb
+            val end = gradientEndRgb
+            when {
+                i == 0 && start != null -> Triple(stop.first, start, 1f)
+                i == chosen.lastIndex && end != null -> Triple(stop.first, end, 1f)
+                else -> stop
+            }
+        }
+    }
+
+    /** The colour and opacity at an end of the line, as its square shows it. */
+    fun gradientEndColour(end: Boolean): Pair<Int, Float> {
+        val colours = gradientFillColours()
+        val stop = (if (end) colours.lastOrNull() else colours.firstOrNull()) ?: return 0 to 1f
+        return stop.second to stop.third
+    }
+
+    /** The gradient fill's colours as the core takes them: position, red, green, blue, alpha each. */
+    private fun gradientFillStops(): List<Float> = gradientFillColours().flatMap { (at, rgb, alpha) ->
+        listOf(at, ((rgb shr 16) and 0xFF) / 255f, ((rgb shr 8) and 0xFF) / 255f, (rgb and 0xFF) / 255f, alpha)
+    }
+
+    /** The gradient laid and still being set: its line (canvas pixels, so it follows the view) and layer. None once kept. */
     var gradientLine by mutableStateOf<Pair<Offset, Offset>?>(null)
         private set
     private var gradientLayer: ULong? = null
@@ -1453,7 +1485,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** The gradient being set laid again, as the settings now say. */
     fun refillGradient() {
         val (from, to) = gradientLine ?: return
-        if (takeBackGradient()) layGradient(from, to)
+        if (takeBackGradient()) layGradient(canvasToWindow(from), canvasToWindow(to))
         refresh()
         if (layersShown) refreshThumbnails()
     }
@@ -1476,7 +1508,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         val filled = s.gradientFill(
             from.x, from.y, to.x, to.y, gradientRadial, gradientFillStops(), gradientScope, dropThreshold,
         )
-        gradientLine = if (filled) from to to else null
+        val start = windowToCanvas(from)
+        val end = windowToCanvas(to)
+        gradientLine = if (filled && start != null && end != null) start to end else null
         gradientLayer = layers.firstOrNull { it.current }?.id
         if (!filled) showNotice("Nothing to fill there")
     }

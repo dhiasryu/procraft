@@ -68,3 +68,8 @@
 
 ## 2026-12-24: seret gradasi tidak jalan (hanya jadi coretan)
 - Sebab: `GradientDrag` dipasang hanya jika `vm.panel == null`, padahal nilai kosongnya `Panel.NONE`. Sudah diperbaiki.
+
+## 2026-12-24: gradasi, dua jari dan kotak warna
+- Satu jari menggambar garis atau menggeser ujungnya; dua jari diteruskan ke kanvas (geser, zoom).
+- Kotak warna di kedua ujung; ketuk untuk memilih warna (`CompactColors`). Garis disimpan dalam piksel kanvas, ikut zoom.
+- Belum: titik warna di tengah garis (apk-artwork punya `CtrlPtInfo` tambahan).
