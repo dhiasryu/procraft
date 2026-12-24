@@ -55,7 +55,7 @@ internal val ASLI_PAGES: List<APage> by lazy {
                 s("scatter", "Rotation random", Shown.TWICE),
                 ARow.Pick("rotation_mode", "Rotation mode", listOf("Off", "Stroke direction", "Initial direction", "Pressure", "Stylus tilt")),
             )),
-            ASection("Hollow", listOf(missingSlider("Hollowness"), missingSlider("Hollow opacity"), missingToggle("Hollow opacity independent"))),
+            ASection("Hollow", listOf(s("hollow", "Hollowness"), s("hollow_opacity", "Hollow opacity"), missingToggle("Hollow opacity independent"))),
             ASection("More", listOf(
                 ARow.Pick("shape_filtering", "Shape filtering", FILTER_OPTIONS),
                 ARow.Pick("input_style", "Input style", listOf("Touch only", "Azimuth", "Azimuth and barrel roll")),

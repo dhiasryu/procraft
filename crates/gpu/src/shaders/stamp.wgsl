@@ -35,6 +35,7 @@ struct StampUniform {
     // what its shapes are (the canvas's TipKind): 0 masks, how much each pixel paints; 1 pictures
     // in their own colours; 2 lightness maps, their grey the colour's lightness; 3 gradient maps,
     // their grey a colour between the brush's and the secondary. All but masks RGBA, premultiplied.
+    // (above its low byte: the hollow's reach, then how much paint stays in it, each 0..255)
     tip_kind: u32,
 }
 
@@ -177,10 +178,10 @@ fn lightness_from(colour: vec3<f32>, g: f32, strength: f32) -> vec3<f32> {
 // colour's own, the stronger the further from it); or between the colour and the secondary
 fn tip_colour(colour: vec3<f32>, t: vec4<f32>, strength: f32) -> vec3<f32> {
     let straight = t.rgb / max(t.a, 1e-5);
-    if (su.tip_kind == 1u) {
+    if ((su.tip_kind & 255u) == 1u) {
         return straight;
     }
-    if (su.tip_kind == 2u) {
+    if ((su.tip_kind & 255u) == 2u) {
         return lightness_from(colour, straight.r, strength);
     }
     return mix(colour, su.secondary.rgb, straight.r);
@@ -268,7 +269,7 @@ fn stamp_paint(i: StampOut) -> vec4<f32> {
             t = shape_texel(uv, i.layer);
         }
         var s = t.r;
-        if (su.tip_kind > 0u) {
+        if ((su.tip_kind & 255u) > 0u) {
             // a picture-like tip: as far as it is opaque, in the colour it gives
             s = t.a;
             colour = tip_colour(colour, t, i.finish.x);
@@ -324,6 +325,13 @@ fn stamp_paint(i: StampOut) -> vec4<f32> {
         let down = clamp(i.q.y * i.fill.y * 0.5 + 0.5, 0.0, 1.0);
         let g = 1.0 - i.look.w * (1.0 - down);
         a = a * g * g * g;
+    }
+    // a hollow tip: less paint in from the hole's edge, which is a pixel soft
+    let hole = f32((su.tip_kind >> 8u) & 255u) / 255.0;
+    if (hole > 0.0) {
+        let keep = f32((su.tip_kind >> 16u) & 255u) / 255.0;
+        let soft = 1.0 / max(r, 1.0);
+        a = a * mix(keep, 1.0, smoothstep(hole - soft, hole + soft, length(i.q)));
     }
     // the pressure's bleed, a contrast on the shape and its grain: none of the faint parts, all
     // of the strong ones, and more of both the harder the pen presses

@@ -132,3 +132,9 @@
 - Perbaikan: baris "Scatter" di halaman Line salah terikat ke `scatter` (rotasi); sekarang `jitter_lateral` (sebaran posisi).
 - "Rotation mode" hidup: Off, arah goresan, arah awal (`turn_initial`), tekanan (`turn_pressure`), kemiringan stylus. Dua yang terakhir disebut adalah tambahan engine (`studio.rs`, `stroke.rs`).
 - Engine dan Kotlin belum dikompilasi/dites lokal (crate tidak bisa diunduh). Cek di CI.
+
+## 2026-12-24 — Fase 9 (bagian 4b): ujung berlubang (Hollow)
+- "Hollowness" dan "Hollow opacity" hidup. `hollow`/`hollow_opacity` di setelan kuas; `StrokeStyle` membawanya; dikirim di byte atas `tip_kind` (susunan uniform tidak berubah); `stamp.wgsl` mengurangi cat di tengah ujung.
+- Berlaku untuk Paint/Erase, tidak untuk Smudge dan cat basah. "Hollow opacity independent" masih menunggu.
+- Titik yang bertumpuk rapat bisa menutup lubang: naikkan Spacing untuk melihatnya.
+- Shader dan Rust belum dikompilasi lokal. Cek di CI dan HP.

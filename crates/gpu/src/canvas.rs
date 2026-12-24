@@ -503,6 +503,10 @@ pub struct StrokeStyle {
     /// [`Canvas::use_full_shape`]), and what its shapes are.
     pub full_shape: Option<u64>,
     pub tip_kind: TipKind,
+    /// A hollow tip: how far out from its middle the hole reaches (0..1 of the tip; 0: none),
+    /// and how much of the paint stays in it.
+    pub hollow: f32,
+    pub hollow_opacity: f32,
     /// No shape filtering: the shape image read pixel by pixel, its edges and specks hard.
     pub shape_sharp: bool,
     /// The coarsest mip level a small stamp reads its shape from, so a thin shape keeps its
@@ -635,6 +639,8 @@ impl StrokeStyle {
             grain_side: TEXTURE_SIZE as f32,
             full_shape: None,
             tip_kind: TipKind::Mask,
+            hollow: 0.0,
+            hollow_opacity: 0.0,
             shape_sharp: false,
             shape_lod_cap: SHAPE_LOD_CAP,
             secondary: [1.0, 1.0, 1.0],
@@ -707,6 +713,8 @@ impl StrokeStyle {
             grain_side: TEXTURE_SIZE as f32,
             full_shape: None,
             tip_kind: TipKind::Mask,
+            hollow: brush.setting("hollow").clamp(0.0, 1.0),
+            hollow_opacity: brush.setting("hollow_opacity").clamp(0.0, 1.0),
             shape_sharp: brush.setting("shape_filtering") < 0.5,
             shape_lod_cap: if brush.setting("shape_filtering").round() == 1.0 {
                 SHAPE_LOD_CAP_CLASSIC
@@ -9505,7 +9513,10 @@ impl Canvas {
                         shape_sharp: u32::from(style.shape_sharp),
                         shape_lod_cap: style.shape_lod_cap,
                         grain_side: style.grain_side,
-                        tip_kind: style.tip_kind as u32,
+                        // the hollow goes in the upper bytes (see stamp.wgsl)
+                        tip_kind: style.tip_kind as u32
+                            | (((style.hollow * 255.0).round() as u32) << 8)
+                            | (((style.hollow_opacity * 255.0).round() as u32) << 16),
                         secondary: [style.secondary[0], style.secondary[1], style.secondary[2], 1.0],
                     });
                     let load = if clear { wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT) } else { wgpu::LoadOp::Load };
