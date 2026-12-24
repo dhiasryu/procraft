@@ -73,3 +73,8 @@
 - Satu jari menggambar garis atau menggeser ujungnya; dua jari diteruskan ke kanvas (geser, zoom).
 - Kotak warna di kedua ujung; ketuk untuk memilih warna (`CompactColors`). Garis disimpan dalam piksel kanvas, ikut zoom.
 - Belum: titik warna di tengah garis (apk-artwork punya `CtrlPtInfo` tambahan).
+
+## 2026-12-24: tampilan gradasi disamakan dengan app asli (screenshot Ias)
+- Garis putih tebal, ujung bulat berwarna, centang di tepi kanan (OK/Cancel dihapus; batal lewat undo), bar lebih kecil, "Settings".
+- Panel warna di atas titik yang diketuk, dengan geser transparansi.
+- Belum: eyedropper di panel itu; titik warna di tengah garis.

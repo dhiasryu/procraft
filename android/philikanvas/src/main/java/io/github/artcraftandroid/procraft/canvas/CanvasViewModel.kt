@@ -1428,12 +1428,27 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** The colours picked at the line's two ends (0xRRGGBB), over the chosen ones; none until picked. */
     var gradientStartRgb by mutableStateOf<Int?>(null)
     var gradientEndRgb by mutableStateOf<Int?>(null)
+    var gradientStartAlpha by mutableStateOf<Float?>(null)
+    var gradientEndAlpha by mutableStateOf<Float?>(null)
 
     /** Takes colours from the list: those picked at the ends go. */
     fun chooseGradientColours(choice: Int) {
         gradientFillChoice = choice
         gradientStartRgb = null
         gradientEndRgb = null
+        gradientStartAlpha = null
+        gradientEndAlpha = null
+    }
+
+    /** A colour picked at an end; an end that was wholly see-through is made to show it. */
+    fun pickGradientColour(end: Boolean, rgb: Int) {
+        val seeThrough = gradientEndColour(end).second == 0f
+        if (end) gradientEndRgb = rgb else gradientStartRgb = rgb
+        if (seeThrough) setGradientAlpha(end, 1f)
+    }
+
+    fun setGradientAlpha(end: Boolean, alpha: Float) {
+        if (end) gradientEndAlpha = alpha else gradientStartAlpha = alpha
     }
 
     /** The colours filled with, in order: position, 0xRRGGBB and opacity of each stop. */
@@ -1443,15 +1458,13 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         val chosen = when {
             kept != null -> kept.stops.sortedBy { it.first }.map { (at, argb) -> Triple(at, argb.toInt() and 0xFFFFFF, 1f) }
             gradientFillChoice == GRADIENT_TO_WHITE -> listOf(Triple(0f, colour, 1f), Triple(1f, 0xFFFFFF, 1f))
-            else -> listOf(Triple(0f, colour, 1f), Triple(1f, gradientEndRgb ?: gradientStartRgb ?: colour, 0f))
+            else -> listOf(Triple(0f, colour, 1f), Triple(1f, gradientStartRgb ?: colour, 0f))
         }
-        return chosen.mapIndexed { i, stop ->
-            val start = gradientStartRgb
-            val end = gradientEndRgb
-            when {
-                i == 0 && start != null -> Triple(stop.first, start, 1f)
-                i == chosen.lastIndex && end != null -> Triple(stop.first, end, 1f)
-                else -> stop
+        return chosen.mapIndexed { i, (at, rgb, alpha) ->
+            when (i) {
+                0 -> Triple(at, gradientStartRgb ?: rgb, gradientStartAlpha ?: alpha)
+                chosen.lastIndex -> Triple(at, gradientEndRgb ?: rgb, gradientEndAlpha ?: alpha)
+                else -> Triple(at, rgb, alpha)
             }
         }
     }
@@ -1493,14 +1506,6 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** The gradient being set stays as it is. */
     fun keepGradient() {
         gradientLine = null
-    }
-
-    /** The gradient being set is taken off again. */
-    fun cancelGradient() {
-        takeBackGradient()
-        gradientLine = null
-        refresh()
-        if (layersShown) refreshThumbnails()
     }
 
     private fun layGradient(from: Offset, to: Offset) {

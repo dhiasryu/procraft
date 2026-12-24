@@ -1,9 +1,21 @@
 package io.github.artcraftandroid.procraft.ui
 
 import android.view.MotionEvent
+import kotlin.math.roundToInt
+import androidx.compose.ui.window.PopupPositionProvider
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.IntRect
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.input.pointer.pointerInteropFilter
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalViewConfiguration
@@ -45,6 +57,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
+import io.github.artcraftandroid.procraft.canvas.ColorMode
 import io.github.artcraftandroid.procraft.canvas.GRADIENT_TO_CLEAR
 import io.github.artcraftandroid.procraft.canvas.GRADIENT_TO_WHITE
 import io.github.artcraftandroid.procraft.core.GradientScope
@@ -54,8 +67,8 @@ private val TabFill get() = if (Pc.light) Color(0xFFE0E0E0) else Color(0xFF3A3A3
 private val Ink get() = if (Pc.light) Color(0xFF444444) else Color(0xFFDDDDDD)
 
 private val Scopes = listOf(
-    GradientScope.CURRENT_LAYER to "Current layer",
-    GradientScope.REFERENCE_LAYER to "Reference layer",
+    GradientScope.CURRENT_LAYER to "Current",
+    GradientScope.REFERENCE_LAYER to "Reference",
     GradientScope.ALL_LAYERS to "All layers",
 )
 
@@ -70,6 +83,7 @@ fun PaintGradientBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     // a setting changed (the paint colour too) lays the gradient being set again, once it rests
     LaunchedEffect(
         vm.gradientRadial, vm.gradientScope, vm.gradientFillChoice, vm.colorRgb(), vm.gradientStartRgb, vm.gradientEndRgb,
+        vm.gradientStartAlpha, vm.gradientEndAlpha,
     ) {
         delay(150)
         vm.refillGradient()
@@ -77,36 +91,39 @@ fun PaintGradientBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     // leaving the tool keeps it
     DisposableEffect(Unit) { onDispose { vm.keepGradient() } }
     Box(modifier.fillMaxSize()) {
-        Column(
-            Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 21.dp).width(252.dp)
-                .clip(RoundedCornerShape(8.dp)).background(BarFill).padding(horizontal = 8.dp, vertical = 6.dp),
-        ) {
-            if (vm.gradientLine != null) {
-                Row(Modifier.fillMaxWidth().height(32.dp)) {
-                    listOf<Pair<String, () -> Unit>>("Cancel" to vm::cancelGradient, "OK" to vm::keepGradient).forEach { (name, act) ->
-                        Box(Modifier.weight(1f).fillMaxSize().clickable(onClick = act), contentAlignment = Alignment.Center) {
-                            Text(name, color = if (name == "OK") Pc.Accent else Ink, fontSize = 13.sp)
-                        }
-                    }
+        // the tick that keeps the gradient being set, at the screen's right edge (undo takes it off)
+        if (vm.gradientLine != null) {
+            Box(
+                Modifier.align(Alignment.CenterEnd).padding(end = 16.dp).size(44.dp).clickable { vm.keepGradient() },
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(Modifier.size(22.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) {
+                    Icon(PcIcons.DoneTick, contentDescription = "Done", tint = Color(0xFF777777), modifier = Modifier.requiredSize(24.dp))
                 }
             }
-            Row(Modifier.fillMaxWidth().height(28.dp).clip(RoundedCornerShape(6.dp)).background(TabFill)) {
+        }
+        Column(
+            Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 21.dp).width(210.dp)
+                .clip(RoundedCornerShape(8.dp)).background(BarFill).padding(horizontal = 11.dp, vertical = 7.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Row(Modifier.fillMaxWidth().height(28.dp).clip(RoundedCornerShape(5.dp)).background(TabFill)) {
                 Scopes.forEach { (scope, name) ->
                     val on = vm.gradientScope == scope
                     Box(
-                        Modifier.weight(1f).fillMaxSize().padding(2.dp).clip(RoundedCornerShape(5.dp))
+                        Modifier.weight(1f).fillMaxSize().clip(RoundedCornerShape(5.dp))
                             .background(if (on) BarFill else Color.Transparent).clickable { vm.gradientScope = scope },
                         contentAlignment = Alignment.Center,
                     ) { Text(name, color = if (on) Pc.Accent else Ink, fontSize = 11.sp, maxLines = 1) }
                 }
             }
-            Row(Modifier.fillMaxWidth().height(52.dp)) {
-                Box(Modifier.weight(1f)) { Kind("Linear", !vm.gradientRadial, Brush.linearGradient(listOf(Color(0xFF1E88E5), Color(0xFF0D47A1)))) { vm.gradientRadial = false } }
-                Box(Modifier.weight(1f)) { Kind("Radial", vm.gradientRadial, Brush.radialGradient(listOf(Color(0xFFBBBBBB), Color(0xFF444444)))) { vm.gradientRadial = true } }
-                Box(Modifier.weight(1f).fillMaxSize().clickable { colours = true }) {
+            Row(Modifier.height(46.dp)) {
+                Box(Modifier.width(48.dp)) { Kind("Linear", !vm.gradientRadial, Brush.linearGradient(listOf(Color(0xFF1E88E5), Color(0xFF0D47A1)))) { vm.gradientRadial = false } }
+                Box(Modifier.width(48.dp)) { Kind("Radial", vm.gradientRadial, Brush.radialGradient(listOf(Color(0xFFBBBBBB), Color(0xFF444444)))) { vm.gradientRadial = true } }
+                Box(Modifier.width(48.dp).fillMaxSize().clickable { colours = true }) {
                     Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("\u2699", color = Ink, fontSize = 24.sp, textAlign = TextAlign.Center)
-                        Text("Colors", color = Ink, fontSize = 10.sp, maxLines = 1)
+                        Text("\u2699", color = Ink, fontSize = 18.sp, textAlign = TextAlign.Center)
+                        Text("Settings", color = Ink, fontSize = 9.sp, maxLines = 1)
                     }
                 }
             }
@@ -144,7 +161,7 @@ private class GradientTouch {
 /**
  * The canvas while the gradient fill is open: one finger draws the gradient's line (or moves one of
  * its ends), lifting fills; two fingers move and zoom the canvas as usual. The line's ends carry
- * squares of their colours, a tap on one picks another.
+ * round ends in their colours, a tap on one picks another.
  */
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -214,27 +231,76 @@ fun GradientDrag(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             },
     ) {
         val (a, b) = drawn ?: kept() ?: return@Canvas
-        drawLine(Color.Black, a, b, 3.dp.toPx())
-        drawLine(Color.White, a, b, 1.dp.toPx())
+        // as the original draws it: a broad white line, a round end in each colour
+        drawLine(Color.Black, a, b, 18.dp.toPx(), StrokeCap.Round)
+        drawLine(Color.White, a, b, 16.5.dp.toPx(), StrokeCap.Round)
         listOf(a to false, b to true).forEach { (point, end) ->
             val (rgb, alpha) = vm.gradientEndColour(end)
-            fun square(side: Float, colour: Color) = drawRoundRect(
-                colour, point - Offset(side / 2f, side / 2f), Size(side, side), CornerRadius(4.dp.toPx()),
-            )
-            square(28.dp.toPx(), Color.Black)
-            square(26.dp.toPx(), Color.White)
-            // a see-through end shows grey under its colour
-            square(20.dp.toPx(), Color(0xFFBBBBBB))
-            square(20.dp.toPx(), Color(0xFF000000 or rgb.toLong()).copy(alpha = alpha))
+            drawCircle(Color.Black, 10.dp.toPx(), point)
+            drawCircle(Color.White, 9.2.dp.toPx(), point)
+            drawCircle(Color(0xFF000000 or rgb.toLong()).copy(alpha = alpha), 9.2.dp.toPx(), point)
         }
     }
     picking?.let { i ->
-        val held = remember(i) {
-            HeldColor(vm.gradientEndColour(i == 1).first) { if (i == 1) vm.gradientEndRgb = it else vm.gradientStartRgb = it }
+        val line = kept()
+        if (line != null) EndColours(vm, i == 1, (if (i == 1) line.second else line.first) + origin) { picking = null }
+    }
+}
+
+/** The colour panel of one end of the line, over that end (under it, where there is no room above). */
+@Composable
+private fun EndColours(vm: CanvasViewModel, end: Boolean, point: Offset, onDismiss: () -> Unit) {
+    val held = remember(end) { HeldColor(vm.gradientEndColour(end).first) { vm.pickGradientColour(end, it) } }
+    var mode by remember { mutableStateOf(ColorMode.DISC) }
+    var above by remember { mutableStateOf(true) }
+    var arrow by remember { mutableStateOf(CompactColorsWidth / 2) }
+    val density = LocalDensity.current
+    val gap = with(density) { 12.dp.roundToPx() }
+    val place = object : PopupPositionProvider {
+        override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize, layoutDirection: LayoutDirection, popupContentSize: IntSize): IntOffset {
+            val x = (point.x.roundToInt() - popupContentSize.width / 2).coerceIn(0, (windowSize.width - popupContentSize.width).coerceAtLeast(0))
+            val over = point.y.roundToInt() - gap - popupContentSize.height
+            above = over >= 0
+            arrow = with(density) { (point.x - x).toDp() }
+            val y = if (over >= 0) over else (point.y.roundToInt() + gap).coerceAtMost((windowSize.height - popupContentSize.height).coerceAtLeast(0))
+            return IntOffset(x, y)
         }
-        Popup(alignment = Alignment.Center, onDismissRequest = { picking = null }, properties = PopupProperties(focusable = true)) {
-            CompactColors(vm, held, arrowX = CompactColorsWidth / 2, modifier = Modifier.padding(24.dp), side = ArrowSide.BOTTOM)
+    }
+    Popup(popupPositionProvider = place, onDismissRequest = onDismiss, properties = PopupProperties(focusable = true)) {
+        Popover(CompactColorsWidth, arrow, fill = Color(0xF21E1E1E), corner = 8.dp, side = if (above) ArrowSide.BOTTOM else ArrowSide.TOP) {
+            Text("Colors", color = Pc.PanelTitle, fontSize = 17.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 16.dp, top = 9.dp, bottom = 4.dp))
+            CompactBody(vm, held, mode)
+            Opacity(vm.gradientEndColour(end), { vm.setGradientAlpha(end, it) })
+            CompactTabs(mode) { mode = it }
         }
+    }
+}
+
+/** How see-through the end is: a track from nothing to its colour, and the percent. */
+@Composable
+private fun Opacity(colour: Pair<Int, Float>, onChange: (Float) -> Unit) {
+    val (rgb, alpha) = colour
+    val solid = Color(0xFF000000 or rgb.toLong())
+    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Canvas(
+            Modifier.weight(1f).height(22.dp)
+                .pointerInput(Unit) { detectTapGestures { onChange((it.x / size.width).coerceIn(0f, 1f)) } }
+                .pointerInput(Unit) {
+                    detectHorizontalDragGestures { change, _ ->
+                        change.consume()
+                        onChange((change.position.x / size.width).coerceIn(0f, 1f))
+                    }
+                },
+        ) {
+            val round = CornerRadius(5.dp.toPx())
+            drawRoundRect(Color(0xFFBBBBBB), cornerRadius = round)
+            drawRoundRect(Brush.horizontalGradient(listOf(solid.copy(alpha = 0f), solid)), cornerRadius = round)
+            val half = size.height / 2f
+            val at = Offset(half + alpha * (size.width - size.height), half)
+            drawCircle(Color.White, half, at)
+            drawCircle(solid, half - 3.dp.toPx(), at)
+        }
+        Text("${(alpha * 100).roundToInt()}%", color = Ink, fontSize = 11.sp, textAlign = TextAlign.End, modifier = Modifier.width(38.dp))
     }
 }
 
