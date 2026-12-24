@@ -635,7 +635,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                 AdjustmentMenu(vm, maxWidth, maxHeight)
             }
             // the adjustment's own panel rises from below the screen, and drops away (Liquify's is a piece of its own)
-            val bottomPanel = vm.adjustment?.takeIf { !vm.barsHidden && it in BottomPanels && (!PAINT_FRAME || it == Adjustment.LIQUIFY || it == Adjustment.PLUGIN) }
+            val bottomPanel = vm.adjustment?.takeIf { !vm.barsHidden && it in BottomPanels && (!PAINT_FRAME || it == Adjustment.LIQUIFY ) }
             val shownPanel = androidx.compose.runtime.remember { arrayOfNulls<Adjustment>(1) }
             if (bottomPanel != null) shownPanel[0] = bottomPanel
             val bottomPiece = if (shownPanel[0] == Adjustment.LIQUIFY) io.github.artcraftandroid.procraft.core.LayoutPiece.LIQUIFY else io.github.artcraftandroid.procraft.core.LayoutPiece.ADJUSTING
@@ -661,7 +661,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             // Recolor's panel floats as an adjustment's controls do
             if (PAINT_FRAME && !vm.barsHidden && vm.adjustment != null && vm.adjustment != Adjustment.LIQUIFY) {
                 // a plugin's sliders are still the old panel at the bottom, so its head goes at the top
-                val place = if (vm.adjustment == Adjustment.PLUGIN) Alignment.TopCenter else Alignment.BottomCenter
+                val place = Alignment.BottomCenter
                 PaintAdjustPanel(vm, Modifier.align(place).padding(vertical = 20.dp))
             }
             FloatableBottom(vm, io.github.artcraftandroid.procraft.core.LayoutPiece.ADJUSTING, vm.recoloring && !vm.barsHidden) { RecolorPanel(vm, Modifier) }
