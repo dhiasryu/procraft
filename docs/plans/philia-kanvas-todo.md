@@ -63,14 +63,14 @@ Sudah, dan dicoba Ias di HP:
 - [x] Tombol + kuas ganda (chip 1/2, combine mode, uncombine).
 - [x] Tombol alat toggle (tekan lagi untuk keluar).
 
-Sudah ditulis, BELUM dikonfirmasi Ias di HP:
-- [ ] Popup dan menu panel kuas ikut tema gelap/terang, bergaya panel (`PaintBrushMenus.kt`).
-- [ ] Set kuas Philia lama dihapus sekali (`delete_shipped_sets`, penanda `old_sets_removed_v1`).
-- [ ] Pilih banyak kuas (menu tahan > Select) dan daftar set menggulir sendiri saat menyeret.
-- [ ] Engine: Rotation random dan Rotation mode; Scatter (Line) diperbaiki jadi sebaran posisi.
-- [ ] Engine: Hollowness, Hollow opacity; Two axes; Minimum pressure (warna); Fade in and out (jari).
-- [ ] Engine: Depth (wet edge), Brightness (edge blend), Random offset mode per nib. Rumus Depth/Brightness perkiraan.
-- [ ] Saklar judul seksi (Scatter, Taper, Texture, Edge blend, Wet edge, Color mix, dan lain-lain).
+Sudah, dikonfirmasi Ias bekerja baik 2026-12-24 (build hijau):
+- [x] Popup dan menu panel kuas ikut tema gelap/terang, bergaya panel (`PaintBrushMenus.kt`).
+- [x] Set kuas Philia lama dihapus sekali (`delete_shipped_sets`, penanda `old_sets_removed_v1`).
+- [x] Pilih banyak kuas (menu tahan > Select) dan daftar set menggulir sendiri saat menyeret.
+- [x] Engine: Rotation random dan Rotation mode; Scatter (Line) diperbaiki jadi sebaran posisi.
+- [x] Engine: Hollowness, Hollow opacity; Two axes; Minimum pressure (warna); Fade in and out (jari).
+- [x] Engine: Depth (wet edge), Brightness (edge blend), Random offset mode per nib. Rumus Depth/Brightness perkiraan.
+- [x] Saklar judul seksi (Scatter, Taper, Texture, Edge blend, Wet edge, Color mix, dan lain-lain).
 
 Belum:
 - [ ] Baris masih redup: Ribbon (perlu cara gambar goresan baru), Count (Render), Apply per nib, Flow smoothing, Brush engine, Hollow opacity independent, Shape assist color.

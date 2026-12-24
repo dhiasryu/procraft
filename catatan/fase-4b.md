@@ -154,3 +154,6 @@
 
 ## 2026-12-24 — Fase 4b ditutup
 - Daftar sudah/belum ada di `docs/plans/philia-kanvas-todo.md`, bagian "Fase 4b".
+
+## 2026-12-24 — Konfirmasi Ias
+- Build terakhir hijau; semua yang sebelumnya belum dikonfirmasi bekerja baik di HP.
