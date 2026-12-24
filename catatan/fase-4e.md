@@ -65,3 +65,6 @@
 - Sebab: isi kedua mencari area di atas gradasi pertama, jadi hanya pita sempit yang berubah. Ganti setting juga tidak mengisi ulang.
 - Sekarang gradasi tetap "terbuka" (seperti titik kontrol apk-artwork): ganti Linear/Radial/cakupan/warna langsung mengisi ulang, seret lagi mengganti garis, ada Cancel dan OK.
 - Belum: seret titik ujung satu per satu, ketuk titik untuk ganti warnanya.
+
+## 2026-12-24: seret gradasi tidak jalan (hanya jadi coretan)
+- Sebab: `GradientDrag` dipasang hanya jika `vm.panel == null`, padahal nilai kosongnya `Panel.NONE`. Sudah diperbaiki.

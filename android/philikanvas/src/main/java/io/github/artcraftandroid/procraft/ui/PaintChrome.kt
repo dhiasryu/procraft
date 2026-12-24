@@ -179,7 +179,7 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         }
         // (the selection tool's dim is the engine's: it covers the canvas whenever nothing is selected)
         // under the bars and panels: the drag that fills with a gradient
-        if (vm.gradientOpen && !vm.selecting && vm.panel == null && !(layersOpen && !layersPinned)) GradientDrag(vm)
+        if (vm.gradientOpen && !vm.selecting && vm.panel == Panel.NONE && !(layersOpen && !layersPinned)) GradientDrag(vm)
         PaintLeftBar(
             vm, order.filter { it in on }.map { BarTool.valueOf(it) },
             Modifier.align(Alignment.CenterStart).onGloballyPositioned { vm.sideBarOnWindow = it.boundsInWindow() },
