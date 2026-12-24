@@ -1053,6 +1053,8 @@ pub struct StrokeBuilder {
     pad: Option<bool>,
     /// The samples say nothing of how the pen is turned (the library's sample stroke).
     no_azimuth: bool,
+    /// The way the stroke set out, once it has moved (stamps turned by it hold it).
+    first_direction: Option<f32>,
     /// A gap drawn that the last input segment ended before reaching: the next one goes on
     /// with it.
     pending_gap: Option<f32>,
@@ -1651,6 +1653,7 @@ impl StrokeBuilder {
             exact: false,
             pad: None,
             no_azimuth: false,
+            first_direction: None,
             pending_gap: None,
             stroke_shift: Tint::NONE,
             stroke_secondary: 0.0,
@@ -3561,6 +3564,16 @@ impl StrokeBuilder {
         // stroke, which is for touch; relative to the stroke, it turns from the stroke's way
         let follow = self.follow();
         let made_turn = self.made_turn();
+        let way = if self.brush.setting("turn_initial") >= 0.5 {
+            *self.first_direction.get_or_insert(self.direction)
+        } else {
+            self.direction
+        };
+        let by_pressure = if self.brush.setting("turn_pressure") >= 0.5 {
+            pressure.clamp(0.0, 1.0) * std::f32::consts::TAU
+        } else {
+            0.0
+        };
         for _ in 0..count {
             let size = 1.0 - shape.size_jitter.clamp(0.0, 1.0) * size_jitter_by * self.random.next();
             let fade = 1.0 - shape.opacity_jitter.clamp(0.0, 1.0) * opacity_jitter_by * self.random.next();
@@ -3584,8 +3597,8 @@ impl StrokeBuilder {
             // follows the stroke's way or the pen's, which are told as they go on the canvas)
             let by_pen = if shape.follow_azimuth && !self.no_azimuth { 1.0 } else { 0.0 };
             let turned =
-                self.stroke_turn - self.screen_turn + follow * self.direction + (1.0 - follow - by_pen) * made_turn;
-            let mut own = shape.rotation;
+                self.stroke_turn - self.screen_turn + follow * way + (1.0 - follow - by_pen) * made_turn;
+            let mut own = shape.rotation + by_pressure;
             if shape.follow_azimuth && !self.no_azimuth {
                 own += p.azimuth;
             }
@@ -7782,5 +7795,14 @@ mod tests {
             }
         }
         assert!(grew.is_empty(), "a frame's look ahead grew with the stroke: {grew:?}");
+    }
+
+    #[test]
+    fn the_rotation_mode_reads_back_as_set() {
+        let mut b = Brush::round_pen();
+        for mode in 0..=4 {
+            b.set_setting("rotation_mode", mode as f32);
+            assert_eq!(b.setting("rotation_mode"), mode as f32);
+        }
     }
 }

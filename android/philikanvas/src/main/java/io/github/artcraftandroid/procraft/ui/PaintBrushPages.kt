@@ -52,8 +52,8 @@ internal val ASLI_PAGES: List<APage> by lazy {
             ASection(null, listOf(studio(StudioControl.Source("Shape Source", SourceKind.SHAPE)), studio(StudioControl.Roundness))),
             ASection("Angle", listOf(
                 s("shape_rotation", "Rotation", Shown.FOLLOW),
-                missingSlider("Rotation random"),
-                ARow.Missing("Rotation mode", MissingKind.PICK, listOf("Off", "Stroke direction", "Initial direction", "Pressure", "Stylus tilt")),
+                s("scatter", "Rotation random", Shown.TWICE),
+                ARow.Pick("rotation_mode", "Rotation mode", listOf("Off", "Stroke direction", "Initial direction", "Pressure", "Stylus tilt")),
             )),
             ASection("Hollow", listOf(missingSlider("Hollowness"), missingSlider("Hollow opacity"), missingToggle("Hollow opacity independent"))),
             ASection("More", listOf(
@@ -73,14 +73,14 @@ internal val ASLI_PAGES: List<APage> by lazy {
             ASection("Dynamics", listOf(s("jitter_size", "Size random"), s("jitter_opacity", "Flow random"), s("spacing_jitter", "Spacing random"))),
             ASection("Jitter correction", listOf(s("streamline", "Smoothing"), s("stabilization", "Stabilization"), s("motion_filtering", "Motion filtering"))),
             ASection("Scatter", listOf(
-                s("scatter", "Scatter", Shown.TWICE), missingToggle("Two axes"), s("count", "Count", Shown.COUNT), s("count_jitter", "Count random"),
-            ), drives = ASwitch(listOf("scatter", "count_jitter"), 0.5f)),
+                s("jitter_lateral", "Scatter"), missingToggle("Two axes"), s("count", "Count", Shown.COUNT), s("count_jitter", "Count random"),
+            ), drives = ASwitch(listOf("jitter_lateral", "count_jitter"), 0.5f)),
             ASection("Taper", listOf(
                 studio(StudioControl.TaperBar("pen_taper_start", "pen_taper_end", "pen_taper_link")),
                 s("pen_taper_size", "Size strength"), s("pen_taper_opacity", "Opacity strength"), t("pen_tip_animation", "Tail animation"),
             ), drives = ASwitch(listOf("pen_taper_start", "pen_taper_end"), 0.3f)),
             ASection("More", listOf(
-                s("jitter_lateral", "Jitter lateral"), s("jitter_linear", "Jitter linear"), s("falloff", "Fall off"),
+                s("jitter_linear", "Jitter linear"), s("falloff", "Fall off"),
                 s("streamline_pressure", "Streamline pressure"), s("motion_expression", "Motion expression"),
                 s("pen_taper_pressure", "Taper pressure"), s("pen_taper_tip", "Taper tip", Shown.TIP),
                 studio(StudioControl.TaperBar("touch_taper_start", "touch_taper_end", "touch_taper_link")),

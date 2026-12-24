@@ -8050,6 +8050,11 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     fun setStudio(key: String, value: Float) {
         studioValues[key] = value
         session?.setStudioSetting(key, value)
+        // one setting of these two writes the other: read them again
+        if (key == "rotation_mode" || key == "input_style" || key == "shape_rotation") session?.let { s ->
+            val keys = listOf("rotation_mode", "input_style", "shape_rotation")
+            s.studioSettings(keys).forEachIndexed { i, v -> studioValues[keys[i]] = v }
+        }
         // the spacing sets how big the brush may be, so where the size controls sit
         if (key == "spacing") session?.let { s ->
             val keys = listOf("max_size", "min_size", "most_size")

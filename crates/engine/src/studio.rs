@@ -245,6 +245,7 @@ impl Brush {
                 self.extra.get(key).copied().unwrap_or_else(|| self.setting(&lateral))
             }
             "tilt_opacity" => self.tilt.opacity,
+            "rotation_mode" => self.rotation_mode(),
             "tilt_size" => self.tilt.size,
             "max_size" => self.size_control(self.max_size),
             // read only: the size the size controls reach at their end, for showing them
@@ -345,6 +346,7 @@ impl Brush {
             "min_size" => self.min_size = self.size_from_control(unit).min(self.max_size),
             "max_opacity" => self.max_opacity = unit,
             "min_opacity" => self.min_opacity = unit,
+            "rotation_mode" => self.set_rotation_mode(value.round().clamp(0.0, 4.0) as u8),
             // choices of three, kept by their place in the list
             "shape_filtering" | "grain_filtering" | "cursor_outline" | "hover_fill" | "relative_to_stroke" => {
                 self.extra.insert(key.to_owned(), value.round().clamp(0.0, 2.0));
@@ -371,6 +373,29 @@ impl Brush {
             .filter(|&(k, v)| (v - shipped.setting(k)).abs() > 1e-6)
             .map(|(k, v)| (k.to_owned(), v))
             .collect()
+    }
+
+    /// What turns the stamps: 0 nothing, 1 the stroke's way, 2 the way it set out in, 3 the
+    /// pressure, 4 the pen's lean.
+    fn rotation_mode(&self) -> f32 {
+        if self.shape.follow_azimuth {
+            4.0
+        } else if self.setting("turn_pressure") >= 0.5 {
+            3.0
+        } else if self.shape.follow == 0.0 {
+            0.0
+        } else if self.setting("turn_initial") >= 0.5 {
+            2.0
+        } else {
+            1.0
+        }
+    }
+
+    fn set_rotation_mode(&mut self, mode: u8) {
+        self.set_setting("input_style", if mode == 4 { 1.0 } else { 0.0 });
+        self.shape.follow = if mode == 1 || mode == 2 { 1.0 } else { 0.0 };
+        self.extra.insert("turn_initial".to_owned(), flag(mode == 2));
+        self.extra.insert("turn_pressure".to_owned(), flag(mode == 3));
     }
 
     fn extra_or(&self, key: &str, start: f32) -> f32 {

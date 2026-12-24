@@ -126,3 +126,9 @@
 ## 2026-12-24 — Lanjutan menu panel kuas
 - Entri sebelumnya baru separuh terpasang (skrip berhenti di tengah): menu tahan kuas/set, menu impor, dan warna dialog di panel kuas belum ikut. Sekarang sudah.
 - Belum dikompilasi lokal. Cek di CI.
+
+## 2026-12-24 — Fase 9 (bagian 4b): rotasi ujung kuas
+- "Rotation random" hidup: setelan engine `scatter` memang rotasi acak per ujung.
+- Perbaikan: baris "Scatter" di halaman Line salah terikat ke `scatter` (rotasi); sekarang `jitter_lateral` (sebaran posisi).
+- "Rotation mode" hidup: Off, arah goresan, arah awal (`turn_initial`), tekanan (`turn_pressure`), kemiringan stylus. Dua yang terakhir disebut adalah tambahan engine (`studio.rs`, `stroke.rs`).
+- Engine dan Kotlin belum dikompilasi/dites lokal (crate tidak bisa diunduh). Cek di CI.
