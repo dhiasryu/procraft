@@ -26,6 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -52,7 +53,6 @@ import io.github.artcraftandroid.procraft.R
 import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
 import io.github.artcraftandroid.procraft.canvas.label
 import io.github.artcraftandroid.procraft.canvas.paintable
-import io.github.artcraftandroid.procraft.canvas.swiped
 import io.github.artcraftandroid.procraft.core.Adjustment
 import io.github.artcraftandroid.procraft.core.ChromaticKind
 import io.github.artcraftandroid.procraft.core.GlitchKind
@@ -63,7 +63,9 @@ import io.github.artcraftandroid.procraft.core.PluginControl
 import io.github.artcraftandroid.procraft.core.pluginSliderAlong
 import io.github.artcraftandroid.procraft.core.pluginSliderAt
 import io.github.artcraftandroid.procraft.core.pluginSliderShown
+import kotlin.math.cos
 import kotlin.math.roundToInt
+import kotlin.math.sin
 
 // Phase 4f, step 2: the original's filter setting panel (screenshots f4f-*.jpg). A head with the filter's
 // name (tapped, the filter list), its own buttons, the eye (held: the layer as it was), layer or brush
@@ -74,6 +76,9 @@ private val AdjField = Color(0xFF2A2A2A)
 private val AdjInk = Color(0xFFDDDDDD)
 private val AdjDim = Color(0xFF999999)
 private val AdjBlue = Color(0xFF3399FF)
+
+/** crates/core adjust.rs MOTION_DRAG_PT: how far a motion blur's drag goes for its whole amount. */
+private const val MotionDragPt = 500f
 
 @Composable
 fun PaintAdjustPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
@@ -91,6 +96,7 @@ fun PaintAdjustPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     ) {
         AdjHead(vm, a) { picking = true }
         AdjBody(vm, a)
+        AdjAmount(vm, a)
     }
 }
 
@@ -255,7 +261,6 @@ private fun AdjBody(vm: CanvasViewModel, a: Adjustment) {
                     }
                 }
             }
-            AdjAmount(vm)
         }
         Adjustment.GLITCH -> {
             val kinds = listOf(GlitchKind.ARTIFACT, GlitchKind.WAVE, GlitchKind.SIGNAL, GlitchKind.DIVERGE)
@@ -301,12 +306,10 @@ private fun AdjBody(vm: CanvasViewModel, a: Adjustment) {
         Adjustment.HALFTONE -> {
             val kinds = listOf(HalftoneKind.FULL_COLOR, HalftoneKind.SCREEN_PRINT, HalftoneKind.NEWSPAPER)
             AdjChoices(listOf("Full Color", "Screen Print", "Newspaper"), kinds.indexOf(vm.halftoneKind)) { vm.chooseHalftoneKind(kinds[it]) }
-            AdjAmount(vm)
         }
         Adjustment.PERSPECTIVE_BLUR -> {
             val kinds = listOf(PerspectiveKind.POSITIONAL, PerspectiveKind.DIRECTIONAL)
             AdjChoices(listOf("Positional", "Directional"), kinds.indexOf(vm.perspectiveKind)) { vm.choosePerspectiveKind(kinds[it]) }
-            AdjAmount(vm)
         }
         Adjustment.CHROMATIC_ABERRATION -> {
             val kinds = listOf(ChromaticKind.PERSPECTIVE, ChromaticKind.DISPLACE)
@@ -318,17 +321,52 @@ private fun AdjBody(vm: CanvasViewModel, a: Adjustment) {
                     AdjSlider(name, values.getOrElse(k) { 0f }, Modifier.weight(1f)) { vm.setChromaValue(k, it) }
                 }
             }
-            AdjAmount(vm)
         }
-        else -> AdjAmount(vm)
+        else -> {}
     }
 }
 
-/** The amount of the filters set by sliding on the canvas: shown, not dragged here. */
+/**
+ * The amount of the filters that were set by sliding on the canvas, as a slider. It goes through the
+ * same calls a slide does (crates/core adjusting.rs), then the view model reads the values back.
+ */
 @Composable
-private fun AdjAmount(vm: CanvasViewModel) {
-    if (vm.adjustment?.swiped != true) return
-    Text("Amount ${(vm.adjustAmount * 100).roundToInt()}%  (slide on the canvas)", color = AdjDim, fontSize = 12.sp)
+private fun AdjAmount(vm: CanvasViewModel, a: Adjustment) {
+    // a motion blur's way, in turns from pointing right
+    var turn by remember { mutableFloatStateOf(0f) }
+    val density = LocalDensity.current.density
+    fun motion(amount: Float, way: Float) {
+        val far = amount * MotionDragPt * density
+        val angle = way * 2f * Math.PI.toFloat()
+        vm.session?.adjustmentMotion(far * cos(angle), far * sin(angle))
+        vm.adjustTouched()
+    }
+    when (a) {
+        Adjustment.MOTION_BLUR -> {
+            AdjSlider("Amount", vm.adjustAmount, Modifier.fillMaxWidth()) { motion(it, turn) }
+            AdjSlider("Angle", turn, Modifier.fillMaxWidth(), shown = "${(turn * 360f).roundToInt()}\u00B0") {
+                turn = it
+                motion(vm.adjustAmount, it)
+            }
+        }
+        Adjustment.GAUSSIAN_BLUR, Adjustment.SHARPEN, Adjustment.NOISE, Adjustment.BLOOM, Adjustment.HALFTONE,
+        Adjustment.GRADIENT_MAP, Adjustment.GLITCH, Adjustment.PERSPECTIVE_BLUR, Adjustment.CHROMATIC_ABERRATION,
+        -> {
+            val displace = a == Adjustment.CHROMATIC_ABERRATION && vm.chromaKind == ChromaticKind.DISPLACE
+            AdjSlider("Amount", vm.adjustAmount, Modifier.fillMaxWidth()) {
+                val step = it - vm.adjustAmount
+                if (displace) {
+                    // its amount is how far the fringes moved: a quarter of the window's short side is all of it
+                    val whole = minOf(vm.windowSize.x, vm.windowSize.y) / 4f
+                    vm.session?.adjustmentChromaDrag(step * whole, 0f, true)
+                } else {
+                    vm.session?.adjustmentAmountBy(step)
+                }
+                vm.adjustTouched()
+            }
+        }
+        else -> {}
+    }
 }
 
 @Composable
