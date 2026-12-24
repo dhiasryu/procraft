@@ -5,6 +5,7 @@ import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
@@ -28,6 +29,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -71,7 +73,8 @@ import kotlinx.coroutines.launch
 
 // One row of the layer manager (item_layer.xml) and its swipes. The row follows the finger: to the right it
 // pulls against a spring and goes back when let go, without bouncing (selecting the layer if pulled far enough),
-// to the left it draws Duplicate and Delete in behind it.
+// to the left it draws Duplicate and Delete in behind it. A mask has no row of its own: its thumbnail stands
+// beside its layer's.
 
 private val RowHeight = 52.dp
 private val GroupHeight = 40.dp
@@ -84,12 +87,15 @@ private val PullSelects = 32.dp
 
 private val PanelFill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF2F2F2F)
 private val PanelInk get() = if (Pc.light) Color(0xFF444444) else Color(0xFFDDDDDD)
-private val PanelLine get() = if (Pc.light) Color(0xFFD9D9D9) else Color(0xFF3D3D3D)
+private val PanelLine get() = if (Pc.light) Color(0xFFD9D9D9) else Color(0xFF424242)
 private val CurrentFill = Color(0xFF0079FF)
 private val PickedFill = Color(0xFF3F4E5F)
 private val CopyFill = Color(0xFF555555)
 private val DeleteFill = Color(0xFFB35F45)
 private val CheckerGrey = Color(0xFFEBEBEB)
+
+/** What a tap on each mask does, as the panel gave it to the mask's (unseen) row. */
+private val maskTaps = mutableMapOf<ULong, () -> Unit>()
 
 /** The white and light grey squares behind a thumbnail's clear parts, as the original's. */
 private fun Modifier.checker(): Modifier = background(Color.White).drawBehind {
@@ -106,7 +112,8 @@ private fun Modifier.checker(): Modifier = background(Color.White).drawBehind {
 /**
  * item_layer: the eye (tapped, shown or hidden; held, shown alone), a line, the thumbnail and the name; a group has
  * its arrow and then its folder. A tap makes it current (the current one's, its settings), held and dragged it
- * changes place, swiped right it is selected, swiped left it shows Duplicate and Delete.
+ * changes place, swiped right it is selected, swiped left it shows Duplicate and Delete. A masked layer has its
+ * mask's thumbnail too: tapped, the mask is current (again, its settings); held, the mask is off or on.
  */
 @Composable
 internal fun PaintLayerRow(
@@ -129,9 +136,16 @@ internal fun PaintLayerRow(
 ) {
     val group = l.kind == LayerType.GROUP
     val mask = l.kind == LayerType.MASK
+    if (mask) {
+        // drawn beside its layer: only what a tap on it does is kept
+        SideEffect { maskTaps[l.id] = onTap }
+        return
+    }
+    val itsMask = if (group) null else vm.layers.firstOrNull { it.kind == LayerType.MASK && it.parent == l.id }
+    val maskCurrent = itsMask?.current == true
     // the highlight starts after the eye's column, as the original's
-    val fill = if (l.current) CurrentFill else if (l.picked) PickedFill else PanelFill
-    val ink = if (l.current || l.picked) Color.White else PanelInk
+    val fill = if (l.current || maskCurrent) CurrentFill else if (l.picked) PickedFill else PanelFill
+    val ink = if (l.current || maskCurrent || l.picked) Color.White else PanelInk
     val height = if (group) GroupHeight else RowHeight
     // the long-press block lives as long as the row: it must call what is current, not what was first given
     val dragStarted by rememberUpdatedState(onDragStart)
@@ -140,9 +154,9 @@ internal fun PaintLayerRow(
     val dragCancelled by rememberUpdatedState(onDragCancel)
     // tv_mutil_count: how many layers go with the one held
     var carried by remember(l.id) { mutableStateOf(0) }
-    val reference = !mask && vm.layerOptions(l).any { it.option == LayerOption.REFERENCE && it.switchOn == true }
+    val reference = vm.layerOptions(l).any { it.option == LayerOption.REFERENCE && it.switchOn == true }
 
-    val buttons = if (mask) SwipeWidth else SwipeWidth * 2
+    val buttons = SwipeWidth * 2
     val density = LocalDensity.current
     val buttonsPx = with(density) { buttons.toPx() }
     val limitPx = with(density) { PullLimit.toPx() }
@@ -195,11 +209,10 @@ internal fun PaintLayerRow(
                 .offset { IntOffset(slide.roundToInt(), 0) }
                 .background(PanelFill)
                 .pointerInput(l.id) {
-                    if (mask) return@pointerInput
                     detectDragGesturesAfterLongPress(
                         onDragStart = {
                             dragStarted()
-                            carried = (vm.movingWith(l) + l.id).toSet().size
+                            carried = (vm.movingWith(l) + l.id).toSet().count { id -> vm.layers.none { it.id == id && it.kind == LayerType.MASK } }
                         },
                         onDrag = { change, amount ->
                             change.consume()
@@ -272,7 +285,9 @@ internal fun PaintLayerRow(
                     )
                 } else {
                     val thumb = Modifier.size(43.dp).clip(RoundedCornerShape(4.dp))
-                    Box(if (mask) thumb.background(Color.White) else thumb.checker(), contentAlignment = Alignment.Center) {
+                    // with a mask, a frame shows which of the two is painted on
+                    val framed = if (itsMask != null && l.current) thumb.border(2.dp, Color.White, RoundedCornerShape(4.dp)) else thumb
+                    Box(framed.checker(), contentAlignment = Alignment.Center) {
                         if (l.text) {
                             Icon(PcIcons.TextLayer, contentDescription = null, tint = Pc.TextLayerGlyph, modifier = Modifier.fillMaxHeight())
                         } else {
@@ -282,11 +297,12 @@ internal fun PaintLayerRow(
                         }
                     }
                 }
+                if (itsMask != null) MaskThumb(vm, itsMask)
                 Column(Modifier.weight(1f).padding(start = 8.dp)) {
                     Text(l.name, color = ink, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     if (reference) Text("Reference", color = ink, fontSize = 10.sp, maxLines = 1)
                     // bg_blend: the blend and opacity, shown when the opacity is not full
-                    if (!mask && l.opacity < 0.995f) {
+                    if (l.opacity < 0.995f) {
                         val mode = vm.blendModeList.firstOrNull { it.id == l.blend }?.name ?: "Normal"
                         Text("$mode  ${(l.opacity * 100).toInt()}%", color = ink, fontSize = 10.sp, maxLines = 1, modifier = Modifier.padding(top = 4.dp))
                     }
@@ -310,11 +326,9 @@ internal fun PaintLayerRow(
                     .offset { IntOffset((buttonsPx + slide).roundToInt().coerceAtLeast(0), 0) }
                     .fillMaxHeight(),
             ) {
-                if (!mask) {
-                    SwipeButton("Duplicate", CopyFill) {
-                        onSwipeDone()
-                        vm.duplicate(l)
-                    }
+                SwipeButton("Duplicate", CopyFill) {
+                    onSwipeDone()
+                    vm.duplicate(l)
                 }
                 SwipeButton("Delete", DeleteFill) {
                     onSwipeDone()
@@ -324,6 +338,29 @@ internal fun PaintLayerRow(
         }
     }
     Box(Modifier.fillMaxWidth().height(1.dp).background(PanelLine))
+}
+
+/** A mask's thumbnail, beside its layer's: faint while the mask is off. */
+@Composable
+private fun MaskThumb(vm: CanvasViewModel, m: LayerInfo) {
+    Box(
+        Modifier.padding(start = 6.dp).size(43.dp)
+            .graphicsLayer { alpha = if (m.visible) 1f else 0.35f }
+            .clip(RoundedCornerShape(4.dp))
+            .background(Color.White)
+            .border(2.dp, if (m.current) Color.White else Color.Transparent, RoundedCornerShape(4.dp))
+            .pointerInput(m) {
+                detectTapGestures(
+                    onTap = { maskTaps[m.id]?.invoke() ?: vm.selectLayer(m.id) },
+                    onLongPress = { vm.toggleVisible(m) },
+                )
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        vm.thumbnails[m.id]?.let {
+            Image(it, contentDescription = "Mask", contentScale = ContentScale.Fit, filterQuality = FilterQuality.None, modifier = Modifier.fillMaxHeight().fillMaxWidth())
+        }
+    }
 }
 
 @Composable
