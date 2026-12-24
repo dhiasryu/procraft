@@ -41,9 +41,10 @@ Bagian ini menggantikan daftar "Yang dikerjakan" dan "Belum" di atas bila berbed
 - Flip horizontal/vertikal per layer (lewat tool Transformasi).
 - Label "Reference" dan jumlah layer yang diseret.
 - Filter dari setelan layer membuka menu Filter baru (commit `65f542d`, catatan di `fase-4f.md`).
+- Build yang sempat merah sudah dibersihkan (dilaporkan pengguna 2026-12-24).
 
-### Perlu diperbaiki
-- **Build gagal** setelah commit `0feaa5e` (thumbnail mask di samping layer induk, di `PaintLayerRow.kt`). Pesan error belum didapat, jadi penyebabnya belum dipastikan. Mask di samping layer belum bisa dianggap selesai.
+### Perlu dicoba di perangkat
+- Thumbnail mask di samping layer induk (commit `0feaa5e`): mask tampil, ketuk untuk melukis di mask, tahan untuk mati/nyala, seret layer bermask ke folder.
 
 ### Belum
 - Daftar ikut menggulung saat layer diseret ke ujung. Saran: `LazyColumn` diganti `Column` + `verticalScroll`, posisi baris dicatat dengan `positionInWindow`, jarak gulung ditambahkan ke posisi jari.
