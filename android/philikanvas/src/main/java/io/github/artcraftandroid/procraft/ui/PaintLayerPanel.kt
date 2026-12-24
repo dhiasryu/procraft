@@ -123,6 +123,10 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     val prefs = remember(context) { context.getSharedPreferences("paint_layers", android.content.Context.MODE_PRIVATE) }
     var pinned by remember { mutableStateOf(prefs.getBoolean("pinned", false)) }
     var settingFor by remember { mutableStateOf<ULong?>(null) }
+    // the filter list (phase 4f) opened from the settings page, in the panel's place; while a filter
+    // picked there is being set, the panel keeps out of the way
+    var filtering by remember { mutableStateOf(false) }
+    var usedFilter by remember { mutableStateOf(false) }
     // the row swiped open to show its buttons
     var swiped by remember { mutableStateOf<ULong?>(null) }
     var hold by remember { mutableStateOf<Hold?>(null) }
@@ -300,6 +304,8 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     // the settings page is always the full panel
     val small = pinned && setting == null
 
+    if (usedFilter && vm.adjustment != null) return
+
     // the caller leaves 4dp at the right; the original's panel touches the screen's edge
     Box(
         modifier.offset(x = 4.dp, y = if (small) (-2).dp else 0.dp)
@@ -308,9 +314,14 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         Column(horizontalAlignment = Alignment.End) {
             // bb_arrowTo layers_iv: the arrow under the top bar's layers button (the pinned panel has none)
             if (!small) Box(Modifier.padding(end = 93.dp).size(16.dp, 8.dp).clip(ArrowUp).background(PanelFill))
-            Column(Modifier.width(if (small) PinnedWidth else PanelWidth).clip(RoundedCornerShape(8.dp)).background(PanelFill).keepsItsTouches()) {
+            if (filtering) {
+                PaintFilterMenu(vm) {
+                    filtering = false
+                    usedFilter = true
+                }
+            } else Column(Modifier.width(if (small) PinnedWidth else PanelWidth).clip(RoundedCornerShape(8.dp)).background(PanelFill).keepsItsTouches()) {
                 if (setting != null) {
-                    LayerSettingPage(vm, setting, onBack = { settingFor = null }, onFlip = { flip(it) })
+                    LayerSettingPage(vm, setting, onBack = { settingFor = null }, onFlip = { flip(it) }, onFilter = { filtering = true })
                 } else {
                     LayerHead(
                         vm, selecting, pinned,
@@ -517,7 +528,7 @@ private fun LayerBackgroundRow(vm: CanvasViewModel) {
  * used). A text or filter layer keeps the one row that opens its own editing.
  */
 @Composable
-private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Unit, onFlip: (TransformAction) -> Unit) {
+private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Unit, onFlip: (TransformAction) -> Unit, onFilter: () -> Unit) {
     var renaming by remember { mutableStateOf(false) }
     var blending by remember(l.id) { mutableStateOf(false) }
     var opacity by remember(l.id) { mutableFloatStateOf(l.opacity) }
@@ -638,7 +649,7 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
             Option(LayerOption.CLEAR, "Clear mask", R.mipmap.apk_ic_eraser_small)
             Option(LayerOption.INVERT, "Invert mask", R.mipmap.apk_reverse_layer_mask)
             Option(LayerOption.MERGE_MASK, "Apply mask", R.mipmap.apk_combine_layer_mask)
-            SettingRow("Filter", R.mipmap.apk_ic_filter_small) { vm.filterPressed() }
+            SettingRow("Filter", R.mipmap.apk_ic_filter_small) { onFilter() }
         } else {
             // layer_or_group_layout, in the original's order
             SettingRow("Copy layer", R.mipmap.apk_ic_layer_copy_small) { vm.duplicate(l) }
@@ -655,7 +666,7 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
             Option(LayerOption.SELECT, "Create selection", R.mipmap.apk_ic_xuan_qu_small)
             Option(LayerOption.ALPHA_LOCK, "Lock transparency", R.mipmap.apk_ic_opacity_small)
             Option(LayerOption.CLIPPING_MASK, "Create clipping mask", R.mipmap.apk_ic_down_merges_small)
-            SettingRow("Filter", R.mipmap.apk_ic_filter_small) { vm.filterPressed() }
+            SettingRow("Filter", R.mipmap.apk_ic_filter_small) { onFilter() }
             // a group's own two
             if (l.kind == LayerType.GROUP) {
                 Option(LayerOption.UNGROUP, "Ungroup", R.mipmap.apk_ic_dissolve_layergroup)
