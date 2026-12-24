@@ -27,3 +27,31 @@ Tanggal: 2026-12-22. Branch: Philia-kanvas-New-UI.
 ## 2026-12-23 — Hapus tanpa konfirmasi, seret banyak layer
 - Tombol hapus di kepala mode pilih langsung menghapus (undo mengembalikan). Peringatan layer terkunci tetap.
 - Tahan dan seret beberapa layer: daftar memendek, baris yang dipegang melayang (dengan jumlah), garis biru menandai tempat jatuh. Transparansi baris yang dipegang 50%. Belum dicek compile.
+
+## Status terkini — 2026-12-24
+Bagian ini menggantikan daftar "Yang dikerjakan" dan "Belum" di atas bila berbeda.
+
+### Selesai
+- Ukuran dan tampilan mengikuti screenshot asli: lebar 320dp, panah ke tombol layer, garis tipis di samping mata, thumbnail kotak-kotak.
+- Pin: panel kecil (tambah, folder, pin; baris tanpa nama), status diingat.
+- Tombol folder membuat folder kosong (3 langkah di undo).
+- Geser kiri: Duplicate dan Delete, ikut jari. Geser kanan: pilih, kembali seperti pegas; menu pilih muncul mulai layer ke-2.
+- Seret layer ke tengah folder untuk memasukkannya.
+- Setelan layer: daftar dan urutan sama dengan asli, ikon asli dari `apk-artwork` (disalin `android/settings.gradle.kts`, nama `apk_*`).
+- Flip horizontal/vertikal per layer (lewat tool Transformasi).
+- Label "Reference" dan jumlah layer yang diseret.
+- Filter dari setelan layer membuka menu Filter baru (commit `65f542d`, catatan di `fase-4f.md`).
+
+### Perlu diperbaiki
+- **Build gagal** setelah commit `0feaa5e` (thumbnail mask di samping layer induk, di `PaintLayerRow.kt`). Pesan error belum didapat, jadi penyebabnya belum dipastikan. Mask di samping layer belum bisa dianggap selesai.
+
+### Belum
+- Daftar ikut menggulung saat layer diseret ke ujung. Saran: `LazyColumn` diganti `Column` + `verticalScroll`, posisi baris dicatat dengan `positionInWindow`, jarak gulung ditambahkan ke posisi jari.
+- Ikon tautan di antara layer dan mask (`layer_mask_link`).
+- Panel riwayat.
+- Tombol + untuk layer plugin dan layer filter.
+- Angkat layer ke luar panel, jepit dua baris untuk gabung.
+
+### Butuh engine (baru tampilan)
+- Onion skin (menunggu Fase 4i), tag warna, unify layer visibility.
+- "Disable mask" di setelan mask. Tahan thumbnail mask (commit `0feaa5e`) memakai `toggleVisible`; baris setelan bisa disambungkan ke situ.
