@@ -3535,7 +3535,12 @@ impl StrokeBuilder {
         let cap = self.toward_cap(p) * (diameter * 0.5);
         let file = |c: f32| JITTER_FILE_SCALE * c.powf(2.2);
         let jitter_lateral = file(x.jitter_lateral) * self.switched(p, sw.jitter_lateral) * lateral_by;
-        let jitter_linear = file(x.jitter_linear) * self.switched(p, sw.jitter_linear) * linear_by;
+        // thrown on two axes: as far along the stroke as across it
+        let jitter_linear = if self.brush.setting("two_axes") >= 0.5 {
+            jitter_lateral
+        } else {
+            file(x.jitter_linear) * self.switched(p, sw.jitter_linear) * linear_by
+        };
         // a colour jitter's tilt switch drives it by the lean in place of the pressure, and with a
         // curve of its own the pressure's share comes on top
         let color_switches = if self.switches_act() { sw.color } else { [None; 5] };
@@ -3581,7 +3586,7 @@ impl StrokeBuilder {
             let mut thrown = Vec2::ZERO;
             // one random point a stamp: as far as a share of the reach, in a random direction, the
             // reach across and along the stroke each its own
-            if x.jitter_lateral > 0.0 || x.jitter_linear > 0.0 {
+            if x.jitter_lateral > 0.0 || jitter_linear > 0.0 {
                 let far = self.random.next();
                 let towards = (self.random.next() * 2.0 - 1.0) * std::f32::consts::PI;
                 thrown = across * (far * towards.sin() * jitter_lateral * jitter_reach)
@@ -3629,7 +3634,8 @@ impl StrokeBuilder {
             let lean = x.tilt_angles.color.map(|theta| self.leaning(p, theta));
             let moved = [0, 1, 2].map(|k| {
                 let by = |a: &[f32; 3]| a.get(k).copied().unwrap_or(0.0);
-                by(&x.pressure_color) * color_by.get(k).copied().unwrap_or(1.0) + by(&x.tilt_color) * by(&lean)
+                let pressed = color_by.get(k).copied().unwrap_or(1.0).max(self.brush.setting("min_color_pressure"));
+                by(&x.pressure_color) * pressed + by(&x.tilt_color) * by(&lean)
             });
             // the stamp's jitter goes from the colour the stroke's left
             let tint = self.stroke_shift.then(stamp_tint).shifted(moved);

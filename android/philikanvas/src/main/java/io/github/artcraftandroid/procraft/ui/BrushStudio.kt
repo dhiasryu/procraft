@@ -333,7 +333,7 @@ val STUDIO_TABS: List<StudioTab> by lazy {
 /** Every key the studio's controls read. */
 val STUDIO_KEYS: List<String> by lazy {
     // (rotation_mode: a row of the brush settings panel only)
-    listOf("rotation_mode", "hollow", "hollow_opacity") +
+    listOf("rotation_mode", "hollow", "hollow_opacity", "two_axes", "min_color_pressure", "finger_fade") +
     STUDIO_TABS.flatMap { t -> t.sections.flatMap { s -> s.controls } }.flatMap { c -> if (c is StudioControl.Disclosure) c.controls else listOf(c) }.flatMap { c ->
         when (c) {
             // a slider's own tilt switch and angle, which its keypad shows

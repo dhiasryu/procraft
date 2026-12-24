@@ -73,7 +73,7 @@ internal val ASLI_PAGES: List<APage> by lazy {
             ASection("Dynamics", listOf(s("jitter_size", "Size random"), s("jitter_opacity", "Flow random"), s("spacing_jitter", "Spacing random"))),
             ASection("Jitter correction", listOf(s("streamline", "Smoothing"), s("stabilization", "Stabilization"), s("motion_filtering", "Motion filtering"))),
             ASection("Scatter", listOf(
-                s("jitter_lateral", "Scatter"), missingToggle("Two axes"), s("count", "Count", Shown.COUNT), s("count_jitter", "Count random"),
+                s("jitter_lateral", "Scatter"), t("two_axes", "Two axes"), s("count", "Count", Shown.COUNT), s("count_jitter", "Count random"),
             ), drives = ASwitch(listOf("jitter_lateral", "count_jitter"), 0.5f)),
             ASection("Taper", listOf(
                 studio(StudioControl.TaperBar("pen_taper_start", "pen_taper_end", "pen_taper_link")),
@@ -135,7 +135,7 @@ internal val ASLI_PAGES: List<APage> by lazy {
             ), drives = ASwitch(listOf("stamp_hue", "stamp_saturation", "stamp_lightness", "stamp_secondary"), 0.3f)),
             ASection("Color pressure", listOf(
                 s("pressure_hue", "Hue", Shown.BOTH), s("pressure_saturation", "Saturation", Shown.BOTH), s("pressure_brightness", "Brightness", Shown.BOTH),
-                s("pressure_secondary", "Secondary color"), missingSlider("Minimum pressure"),
+                s("pressure_secondary", "Secondary color"), s("min_color_pressure", "Minimum pressure"),
             ), drives = ASwitch(listOf("pressure_hue", "pressure_saturation", "pressure_brightness", "pressure_secondary"), 0.3f)),
             ASection("Shape assist color", emptyList(), switchMissing = true),
             ASection("More", listOf(
@@ -158,7 +158,7 @@ internal val ASLI_PAGES: List<APage> by lazy {
                 s("min_opacity", "Minimum"), s("pressure_opacity", "Pressure influence", Shown.BOTH), missingToggle("Flow smoothing"),
             )),
             ASection("Transfer", listOf(s("pressure_flow", "Minimum opacity")), drives = ASwitch(listOf("pressure_flow"), 0.5f)),
-            ASection("Finger pressure", listOf(s("hover_pressure", "Strength"), missingToggle("Fade in and out"))),
+            ASection("Finger pressure", listOf(s("hover_pressure", "Strength"), t("finger_fade", "Fade in and out"))),
             ASection("Speed simulates pen pressure", emptyList(), drives = ASwitch(listOf("speed_size"), 0.5f)),
             ASection("More", listOf(
                 studio(StudioControl.PressureCurve), s("pressure_bleed", "Pressure bleed"),

@@ -138,3 +138,10 @@
 - Berlaku untuk Paint/Erase, tidak untuk Smudge dan cat basah. "Hollow opacity independent" masih menunggu.
 - Titik yang bertumpuk rapat bisa menutup lubang: naikkan Spacing untuk melihatnya.
 - Shader dan Rust belum dikompilasi lokal. Cek di CI dan HP.
+
+## 2026-12-24 — Fase 9 (bagian 4b): jitter dan tekanan
+- "Two axes": sebaran searah goresan sama dengan melintang (`two_axes`).
+- "Minimum pressure" (Color pressure): batas bawah tekanan untuk warna (`min_color_pressure`).
+- "Fade in and out" (Finger pressure): menyalakan/mematikan taper jari (`finger_fade`, 30%).
+- Masih redup: "Apply per nib" (arti di app asli belum jelas) dan "Flow smoothing".
+- Belum dikompilasi lokal. Cek di CI.

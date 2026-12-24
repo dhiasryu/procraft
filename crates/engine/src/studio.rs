@@ -245,6 +245,7 @@ impl Brush {
                 self.extra.get(key).copied().unwrap_or_else(|| self.setting(&lateral))
             }
             "tilt_opacity" => self.tilt.opacity,
+            "finger_fade" => flag(self.setting("touch_taper_start") > 0.0 || self.setting("touch_taper_end") > 0.0),
             "rotation_mode" => self.rotation_mode(),
             "tilt_size" => self.tilt.size,
             "max_size" => self.size_control(self.max_size),
@@ -347,6 +348,11 @@ impl Brush {
             "max_opacity" => self.max_opacity = unit,
             "min_opacity" => self.min_opacity = unit,
             "rotation_mode" => self.set_rotation_mode(value.round().clamp(0.0, 4.0) as u8),
+            "finger_fade" => {
+                let length = if on { 0.3 } else { 0.0 };
+                self.set_setting("touch_taper_start", length);
+                self.set_setting("touch_taper_end", length);
+            }
             // choices of three, kept by their place in the list
             "shape_filtering" | "grain_filtering" | "cursor_outline" | "hover_fill" | "relative_to_stroke" => {
                 self.extra.insert(key.to_owned(), value.round().clamp(0.0, 2.0));

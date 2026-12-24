@@ -8055,6 +8055,11 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             val keys = listOf("rotation_mode", "input_style", "shape_rotation")
             s.studioSettings(keys).forEachIndexed { i, v -> studioValues[keys[i]] = v }
         }
+        // the finger's fade writes its two taper lengths
+        if (key == "finger_fade") session?.let { s ->
+            val keys = listOf("touch_taper_start", "touch_taper_end")
+            s.studioSettings(keys).forEachIndexed { i, v -> studioValues[keys[i]] = v }
+        }
         // the spacing sets how big the brush may be, so where the size controls sit
         if (key == "spacing") session?.let { s ->
             val keys = listOf("max_size", "min_size", "most_size")
