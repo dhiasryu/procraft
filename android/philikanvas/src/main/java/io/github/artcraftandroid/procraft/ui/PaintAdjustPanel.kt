@@ -103,7 +103,8 @@ private fun AdjHead(vm: CanvasViewModel, a: Adjustment) {
             Modifier.padding(horizontal = 8.dp).size(22.dp).clickable { vm.cancelAdjustment() },
             colorFilter = ColorFilter.tint(AdjInk),
         )
-        Text("\u2713", color = AdjInk, fontSize = 22.sp, modifier = Modifier.clickable { vm.applyAdjustment() }.padding(horizontal = 8.dp))
+        // the tick keeps the result and leaves the filter (apply alone would stay in it)
+        Text("\u2713", color = AdjInk, fontSize = 22.sp, modifier = Modifier.clickable { vm.endAdjustment(true) }.padding(horizontal = 8.dp))
     }
 }
 
