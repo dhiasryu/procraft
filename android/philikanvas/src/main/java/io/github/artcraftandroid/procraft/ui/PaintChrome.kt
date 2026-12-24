@@ -11,6 +11,7 @@ import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableFloatStateOf
@@ -99,6 +100,12 @@ private val BarCorner = 8.dp
 /** The editor wears the original's frame (see PaintChrome); false brings back the first bars. */
 internal const val PAINT_FRAME = true
 
+/**
+ * The filter list (phase 4f) is showing. The bar's filter button opens it without touching the view
+ * model's panel, so the first adjustments menu never comes up with it.
+ */
+private var paintFiltersOpen by mutableStateOf(false)
+
 /** The editor's frame, over the canvas: the top bar at the right and the left bar. */
 @Composable
 fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
@@ -124,18 +131,14 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     var custom by remember { mutableStateOf(false) }
     // the layer manager (phase 4d), opened by the top bar's layers button; it closes when another panel opens
     var layersOpen by remember { mutableStateOf(false) }
-    // the filter list (phase 4f); it takes the place of the first adjustments menu
-    var filtersOpen by remember { mutableStateOf(false) }
     LaunchedEffect(vm.panel) {
-        if (vm.panel == Panel.ADJUSTMENTS) {
-            filtersOpen = !filtersOpen
+        if (vm.panel != null) {
             layersOpen = false
-            vm.closePanels()
-        } else if (vm.panel != null) {
-            layersOpen = false
-            filtersOpen = false
+            paintFiltersOpen = false
         }
     }
+    // the list does not stay open for the next artwork
+    DisposableEffect(Unit) { onDispose { paintFiltersOpen = false } }
     // where the grid button is, and how big the menu and the frame are, to set the menu beside the button
     var gridMiddle by remember { mutableFloatStateOf(0f) }
     var rootTop by remember { mutableFloatStateOf(0f) }
@@ -153,7 +156,7 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             more = false
             custom = false
             layersOpen = false
-            filtersOpen = false
+            paintFiltersOpen = false
             if (!vm.barsHidden) PaintTransformBar(vm)
             return@Box
         }
@@ -169,7 +172,7 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             onLayers = {
                 layersOpen = !layersOpen
                 if (layersOpen) {
-                    filtersOpen = false
+                    paintFiltersOpen = false
                     vm.closePanels()
                 }
             },
@@ -183,14 +186,14 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         if (layersOpen && !vm.barsHidden) {
             PaintLayerPanel(vm, Modifier.align(Alignment.TopEnd).padding(top = Pc.barDrop + TopHeight + 4.dp, end = 4.dp))
         }
-        if (filtersOpen && !vm.barsHidden) {
+        if (paintFiltersOpen && !vm.barsHidden) {
             Box(
-                Modifier.fillMaxSize().clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) { filtersOpen = false },
+                Modifier.fillMaxSize().clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) { paintFiltersOpen = false },
             )
             PaintFilterMenu(
                 vm,
                 Modifier.align(Alignment.BottomEnd).padding(top = Pc.barDrop + TopHeight + 4.dp, end = 30.dp, bottom = 30.dp),
-            ) { filtersOpen = false }
+            ) { paintFiltersOpen = false }
         }
         if (more) {
             // a tap outside closes the menu
@@ -303,13 +306,19 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
 
     /** What the button does: the Philia function where there is one, otherwise a note that it is not there yet. */
     fun run(vm: CanvasViewModel) {
+        // another tool picked (from the tools menu, say) shuts the filter list
+        if (this != FILTER) paintFiltersOpen = false
         when (this) {
             EYEDROPPER -> vm.toggleEyedropper()
             REFERENCE -> vm.runQuickAction(QuickAction.REFERENCE, Offset.Zero)
             LIQUIFY -> vm.toggleLiquify()
             MOVE -> vm.toggleTransform()
             SELECTION -> vm.toggleSelecting()
-            FILTER -> vm.filterPressed()
+            FILTER -> {
+                vm.leaveAdjustment()
+                vm.closePanels()
+                paintFiltersOpen = !paintFiltersOpen
+            }
             BUCKET -> { vm.leaveAdjustment(); vm.runQuickAction(QuickAction.FILL_LAYER, Offset.Zero) }
             SHAPE -> { vm.leaveAdjustment(); vm.runQuickAction(QuickAction.QUICKSHAPE, Offset.Zero) }
             TEXT -> vm.toggleText()
@@ -330,7 +339,7 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
         GRADIENT -> vm.gradientOpen
         SELECTION -> vm.selecting || vm.hasSelection
         // (liquify is an adjustment too, but it lights its own button, not the filter's)
-        FILTER -> vm.panel == Panel.ADJUSTMENTS || (vm.adjustment != null && vm.adjustment != io.github.artcraftandroid.procraft.core.Adjustment.LIQUIFY) || vm.opacityLayer != null || vm.recoloring
+        FILTER -> paintFiltersOpen || vm.panel == Panel.ADJUSTMENTS || (vm.adjustment != null && vm.adjustment != io.github.artcraftandroid.procraft.core.Adjustment.LIQUIFY) || vm.opacityLayer != null || vm.recoloring
         LIQUIFY -> vm.adjustment == io.github.artcraftandroid.procraft.core.Adjustment.LIQUIFY
         EYEDROPPER -> vm.pickNext
         TEXT -> vm.textInfo != null
@@ -376,7 +385,7 @@ private fun TopIcon(icon: Int, label: String, enabled: Boolean = true, selected:
 @Composable
 private fun PaintLeftBar(vm: CanvasViewModel, shown: List<BarTool>, modifier: Modifier, onGrid: (Float) -> Unit, onMore: () -> Unit) {
     // the layers and colour panels take the highlight from the current tool while open
-    val panelOpen = vm.panel == Panel.LAYERS || vm.panel == Panel.COLOR || vm.transforming || vm.selecting || vm.adjustment != null
+    val panelOpen = paintFiltersOpen || vm.panel == Panel.LAYERS || vm.panel == Panel.COLOR || vm.transforming || vm.selecting || vm.adjustment != null
     Column(
         modifier.width(LeftWidth).fillMaxHeight().padding(top = Pc.barDrop + TopHeight + 6.dp, bottom = BarBottomMargin)
             .clip(RoundedCornerShape(topEnd = BarCorner, bottomEnd = BarCorner)).background(BarFill).keepsItsTouches(),
@@ -391,7 +400,10 @@ private fun PaintLeftBar(vm: CanvasViewModel, shown: List<BarTool>, modifier: Mo
                 LeftTool(
                     R.mipmap.ic_brush, null, "Paint",
                     selected = vm.adjustPencil || (!panelOpen && vm.tool == ToolKind.PAINT),
-                ) { vm.toolPressed(ToolKind.PAINT) }
+                ) {
+                    paintFiltersOpen = false
+                    vm.toolPressed(ToolKind.PAINT)
+                }
                 Image(
                     painter = painterResource(R.mipmap.ic_left_setting_tag),
                     contentDescription = null,
@@ -402,11 +414,17 @@ private fun PaintLeftBar(vm: CanvasViewModel, shown: List<BarTool>, modifier: Mo
             LeftTool(
                 R.mipmap.ic_tumo, null, "Smudge",
                 selected = !panelOpen && vm.tool == ToolKind.SMUDGE,
-            ) { vm.toolPressed(ToolKind.SMUDGE) }
+            ) {
+                paintFiltersOpen = false
+                vm.toolPressed(ToolKind.SMUDGE)
+            }
             LeftTool(
                 R.mipmap.ic_eraser, null, "Erase",
                 selected = !panelOpen && vm.tool == ToolKind.ERASE,
-            ) { vm.toolPressed(ToolKind.ERASE) }
+            ) {
+                paintFiltersOpen = false
+                vm.toolPressed(ToolKind.ERASE)
+            }
             // the colour: held, the one before; dragged out onto the canvas, it fills there
             val rgb = vm.colorRgb()
             Box(
