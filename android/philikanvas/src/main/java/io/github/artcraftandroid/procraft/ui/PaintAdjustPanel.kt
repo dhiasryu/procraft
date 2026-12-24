@@ -15,15 +15,21 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -31,12 +37,17 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.window.PopupProperties
 import io.github.artcraftandroid.procraft.R
 import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
 import io.github.artcraftandroid.procraft.canvas.label
@@ -48,11 +59,15 @@ import io.github.artcraftandroid.procraft.core.GlitchKind
 import io.github.artcraftandroid.procraft.core.HalftoneKind
 import io.github.artcraftandroid.procraft.core.NoiseKind
 import io.github.artcraftandroid.procraft.core.PerspectiveKind
+import io.github.artcraftandroid.procraft.core.PluginControl
+import io.github.artcraftandroid.procraft.core.pluginSliderAlong
+import io.github.artcraftandroid.procraft.core.pluginSliderAt
+import io.github.artcraftandroid.procraft.core.pluginSliderShown
 import kotlin.math.roundToInt
 
 // Phase 4f, step 2: the original's filter setting panel (screenshots f4f-*.jpg). A head with the filter's
-// name, its own buttons, the eye (held: the layer as it was), layer or brush mode, cancel and apply;
-// under it the filter's sliders, two or three to a row.
+// name (tapped, the filter list), its own buttons, the eye (held: the layer as it was), layer or brush
+// mode, cancel and apply; under it the filter's sliders, two or three to a row.
 
 private val AdjFill = Color(0xFF2F2F2F)
 private val AdjField = Color(0xFF2A2A2A)
@@ -63,24 +78,35 @@ private val AdjBlue = Color(0xFF3399FF)
 @Composable
 fun PaintAdjustPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     val a = vm.adjustment ?: return
+    // the filter list, in the panel's place while another filter is being picked
+    var picking by remember { mutableStateOf(false) }
+    if (picking) {
+        PaintFilterMenu(vm, modifier.heightIn(max = 480.dp)) { picking = false }
+        return
+    }
     Column(
         modifier.padding(horizontal = 12.dp).widthIn(max = 480.dp).fillMaxWidth()
             .clip(RoundedCornerShape(8.dp)).background(AdjFill).keepsItsTouches().padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        AdjHead(vm, a)
+        AdjHead(vm, a) { picking = true }
         AdjBody(vm, a)
     }
 }
 
 @Composable
-private fun AdjHead(vm: CanvasViewModel, a: Adjustment) {
+private fun AdjHead(vm: CanvasViewModel, a: Adjustment, onName: () -> Unit) {
     Row(Modifier.fillMaxWidth().height(36.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(vm.pluginFilter?.name ?: a.label, color = AdjInk, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f))
+        Box(Modifier.weight(1f)) {
+            Row(Modifier.clickable(onClick = onName), verticalAlignment = Alignment.Bottom) {
+                Text(vm.pluginFilter?.name ?: a.label, color = AdjInk, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                Text("\u25E2", color = AdjBlue, fontSize = 7.sp, modifier = Modifier.padding(start = 3.dp))
+            }
+        }
         // the eye: held, it shows the layer as it was
-        Text(
-            "\u25C9", color = AdjInk, fontSize = 20.sp,
-            modifier = Modifier.padding(horizontal = 8.dp).pointerInput(vm) {
+        Image(
+            painterResource(R.mipmap.ic_eye_open), "Hold to see the layer as it was",
+            Modifier.padding(horizontal = 8.dp).size(22.dp).pointerInput(vm) {
                 detectTapGestures(onPress = {
                     vm.previewAdjustment(true)
                     try {
@@ -90,27 +116,101 @@ private fun AdjHead(vm: CanvasViewModel, a: Adjustment) {
                     }
                 })
             },
+            colorFilter = ColorFilter.tint(AdjInk),
         )
-        if (a.paintable) {
-            Image(
-                painterResource(if (vm.adjustPencil) R.mipmap.ic_brush else R.mipmap.ic_layer), "Layer or brush mode",
-                Modifier.padding(horizontal = 8.dp).size(22.dp).clickable { vm.chooseAdjustMode(!vm.adjustPencil) },
-                colorFilter = ColorFilter.tint(AdjInk),
-            )
-        }
+        if (a.paintable) AdjModeButton(vm)
         Image(
             painterResource(R.mipmap.ic_close_circle), "Cancel",
             Modifier.padding(horizontal = 8.dp).size(22.dp).clickable { vm.cancelAdjustment() },
             colorFilter = ColorFilter.tint(AdjInk),
         )
         // the tick keeps the result and leaves the filter (apply alone would stay in it)
-        Text("\u2713", color = AdjInk, fontSize = 22.sp, modifier = Modifier.clickable { vm.endAdjustment(true) }.padding(horizontal = 8.dp))
+        Canvas(Modifier.padding(horizontal = 8.dp).size(22.dp).clickable { vm.endAdjustment(true) }) {
+            val u = size.width / 22f
+            drawCircle(AdjInk, 9.5f * u, style = Stroke(1.7f * u))
+            drawLine(AdjInk, Offset(6.5f * u, 11f * u), Offset(10f * u, 14.5f * u), 1.7f * u, StrokeCap.Round)
+            drawLine(AdjInk, Offset(10f * u, 14.5f * u), Offset(16f * u, 8f * u), 1.7f * u, StrokeCap.Round)
+        }
+    }
+}
+
+/** Layer mode or brush mode: the button shows the one in use and opens the two to choose from. */
+@Composable
+private fun AdjModeButton(vm: CanvasViewModel) {
+    var open by remember { mutableStateOf(false) }
+    Box(Modifier.padding(horizontal = 8.dp)) {
+        Image(
+            painterResource(if (vm.adjustPencil) R.mipmap.ic_brush else R.mipmap.ic_layer), "Layer or brush mode",
+            Modifier.size(22.dp).clickable { open = !open },
+            colorFilter = ColorFilter.tint(AdjInk),
+        )
+        if (open) {
+            val lift = with(LocalDensity.current) { 34.dp.roundToPx() }
+            Popup(
+                alignment = Alignment.BottomCenter,
+                offset = IntOffset(0, -lift),
+                onDismissRequest = { open = false },
+                properties = PopupProperties(focusable = true),
+            ) {
+                Column(Modifier.width(140.dp).clip(RoundedCornerShape(8.dp)).background(AdjFill).padding(vertical = 4.dp)) {
+                    for ((pencil, name) in listOf(false to "Layer mode", true to "Brush mode")) {
+                        Row(
+                            Modifier.fillMaxWidth().height(36.dp).clickable {
+                                vm.chooseAdjustMode(pencil)
+                                open = false
+                            }.padding(horizontal = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Image(
+                                painterResource(if (pencil) R.mipmap.ic_brush else R.mipmap.ic_layer), null,
+                                Modifier.size(18.dp), colorFilter = ColorFilter.tint(AdjInk),
+                            )
+                            Text(name, color = AdjInk, fontSize = 12.sp, maxLines = 1, modifier = Modifier.padding(start = 10.dp).weight(1f))
+                            if (vm.adjustPencil == pencil) Text("\u2713", color = AdjBlue, fontSize = 14.sp)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** A plugin filter's controls, as its file lists them. */
+@Composable
+private fun AdjPlugin(vm: CanvasViewModel) {
+    val controls = vm.pluginFilter?.controls ?: return
+    // a filter that stops is closed by the core, so this looks for that while it is up
+    LaunchedEffect(vm.inFront) {
+        while (vm.inFront) {
+            kotlinx.coroutines.delay(150)
+            vm.checkPluginFilter()
+        }
+    }
+    for (control in controls) {
+        when (control) {
+            is PluginControl.Slider -> {
+                val s = control.control
+                AdjSlider(
+                    s.label,
+                    pluginSliderAlong(s, s.value),
+                    Modifier.fillMaxWidth(),
+                    shown = pluginSliderShown(s, s.value),
+                    onLetGo = { vm.letGoPluginFilter(s.key) },
+                ) { vm.setPluginFilterSlider(s.key, pluginSliderAt(s, it)) }
+            }
+            is PluginControl.Switch -> AdjChoices(listOf(control.control.label), if (control.control.on) 0 else -1) {
+                vm.setPluginFilterSwitch(control.control.key, !control.control.on)
+            }
+            // a filter has none of these
+            is PluginControl.File, is PluginControl.Texture, is PluginControl.Folder -> {}
+        }
     }
 }
 
 @Composable
 private fun AdjBody(vm: CanvasViewModel, a: Adjustment) {
     when (a) {
+        Adjustment.PLUGIN -> AdjPlugin(vm)
         Adjustment.HSB -> {
             val h = vm.hue50
             val s = vm.saturation50
@@ -254,13 +354,22 @@ private fun AdjChoices(names: List<String>, chosen: Int, onChoose: (Int) -> Unit
 
 /** The original's slider: the name, the value in a pill, a thin coloured track and a ring for a thumb. */
 @Composable
-private fun AdjSlider(label: String, value: Float, modifier: Modifier, track: List<Color> = listOf(AdjDim, AdjDim), onChange: (Float) -> Unit) {
+private fun AdjSlider(
+    label: String,
+    value: Float,
+    modifier: Modifier,
+    track: List<Color> = listOf(AdjDim, AdjDim),
+    shown: String = "${(value * 100).roundToInt()}",
+    onLetGo: () -> Unit = {},
+    onChange: (Float) -> Unit,
+) {
     val change by rememberUpdatedState(onChange)
+    val letGo by rememberUpdatedState(onLetGo)
     Column(modifier) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(label, color = AdjDim, fontSize = 12.sp, maxLines = 1, modifier = Modifier.weight(1f))
             Text(
-                "${(value * 100).roundToInt()}", color = AdjInk, fontSize = 11.sp,
+                shown, color = AdjInk, fontSize = 11.sp,
                 modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(AdjField).padding(horizontal = 14.dp, vertical = 3.dp),
             )
         }
@@ -276,6 +385,7 @@ private fun AdjSlider(label: String, value: Float, modifier: Modifier, track: Li
                         change((c.position.x / size.width).coerceIn(0f, 1f))
                         c.consume()
                     }
+                    letGo()
                 }
             },
         ) {
