@@ -11,8 +11,7 @@ Tanda: `[x]` selesai, `[ ]` belum, `[~]` sebagian atau perkiraan.
 - Branch: `Philia-kanvas-New-UI` (repo `dhiasryu/procraft`). Commit terakhir saat dokumen ini dibuat: lihat `git log`.
 - Fase 2 (galeri/drawer) dan Fase 3 (Buat Kanvas): selesai, disetujui pengguna.
 - Fase 4a (kerangka editor): tata letak disetujui pengguna ("sangat bagus"). Kode di `ui/PaintChrome.kt`, `ui/SliderPresets.kt`, `ui/Chrome.kt` (`BrushSlider`).
-- Fase 4b: baru bagian data kuas (lihat 4b). Panel kuas UI belum.
-- Belum ada build 4b yang dilihat pengguna. Semua kode 4a (setelah commit `3c4a4834`) dan 4b tidak pernah dikompilasi lokal (jaringan diblokir); hanya CI yang mengompilasi. Kalau CI merah, perbaiki dulu sebelum lanjut.
+- Fase 4b: ditutup 2026-12-24; yang belum dan yang belum dites ada di bagian 4b.
 
 ## 1. Aturan kerja (ringkas, rinci di CLAUDE.md dan AGENT.md)
 
@@ -53,21 +52,35 @@ Tanda: `[x]` selesai, `[ ]` belum, `[~]` sebagian atau perkiraan.
 - Kode lama (bar lama Chrome.kt) masih ada; `PAINT_FRAME = true` memilih kerangka baru. Hapus kode lama pada Polish.
 
 ### Fase 4b: panel kuas dan kuas bawaan
-Selesai:
-- [x] `apk-artwork/BRUSH_SETTINGS_KEY.md`: key enkripsi setting kuas (dibuat pengguna dari reverse `libPaintLib.so`, diuji: 18 file terbuka).
-- [x] `tools/convert.py` dan `tools/names.py`: membuka 18 paket, menerjemahkan 184 nama kuas dan 18 nama paket ke Inggris, menulis 18 file set Philia (232 kuas; `assistBrush` dilewati) ke `android/philikanvas/src/main/assets/brushes/` (+ `index.json`). Jalankan dari akar repo: `python3 tools/convert.py android/philikanvas/src/main/assets/brushes` (butuh `openssl`, Pillow tidak perlu).
-- [x] `CanvasViewModel.addStockBrushSets`: sekali saja (prefs `brushes`, kunci `stock_sets_added_v1`), 18 set diimpor ke pustaka lewat `importBrushFile(0u, text)` dan pustaka disimpan. Muncul di atas set Philia lama.
+
+**Status: DITUTUP oleh Ias 2026-12-24.** Sisa di bawah dikerjakan nanti. Rincian per perubahan: `catatan/fase-4b.md`.
+
+Sudah, dan dicoba Ias di HP:
+- [x] 18 set kuas apk-artwork dikonversi (`tools/convert.py`) dan diimpor sekali ke pustaka.
+- [x] Panel kuas ala apk-artwork (`ui/PaintBrushPanel.kt`): menu tahan, geser/seret kuas dan set, tidak tertutup saat kanvas disentuh.
+- [x] Setelan kuas delapan halaman (`ui/PaintBrushSettings.kt`, `PaintBrushPages.kt`, `PaintBrushControls.kt`): slider ala asli, ketuk pil untuk angka, ketuk lintasan, ukuran/opacity terhubung bar alat.
+- [x] Preview mengikuti slider ukuran (perubahan engine).
+- [x] Tombol + kuas ganda (chip 1/2, combine mode, uncombine).
+- [x] Tombol alat toggle (tekan lagi untuk keluar).
+
+Sudah ditulis, BELUM dikonfirmasi Ias di HP:
+- [ ] Popup dan menu panel kuas ikut tema gelap/terang, bergaya panel (`PaintBrushMenus.kt`).
+- [ ] Set kuas Philia lama dihapus sekali (`delete_shipped_sets`, penanda `old_sets_removed_v1`).
+- [ ] Pilih banyak kuas (menu tahan > Select) dan daftar set menggulir sendiri saat menyeret.
+- [ ] Engine: Rotation random dan Rotation mode; Scatter (Line) diperbaiki jadi sebaran posisi.
+- [ ] Engine: Hollowness, Hollow opacity; Two axes; Minimum pressure (warna); Fade in and out (jari).
+- [ ] Engine: Depth (wet edge), Brightness (edge blend), Random offset mode per nib. Rumus Depth/Brightness perkiraan.
+- [ ] Saklar judul seksi (Scatter, Taper, Texture, Edge blend, Wet edge, Color mix, dan lain-lain).
+
 Belum:
-- [ ] Cek hasil build: apakah 18 set muncul, nama benar, goresan wajar. Kalau tidak wajar, sesuaikan peta parameter di `tools/convert.py` lalu jalankan ulang (dan naikkan kunci prefs menjadi `..._v2` agar diimpor lagi; kuas hasil import lama perlu dihapus pengguna atau dibersihkan di kode).
-- [~] Peta parameter: spacing, ukuran min/max (satuan kontrol engine dari `studio.rs`: `size_control`, `SIZE_CONTROL_CURVE` 2,2, `MOST_SIZE` 16, `ROOMY_SPACING` 0,02), opacity, flow, hardness, tekanan (perkiraan), taper pena, streamline, roundness, sudut/acak, jitter jarak, count/jitter lateral, grain (kedalaman, skala). Tekanan dan jitter belum dibandingkan dengan goresan asli.
-- [ ] Parameter apk-artwork yang belum dipetakan: `dualBrushId/useDualBrush/dualBlendMode` (kuas ganda; engine punya `Brush.secondary`), `smear*`/`mixCol*`/`waterBorder*`/`blur*` (cat basah, campur warna), `border/borderWidth/borderBlendType` dan `strokeBru` (kuas tepi), `colorRand*/colorPres*` (warna acak), `texOffset*/texDragOffset`, `shapeRotType`, `shapeDynFlip*`, `ribbon`, `rgbToAlpha`, `blendType`, `renderCount`, `fingerPress`, `rotFlowFinger`, `pixelpen`. Petakan ke kunci studio di `crates/engine/src/studio.rs` (`set_setting`) atau tandai "butuh engine".
-- [ ] Buka enkripsi tekstur (`textures/*.png` 12 file; `assets/tex/shape` dan `tex/texture` 217 file) lalu pakai sebagai bentuk/grain kuas lewat `shape_source`/`grain_source` di set JSON (gambar 256x256 abu-abu, base64; lihat `Source::to_text` di `crates/engine/src/brush.rs`, `TEXTURE_SIZE` 256). Referensi tekstur di JSON kuas: `maskTexPath` (bentuk), `texPath` (grain), nilai `psNN`/`ptNN` merujuk berkas di `assets/tex`. Sementara bentuk stand-in `GRAINY_DISC` dan grain `PAPER`.
-- [~] Panel kuas UI ala apk-artwork: kerangka sudah (`ui/PaintBrushPanel.kt`, 2026-12-21; lihat catatan.md). Sudah: menu tahan kuas dan set (catatan.md). Belum: geser, seret pindah set, pilih banyak, ikon set, Get Brushes, cocokkan tebakan dengan screenshot. Sumber awal: `select_pen_view_1`, `layout_brush_setting`, `fragment_brush_params_setting`, `layout_select_brush_width`, `layout_select_brush_opacity`, `ChooseBrushActivity`, `BrushSettingActivity`, `UiBrushSettingActivity`. Layar acuan (dari pengguna): daftar kategori kiri (Recent, kustom, paket), grid kartu kuas dengan pratinjau goresan, ikon atas (cari, pin, setting), bawah ("Get Brushes", +, folder, menu). Hubungkan ke pustaka engine (`vm.brushSets`, `session.brushLibrary()`).
-- [ ] Panel parameter kuas: konten digabung (parameter Philia dari studio engine + parameter apk-artwork), tampilan ala apk-artwork.
-- [ ] Hapus set kuas Philia lama dan kuas bawaan lama hanya setelah set baru terbukti jalan dan pengguna setuju. Hati-hati: `crates/engine/src/library.rs` (`library()`, `SHELF` 21 set), `crates/core/src/stock_library.rs` (`LEGACY_SETS`), tes yang menghitung set; kuas bawaan dipakai set sebagai `from: (set, indeks)` (set kuas Philia "Inking" indeks 0 = Round Pen dipakai sebagai asal).
-- [ ] Impor `.brush`, `.brushset` (Procreate; pembaca ada di `crates/engine/src/brushfile.rs`, `brushlibrary.rs`; juga abr, gbr, krita, csp) harus tetap jalan. Tanyakan apakah mau menambah format lain.
-- [ ] Willow Leaf (柳叶笔): paket `Classic Willow Leaf` dan `Textured Willow Leaf` sudah dikonversi sebagai kuas biasa; mode alat Willow Leaf di bar masih pesan "not available yet". Cek di smali apa yang beda dari kuas biasa.
-- [ ] Ukuran dan memori: tiru pendekatan hemat apk-artwork (lihat `docs/plans/philia-kanvas-memory-plan.md`).
+- [ ] Baris masih redup: Ribbon (perlu cara gambar goresan baru), Count (Render), Apply per nib, Flow smoothing, Brush engine, Hollow opacity independent, Shape assist color.
+- [ ] Hollow, Depth, Brightness belum berlaku untuk smudge dan cat basah.
+- [ ] Parameter apk-artwork yang belum dipetakan konverter: kuas ganda, cat basah, tepi (`border`/`strokeBru`), warna acak, `texOffset*`, `rgbToAlpha`, `blendType`, dan sejenisnya. Tekanan dan jitter hasil konversi belum dibandingkan dengan goresan asli.
+- [ ] Bentuk/grain kuas masih stand-in bawaan Philia. Tekstur asli terenkripsi dan TIDAK akan dibuka (aset app berbayar; repo publik). Pilihan: buat bentuk/grain sendiri, atau impor `.brush`/`.brushset` yang boleh dipakai.
+- [ ] Willow Leaf: jenis kuas tersendiri di app asli, butuh engine.
+- [ ] Kecil: kartu preview, grafik Roundness, Get Brushes (pesan "not available yet"), ikon set.
+- [ ] Uji impor `.brush`/`.brushset` setelah semua perubahan.
+- [ ] Saran: jadikan repo privat (lihat `SIGNING.md` untuk secret yang harus dipasang ulang).
 
 ### Fase 4c: panel warna
 

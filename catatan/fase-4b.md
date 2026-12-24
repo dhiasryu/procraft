@@ -151,3 +151,6 @@
 - "Random offset mode" (Texture, `grain_offset_nib`): tiap titik punya tempat grain sendiri (grain bergerak).
 - Masih redup: Ribbon (cara gambar goresan baru, besar), Count (Render), Apply per nib, Flow smoothing, Brush engine, Hollow independent, Shape assist color.
 - Belum dikompilasi lokal. Cek di CI dan HP.
+
+## 2026-12-24 — Fase 4b ditutup
+- Daftar sudah/belum ada di `docs/plans/philia-kanvas-todo.md`, bagian "Fase 4b".
