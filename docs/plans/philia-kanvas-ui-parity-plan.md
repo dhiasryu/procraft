@@ -13,7 +13,7 @@ Status: berjalan. Fase 2 dan 3 selesai; Fase 4 (editor) sedang dikerjakan. Tabel
 - **Tema dan komponen** masih campuran gaya lama `Pc.*` dengan Material default.
 - (Keadaan di atas adalah keadaan awal revisi; progres terkini ada di tabel berikut.)
 
-## Progres (diperbarui 2026-12-21)
+## Progres (diperbarui 2026-12-24)
 
 Daftar kerja lengkap (centang per butir, aturan, fakta teknis): `docs/plans/philia-kanvas-todo.md`.
 
@@ -22,11 +22,12 @@ Daftar kerja lengkap (centang per butir, aturan, fakta teknis): `docs/plans/phil
 | 2 (revisi) | Drawer, bottom bar, tab Draft/Temukan, folder | Selesai (disetujui pengguna). Sisa tebakan ke Polish |
 | 3 | Buat Kanvas + daftar preset asli | Selesai (disetujui pengguna) |
 | 4a | Kerangka editor: top bar, bar kiri, slider S/O, preset ukuran/opacity, menu tool, panel Customize | Kode selesai, tata letak disetujui. Belum: Reference, Willow Leaf, Gradient, Animation, Import, 3D (butuh engine/panel); ikon Symmetry/Guides tebakan; opacity preset persen |
-| 4b | Panel kuas + kuas bawaan apk-artwork | Sebagian: 232 kuas apk-artwork dikonversi dan diimpor otomatis (belum dites). Belum: panel kuas UI, tekstur bentuk/grain asli (terenkripsi), kuas ganda/cat basah, penghapusan kuas lama |
+| 4b | Panel kuas + kuas bawaan apk-artwork | Ditutup pengguna 2026-12-24. Sisa dikerjakan nanti: Ribbon dan beberapa baris setelan, parameter yang belum dipetakan, bentuk/grain, Willow Leaf, uji impor |
 | 4c | Panel warna | Tahap 1-5 (posisi, 5 tab, 310dp, menu bentuk, kartu warna); sisa: ikon tetes, centang default, menu set, setelan warna |
-| 4d | Layer dan history | AI lain |
+| 4d | Layer dan history | Sebagian. Panel layer: tampilan, pin, folder, geser, seret ke folder, setelan dan ikon asli sudah. **Build merah** sejak `0feaa5e` (mask di samping layer). Belum: gulung saat seret, tombol + layer plugin/filter, angkat ke luar panel, jepit gabung, riwayat. Butuh engine: onion skin, tag warna, unify visibility, disable mask |
 | 4e | Seleksi, transformasi, referensi, gradien | Kode selesai (termasuk Gradient Fill, cut, geser); menunggu cek build |
-| 4f-4j | Filter, teks, simetri/perspektif, GIF/ekspor, 3D | Belum |
+| 4f | Filter dan kurva | Dimulai: tombol Filter di setelan layer membuka menu baru (`catatan/fase-4f.md`) |
+| 4g-4j | Teks, simetri/perspektif, GIF/ekspor, 3D | Belum |
 | 5-7 | Pengaturan (tema manual), Profil, layar lain | Belum |
 | 8 | Polish (+ perbaikan ProCraft v0.0.9-beta, sisa tebakan Fase 2, replay,perbaikan fitur yang belum bekerja dengan baik/belum dibuat, verifikasi hal yang kurang pada philia kanvas bedasarkan apk-artwork) | Belum |
 
