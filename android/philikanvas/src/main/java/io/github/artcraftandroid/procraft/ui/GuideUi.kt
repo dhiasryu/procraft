@@ -148,6 +148,13 @@ fun GuideEditor(vm: CanvasViewModel) {
     // up while the kind has a grid
     val open = keypad?.takeIf { g.kind == GuideType.GRID || g.kind == GuideType.ISOMETRIC }
     BackHandler(open != null) { keypad = null }
+    if (vm.symmetryBar) {
+        Box(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize().pointerInteropFilter { e -> vm.canvasTouch?.invoke(e) ?: true })
+            PaintSymmetryBar(vm, Modifier.align(Alignment.BottomCenter))
+        }
+        return
+    }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         // the canvas: its touches passed on to it as they come, where the shared touches drag the
         // handles (a perspective tap adds a point) and move and zoom the view; nothing paints, and

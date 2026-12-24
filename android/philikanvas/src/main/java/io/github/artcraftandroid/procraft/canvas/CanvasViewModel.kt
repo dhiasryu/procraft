@@ -2436,6 +2436,10 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         private set
     var symmetryOptionsOpen by mutableStateOf(false)
 
+    /** The symmetry tool's bottom bar is up, in place of the whole guide editor. */
+    var symmetryBar by mutableStateOf(false)
+        private set
+
     /**
      * What was last copied or cut, for pasting (in this artwork or another), kept as it is; it goes
      * on the system's clipboard too, in place of what that held, as a picture other apps paste.
@@ -4975,8 +4979,45 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         guide = session?.guideEditEnd(keep)
         guideEditing = false
         symmetryOptionsOpen = false
+        symmetryBar = false
         guideNodeMenu = null
         followView()
+    }
+
+    /** The symmetry tool: symmetry on (vertical, if it was off) with its centre to drag, and its bar. */
+    fun openSymmetryBar() {
+        val was = guide
+        if (was?.on != true || was.kind != GuideType.SYMMETRY) turnOnSymmetryRuler(SymmetryType.VERTICAL)
+        openGuideEditor()
+        symmetryBar = guideEditing
+    }
+
+    /** The bar's Close: what was changed is dropped and symmetry goes off. */
+    fun closeSymmetry() {
+        closeGuideEditor(keep = false)
+        turnOffRuler()
+    }
+
+    /** Vertical, horizontal or both, each button switching its own; with neither, symmetry closes. */
+    fun setSymmetryAxes(vertical: Boolean, horizontal: Boolean) {
+        val kind = when {
+            vertical && horizontal -> SymmetryType.QUADRANT
+            vertical -> SymmetryType.VERTICAL
+            horizontal -> SymmetryType.HORIZONTAL
+            else -> return closeSymmetry()
+        }
+        guide = session?.setGuideSymmetry(kind, false)
+    }
+
+    /** Radial (turned copies) or mandala (each part mirrored as well), with [count] parts. */
+    fun setSymmetryRadial(mandala: Boolean, count: Int) {
+        val s = session ?: return
+        s.setGuideRadialParts((if (mandala) count * 2 else count).toUInt())
+        guide = s.setGuideSymmetry(SymmetryType.RADIAL, !mandala)
+    }
+
+    fun resetSymmetryPlace() {
+        guide = session?.resetGuidePlace()
     }
 
     fun chooseGuideKind(kind: GuideType) {

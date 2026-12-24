@@ -128,7 +128,8 @@ Butuh engine (baru tampilan):
 - [ ] `layout_font_setting_view`, `TextUi`, daftar font.
 
 ### Fase 4h: simetri, perspektif, liquify, pot kuas
-- [ ] `layout_symmetry_setting`, `layout_perspective_setting`, `liquefy_setting_view`, `paint_pot_setting_layout`.
+- [~] `layout_symmetry_setting` (dibuat, belum dites; lihat `catatan/fase-4h.md`).
+- [ ] `layout_perspective_setting`, `liquefy_setting_view`, `paint_pot_setting_layout`.
 
 ### Fase 4i: GIF, animasi, replay, ekspor, impor
 - [ ] `layout_gif_setting`, `gif_make_view`, `anim_make_view`, `ReplayActivity`, `layout_export_popwindow`, tombol Import (`ic_import_pic`) dan Animation (`ic_create_anim`).

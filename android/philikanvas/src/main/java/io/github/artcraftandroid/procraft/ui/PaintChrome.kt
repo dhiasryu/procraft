@@ -341,7 +341,7 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
             BUCKET -> { vm.leaveAdjustment(); vm.runQuickAction(QuickAction.FILL_LAYER, Offset.Zero) }
             SHAPE -> { vm.leaveAdjustment(); vm.runQuickAction(QuickAction.QUICKSHAPE, Offset.Zero) }
             TEXT -> vm.toggleText()
-            SYMMETRY -> { vm.leaveAdjustment(); vm.runQuickAction(QuickAction.GUIDE_SYMMETRY, Offset.Zero) }
+            SYMMETRY -> { vm.leaveAdjustment(); vm.openSymmetryBar() }
             GUIDES -> vm.toggleGuideEditor()
             // needs the engine or its own panel: the button is here, the function comes later
             GRADIENT -> {

@@ -55,6 +55,8 @@ fn size_slider(px: f32, span: f32) -> f32 {
 #[derive(Clone, Debug, PartialEq, uniffi::Record)]
 pub struct GuideInfo {
     pub on: bool,
+    /// How many parts radial symmetry makes.
+    pub radial_parts: u32,
     pub kind: GuideType,
     pub opacity: f32,
     pub thickness: f32,
@@ -312,6 +314,7 @@ impl State {
                 SymmetryKind::Radial => SymmetryType::Radial,
             },
             rotational: g.rotational,
+            radial_parts: g.radial_parts(),
             assisted: self.doc.is_assisted(self.doc.current()),
             centre: point(c).to_vec(),
             handle: point(c + up).to_vec(),
@@ -409,6 +412,11 @@ impl CanvasSession {
         self.change_guide(|g| {
             g.look_mut().size = kept_size(at.powi(3) * span, span);
         })
+    }
+
+    /// How many parts radial symmetry makes.
+    pub fn set_guide_radial_parts(&self, parts: u32) -> GuideInfo {
+        self.change_guide(|g| g.radial = Some(parts))
     }
 
     pub fn set_guide_symmetry(&self, kind: SymmetryType, rotational: bool) -> GuideInfo {
