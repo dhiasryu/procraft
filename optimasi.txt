@@ -1,0 +1,817 @@
+RANCANGAN OPTIMASI PHILIA KANVAS (ENGINE RUST) BERDASARKAN apk-artwork
+===============================================================================
+Tanggal      : 2026-12-24
+Repo/branch  : dhiasryu/procraft — Philia-kanvas-New-UI
+Pangkal kerja: freebuff/486e8c6cf765481c590f3d2c (base = e312ff1d2, kepala branch Philia-kanvas-New-UI)
+Sifat berkas : RANCANGAN saja. Tidak ada kode aplikasi yang diubah.
+Aturan       : Semua perubahan kode/engine butuh izin Ias dulu (AGENT.md, rencana fase 9).
+               Satu-satunya tambahan di repo dari tugas ini: optimasi.txt.
+Sumber ide   : apk-artwork/ (hasil dekat APK referensi 画世界Pro 3.4.3). Ambil GAGASAN saja.
+               Jangan salin kode, smali, shader, tekstur, atau biner apk-artwork.
+               Jangan buka/pakai aset terenkripsi (brushpkgs, shaders, tex, predict).
+Audiens      : AI lain yang lanjut di branch ini. Bacaan wajib juga:
+               CLAUDE.md, AGENT.md, docs/plans/philia-kanvas-todo.md,
+               docs/plans/philia-kanvas-memory-plan.md,
+               docs/plans/philia-kanvas-ui-parity-plan.md (bagian 3.10),
+               docs/logging.md, apk-artwork/FASE1_UI_MAPPING.md, apk-artwork/Mapping.md.
+
+CATATAN KEJUJURAN
+-----------------
+1. Semua angka "sebelum" di sini diambil dari komentar kode/dokumen repo. Itu bukan
+   benchmark baru. Sebagian besar berasal dari HP uji: Samsung SM-A042F (2.9 GB RAM,
+   PowerVR GE8320, DPI 600).
+2. Semua angka "sesudah/sasaran" adalah HIPOTESIS + target uji. BELUM TERBUKTI sampai
+   diukur di HP dengan karya uji yang sama. Jangan menulis "terbukti" di laporan mana pun
+   sebelum ada log sebelum-sesudah di perangkat (bukan CI/lavapipe).
+3. Mekanisme tiap usulan diambil dari kode yang ADA di repo ini dan fakta apk-artwork
+   yang bisa dicek ulang (path + baris tercantum di bagian 11).
+
+
+1. RINGKASAN EKSEKUTIF
+---------------------
+Philia Kanvas sudah punya banyak optimasi: anggaran memori layer (1/2 RAM total) dan
+tekstur resident (1/4 RAM), parkir layer terkompresi, riwayat undo dipadatkan di RAM
+dengan applz4, antrean input pena, pacing frame, cache pipeline, batas memori yang
+turun otomatis setelah aplikasi mati kehabisan memori, trimMemory, dan preview yang
+dibatasi. Jadi "optimasi besar" berikutnya BUKAN menambah hal yang sudah ada.
+
+apk-artwork terasa ringan di HP RAM kecil karena mesin gambarnya:
+  a) seluruhnya OpenGL ES 3.0 langsung dari satu wrapper tipis (GLES30 di smali,
+     VBO, shader kecil); pustaka native-nya hanya 231 KB (libPaintLib.so) dan hanya
+     mengekspor 7 fungsi JNI (kurva warna, PPI gambar, compare line) + kunci rahasia;
+  b) memperbarui tekstur layer dengan kotak kecil (glTexSubImage2D x,y,w,h), bukan
+     unggah/komposit seluruh kanvas;
+  c) cache teksturnya LRU berbatas keras: 2 peta, batas 20 dan 100 item, ±75 MiB per
+     peta (0x4b00000 byte), dengan penghitung byte dan item;
+  d) undo/redo disimpan sebagai fragment aksi ber-protobuf dengan penghitung ukuran
+     (cacheSize: AtomicLong) dan dibebaskan di thread GL lewat queueEvent;
+  e) tidak membawa mesin native raksasa, tidak ada wasm/JIT, tidak ada lapisan
+     penerjemah API grafis;
+  f) aset gambar/kuas dimuat lewat cache berbatas, bukan ditahan semua.
+
+Celah Philia terhadap pendekatan itu (yang belum ada / belum penuh di Rust):
+  1. Layer masih berupa tekstur RGBA8 seukuran penuh kanvas saat resident. Ubin 64px
+     ada, tetapi hanya untuk mengukur (SPARSE_TILE_SIDE); belum menjadi penyimpanan
+     layer, cache ubin, komposisi per ubin, atau swap per ubin.
+  2. Undo/redo masih di RAM (terkompresi, dibatasi ±256 MiB); belum ada riwayat di
+     berkas yang bertahan setelah kanvas ditutup. Rencana memori langkah 2 masih
+     "Tetap direncanakan".
+  3. Berkas layer adalah PNG seukuran penuh per layer. Buka/simpan harus encode/decode
+     PNG penuh; belum ada format ubin + muat malas per ubin + kodek cepat.
+  4. Host plugin (wasmtime + Cranelift JIT) ditautkan ke libprocraft_core.so yang sama
+     dengan mesin gambar. Ini menambah ukuran biner, relokasi, dan memori awal/plugin
+     walau pengguna tidak membuka plugin.
+  5. Biaya lapisan wgpu/naga + jumlah pipeline belum pernah diukur terpisah dari biaya
+     GPU. Di HP lemah (PowerVR) backend GL dipilih lebih dulu; ini titik yang wajib
+     diukur sebelum menyimpulkan wgpu mahal di CPU.
+  6. Anggaran aset (gambar kuas, kertas, grain, preview) tersebar (grain HELD_MOST=4,
+     PreviewMemory 1/64 totalMem, cache pipeline 16 MiB); belum satu pengelola byte
+     dengan batas keras per kelas RAM seperti cache 75 MiB apk-artwork.
+
+Rancangan ini berisi 10 usulan (OPT-01..OPT-10) yang saling menguatkan. Dampak
+terbesar ke HP RAM kecil datang dari OPT-02 (kelas RAM + batas keras), OPT-03 (layer
+ubin jarang), OPT-04 (undo ke disk), OPT-05 (format ubin + muat malas), dan OPT-06
+(pisah host plugin). OPT-07 (jalur GL tipis) adalah riset beralasan, bukan janji.
+
+
+2. BASELINE PHILIA HARI INI (FAKTA DARI REPO)
+---------------------------------------------
+2.1 Arsitektur
+- Aplikasi Android: android/philikanvas (Kotlin + Compose), id com.iasryu.app, targetSdk 36,
+  minify + shrinkResources aktif di release (android/philikanvas/build.gradle.kts).
+  Hanya ABI arm64-v8a secara default (procraft.abis=arm64-v8a di CI philikanvas.yml).
+- Mesin Rust:
+  * crates/engine — model dokumen, kuas, geometri goresan, tanpa GPU.
+  * crates/gpu — renderer wgpu 30 (Vulkan lalu OpenGL ES di Android; PowerVR Rogue
+    dipaksa GL dulu). Layer = tekstur Rgba8Unorm seukuran kanvas (canvas.rs:36).
+  * crates/core — CanvasSession (UniFFI ke Kotlin), render thread sendiri, berkas
+    proyek, plugin host, riwayat undo, memori, log.
+  * Build release: lto=true, codegen-units=1, strip --strip-unneeded setelah bindgen
+    (Cargo.toml, build.gradle.kts).
+- Manifest: android:largeHeap="true" (AndroidManifest.xml:16).
+
+2.2 Yang SUDAH dioptimalkan (jangan diusulkan ulang sebagai hal baru)
+- Anggaran memori: setLayerBudget(RAM/2), setResidentBudget(RAM/4) di CanvasViewModel.kt
+  (sekitar baris 1663-1670). Melewati batas, layer yang tidak dikerjakan diparkir
+  terkompresi di luar GPU (canvas.rs, "parked", "park_history").
+- Plafon memori belajar: memory_ceiling.rs menurunkan anggaran 1/4 tiap kali run mati
+  karena memori/GPU menolak, naik lagi setelah 5 run bersih; hanya run berat (>=600 MB)
+  yang menaikkan.
+- Riwayat undo: langkah lama dipadatkan di RAM dengan applz4, hanya RECENT_STEPS=2 /
+  seperempat ruang riwayat yang tetap di GPU; LEAST_UNDO_BYTES=256 MiB; packing di
+  thread sendiri (canvas.rs sekitar baris 380-410, 3560-3713, 7029-7149).
+- Input: stroke_add memakai try_lock; bila render thread memegang kanvas, sampel masuk
+  queue (Shared::queue_input, pen_waits_for_frames); ada stroke_lag.
+- Frame: render thread sendiri, pacing ke refresh layar (pacing.rs), frame loop tidur
+  saat tidak ada perubahan, slow-frame >200 ms dicatat (frame_loop.rs:120).
+- Pipeline: cache pipeline disimpan di folder app, batas 16 MiB per berkas (kept.rs).
+- Memori sistem: MainActivity.onTrimMemory -> vm.session.trimMemory() +
+  letGoOfPreviews(); preview bitmap dibatasi 1/64 total RAM dan 1/16 RAM tersedia
+  (PreviewMemory.kt).
+- Buka karya: layer dibaca bertahap (read_layers_ahead, project.rs:1050+), decode hanya
+  saat layer naik ke GPU; layer parkir punya gambar kecil untuk thumbnail.
+- Pengukuran yang sudah ada: docs/logging.md, AppLog, frame_costs.rs, take_filter_times,
+  procraft.log + procraft-previous.log; log bertahan saat crash/keluar.
+
+2.3 Nyeri terukur yang tercatat (dari docs/plans/philia-kanvas-memory-plan.md dan
+    komentar kode; sudah banyak yang ditangani separuh, sisanya jadi target)
+- PSD 85 layer 2072x1440 di SM-A042F: buka 7,3 dtk; pulihkan 75 layer ±6 dtk (81 ms/layer);
+  RAM tersedia hanya 330-400 MB; riwayat undo sampai 263 MB RAM.
+- Pindah layer jauh / sembunyikan folder memicu buat ulang cache atas-bawah 4-8 dtk.
+- Membuat tekstur seukuran kanvas: 15-25 ms per tekstur (canvas.rs:12628, 4065).
+- Goresan kuas besar di Mali-G68 OpenGL ES: 250 ms/frame; 25 ms per cap (canvas.rs
+  sekitar 19515-19788). Frame bisa menahan kanvas beberapa detik pada GPU lemah.
+- Memilih layer saat idle sudah tidak memicu komposit ulang (canvas.rs:13010).
+
+
+3. KENAPA apk-artwork RINGAN (BUKTI YANG BISA DICEK)
+---------------------------------------------------
+3.1 Biner mesin kecil, gambar di GLES langsung
+- apk-artwork/lib/arm64-v8a/libPaintLib.so = 231 KB; libcolormanager.so = 174 KB.
+- native-code/arm64-v8a/libPaintLib.c: fungsi JNI yang diekspor hanya
+  CurveAdjustment_{create,dispose,build,getValue}, PictureUtils_addPPItoJpeg/Png,
+  PAINT_1PARAMS_nativeCompareOneLine; JNI_OnLoad mendaftarkan nativeCreateSecretKey.
+  Tidak ada mesin kuas/layer C++ besar.
+- Renderer ada di wrapper smali_classes4/o00o0o00/* dan layer/OooO00o.smali memakai
+  android.opengl.GLES30: 4.821 rujukan GLES30 vs 189 GLES20 vs 12 GLES31. Pola VBO:
+  glBindBuffer 86, glVertexAttribPointer 154, glEnableVertexAttribArray 154,
+  glVertexAttribDivisor 5, glDrawArrays 134; tekstur: glTexImage2D 7,
+  glTexSubImage2D 10, glPixelStorei 11. Ini jalur gambar langsung tanpa penerjemah.
+- Shader ada di assets/shaders (110 berkas, total 305 KB teks terenkode); tidak ada
+  glCompressedTexImage2D (tidak memakai ETC/ASTC), jadi "ringan" bukan karena kompresi
+  tekstur GPU. Jangan usulkan kompresi GPU hanya berdasar APK ini.
+- Catatan: APK total apk-artwork BESAR karena SDK iklan/verifikasi dan aset (gdt_plugin
+  31 MB, tex 15 MB, paper 4.8 MB, brushpkgs 3.2 MB, cms 2 MB). Yang ringan adalah
+  rancangan mesin gambarnya, bukan ukuran APK-nya.
+
+3.2 Perubahan tekstur per kotak (dirty rectangle)
+- layer/OooO00o.smali (baris ±45250-45530) memanggil
+  GLES30.glTexSubImage2D(target, level, xoff, yoff, w, h, format 0x1908,
+  type 0x1401, buffer): hanya kotak yang berubah yang dikirim ke GPU. Tidak ada
+  unggah ulang seluruh layer tiap goresan.
+
+3.3 Cache aset LRU berbatas keras
+- manager/TextureMemoryCache.smali: dua LinkedHashMap LRU (accessOrder=true,
+  kapasitas awal 16, loadFactor 0.75). Saat memasukkan entri, cache memangkas sampai
+  jumlah item <= batas dan total byte <= 0x4b00000 (75 MiB):
+  * peta OooO0Oo: batas 20 item, 75 MiB (dipanggil dari OooOO0O, method OooOO0o).
+  * peta OooO0OO: batas 100 item, 75 MiB (method OooOO0O).
+  Penghitung byte (J) dan item (I) diperbarui tiap tambah/hapus. Ini batas tetap,
+  bukan "sebanyak RAM tersisa".
+
+3.4 Undo/redo sebagai aksi + pembebanan eksplisit
+- model/ActionFragment.smali: field protobuf `action: com.google.protobuf.Any`,
+  rect sebelum/sesudah, daftar subActionFragments, dan `cacheSize: AtomicLong`.
+  Ada ActionFragmentProtoUndoRedo4Reopen (undo/redo setelah buka lagi).
+- views/PaintView.smali: `freeRedoUndoCache(int)` mengirim Runnable ke thread GL
+  lewat queueEvent; ada `mCanRedoUndoWhenReopen` dan method realUndo/canUndoRedo.
+  Artinya sampah undo/redo dibebaskan terukur dan di thread yang benar, bukan
+  menunggu GC.
+
+3.5 Satu GL thread, gambar langsung
+- GLTextureView/GLTextureView2 + queueEvent (pola GLSurfaceView). Perintah gambar
+  diantrekan ke thread GL; pembebasan tekstur/cache dilakukan di sana. Tidak ada
+  lapisan validasi/kompilasi shader lintas-API di HP.
+
+3.6 Membandingkan dengan Philia secara jujur
+- Philia sudah setara/lebih baik di: anggaran memori adaptif, parkir layer, undo
+  terkompresi, antrean input, pacing frame, cache pipeline, pemulihan driver.
+- apk-artwork lebih unggul di: tekstur layer diperbarui per kotak tanpa biaya
+  abstraksi; cache aset berbatas byte keras; data undo berupa aksi kecil + dibebaskan
+  eksplisit; tidak ada host plugin/JIT besar di biner inti; unggah/komposit tidak
+  menyentuh seluruh kanvas.
+- Bedanya: apk-artwork dibangun untuk GPU lemah dengan RAM kecil lewat disiplin
+  "sedikit data, sedikit lapisan, batas keras". Philia sudah pintar, tetapi beberapa
+  struktur datanya masih "kanvas penuh" (tekstur layer, PNG layer, undo di RAM, biner
+  inti besar).
+
+
+4. PRINSIP RANCANGAN
+--------------------
+P1. Ukur dulu, ubah kemudian; satu perubahan = satu hipotesis = satu angka.
+P2. Batas keras per kelas RAM, bukan hanya "persen RAM" yang ikut membesar di HP 8 GB
+    dan ikut mengecil di HP 2 GB sampai tidak cukup.
+P3. Data gambar disimpan dan dipindah per ubin (tile); kotak kotor menentukan kerja
+    GPU/CPU. Tidak ada operasi "seluruh kanvas" di jalur interaktif.
+P4. Data dingin (undo lama, layer tak terlihat, aset tak terpakai) pindah ke disk
+    atau dibuang; RAM hanya untuk yang sedang dipakai.
+P5. Biner inti kecil dan tanpa mesin opsional yang tidak dipakai; muat saat perlu.
+P6. Semua jalan keluar aman: disk penuh, berkas rusak, GPU OOM, driver hilang —
+    turunkan fitur, jangan crash. Patuhi aturan Rust: tanpa unwrap/expect/panic/
+    indexing di luar tes; fungsi bantuan di luar blok #[uniffi::export].
+P7. Tidak menyalin apk-artwork. Implementasi ditulis sendiri dalam Rust/Kotlin repo.
+
+
+5. RANCANGAN RINCI
+==================
+
+OPT-01 — INSTRUMENTASI DAN BASELINE (WAJIB PERTAMA)
+----------------------------------------------------
+Masalah: belum ada angka pembanding yang bisa dipercaya untuk "sebelum". Log yang ada
+sudah bagus (slow frame >200 ms, frame_notes, memori), tetapi belum mengeluarkan
+ringkasan per sesi (p50/p95 frame, waktu tunggu lock, byte per komponen, waktu buka
+per layer).
+
+Perubahan:
+- Tambah baris log ringkas (lewat mekanisme app_log yang ada, bukan println) di akhir
+  sesi kanvas / tiap 10 detik saat ada perubahan:
+  * frame: jumlah, p50/p95/max "held canvas", total gpu_waited_here() (crates/gpu).
+  * memori: layer resident bytes, parked count/bytes, riwayat bytes di RAM +
+    yang di disk, cache aset bytes, preview bitmap bytes (Kotlin kirim lewat statistik).
+  * input: umur sampel pena (input->tampil) p95, jumlah antrean, lock wait total.
+  * buka/simpan: ms per tahap (baca berkas, decode, unggah tekstur, komposit awal).
+- Ekspos penghitung yang sudah ada: Canvas::parked_layers, parked_painted_pixels,
+  parked_tile_counts, textures_bytes(), take_filter_times(); bungkus sebagai statistik
+  sesi UniFFI (hanya baca, tidak mengubah perilaku).
+- Buat 3 karya uji tetap (simpan di perangkat/alat uji, bukan repo): K1 2048x2048
+  1 layer; K2 2072x1440 20 layer (campuran kosong/terisi); K3 2072x1440 85 layer
+  padat (setara PSD di rencana memori); K4 4096x4096 5 layer.
+- Ukur: cold start ke galeri, buka karya, 60 dtk goresan kuas besar, undo 20x,
+  pindah layer atas<->bawah, sembunyikan folder, simpan otomatis.
+
+Output: tabel baseline per perangkat. Tanpa ini, OPT lain tidak boleh disebut berhasil.
+Biaya: kecil (1-2 hari kerja). Risiko: rendah. Izin: tidak mengubah engine besar,
+tetapi tetap minta izin Ias sebelum menyentuh kode.
+
+
+OPT-02 — KEBIJAKAN KELAS RAM + SATU PENGELOLA CACHE BERBATAS BYTE
+----------------------------------------------------------------
+Ide dari apk-artwork: cache aset punya batas keras (20/100 item, 75 MiB) dan
+penghitung byte; dari rencana memori: anggaran dari total RAM dan sisa disk.
+
+Masalah Philia: anggaran layer/tekstur sudah persen RAM, tetapi cache aset tersebar
+dan tanpa batas byte tunggal; di HP 2-3 GB persen saja bisa menyisakan terlalu
+sedikit/terlalu banyak tanpa panduan. Contoh: preview 1/64 total RAM di 2.9 GB hanya
+~45 MB, tetapi cache gambar kuas/kertas/grain/filter/preview Studio belum tentu
+dihitung bersama.
+
+Rancangan:
+- Buat modul baru di crates/core (mis. `cache_budget.rs`) berisi `MemoryTier`:
+  * Rendah  : totalMem <= 3 GB atau ActivityManager.isLowRamDevice.
+  * Sedang  : 3 GB < totalMem <= 6 GB.
+  * Tinggi  : totalMem > 6 GB.
+  Angka awal (harus dikalibrasi lewat OPT-01, jangan dianggap final):
+  | Komponen                  | Rendah        | Sedang         | Tinggi         |
+  |---------------------------|---------------|----------------|----------------|
+  | Tekstur layer resident    | 0,15 x RAM    | 0,25 x RAM     | 0,25 x RAM     |
+  | Riwayat undo di RAM       | 32 MiB        | 64 MiB         | 128 MiB        |
+  | Cache aset (kuas/kertas/  | 24 MiB        | 48 MiB         | 96 MiB         |
+  | grain/paper/preview)      |               |                |                |
+  | Sisi maks tekstur kuas    | 256 px        | 512 px         | 512 px         |
+  | Layer maks per kanvas     | batasi seperti| seperti sekarang| seperti sekarang|
+  | (pakai layers_for)        | sekarang-30%  |                |                |
+  | Preview bitmap Kotlin     | 1/64 RAM kecil| 1/64           | 1/64           |
+- Satu `AssetCache` LRU (byte + jumlah item) untuk semua gambar aset (tipe berbeda
+  bisa dipisah kuota, tetapi akuntansi byte satu). Kebijakan buang: lepas tekstur
+  GPU dulu, lalu salinan CPU; hitung ulang saat evict. Utamakan pertahankan gambar
+  kuas yang sedang dipakai (pin seperti saran rencana memori langkah 9).
+- Saat onTrimMemory(level >= RUNNING_LOW) dan saat memory_ceiling turun: panggil
+  `session.trimMemory()` yang sudah ada, lalu turunkan cache aset + preview ke
+  setengah kuota kelas ini untuk sisa sesi (bukan permanen). Saat GPU menolak
+  memori (tell_out_of_memory sudah ada): kosongkan cache aset GPU, jangan crash.
+- Jangan menerapkan batas "grain HELD_MOST=4" sebagai satu-satunya aturan; ganti
+  dengan total byte yang dihitung.
+- UI belum perlu: pilihan manual di Pengaturan (jika nanti diminta) berada di Fase 5.
+
+Berkas terkait: crates/core/src/grain_store.rs, brush_pictures.rs, bundled.rs,
+stock_images.rs, crates/engine/src/textures.rs, crates/core/src/memory_ceiling.rs,
+CanvasViewModel.kt (budget), PreviewMemory.kt.
+Target: penurunan komponen cache aset + preview 30-60% di kelas Rendah; puncak RSS
+tidak naik saat buka-tutup 30 kuas; tidak ada tekstur kuas dibuang saat kuas aktif.
+Cara bukti: statistik OPT-01 + dumpsys meminfo + jumlah evict/rebuild.
+Biaya: sedang (3-5 hari). Risiko: sedang (kuas terasa "dimuat ulang" bila salah pin).
+
+
+OPT-03 — LAYER BERUBIN JARANG + KOMPOSISI KOTAK KOTOR + PARKIR/SWAP PER UBIN
+---------------------------------------------------------------------------
+Ide dari apk-artwork: glTexSubImage2D per kotak; gambar tidak menyentuh semua piksel
+tiap update. Dukungan di Philia: SPARSE_TILE_SIDE=64 sudah dihitung di canvas.rs
+(17881+) dan log mengukur 45% area tergambar / 67% petak 64 px berisi cat; rencana
+memori langkah 4 menyebut tekstur seukuran kotak gambar untuk layer yang tidak
+dikerjakan. Sekarang belum dijadikan struktur penyimpanan.
+
+Masalah: layer resident = tekstur RGBA8 penuh. Karya 2072x1440 = 11,4 MiB/layer;
+85 layer = ~968 MiB bila semua resident (harus diparkir, lalu parkir sendiri
+memakan waktu readback+kompres+dekode saat pindah layer). Bagian kosong tetap
+dibayar penuh selama layer resident.
+
+Rancangan (bertahap, jangan sekaligus):
+Tahap A — ukur ulang kepadatan per ukuran ubin.
+- Pakai parked_tile_counts()/fungsi ukur yang ada untuk membandingkan ubin 64/128/256
+  pada K1-K4: rasio ubin berisi, luas berisi, jumlah ubin. Pilih ukuran dengan
+  (biaya tabel + biaya draw) terkecil, kandidat 128 atau 256 px. Tulis hasil di
+  catatan, jangan menebak.
+Tahap B — penyimpanan layer = kumpulan ubin.
+- Struktur `LayerTiles`: lebar/sisi kanvas, sisi ubin T, tabel ubin (id ubin ->
+  status Kosong / Resident / Terparkir(RAM) / Di disk), jumlah ubin terisi.
+- GPU: gunakan array texture Rgba8Unorm (sudah dipakai engine untuk bentuk kuas,
+  lihat gl_array_layers di gpu/lib.rs) untuk kondisi default; alternatif atlas.
+  Komposit membaca ubin lewat shader (indeks dari storage/uniform buffer kecil).
+  Batasan agar tetap hemat: pastikan jalur ini jalan di GLES 3.1/downlevel: tanpa
+  storage buffer di Vertex? engine sudah punya aturan "downlevel" (old_gpu_limits),
+  ikuti. Jika array texture tidak bisa untuk komposit pada GPU lemah, simpan layer
+  aktif sebagai tekstur penuh sementara (mode hybrid) dan layer nonaktif sebagai
+  ubin; ukur keduanya.
+- Layer kosong: tidak punya ubin sama sekali. Layer baru = metadata saja; ubin
+  dibuat saat pertama disentuh. (Cek apakah park_blank_layers sudah menangani kasus
+  setara; jadikan ini default, bukan pengecualian.)
+- Goresan: hanya ubin yang terkena kotak goresan yang ditandai kotor. Untuk ubin
+  resident, pakai render pass + scissor / viewport ke kotak itu; jangan clear atau
+  komposit ulang seluruh layer.
+Tahap C — komposisi per ubin kotor.
+- Cache komposit (atas/bawah) disimpan sebagai ubin. Render hanya menghitung ubin
+  yang berubah di rentang layer aktif; frame cukup menggambar total komposit dari
+  layar (satu pass display).
+- Saat layer dipindah urutan/visibilitas berubah: tandai hanya ubin layer yang
+  relevan di rentang; pakai dirty-rect. Pindah layer yang tidak mengubah gambar
+  (layer terpilih saat idle) tetap seperti sekarang: tidak remaking cache
+  (canvas.rs:13010).
+- Ubin yang tidak berubah sejak terakhir diparkir: lepas teksturnya, simpan salinan
+  terkompresi (applz4 sudah ada; jangan tambah zstd hanya untuk ini).
+Tahap D — parkir/swap per ubin.
+- NPOT: ubin 256x256 RGBA8 = 256 KiB; 2072x1440 butuh 9x6=54 ubin/layer.
+- Saat anggaran resident penuh: pilih ubin LRU lintas layer; untuk ubin layer yang
+  sedang aktif jangan diparkir; untuk ubin terisi kompres ke RAM (batas kelas OPT-02)
+  atau tulis ke berkas cache karya (lihat OPT-04 untuk pola berkas & anggaran).
+- Fallback aman: bila GPU tidak mendukung array-texture/format yang dipilih, kembali
+  ke tekstur penuh + parkir seperti sekarang (flag runtime, bukan crash).
+
+Catatan desain penting:
+- Sebagian besar kode komposit dan riwayat memakai `read_layer`/tekstur penuh.
+  Jangan ubah semua pemanggil sekaligus. Buat abstraksi `LayerImage` yang bisa
+  full-texture atau tiled, lalu port operasi satu per satu dengan tes yang ada
+  (crates/gpu/tests/layers.rs, store.rs, large_canvas.rs, crates/core/tests/*).
+- Riwayat undo (OPT-04) menyimpan kotak yang berubah; dengan ubin, simpan daftar
+  ubin kotor + isi ubin sebelum/sesudah, bukan gambar penuh.
+- Hasil yang diharapkan (hipotesis): penghematan RAM layer 30-60% untuk karya jarang
+  terisi (target 45% area -> ubin 128/256 dipilih dari ukur Tahap A); pindah layer
+  jauh dan buka karya banyak layer turun drastis karena tidak perlu membuat ulang
+  tekstur penuh 15-25 ms per layer; komposit per goresan hanya menyentuh ubin lokal.
+- Metrik: resident bytes/layer, waktu pindah layer (ms), waktu komposit per goresan
+  (ms), jumlah ubin diparkir/dipulihkan, slow frame.
+Biaya: tinggi (2-4 minggu, inti engine). Risiko: tinggi (komposit, blending, mask,
+group, filter layer, smudge semua harus benar). Lakukan setelah OPT-02/04 dan di
+balik tes; rilis bertahap lewat flag untuk perangkat kelas Rendah dulu.
+
+
+OPT-04 — RIWAYAT UNDO/REDO KE BERKAS (TETAP DI DISK)
+----------------------------------------------------
+Ide dari apk-artwork: undo berupa aksi kecil ber-protobuf dengan cacheSize dan
+pembebasan eksplisit di thread GL. Dari rencana memori: langkah 2, permintaan pemilik,
+"tepat direncanakan"; riwayat harus bertahan setelah keluar kanvas/aplikasi.
+
+Masalah: undo di RAM sudah terkompresi (applz4) tetapi masih sampai batas 256 MiB
+(LEST_UNDO_BYTES) dan tidak bertahan setelah tutup. Di HP 2.9 GB dengan RAM tersisa
+330-400 MB, 256 MiB riwayat = sebagian besar jatah.
+
+Rancangan:
+- Berkas riwayat per karya: di folder cache karya atau folder karya (pilih yang
+  tidak ikut tersinkron/terbaca galeri; usulan: `<folder karya>/.history/` atau
+  `filesDir/history/<docId>/`). Format biner kecil (contoh `PCHIST\0`, versi,
+  doc hash/versi, lalu catatan langkah):
+  * satu catatan = langkah (nama, layer id, versi layer, jenis, daftar rect/ubin,
+    kodek, panjang, crc32);
+  * isi piksel memakai kodek yang sudah ada (applz4 untuk cepat; PNG hanya bila
+    perlu ruang — jangan menambah pustaka baru bila bisa);
+  * tulis append-only + fsync berkala; index di memori (offset/length per langkah).
+- Kebijakan memori:
+  * Hot di RAM: N langkah terakhir atau batas byte kelas OPT-02 (32/64/128 MiB).
+  * Sisanya tetap di disk; undo membacanya kembali asinkron ke GPU sebelum frame
+    berikutnya (pakai mekanisme "unpack" riwayat yang sudah ada).
+  * Anggaran disk: sisakan ruang kosong minimal 100 MiB (cek seperti stroke_log);
+    total berkas riwayat dibatasi (usulan 1 GiB atau 1/4 sisa ruang, pilih yang
+    lebih kecil). Saat penuh: buang langkah tertua; saat gagal tulis: berhenti
+    menyimpan riwayat disk, jangan crash, log sekali.
+- Pemadatan: buang cabang redo saat langkah baru dibuat; gabungkan langkah kecil
+  berurutan pada layer/ubin yang sama bila melebihi batas; jangan memadatkan saat
+  pengguna sedang menggambar (thread latar).
+- Validasi: kaitkan dengan hash/versi karya, seperti layer_store.rs; bila karya
+  berubah di luar aplikasi atau versi beda, hapus riwayat tanpa crash.
+- Bertahan setelah buka lagi: saat karya dibuka, index dibaca; riwayat ditawarkan
+  hanya bila hash cocok. Undo/redo bekerja walau riwayat tidak di RAM.
+- I/O di thread sendiri; thread utama hanya menerima status "sedang memuat langkah".
+- Tes: undo/redo 100 langkah dengan batas RAM kecil (simulasi), buka-tutup karya,
+  berkas terpotong/rusak, disk penuh, riwayat dari versi lama.
+Target: riwayat RAM turun dari puncak 263 MiB menjadi <= batas kelas (32/64/128 MiB);
+undo tetap terasa instan untuk langkah hot; tidak ada ANR saat undo langkah dingin
+(tampilkan status seperti replay/loading yang ada).
+Biaya: sedang-tinggi (1-2 minggu). Risiko: sedang. Bergantung pada OPT-02 untuk batas.
+
+
+OPT-05 — FORMAT LAYER BERUBIN + MUAT MALAS + SIMPAN CEPAT
+---------------------------------------------------------
+Ide dari apk-artwork: data layer/gambar disimpan ringkas (berkas .dat + protobuf),
+dan tekstur diunggah per kotak — akses tidak harus lewat gambar penuh.
+
+Masalah Philia: `layers/<id>.png` adalah PNG RGBA8 seukuran kanvas. Buka 85 layer =
+decode PNG penuh per layer (81 ms/layer dari catatan lama; sekarang ada read ahead,
+tetapi tetap encode/decode penuh) + unggah tekstur penuh 15-25 ms. Simpan otomatis
+menulis ulang PNG penuh untuk layer yang berubah.
+
+Rancangan (format baru `PCKT` v1, versi berkas proyek dinaikkan; tetap bisa membaca
+PNG lama):
+- Header: magic, versi, lebar, tinggi, sisi ubin T (dari OPT-03), jumlah ubin,
+  hash piksel (seperti pixels_hash yang sudah ada).
+- Per ubin terisi: indeks (x,y ubin), kodek (0=mentah, 1=applz4, 2=png untuk ubin),
+  panjang, crc. Ubin kosong tidak ditulis. Ubin 256 px mentah 256 KiB; hanya 67%
+  ubin berisi pada contoh lama -> hemat ruang + tulis hanya ubin berubah.
+- Simpan: hanya tulis ulang ubin yang versinya berubah (tulis ke berkas sementara
+  lalu ganti atomik, pola stage_beside yang sudah ada). Simpan otomatis tidak lagi
+  menulis 11 MiB per layer 2072x1440; hanya ubin kotor.
+- Buka: baca header + tabel ubin saja saat daftar layer dimuat; ubin didekode saat
+  pertama dibutuhkan (terlihat di layar / dipilih / diekspor), paralel maks 2-4
+  thread sesuai kelas RAM (Rendah: 2). Layer di luar layar tidak didekode sama sekali.
+- Kompatibilitas: tetap tulis `layers/<id>.png`? Tidak — dua salinan boros. Pilih
+  satu: jika versi proyek baru, baca bisa keduanya, tulis PCKT saja; backup/ekspor
+  PSD/PNG tetap lewat jalur ekspor yang ada. Wajib tes round-trip: buka karya lama
+  (PNG), simpan, buka lagi, hasil piksel identik; PSD impor tetap jalan.
+- Ukur: ukuran folder karya K3, waktu buka, waktu simpan otomatis, waktu pindah
+  layer, RAM saat buka.
+Target (hipotesis): buka K3 dari 7,3 dtk ke <= 4 dtk (target ideal <= 3 dtk bila
+ubin terlihat sedikit); simpan otomatis turun >70% waktu tulis; ukuran folder
+turun karena ubin kosong tidak ditulis (ukur dulu; PNG lebih padat dari applz4,
+jadi bandingkan kodek 1 vs 2 sebelum memilih default).
+Biaya: sedang-tinggi (1-2 minggu termasuk migrasi/tes). Risiko: tinggi (format
+berkas; wajib tes round-trip dan pemulihan berkas rusak). Kerjakan setelah OPT-03
+memilih T, atau buat T dapat diubah di header.
+
+
+OPT-06 — PISAH HOST PLUGIN (WASMTIME/CRANELIFT) DAN TRIM FITUR INTI
+-------------------------------------------------------------------
+Ide dari apk-artwork: biner mesin gambar kecil (231 KB), tanpa runtime berat yang
+tidak dipakai; fitur opsional dimuat hanya saat dibutuhkan.
+
+Masalah Philia: crates/core/Cargo.toml menautkan `craft-plugin-host` dengan fitur
+`jit`. Di 64-bit Android itu menarik wasmtime + Cranelift (Cargo.lock berisi
+wasmtime, cranelift-codegen) ke libprocraft_core.so yang sama dengan mesin gambar.
+Cranelift adalah compiler JIT besar (ukuran biner, relokasi, halaman kode, memori
+saat Engine dibuat). Pengguna yang tidak membuka plugin tetap menanggungnya.
+Belum ada angka ukuran .so di repo (belum dibangun di sesi ini) -> ukur dulu:
+`ls -lh libprocraft_core.so` hasil release + `llvm-size -A`, `readelf -r`.
+
+Rancangan bertahap:
+A. Ukur & pastikan inisialisasi wasmtime benar-benar lazy (hanya saat plugin
+   pertama dipakai). Jika sudah lazy, ukur RSS awal sebelum/sesudah plugin dibuka.
+B. Fallback interpreter di kelas RAM Rendah: craft-plugin-host sudah punya wasmi
+   (interpreter) untuk iPad/32-bit. Di perangkat <= 3 GB, jangan aktifkan JIT;
+   plugin (bila ada) berjalan lewat wasmi. Hemat memori kode JIT + waktu start.
+   Ini tidak mengecilkan .so, tetapi menghilangkan biaya runtime.
+C. Pisah biner: jadikan host plugin pustaka dinamis kedua (`libprocraft_plugins.so`)
+   yang dimuat dengan dlopen saat plugin pertama kali dibutuhkan, lewat batas C ABI
+   stabil (atau crate terpisah + jembatan tipis yang sudah ada). Core tetap bisa
+   menggambar tanpa pustaka itu; bila tidak ada/ gagal dimuat: tampilkan "plugin
+   tidak tersedia", bukan crash. Ini mengecilkan libprocraft_core.so (halaman yang
+   dipetakan saat start) dan memori awal. Periksa aturan `unsafe_code = "deny"`:
+   dlopen butuh unsafe lokal di satu modul (sama seperti window.rs/layer.rs yang
+   sudah dikecualikan) — ikuti pola yang ada.
+D. Fitur berat lain yang jarang dipakai di HP (3D: gltf/usd/mesh, scene3d) cek
+   ketergantungannya; pisahkan bila menambah besar .so. Jangan hapus fitur.
+E. Jangan mengandalkan `strip` ulang (sudah ada) atau `panic=abort` (tidak bisa:
+   kode memakai catch_unwind). LTO/codegen-units sudah optimal.
+
+Target (hipotesis, isi setelah ukur): libprocraft_core.so turun >=30% setelah C;
+waktu cold start turun >=10%; RSS awal turun 10-20 MB; tidak ada regresi fitur
+plugin (tes plugin di crates/core/tests/plugin_*).
+Biaya: A-B rendah (2-4 hari), C-D sedang-tinggi (1-2 minggu, risiko ABI/pemuatan).
+Risiko: sedang (C); rendah (B).
+
+
+OPT-07 — TEKAN BIAYA LAPISAN wgpu DI HP LEMAH (UKUR DULU)
+---------------------------------------------------------
+Ide dari apk-artwork: perintah GLES30 langsung, shader kecil, tanpa penerjemah.
+Philia: wgpu 30 dengan backend Vulkan lalu GL (PowerVR Rogue GL dulu). Pipeline
+cache 16 MiB ada (kept.rs) tetapi hanya untuk fitur/backend yang mendukungnya.
+
+Masalah yang perlu dibuktikan: berapa ms per frame habis di CPU untuk encode/
+validasi/naga vs menunggu GPU (gpu_waited_here), dan berapa ms pipeline dibuat saat
+buka kanvas/pertama pakai kuas/filter. Di HP lemah ini bisa besar, terutama di GLES.
+
+Langkah:
+1. Ukur (OPT-01): waktu submit + poll per frame, jumlah pipeline dibuat saat
+   prepare_canvases vs saat panggilan pertama, cache hit/miss pipeline.
+2. Perkecil jumlah pipeline/variant: satukan shader yang identik secara logika
+   (uniform switch yang tidak menambah cabang berat), hindari membuat pipeline
+   opsional (3D, filter langka) kecuali dipakai. Siapkan pipeline wajib saat buka
+   kanvas (di luar frame pertama), sisanya setelah frame pertama tampil.
+3. Scissor/viewport ke kotak yang berubah untuk pass komposit dan goresan;
+   jangan render pass yang tidak mengubah piksel. Gabungkan pass yang aman.
+4. Pastikan pipeline cache disk benar-benar dipakai ulang (Vulkan); untuk GLES
+   (tidak didukung wgpu pipeline cache) ukur biaya kompilasi shader GL tiap start
+   dan pertimbangkan menyimpan hasil biner driver bila memungkinkan (riset).
+5. Riset opsional (HANYA jika 1-2 menunjukkan overhead wgpu > 25% waktu frame di
+   PowerVR/HP Rendah): jalur render GLES30 tipis untuk operasi tampilan+goresan
+   dasar, di balik flag dan hanya untuk kelas Rendah. Ini proyek besar (riset 2-4
+   minggu); jangan dimulai tanpa data dan izin. Semua shader ditulis ulang sendiri
+   di repo; jangan ambil shader apk-artwork.
+Catatan: jangan memindahkan ke kompresi tekstur GPU (ETC/ASTC); apk-artwork tidak
+memakainya dan Mali di Philia sengaja memakai tekstur tak terkompresi (gpu/lib.rs
+UNCOMPRESSED) untuk mencegah lubang AFBC.
+Biaya: 1-4 rendah-sedang; 5 tinggi. Target: p95 "held canvas" turun, tidak ada
+frame >200 ms saat goresan di HP uji; hanya nyatakan berhasil bila log membuktikan.
+
+
+OPT-08 — KURANGI KONTENSI LOCK DAN SALINAN LINTAS UNIFFI
+--------------------------------------------------------
+Ide dari apk-artwork: perintah gambar dikirim ke satu thread GL lewat antrean, data
+yang dibebaskan juga lewat antrean itu; pekerjaan berat tidak memegang UI.
+
+Masalah Philia: `Shared.state` adalah satu Mutex global (lib.rs:2196-2199). Render
+thread memegangnya selama frame; input memakai try_lock + queue (sudah baik), tetapi
+operasi lain (layer, undo, simpan, tanya info) bisa menunggu di belakang frame yang
+menunggu GPU. Setiap event pena juga menyalin Vec<PenSample> dari Kotlin ke Rust;
+operasi info mengembalikan Record/String baru ke Kotlin (alokasi + salinan).
+
+Langkah:
+1. Instrumentasi: catat waktu tunggu lock (di luar frame) dan durasi panggilan
+   UniFFI yang sering (stroke_add, undo, info, layers) di log.
+2. Bawa keluar dari lock pekerjaan yang tidak butuh state: encoding/decode gambar
+   layer (sudah sebagian di project.rs), kompresi riwayat (sudah thread sendiri),
+   parkir ubin (OPT-03), cek berkas/disk, hitung thumbnail.
+3. Bila lock masih titik panas: pisahkan data yang jarang berubah (daftar layer
+   metadata, pengaturan) dari state kanvas, atau pakai salinan Arc untuk dibaca
+   tanpa lock. Jangan menambah thread pool tanpa batas di kelas Rendah.
+4. Salinan UniFFI: bungkus batch sampel dalam buffer yang bisa dipakai ulang;
+   kurangi panggilan per event (satu panggilan untuk begin+add bila mungkin);
+   jangan mengembalikan Vec besar (mis. data gambar) lewat UniFFI di jalur frame.
+5. UI Compose: jangan menandai banyak state berubah per sampel pena; pakai status
+   yang jarang berubah + kanvas SurfaceView (sudah begitu); audit hanya bila
+   profiling UI menunjukkan recomposition.
+Target: waktu tunggu main thread p99 < 5 ms; panggilan stroke_add < 1 ms di luar
+antrean; tidak mengubah hasil gambar.
+Biaya: sedang (1-2 minggu sesuai temuan). Risiko: sedang (deadlock/urutan).
+Kerjakan setelah OPT-01 punya angka; jangan refactor buta.
+
+
+OPT-09 — PERCEPAT START DAN PEMULIHAN DENGAN ANGGARAN PELUNCURAN
+----------------------------------------------------------------
+Ide dari apk-artwork: jalur gambar siap tanpa inisialisasi mesin berat; cache aset
+dimuat sesuai kebutuhan.
+
+Masalah Philia: waktu buka karya (7,3 dtk) terdiri dari baca berkas, decode,
+unggah tekstur, komposit awal, + persiapan pipeline/driver. Belum ada rincian
+per tahap di log sesi biasa.
+
+Langkah:
+1. Pecah log "buka" menjadi tahap: baca header, baca/decode ubin/layer (paralel),
+   unggah GPU, komposit awal, pipeline (wajib vs opsional), frame pertama tampil.
+2. Tunda yang tak terlihat: layer di luar viewport/folder tertutup tidak diunggah
+   sampai dipilih (bersama OPT-05). Thumbnail layer dari berkas kecil yang ada,
+   jangan bikin tekstur penuh untuk thumbnail.
+3. Tunda pipeline opsional dari prepare_canvases; siapkan di latar setelah frame
+   pertama. Jika GPU/driver rentan (catatan device/lost.rs), tetap siapkan awal
+   hanya pipeline inti.
+4. Buka karya yang terakhir dibuka lebih cepat dengan memulihkan posisi viewport
+   dan hanya ubin yang terlihat; jangan memuat semua layer histories sekaligus.
+Target (hipotesis): tampil frame pertama <= 2 dtk untuk K1/K2; K3 <= 4 dtk;
+pemulihan layer 81 ms/layer turun karena hanya ubin terlihat yang dikerjakan.
+Biaya: rendah-sedang; risiko: rendah-sedang (tampilan kosong sementara bila salah).
+
+
+OPT-10 — PERAWATAN BERKELANJUTAN: REGRESI & BATAS ATURAN
+---------------------------------------------------------
+- Setiap OPT yang lolos wajib meninggalkan: (a) baris log ringkas di OPT-01,
+  (b) tes Rust untuk logika murni (batas cache, format ubin/histori, pemadatan),
+  (c) tes GPU kecil yang ada (crates/gpu/tests) diperbarui bila format berubah,
+  (d) catatan di catatan/fase-9.md (baru) dan tabel progres di plan.
+- Jangan menyentuh branch lain; kerja hanya di Philia-kanvas-New-UI.
+- CI philikanvas.yml hanya membuktikan build; angka performa hanya dari perangkat
+  (SM-A042F + satu HP 4 GB Mali/Adreno + satu tablet >= 6 GB).
+- Tidak ada `sleep`/polling CI setelah push; lapor ke Ias.
+- Semua usulan engine butuh izin Ias (aturan 3 plan: engine tidak diubah di luar
+  fase 9). Sebelum izin, hanya dokumen/rancangan yang boleh ditambahkan.
+
+
+6. URUTAN KERJA DAN GERBANG KEPUTUSAN
+-------------------------------------
+Sprint 0 (wajib, kecil):
+  OPT-01 baseline + instrumentasi + 4 karya uji + ukur ukuran .so & plugin memory.
+  Gerbang G0: angka baseline lengkap per perangkat; jika tidak, jangan lanjut.
+
+Sprint 1 (HP RAM kecil, risiko rendah-sedang):
+  OPT-02 (kelas RAM + cache aset berbatas) -> uji -> OPT-06 A/B (lazy + wasmi di
+  kelas Rendah) -> OPT-09 tahap 1-3 (log buka + tunda pipeline).
+  Gerbang G1: puncak RSS turun, cold start turun, tidak ada regresi kuas/plugin.
+
+Sprint 2 (RAM riwayat, risiko sedang):
+  OPT-04 undo ke disk + bertahan setelah buka. Tes korupsi/disk penuh.
+  Gerbang G2: riwayat RAM <= batas kelas; undo/redo benar 100 langkah; buka lagi
+  karya memulihkan riwayat yang cocok.
+
+Sprint 3 (inti gambar, risiko tinggi):
+  OPT-03 layer ubin jarang (tahap A ukur -> B hybrid -> C komposit per ubin -> D
+  parkir per ubin). OPT-05 format PCKT + muat malas setelah T dipilih.
+  Gerbang G3: gambar identik pada tes yang ada; K3: pindah layer dan buka lebih
+  cepat; RSS turun; semua tes GPU hijau.
+
+Sprint 4 (opsional, data-driven):
+  OPT-06 C (pisah libprocraft_plugins.so), OPT-07 (optimasi wgpu; riset GL tipis
+  hanya jika data mendukung), OPT-08 sesuai temuan lock UniFFI.
+
+Tiap sprint: commit kecil per langkah, push ke Philia-kanvas-New-UI, tunggu CI
+hijau + laporan Ias; jangan gabung dua push berdekatan.
+
+
+7. SASARAN ANGKA (HIPOTESIS — WAJIB DIBUKTIKAN DENGAN OPT-01)
+-------------------------------------------------------------
+Baseline angka di kolom "dari" berasal dari dokumen/komentar repo (SM-A042F).
+| Metrik (karya K3 2072x1440 85 layer)        | Dari (catatan) | Sasaran   | OPT   |
+|---------------------------------------------|----------------|-----------|-------|
+| Waktu buka kanvas                           | 7,3 dtk        | <= 3-4 dtk| 03/05/09|
+| Pulihkan layer saat buka                    | ~81 ms/layer   | <= 30 ms/layer terlihat | 03/05 |
+| Riwayat undo di RAM, puncak                 | s/d 263 MiB    | <= 32/64/128 MiB (kelas) | 02/04 |
+| Pindah layer jauh / sembunyi folder         | 4-8 dtk        | <= 1 dtk  | 03/05 |
+| Puncak resident memori karya 85 layer       | ~1 GB (tab 88 layer di memory_ceiling.rs) | <= 450-550 MB | 02/03 |
+| Fraksi RAM layer untuk karya jarang terisi  | 100% area      | 40-70% area (ukur ubin) | 03 |
+| Frame >200 ms per 60 dtk goresan kuas besar | ada (250 ms/frame di Mali GL) | 0 di HP uji Rendah | 03/07/08 |
+| Ukuran libprocraft_core.so                  | belum diukur   | -30% setelah OPT-06 C | 06 |
+| Cache aset (kuas/kertas/grain/preview)      | tersebar, tanpa batas byte tunggal | <= 24/48/96 MiB (kelas) | 02 |
+JANGAN kutip tabel ini sebagai hasil. Ganti dengan angka log setelah tiap sprint.
+
+
+8. CARA MEMBUKTIKAN (PROTOKOL UKUR)
+-----------------------------------
+Perangkat uji minimal:
+  D1 Samsung SM-A042F (2,9 GB RAM, PowerVR GE8320, Android 14-ish) — perangkat pemilik.
+  D2 satu HP 4 GB (Mali-G52/G57 atau Adreno 6xx).
+  D3 satu tablet >= 6 GB (kelas Tinggi) untuk memastikan tidak regresi.
+Jangan pakai CI (lavapipe) untuk klaim performa.
+
+Karya uji: K1..K4 di bagian OPT-01. Siapkan sekali, salin ke perangkat, catat
+SHA-256 berkas dan ukuran folder sebelum/sesudah simpan.
+
+Prosedur tiap percobaan (ulangi 3x, ambil median):
+1. Pasang build yang sama tanda tangan; restart paksa app; tunggu 5 dtk tenang.
+2. Ambil log bersih: procraft.log lama diarsipkan; ukur galeri -> buka karya ->
+   tunggu idle -> goresan 60 dtk kuas besar + kuas kecil -> undo 20x -> redo 20x ->
+   pindah layer atas/bawah 5x -> sembunyi/tampil folder -> simpan -> tutup.
+3. Catat:
+   * dumpsys meminfo com.iasryu.app: TOTAL PSS, Native Heap, Graphics, GL mtrack
+     (bila ada), Views/Code; catat juga sebelum buka kanvas dan puncak selama sesi.
+   * log procraft: baris ringkasan OPT-01 (frame p50/p95/max, gpu_waited, memori
+     layer/parkir/riwayat/cache, fase buka per tahap, lock wait, ukuran antrean).
+   * dumpsys gfxinfo com.iasryu.app framestats (bila SurfaceView tercatat; kalau
+     tidak, andalkan log frame_loop + frame_costs).
+   * ukuran folder karya, waktu simpan (dari log), jumlah ubin terisi/kosong.
+   * battery/thermal dari log (state) agar tidak salah menyimpulkan karena throttling.
+4. Bandingkan dengan build sebelumnya di perangkat yang sama, karya sama, suhu
+   baterai mirip (catat suhu). Ganti hanya satu OPT per build bila mungkin.
+5. Simpan ringkasan (tabel markdown) di catatan/fase-9.md + salin angka kunci ke
+   dokumen ini bagian 7 hanya setelah terverifikasi (beri tanda tanggal/perangkat).
+
+Definisi metrik:
+- Waktu buka: dari aksi buka sampai frame pertama yang memuat gambar karya tampil
+  (log "frame pertama tampil").
+- Held canvas: durasi state lock dipegang render thread (ms) — sudah dipakai log.
+- GPU wait: total gpu_waited_here() per sesi / jumlah frame.
+- Resident memori: bytes tekstur layer + texture lain yang dilacak engine (dari
+  registered accounting), bukan angka tebakan dari ukuran kanvas.
+- Puncak RSS: nilai tertinggi TOTAL PSS dari dumpsys meminfo selama skenario.
+- Jank: jumlah baris "a frame held the canvas > 200 ms" per sesi (frame_loop.rs:120).
+
+Kriteria lulus per OPT:
+- Angka target di bagian 7 tercapai di D1 (dan tidak memburuk >5% di D3).
+- Tidak ada crash/ANR/kehilangan data (tes round-trip dan undo/redo).
+- Tes Rust/GPU yang relevan hijau (CI build; tes GPU lokal bila lingkungan mendukung).
+- Tidak ada klaim tanpa log yang disertakan di catatan.
+
+
+9. RISIKO DAN PENANGANAN
+------------------------
+- Format berkas baru (OPT-05) / riwayat disk (OPT-04): wajib versi + hash + tulis
+  atomik + fallback "abaikan, jangan crash". Backup versi lama karya di folder
+  previous.rs yang sudah ada tetap jalan.
+- Perubahan komposit/ubin (OPT-03): risiko bug gambar (blend, mask, group, filter
+  layer, clip, smudge, dual brush). Mitigasi: hybrid mode, tes gambar yang ada,
+  rilis ke kelas Rendah dulu di balik flag, siapkan rollback ke tekstur penuh.
+- Disk I/O undo (OPT-04) di HP lambat: batasi ukuran per tulisan (mis. 8 MiB per
+  lot), tulis di thread latar, jangan pernah fsync di thread frame; sisa ruang dicek
+  sebelum menulis (pola stroke_log/storage.rs).
+- Pecah host plugin (OPT-06): jaga ABI/bindgen; bila gagal dimuat, plugin mati
+  dengan pesan, mesin gambar tetap jalan.
+- OOM/kehilangan device: tetap ikuti memory_ceiling, tell_out_of_memory, lost.rs;
+  tiap fitur baru harus menurun dengan anggaran, bukan menambah tekanan.
+- Patuh lint Rust: tanpa unwrap/expect/panic/indexing di luar tes; fungsi bantu
+  UniFFI di luar blok export; jangan ubah nama package `io.github.artcraftandroid.procraft`,
+  crate `procraft-*`, atau nama app.
+- Jangan mengubah UI di luar izin. Semua OPT ini berada di lapisan engine/data
+  kecuali penyebutan khusus; perubahan UI (mis. saklar mode hemat manual) ditunda
+  ke Fase 5 bila Ias setuju.
+
+
+10. DAFTAR PERUBAHAN FILE YANG DIUSULKAN (SETELAH IZIN)
+------------------------------------------------------
+Baru (usulan):
+- crates/core/src/cache_budget.rs        (OPT-02)
+- crates/gpu/src/tiles.rs / canvas/tiles.rs (OPT-03; nama bebas, ikuti gaya modul kini)
+- crates/core/src/history_store.rs       (OPT-04, bisa memakai layer_store.rs sebagai pola)
+- crates/core/src/layer_file.rs atau perluas project.rs (OPT-05, format PCKT)
+- crates/craft-plugin-host / crates/core: modul pemuatan plugin dinamis (OPT-06 C)
+- optimasi.txt ini (sudah ada), nanti catatan/fase-9.md (belum dibuat).
+Diubah bila OPT dikerjakan:
+- crates/gpu/src/canvas.rs (layer, komposit, parkir, riwayat) — file 21k baris; ubah
+  sedikit-sedikit dengan tes crates/gpu/tests/{layers,store,large_canvas,...}.rs.
+- crates/core/src/lib.rs (statistik sesi, trimMemory, budget), project.rs,
+  layers.rs, CanvasViewModel.kt (hanya bila perlu meneruskan level trim/statistik).
+- android/philikanvas/build.gradle.kts hanya bila OPT-06 C butuh pustaka kedua.
+Jangan ubah: apk-artwork/, android/app/ (tablet lama), engine untuk fitur UI fase
+lain, tanda tangan build, workflows.
+
+
+11. INDEKS BUKTI (PATH : BARIS / NILAI)
+---------------------------------------
+apk-artwork:
+- lib/arm64-v8a/libPaintLib.so 231 KB; libcolormanager.so 174 KB.
+- native-code/arm64-v8a/libPaintLib.c: JNI diekspor: Java_net_huanci_paintlib_filter_
+  CurveAdjustment_{create,dispose,build,getValue}; Java_net_huanci_hsj_picture_
+  PictureUtils_addPPIto{Jpeg,Png}; Java_net_huanci_paintlib_views_PAINT_1PARAMS_
+  nativeCompareOneLine; JNI_OnLoad (baris 2555+) mendaftarkan nativeCreateSecretKey.
+- smali_classes4/o00o0o00/*: pembungkus GL; kelas renderer antara lain
+  o000OOo.smali (87 KB), oo0o0Oo.smali (166 KB), o000000.smali.
+- smali_classes4/net/huanci/paintlib/layer/OooO00o.smali: 48.818 baris;
+  glTexSubImage2D di sekitar baris 45282-45529 dengan argumen x,y,w,h; format
+  0x1908 (RGBA), tipe 0x1401 (UNSIGNED_BYTE).
+- smali_classes4/net/huanci/paintlib/manager/TextureMemoryCache.smali:
+  LinkedHashMap LRU (0x10, 0.75f, true) baris 104-121; batas 20 item/75 MiB
+  (0x4b00000) baris 346-414; batas 100 item/75 MiB baris 416-485.
+- smali_classes4/net/huanci/paintlib/views/PaintView.smali: freeRedoUndoCache
+  baris 8310+ (queueEvent Runnable); mCanRedoUndoWhenReopen baris 156.
+- smali_classes4/net/huanci/paintlib/model/ActionFragment.smali: action protobuf Any,
+  preBoundRect/afterBoundRect, subActionFragments, cacheSize:AtomicLong.
+- assets/shaders: 110 berkas, total 305.685 byte teks; tidak ada glCompressedTexImage2D
+  di smali_classes3/4 (pencarian GL_COMPRESSED_*/glCompressed* = 0).
+- assets/tex 15 MB, assets/paper 4.8 MB, assets/brushpkgs 3.2 MB, assets/cms 2.0 MB.
+- FASE1_UI_MAPPING.md: 29 .so arm64 (termasuk SDK iklan), 1.517 file paintlib;
+  native-code libPaintLib 251 fungsi terdaftar (mayoritas thunk/impor, bukan mesin kuas).
+- apk-artwork memakai glFinish (25 rujukan GLES30 + 20 rujukan GLES20 di paintlib);
+  catat sebagai sinkronisasi mahal dan jangan ditiru di jalur frame Philia.
+
+Philia (bukti bahwa mekanisme sudah ada / celah nyata):
+- Cargo.toml: profil release lto=true, codegen-units=1; komentar strip/bindgen;
+  wgpu 30 features std,parking_lot,vulkan,dx12,wgsl,naga-ir; target Android menambah
+  fitur gles di crates/gpu/Cargo.toml.
+- android/philikanvas/build.gradle.kts: minify+shrink true; UniffiBindgen + StripNativeLibs;
+  cargo ndk build --release --locked -p procraft-core --lib.
+- android/philikanvas/src/main/AndroidManifest.xml:16 largeHeap="true".
+- CanvasViewModel.kt:1663-1670: setLayerBudget(totalMem/2), setResidentBudget(totalMem/4).
+- crates/core/src/memory_ceiling.rs: anggaran turun 1/4 saat gagal, LEAST=1/8,
+  HEAVY_RUN=600 MiB, CLEAN_TO_RAISE=5.
+- crates/gpu/src/canvas.rs:36 LAYER_FORMAT=Rgba8Unorm; :390-410 LOW_MEMORY_BUDGET
+  1280 MiB, LEAST_UNDO_BYTES=256 MiB, RECENT_HISTORY_SHARE=4, PACK_AT_ONCE=32 MiB;
+  :17881 SPARSE_TILE_SIDE=64; :3560-3713 pack_history/applz4; :7698-7766 park;
+  :13010 komentar pindah layer saat idle tidak remaking cache; :12628/4065 tekstur
+  15-25 ms; :19515+ kuas besar 250 ms/frame di Mali GL.
+- crates/gpu/src/lib.rs: UNCOMPRESSED untuk Mali; deteksi PowerVR `crashes_on_vulkan`;
+  weak_gpu; gl_array_layers (array texture sudah dipakai untuk kuas); readback_buffer reuse.
+- crates/gpu/src/kept.rs: cache pipeline 16 MiB, prefix wgpu_pipeline_cache_.
+- crates/core/src/lib.rs:2196 Shared.state parking_lot::Mutex; :3601-3660 stroke_add
+  antrean input; :3164 CanvasSession.
+- crates/core/src/frame_loop.rs:120 SLOW_FRAME=200 ms; COALESCE_MOST 3 dtk.
+- crates/core/src/project.rs:4-9 layers/<id>.png, layers/<id>.store, thumb.png;
+  :1050+ read_layers_ahead; :1555 decode saat naik GPU; :2863+ write_layer_file.
+- crates/core/src/layer_store.rs: format PCSTORE\0 (contoh format + validasi hash).
+- crates/core/Cargo.toml: craft-plugin-host features=["jit"]; Cargo.lock berisi
+  wasmtime 51, cranelift-codegen, tiny-skia, cosmic-text.
+- crates/craft-plugin-host/Cargo.toml: jit=[dep:wasmtime] (Cranelift), fallback wasmi.
+- crates/core/src/grain_store.rs: HELD_MOST=4; PreviewMemory.kt: budget 1/64 totalMem,
+  1/16 availMem.
+- MainActivity.kt:187-203 onTrimMemory -> session.trimMemory() + letGoOfPreviews().
+- docs/plans/philia-kanvas-memory-plan.md: temuan PSD 85 layer 2072x1440: buka 7,3 dtk;
+  pulihkan 75 layer ~6 dtk (81 ms/layer); undo sampai 263 MB; RAM tersedia 330-400 MB;
+  cache atas/bawah remaking 4-8 dtk; thread utama menunggu (ANR); status langkah 2
+  (undo ke disk) masih rencana; langkah 3-9 daftar kerja.
+- docs/plans/philia-kanvas-ui-parity-plan.md bagian 3.10: Fase 9 usulan; engine
+  belum boleh diubah tanpa izin Ias; analisis apk-artwork disarankan ke
+  docs/references/apk-artwork-optimasi.md (dokumen ini melengkapinya tanpa membuat
+  file lain).
+- docs/logging.md: aturan log, aksi trail, memori; docs/plans/philia-kanvas-todo.md
+  bagian 1 aturan kerja dan fakta teknis.
+- docs/references/ibis-paint-x-analysis.md: rumus batas memori dan swap (hanya ide;
+  angka di dokumen itu milik Ibis, bukan apk-artwork; jangan dicampur).
+
+
+12. CHECKLIST SERAH TERIMA UNTUK AI BERIKUTNYA
+----------------------------------------------
+[ ] Baca CLAUDE.md, AGENT.md, docs/plans/philia-kanvas-todo.md, memory-plan.md,
+    docs/logging.md, lalu berkas ini. Jangan mulai kode sebelum Ias memberi izin
+    khusus fase 9.
+[ ] Minta izin Ias untuk mengeksekusi OPT-01/OPT-02 (atau sprint yang disetujui).
+[ ] Jalankan OPT-01 dulu: ukur ukuran libprocraft_core.so release (ls -lh, llvm-size),
+    baseline K1-K4 di D1-D3, simpan log. Isi tabel angka nyata (ganti hipotesis).
+[ ] Kerjakan satu OPT per commit; jangan ubah berkas di luar lingkup OPT itu;
+    jangan sentuh apk-artwork/, android/app/, workflow/tanda tangan.
+[ ] Untuk perubahan Rust: patuhi lint (tanpa unwrap/expect/panic/indexing di luar
+    tes; fungsi bantu di luar #[uniffi::export]); fungsi baru yang perlu diekspor
+    ditandai #[uniffi::export] hanya di impl CanvasSession atau modul yang sudah
+    punya pola, lalu bindgen Kotlin dibuat oleh gradle.
+[ ] Perbarui tes yang ada bila format berubah: crates/gpu/tests/{layers,store,
+    large_canvas,uncompressed}.rs; crates/core/src/tests.rs dan tes-tes kecil di
+    crates/core/src/*_tests.rs; crates/core/tests/*.
+[ ] Tambah catatan di catatan/fase-9.md (berkas baru) dan perbarui tabel progres
+    di docs/plans/philia-kanvas-ui-parity-plan.md hanya setelah Ias setuju untuk
+    mulai fase 9 (sekarang belum: dokumen ini satu-satunya tambahan).
+[ ] Setelah tiap langkah: commit, push ke Philia-kanvas-New-UI (jangan dua push
+    berdekatan), lapor ke Ias; CI harus hijau sebelum menyebut selesai.
+[ ] Jangan menyebut "terbukti"/"lebih cepat" tanpa tabel sebelum-sesudah dari
+    perangkat nyata di catatan/fase-9.md.
+
+AKHIR DOKUMEN
