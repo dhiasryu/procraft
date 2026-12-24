@@ -78,3 +78,8 @@
 - Garis putih tebal, ujung bulat berwarna, centang di tepi kanan (OK/Cancel dihapus; batal lewat undo), bar lebih kecil, "Settings".
 - Panel warna di atas titik yang diketuk, dengan geser transparansi.
 - Belum: eyedropper di panel itu; titik warna di tengah garis.
+
+## 2026-12-24: centang ikut garis, dithering
+- Centang ada di luar ujung akhir garis, ikut geser dan zoom, tetap di dalam layar.
+- `pour_gradient` memakai dithering supaya transisi panjang tidak bergaris.
+- Garis membaca `viewMatrix` seperti overlay transformasi.

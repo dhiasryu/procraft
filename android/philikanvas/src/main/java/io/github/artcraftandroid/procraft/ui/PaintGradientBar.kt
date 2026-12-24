@@ -1,6 +1,7 @@
 package io.github.artcraftandroid.procraft.ui
 
 import android.view.MotionEvent
+import androidx.compose.foundation.layout.offset
 import kotlin.math.roundToInt
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.unit.LayoutDirection
@@ -91,17 +92,6 @@ fun PaintGradientBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     // leaving the tool keeps it
     DisposableEffect(Unit) { onDispose { vm.keepGradient() } }
     Box(modifier.fillMaxSize()) {
-        // the tick that keeps the gradient being set, at the screen's right edge (undo takes it off)
-        if (vm.gradientLine != null) {
-            Box(
-                Modifier.align(Alignment.CenterEnd).padding(end = 16.dp).size(44.dp).clickable { vm.keepGradient() },
-                contentAlignment = Alignment.Center,
-            ) {
-                Box(Modifier.size(22.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) {
-                    Icon(PcIcons.DoneTick, contentDescription = "Done", tint = Color(0xFF777777), modifier = Modifier.requiredSize(24.dp))
-                }
-            }
-        }
         Column(
             Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 21.dp).width(210.dp)
                 .clip(RoundedCornerShape(8.dp)).background(BarFill).padding(horizontal = 11.dp, vertical = 7.dp),
@@ -170,15 +160,22 @@ fun GradientDrag(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     // the line being dragged, in this box
     var drawn by remember { mutableStateOf<Pair<Offset, Offset>?>(null) }
     var picking by remember { mutableStateOf<Int?>(null) }
+    var box by remember { mutableStateOf(IntSize.Zero) }
     val touch = remember { GradientTouch() }
     val density = LocalDensity.current
     val reach = with(density) { 24.dp.toPx() }
     val slop = LocalViewConfiguration.current.touchSlop
-    fun kept() = vm.gradientLine?.let { vm.canvasToWindow(it.first) - origin to vm.canvasToWindow(it.second) - origin }
+    // (read here, as the transform's overlay reads it: the line follows every move of the view)
+    val view = vm.viewMatrix
+    fun onScreen(p: Offset) = Offset(view[0] * p.x + view[2] * p.y + view[4], view[1] * p.x + view[3] * p.y + view[5]) - origin
+    fun kept() = vm.gradientLine?.let { onScreen(it.first) to onScreen(it.second) }
     DisposableEffect(Unit) { onDispose { touch.forget() } }
     Canvas(
         modifier.fillMaxSize()
-            .onGloballyPositioned { origin = it.positionInWindow() }
+            .onGloballyPositioned {
+                origin = it.positionInWindow()
+                box = it.size
+            }
             .pointerInteropFilter { e ->
                 val at = Offset(e.x, e.y)
                 val pass = vm.canvasTouch
@@ -239,6 +236,29 @@ fun GradientDrag(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             drawCircle(Color.Black, 10.dp.toPx(), point)
             drawCircle(Color.White, 9.2.dp.toPx(), point)
             drawCircle(Color(0xFF000000 or rgb.toLong()).copy(alpha = alpha), 9.2.dp.toPx(), point)
+        }
+    }
+    // the tick that keeps the gradient, beside the line's far end wherever that is, kept on screen
+    val shown = drawn ?: kept()
+    if (shown != null && drawn == null && box.width > 0) {
+        val (a, b) = shown
+        val along = b - a
+        val far = along.getDistance()
+        val step = with(density) { 44.dp.toPx() }
+        val at = b + if (far > 1f) along * (step / far) else Offset(step, 0f)
+        val size = with(density) { 44.dp.toPx() }
+        Box(
+            Modifier.offset {
+                IntOffset(
+                    (at.x - size / 2f).coerceIn(0f, (box.width - size).coerceAtLeast(0f)).roundToInt(),
+                    (at.y - size / 2f).coerceIn(0f, (box.height - size).coerceAtLeast(0f)).roundToInt(),
+                )
+            }.size(44.dp).clickable { vm.keepGradient() },
+            contentAlignment = Alignment.Center,
+        ) {
+            Box(Modifier.size(22.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) {
+                Icon(PcIcons.DoneTick, contentDescription = "Done", tint = Color(0xFF777777), modifier = Modifier.requiredSize(24.dp))
+            }
         }
     }
     picking?.let { i ->

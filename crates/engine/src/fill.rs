@@ -689,8 +689,17 @@ pub fn pour_gradient(pixels: &mut [u8], mask: &Mask, gradient: &Gradient, alpha_
         }
         let [r, g, b, a] = out;
         let a = if alpha_lock { was } else { a.clamp(0.0, 1.0) };
-        *px = [r.clamp(0.0, a), g.clamp(0.0, a), b.clamp(0.0, a), a].map(|v| (v * 255.0).round() as u8);
+        // dithered: between two levels of a channel a fixed fine noise picks one, so a long slow
+        // ramp shows no steps (a whole level stays itself)
+        let noise = dither(i % width, i / width);
+        *px = [r.clamp(0.0, a), g.clamp(0.0, a), b.clamp(0.0, a), a].map(|v| (v * 255.0 + noise) as u8);
     }
+}
+
+/// Interleaved gradient noise at (`x`, `y`), kept within 0.01..0.99.
+fn dither(x: usize, y: usize) -> f32 {
+    let inner = (0.067_110_56 * x as f32 + 0.005_837_15 * y as f32).fract();
+    0.01 + 0.98 * (52.982_918 * inner).fract()
 }
 
 #[cfg(test)]
@@ -988,7 +997,9 @@ mod tests {
         let gradient = Gradient { from: (0.5, 0.5), to: (2.5, 0.5), radial: false, stops: &stops };
         let mut pixels = vec![0; 16];
         pour_gradient(&mut pixels, &mask, &gradient, false);
-        assert_eq!(pixels, [0, 0, 0, 255, 128, 128, 128, 255, 255, 255, 255, 255, 0, 0, 0, 0]);
+        let [a, _, _, _, m, ..] = pixels[..] else { panic!("four pixels") };
+        assert_eq!((a, m.abs_diff(127) <= 1), (0, true));
+        assert_eq!(pixels[8..], [255, 255, 255, 255, 0, 0, 0, 0]);
         // locked, what is see-through stays so
         let mut empty = vec![0; 16];
         pour_gradient(&mut empty, &mask, &gradient, true);
