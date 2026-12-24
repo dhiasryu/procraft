@@ -204,6 +204,9 @@ private fun isPicture(kinds: android.content.ClipDescription) = (0 until kinds.m
 internal const val GRADIENT_TO_CLEAR = -1
 internal const val GRADIENT_TO_WHITE = -2
 
+/** The undo step's name, as crates/core gradient_fill.rs names it. */
+private const val GRADIENT_STEP = "Gradient Fill"
+
 /** The gallery, the open artwork and the state of the controls around it; outlives configuration changes. */
 class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     // (read on the fill's thread too)
@@ -1433,17 +1436,66 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         return stop(0f, colour, 1f) + end
     }
 
-    /** Fills with the gradient dragged from window point [from] to [to]. */
+    /** The gradient laid and still being set: its line (window points) and layer. None once kept. */
+    var gradientLine by mutableStateOf<Pair<Offset, Offset>?>(null)
+        private set
+    private var gradientLayer: ULong? = null
+
+    /** A new line dragged from window point [from] to [to]: it takes the place of the one being set. */
     fun fillGradient(from: Offset, to: Offset) {
-        val s = session ?: return
+        takeBackGradient()
         // (says why, when the layer takes no paint)
-        if (!currentTakesChanges(paint = true)) return
+        if (currentTakesChanges(paint = true)) layGradient(from, to)
+        refresh()
+        if (layersShown) refreshThumbnails()
+    }
+
+    /** The gradient being set laid again, as the settings now say. */
+    fun refillGradient() {
+        val (from, to) = gradientLine ?: return
+        if (takeBackGradient()) layGradient(from, to)
+        refresh()
+        if (layersShown) refreshThumbnails()
+    }
+
+    /** The gradient being set stays as it is. */
+    fun keepGradient() {
+        gradientLine = null
+    }
+
+    /** The gradient being set is taken off again. */
+    fun cancelGradient() {
+        takeBackGradient()
+        gradientLine = null
+        refresh()
+        if (layersShown) refreshThumbnails()
+    }
+
+    private fun layGradient(from: Offset, to: Offset) {
+        val s = session ?: return
         val filled = s.gradientFill(
             from.x, from.y, to.x, to.y, gradientRadial, gradientFillStops(), gradientScope, dropThreshold,
         )
-        if (!filled) return
-        refresh()
-        if (layersShown) refreshThumbnails()
+        gradientLine = if (filled) from to to else null
+        gradientLayer = layers.firstOrNull { it.current }?.id
+        if (!filled) showNotice("Nothing to fill there")
+    }
+
+    /**
+     * Takes the gradient being set off the layer, so the area is found again as it was before it
+     * (laid over itself, the fill would stop at the last one's colours). False, and nothing changed,
+     * if it is no longer the last step: it is kept then.
+     */
+    private fun takeBackGradient(): Boolean {
+        val s = session ?: return false
+        if (gradientLine == null) return false
+        if (gradientLayer == layers.firstOrNull { it.current }?.id) {
+            val name = s.undo()
+            if (name == GRADIENT_STEP) return true
+            if (name != null) s.redo()
+        }
+        gradientLine = null
+        return false
     }
     var savedSelections by mutableStateOf(0)
         private set
@@ -9366,6 +9418,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     fun undo() {
         // a dropped colour's fill still being made is undone once it is (the main thread not held)
         if (drops.pending > 0) return drops.afterFills { undo() }
+        keepGradient()
         feedback()
         // editing text, a change to its box's width goes back a step at a time, still editing
         if (textInfo != null && stepTextBox(undo = true)) return
@@ -9474,6 +9527,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
 
     fun redo() {
         if (drops.pending > 0) return drops.afterFills { redo() }
+        keepGradient()
         feedback()
         if (transforming) return
         if (textInfo != null && stepTextBox(undo = false)) return

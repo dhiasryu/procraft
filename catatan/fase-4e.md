@@ -60,3 +60,8 @@
 - Core: `gradient_fill` di `crates/core/src/gradient_fill.rs`. Area dicari seperti ColorDrop (ambang sama), ikut seleksi dan alpha lock, satu langkah undo.
 - UI: seret di kanvas menggambar garis, angkat jari untuk mengisi. Tombol "Colors" menggantikan "Settings".
 - Belum: editor gradien di bar ini, layar setting asli, layer plugin.
+
+## 2026-12-24: Gradient Fill, pengaturan langsung terlihat
+- Sebab: isi kedua mencari area di atas gradasi pertama, jadi hanya pita sempit yang berubah. Ganti setting juga tidak mengisi ulang.
+- Sekarang gradasi tetap "terbuka" (seperti titik kontrol apk-artwork): ganti Linear/Radial/cakupan/warna langsung mengisi ulang, seret lagi mengganti garis, ada Cancel dan OK.
+- Belum: seret titik ujung satu per satu, ketuk titik untuk ganti warnanya.

@@ -23,6 +23,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import kotlinx.coroutines.delay
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -57,11 +60,27 @@ private val Scopes = listOf(
 @Composable
 fun PaintGradientBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     var colours by remember { mutableStateOf(false) }
+    // a setting changed (the paint colour too) lays the gradient being set again, once it rests
+    LaunchedEffect(vm.gradientRadial, vm.gradientScope, vm.gradientFillChoice, vm.colorRgb()) {
+        delay(150)
+        vm.refillGradient()
+    }
+    // leaving the tool keeps it
+    DisposableEffect(Unit) { onDispose { vm.keepGradient() } }
     Box(modifier.fillMaxSize()) {
         Column(
             Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 21.dp).width(252.dp)
                 .clip(RoundedCornerShape(8.dp)).background(BarFill).padding(horizontal = 8.dp, vertical = 6.dp),
         ) {
+            if (vm.gradientLine != null) {
+                Row(Modifier.fillMaxWidth().height(32.dp)) {
+                    listOf<Pair<String, () -> Unit>>("Cancel" to vm::cancelGradient, "OK" to vm::keepGradient).forEach { (name, act) ->
+                        Box(Modifier.weight(1f).fillMaxSize().clickable(onClick = act), contentAlignment = Alignment.Center) {
+                            Text(name, color = if (name == "OK") Pc.Accent else Ink, fontSize = 13.sp)
+                        }
+                    }
+                }
+            }
             Row(Modifier.fillMaxWidth().height(28.dp).clip(RoundedCornerShape(6.dp)).background(TabFill)) {
                 Scopes.forEach { (scope, name) ->
                     val on = vm.gradientScope == scope
@@ -120,8 +139,9 @@ fun GradientDrag(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                 }
             },
     ) {
-        val a = from ?: return@Canvas
-        val b = to ?: return@Canvas
+        val kept = vm.gradientLine
+        val a = from ?: kept?.first?.minus(origin) ?: return@Canvas
+        val b = to ?: kept?.second?.minus(origin) ?: return@Canvas
         drawLine(Color.Black, a, b, 3.dp.toPx())
         drawLine(Color.White, a, b, 1.dp.toPx())
         listOf(a, b).forEach {
