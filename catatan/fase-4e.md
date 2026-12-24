@@ -84,6 +84,5 @@
 - `pour_gradient` memakai dithering supaya transisi panjang tidak bergaris.
 - Garis membaca `viewMatrix` seperti overlay transformasi.
 
-## 2026-12-24: garis gradasi diam di layar
-- Permintaan Ias: garis, ujung, dan centang tidak ikut geser/zoom. Warna yang sudah diisi tetap di gambar.
-- Ganti setting mengisi ulang di tempat yang sama pada gambar; menyeret ujung memakai posisi garis di layar.
+## 2026-12-24: garis gradasi kembali menempel di kanvas
+- apk-artwork (`GradientModule.OooOooO`): ujung garis dalam koordinat kanvas, tebal garis tetap di layar. "Diam di layar" (000cfb0f) salah, dibatalkan.

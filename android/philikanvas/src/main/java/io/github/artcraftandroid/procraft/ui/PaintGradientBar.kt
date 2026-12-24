@@ -165,8 +165,10 @@ fun GradientDrag(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     val density = LocalDensity.current
     val reach = with(density) { 24.dp.toPx() }
     val slop = LocalViewConfiguration.current.touchSlop
-    // the line stays where it was drawn on the screen; the colours laid stay on the picture
-    fun kept() = vm.gradientHandles?.takeIf { vm.gradientLine != null }?.let { it.first - origin to it.second - origin }
+    // (read here, as the transform's overlay reads it: the line follows every move of the view)
+    val view = vm.viewMatrix
+    fun onScreen(p: Offset) = Offset(view[0] * p.x + view[2] * p.y + view[4], view[1] * p.x + view[3] * p.y + view[5]) - origin
+    fun kept() = vm.gradientLine?.let { onScreen(it.first) to onScreen(it.second) }
     DisposableEffect(Unit) { onDispose { touch.forget() } }
     Canvas(
         modifier.fillMaxSize()
