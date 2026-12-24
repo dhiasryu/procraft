@@ -448,6 +448,10 @@ pub struct StrokeStyle {
     /// How much the stroke's paint pools at its edges (wet edges), and burns the paint it goes
     /// over where it is thin (burnt edges), 0..1.
     pub wet_edges: f32,
+    /// How much deeper the wet edges hollow the middle (0..1), and how much the burnt edges are
+    /// lightened (above 0) or darkened (below), −1..1.
+    pub wet_depth: f32,
+    pub burnt_brightness: f32,
     pub burnt_edges: f32,
     /// Where the stroke's coverage turns fully on or off (0..1), or none if negative.
     pub alpha_threshold: f32,
@@ -560,6 +564,8 @@ impl StrokeStyle {
         StrokeStyle {
             laid_in_place: false,
             wet_edges: 0.0,
+            wet_depth: 0.0,
+            burnt_brightness: 0.0,
             burnt_edges: 0.0,
             alpha_threshold: -1.0,
             grain_mode: GrainMode::Texturized,
@@ -613,6 +619,8 @@ impl StrokeStyle {
             rendering: Rendering::BuildUp,
             pull: NEW_SMUDGE_PULL,
             wet_edges: 0.0,
+            wet_depth: 0.0,
+            burnt_brightness: 0.0,
             burnt_edges: 0.0,
             alpha_threshold: -1.0,
             grain_brightness: 0.0,
@@ -678,6 +686,8 @@ impl StrokeStyle {
             rendering: brush.rendering,
             pull: brush.setting("smudge_pull").clamp(0.0, 1.0),
             wet_edges: brush.setting("wet_edges").clamp(0.0, 1.0),
+            wet_depth: brush.setting("wet_depth").clamp(0.0, 1.0),
+            burnt_brightness: brush.setting("burnt_brightness").clamp(-1.0, 1.0),
             burnt_edges: brush.setting("burnt_edges").clamp(0.0, 1.0),
             alpha_threshold: if brush.setting("alpha_threshold") >= 0.5 {
                 brush.setting("alpha_threshold_amount").clamp(0.0, 1.0)
@@ -1888,10 +1898,11 @@ impl LayerUniform {
         match s.canvas_grain() {
             Some((g, scale, depth)) => {
                 let start = s.grain_start.map(|t| if t.is_finite() { t.rem_euclid(1.0) } else { 0.0 });
-                let grain_start = [start[0], start[1], 0.0, 0.0];
+                let grain_start = [start[0], start[1], s.wet_depth, s.burnt_brightness];
                 LayerUniform { grain: g as i32, grain_scale: scale, grain_depth: depth, grain_start, ..look }
             }
-            None => look,
+            // (the edges' depth and brightness ride in grain_start's spare half)
+            None => LayerUniform { grain_start: [0.0, 0.0, s.wet_depth, s.burnt_brightness], ..look },
         }
     }
 }

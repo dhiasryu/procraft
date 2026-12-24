@@ -95,7 +95,7 @@ internal val ASLI_PAGES: List<APage> by lazy {
                 studio(StudioControl.Source("Grain Source", SourceKind.GRAIN)),
                 studio(StudioControl.Kinds("grain_behavior", listOf(PcIcons.GrainMoving to "Moving", PcIcons.GrainTexturized to "Texturized"))),
                 t("grain_offset_jitter", "Offset jitter"),
-                ARow.Missing("Random offset mode", MissingKind.PICK, listOf("Random per nib", "Random per line")),
+                ARow.Pick("grain_offset_nib", "Random offset mode", listOf("Random per line", "Random per nib")),
                 s("grain_scale", "Scale"), s("grain_brightness", "Brightness", Shown.BOTH), s("grain_contrast", "Contrast", Shown.BOTH),
                 s("grain_depth", "Depth"), s("grain_depth_jitter", "Depth jitter"),
                 ARow.Blend("grain_blend", "Blend mode"),
@@ -113,9 +113,9 @@ internal val ASLI_PAGES: List<APage> by lazy {
                 ARow.Blend("blend_mode", "Blend mode"), t("luminance_blending", "Strong blend"), missingSlider("Count"),
             )),
             ASection("Edge blend", listOf(
-                ARow.Blend("burnt_blend", "Blend mode"), missingSlider("Brightness"), s("burnt_edges", "Strength"),
+                ARow.Blend("burnt_blend", "Blend mode"), s("burnt_brightness", "Brightness", Shown.BOTH), s("burnt_edges", "Strength"),
             ), drives = ASwitch(listOf("burnt_edges"), 0.5f)),
-            ASection("Wet edge", listOf(s("wet_edges", "Strength"), missingSlider("Depth")), drives = ASwitch(listOf("wet_edges"), 0.5f)),
+            ASection("Wet edge", listOf(s("wet_edges", "Strength"), s("wet_depth", "Depth")), drives = ASwitch(listOf("wet_edges"), 0.5f)),
             ASection("Color mix", listOf(
                 ARow.Note("Turning it on limits jitter correction, symmetry and taper"),
                 s("wet_dilution", "Dilution"), s("wet_charge", "Charge", Shown.CHARGE), s("wet_attack", "Attack"), s("wet_pull", "Pull"),

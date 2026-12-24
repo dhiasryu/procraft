@@ -190,7 +190,8 @@ fn stroke_pixel(p: vec2<i32>, under: vec4<f32>) -> StrokePixel {
         s = s * (wet_a / s.a);
     } else if (lu.wet > 0.0 && s.a > 0.0) {
         // on the canvas the paint pools (see pooled_over)
-        s = s * mix(1.0, pooled_over(s.a), lu.wet);
+        // (a depth takes more from where the paint is thick)
+        s = s * mix(1.0, pow(max(pooled_over(s.a), 0.0), 1.0 + 3.0 * lu.grain_start.z), lu.wet);
     }
     let built = s.a;
     if (lu.grain >= 0) {
@@ -286,7 +287,9 @@ fn burnt(under: vec4<f32>, r: vec4<f32>, w: f32) -> vec4<f32> {
         return r;
     }
     let b = blend(under, r, lu.burnt_blend);
-    return mix(r, vec4<f32>(unpremultiply(b) * r.a, r.a), clamp(w, 0.0, 1.0));
+    let light = lu.grain_start.w;
+    let edge = mix(unpremultiply(b), vec3<f32>(select(0.0, 1.0, light > 0.0)), abs(light));
+    return mix(r, vec4<f32>(edge * r.a, r.a), clamp(w, 0.0, 1.0));
 }
 
 // a layer with the stroke in progress on it applied

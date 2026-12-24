@@ -3678,7 +3678,11 @@ impl StrokeBuilder {
                 None => center,
             };
             let start = self.grain_last.map_or(self.grain_start, |(read, _)| read);
-            let grain_read = start + turned_by(moved, self.screen_turn - made_turn) * rolled;
+            let mut grain_read = start + turned_by(moved, self.screen_turn - made_turn) * rolled;
+            // a place of its own in the grain for every stamp
+            if self.brush.setting("grain_offset_nib") >= 0.5 {
+                grain_read = Vec2::new(self.random.next(), self.random.next());
+            }
             self.grain_last = Some((grain_read, center));
             // the patch read takes the rotation control's share of the stamp's whole turn, which
             // counts from an eighth of a turn, from a pen's lean the other way (kept to the

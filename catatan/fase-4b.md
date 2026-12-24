@@ -145,3 +145,9 @@
 - "Fade in and out" (Finger pressure): menyalakan/mematikan taper jari (`finger_fade`, 30%).
 - Masih redup: "Apply per nib" (arti di app asli belum jelas) dan "Flow smoothing".
 - Belum dikompilasi lokal. Cek di CI.
+
+## 2026-12-24 — Fase 9 (bagian 4b): Depth, Brightness tepi, offset per titik
+- "Depth" (Wet edge, `wet_depth`) dan "Brightness" (Edge blend, `burnt_brightness`): dibawa di separuh `grain_start` yang tadinya kosong; `composite.wgsl` memakainya. Belum untuk smudge/cat basah.
+- "Random offset mode" (Texture, `grain_offset_nib`): tiap titik punya tempat grain sendiri (grain bergerak).
+- Masih redup: Ribbon (cara gambar goresan baru, besar), Count (Render), Apply per nib, Flow smoothing, Brush engine, Hollow independent, Shape assist color.
+- Belum dikompilasi lokal. Cek di CI dan HP.
