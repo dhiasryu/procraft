@@ -131,6 +131,16 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     var custom by remember { mutableStateOf(false) }
     // the layer manager (phase 4d), opened by the top bar's layers button; it closes when another panel opens
     var layersOpen by remember { mutableStateOf(false) }
+    // whether the layer manager is pinned (it keeps this itself): pinned, a touch outside leaves it open
+    val layerPrefs = remember(context) { context.getSharedPreferences("paint_layers", android.content.Context.MODE_PRIVATE) }
+    var layersPinned by remember { mutableStateOf(layerPrefs.getBoolean("pinned", false)) }
+    DisposableEffect(layerPrefs) {
+        val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { p, _ ->
+            layersPinned = p.getBoolean("pinned", false)
+        }
+        layerPrefs.registerOnSharedPreferenceChangeListener(listener)
+        onDispose { layerPrefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
     LaunchedEffect(vm.panel) {
         if (vm.panel != null) {
             layersOpen = false
@@ -159,6 +169,13 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             paintFiltersOpen = false
             if (!vm.barsHidden) PaintTransformBar(vm)
             return@Box
+        }
+        // a touch outside the layer manager closes it. Under the bars, so they still work; not when it is pinned,
+        // nor while a filter is being set (the canvas takes the touches then)
+        if (layersOpen && !layersPinned && !vm.barsHidden && vm.adjustment == null) {
+            Box(
+                Modifier.fillMaxSize().clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) { layersOpen = false },
+            )
         }
         // (the selection tool's dim is the engine's: it covers the canvas whenever nothing is selected)
         PaintLeftBar(
