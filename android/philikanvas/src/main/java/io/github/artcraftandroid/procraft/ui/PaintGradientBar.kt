@@ -209,7 +209,7 @@ fun GradientDrag(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                                     touch.end == 0 && line != null -> at to line.second
                                     touch.end == 1 && line != null -> line.first to at
                                     else -> start to at
-                                }
+                                }.let { vm.onCanvas(it.first + origin) - origin to vm.onCanvas(it.second + origin) - origin }
                             }
                         }
                     }

@@ -1487,12 +1487,23 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     private var gradientLayer: ULong? = null
 
     /** A new line dragged from window point [from] to [to]: it takes the place of the one being set. */
-    fun fillGradient(from: Offset, to: Offset) {
+    fun fillGradient(start: Offset, end: Offset) {
+        val from = onCanvas(start)
+        val to = onCanvas(end)
         takeBackGradient()
         // (says why, when the layer takes no paint)
         if (currentTakesChanges(paint = true)) layGradient(from, to)
         refresh()
         if (layersShown) refreshThumbnails()
+    }
+
+    /** Window point [p] held inside the canvas (the gradient's line does not leave it). */
+    fun onCanvas(p: Offset): Offset {
+        val (w, h) = canvasSize()
+        val at = windowToCanvas(p)
+        if (w <= 0 || h <= 0 || at == null) return p
+        // (half a pixel in: the very edge is off the canvas)
+        return canvasToWindow(Offset(at.x.coerceIn(0.5f, w - 0.5f), at.y.coerceIn(0.5f, h - 0.5f)))
     }
 
     /** The gradient being set laid again, as the settings now say. */

@@ -86,3 +86,4 @@
 
 ## 2026-12-24: garis gradasi kembali menempel di kanvas
 - apk-artwork (`GradientModule.OooOooO`): ujung garis dalam koordinat kanvas, tebal garis tetap di layar. "Diam di layar" (000cfb0f) salah, dibatalkan.
+- Ujung garis ditahan di dalam kanvas (`onCanvas`).
