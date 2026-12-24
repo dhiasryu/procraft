@@ -87,3 +87,6 @@
 ## 2026-12-24: garis gradasi kembali menempel di kanvas
 - apk-artwork (`GradientModule.OooOooO`): ujung garis dalam koordinat kanvas, tebal garis tetap di layar. "Diam di layar" (000cfb0f) salah, dibatalkan.
 - Ujung garis ditahan di dalam kanvas (`onCanvas`).
+
+## 2026-12-24: transisi di titik warna diperhalus
+- `pour_gradient` memakai smoothstep antar titik warna, jadi tidak ada tepi terlihat di ujung. Shader asli apk-artwork terenkripsi, jadi rumus ini pilihan sendiri.

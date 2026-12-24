@@ -657,6 +657,9 @@ impl Gradient<'_> {
                 let now = premultiplied(colour);
                 let Some((was_at, was)) = before else { return now };
                 let k = if at > was_at { (t - was_at) / (at - was_at) } else { 1.0 };
+                // eased in and out (smoothstep): a straight ramp turns sharply where it meets a
+                // stop's flat colour, which the eye sees as an edge there
+                let k = k * k * (3.0 - 2.0 * k);
                 let mut out = was;
                 for (o, n) in out.iter_mut().zip(now) {
                     *o += (n - *o) * k;
