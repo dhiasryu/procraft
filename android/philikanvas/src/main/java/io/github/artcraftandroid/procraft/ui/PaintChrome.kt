@@ -178,6 +178,8 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             )
         }
         // (the selection tool's dim is the engine's: it covers the canvas whenever nothing is selected)
+        // under the bars and panels: the drag that fills with a gradient
+        if (vm.gradientOpen && !vm.selecting && vm.panel == null && !(layersOpen && !layersPinned)) GradientDrag(vm)
         PaintLeftBar(
             vm, order.filter { it in on }.map { BarTool.valueOf(it) },
             Modifier.align(Alignment.CenterStart).onGloballyPositioned { vm.sideBarOnWindow = it.boundsInWindow() },
@@ -198,7 +200,7 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         // the tools' bottom bars come before every panel and menu, which open over them
         // the selection tool's bottom bar (xuanqu view1), in place of the old floating toolbar
         if (vm.selecting && !vm.barsHidden) PaintSelectionBar(vm)
-        // the gradient fill's bar (layout_gradient_opt): its look only, for now
+        // the gradient fill's bar (layout_gradient_opt)
         if (vm.gradientOpen && !vm.selecting && !vm.transforming && !vm.barsHidden) PaintGradientBar(vm)
         if (layersOpen && !vm.barsHidden) {
             PaintLayerPanel(vm, Modifier.align(Alignment.TopEnd).padding(top = Pc.barDrop + TopHeight + 4.dp, end = 4.dp))
@@ -344,7 +346,7 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
             // needs the engine or its own panel: the button is here, the function comes later
             GRADIENT -> {
                 vm.gradientOpen = !vm.gradientOpen
-                if (vm.gradientOpen) vm.showNotice("Gradient fill needs the engine; the bar is a preview")
+                if (vm.gradientOpen) vm.showNotice("Drag on the canvas to fill with a gradient")
             }
             LEAF, ANIMATION, IMPORT, THREE_D -> vm.showNotice("$label is not available yet")
         }

@@ -29,6 +29,7 @@ import io.github.artcraftandroid.procraft.core.RecentBrush
 import io.github.artcraftandroid.procraft.core.outlineEdges
 import io.github.artcraftandroid.procraft.core.CanvasSession
 import io.github.artcraftandroid.procraft.core.ColourModel
+import io.github.artcraftandroid.procraft.core.GradientScope
 import io.github.artcraftandroid.procraft.core.ColourPlace
 import io.github.artcraftandroid.procraft.core.colourModelKey
 import io.github.artcraftandroid.procraft.core.colourModelOfKey
@@ -198,6 +199,10 @@ internal fun pendingBrushFileName(stamp: Long, name: String): String {
 
 /** A clip of a picture: one of the kinds of thing it says it holds is an image. */
 private fun isPicture(kinds: android.content.ClipDescription) = (0 until kinds.mimeTypeCount).any { kinds.getMimeType(it).startsWith("image/") }
+
+/** Gradient Fill's own colours: the colour fading to see-through, or to white. */
+internal const val GRADIENT_TO_CLEAR = -1
+internal const val GRADIENT_TO_WHITE = -2
 
 /** The gallery, the open artwork and the state of the controls around it; outlives configuration changes. */
 class CanvasViewModel(app: Application) : AndroidViewModel(app) {
@@ -1410,8 +1415,36 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     var featherAmount by mutableFloatStateOf(0f)
         private set
 
-    /** The gradient fill's bar is open (its look only: the engine has no gradient fill yet). */
+    /** The gradient fill's bar is open: a drag on the canvas fills with a gradient. */
     var gradientOpen by mutableStateOf(false)
+    var gradientRadial by mutableStateOf(false)
+    var gradientScope by mutableStateOf(GradientScope.CURRENT_LAYER)
+    /** The colours filled with: [GRADIENT_TO_CLEAR], [GRADIENT_TO_WHITE], or a place in [gradients]. */
+    var gradientFillChoice by mutableStateOf(GRADIENT_TO_CLEAR)
+
+    /** The gradient fill's colours as the core takes them: position, red, green, blue, alpha each. */
+    private fun gradientFillStops(): List<Float> {
+        fun stop(at: Float, rgb: Int, alpha: Float) =
+            listOf(at, ((rgb shr 16) and 0xFF) / 255f, ((rgb shr 8) and 0xFF) / 255f, (rgb and 0xFF) / 255f, alpha)
+        val kept = gradients.getOrNull(gradientFillChoice)
+        if (kept != null) return kept.stops.flatMap { (at, argb) -> stop(at, argb.toInt(), 1f) }
+        val colour = colorRgb()
+        val end = if (gradientFillChoice == GRADIENT_TO_WHITE) stop(1f, 0xFFFFFF, 1f) else stop(1f, colour, 0f)
+        return stop(0f, colour, 1f) + end
+    }
+
+    /** Fills with the gradient dragged from window point [from] to [to]. */
+    fun fillGradient(from: Offset, to: Offset) {
+        val s = session ?: return
+        // (says why, when the layer takes no paint)
+        if (!currentTakesChanges(paint = true)) return
+        val filled = s.gradientFill(
+            from.x, from.y, to.x, to.y, gradientRadial, gradientFillStops(), gradientScope, dropThreshold,
+        )
+        if (!filled) return
+        refresh()
+        if (layersShown) refreshThumbnails()
+    }
     var savedSelections by mutableStateOf(0)
         private set
     /** Pictures of the kept selections, by index. */

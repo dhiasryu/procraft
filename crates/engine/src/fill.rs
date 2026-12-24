@@ -627,6 +627,72 @@ fn recolour(p: f32, s: f32, f: f32) -> f32 {
     if p <= s { if s > 0.0 { p / s * f } else { f } } else { f + (p - s) / (1.0 - s) * (1.0 - f) }
 }
 
+/// A gradient laid from `from` to `to` (pixels of the picture `pixels` is): along the line between
+/// them, or (`radial`) out from `from` as far as `to` is. `stops` are (position 0..1, straight red,
+/// green, blue, alpha 0..1) in order of position; past either end its stop's colour goes on.
+#[derive(Clone, Copy, Debug)]
+pub struct Gradient<'a> {
+    pub from: (f32, f32),
+    pub to: (f32, f32),
+    pub radial: bool,
+    pub stops: &'a [(f32, [f32; 4])],
+}
+
+impl Gradient<'_> {
+    /// Where along it point (`x`, `y`) is, 0..1.
+    fn place(&self, x: f32, y: f32) -> f32 {
+        let (dx, dy) = (self.to.0 - self.from.0, self.to.1 - self.from.1);
+        let (px, py) = (x - self.from.0, y - self.from.1);
+        let length = (dx * dx + dy * dy).max(1e-6);
+        let t = if self.radial { ((px * px + py * py) / length).sqrt() } else { (px * dx + py * dy) / length };
+        t.clamp(0.0, 1.0)
+    }
+
+    /// Its colour at `t`, premultiplied.
+    fn colour(&self, t: f32) -> [f32; 4] {
+        let premultiplied = |[r, g, b, a]: [f32; 4]| [r * a, g * a, b * a, a];
+        let mut before: Option<(f32, [f32; 4])> = None;
+        for &(at, colour) in self.stops {
+            if t <= at {
+                let now = premultiplied(colour);
+                let Some((was_at, was)) = before else { return now };
+                let k = if at > was_at { (t - was_at) / (at - was_at) } else { 1.0 };
+                let mut out = was;
+                for (o, n) in out.iter_mut().zip(now) {
+                    *o += (n - *o) * k;
+                }
+                return out;
+            }
+            before = Some((at, premultiplied(colour)));
+        }
+        before.map_or([0.0; 4], |(_, colour)| colour)
+    }
+}
+
+/// Lays `gradient` over `pixels` (premultiplied RGBA8, `mask`'s size) as much as `mask` takes it.
+/// `alpha_lock` keeps each pixel's coverage.
+pub fn pour_gradient(pixels: &mut [u8], mask: &Mask, gradient: &Gradient, alpha_lock: bool) {
+    let width = (mask.width as usize).max(1);
+    for (i, (px, &m)) in pixels.as_chunks_mut::<4>().0.iter_mut().zip(&mask.data).enumerate() {
+        if m == 0 {
+            continue;
+        }
+        let (x, y) = ((i % width) as f32 + 0.5, (i / width) as f32 + 0.5);
+        let k = f32::from(m) / 255.0;
+        let source = gradient.colour(gradient.place(x, y)).map(|v| v * k);
+        let [_, _, _, over] = source;
+        let under = px.map(|v| f32::from(v) / 255.0);
+        let [_, _, _, was] = under;
+        let mut out = [0.0; 4];
+        for ((o, s), u) in out.iter_mut().zip(source).zip(under) {
+            *o = if alpha_lock { s * was } else { s } + u * (1.0 - over);
+        }
+        let [r, g, b, a] = out;
+        let a = if alpha_lock { was } else { a.clamp(0.0, 1.0) };
+        *px = [r.clamp(0.0, a), g.clamp(0.0, a), b.clamp(0.0, a), a].map(|v| (v * 255.0).round() as u8);
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -913,5 +979,19 @@ mod tests {
         let mut over = row(&[[0, 0, 0, 0], [0, 0, 0, 255]]);
         pour_over(&mut over, &Mask { width: 2, height: 1, data: vec![255, 255] }, ORANGE, false);
         assert_eq!(over, row(&[[255, 136, 72, 255], [255, 136, 72, 255]]));
+    }
+
+    #[test]
+    fn a_gradient_runs_from_one_end_to_the_other_within_its_mask() {
+        let mask = Mask { width: 4, height: 1, data: vec![255, 255, 255, 0] };
+        let stops = [(0.0, [0.0, 0.0, 0.0, 1.0]), (1.0, [1.0, 1.0, 1.0, 1.0])];
+        let gradient = Gradient { from: (0.5, 0.5), to: (2.5, 0.5), radial: false, stops: &stops };
+        let mut pixels = vec![0; 16];
+        pour_gradient(&mut pixels, &mask, &gradient, false);
+        assert_eq!(pixels, [0, 0, 0, 255, 128, 128, 128, 255, 255, 255, 255, 255, 0, 0, 0, 0]);
+        // locked, what is see-through stays so
+        let mut empty = vec![0; 16];
+        pour_gradient(&mut empty, &mask, &gradient, true);
+        assert_eq!(empty, vec![0; 16]);
     }
 }

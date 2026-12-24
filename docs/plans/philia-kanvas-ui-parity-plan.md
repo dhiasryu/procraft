@@ -25,7 +25,7 @@ Daftar kerja lengkap (centang per butir, aturan, fakta teknis): `docs/plans/phil
 | 4b | Panel kuas + kuas bawaan apk-artwork | Sebagian: 232 kuas apk-artwork dikonversi dan diimpor otomatis (belum dites). Belum: panel kuas UI, tekstur bentuk/grain asli (terenkripsi), kuas ganda/cat basah, penghapusan kuas lama |
 | 4c | Panel warna | Tahap 1-5 (posisi, 5 tab, 310dp, menu bentuk, kartu warna); sisa: ikon tetes, centang default, menu set, setelan warna |
 | 4d | Layer dan history | AI lain |
-| 4e | Seleksi, transformasi, referensi, gradien | Bar selesai; engine (gradien, cut, geser) menyusul |
+| 4e | Seleksi, transformasi, referensi, gradien | Kode selesai (termasuk Gradient Fill, cut, geser); menunggu cek build |
 | 4f-4j | Filter, teks, simetri/perspektif, GIF/ekspor, 3D | Belum |
 | 5-7 | Pengaturan (tema manual), Profil, layar lain | Belum |
 | 8 | Polish (+ perbaikan ProCraft v0.0.9-beta, sisa tebakan Fase 2, replay,perbaikan fitur yang belum bekerja dengan baik/belum dibuat, verifikasi hal yang kurang pada philia kanvas bedasarkan apk-artwork) | Belum |

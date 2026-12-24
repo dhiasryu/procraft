@@ -54,3 +54,9 @@
 - Garis transformasi masih membesar/mengecil saat zoom: overlay Compose digambar di frame lain dari kanvas. Kini garis, batang putar, dan titik pegangan digambar engine di frame yang sama (`fs_box` di `selection.wgsl`, `set_transform_box` di `canvas.rs`, dihitung di `frame.rs`). Overlay Kotlin tinggal garis snap dan mesh warp (warp masih overlay). Animasi pegas/membesar saat pegangan ditekan hilang.
 - Panah geser halus transformasi kini jalan (`nudgeTransform`, pakai `transform_nudge` yang sudah ada di engine): satu piksel kanvas ke arah panah di layar.
 - "Cut" di menu seleksi kini jalan (`cutLayer`: isi seleksi dipotong ke papan klip, bisa ditempel).
+
+## 2026-12-24: Gradient Fill
+- Engine: `Gradient` dan `pour_gradient` di `crates/engine/src/fill.rs` (dengan tes).
+- Core: `gradient_fill` di `crates/core/src/gradient_fill.rs`. Area dicari seperti ColorDrop (ambang sama), ikut seleksi dan alpha lock, satu langkah undo.
+- UI: seret di kanvas menggambar garis, angkat jari untuk mengisi. Tombol "Colors" menggantikan "Settings".
+- Belum: editor gradien di bar ini, layar setting asli, layer plugin.

@@ -75,6 +75,7 @@ mod gallery;
 #[cfg(test)]
 mod gallery_kept_tests;
 mod gestures;
+mod gradient_fill;
 mod gradients;
 mod grain_store;
 mod guide;

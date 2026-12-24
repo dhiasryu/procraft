@@ -100,7 +100,8 @@ Belum:
 - Reference: `layout_pic_reference`. Gradient: `layout_gradient_opt`, `layout_gradient_map`, `item_gradient`, `dialog_gradient_fill_guide`.
 - Screenshot yang dibutuhkan (nama `f4e-...` di `docs/screenshots/asli/`): panel seleksi terbuka, panel transformasi, panel Reference, panel Gradient Fill.
 - [x] Bar seleksi (`PaintSelectionBar.kt`), bar transformasi (`PaintTransformBar.kt`), tombol Reference (jendela Philia), bar Gradient (`PaintGradientBar.kt`, tampilan saja).
-- [ ] Sisa 4e: isi Gradient Fill (butuh engine) + daftar gradien, Cut seleksi (sudah 2026-12-23), geser halus transformasi (sudah 2026-12-23), New layer (sudah, menunggu cek), penyamaan jendela Reference dengan asli (sudah 2026-12-23, menunggu cek); crop tidak ada di bar asli.
+- [~] Gradient Fill (2026-12-24, menunggu cek build): seret di kanvas, Linear/Radial, cakupan 3 lapisan, warna (ke bening, ke putih, daftar gradien Gradient Map).
+- [~] Sisa 4e: Cut seleksi (sudah 2026-12-23), geser halus transformasi (sudah 2026-12-23), New layer (sudah, menunggu cek), penyamaan jendela Reference dengan asli (sudah 2026-12-23, menunggu cek); crop tidak ada di bar asli.
 
 ### Fase 4f: filter dan kurva
 - [ ] `FilterActivity`, `layout_filter_setting`, `layout_filter_pattern`.
