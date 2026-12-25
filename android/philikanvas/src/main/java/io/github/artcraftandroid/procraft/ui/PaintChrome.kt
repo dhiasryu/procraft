@@ -407,12 +407,15 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
                 if (vm.gradientOpen) vm.showNotice("Drag on the canvas to fill with a gradient")
             }
             IMPORT -> importPicture?.invoke()
-            LEAF, ANIMATION, THREE_D -> vm.showNotice("$label is not available yet")
+            // a second tap closes the bar
+            ANIMATION -> { vm.leaveAdjustment(); vm.closePanels(); vm.changeAnimationAssist(vm.animation?.pages != false) }
+            LEAF, THREE_D -> vm.showNotice("$label is not available yet")
         }
     }
 
     fun active(vm: CanvasViewModel) = when (this) {
         MOVE -> vm.transforming
+        ANIMATION -> vm.animation?.pages == false
         REFERENCE -> vm.referenceOn
         GRADIENT -> vm.gradientOpen
         BUCKET -> vm.bucketOpen
