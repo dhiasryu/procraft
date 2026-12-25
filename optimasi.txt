@@ -1,9 +1,14 @@
 RANCANGAN OPTIMASI PHILIA KANVAS (ENGINE RUST) BERDASARKAN apk-artwork
 ===============================================================================
-Tanggal      : 2026-12-24
+Tanggal      : 2026-12-24 (revisi cakupan 2026-12-25)
 Repo/branch  : dhiasryu/procraft — Philia-kanvas-New-UI
-Pangkal kerja: freebuff/486e8c6cf765481c590f3d2c (base = e312ff1d2, kepala branch Philia-kanvas-New-UI)
+Pangkal kerja: freebuff/486e8c6cf765481c590f3d2c (base = ff2f20d70; revisi 2026-12-25
+               di atas kepala branch Philia-kanvas-New-UI 95528f668)
 Sifat berkas : RANCANGAN saja. Tidak ada kode aplikasi yang diubah.
+Cakupan revisi: semua bidang fitur apk-artwork (kanvas, alat, kuas, layer, seleksi,
+               transformasi, filter/warna, timelapse/replay, animasi/GIF, impor/ekspor,
+               3D, input/stylus, memori/penyimpanan) dipetakan di bagian 4A dan diberi
+               usulan OPT. Fitur online/akun/VIP/iklan tetap di luar lingkup (aturan repo).
 Aturan       : Semua perubahan kode/engine butuh izin Ias dulu (AGENT.md, rencana fase 9).
                Satu-satunya tambahan di repo dari tugas ini: optimasi.txt.
 Sumber ide   : apk-artwork/ (hasil dekat APK referensi 画世界Pro 3.4.3). Ambil GAGASAN saja.
@@ -68,10 +73,21 @@ Celah Philia terhadap pendekatan itu (yang belum ada / belum penuh di Rust):
      PreviewMemory 1/64 totalMem, cache pipeline 16 MiB); belum satu pengelola byte
      dengan batas keras per kelas RAM seperti cache 75 MiB apk-artwork.
 
-Rancangan ini berisi 10 usulan (OPT-01..OPT-10) yang saling menguatkan. Dampak
+Rancangan ini berisi 14 usulan (OPT-01..OPT-14) yang saling menguatkan. Dampak
 terbesar ke HP RAM kecil datang dari OPT-02 (kelas RAM + batas keras), OPT-03 (layer
 ubin jarang), OPT-04 (undo ke disk), OPT-05 (format ubin + muat malas), dan OPT-06
 (pisah host plugin). OPT-07 (jalur GL tipis) adalah riset beralasan, bukan janji.
+
+Cakupan fitur (revisi 2026-12-25): OPT-01..OPT-10 menjawab inti mesin gambar dan
+memori. Empat usulan tambahan menutup fitur apk-artwork yang belum dibahas:
+  OPT-11 alat gambar dan kanvas (kuas, isi, gradien, bentuk, teks, liquify, seleksi,
+         transformasi, simetri, penuntun, 3D) lewat satu jalur kotak kotor + pratinjau hemat.
+  OPT-12 timelapse, replay, animasi/GIF, onion skin, audio, dan ekspor video.
+  OPT-13 filter/kurva, manajemen warna (ICC/CMYK/wide color), impor/ekspor dan format
+         berkas (PSD, PNG/JPG/TIFF/PDF, ABR/brush, draft, font).
+  OPT-14 input, stylus (S Pen/Huawei), gestur, tombol pintas, quick menu, dan UI responsif.
+Peta lengkap tiap fitur apk-artwork ada di bagian 4A. Tidak ada fitur apk-artwork yang
+dibiarkan tanpa status: ada di Philia, sebagian, belum, atau memang di luar lingkup.
 
 
 2. BASELINE PHILIA HARI INI (FAKTA DARI REPO)
@@ -202,6 +218,38 @@ P6. Semua jalan keluar aman: disk penuh, berkas rusak, GPU OOM, driver hilang �
 P7. Tidak menyalin apk-artwork. Implementasi ditulis sendiri dalam Rust/Kotlin repo.
 
 
+4A. CAKUPAN FITUR apk-artwork (PETA LENGKAP UNTUK AI BERIKUTNYA)
+----------------------------------------------------------------
+Cara pakai: satu baris = satu bidang fitur. Kolom "Bukti apk-artwork" menunjuk path
+yang bisa dicek. Kolom "Status Philia" menyatakan kondisi yang bisa dibuktikan dari
+berkas repo saat dokumen ditulis; "sebagian" berarti modul/UI ada tetapi kelengkapan
+atau perilaku belum tentu setara. Kolom "OPT" menunjuk usulan yang mengatur biaya
+memori/kecepatan fitur itu. Fitur yang belum ada di Philia tetap diberi rancangan
+agar implementasinya nanti tidak menambah beban RAM.
+
+| Bidang | Fitur apk-artwork (bukti path) | Status Philia (bukti path) | OPT |
+|---|---|---|---|
+| Kanvas & dokumen | Buat kanvas baru (preset, ukuran kustom, dari gambar, templat); ubah ukuran, crop, putar, flip; latar warna/kertas; zoom/putar tampilan; jendela referensi; 3D canvas. Layout: `activity_create_canvas_2.xml`, `canvas_crop_view.xml`, `fragment_canvas_bg_color.xml`, `fragment_canvas_bg_paper_2.xml`, `layout_pic_reference.xml`, `activity_cavans_size_change.xml`; modul: `paintlib/module/D3/`. | Ada: `crates/core/src/crop.rs`, `big_pictures.rs`, `paper_picture.rs`, `reference_view.rs`, `scene3d.rs`; UI `CropUi.kt`, `CustomCanvasUi.kt`, `GalleryCreate.kt`, `ReferenceUi.kt`. Ukuran/putar/3D perlu dicek setara. | 03,05,09,11,13 |
+| Menggambar & kuas | Paint, erase, smudge, cat basah; 150 parameter kuas; kuas ganda; bentuk/grain/tekstur; scatter, taper, pressure, color mix, wet edge, depth, brightness, hollow, ribbon; kuas Willow Leaf; impor .abr/.brush/.brushset. Bukti: `res/layout/brush_*_setting_view.xml`, `fragment_brush_params_setting.xml`, `paintlib/psbrush/`, `paintlib/model/BrushModel*.smali`, `BRUSH_SETTINGS_KEY.md`, `assets/brushpkgs/`. | Ada inti Paint/Erase/Smudge (`ToolKind` di `crates/core/src/lib.rs:581`), kuas (`crates/engine/src/brush.rs`, `studio.rs`), 18 set (`tools/convert.py`, `PaintBrushSettings.kt`). Sebagian parameter redup/belum dipetakan (todo Fase 4b); Willow Leaf belum. | 02,03,07,11,14 |
+| Alat isi, bentuk, teks | Bucket fill, lasso fill, gradient fill + gradient map, shape/sudut membulat, quick shape, text dengan font. Bukti: string `bucket_fill`, `gradient_fill`, `shape`, `text`; layout `layout_shape_setting.xml`, `layout_gradient_opt.xml`, `layout_font_setting_view.xml`; `paintlib/module/ShapeModule*.smali`, `GradientModule*.smali`; `paintlib/algorithm/QuickShape*.smali`. | Ada: `crates/core/src/{gradient_fill,lasso_fill,quickshape,text_draw}.rs`, `crates/engine/src/{fill,quickshape}.rs`; UI `PaintGradientBar.kt`, `TextUi.kt`, `PaintChrome.kt`. Teks/font (Fase 4g) belum selesai (todo). | 03,11,13,14 |
+| Seleksi & transformasi | Magic wand, lasso, tambah/kurang/seleksi, invert, copy/cut/paste, transformasi bebas, warp/perspective, interpolasi, flip, align, crop. Bukti: string `magic_stick`, `selection`, `perspective`; `layout_xuanqu_setting_view.xml`, `layout_perspective_setting.xml`, `clear_select_area_view.xml`; `paintlib/module/PerspectiveModule*.smali`, `paintlib/deformation/`. | Ada: `crates/core/src/{selection,transform,liquify}.rs`, `clipboard.rs`; UI `SelectionUi.kt`, `TransformUi.kt`, `PaintSelectionBar.kt`, `PaintTransformBar.kt`, `CropUi.kt`. Sebagian (cut, geser halus, new layer, reference sudah dicatat; warp overlay masih overlay; simetri tahap 1 di `PaintSymmetryBar.kt`, perspektif/liquify/pot kuas belum; lihat `catatan/fase-4e.md`, `fase-4h.md`). | 03,11 |
+| Layer | Tambah/hapus/duplikat/gabung, grup, urutan, opacity, mode blend, clipping mask, alpha lock, kunci, visibilitas, layer mask, tag warna, filter layer, hold/onion. Bukti: `layout_layer_manager.xml`, `layout_layer_setting.xml`, `layout_layer_mask_menu.xml`, `fragment_layer.xml`; `assets/shaders/blends/*.fsh` (15 blender); string `add_layer_mask`, `clipmask`. | Ada: `crates/core/src/{layer,layer_ops,layers,filter_layers}.rs`, `crates/gpu/src/canvas.rs`; UI `PaintLayerPanel.kt`, `LayersPanel.kt`, `FilterLayerList.kt`, `HeldLayersUi.kt`. Sebagian: panel layer besar sudah (build bersih); panel riwayat, onion skin, tag warna, unify visibility belum (catatan Fase 4d). | 02,03,04,05,13 |
+| Warna, filter & kurva | Color picker/wheel, swatch, palette, gradient map, curves, color balance, 21 efek filter (gaussian, motionBlur, radialBlur, sharpen, emboss, findEdge, oil, mosaic, halftone, noise, grain, grid, dispersion, misalignment, opposition, luminance, colorelements, britotrans, gradient), filter layer, plugin filter; manajemen warna ICC/CMYK/P3. Bukti: `assets/shaders/filters/` (21 berkas), `assets/cms/`, `assets/shaders/blends/`, `paintlib/filter/CurveAdjustment.smali`, `layout_filter_setting.xml`, `dialog_color_icc.xml`. | Ada: `crates/core/src/{adjust,filter_layers,pickers,kept_colours}.rs`, `crates/engine/src/{curve,icc,cms,cmyk,tone}.rs`, `crates/engine/src/formats/`; UI `AdjustmentsUi.kt`, `FilterLayerList.kt`, `ColorPanel.kt`, `Hsv.kt`, `WideColor.kt`. Sebagian: menu 21 filter ada (`PaintFilterMenu.kt`, 14 tersambung); 7 belum punya mesin (Grid/Line Art, Grain, Find Edges, Brightness to Opacity, Mosaic, Oil Paint, Emboss); panel setelan filter tahap 2a belum disambungkan; `FilterActivity`/`layout_filter_pattern` belum (`catatan/fase-4f.md`). | 02,03,07,13 |
+| Timelapse & replay | Rekam goresan, layar Replay (play/pause/kecepatan/mode biasa-kuat), timelapse video, frame JPEG lama, segmen MP4, pilih durasi, hasil tetap setelah tutup. Bukti: `activity_replay.xml`, `PaintActivity` tombol time-lapse, `paintlib/manager/ReplayManager.smali` (596 KB), `paintlib/video/`, `res/layout/export_video_option_dialog_layout.xml`; string `paint_used_cant_replay`, `data_broken_can_not_replay`. | Ada: `crates/core/src/timelapse.rs` (frame JPEG 1280 px, kualitas 72, segmen), `stroke_log.rs`, `stroke_replay.rs`; Android `TimeLapse.kt`, `StrokeVideo.kt`, `VideoFrames.kt`, `TimeLapseUi.kt`; catatan `catatan/timelapse-log.md`. Sebagian: log belum cek sisa ruang/antrean tulis; replay belum semua operasi; UI ReplayActivity baru ikon. | 02,04,12 |
+| Animasi, GIF, onion | Frame sebagai layer/grup, hold frame, frame latar/depan, onion skin, timeline mini, putar loop/sekali/balik, interval, audio track + rekam audio, ekspor GIF/MP4/urutan gambar, impor GIF. Bukti: `layout_gif_setting.xml`, `gif_make_view.xml`, `anim_make_view.xml`, `anim_onion_layout.xml`, `anim_onion_setting_layout.xml`, `gif_audio_add_layout.xml`, `audio_import`/`audio_record`; `paintlib/anim/` (29 berkas), `paintlib/video/`. | Ada inti: `crates/core/src/animation.rs`, `crates/engine/src/{animation,gif}.rs`; UI `AnimationUi.kt`, `AnimatedExportUi.kt`, `SoundDecode.kt`, `StrokeSound.kt`. Sebagian: onion skin belum (Fase 4i); audio/GIF editor ala apk-artwork belum lengkap (cek UI). | 02,12 |
+| Impor/ekspor & format | Ekspor PNG/JPG/PSD/TIFF/PDF/GIF/MP4/urutan gambar/anim; impor gambar, PSD, font, draft, kuas .abr/.bru/.lbru/.brushset; berkas proyek .hsj; share intent ACTION_SEND/ACTION_VIEW. Bukti: string `export_png/jpg/psd/tiff/pdf/gif/mp4/img_sequence`, `import_brush/font/draft`; `PaintActivity`/`PaintView`; manifest intent-filter; `assets/shaders/filters/` untuk filter. | Ada: `crates/engine/src/{psd,cmyk,icc,jpeg,gif,abr,krita,csp,gbr,zip,formats}.rs`; `crates/core/src/{export_run,import_tests,round_trip_tests}.rs`; UI `ExportRunner.kt`, `SaveToGalleryActivity.kt`, `SaveToDeviceActivity.kt`. Sebagian: PDF/HSJ resmi tidak ada (jangan tiru format proprietary); PSD impor/ekspor ada. | 05,06,13 |
+| Templat & watermark | Templat kanvas (offline/lokal; katalog online di luar lingkup), watermark ekspor (teks/gambar, posisi, bisa dimatikan). Bukti: `canvas_templete_item.xml`, `layout_template_detail.xml`, `activity_water_mark_setting.xml`, `activity_water_mark_pos_setting.xml`, `water_mark_item.xml`; string `template_*`, `watermark`, `cant_modify_watermark`; pemakai katalog: `net/param/template/` (online). | Sebagian: `GalleryCreate.kt` menyebut Template belum ada engine; `GalleryDrawerScreens.kt:210` Watermark masih placeholder (`soon`). Belum ada watermark ekspor. | 13 |
+| 3D | Kanvas 3D dari layer/model, impor model (OBJ/USD/USDZ), texture set, kamera, pencahayaan, keyframe, mode edit/draw. Bukti: `paintlib/module/D3/` (16 berkas), `D3Module.smali`, `layout_3d_*`, `layout_preview_3d.xml`, `fragment_paint3d.xml`, `top_3d_*`; string `_3D`, `create_3d_canvas_from_layers`. | Ada: `crates/core/src/scene3d.rs`, `crates/engine/src/{gltf,mesh,usd}.rs`, `crates/gpu/src/{scene,mesh,lighting}.rs`; UI `LightingStudioUi.kt`, `ModelPictureUi.kt`, `PaintChrome.kt`. Sebagian: Fase 4j 3D di UI (todo). | 06,11 |
+| Input, stylus, gestur | Pena tekanan/kemiringan, tombol pena, eraser pena, S Pen remote (Samsung), Huawei/Honor pencil double-click, palm rejection, gestur (undo dua jari, zoom, putar), tombol pintas keyboard/tool key, bilah cepat (`fast_seekbar`). Bukti: manifest izin `com.samsung.android.sdk.penremote.BIND_SPEN_REMOTE`, receiver double-click Huawei/Honor/Lenovo/Samsung/Xiaomi; `paintlib/huaweipencilengine/`, `paintlib/module/TouchModule.smali`, `manager/KeyManager.smali`, `manager/GestureManager.smali`; layout `activity_gesture_setting.xml`, `activity_keyboard.xml`, `activity_tool_key_setting.xml`, `layout_paint_top_setting.xml`, `layout_paint_left_setting.xml`. | Ada: `crates/core/src/{gestures,pressure,keys,quick_menu,touch,stroke_lag}.rs`; `crates/engine/src/input.rs`; Android `Gestures.kt`, `PenKeys.kt`, `PenLean.kt`, `PenHeight.kt`, `GestureControlsUi.kt`, `QuickMenuUi.kt`. Sebagian: pengaturan gestur/tool key baru UI (Fase 4a/5); uji stylus nyata perlu log. | 08,14 |
+| Penyimpanan, memori, pemulihan | Cache aset berbatas byte, undo/redo eksplisit, pemulihan crash, draft terhapus, simpan otomatis, pengaturan penyimpanan draft, backup/cloud, hemat penyimpanan. Bukti: `TextureMemoryCache.smali`, `ActionFragment.smali`, `PaintView.freeRedoUndoCache`, `activity_draft_storage_setting.xml`, `GeneralSettingActivity.open_gif_setting`, `BackupActivity`. | Ada: `project.rs`, `previous.rs`, `layer_store.rs`, `memory_ceiling.rs`, `storage.rs`, `gallery.rs`, `stroke_log.rs`; Android `ArtworkStore.kt`, `GalleryTrash.kt`, `PreviewMemory.kt`, `MainActivity.onTrimMemory`. Sebagian: undo ke disk (OPT-04) masih rencana; batas cache aset tunggal belum ada (OPT-02). | 01-05,08,09 |
+| Plugin & fitur opsional | Host plugin/filter layer dari plugin (apk-artwork memakai plugin eksternal/filter layer); Philia punya host wasm/plugin sendiri. Bukti apk: `paintlib/filter/`, `assets/gdt_plugin` (SDK iklan, bukan plugin gambar), `plugin_filter` di string. | Ada: `crates/craft-plugin-host`, `crates/core/src/{plugin_*,plugins,host}.rs`. JIT wasmtime ditautkan ke core (OPT-06). | 06 |
+| Online, akun, VIP, iklan, sosial, kursus, cloud | Login/register, VIP/bayar, iklan, publikasi/kursus, cloud draft, pelacakan. Bukti: `LoginActivity`, `VipCenterActivity`, `MemberPayActivity`, `PublishActivity`, `MyCloudDeskActivity`, `smali/*/com.beizi.*`, `assets/gdt_plugin/`, `assets/wm7.18.20-src/`. | Sengaja TIDAK diadaptasi (CLAUDE.md, rencana UI: tanpa iklan/VIP/bayar; `vip_view` disembunyikan; bahasa Inggris). Tidak diberi OPT; jangan tambah beban/izin untuk ini. | - |
+
+Kesimpulan matriks: seluruh bidang fitur offline apk-artwork sudah punya tempat di rancangan.
+Bidang yang belum punya usulan khusus sebelum revisi ini: alat gambar/kanvas (OPT-11),
+timelapse/animasi (OPT-12), filter/warna/format (OPT-13), dan input/stylus/UI (OPT-14).
+
+
 5. RANCANGAN RINCI
 ==================
 
@@ -218,16 +266,24 @@ Perubahan:
   * frame: jumlah, p50/p95/max "held canvas", total gpu_waited_here() (crates/gpu).
   * memori: layer resident bytes, parked count/bytes, riwayat bytes di RAM +
     yang di disk, cache aset bytes, preview bitmap bytes (Kotlin kirim lewat statistik).
-  * input: umur sampel pena (input->tampil) p95, jumlah antrean, lock wait total.
+  * input: umur sampel pena (input->tampil) p95/p99, jumlah antrean, sampel dibuang,
+    lock wait total.
   * buka/simpan: ms per tahap (baca berkas, decode, unggah tekstur, komposit awal).
+  * fitur: memori sementara alat (seleksi/transform/liquify/fill/teks), waktu pratinjau
+    dan commit, waktu filter/kurva per ubin, ukuran log goresan, jumlah frame timelapse
+    menunggu, RSS saat ekspor replay/GIF/MP4, memory ceiling, jumlah batal/OOM.
 - Ekspos penghitung yang sudah ada: Canvas::parked_layers, parked_painted_pixels,
   parked_tile_counts, textures_bytes(), take_filter_times(); bungkus sebagai statistik
   sesi UniFFI (hanya baca, tidak mengubah perilaku).
-- Buat 3 karya uji tetap (simpan di perangkat/alat uji, bukan repo): K1 2048x2048
+- Buat 6 karya uji tetap (simpan di perangkat/alat uji, bukan repo): K1 2048x2048
   1 layer; K2 2072x1440 20 layer (campuran kosong/terisi); K3 2072x1440 85 layer
-  padat (setara PSD di rencana memori); K4 4096x4096 5 layer.
+  padat (setara PSD di rencana memori); K4 4096x4096 5 layer; K5 1600x1200 12 layer
+  untuk animasi/GIF + onion skin + timelapse (rekam 60 dtk); K6 2048x2048 3 layer
+  untuk filter/kurva, seleksi, transformasi, liquify, teks, dan impor/ekspor PSD.
 - Ukur: cold start ke galeri, buka karya, 60 dtk goresan kuas besar, undo 20x,
-  pindah layer atas<->bawah, sembunyikan folder, simpan otomatis.
+  pindah layer atas<->bawah, sembunyikan folder, simpan otomatis; ditambah pada K5/K6:
+  rekam timelapse/log goresan, ekspor replay/GIF/MP4, filter/kurva, fill/gradien,
+  seleksi + transformasi + liquify + teks, impor/ekspor PSD/PNG, dan panel layer 85 item.
 
 Output: tabel baseline per perangkat. Tanpa ini, OPT lain tidak boleh disebut berhasil.
 Biaya: kecil (1-2 hari kerja). Risiko: rendah. Izin: tidak mengubah engine besar,
@@ -298,7 +354,7 @@ dibayar penuh selama layer resident.
 Rancangan (bertahap, jangan sekaligus):
 Tahap A — ukur ulang kepadatan per ukuran ubin.
 - Pakai parked_tile_counts()/fungsi ukur yang ada untuk membandingkan ubin 64/128/256
-  pada K1-K4: rasio ubin berisi, luas berisi, jumlah ubin. Pilih ukuran dengan
+  pada K1-K6: rasio ubin berisi, luas berisi, jumlah ubin. Pilih ukuran dengan
   (biaya tabel + biaya draw) terkecil, kandidat 128 atau 256 px. Tulis hasil di
   catatan, jangan menebak.
 Tahap B — penyimpanan layer = kumpulan ubin.
@@ -581,16 +637,340 @@ OPT-10 — PERAWATAN BERKELANJUTAN: REGRESI & BATAS ATURAN
   fase 9). Sebelum izin, hanya dokumen/rancangan yang boleh ditambahkan.
 
 
+OPT-11 — SATU JALUR KOTAK KOTOR UNTUK SEMUA ALAT + PRATINJAU HEMAT
+------------------------------------------------------------------
+Ide dari apk-artwork: tiap alat gambar adalah modul kecil yang bekerja pada tekstur
+layer lalu mengirim hasilnya sebagai kotak/perubahan, bukan menyalin seluruh kanvas.
+Bukti: `paintlib/module/ShapeModule*.smali`, `GradientModule*.smali`,
+`PerspectiveModule*.smali`, `TouchModule.smali`, `D3Module.smali`; layout
+`layout_shape_setting.xml`, `layout_gradient_opt.xml`, `layout_perspective_setting.xml`.
+
+Masalah Philia: inti goresan hanya Paint/Erase/Smudge (`ToolKind`, lib.rs:581). Alat lain
+tersebar di modul sendiri (`quickshape.rs`, `liquify.rs`, `selection.rs`, `transform.rs`,
+`text_draw.rs`, `gradient_fill.rs`, `lasso_fill.rs`, `scene3d.rs`). Bila tiap alat
+membuat salinan layer/kanvas penuh untuk pratinjau atau undo, memori puncak naik tepat
+saat alat dipakai di karya 85 layer/4096 px. OPT-03 (ubin) dan OPT-04 (riwayat) belum
+menjamin alat-alat ini memakai jalur yang sama.
+
+Rancangan:
+Tahap A — kelaskan alat menurut cara kerjanya (tulis tabel di catatan, cek tiap modul):
+  1. Goresan bertahap: paint, erase, smudge, symmetry/mirrored stroke, quick shape.
+     Data = titik sampel; gambar hanya kotak yang dilewati + kotak tutup kuas.
+  2. Operasi kotak/daerah: fill bucket, lasso fill, gradient fill, shape, text,
+     liquify, transformasi, warp/perspective, filter, resep layer (merge/flip).
+     Data = masukan kecil + ROI; hasil ditulis ke ubin/rect yang berubah.
+  3. Hanya pratinjau/overlay: seleksi (wand/lasso), penuntun, simetri, referensi,
+     toolbar/quick menu. Tidak boleh mengubah piksel layer sampai dikonfirmasi.
+Tahap B — satu jalur tulis:
+  - Semua alat golongan 2 memakai abstraksi `LayerImage`/ubah-daerah yang sama dengan
+    OPT-03: hitung ROI dari parameter, tandai ubin kotor, tulis lewat pass GPU ke ROI,
+    catat satu langkah undo berisi rect/ubin itu (OPT-04), lalu selesai.
+  - Jangan memanggil salinan penuh `read_layer`/snapshot layer untuk undo bila cukup
+    patch ROI (pola `StepPatch` di stroke_log.rs sudah ada; jadikan wajib untuk alat).
+  - Alat yang memang mengubah seluruh kanvas (filter, resize, flip dokumen, merge
+    semua layer) boleh menyentuh semua ubin, tetapi tetap per ubin/strip dan dengan
+    anggaran sementara OPT-02, bukan alokasi RGBA penuh kedua di CPU.
+Tahap C — pratinjau murah:
+  - Pratinjau seleksi/transformasi/liquify/gradient/teks dihitung pada resolusi layar
+    (viewport) atau ROI yang terlihat; saat OK baru render penuh ke ubin terdampak.
+  - Satu atau dua permukaan pratinjau dipakai ulang (pool) per kelas RAM; ukurannya
+    mengikuti viewport/ROI, bukan ukuran kanvas. Batalkan = lepas segera di thread GL.
+  - Pratinjau tidak boleh memanggil readback GPU penuh ke CPU. Untuk alat yang butuh
+    piksel CPU (liquify/tekstur khusus), baca hanya ROI dan baca per strip.
+Tahap D — anggaran khusus per alat (angka awal, kalibrasi OPT-01):
+  - Seleksi: mask R8 1 byte/piksel atau ubin mask 1 bit; jangan mask RGBA. Wand/lasso
+    menyimpan daftar segmen/ubin, bukan bitmap penuh bila bisa.
+  - Liquify/deformasi: grid perpindahan jarang (mis. tiap 16 px, float2) + pragmen,
+    bukan peta float2 per piksel; hanya tekstur ROI yang diambil, bukan layer penuh.
+  - Transformasi/perspective: sumber = layer/ubin asal, tujuan = ROI; tidak menyimpan
+    dua salinan RGBA penuh; overlay garis tetap di engine (sudah ada fs_box).
+  - Gradien/gradient map: simpan parameter + LUT kecil; piksel dibuat di GPU saat pass,
+    bukan bitmap CPU penuh.
+  - Quick shape: simpan titik/preset; raster hanya saat commit; jangan buat layer
+    sementara penuh tiap gerakan.
+  - Teks: raster hanya kotak bounding teks; cache glyph/font di bawah AssetCache (OPT-02);
+    teks yang sedang diketik tidak dicatat sebagai langkah undo sampai selesai.
+  - Simetri: kalikan titik sampel (cermin/putar) lalu gambar dengan jalur goresan yang
+    sama; tidak perlu layer/tekstur cermin terpisah.
+  - 3D: hanya texture set yang aktif yang resident; set lain di disk/ubin (OPT-05);
+    turunkan model/tekstur bila kelas Rendah dan jangan buka semua set sekaligus.
+  - Fill/lasso fill: flood-fill per strip/ubin memakai antrean batas (bukan scan berulang
+    seluruh kanvas); berhenti pada batas seleksi/alpha lock.
+Tahap E — urutan pengerjaan dan bukti:
+  - Mulai dari alat yang paling sering (fill, seleksi, transformasi, teks, liquify);
+    port satu alat, ukur, lalu lanjut. Jangan refactor semua modul sekaligus.
+  - Tes gambar yang ada wajib hijau dan hasil piksel sama untuk masukan yang sama;
+    tambah tes kecil untuk batas ROI (tepi ubin, kanvas NPOT, seleksi sebagian).
+
+Berkas terkait: crates/core/src/{quickshape,liquify,selection,transform,text_draw,
+gradient_fill,lasso_fill,scene3d,clipboard}.rs; crates/engine/src/{fill,selection,
+transform,warp,animation}.rs; crates/gpu/src/canvas.rs; tes crates/gpu/tests/* dan
+crates/core/src/*_tests.rs.
+Target (hipotesis): memori puncak sementara satu alat golongan 2 <= 1/8 anggaran resident
+kelas Rendah (kecuali filter/resize penuh yang punya anggaran sendiri); pratinjau tidak
+menambah slow frame >200 ms pada K2/K3 di D1; hasil gambar identik dengan alat lama.
+Biaya: tinggi (2-4 minggu bila semua alat diport; 3-5 hari untuk alat prioritas).
+Risiko: tinggi (perubahan jalur gambar; mitigasi: port satu per satu, tes piksel).
+Pengukur: OPT-01 (memori sementara per alat, waktu pratinjau, slow frame).
+
+
+OPT-12 — TIMELAPSE, REPLAY, ANIMASI/GIF, ONION SKIN, AUDIO DAN VIDEO
+--------------------------------------------------------------------
+Ide dari apk-artwork: timelapse dan replay memakai log aksi/goresan kecil, layar Replay
+punya play/pause/kecepatan, animasi memakai layer sebagai frame dengan onion skin,
+hold, latar/depan, track audio, lalu ekspor GIF/MP4. Bukti: `activity_replay.xml`,
+`paintlib/manager/ReplayManager.smali` (596 KB), `paintlib/anim/` (29 berkas),
+`layout_gif_setting.xml`, `gif_make_view.xml`, `anim_make_view.xml`,
+`anim_onion_layout.xml`, `gif_audio_add_layout.xml`, `res/layout/export_video_option_*
+.xml`; string `play_btn`, `pause_btn`, `speed_btn`, `onion`, `gif_*`, `export_mp4`.
+
+Masalah Philia (dari repo, tanpa mengulang klaim yang belum diukur):
+- Timelapse lama mengambil frame JPEG tiap perubahan (`timelapse.rs`: FRAME_SIDE=1280,
+  JPEG_QUALITY=72, WAITING_MOST=16, KEEP_MOST=5 dtk, MOST_SEGMENTS=32). Di HP 2-3 GB,
+  frame 1280 px x 16 frame menunggu = puluhan MB + enkoder; belum ada anggaran per
+  kelas RAM.
+- Log goresan (`stroke_log.rs`): tulis langsung buka-tambah-tulis berkas per event, tanpa
+  cek sisa ruang, tanpa antrean/thread tulis, tanpa batas ukuran log. Event Patch
+  (filter/transform layar penuh) bisa beberapa MB per langkah (catatan timelapse-log).
+- Replay (`stroke_replay.rs`) sudah punya penjaga memori (resident_budget/3, batas
+  layer) dan watchdog 15 menit di Android; belum ada anggaran resolusi per kelas.
+- Animasi/GIF (`animation.rs`): GIF_BATCH_BYTES=256 MiB tetap, satu frame per core;
+  di HP Rendah ini terlalu besar. Frame animasi = layer terlihat; timeline/onion skin
+  belum dibatasi cache thumbnail.
+- UI ReplayActivity belum diadaptasi (todo Fase 4i: ikon replay ada, fungsi/wiring UI
+  lama perlu dicek); onion skin menunggu animasi (catatan Fase 4d).
+- Audio track editor (rekam/impor musik di editor GIF apk-artwork) belum ada di Philia;
+  `StrokeSound`/`SoundDecode` yang ada adalah suara kuas, bukan track audio. Jangan
+  janjikan ada. Bila nanti ditambah, ikuti rancangan streaming di bawah.
+
+Rancangan:
+A. Tabel anggaran per kelas RAM (hipotesis, isi setelah OPT-01):
+  | Komponen | Rendah (<=3 GB) | Sedang (3-6 GB) | Tinggi (>6 GB) |
+  |---|---|---|---|
+  | Sisi frame timelapse/replay | 960 px | 1280 px | 1920 px |
+  | Kualitas JPEG frame (lama) | 65 | 72 | 78 |
+  | Frame menunggu disimpan | 4 | 8 | 16 |
+  | Batch GIF (ganti 256 MiB tetap) | 64 MiB | 128 MiB | 256 MiB |
+  | Thumbnail timeline/onion (cache) | 12 MiB | 24 MiB | 48 MiB |
+  | Batas log goresan per karya | 32 MiB | 128 MiB | 512 MiB |
+  | Sisa ruang minimum disk | 100 MiB | 100 MiB | 100 MiB |
+  | Resolusi video ekspor (sisi) | 720-960 | 1080 | 1280-1920 |
+  Semua angka adalah titik awal; nomor final ditentukan log. Jangan menurunkan kualitas
+  frame lama yang sudah ada tanpa tes visual.
+B. Log goresan (tulis aman + hemat):
+  - Sebelum menulis event, cek sisa ruang disk (storage.rs sudah punya pola); sisakan
+    >= 100 MiB untuk aplikasi. Bila kurang: hentikan log dengan status jelas di UI,
+    jangan crash, jangan hapus video/log yang sudah ada.
+  - Batasi ukuran log per karya sesuai tabel; saat melewati batas: hentikan perekaman
+    (atau potong langkah paling lama bila format mendukung) dan beri tahu pengguna.
+  - Tulis lewat antrean kecil + thread tulis (bukan buka/tutup berkas tiap event di
+    thread gambar); batch beberapa event; flush berkala; fsync tidak di thread frame.
+  - Patch besar (filter/transform) disimpan per ubin/ROI; pertimbangkan rujukan ke berkas
+    layer/ubin (OPT-05) bila patch > ambang, jangan salin piksel penuh ke log.
+  - Jangan mencatat gerakan pratinjau yang belum commit; catat satu langkah final.
+  - Log tetap hanya bisa dibaca sampai event terakhir yang utuh (sudah ada); tambah tes
+    disk penuh, berkas terpotong, log melewati batas, aplikasi mati saat menulis.
+C. Replay dan ekspor video dari log:
+  - Pakai `Replayer`/`StrokeReplay` headless yang sudah ada; satu frame pada satu saat,
+    kirim langsung ke encoder (Android MediaCodec), jangan antrekan banyak RGBA penuh.
+  - Sisi frame mengikuti tabel; jangan membuka ulang sesi tiap ganti kecepatan/durasi.
+  - Batalkan segera saat `onTrimMemory`, tekanan memori, atau tombol Cancel; bersihkan
+    sumber daya replay di thread GL; pertahankan watchdog tetapi jangan sampai ANR.
+  - Replay/ekspor berjalan di sesi/kanvas sendiri; jangan memegang lock kanvas utama
+    (OPT-08).
+  - Layar Replay: geser waktu memakai permintaan terbaru (latest wins), kecepatan
+    normal/kuat hanya mengubah laju frame, bukan membuka ulang log.
+D. Frame timelapse lama dan segmen:
+  - Tetap baca frame/segmen lama (`segments.json`, format 1/2) tanpa menghapus data.
+  - Pengurangan frame menunggu mengikuti kelas; frame diambil di thread latar (sudah ada
+    FrameKeeper, tetap jangan menunggu GPU di thread frame).
+  - Segmen MP4 dibuat/digabung di luar jalur menggambar; jaga batas MOST_SEGMENTS dan
+    ruang disk; bersihkan berkas setengah jadi saat gagal (pola set-aside sudah ada).
+E. Animasi, GIF, onion skin, audio:
+  - Timeline dan onion skin memakai thumbnail kecil terkompresi (di bawah AssetCache
+    OPT-02), bukan tekstur layer penuh tiap frame. Onion skin hanya frame sebelum/sesudah
+    yang terlihat di viewport; gambar overlay di layar, jangan ubah dokumen.
+  - GIF: batch mengikuti tabel (bukan 256 MiB tetap), maksimal 1-2 frame per core;
+    palet tetap sampel kecil; tulis frame satu per satu ke berkas; batal saat memori
+    menekan; jangan menahan semua frame GIF di RAM.
+  - Video animasi/urutan gambar: render satu frame ke encoder/berkas, lalu lepas; jangan
+    memakai GIF batch untuk video. Ekspor berjalan di latar, di luar lock kanvas.
+  - Audio (bila ditambah kemudian): decode/impor per blok (MediaExtractor/MediaMuxer),
+    jangan menahan PCM penuh; batasi durasi/ukuran; rekam audio tidak boleh memblokir
+    frame; tanpa izin mikrofon, tetap ekspor tanpa audio.
+  - Ekspor GIF/MP4/urutan gambar memakai satu pintu (`ExportRunner`/`animation.rs`)
+    dengan status progres, batas waktu, dan pembatalan; cek ruang disk sebelum mulai.
+F. Berkas dan tes:
+  - crates/core/src/{stroke_log,stroke_replay,timelapse,animation}.rs;
+    crates/engine/src/{animation,gif}.rs; Android `TimeLapse.kt`, `StrokeVideo.kt`,
+    `VideoFrames.kt`, `VideoWriter.kt`, `ExportRunner.kt`, `AnimationUi.kt`,
+    `TimeLapseUi.kt`, `AnimatedExportUi.kt`, `SoundDecode.kt`.
+  - Tes: log penuh/dipotong, batas kelas, replay piksel sama, ekspor batal, GIF kecil,
+    onion skin tidak mengubah dokumen, audio tanpa izin.
+Target (hipotesis): delta RSS saat merekam 60 dtk <= 10 MB di D1; ekspor replay/GIF/MP4
+karya K3 tidak melebihi anggaran kelas Rendah (puncak <= baseline + 32 MB); tidak ada
+slow frame >200 ms akibat perekaman; log 1.000 goresan tetap <= beberapa MB (ukur);
+replay 100% langkah tanpa crash pada K3 di D1.
+Biaya: sedang (1-2 minggu; audio/GIF editor ala apk-artwork lebih besar bila UI baru
+memang diminta). Risiko: sedang (I/O disk, encoder vendor, batas ukuran).
+
+
+OPT-13 — FILTER/KURVA, WARNA ICC/CMYK, IMPOR/EKSPOR DAN FORMAT BERKAS
+---------------------------------------------------------------------
+Ide dari apk-artwork: filter adalah shader kecil per efek (21 berkas di
+`assets/shaders/filters/`), kurva warna lewat `paintlib/filter/CurveAdjustment` +
+`libcolormanager.so`/`lcms2` + `assets/cms/`; impor/ekspor memakai alur per berkas
+gambar/layer (PSD, PNG, JPG, TIFF, PDF, GIF, MP4) dan berkas kuas/font/draft.
+
+Masalah Philia: filter penuh kanvas, konversi ICC/CMYK, impor PSD/PSB, dan ekspor
+format besar bisa membuat beberapa salinan RGBA/float penuh dan menahan lock kanvas.
+`filter_times.rs`, `adjust.rs`, `filter_layers.rs`, `crates/engine/src/{psd,cmyk,icc,cms}.rs`
+sudah ada, tetapi belum ada aturan anggaran sementara per kelas RAM atau streaming
+wajib per ubin. Filter layer harus dihitung ulang saat input berubah; bila seluruh
+kanvas dihitung tiap goresan, biaya naik di karya besar.
+
+Rancangan:
+A. Filter dan kurva:
+  - Pecah filter menjadi pass per ubin/strip (ukuran ubin OPT-03). Dua buffer ubin
+    dipakai ulang (ping-pong), bukan beberapa RGBA/float penuh.
+  - Pratinjau slider filter/kurva dihitung pada resolusi viewport (mis. 1/2 atau 1/4
+    bila perlu), lalu render penuh hanya saat terapan/OK. Slider tidak boleh memicu
+    render penuh berulang di thread yang memegang lock.
+  - Filter layer: simpan hasil per ubin beserta kunci input (versi layer di bawahnya,
+    parameter filter, seleksi/mask). Hitung ulang hanya ubin yang kuncinya berubah.
+  - Jangan mengubah hasil gambar: semua shader/filter ditulis sendiri di repo; jangan
+    salin shader apk-artwork. Tes piksel toleransi yang sudah ada dipertahankan.
+  - Batalkan/lewati langkah filter bila memori menekan (tampilkan pesan, jangan crash);
+    filter berat berjalan di latar dengan progres, di luar lock kanvas (OPT-08).
+B. Manajemen warna (ICC/CMYK/wide color):
+  - Hanya konversi profil bila profil sumber benar-benar berbeda dari sRGB target;
+    profil sRGB default tidak perlu transformasi.
+  - Parse ICC sekali, cache hasil LUT/transform di bawah AssetCache berbatas byte (OPT-02);
+    jangan memuat `assets/cms` semua ke RAM.
+  - CMYK/PSD: konversi per layer/strip saat impor/ekspor, bukan satu gambar CMYK raksasa
+    di RAM; output wide color (P3) hanya bila perangkat/layar mendukung dan diminta.
+  - Kurva: LUT 1D/3D kecil yang dihitung sekali per edit; jangan alokasi tabel per
+    piksel/per goresan.
+C. Impor/ekspor dan format (streaming, atomik, di luar lock):
+  - Semua impor/ekspor membaca/menulis satu layer/ubin/strip pada satu saat; pakai
+    berkas sementara + ganti atomik (`write_atomically`/`stage_beside`), cek ruang disk
+    sebelum mulai, sediakan progres + batal.
+  - PSD/PSB impor: baca header + metadata layer dulu, decode layer sesuai kebutuhan
+    (thumbnail dulu, isi saat dipilih/terlihat); ekspor PSD menulis layer satu per satu.
+  - PNG/JPG/TIFF ekspor: encode per strip/baris bila pustaka memungkinkan; jangan
+    menyimpan bitmap RGBA penuh + buffer terkompresi sekaligus bila bisa dihindari.
+  - PDF (bila nanti ditambah): tulis bergaya streaming; jangan menahan semua halaman.
+    HSJ proprietary: JANGAN meniru format/berkas proprietary apk-artwork; format proyek
+    Philia tetap format sendiri (OPT-05).
+  - Kuas .abr/.bru/.lbru/.brush/.brushset: parse berbatas (batas ukuran berkas, jumlah
+    nib, gambar tekstur dibatasi dimensi); tolak dengan pesan bila melebihi batas;
+    jangan pernah menyalin tekstur/kuas berbayar apk-artwork.
+  - Font: daftar font dibaca malas; cache glyph di AssetCache; impor font memakai batas
+    ukuran dan validasi.
+  - Draft/backup paket zip: streaming entri, batas ukuran total dan cek ruang; share
+    intent/impor Android memakai jalur yang sama dengan impor berkas.
+  - Templat & watermark: templat lokal diperlakukan sebagai impor karya/format proyek
+    (baca header + layer malas, batas ukuran); katalog templat online DI LUAR lingkup.
+    Watermark disimpan sebagai metadata kecil (teks/gambar kecil yang sudah di-cache di
+    AssetCache) dan digambar saat ekspor di atas hasil, bukan menyalin seluruh kanvas
+    ke bitmap baru; posisi/ukuran dihitung dari dimensi ekspor; bila dimatikan, nol biaya.
+D. Daftar status format (isi ulang bila kode berubah):
+  - Ada di Philia: PNG/JPG, PSD, GIF, kuas ABR/brush, draft/format proyek sendiri.
+  - Perlu dicek/belum pasti setara apk-artwork: TIFF, PDF, urutan gambar, impor .bru/.lbru,
+    font kustom, GIF editor/audio. PDF dan HSJ JANGAN diklaim ada tanpa tes kode.
+  - Tes wajib: round-trip PSD/PNG/JPG, sample CMYK/ICC, berkas rusak/terpotong, disk
+    penuh, impor berukuran besar pada D1, batal di tengah.
+Target (hipotesis): filter penuh K2 di D1 memakai buffer sementara <= 2 ubin + 1 output
+(atau <= 64 MiB kelas Rendah); pratinjau filter <= 100 ms; impor PSD K3 puncak RSS
+<= baseline + 48 MB; ekspor tidak memicu ANR dan berhasil dengan disk hampir penuh
+ditolak dengan pesan.
+Biaya: sedang (1-2 minggu untuk filter/streaming; PDF/format baru lebih lama).
+Risiko: sedang (hasil warna/format harus identik; mitigasi: tes round-trip & piksel).
+Berkas: crates/core/src/{adjust,adjust_menu,adjusting,filter_layers,export_run}.rs;
+crates/engine/src/{psd,cmyk,icc,cms,curve,jpeg,gif,abr,krita,csp,gbr,zip,formats}.rs;
+crates/gpu/src/{filter_times.rs,canvas.rs}; Android `ExportRunner.kt`, `WideColor.kt`,
+`SaveToGalleryActivity.kt`, `SaveToDeviceActivity.kt`.
+
+
+OPT-14 — INPUT, STYLUS, GESTUR, QUICK MENU DAN UI RESPONSIF
+-----------------------------------------------------------
+Ide dari apk-artwork: satu pengelola sentuh/gestur, dukungan stylus vendor (Huawei/Honor
+pencil, S Pen remote Samsung, double-click receiver), tombol pintas keyboard/tool key
+(bilah cepat `fast_seekbar`), dan UI panel yang hanya memuat yang terlihat.
+Quick menu adalah fitur Philia (`QuickMenuUi.kt`) yang tetap diikutkan aturan hemat
+panel ini. Bukti: `paintlib/module/TouchModule.smali`,
+`manager/{GestureManager,KeyManager}.smali`, `paintlib/huaweipencilengine/`, layout
+`activity_gesture_setting.xml`, `activity_keyboard.xml`, `activity_tool_key_setting.xml`,
+`layout_paint_top_setting.xml`, `layout_paint_left_setting.xml`; manifest izin/receiver
+stylus.
+
+Masalah Philia: antrean input pena belum dibatasi jumlah/umur (rencana memori langkah 7:
+buang input lama saat menumpuk, mis. 128, buang 64 tertua); tiap event menyalin sampel
+ke Rust lewat UniFFI (OPT-08); Compose bisa recompose saat state sering berubah; panel
+kuas/layer/warna memegang bitmap/preview; stylus vendor dan palm rejection perlu log
+nyata. UI tanpa disiplin ini bisa membuat frame lambat walau engine sudah hemat.
+
+Rancangan:
+A. Antrean input berbatas:
+  - Batas jumlah event/sampel per frame dan total antrean (awal 128 sampel / 256 event,
+    kalibrasi OPT-01). Saat penuh: buang yang tertua, selalu pertahankan sampel terbaru,
+    event UP/CANCEL, dan tombol pena. Jangan buang akhir goresan (menyebabkan garis gantung).
+  - Batch sampel per panggilan/event (satu buffer dipakai ulang); jangan satu panggilan
+    UniFFI per sampel bila bisa digabung; tanpa alokasi Vec besar per event.
+B. Stylus dan tekanan:
+  - Dukung tekanan/kemiringan/ketinggian pena, tombol pena, eraser pena, hover, dan
+    palm rejection berbasis jenis pointer + waktu (sentuhan jari diabaikan saat pena aktif
+    sesuai aturan yang ada). Jangan memakai izin/layanan vendor tanpa deteksi perangkat.
+  - S Pen remote dan double-click Huawei/Honor/Xiaomi: daftarkan receiver hanya bila
+    perangkat mendukung; lepas saat tidak dipakai; jangan selalu aktif (hemat baterai).
+  - Kurva tekanan/stabilisasi: precompute tabel/LUT kecil saat pengaturan berubah,
+    bukan hitung ulang per sampel berat; filter gerak/stabilizer tidak menahan lock GPU.
+C. Gestur, tombol pintas, quick menu:
+  - Gestur (pan/zoom/putar, undo dua jari, ketuk dua kali, dll.) diakui di satu tempat;
+    tidak boleh menggambar goresan setelah gestur mulai; offset/animasi balik tidak
+    memicu komposit penuh (pakai transformasi tampilan/overlay).
+  - Quick menu/toolbar kustom: aksi langsung memanggil fungsi yang sudah ada; ikon dan
+    pratinjau kuas di-cache (thumb), tidak membuat ulang bitmap tiap panel dibuka.
+  - Keyboard/tool key mapping: tabel kecil di memori; tidak memindai daftar besar tiap
+    tombol.
+D. UI responsif:
+  - Panel (kuas/layer/warna/filter/referensi/3D) memuat daftar malas (LazyColumn/daftar
+    berhalaman), thumbnail kecil dari cache berbatas; jangan menahan bitmap resolusi
+    penuh untuk item di luar layar.
+  - State Compose: pisahkan state yang sering berubah (posisi pena, zoom) dari state
+    panel; jangan menandai banyak state berubah per sampel; kanvas tetap SurfaceView.
+  - Semua aksi panel yang berat (impor, ekspor, replay, filter) berjalan di luar lock
+    dan menampilkan progres; jangan menunggu di main thread (ANR).
+  - Aplikasi menanggapi `onTrimMemory`: panggil `trimMemory` yang ada, lepas preview,
+    hentikan pratinjau/impor yang belum perlu, jangan hapus tekstur layer paksa.
+E. Bukti & tes:
+  - Instrumentasi OPT-01: umur sampel pena (input->tampil) p50/p95/p99, jumlah sampel
+    dibuang, waktu tunggu lock, jumlah recomposition (bila bisa diukur), ANR/watchdog.
+  - Tes unit: antrean buang tertua/menjaga UP, kurva tekanan, deteksi pointer; tes
+    perangkat: goresan cepat 60 dtk, stylus nyata, gestur, buka panel layer 85 item.
+Target (hipotesis): latency input->tampil p95 <= 50 ms di D1 saat idle (ukur baseline
+dulu); tidak ada ANR saat buka/ubah 85 layer; jumlah sampel dibuang 0 pada goresan
+normal; RSS panel <= +8 MB di kelas Rendah.
+Biaya: rendah-sedang (3-7 hari, tergantung temuan); risiko: rendah-sedang (gestur/stylus
+vendor sulit diuji tanpa perangkat). Berkas: crates/core/src/{gestures,pressure,keys,
+quick_menu,touch,stroke_lag,input_tests}.rs; crates/engine/src/input.rs; Android
+`Gestures.kt`, `PenKeys.kt`, `PenLean.kt`, `PenHeight.kt`, `QuickMenuUi.kt`,
+`GestureControlsUi.kt`, `CanvasSurfaceView.kt`, panel ui/*.kt.
+
+
 6. URUTAN KERJA DAN GERBANG KEPUTUSAN
 -------------------------------------
 Sprint 0 (wajib, kecil):
-  OPT-01 baseline + instrumentasi + 4 karya uji + ukur ukuran .so & plugin memory.
+  OPT-01 baseline + instrumentasi + 6 karya uji + ukur ukuran .so & plugin memory.
   Gerbang G0: angka baseline lengkap per perangkat; jika tidak, jangan lanjut.
 
 Sprint 1 (HP RAM kecil, risiko rendah-sedang):
   OPT-02 (kelas RAM + cache aset berbatas) -> uji -> OPT-06 A/B (lazy + wasmi di
   kelas Rendah) -> OPT-09 tahap 1-3 (log buka + tunda pipeline).
-  Gerbang G1: puncak RSS turun, cold start turun, tidak ada regresi kuas/plugin.
+  Boleh ikut di sini (kecil): OPT-12 tahap B (log goresan: cek ruang disk, antrean +
+  thread tulis, batas ukuran) dan OPT-14 tahap A/B (antrean input berbatas + LUT tekanan).
+  Gerbang G1: puncak RSS turun, cold start turun, tidak ada regresi kuas/plugin;
+  log berhenti aman saat disk penuh; sampel pena tidak menumpuk tanpa batas.
 
 Sprint 2 (RAM riwayat, risiko sedang):
   OPT-04 undo ke disk + bertahan setelah buka. Tes korupsi/disk penuh.
@@ -603,9 +983,19 @@ Sprint 3 (inti gambar, risiko tinggi):
   Gerbang G3: gambar identik pada tes yang ada; K3: pindah layer dan buka lebih
   cepat; RSS turun; semua tes GPU hijau.
 
-Sprint 4 (opsional, data-driven):
+Sprint 4 (fitur apk-artwork, setelah ubin/tool path siap):
+  OPT-14 tahap C/D (gestur, quick menu, panel malas) -> OPT-12 tahap C-F (replay UI,
+  budget timelapse, GIF/animasi/onion skin, video, audio bila diminta) ->
+  OPT-13 tahap A/B (filter/kurva per ubin, ICC/CMYK) -> OPT-11 prioritas alat (fill,
+  seleksi, transformasi, teks, liquify) -> OPT-13 tahap C/D (impor/ekspor streaming).
+  Gerbang G4: alat prioritas gambar identik; filter/impor/ekspor tidak ANR; RSS alat
+  sementara <= 1/8 anggaran resident; ekspor replay/GIF/MP4 <= baseline + 32 MB di D1;
+  log/timelapse tidak melewati batas kelas.
+
+Sprint 5 (opsional, data-driven):
   OPT-06 C (pisah libprocraft_plugins.so), OPT-07 (optimasi wgpu; riset GL tipis
-  hanya jika data mendukung), OPT-08 sesuai temuan lock UniFFI.
+  hanya jika data mendukung), OPT-08 sesuai temuan lock UniFFI, OPT-11 sisa alat,
+  OPT-13 format tambahan (TIFF/PDF/font) bila benar dibutuhkan dan diizinkan.
 
 Tiap sprint: commit kecil per langkah, push ke Philia-kanvas-New-UI, tunggu CI
 hijau + laporan Ias; jangan gabung dua push berdekatan.
@@ -625,6 +1015,15 @@ Baseline angka di kolom "dari" berasal dari dokumen/komentar repo (SM-A042F).
 | Frame >200 ms per 60 dtk goresan kuas besar | ada (250 ms/frame di Mali GL) | 0 di HP uji Rendah | 03/07/08 |
 | Ukuran libprocraft_core.so                  | belum diukur   | -30% setelah OPT-06 C | 06 |
 | Cache aset (kuas/kertas/grain/preview)      | tersebar, tanpa batas byte tunggal | <= 24/48/96 MiB (kelas) | 02 |
+| (K5) Delta RSS saat merekam timelapse/log 60 dtk | belum diukur | <= 10 MB di D1 | 12 |
+| (K5) Ekspor replay/GIF/MP4                  | belum diukur | puncak <= baseline + 32 MB (kelas Rendah) | 12 |
+| (K5) Ukuran log goresan per 1.000 goresan | belum diukur | <= batas kelas (32/128/512 MiB) | 12 |
+| (K6) Memori sementara alat (fill/seleksi/transform/liquify/teks) | belum diukur | <= 1/8 anggaran resident | 11 |
+| (K6) Waktu pratinjau + commit alat prioritas | belum diukur | pratinjau <= 100 ms; tanpa slow frame >200 ms di D1 | 11 |
+| (K6) Filter/kurva penuh (pratinjau + terapkan) | belum diukur | buffer <= 2 ubin + 1 output; pratinjau <= 100 ms | 13 |
+| (K6) Impor PSD/ekspor PNG-JPG K3             | belum diukur | puncak RSS <= baseline + 48 MB; tanpa ANR | 13 |
+| (K5/K6) Latensi input->tampil p95            | belum diukur | <= 50 ms di D1 (ukur baseline dulu) | 01/14 |
+| Panel 85 layer (buka/gulir)                  | belum diukur | RSS panel <= +8 MB; tanpa ANR | 14 |
 JANGAN kutip tabel ini sebagai hasil. Ganti dengan angka log setelah tiap sprint.
 
 
@@ -636,7 +1035,7 @@ Perangkat uji minimal:
   D3 satu tablet >= 6 GB (kelas Tinggi) untuk memastikan tidak regresi.
 Jangan pakai CI (lavapipe) untuk klaim performa.
 
-Karya uji: K1..K4 di bagian OPT-01. Siapkan sekali, salin ke perangkat, catat
+Karya uji: K1..K6 di bagian OPT-01. Siapkan sekali, salin ke perangkat, catat
 SHA-256 berkas dan ukuran folder sebelum/sesudah simpan.
 
 Prosedur tiap percobaan (ulangi 3x, ambil median):
@@ -644,6 +1043,10 @@ Prosedur tiap percobaan (ulangi 3x, ambil median):
 2. Ambil log bersih: procraft.log lama diarsipkan; ukur galeri -> buka karya ->
    tunggu idle -> goresan 60 dtk kuas besar + kuas kecil -> undo 20x -> redo 20x ->
    pindah layer atas/bawah 5x -> sembunyi/tampil folder -> simpan -> tutup.
+2b. Skenario fitur (K5/K6): rekam log goresan + timelapse 60 dtk; buka layar Replay;
+   ekspor replay video, GIF animasi, MP4; geser onion skin; pada K6: bucket fill,
+   gradien, seleksi magic wand/lasso + transformasi + liquify + teks, filter/kurva
+   penuh, impor PSD, ekspor PNG/JPG; buka panel layer 85 item dan gulir.
 3. Catat:
    * dumpsys meminfo com.iasryu.app: TOTAL PSS, Native Heap, Graphics, GL mtrack
      (bila ada), Views/Code; catat juga sebelum buka kanvas dan puncak selama sesi.
@@ -690,6 +1093,19 @@ Kriteria lulus per OPT:
   dengan pesan, mesin gambar tetap jalan.
 - OOM/kehilangan device: tetap ikuti memory_ceiling, tell_out_of_memory, lost.rs;
   tiap fitur baru harus menurun dengan anggaran, bukan menambah tekanan.
+- Alat gambar (OPT-11): pratinjau bisa berbeda dari hasil commit (tepi ubin, NPOT,
+  seleksi, alpha lock, blending). Mitigasi: port per alat, tes piksel, ROI dibatasi
+  ke kanvas, rollback jika ada alat yang belum siap.
+- Timelapse/replay/animasi (OPT-12): disk penuh, log rusak/terpotong, encoder vendor
+  gagal, audio tanpa izin, frame JPEG/segmen lama hilang. Mitigasi: cek ruang sebelum
+  tulis, hentikan dengan status (jangan crash), jangan hapus data lama, tes batal dan
+  pulihkan, encoder di luar lock; semua jalur baru punya fallback "fitur mati, gambar aman".
+- Filter/warna/format (OPT-13): hasil warna/PSD berbeda, ICC/CMYK salah, format
+  proprietary. Mitigasi: tes round-trip & piksel, hanya konversi bila profil beda,
+  jangan tiru format proprietary apk-artwork, batasi ukuran impor.
+- Stylus/gestur/UI (OPT-14): vendor pena tidak dikenal, receiver selalu aktif (baterai),
+  gestur bentrok dengan goresan. Mitigasi: deteksi perangkat, lepas receiver, aturan
+  prioritas pointer, tes di perangkat nyata; tanpa perangkat cukup, tandai belum teruji.
 - Patuh lint Rust: tanpa unwrap/expect/panic/indexing di luar tes; fungsi bantu
   UniFFI di luar blok export; jangan ubah nama package `io.github.artcraftandroid.procraft`,
   crate `procraft-*`, atau nama app.
@@ -712,6 +1128,19 @@ Diubah bila OPT dikerjakan:
   sedikit-sedikit dengan tes crates/gpu/tests/{layers,store,large_canvas,...}.rs.
 - crates/core/src/lib.rs (statistik sesi, trimMemory, budget), project.rs,
   layers.rs, CanvasViewModel.kt (hanya bila perlu meneruskan level trim/statistik).
+- OPT-11: crates/core/src/{quickshape,liquify,selection,transform,text_draw,
+  gradient_fill,lasso_fill,scene3d,clipboard}.rs; crates/engine/src/{fill,selection,
+  transform,warp}.rs; crates/gpu/src/canvas.rs.
+- OPT-12: crates/core/src/{stroke_log,stroke_replay,timelapse,animation}.rs;
+  crates/engine/src/{animation,gif}.rs; Android `TimeLapse.kt`, `StrokeVideo.kt`,
+  `VideoFrames.kt`, `VideoWriter.kt`, `ExportRunner.kt`, `AnimationUi.kt`,
+  `TimeLapseUi.kt`, `AnimatedExportUi.kt`, `SoundDecode.kt`.
+- OPT-13: crates/core/src/{adjust,adjust_menu,adjusting,filter_layers,export_run}.rs;
+  crates/engine/src/{psd,cmyk,icc,cms,curve,jpeg,gif,abr,krita,csp,gbr,zip,formats}.rs;
+  crates/gpu/src/filter_times.rs; Android `ExportRunner.kt`, `WideColor.kt`.
+- OPT-14: crates/core/src/{gestures,pressure,keys,quick_menu,touch,stroke_lag}.rs;
+  crates/engine/src/input.rs; Android `Gestures.kt`, `PenKeys.kt`, `PenLean.kt`,
+  `PenHeight.kt`, `QuickMenuUi.kt`, `GestureControlsUi.kt`, panel ui/*.kt.
 - android/philikanvas/build.gradle.kts hanya bila OPT-06 C butuh pustaka kedua.
 Jangan ubah: apk-artwork/, android/app/ (tablet lama), engine untuk fitur UI fase
 lain, tanda tangan build, workflows.
@@ -744,6 +1173,33 @@ apk-artwork:
   native-code libPaintLib 251 fungsi terdaftar (mayoritas thunk/impor, bukan mesin kuas).
 - apk-artwork memakai glFinish (25 rujukan GLES30 + 20 rujukan GLES20 di paintlib);
   catat sebagai sinkronisasi mahal dan jangan ditiru di jalur frame Philia.
+- Fitur alat/kanvas (OPT-11): `paintlib/module/` 71 berkas (D3Module, GradientModule,
+  PerspectiveModule, ShapeModule, TouchModule); `paintlib/deformation/` 17 berkas;
+  `paintlib/algorithm/QuickShape*.smali`; layout `layout_shape_setting.xml`,
+  `layout_gradient_opt.xml`, `layout_gradient_map.xml`, `layout_perspective_setting.xml`,
+  `layout_xuanqu_setting_view.xml`, `layout_font_setting_view.xml`, `liquefy_setting_view`,
+  `paint_pot_setting_layout`; string `bucket_fill`, `gradient_fill`, `magic_stick`, `text`.
+- Fitur timelapse/animasi (OPT-12): `paintlib/manager/ReplayManager.smali` 596 KB;
+  `paintlib/anim/` 29 berkas; `paintlib/video/`; `activity_replay.xml`;
+  `layout_gif_setting.xml`, `gif_make_view.xml`, `anim_make_view.xml`,
+  `anim_onion_layout.xml`, `anim_onion_setting_layout.xml`, `gif_audio_add_layout.xml`;
+  layout `export_video_option_dialog_layout.xml`; string `onion`, `gif_*`, `export_mp4`.
+- Fitur filter/warna/format (OPT-13): `assets/shaders/filters/` 21 berkas (britotrans,
+  colorbalance, colorelements, curves, dispersion, emboss, findEdge, gaussian, gradient,
+  grain, grid, halftone, luminance, misalignment, mosaic, motionBlur, noise, oil,
+  opposition, radialBlur, sharpen); `assets/shaders/blends/` 15 berkas blend;
+  `assets/cms/`; `libcolormanager.so` 174 KB; `liblcms2.so`; string `export_png/jpg/psd/
+  tiff/pdf/gif/mp4/img_sequence`; `import_brush`, `import_font`, `import_draft`.
+- Fitur 3D/stylus/input (OPT-14): `paintlib/module/D3/` 16 berkas; `layout_3d_*`,
+  `layout_preview_3d.xml`, `fragment_paint3d.xml`, `top_3d_*`;
+  `paintlib/huaweipencilengine/` 5 berkas; manifest izin
+  `com.samsung.android.sdk.penremote.BIND_SPEN_REMOTE` dan receiver double-click
+  Huawei/Honor/Xiaomi; layout `activity_gesture_setting.xml`, `activity_keyboard.xml`,
+  `activity_tool_key_setting.xml`, `layout_paint_top_setting.xml`,
+  `layout_paint_left_setting.xml`, string `fast_seekbar`; `manager/{GestureManager,
+  KeyManager}.smali`.
+- Catatan: semua path "layout_*" di atas berada di `apk-artwork/res/layout*`; jangan
+  menyalin isi/aset/smali/shader apk-artwork ke repo.
 
 Philia (bukti bahwa mekanisme sudah ada / celah nyata):
 - Cargo.toml: profil release lto=true, codegen-units=1; komentar strip/bindgen;
@@ -775,6 +1231,35 @@ Philia (bukti bahwa mekanisme sudah ada / celah nyata):
 - crates/core/src/grain_store.rs: HELD_MOST=4; PreviewMemory.kt: budget 1/64 totalMem,
   1/16 availMem.
 - MainActivity.kt:187-203 onTrimMemory -> session.trimMemory() + letGoOfPreviews().
+- crates/core/src/timelapse.rs: FRAME_SIDE=1280, JPEG_QUALITY=72, WAITING_MOST=16,
+  KEEP_MOST=5 dtk, MOST_SEGMENTS=32, TIME_LAPSE_FPS=30; FrameKeeper thread sendiri.
+- crates/core/src/stroke_log.rs: event `[length][payload][checksum]`, append-only,
+  tulis buka-tambah-tulis tiap event (fn write), `stopped` saat gagal, belum ada cek
+  sisa ruang/antrean/thread/batas ukuran; `stroke_replay.rs`: penjaga memori replay
+  (resident_budget/3, batas layer) dan HEAVY_BASE_TIMES=6.
+- crates/core/src/animation.rs: GIF_BATCH_BYTES=256 MiB tetap, GIF_PALETTE_SAMPLES=262144,
+  frame = layer terlihat; `crates/engine/src/animation.rs`, `crates/engine/src/gif.rs`.
+- crates/core/src/stroke_log.rs mencatat Patch/Change/Copy/Base (non-goresan) dengan
+  potongan PNG/LZ4; catatan `catatan/timelapse-log.md` menyebut log belum punya batas
+  atau kebijakan hemat.
+- crates/core/src/lib.rs:581 ToolKind hanya Paint/Erase/Smudge; modul alat lain:
+  quickshape.rs, liquify.rs, selection.rs, transform.rs, text_draw.rs, gradient_fill.rs,
+  lasso_fill.rs, scene3d.rs, clipboard.rs.
+- crates/engine/src/: psd.rs, cmyk.rs, icc.rs, cms.rs, curve.rs, jpeg.rs, gif.rs, abr.rs,
+  krita.rs, csp.rs, gbr.rs, zip.rs, formats.rs, animation.rs; crates/gpu/src/filter_times.rs.
+- crates/core/src/{adjust,filter_layers,selection,transform,gestures,pressure,keys,
+  quick_menu,touch}.rs ada; Android ui/{AnimationUi,TimeLapseUi,AnimatedExportUi,
+  FilterLayerList,SelectionUi,TransformUi,TextUi,QuickMenuUi,GestureControlsUi}.kt,
+  canvas/{TimeLapse,StrokeVideo,VideoFrames,VideoWriter,ExportRunner,PenKeys}.kt.
+- docs/plans/philia-kanvas-todo.md: Fase 4b (sebagian parameter kuas redup/belum),
+  4d (panel layer; riwayat/onion skin/tag warna/unify belum), 4e (sebagian seleksi/
+  transformasi/gradien), 4f filter (lihat catatan/fase-4f.md: menu 21 filter, 14
+  tersambung; 7 belum: Grid/Line Art, Grain, Find Edges, Brightness to Opacity, Mosaic,
+  Oil Paint, Emboss; panel setelan tahap 2a belum disambungkan), 4g teks, 4h (simetri
+  tahap 1 di catatan/fase-4h.md; perspektif/liquify/pot kuas belum), 4i GIF/animasi/
+  replay/ekspor/impor, 4j 3D.
+- catatan/timelapse-log.md: replay log sudah terbukti di GPU lunak (piksel sama);
+  belum: semua operasi non-goresan, kurva tekanan, klip seleksi, layer plugin.
 - docs/plans/philia-kanvas-memory-plan.md: temuan PSD 85 layer 2072x1440: buka 7,3 dtk;
   pulihkan 75 layer ~6 dtk (81 ms/layer); undo sampai 263 MB; RAM tersedia 330-400 MB;
   cache atas/bawah remaking 4-8 dtk; thread utama menunggu (ANR); status langkah 2
@@ -796,7 +1281,11 @@ Philia (bukti bahwa mekanisme sudah ada / celah nyata):
     khusus fase 9.
 [ ] Minta izin Ias untuk mengeksekusi OPT-01/OPT-02 (atau sprint yang disetujui).
 [ ] Jalankan OPT-01 dulu: ukur ukuran libprocraft_core.so release (ls -lh, llvm-size),
-    baseline K1-K4 di D1-D3, simpan log. Isi tabel angka nyata (ganti hipotesis).
+    baseline K1-K6 di D1-D3, simpan log. Isi tabel angka nyata (ganti hipotesis).
+[ ] Sebelum OPT-11..14: baca ulang bagian 4A dan cocokkan status fitur dengan kode
+    terbaru (status "sebagian/belum" bisa berubah setelah fase UI berikutnya).
+[ ] Fitur apk-artwork yang belum siap di Philia (mis. audio track editor, PDF, HSJ)
+    hanya dikerjakan bila Ias setuju; jangan meniru format/aset proprietary.
 [ ] Kerjakan satu OPT per commit; jangan ubah berkas di luar lingkup OPT itu;
     jangan sentuh apk-artwork/, android/app/, workflow/tanda tangan.
 [ ] Untuk perubahan Rust: patuhi lint (tanpa unwrap/expect/panic/indexing di luar
