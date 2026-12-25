@@ -314,6 +314,14 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                     .heightIn(max = 807.dp),
             )
         }
+        // the gear's menu, under the top bar at the right; a tap outside closes it
+        if (vm.panel == Panel.ACTIONS && vm.allActionsPage == null && !vm.modelOpen && !vm.barsHidden) {
+            Box(
+                Modifier.fillMaxSize().clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) { vm.closePanels() },
+            )
+            PaintSettingsMenu(vm, Modifier.align(Alignment.TopEnd).padding(top = Pc.barDrop + TopHeight + 4.dp, bottom = 8.dp))
+        }
+        if (vm.panel != Panel.ACTIONS) LaunchedEffect(Unit) { vm.allActionsPage = null }
         // the colour panel (view_palette_quse) beside the left bar, its arrow at the colour dot; a tap outside closes it
         // (the background's colour, picked from the layer panel, shows in the same panel; closed any way at
         // all, it is kept and the layer panel comes back after its tick)

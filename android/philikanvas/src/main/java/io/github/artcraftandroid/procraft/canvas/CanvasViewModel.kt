@@ -718,6 +718,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** The light interface: light grey panels and bars with dark text. */
+    /** The older Actions panel's page asked for from the gear's menu (its ActionsPage's name); null, the menu shows. */
+    var allActionsPage by mutableStateOf<String?>(null)
+
     var lightInterface by mutableStateOf(interfacePrefs.getBoolean(LIGHT_INTERFACE, false).also { io.github.artcraftandroid.procraft.ui.Pc.light = it })
         private set
 

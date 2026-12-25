@@ -170,7 +170,7 @@ fun ActionsPanel(vm: CanvasViewModel, arrowX: Dp, modifier: Modifier = Modifier)
             vm.exportStrokeVideo(seconds)?.let { video -> offerToShare(vm, context, listOf(video), "video/mp4") }
         }
     }
-    var page by remember { mutableStateOf(ActionsPage.TABS) }
+    var page by remember { mutableStateOf(ActionsPage.entries.firstOrNull { it.name == vm.allActionsPage } ?: ActionsPage.TABS) }
     // the tab whose rows are shown: changing tabs, the old rows fade out, then the new ones fade in
     var shownTab by remember { mutableStateOf(vm.actionsTab) }
     val rowsShown = remember { androidx.compose.animation.core.Animatable(1f) }

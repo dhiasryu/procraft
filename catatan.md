@@ -15,4 +15,5 @@ Entri baru ditambah di **bawah** berkas fase yang sedang dikerjakan. Fase baru: 
 | [`catatan/fase-4d.md`](catatan/fase-4d.md) | Fase 4d: panel layer |
 | [`catatan/fase-4e.md`](catatan/fase-4e.md) | Fase 4e: seleksi, transformasi, referensi |
 | [`catatan/fase-4h.md`](catatan/fase-4h.md) | Fase 4h: simetri, perspektif, liquify, pot kuas |
+| [`catatan/fase-5.md`](catatan/fase-5.md) | Fase 5: menu gear dan pengaturan |
 | [`catatan/umum.md`](catatan/umum.md) | Catatan lain |

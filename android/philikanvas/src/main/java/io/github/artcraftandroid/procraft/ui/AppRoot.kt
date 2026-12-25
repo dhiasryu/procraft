@@ -532,7 +532,12 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                         // the new frame draws the brush panel itself (PaintChrome, PaintBrushPanel)
                         Panel.BRUSHES -> if (!PAINT_FRAME) { BrushLibrary(vm, arrowX, at.height(room - Pc.BarHeight - 25.dp)) } else Unit
                         // ending 25 above the screen's edge, their rows scrolling (as measured)
-                        Panel.ACTIONS -> ActionsPanel(vm, arrowX, at.heightIn(max = room - Pc.BarHeight - 25.dp))
+                        // the gear opens PaintSettingsMenu (PaintChrome); this one is a page asked for from it
+                        Panel.ACTIONS -> if (!PAINT_FRAME || vm.modelOpen || vm.allActionsPage != null) {
+                            ActionsPanel(vm, arrowX, at.heightIn(max = room - Pc.BarHeight - 25.dp))
+                        } else {
+                            Unit
+                        }
                         Panel.ADJUSTMENTS -> AdjustmentsPanel(vm, arrowX, at.heightIn(max = room - Pc.BarHeight - 25.dp))
                         Panel.NONE -> Unit
                     }
