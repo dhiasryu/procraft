@@ -318,7 +318,7 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
     TEXT("Text", R.mipmap.ic_text),
     ANIMATION("Animation", R.mipmap.ic_create_anim),
     IMPORT("Import", R.mipmap.ic_import_pic, pinned = true),
-    SYMMETRY("Symmetry", R.mipmap.ic_symmetry_lock, pinned = true),
+    SYMMETRY("Symmetry", R.mipmap.ic_hori, pinned = true),
     GUIDES("Guides", R.mipmap.ic_persp_grid, pinned = true),
     THREE_D("3D", R.mipmap.ic_3d, pinned = true),
     ;
@@ -364,7 +364,7 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
         TEXT -> vm.textInfo != null
         SHAPE -> vm.quickShapeEditing || vm.quickShape != null
         SYMMETRY -> vm.guide?.on == true && vm.guide?.kind == io.github.artcraftandroid.procraft.core.GuideType.SYMMETRY
-        GUIDES -> vm.guideEditing
+        GUIDES -> vm.guideEditing && !vm.symmetryBar
         else -> false
     }
 }

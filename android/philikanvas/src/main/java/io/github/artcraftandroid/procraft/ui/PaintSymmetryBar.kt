@@ -1,7 +1,10 @@
 package io.github.artcraftandroid.procraft.ui
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,13 +19,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.input.pointer.pointerInput
@@ -47,8 +51,8 @@ private const val MOST = 8
 @Composable
 fun PaintSymmetryBar(vm: CanvasViewModel, modifier: Modifier) {
     val g = vm.guide ?: return
-    val vertical = g.symmetry == SymmetryType.VERTICAL || g.symmetry == SymmetryType.QUADRANT
-    val horizontal = g.symmetry == SymmetryType.HORIZONTAL || g.symmetry == SymmetryType.QUADRANT
+    val upright = g.symmetry == SymmetryType.VERTICAL || g.symmetry == SymmetryType.QUADRANT
+    val level = g.symmetry == SymmetryType.HORIZONTAL || g.symmetry == SymmetryType.QUADRANT
     val radial = g.symmetry == SymmetryType.RADIAL && g.rotational
     val mandala = g.symmetry == SymmetryType.RADIAL && !g.rotational
     val parts = g.radialParts.toInt()
@@ -60,20 +64,13 @@ fun PaintSymmetryBar(vm: CanvasViewModel, modifier: Modifier) {
         if (radial || mandala) {
             val least = if (mandala) 3 else 2
             Panel(40) {
-                Slider(
-                    value = count.coerceAtLeast(least).toFloat(),
-                    onValueChange = { vm.setSymmetryRadial(mandala, it.roundToInt()) },
-                    valueRange = least.toFloat()..MOST.toFloat(),
-                    steps = MOST - least - 1,
-                    colors = SliderDefaults.colors(thumbColor = Pc.Accent, activeTrackColor = Pc.Accent),
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp),
-                )
+                CountSlider(count.coerceAtLeast(least), least) { vm.setSymmetryRadial(mandala, it) }
             }
         }
         Panel(52) {
             Row(Modifier.fillMaxWidth().padding(start = 5.dp), verticalAlignment = Alignment.CenterVertically) {
-                Item(R.mipmap.ic_hori, "Horizontal", horizontal) { vm.setSymmetryAxes(vertical, !horizontal) }
-                Item(R.mipmap.ic_vertical, "Vertical", vertical) { vm.setSymmetryAxes(!vertical, horizontal) }
+                Item(R.mipmap.ic_hori, "Horizontal", upright) { vm.setSymmetryAxes(!upright, level) }
+                Item(R.mipmap.ic_vertical, "Vertical", level) { vm.setSymmetryAxes(upright, !level) }
                 Item(R.mipmap.ic_ordial, if (radial) "$count" else "Radial", radial) { vm.setSymmetryRadial(false, if (radial) count else 8) }
                 Item(R.mipmap.ic_ordial1, if (mandala) "$count" else "Mandala", mandala) { vm.setSymmetryRadial(true, if (mandala) count else 8) }
                 Item(R.mipmap.ic_reset, "Reset", false) { vm.resetSymmetryPlace() }
@@ -101,5 +98,44 @@ private fun RowScope.Item(icon: Int, label: String, chosen: Boolean, onClick: ()
         Image(painterResource(icon), contentDescription = label, colorFilter = ColorFilter.tint(ink), modifier = Modifier.size(22.dp))
         Spacer(Modifier.height(3.dp))
         Text(label, color = ink, fontSize = 10.sp, maxLines = 1)
+    }
+}
+
+/** The count's slider: a thin track, a round thumb and the number at the end; a press or drag sets it. */
+@Composable
+private fun CountSlider(count: Int, least: Int, onChange: (Int) -> Unit) {
+    val change by rememberUpdatedState(onChange)
+    val ink = BarInk
+    val accent = Pc.Accent
+    Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+        Canvas(
+            Modifier.weight(1f).height(40.dp).pointerInput(least) {
+                awaitEachGesture {
+                    val inset = 9.dp.toPx()
+                    fun at(x: Float) {
+                        val part = ((x - inset) / (size.width - inset * 2)).coerceIn(0f, 1f)
+                        change(least + (part * (MOST - least)).roundToInt())
+                    }
+                    val down = awaitFirstDown()
+                    down.consume()
+                    at(down.position.x)
+                    while (true) {
+                        val ev = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
+                        if (!ev.pressed) break
+                        at(ev.position.x)
+                        ev.consume()
+                    }
+                }
+            },
+        ) {
+            val inset = 9.dp.toPx()
+            val y = size.height / 2f
+            val x = inset + (size.width - inset * 2) * (count - least) / (MOST - least)
+            drawLine(ink.copy(alpha = 0.3f), Offset(inset, y), Offset(size.width - inset, y), 2.dp.toPx())
+            drawLine(accent, Offset(inset, y), Offset(x, y), 2.dp.toPx())
+            drawCircle(accent, inset, Offset(x, y))
+        }
+        Spacer(Modifier.width(12.dp))
+        Text("$count", color = ink, fontSize = 12.sp)
     }
 }

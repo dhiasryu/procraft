@@ -11,3 +11,10 @@ Branch: Philia-kanvas-New-UI. Acuan: `layout_symmetry_setting.xml`, `SymmetrySet
 
 ## Berikutnya
 - Perspektif, liquify, pot kuas.
+
+## Perbaikan setelah dites Ias
+- Ikon alat Symmetry: `ic_hori` (asli: `bg_symmetry_hori`), bukan gembok.
+- Alat Guides tidak ikut aktif saat bar simetri terbuka.
+- Slider jumlah diganti slider sendiri (slider Material tidak bisa digeser).
+- Horizontal/Vertical tertukar: diperbaiki mengikuti ikon asli.
+- Gaya bar belum sama penuh; perlu screenshot app asli. Belum dites.
