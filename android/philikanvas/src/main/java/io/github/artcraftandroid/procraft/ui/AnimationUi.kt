@@ -53,8 +53,10 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -71,18 +73,13 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
-private val BarHeight = 96.dp
+private val BarHeight = 90.dp
 private val HeldFrame = Color(0xFFA3A3A3)
-private val BarGap = 25.dp
-private val FrameHeight = 40.dp
-private val BarFill get() = if (Pc.light) Color(0xFFE4E4E4) else Color(0xFF2A2A2A)
-private val TrackFill get() = if (Pc.light) Color(0xFFD0D0D0) else Color(0xFF474747)
-private val TrackEdge get() = if (Pc.light) Color(0xFFBDBDBD) else Color(0xFF5C5C5C)
+private val FrameHeight = 43.dp
+private val BarFill get() = if (Pc.light) Color(0xFFE4E4E4) else Color(0xFF323232)
+private val TrackFill get() = if (Pc.light) Color(0xFFD0D0D0) else Color(0xFF2A2A2A)
 private val BarInk get() = if (Pc.light) Color(0xFF393939) else Color(0xFFC5C5C5)
 private const val MAX_ONION = 12
-
-/** Play's and Add Frame's inset from the bar's ends. */
-private val BarInset = 26.dp
 
 /** A frame's card's shape: the canvas's, a [cw] x [ch] one (two thirds as wide as tall when not known). */
 private fun frameAspect(cw: Int, ch: Int): Float = if (cw > 0 && ch > 0) (cw.toFloat() / ch).coerceIn(0.25f, 2f) else 0.66f
@@ -150,12 +147,10 @@ private fun displayWidth(window: Dp): Dp {
 fun BoxScope.AnimationBar(vm: CanvasViewModel) {
     if (vm.animation == null) return
     val window = windowWidth()
-    val (cw, ch) = vm.canvasSize()
-    val barWidth = animationBarWidth(window, displayWidth(window), framePitch(frameAspect(cw, ch)))
+    val barWidth = minOf(448.dp, window - 16.dp)
     Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) {
         // where Settings' middle is along the bar, for the arrow of its popover
-        var settingsAt by remember { mutableStateOf(281.5.dp) }
-        val density = LocalDensity.current
+        val settingsAt = barWidth - 70.dp
         Column(Modifier.align(Alignment.BottomCenter)) {
             // Onion skin colors opens a page in the settings' place; closed, they open on settings again
             var colorsPage by remember { mutableStateOf(false) }
@@ -168,36 +163,82 @@ fun BoxScope.AnimationBar(vm: CanvasViewModel) {
                 DownPopover(260.dp, 130.dp, Modifier.offset(x = barWidth / 2 - 130.dp)) { FrameOptionsPage(vm) }
             }
             // the whole bar takes its touches: none reach the canvas under it (a swipe would paint)
-            Box(Modifier.padding(bottom = BarGap).size(barWidth, BarHeight).clip(RoundedCornerShape(30.dp)).background(BarFill).pointerInput(Unit) { detectTapGestures { } }) {
+            // flush with the bottom, as the original's: play, the frames, add, sound, settings, close
+            Box(Modifier.size(barWidth, BarHeight).clip(RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp)).background(BarFill).pointerInput(Unit) { detectTapGestures { } }) {
                 val pages = vm.animation?.pages == true
-                Row(Modifier.fillMaxWidth().padding(start = BarInset, end = BarInset, top = 8.dp).height(30.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        if (pages) "Page Assist" else if (vm.playingFrame != null) "Pause" else "Play", color = BarInk, fontSize = 17.sp, fontWeight = FontWeight.Bold,
-                        modifier = if (pages) Modifier else Modifier.clickable { vm.togglePlaying() },
-                    )
-                    Spacer(Modifier.weight(1f))
-                    if (!pages) BarText(
-                        "Settings",
-                        // measured inside the row's padding
-                        Modifier.onGloballyPositioned { c -> settingsAt = BarInset + with(density) { (c.positionInParent().x + c.size.width / 2f).toDp() } },
-                    ) {
-                        vm.animationSettingsOpen = !vm.animationSettingsOpen
-                        vm.frameOptionsOpen = false
-                    }
-                    Spacer(Modifier.width(23.dp))
-                    BarText(if (pages) "New Page" else "Add Frame", Modifier) { vm.addFrame() }
+                val playing = vm.playingFrame != null
+                if (!pages) BarButton(if (playing) BarMark.PAUSE else BarMark.PLAY, if (playing) "Pause" else "Play", 26.dp) { vm.togglePlaying() }
+                Timeline(vm, barWidth - 235.dp, Modifier.offset(x = 51.dp, y = 8.dp))
+                BarButton(BarMark.ADD, if (pages) "New Page" else "Add Frame", barWidth - 155.dp) { vm.addFrame() }
+                // no sound in the engine yet: shown dimmed
+                BarButton(BarMark.MUSIC, "Music", barWidth - 112.dp, null)
+                if (!pages) BarButton(BarMark.SETTINGS, "Settings", settingsAt) {
+                    vm.animationSettingsOpen = !vm.animationSettingsOpen
+                    vm.frameOptionsOpen = false
                 }
-                Timeline(vm, barWidth - 24.dp, Modifier.offset(x = 12.dp, y = 42.dp))
+                BarButton(BarMark.CLOSE, "Close", barWidth - 28.dp) {
+                    if (pages) vm.changePageAssist(false) else vm.changeAnimationAssist(false)
+                }
             }
         }
     }
 }
 
+private enum class BarMark { PLAY, PAUSE, ADD, MUSIC, SETTINGS, CLOSE }
+
+/** A bar's icon, its middle [at] from the bar's left; dimmed without an [onClick]. */
 @Composable
-private fun BarText(label: String, modifier: Modifier, onClick: () -> Unit) {
-    Box(modifier.height(30.dp).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
-        Text(label, color = BarInk, fontSize = 17.sp, maxLines = 1)
-    }
+private fun BarButton(mark: BarMark, label: String, at: Dp, onClick: (() -> Unit)?) {
+    val ink = if (onClick == null) BarInk.copy(alpha = 0.4f) else BarInk
+    val hole = BarFill
+    Box(
+        Modifier.offset(x = at - 20.dp, y = 9.dp).size(40.dp)
+            .clickable(enabled = onClick != null, onClickLabel = label) { onClick?.invoke() }
+            .semantics { contentDescription = label }
+            .drawBehind {
+                // drawn on a 24 grid in the middle
+                val u = size.width / 40f
+                fun p(x: Float, y: Float) = Offset((x + 8f) * u, (y + 8f) * u)
+                val w = 2f * u
+                fun line(x1: Float, y1: Float, x2: Float, y2: Float) = drawLine(ink, p(x1, y1), p(x2, y2), w, StrokeCap.Round)
+                when (mark) {
+                    BarMark.PLAY -> drawPath(Path().apply {
+                        moveTo(p(5f, 3f).x, p(5f, 3f).y)
+                        lineTo(p(21f, 12f).x, p(21f, 12f).y)
+                        lineTo(p(5f, 21f).x, p(5f, 21f).y)
+                        close()
+                    }, ink)
+                    BarMark.PAUSE -> {
+                        drawRect(ink, p(5f, 4f), Size(5f * u, 16f * u))
+                        drawRect(ink, p(14f, 4f), Size(5f * u, 16f * u))
+                    }
+                    BarMark.ADD -> {
+                        line(4f, 2f, 13f, 2f); line(13f, 2f, 19f, 8f); line(19f, 8f, 19f, 11f)
+                        line(4f, 2f, 4f, 22f); line(4f, 22f, 11f, 22f)
+                        line(18f, 14f, 18f, 22f); line(14f, 18f, 22f, 18f)
+                    }
+                    BarMark.MUSIC -> {
+                        line(9f, 18f, 9f, 5f); line(9f, 5f, 21f, 3f); line(21f, 3f, 21f, 16f)
+                        drawCircle(ink, 3.5f * u, p(6f, 18f))
+                        drawCircle(ink, 3.5f * u, p(18f, 16f))
+                    }
+                    BarMark.SETTINGS -> {
+                        for (i in 0 until 8) {
+                            val a = i * kotlin.math.PI.toFloat() / 4f
+                            val c = kotlin.math.cos(a)
+                            val s = kotlin.math.sin(a)
+                            drawLine(ink, p(12f + 6f * c, 12f + 6f * s), p(12f + 10f * c, 12f + 10f * s), 4f * u)
+                        }
+                        drawCircle(ink, 8f * u, p(12f, 12f))
+                        drawCircle(hole, 3f * u, p(12f, 12f))
+                    }
+                    BarMark.CLOSE -> {
+                        drawCircle(ink, 11f * u, p(12f, 12f), style = Stroke(w))
+                        line(8f, 8f, 16f, 16f); line(16f, 8f, 8f, 16f)
+                    }
+                }
+            },
+    )
 }
 
 /**
@@ -210,8 +251,8 @@ private fun BarText(label: String, modifier: Modifier, onClick: () -> Unit) {
 private fun Timeline(vm: CanvasViewModel, width: Dp, modifier: Modifier) {
     val slots = vm.frameSlots
     val focus = vm.playingSlot ?: vm.currentSlot ?: 0
-    val (cw, ch) = vm.canvasSize()
-    val frameWidth = FrameHeight * frameAspect(cw, ch) + 1.dp
+    // square cards, as the original's
+    val frameWidth = FrameHeight
     val pitch = frameWidth + 1.dp
     val density = LocalDensity.current.density
     val last = (slots.size - 1).coerceAtLeast(0)
@@ -241,7 +282,7 @@ private fun Timeline(vm: CanvasViewModel, width: Dp, modifier: Modifier) {
         scrubTo(scrollDrag(at * pitch.value, -delta / density, 0f, end, width.value) / pitch.value)
     }
     Box(
-        modifier.size(width, 44.dp).clip(RoundedCornerShape(18.dp)).background(TrackFill).border(1.dp, TrackEdge, RoundedCornerShape(18.dp))
+        modifier.size(width, FrameHeight).clip(RoundedCornerShape(2.dp)).background(TrackFill)
             .draggable(
                 drag,
                 Orientation.Horizontal,
@@ -277,15 +318,30 @@ private fun Timeline(vm: CanvasViewModel, width: Dp, modifier: Modifier) {
             val x = width / 2 - frameWidth / 2 + pitch * (i - at)
             if (x > -frameWidth && x < width) {
                 Box(
-                    Modifier.offset(x = x, y = 2.dp).size(frameWidth, FrameHeight).clip(RoundedCornerShape(6.dp)).background(if (held) HeldFrame else Color.White)
-                        .border(1.dp, Color(0xFF9A9A9A), RoundedCornerShape(6.dp)).clickable { vm.tapFrame(i) },
+                    Modifier.offset(x = x).size(frameWidth, FrameHeight).background(if (held) HeldFrame else Color.White)
+                        .border(1.dp, if (i == focus) Pc.Accent else Color(0xFF9A9A9A)).clickable { vm.tapFrame(i) },
                 ) {
                     if (!held) vm.animationFrames.getOrNull(frame)?.let { vm.frameThumbnails[it] }?.let { Image(it, contentDescription = frameLabel(vm, i, frame), contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(2.dp)) }
+                    if (!held) Text(
+                        "${i + 1}", color = Color(0xFF333333), fontSize = 9.sp,
+                        modifier = Modifier.background(Color(0xFFDDDDDD)).padding(horizontal = 4.dp),
+                    )
                 }
             }
         }
     }
-    Box(Modifier.offset(x = 12.dp + width / 2 - 12.dp, y = 42.dp + 44.dp + 3.dp).size(24.dp, 3.dp).clip(RoundedCornerShape(1.5.dp)).background(Pc.Accent))
+    // the little triangle under the current frame
+    val mark = Pc.Accent
+    Box(
+        Modifier.offset(x = 51.dp + width / 2 - 5.dp, y = 8.dp + FrameHeight + 1.dp).size(10.dp, 5.dp).drawBehind {
+            drawPath(Path().apply {
+                moveTo(size.width / 2f, 0f)
+                lineTo(size.width, size.height)
+                lineTo(0f, size.height)
+                close()
+            }, mark)
+        },
+    )
 }
 
 /** Timeline place [slot]'s name: "Frame N", counting only the frames that play, else "Background" or "Foreground". */
