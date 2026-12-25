@@ -93,8 +93,13 @@ private fun LiquifyColumn(vm: CanvasViewModel, modifier: Modifier) {
                 Item(R.mipmap.liquid_recreate, "Rebuild", if (vm.liquifyPopup == 2) Pc.Accent else ink) {
                     if (used) vm.liquifyPopup = if (vm.liquifyPopup == 2) 0 else 2
                 }
-                // needs the engine: no sharpened resampling in Liquify yet
-                Item(R.mipmap.ic_checkbox_unselected_frame, "Sharpen", Ink.copy(alpha = 0.35f)) {}
+                val sharp = vm.liquifySharpen
+                Item(
+                    R.mipmap.ic_checkbox_unselected_frame,
+                    "Sharpen",
+                    if (sharp) Pc.Accent else Ink,
+                    tick = sharp,
+                ) { vm.toggleLiquifySharpen() }
                 Item(R.mipmap.ic_reset, "Reset", ink) { if (used) vm.resetLiquify() }
                 Item(R.mipmap.ic_close_circle, "Cancel", Ink) { vm.cancelAdjustment() }
                 Item(R.mipmap.ic_filter_sure, "Sure", Ink) { vm.endAdjustment(true) }
@@ -106,11 +111,19 @@ private fun LiquifyColumn(vm: CanvasViewModel, modifier: Modifier) {
 }
 
 @Composable
-private fun RowScope.Item(icon: Int, label: String, ink: Color, corner: Boolean = false, onClick: () -> Unit) {
+private fun RowScope.Item(icon: Int, label: String, ink: Color, corner: Boolean = false, tick: Boolean = false, onClick: () -> Unit) {
     Column(Modifier.weight(1f).height(40.dp).tap(onClick), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.height(4.dp))
         Box(Modifier.size(22.dp, 20.dp)) {
             Image(painterResource(icon), contentDescription = label, colorFilter = ColorFilter.tint(ink), modifier = Modifier.align(Alignment.Center).size(18.dp))
+            if (tick) {
+                Canvas(Modifier.align(Alignment.Center).size(10.dp)) {
+                    val w = 1.5.dp.toPx()
+                    val turn = Offset(size.width * 0.4f, size.height * 0.75f)
+                    drawLine(ink, Offset(size.width * 0.15f, size.height * 0.5f), turn, w)
+                    drawLine(ink, turn, Offset(size.width * 0.85f, size.height * 0.28f), w)
+                }
+            }
             if (corner) {
                 Image(painterResource(R.mipmap.ic_corner_mark), contentDescription = null, colorFilter = ColorFilter.tint(ink), modifier = Modifier.align(Alignment.BottomEnd).size(4.dp))
             }

@@ -448,9 +448,19 @@ fn fs_liquified(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
     let top = mix(textureLoad(table, a, 0).xy, textureLoad(table, vec2<i32>(b.x, a.y), 0).xy, t.x);
     let bottom = mix(textureLoad(table, vec2<i32>(a.x, b.y), 0).xy, textureLoad(table, b, 0).xy, t.x);
     let offset = mix(top, bottom, t.y) * fu.a.x;
-    let moved = textureSampleLevel(src, smp, (pos.xy + offset) / fu.size.xy, 0.0);
+    let p = (pos.xy + offset) / fu.size.xy;
+    let px = 1.0 / fu.size.xy;
+    let moved = textureSampleLevel(src, smp, p, 0.0);
+    // Sharpen (a.w): what the moved copy has over its four neighbours, added back
+    let left = textureSampleLevel(src, smp, p - vec2<f32>(px.x, 0.0), 0.0);
+    let right = textureSampleLevel(src, smp, p + vec2<f32>(px.x, 0.0), 0.0);
+    let up = textureSampleLevel(src, smp, p - vec2<f32>(0.0, px.y), 0.0);
+    let down = textureSampleLevel(src, smp, p + vec2<f32>(0.0, px.y), 0.0);
+    let raised = moved + (moved - (left + right + up + down) * 0.25) * fu.a.w;
+    let alpha = clamp(raised.a, 0.0, 1.0);
+    let sharp = vec4<f32>(clamp(raised.rgb, vec3<f32>(0.0), vec3<f32>(alpha)), alpha);
     let still = textureLoad(src, i, 0);
-    return kept(i, select(moved, still, all(offset == vec2<f32>(0.0))));
+    return kept(i, select(sharp, still, all(offset == vec2<f32>(0.0))));
 }
 
 // liquify on a GPU that can't draw into floats, its field kept as integers holding each float's
@@ -474,9 +484,19 @@ fn fs_liquified_bits(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32
     let top = mix(table_bits_at(a), table_bits_at(vec2<i32>(b.x, a.y)), t.x);
     let bottom = mix(table_bits_at(vec2<i32>(a.x, b.y)), table_bits_at(b), t.x);
     let offset = mix(top, bottom, t.y) * fu.a.x;
-    let moved = textureSampleLevel(src, smp, (pos.xy + offset) / fu.size.xy, 0.0);
+    let p = (pos.xy + offset) / fu.size.xy;
+    let px = 1.0 / fu.size.xy;
+    let moved = textureSampleLevel(src, smp, p, 0.0);
+    // Sharpen (a.w): what the moved copy has over its four neighbours, added back
+    let left = textureSampleLevel(src, smp, p - vec2<f32>(px.x, 0.0), 0.0);
+    let right = textureSampleLevel(src, smp, p + vec2<f32>(px.x, 0.0), 0.0);
+    let up = textureSampleLevel(src, smp, p - vec2<f32>(0.0, px.y), 0.0);
+    let down = textureSampleLevel(src, smp, p + vec2<f32>(0.0, px.y), 0.0);
+    let raised = moved + (moved - (left + right + up + down) * 0.25) * fu.a.w;
+    let alpha = clamp(raised.a, 0.0, 1.0);
+    let sharp = vec4<f32>(clamp(raised.rgb, vec3<f32>(0.0), vec3<f32>(alpha)), alpha);
     let still = textureLoad(src, i, 0);
-    return kept(i, select(moved, still, all(offset == vec2<f32>(0.0))));
+    return kept(i, select(sharp, still, all(offset == vec2<f32>(0.0))));
 }
 
 // clone: the copy from a.xy (pixels) away

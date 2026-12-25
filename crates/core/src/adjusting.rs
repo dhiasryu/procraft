@@ -999,6 +999,11 @@ impl CanvasSession {
         });
     }
 
+    /// Liquify's Sharpen tick.
+    pub fn adjustment_liquify_sharpen(&self, on: bool) {
+        self.liquify_sharpen(on);
+    }
+
     /// How much of what liquify did shows (0..1).
     pub fn adjustment_liquify_amount(&self, amount: f32) {
         let amount = amount.clamp(0.0, 1.0);

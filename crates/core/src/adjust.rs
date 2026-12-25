@@ -770,6 +770,19 @@ impl CanvasSession {
         self.shared.frame(st);
     }
 
+    /// Liquify sharpens what it moves (`on`), shown at once while it is open.
+    pub fn liquify_sharpen(&self, on: bool) {
+        let mut guard = self.shared.lock();
+        let st = &mut *guard;
+        if let Some(canvas) = st.canvas.as_mut() {
+            canvas.set_liquify_sharp(on);
+        }
+        if let Some(filter @ Filter::Liquify { .. }) = st.last_filter {
+            st.adjust(filter);
+        }
+        self.shared.frame(st);
+    }
+
     /// Everything liquified goes back to where it was: an undo step of its own.
     pub fn liquify_reset(&self) {
         let mut guard = self.shared.lock();

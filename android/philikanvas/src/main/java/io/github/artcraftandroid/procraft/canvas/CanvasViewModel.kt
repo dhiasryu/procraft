@@ -1686,6 +1686,14 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** Liquify's mode list or adjust slider is open. */
     var liquifyPopup by mutableStateOf(0)
     var liquified by mutableStateOf(false)
+    /** Liquify's Sharpen tick, kept from one time it is opened to the next. */
+    var liquifySharpen by mutableStateOf(false)
+        private set
+
+    fun toggleLiquifySharpen() {
+        liquifySharpen = !liquifySharpen
+        session?.adjustmentLiquifySharpen(liquifySharpen)
+    }
         private set
 
     /** The adjustment is painted on with the brush (Pencil), and the Layer / Pencil choice is open. */
@@ -9840,6 +9848,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         if (panel == Panel.ADJUSTMENTS) panelFading = true
         panel = Panel.NONE
         if (!s.adjustmentStart(a)) return
+        if (a == Adjustment.LIQUIFY) s.adjustmentLiquifySharpen(liquifySharpen)
         adjustModesOpen = false
         liquifyPopup = 0
         readAdjust()

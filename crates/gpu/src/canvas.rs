@@ -4129,6 +4129,8 @@ pub struct Canvas {
     kept_liquify: Option<LiquifyField>,
     /// An adjustment leaves the layer's alpha as it is (the layer's Alpha Lock).
     filter_keeps_alpha: bool,
+    /// Liquify sharpens what it moves.
+    liquify_sharp: bool,
     /// The curves or gradient adjustments read (256 RGBA8 entries).
     table: wgpu::Texture,
     table_view: wgpu::TextureView,
@@ -4758,6 +4760,7 @@ impl Canvas {
             liquify: None,
             kept_liquify: None,
             filter_keeps_alpha: false,
+            liquify_sharp: false,
             table,
             table_view,
             selection: None,
@@ -8735,6 +8738,11 @@ impl Canvas {
         self.filter_keeps_alpha = on;
     }
 
+    /// Whether Liquify sharpens what it moves, from the next time it is drawn.
+    pub fn set_liquify_sharp(&mut self, on: bool) {
+        self.liquify_sharp = on;
+    }
+
     /// Queues a redraw of the layer being transformed; only the latest needs drawing.
     fn replace_placement(&mut self, op: Op) {
         if let Some(Op::TransformSet { .. } | Op::TransformMesh { .. } | Op::FilterSet(..) | Op::PluginFilter(_)) =
@@ -12207,7 +12215,8 @@ impl Canvas {
             Filter::Curves => ("fs_curves", values([0.0; 4], [0.0; 4])),
             Filter::Liquify { amount } => {
                 let [across, down] = self.liquify.as_ref().map_or([1.0; 2], |l| l.scale);
-                ("fs_liquified", values([amount, across, down, 0.0], [0.0; 4]))
+                let sharp = if self.liquify_sharp { 0.6 } else { 0.0 };
+                ("fs_liquified", values([amount, across, down, sharp], [0.0; 4]))
             }
             Filter::Clone { offset: [x, y] } => ("fs_clone", values([x, y, 0.0, 0.0], [0.0; 4])),
             Filter::Glitch { kind, amount, values: [v0, v1, v2], zoom, seed } => {
