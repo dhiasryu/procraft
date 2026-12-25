@@ -141,11 +141,22 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         layerPrefs.registerOnSharedPreferenceChangeListener(listener)
         onDispose { layerPrefs.unregisterOnSharedPreferenceChangeListener(listener) }
     }
-    LaunchedEffect(vm.panel) {
-        if (vm.panel != null) {
+    LaunchedEffect(vm.panel, vm.backgroundPicking) {
+        if (vm.panel == Panel.LAYERS && !vm.backgroundPicking) {
+            // whatever asks for Layers (a shortcut, the quick menu, a locked layer's alert) gets this
+            // panel, not the old one
+            layersOpen = true
+            paintFiltersOpen = false
+            vm.closePanels()
+        } else if (vm.panel != Panel.NONE) {
             layersOpen = false
             paintFiltersOpen = false
         }
+    }
+    // a Layers window left floating is the old panel: closed
+    val oldLayers = vm.floatingWindow(io.github.artcraftandroid.procraft.core.FloatingPanel.LAYERS) != null
+    LaunchedEffect(oldLayers) {
+        if (oldLayers) vm.closeFloating(io.github.artcraftandroid.procraft.core.FloatingPanel.LAYERS)
     }
     // the list does not stay open for the next artwork
     DisposableEffect(Unit) { onDispose { paintFiltersOpen = false } }
@@ -407,7 +418,7 @@ private fun TopIcon(icon: Int, label: String, enabled: Boolean = true, selected:
             painter = painterResource(icon),
             contentDescription = label,
             modifier = Modifier.size(26.dp).padding(2.dp).alpha(if (enabled) 1f else 0.35f),
-            colorFilter = ColorFilter.tint(if (selected) Ak.Accent else IconInk),
+            colorFilter = ColorFilter.tint(if (selected) Pc.Accent else IconInk),
         )
     }
 }
@@ -440,7 +451,7 @@ private fun PaintLeftBar(vm: CanvasViewModel, shown: List<BarTool>, modifier: Mo
                     painter = painterResource(R.mipmap.ic_left_setting_tag),
                     contentDescription = null,
                     modifier = Modifier.align(Alignment.BottomEnd).padding(end = 4.dp, bottom = 6.dp).size(5.dp),
-                    colorFilter = ColorFilter.tint(if (!panelOpen && vm.tool == ToolKind.PAINT) Ak.Accent else IconInk),
+                    colorFilter = ColorFilter.tint(if (!panelOpen && vm.tool == ToolKind.PAINT) Pc.Accent else IconInk),
                 )
             }
             LeftTool(
@@ -477,7 +488,7 @@ private fun PaintLeftBar(vm: CanvasViewModel, shown: List<BarTool>, modifier: Mo
                 } else {
                     // the shape has no picture file: drawn as the menu draws it
                     Box(Modifier.fillMaxWidth().height(ItemHeight).clickable { tool.run(vm) }, contentAlignment = Alignment.Center) {
-                        ToolGlyph(tool, if (tool.active(vm)) Ak.Accent else IconInk)
+                        ToolGlyph(tool, if (tool.active(vm)) Pc.Accent else IconInk)
                     }
                 }
             }
@@ -618,7 +629,7 @@ private fun CustomizeTools(
                     checked = tool.name in on,
                     onCheckedChange = { onToggle(tool) },
                     modifier = Modifier.scale(0.75f),
-                    colors = SwitchDefaults.colors(checkedTrackColor = Ak.Accent),
+                    colors = SwitchDefaults.colors(checkedTrackColor = Pc.Accent),
                 )
             }
             Box(Modifier.fillMaxWidth().height(1.dp).background(LineInk.copy(alpha = 0.6f)))
@@ -650,7 +661,7 @@ private fun LeftTool(
         },
         contentAlignment = Alignment.Center,
     ) {
-        val tint = ColorFilter.tint(if (selected) Ak.Accent else IconInk)
+        val tint = ColorFilter.tint(if (selected) Pc.Accent else IconInk)
         if (icon != null) {
             Image(painterResource(icon), label, Modifier.size(IconSize), colorFilter = tint)
         } else if (vector != null) {

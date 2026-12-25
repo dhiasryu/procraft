@@ -56,3 +56,8 @@ Bagian ini menggantikan daftar "Yang dikerjakan" dan "Belum" di atas bila berbed
 ### Butuh engine (baru tampilan)
 - Onion skin (menunggu Fase 4i), tag warna, unify layer visibility.
 - "Disable mask" di setelan mask. Tahan thumbnail mask (commit `0feaa5e`) memakai `toggleVisible`; baris setelan bisa disambungkan ke situ.
+
+## Panel layer
+
+- Semua jalur `Panel.LAYERS` (pintasan, menu cepat, dialog layer terkunci) kini membuka `PaintLayerPanel`; jendela layer lama yang mengambang ditutup.
+- Aksen panel layer dan top bar editor pakai `Pc.Accent` (bukan biru).

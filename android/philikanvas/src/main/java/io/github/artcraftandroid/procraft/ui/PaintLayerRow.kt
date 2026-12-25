@@ -46,6 +46,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.graphicsLayer
@@ -88,8 +89,9 @@ private val PullSelects = 32.dp
 private val PanelFill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF2F2F2F)
 private val PanelInk get() = if (Pc.light) Color(0xFF444444) else Color(0xFFDDDDDD)
 private val PanelLine get() = if (Pc.light) Color(0xFFD9D9D9) else Color(0xFF424242)
-private val CurrentFill = Color(0xFF0079FF)
-private val PickedFill = Color(0xFF3F4E5F)
+private val CurrentFill get() = Pc.Accent
+/** A layer picked along with the current one: the accent, faint over the panel. */
+private val PickedFill get() = Pc.Accent.copy(alpha = 0.3f).compositeOver(PanelFill)
 private val CopyFill = Color(0xFF555555)
 private val DeleteFill = Color(0xFFB35F45)
 private val CheckerGrey = Color(0xFFEBEBEB)

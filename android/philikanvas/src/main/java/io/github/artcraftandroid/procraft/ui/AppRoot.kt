@@ -522,7 +522,8 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                             // closed any way at all, the colour is kept
                             androidx.compose.runtime.DisposableEffect(Unit) { onDispose { vm.endBackgroundPick() } }
                         } else {
-                            LayersPanel(vm, arrowX, at.heightIn(max = room - Pc.BarHeight - Pc.PopoverGap))
+                            // the new frame draws the layer panel itself (PaintChrome, PaintLayerPanel)
+                            if (!PAINT_FRAME) LayersPanel(vm, arrowX, at.heightIn(max = room - Pc.BarHeight - Pc.PopoverGap))
                         }
                         // the new frame draws the colour panel itself, beside the left bar (PaintChrome)
                         Panel.COLOR -> if (!PAINT_FRAME) ColorPanel(vm, arrowX, room, at) else Unit

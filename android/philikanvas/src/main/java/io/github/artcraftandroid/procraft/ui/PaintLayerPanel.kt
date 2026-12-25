@@ -101,7 +101,7 @@ private val PanelInk get() = if (Pc.light) Color(0xFF444444) else Color(0xFFDDDD
 // the thin line is lighter than the panel, as the original's
 private val PanelLine get() = if (Pc.light) Color(0xFFD9D9D9) else Color(0xFF424242)
 private val FieldFill get() = if (Pc.light) Color(0xFFE2E2E2) else Color(0xFF393939)
-private val CurrentFill = Color(0xFF0079FF)
+private val CurrentFill get() = Pc.Accent
 
 private val ArrowUp = GenericShape { size, _ ->
     moveTo(0f, size.height)
@@ -500,7 +500,7 @@ private fun HeadIcon(icon: Int, label: String, on: Boolean = false, enabled: Boo
     Box(Modifier.size(width, HeadHeight).clickable(enabled = enabled, onClick = onClick), contentAlignment = Alignment.Center) {
         Image(
             painterResource(icon), contentDescription = label, modifier = Modifier.size(24.dp),
-            colorFilter = ColorFilter.tint((if (on) Ak.Accent else PanelInk).copy(alpha = if (enabled) 1f else 0.35f)),
+            colorFilter = ColorFilter.tint((if (on) Pc.Accent else PanelInk).copy(alpha = if (enabled) 1f else 0.35f)),
         )
     }
 }
