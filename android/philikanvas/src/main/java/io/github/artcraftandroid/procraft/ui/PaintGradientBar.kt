@@ -10,7 +10,6 @@ import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -27,6 +26,12 @@ import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.border
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -128,26 +133,91 @@ fun PaintGradientBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                 }
             }
         }
-        // the original's settings: the gradient library over the bar, and how strong the fill is
-        if (colours) {
-            Column(
-                Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 100.dp, start = 8.dp, end = 8.dp)
-                    .pointerInput(Unit) { detectTapGestures { } },
-                horizontalAlignment = Alignment.CenterHorizontally,
+        if (colours) GradientSettings(vm, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 100.dp))
+    }
+}
+
+/**
+ * The fill's settings as the original lays them out (layout_gradient_map), in the paint bars' look:
+ * the chosen one's name, the gradients in a row, how strong the fill is, and New. A tap on the
+ * chosen gradient edits its colours; a hold offers Delete and Duplicate.
+ */
+@Composable
+private fun GradientSettings(vm: CanvasViewModel, modifier: Modifier = Modifier) {
+    val editing = vm.gradientEditing
+    val picked = vm.gradientFillChoice
+    var held by remember { mutableStateOf<Int?>(null) }
+    val colour = Color(0xFF000000 or vm.colorRgb().toLong())
+    val name = when (picked) {
+        GRADIENT_TO_CLEAR -> "Color to clear"
+        GRADIENT_TO_WHITE -> "Color to white"
+        else -> vm.gradients.getOrNull(picked)?.name ?: ""
+    }
+    Column(
+        modifier.width(300.dp).clip(RoundedCornerShape(8.dp)).background(BarFill)
+            .pointerInput(Unit) { detectTapGestures { } }.padding(horizontal = 8.dp, vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        if (editing != null) {
+            GradientEditor(vm, editing)
+        } else {
+            Text(name, color = Ink, fontSize = 12.sp, maxLines = 1)
+            Row(
+                Modifier.fillMaxWidth().padding(top = 6.dp).height(40.dp).kineticHorizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                GradientMapPanel(
-                    vm,
-                    title = "Gradient",
-                    chosen = vm.gradientFillChoice,
-                    onChoose = vm::chooseGradientColours,
-                    lead = listOf("Color to clear" to GRADIENT_TO_CLEAR, "Color to white" to GRADIENT_TO_WHITE),
-                )
-                Box(Modifier.width(280.dp).clip(RoundedCornerShape(8.dp)).background(BarFill)) {
-                    Opacity(vm.colorRgb() to vm.gradientOpacity) { vm.gradientOpacity = it }
+                Swatch(Brush.horizontalGradient(listOf(colour, colour.copy(alpha = 0f))), picked == GRADIENT_TO_CLEAR) {
+                    vm.chooseGradientColours(GRADIENT_TO_CLEAR)
+                }
+                Swatch(Brush.horizontalGradient(listOf(colour, Color.White)), picked == GRADIENT_TO_WHITE) {
+                    vm.chooseGradientColours(GRADIENT_TO_WHITE)
+                }
+                vm.gradients.forEachIndexed { i, gradient ->
+                    Box {
+                        Swatch(gradientBrush(gradient), picked == i, onHold = { held = i }) {
+                            if (picked == i) vm.editGradient(i)
+                            vm.chooseGradientColours(i)
+                        }
+                        LibraryMenu(held == i, TransformOrigin(0.5f, 1f), MenuPlace { a, size -> IntOffset(a.center.x - size.width / 2, a.top - size.height) }, onDismiss = { held = null }, overPanel = true) {
+                            MenuItem(PcIcons.MenuTrash, "Delete", Pc.MenuDanger) {
+                                held = null
+                                vm.deleteGradient(i)
+                                if (picked >= 0) vm.chooseGradientColours(vm.gradientIndex)
+                            }
+                            MenuItem(PcIcons.MenuDuplicate, "Duplicate") {
+                                held = null
+                                vm.duplicateGradient(i)
+                                vm.chooseGradientColours(vm.gradientIndex)
+                            }
+                        }
+                    }
                 }
             }
         }
+        Opacity(vm.colorRgb() to vm.gradientOpacity) { vm.gradientOpacity = it }
+        Box(
+            Modifier.size(60.dp, 26.dp).clip(RoundedCornerShape(4.dp)).background(TabFill).clickable {
+                if (editing != null) {
+                    vm.endGradientEdit()
+                } else {
+                    vm.newGradient()
+                    vm.chooseGradientColours(vm.gradientIndex)
+                }
+            },
+            contentAlignment = Alignment.Center,
+        ) { Text(if (editing != null) "Done" else "New", color = Ink, fontSize = 12.sp) }
     }
+}
+
+/** One gradient of the row; the chosen one is ringed. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun Swatch(fill: Brush, on: Boolean, onHold: (() -> Unit)? = null, onTap: () -> Unit) {
+    val shape = RoundedCornerShape(4.dp)
+    Box(
+        Modifier.size(52.dp, 40.dp).border(2.dp, if (on) Pc.Accent else Color.Transparent, shape).padding(3.dp)
+            .clip(shape).background(Color(0xFFBBBBBB)).background(fill).combinedClickable(onClick = onTap, onLongClick = onHold),
+    )
 }
 
 /** One finger on the canvas while the gradient fill is open. */
@@ -193,7 +263,7 @@ fun GradientDrag(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     }
     fun kept() = vm.gradientLine?.let { onScreen(it.first) to onScreen(it.second) }
     DisposableEffect(Unit) { onDispose { touch.forget() } }
-    Canvas(
+    Box(
         modifier.fillMaxSize()
             .onGloballyPositioned {
                 origin = it.positionInWindow()
@@ -249,18 +319,28 @@ fun GradientDrag(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                 }
                 true
             },
-    ) {
-        val (a, b) = drawn ?: kept() ?: return@Canvas
-        // as the original draws it: a broad white line, a round end in each colour
-        drawLine(Color.Black, a, b, 18.dp.toPx(), StrokeCap.Round)
-        drawLine(Color.White, a, b, 16.5.dp.toPx(), StrokeCap.Round)
-        listOf(a to false, b to true).forEach { (point, end) ->
+    )
+    // the line in canvas pixels and the colours of its ends, drawn by the canvas in its own frame
+    // so it never lags behind a view being moved or zoomed
+    val dragged = drawn?.let { line ->
+        val from = vm.windowToCanvas(line.first + origin)
+        val to = vm.windowToCanvas(line.second + origin)
+        if (from != null && to != null) from to to else null
+    }
+    val laid = dragged ?: vm.gradientLine
+    val strokes = if (laid == null) {
+        emptyList()
+    } else {
+        listOf(laid.first.x, laid.first.y, laid.second.x, laid.second.y) + listOf(false, true).flatMap { end ->
             val (rgb, alpha) = vm.gradientEndColour(end)
-            drawCircle(Color.Black, 10.dp.toPx(), point)
-            drawCircle(Color.White, 9.2.dp.toPx(), point)
-            drawCircle(Color(0xFF000000 or rgb.toLong()).copy(alpha = alpha), 9.2.dp.toPx(), point)
+            listOf(((rgb shr 16) and 0xFF) / 255f, ((rgb shr 8) and 0xFF) / 255f, (rgb and 0xFF) / 255f, alpha)
         }
     }
+    DisposableEffect(strokes) {
+        vm.showGradientLine(strokes)
+        onDispose { }
+    }
+    DisposableEffect(Unit) { onDispose { vm.showGradientLine(emptyList()) } }
     // the tick that keeps the gradient, beside the line's far end wherever that is, kept on screen
     val shown = drawn ?: kept()
     if (shown != null && drawn == null && box.width > 0) {

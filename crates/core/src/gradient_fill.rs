@@ -24,8 +24,38 @@ fn stops_of(numbers: &[f32]) -> Vec<(f32, [f32; 4])> {
     stops
 }
 
+impl crate::State {
+    /// The gradient's line as the canvas draws it: a broad white line edged black, a round end in
+    /// each colour.
+    pub(crate) fn gradient_strokes(&self) -> Vec<procraft_gpu::GuideStroke> {
+        let Some([x0, y0, x1, y1, r0, g0, b0, a0, r1, g1, b1, a1]) = self.gradient_line else { return Vec::new() };
+        let density = self.interface_scale();
+        let (from, to) = ([x0, y0], [x1, y1]);
+        let (black, white) = ([0.0, 0.0, 0.0, 1.0], [1.0; 4]);
+        let mut out = vec![([from, to], 9.0 * density, black), ([from, to], 8.25 * density, white)];
+        for (at, color) in [(from, [r0, g0, b0, a0]), (to, [r1, g1, b1, a1])] {
+            out.push(([at, at], 10.0 * density, black));
+            out.push(([at, at], 9.2 * density, white));
+            out.push(([at, at], 9.2 * density, color));
+        }
+        out
+    }
+}
+
 #[uniffi::export]
 impl CanvasSession {
+    /// The gradient's line to draw over the canvas: its two ends (canvas pixels), then red, green,
+    /// blue and alpha of each end. Anything but those twelve numbers draws none.
+    pub fn set_gradient_line(&self, line: Vec<f32>) {
+        let line = <[f32; 12]>::try_from(line).ok();
+        let mut guard = self.shared.lock();
+        let st = &mut *guard;
+        if st.gradient_line != line {
+            st.gradient_line = line;
+            self.shared.frame(st);
+        }
+    }
+
     /// Fills the area at window point (`x0`, `y0`) on the current layer with a gradient running to
     /// window point (`x1`, `y1`): along that line, or (`radial`) out from its start. `stops` are
     /// five numbers each (position, red, green, blue, alpha, 0..1); `threshold` (0..1) is how far

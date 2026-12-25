@@ -184,7 +184,10 @@ impl State {
                 let [tx, ty] = s.turn[..] else { return None };
                 Some(([[x0, y0], [x1, y1], [x2, y2], [x3, y3], [rx, ry], [tx, ty]], density))
             });
-        let guide_lines = if flat { self.guide_strokes() } else { Vec::new() };
+        let mut guide_lines = if flat { self.guide_strokes() } else { Vec::new() };
+        if flat {
+            guide_lines.extend(self.gradient_strokes());
+        }
         if let Some(canvas) = self.canvas.as_mut() {
             canvas.set_guide_lines(guide_lines);
             canvas.set_transform_box(handles);

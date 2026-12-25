@@ -1173,6 +1173,8 @@ pub(crate) struct State {
     /// are as many as the guide's type says, so a tap adds none.
     pub(crate) guide_point: u32,
     pub(crate) guide_fixed_points: bool,
+    /// The gradient fill's line while it is set (see `gradient_fill.rs`).
+    pub(crate) gradient_line: Option<[f32; 12]>,
 }
 
 impl State {
@@ -3435,6 +3437,7 @@ impl CanvasSession {
             guide_before: None,
             guide_point: 0,
             guide_fixed_points: false,
+            gradient_line: None,
             name,
             pending_pixels: project::opened(pixels),
             canvas_failed: false,

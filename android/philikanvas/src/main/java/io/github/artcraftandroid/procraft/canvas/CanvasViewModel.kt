@@ -1497,6 +1497,11 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         if (layersShown) refreshThumbnails()
     }
 
+    /** The gradient's line for the canvas to draw (the core's `set_gradient_line`); empty for none. */
+    fun showGradientLine(line: List<Float>) {
+        session?.setGradientLine(line)
+    }
+
     /** The gradient being set laid again, as the settings now say. */
     fun refillGradient() {
         val (from, to) = gradientLine ?: return

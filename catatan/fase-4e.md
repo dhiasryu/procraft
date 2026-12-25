@@ -97,3 +97,8 @@
 - Gradient: Settings kini panel pustaka gradien (kartu, + baru, editor titik warna) dan slider opacity, menggantikan daftar teks.
 - Seleksi: Copy dan Cut kini tombol di bar; hasilnya di layer baru dan langsung masuk alat transformasi. Cut dipindah dari menu More.
 - Belum dikompilasi lokal.
+
+## 2026-12-25 — Fase 4e: garis gradient digambar GPU, Settings gaya baru
+- Garis gradient dan titik ujungnya kini digambar kanvas (`set_gradient_line`, memakai jalur garis panduan), bukan lapisan Compose, supaya tidak goyang saat geser/zoom.
+- Settings gradient kini panel sendiri bergaya bar cat (susunan `layout_gradient_map`); panel Gradient Map dikembalikan seperti semula.
+- Belum dikompilasi lokal; perlu cek di HP.
