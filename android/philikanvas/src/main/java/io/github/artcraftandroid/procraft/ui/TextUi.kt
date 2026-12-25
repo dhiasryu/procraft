@@ -1,59 +1,43 @@
 package io.github.artcraftandroid.procraft.ui
 
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isCtrlPressed
@@ -63,37 +47,17 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
 import io.github.artcraftandroid.procraft.canvas.TextRenderer
-import io.github.artcraftandroid.procraft.core.TextAlignment
 import io.github.artcraftandroid.procraft.core.TextInfo
-import io.github.artcraftandroid.procraft.core.TextRunInfo
-import io.github.artcraftandroid.procraft.core.TextStyleChange
 import kotlin.math.roundToInt
 
-private val SheetFill get() = if (Pc.light) Color(0xFFF3F6F7) else Color(0xFF535353)
-private val SheetBar get() = if (Pc.light) Color(0xFFF3F6F7) else Color(0xFF4F4F4F)
-private val SheetCapsule get() = if (Pc.light) Color(0xFFFBFBFB) else Color(0xFF3E3E3E)
-private val CardFill get() = if (Pc.light) Color(0xFFFAFAFA) else Color(0xFF373737)
-private val CardCorner = 22.dp
-private val ButtonFill get() = if (Pc.light) Color(0xFFE6E6E6) else Color(0xFF474747)
-private val SegmentTrack get() = if (Pc.light) Color(0xFFE3E3E3) else Color(0xFF646464)
-private val CapsuleInk get() = if (Pc.light) Color(0xFF565656) else Color(0xFFC5C5C5)
-private val KeyboardDisc get() = if (Pc.light) Color(0xFFFBFBFB) else Color(0xFF393939)
 private val KeyboardBar get() = if (Pc.light) Color(0xFFE9ECED) else Color(0xFF2B2B2B)
-private val DoneBlue get() = Pc.tinted(Color(0xFF0190FF))
 private val BoxLine get() = Pc.tinted(Color(0xFFF65776))
 /** The box's outline and the dots on its sides (as measured, a lighter blue than the caret's). */
 private val BoxOutline = Color(0xFF0184FF)
@@ -104,16 +68,12 @@ private val SideReach = 20.dp
 private const val EditTapMs = 300L
 /** Taps on the text this near the last one (the platform's double-tap reach) count on from it. */
 private val TapsReach = 100.dp
-/** The sheet's words: white, black on the light interface. */
-// a design row's track and the middle tick of one that runs both ways
-private val DesignTrack get() = if (Pc.light) Color(0xFFE3E3E3) else Color(0xFF5A5A5A)
-private val DesignTick get() = if (Pc.light) Color(0xFFC8C8C8) else Color(0xFF8A8A8A)
+/** The bar's words: white, black on the light interface. */
 private val SheetInk get() = if (Pc.light) Color.Black else Color.White
 
 /**
  * Text being edited: its box drawn over the canvas, a hidden field the keyboard types into, and a
- * bar above the keyboard with the style sheet's button and Done. Tapping outside the box keeps the
- * text.
+ * bar above the keyboard with the style panel's button. Tapping outside the box keeps the text.
  */
 @Composable
 fun BoxScope.TextEditor(vm: CanvasViewModel) {
@@ -121,11 +81,13 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
     val focus = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
     val box by rememberUpdatedState(windowBox(vm, info))
+    // where the style panel is in the window
+    val panelAt = remember { arrayOf(androidx.compose.ui.geometry.Rect.Zero) }
     // quick taps on the text one after another: one puts the caret there, two choose the word,
     // three all of it
     val taps = remember { TextTaps() }
-    // a touch on the text brings the keyboard back if it was put away; not while the style sheet
-    // has its place: the sheet stays (its keyboard button swaps them back), never under the keyboard
+    // a touch on the text brings the keyboard back if it was put away; not while the style panel
+    // has its place: the panel stays (its keyboard button swaps them back), never under the keyboard
     fun touchedText() {
         if (!textTouchBringsKeyboard(vm.textStyleOpen)) return
         vm.textKeyboard = true
@@ -172,9 +134,9 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                 }
                 return@awaitEachGesture
             }
-                            if (!box.contains(down.position)) {
-                // a tap on the style sheet stays in the edit
-                if (vm.textStyleOpen && vm.windowSize.y > 0f && down.position.y > vm.windowSize.y - 561f * vm.screenDensity) return@awaitEachGesture
+            if (!box.contains(down.position)) {
+                // a tap on the style panel stays in the edit
+                if (vm.textStyleOpen && panelAt[0].contains(down.position)) return@awaitEachGesture
                 // a tap on an open panel (e.g. the colour wheel) stays in the edit; a tap anywhere
                 // else closes the panel, and the edit goes on
                 if (vm.panel != io.github.artcraftandroid.procraft.canvas.Panel.NONE) {
@@ -189,27 +151,21 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                 var lastAt = down.uptimeMillis
                 // where each finger came down
                 val from = mutableMapOf(down.id to down.position)
-                var prevCentroid: androidx.compose.ui.geometry.Offset? = null
+                var prevCentroid: Offset? = null
                 var prevDistance = 0f
                 var prevAngle = 0f
                 while (true) {
                     val e = awaitPointerEvent()
                     val pressed = e.changes.filter { it.pressed }
                     if (pressed.size > 1) {
-                        val centroid = androidx.compose.ui.geometry.Offset(
+                        val centroid = Offset(
                             pressed.map { it.position.x }.average().toFloat(),
                             pressed.map { it.position.y }.average().toFloat(),
                         )
-                        val distance = if (pressed.size >= 2) {
-                            val a = pressed[0].position
-                            val b = pressed[1].position
-                            (a - b).getDistance()
-                        } else 0f
-                        val angle = if (pressed.size >= 2) {
-                            val a = pressed[0].position
-                            val b = pressed[1].position
-                            kotlin.math.atan2(b.y - a.y, b.x - a.x)
-                        } else 0f
+                        val a = pressed[0].position
+                        val b = pressed[1].position
+                        val distance = (a - b).getDistance()
+                        val angle = kotlin.math.atan2(b.y - a.y, b.x - a.x)
                         val pc = prevCentroid
                         if (pc != null && prevDistance > 0f && distance > 0f) {
                             val scale = distance / prevDistance
@@ -228,17 +184,12 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                         pressed.forEach { it.consume() }
                         most = maxOf(most, pressed.size)
                         lastAt = maxOf(lastAt, pressed.maxOfOrNull { it.uptimeMillis } ?: lastAt)
-                        if (pressed.isEmpty()) {
-                            prevCentroid = null
-                            prevDistance = 0f
-                            break
-                        }
                         continue
                     }
-                                        prevCentroid = null
+                    prevCentroid = null
                     prevDistance = 0f
                     prevAngle = 0f
-                        most = maxOf(most, e.changes.count { it.pressed })
+                    most = maxOf(most, e.changes.count { it.pressed })
                     for (c in e.changes) {
                         val at = from.getOrPut(c.id) { c.position }
                         moved = moved || (c.position - at).getDistance() > viewConfiguration.touchSlop
@@ -258,7 +209,7 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
             var last = down.position
             var moving = false
             var zooming = false
-            var prevCentroid: androidx.compose.ui.geometry.Offset? = null
+            var prevCentroid: Offset? = null
             var prevDistance = 0f
             var prevAngle = 0f
             while (true) {
@@ -268,20 +219,14 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                     // two fingers zoom and pan the canvas, without moving the text
                     zooming = true
                     moving = false
-                    val centroid = androidx.compose.ui.geometry.Offset(
+                    val centroid = Offset(
                         pressed.map { it.position.x }.average().toFloat(),
                         pressed.map { it.position.y }.average().toFloat(),
                     )
-                    val distance = if (pressed.size >= 2) {
-                        val a = pressed[0].position
-                        val b = pressed[1].position
-                        (a - b).getDistance()
-                    } else 0f
-                    val angle = if (pressed.size >= 2) {
-                        val a = pressed[0].position
-                        val b = pressed[1].position
-                        kotlin.math.atan2(b.y - a.y, b.x - a.x)
-                    } else 0f
+                    val a = pressed[0].position
+                    val b = pressed[1].position
+                    val distance = (a - b).getDistance()
+                    val angle = kotlin.math.atan2(b.y - a.y, b.x - a.x)
                     val pc = prevCentroid
                     if (pc != null && prevDistance > 0f && distance > 0f) {
                         val scale = distance / prevDistance
@@ -294,12 +239,6 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                     prevDistance = distance
                     prevAngle = angle
                     pressed.forEach { it.consume() }
-                    if (pressed.isEmpty()) {
-                        prevCentroid = null
-                        prevDistance = 0f
-                        prevAngle = 0f
-                        break
-                    }
                     continue
                 }
                 prevCentroid = null
@@ -345,13 +284,14 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
     val reach = rememberKeyboardReach()
     val reachDp = with(androidx.compose.ui.platform.LocalDensity.current) { reach.toDp() }
     Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(bottom = reachDp)) {
-        if (vm.textStyleOpen) TextStyleSheet(vm, info) else if (reach > 0) TextBar(vm)
+        if (vm.textStyleOpen) TextStylePanel(vm, info, Modifier.onGloballyPositioned { panelAt[0] = it.boundsInWindow() })
+        else if (reach > 0) TextBar(vm)
     }
 }
 
 /**
  * Whether a touch on the text being edited brings the on-screen keyboard up: not while the style
- * sheet is open, as the sheet has the keyboard's place (its keyboard button swaps them back).
+ * panel is open, as the panel has the keyboard's place (its keyboard button swaps them back).
  */
 internal fun textTouchBringsKeyboard(styleOpen: Boolean): Boolean = !styleOpen
 
@@ -532,318 +472,5 @@ private fun TextBar(vm: CanvasViewModel) {
     }
 }
 
-/**
- * The style sheet in the keyboard's place: a bar (the keyboard back, cut, copy and paste, import
- * a font, Cancel, Done); then Typeface (fonts and styles, each name in its own face) or Design
- * (size, spacing, opacity, and the attributes), switched at the bottom.
- */
-@Composable
-private fun TextStyleSheet(vm: CanvasViewModel, info: TextInfo) {
-    var page by remember { mutableIntStateOf(0) }
-    val sheetWide = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp >= WIDE_SHEET
-    val importFont = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
-        if (uris.isNotEmpty()) vm.importFonts(uris)
-    }
-    // wide, the cards end 33 above the bottom
-    Column(
-        Modifier.fillMaxWidth().height(if (sheetWide) 521.dp else 561.dp).background(SheetFill)
-            // a touch on the sheet between its controls stays in it: it doesn't end the editing;
-            // with a panel open (the colour wheel), it closes the panel instead
-            .pointerInput(Unit) { awaitEachGesture {
-                val down = awaitFirstDown(requireUnconsumed = false)
-                if (!down.isConsumed && vm.panel != io.github.artcraftandroid.procraft.canvas.Panel.NONE) vm.tapOutsidePanel()
-                down.consume()
-            } },
-    ) {
-        Row(Modifier.fillMaxWidth().height(62.dp).background(SheetBar).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            SheetIcon(PcIcons.Keyboard, "Keyboard", Modifier.size(44.dp).clip(CircleShape).background(KeyboardDisc), 40.dp) { vm.textStyleOpen = false }
-            Spacer(Modifier.width(13.dp))
-            Row(Modifier.height(40.dp).clip(RoundedCornerShape(12.dp)).background(SheetCapsule)) {
-                SheetIcon(PcIcons.TextCut, "Cut", Modifier.size(41.dp, 40.dp), 40.dp) { vm.copyText(cut = true) }
-                Spacer(Modifier.width(7.dp))
-                SheetIcon(PcIcons.TextCopy, "Copy", Modifier.size(41.dp, 40.dp), 40.dp) { vm.copyText(cut = false) }
-                Spacer(Modifier.width(7.dp))
-                SheetIcon(PcIcons.TextPaste, "Paste", Modifier.size(41.dp, 40.dp), 40.dp) { vm.pasteText() }
-            }
-            Spacer(Modifier.weight(1f))
-            Row(Modifier.height(43.dp).clip(CircleShape).background(SheetCapsule), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    "Import", color = CapsuleInk, fontSize = 15.sp,
-                    modifier = Modifier.clickable { importFont.launch(arrayOf("font/ttf", "font/otf", "font/sfnt", "font/collection", "application/font-sfnt", "application/x-font-ttf", "application/x-font-otf", "application/octet-stream")) }.padding(horizontal = 14.dp),
-                )
-                Text("Cancel", color = CapsuleInk, fontSize = 15.sp, modifier = Modifier.clickable { vm.cancelTextStyle() }.padding(horizontal = 14.dp))
-            }
-            Spacer(Modifier.width(13.dp))
-            Box(Modifier.size(44.dp, 45.dp).clip(CircleShape).background(DoneBlue).clickable { vm.endText(true) }, contentAlignment = Alignment.Center) {
-                Icon(PcIcons.DoneTick, contentDescription = "Done", tint = Color.White, modifier = Modifier.requiredSize(40.dp))
-            }
-        }
-        // wide (landscape), the four cards side by side; narrow, Typeface or Design, switched below
-        BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
-            val wide = maxWidth >= WIDE_SHEET
-            Row(Modifier.fillMaxSize().padding(horizontal = 10.dp)) {
-                if (wide) {
-                    FontCard(vm, info, Modifier.weight(263.5f))
-                    Spacer(Modifier.width(2.dp))
-                    StyleCard(vm, info, Modifier.weight(184.5f))
-                    Spacer(Modifier.width(5.dp))
-                    DesignCard(vm, info, Modifier.weight(328f))
-                    Spacer(Modifier.width(5.dp))
-                    AttributesCard(vm, info, Modifier.weight(325f), wide = true)
-                } else if (page == 0) {
-                    FontCard(vm, info, Modifier.weight(424.5f))
-                    Spacer(Modifier.width(2.dp))
-                    StyleCard(vm, info, Modifier.weight(297.5f))
-                } else {
-                    DesignCard(vm, info, Modifier.weight(300f))
-                    Spacer(Modifier.width(5.dp))
-                    AttributesCard(vm, info, Modifier.weight(420f), wide = false)
-                }
-            }
-        }
-        if (sheetWide) Spacer(Modifier.height(33.dp))
-        // Typeface | Design, when the cards don't all fit
-        if (!sheetWide) Box(Modifier.fillMaxWidth().height(81.dp).background(SheetFill)) {
-            Row(
-                Modifier.align(Alignment.TopCenter).padding(top = 11.dp).height(34.dp).clip(CircleShape).background(SegmentTrack).padding(2.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                for ((i, label) in listOf("Typeface", "Design").withIndex()) {
-                    Box(
-                        Modifier.width(156.dp).height(30.dp).clip(CircleShape).background(if (i == page) Pc.Accent else Color.Transparent).clickable { page = i },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(label, color = if (i == page) Color.White else CapsuleInk, fontSize = 13.sp)
-                    }
-                }
-            }
-        }
-    }
-}
-
-/** Below this width the sheet shows its cards in two pages. */
-private val WIDE_SHEET = 900.dp
-
-/** The widest the outline's slider makes it, as a fraction of the text's size. */
-private const val OutlineMost = 0.3f
-
-/** The look the style sheet shows: the letters chosen's, else the text's own. */
-private fun shownLook(vm: CanvasViewModel, info: TextInfo): TextRunInfo = vm.textLook ?: TextRunInfo(
-    len = 0u, font = info.font, style = info.style, size = info.size, kerning = info.kerning, tracking = info.tracking,
-    baseline = info.baseline, opacity = info.opacity, underline = info.underline, outline = info.outline,
-    outlineColor = info.outlineColor, outlineWidth = info.outlineWidth,
-    r = info.r, g = info.g, b = info.b,
-)
-
-@Composable
-private fun FontCard(vm: CanvasViewModel, info: TextInfo, modifier: Modifier) {
-    val look = shownLook(vm, info)
-    // Font and Style are one card split by a line: square where they meet
-    Card("Font", modifier, RoundedCornerShape(topStart = CardCorner, bottomStart = CardCorner)) {
-        LazyColumn(
-            Modifier.padding(start = 10.dp, end = 17.dp), contentPadding = PaddingValues(top = 6.dp), verticalArrangement = Arrangement.spacedBy(9.dp),
-            flingBehavior = rememberScrollFling(),
-            overscrollEffect = rememberScrollEdges(),
-        ) {
-            items(TextRenderer.families) { f ->
-                Cell(f.name, f.family == look.font, TextRenderer.typeface(f.family, TextRenderer.regular.name)) { vm.restyleText(TextStyleChange.Font(f.family)) }
-            }
-        }
-    }
-}
-
-@Composable
-private fun StyleCard(vm: CanvasViewModel, info: TextInfo, modifier: Modifier) {
-    val look = shownLook(vm, info)
-    Card("Style", modifier, RoundedCornerShape(topEnd = CardCorner, bottomEnd = CardCorner)) {
-        LazyColumn(
-            Modifier.padding(start = 10.dp, end = 17.dp), contentPadding = PaddingValues(top = 6.dp), verticalArrangement = Arrangement.spacedBy(9.dp),
-            flingBehavior = rememberScrollFling(),
-            overscrollEffect = rememberScrollEdges(),
-        ) {
-            items(TextRenderer.styles) { st ->
-                Cell(st.name, st.name == look.style, TextRenderer.typeface(look.font, st.name)) { vm.restyleText(TextStyleChange.Style(st.name)) }
-            }
-        }
-    }
-}
-
-@Composable
-private fun DesignCard(vm: CanvasViewModel, info: TextInfo, modifier: Modifier) {
-    val dpi = vm.canvasDpi()
-    val pt = { px: Float -> px * 72f / dpi }
-    // the letters chosen's, but the leading the whole text's
-    val look = shownLook(vm, info)
-    Card("Design", modifier) {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 4.dp)) {
-            DesignRow("Size", sizeToSlider(look.size), "%.1fpt".format(pt(look.size)), fromMiddle = false) { v -> vm.restyleText(TextStyleChange.Size(sliderToSize(v))) }
-            DesignRow("Kerning", look.kerning / 2f + 0.5f, "%.1f%%".format(look.kerning * 100f)) { v -> vm.restyleText(TextStyleChange.Kerning(v * 2f - 1f)) }
-            DesignRow("Tracking", look.tracking / 2f + 0.5f, "%.1f%%".format(look.tracking * 100f)) { v -> vm.restyleText(TextStyleChange.Tracking(v * 2f - 1f)) }
-            DesignRow("Leading", info.leading / 2f + 0.5f, "${wholePoints(pt(info.leading * info.size))}pt") { v -> vm.changeText { it.copy(leading = v * 2f - 1f) } }
-            DesignRow("Baseline", look.baseline / 2f + 0.5f, "${wholePoints(pt(look.baseline * look.size))}pt") { v -> vm.restyleText(TextStyleChange.Baseline(v * 2f - 1f)) }
-            DesignRow("Opacity", look.opacity, "%.1f%%".format(look.opacity * 100f), fromMiddle = false) { v -> vm.restyleText(TextStyleChange.Opacity(v)) }
-        }
-    }
-}
-
-/**
- * Alignment, underline, outline, vertical and all caps, then the colours and the outline's width.
- * The three switches keep to their icons' width, so what is under them fits beside them; the card
- * scrolls, so nothing is cut off on a narrow screen.
- */
-@Composable
-private fun AttributesCard(vm: CanvasViewModel, info: TextInfo, modifier: Modifier, wide: Boolean) {
-    val aligns = listOf(
-        TextAlignment.LEFT to PcIcons.AlignLeft, TextAlignment.CENTER to PcIcons.AlignCenter,
-        TextAlignment.RIGHT to PcIcons.AlignRight, TextAlignment.JUSTIFY to PcIcons.AlignJustify,
-    )
-    // underline and outline the letters chosen's (on for all of them unless all have it already)
-    val look = shownLook(vm, info)
-    val dpi = vm.canvasDpi()
-    val pt = { px: Float -> px * 72f / dpi }
-    Card("Attributes", modifier) {
-        Column(
-            Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
-                .padding(start = if (wide) 10.dp else 8.dp, end = if (wide) 10.dp else 8.dp, top = 2.dp, bottom = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                for ((a, icon) in aligns) Attribute(icon, a.name, info.align == a, Modifier.weight(1f), 30.dp, 36.dp) { vm.changeText { it.copy(align = a) } }
-            }
-            // the three switches trimmed to their icons, with all caps beside them
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Attribute(PcIcons.TextUnderline, "Underline", look.underline, Modifier.size(44.dp, 36.dp), 28.dp, 36.dp) { vm.restyleText(TextStyleChange.Underline(!look.underline)) }
-                Attribute(PcIcons.TextOutline, "Outline", look.outline, Modifier.size(44.dp, 36.dp), 28.dp, 36.dp) { vm.restyleText(TextStyleChange.Outline(!look.outline)) }
-                Attribute(PcIcons.TextVertical, "Vertical", info.vertical, Modifier.size(44.dp, 36.dp), 28.dp, 36.dp) { vm.changeText { it.copy(vertical = !it.vertical) } }
-                Spacer(Modifier.weight(1f))
-                Row(Modifier.clickable { vm.changeText { it.copy(allCaps = !it.allCaps) } }, verticalAlignment = Alignment.CenterVertically) {
-                    // two serif capitals all but touching
-                    Text("TT", color = SheetInk, fontSize = 21.sp, fontFamily = FontFamily.Serif, letterSpacing = (-0.5).sp, modifier = Modifier.padding(end = 2.dp))
-                    Switch(info.allCaps, enabled = true)
-                }
-            }
-            // each colour opens the wheel, setting itself alone
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Text", color = SheetInk, fontSize = 13.sp, modifier = Modifier.padding(start = 4.dp))
-                ColourDot(Color(0xFF000000L or rgbOf(look.r, look.g, look.b).toLong())) { vm.openTextColour(0) }
-                if (look.outline) {
-                    Text("Outline", color = SheetInk, fontSize = 13.sp)
-                    val oc = look.outlineColor
-                    ColourDot(if (oc != null && oc.size >= 3) Color(oc[0], oc[1], oc[2]) else Color.Black) { vm.openTextColour(1) }
-                }
-            }
-            // the outline's width, as far as it reaches around the letters (shown while it is on)
-            if (look.outline) {
-                DesignRow("Outline width", (look.outlineWidth / OutlineMost).coerceIn(0f, 1f), "${wholePoints(pt(look.outlineWidth * look.size))}pt", fromMiddle = false) { v ->
-                    vm.restyleText(TextStyleChange.OutlineWidth(v * OutlineMost))
-                }
-            }
-        }
-    }
-}
-
-/** A round colour swatch: tapped, it opens the wheel that sets it. */
-@Composable
-private fun ColourDot(colour: Color, onClick: () -> Unit) {
-    Box(Modifier.size(26.dp).clip(CircleShape).background(colour).clickable(onClick = onClick))
-}
-
-/** A colour as 0xRRGGBB from its channels (0..1). */
-private fun rgbOf(r: Float, g: Float, b: Float): Int = (channel(r) shl 16) or (channel(g) shl 8) or channel(b)
-
-private fun channel(v: Float): Int = (v * 255f).toInt().coerceIn(0, 255)
-
-@Composable
-private fun SheetIcon(icon: ImageVector, label: String, modifier: Modifier, iconSize: Dp, onClick: () -> Unit) {
-    Box(modifier.clip(RoundedCornerShape(10.dp)).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
-        // drawn in a padded frame, shown [iconSize] across
-        Icon(icon, contentDescription = label, tint = CapsuleInk, modifier = Modifier.requiredSize(iconSize))
-    }
-}
-
-@Composable
-private fun Card(title: String, modifier: Modifier, shape: RoundedCornerShape = RoundedCornerShape(CardCorner), content: @Composable ColumnScope.() -> Unit) {
-    Column(modifier.fillMaxHeight().clip(shape).background(CardFill)) {
-        Text(title, color = SheetInk, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 20.dp, top = 16.5.dp, bottom = 9.dp))
-        content()
-    }
-}
-
-/** A font or style: its name drawn in that face, the chosen one a blue cell. */
-@Composable
-private fun Cell(name: String, selected: Boolean, face: android.graphics.Typeface, onClick: () -> Unit) {
-    val family = remember(face) { FontFamily(face) }
-    Box(
-        Modifier.fillMaxWidth().height(33.dp).background(if (selected) Pc.Accent else Color.Transparent).clickable(onClick = onClick).padding(start = 12.dp),
-        contentAlignment = Alignment.CenterStart,
-    ) {
-        Text(name, color = if (selected) Color.White else SheetInk, fontSize = 15.sp, fontFamily = family, maxLines = 1)
-    }
-}
-
-/** An attribute's button: its icon, blue when on. */
-@Composable
-private fun Attribute(icon: ImageVector, label: String, on: Boolean, modifier: Modifier, iconSize: Dp, tall: Dp, onClick: () -> Unit) {
-    Box(
-        modifier.height(tall).clip(RoundedCornerShape(8.dp)).background(if (on) Pc.Accent else ButtonFill).clickable(onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(icon, contentDescription = label, tint = if (on) Color.White else SheetInk, modifier = Modifier.requiredSize(iconSize))
-    }
-}
-
-/** A design setting: its name, its value in a pill, and a thin bar under them (filled from the left, or a tick in the middle). */
-@Composable
-private fun DesignRow(label: String, value: Float, shown: String, fromMiddle: Boolean = true, onChange: (Float) -> Unit) {
-    val change by rememberUpdatedState(onChange)
-    Column(Modifier.fillMaxWidth().height(58.5.dp).padding(horizontal = 16.dp)) {
-        Row(Modifier.fillMaxWidth().padding(top = 1.5.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(label, color = SheetInk, fontSize = 15.sp, modifier = Modifier.weight(1f))
-            Box(Modifier.height(24.dp).clip(CircleShape).background(ButtonFill).padding(horizontal = 10.dp), contentAlignment = Alignment.Center) {
-                Text(shown, color = SheetInk, fontSize = 13.sp)
-            }
-        }
-        Box(
-            Modifier.fillMaxWidth().height(20.dp).pointerInput(Unit) {
-                awaitEachGesture {
-                    val down = awaitFirstDown()
-                    down.consume()
-                    change((down.position.x / size.width).coerceIn(0f, 1f))
-                    var sliding = false
-                    while (true) {
-                        val c = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
-                        if (!c.pressed) break
-                        val d = c.position - down.position
-                        // a drag up or down scrolls the card; only a sideways one slides the bar
-                        if (!sliding && kotlin.math.abs(d.y) > viewConfiguration.touchSlop && kotlin.math.abs(d.y) > kotlin.math.abs(d.x)) break
-                        sliding = true
-                        change((c.position.x / size.width).coerceIn(0f, 1f))
-                        c.consume()
-                    }
-                }
-            }.drawBehind {
-                val y = size.height / 2f
-                val h = 2.dp.toPx()
-                val v = value.coerceIn(0f, 1f)
-                drawRoundRect(DesignTrack, Offset(0f, y - h / 2f), Size(size.width, h), CornerRadius(h / 2f))
-                if (fromMiddle) {
-                    drawLine(DesignTick, Offset(size.width / 2f, y - 5.dp.toPx()), Offset(size.width / 2f, y + 5.dp.toPx()), 1.dp.toPx())
-                } else {
-                    drawRoundRect(Pc.Accent, Offset(0f, y - h / 2f), Size(size.width * v, h), CornerRadius(h / 2f))
-                }
-                val knob = Size(16.dp.toPx(), 10.dp.toPx())
-                // (a bar narrower than the knob keeps it at its left, never an empty range)
-                val x = (size.width * v).coerceAtMost(size.width - knob.width / 2f).coerceAtLeast(knob.width / 2f)
-                drawRoundRect(Color.White, Offset(x - knob.width / 2f, y - knob.height / 2f), knob, CornerRadius(knob.height / 2f))
-            },
-        )
-    }
-}
-
-/** [points] to the nearest whole one for the sheet to show; 0 for what isn't a number (rounding it would stop the app). */
+/** [points] to the nearest whole one for the panel to show; 0 for what isn't a number (rounding it would stop the app). */
 internal fun wholePoints(points: Float): Int = if (points.isFinite()) points.roundToInt() else 0
-
-/** The size slider runs 1 to 2000 pixels, finer at the small end. */
-private fun sliderToSize(v: Float) = 1f + 1999f * v * v
-
-private fun sizeToSlider(size: Float) = kotlin.math.sqrt(((size - 1f) / 1999f).coerceIn(0f, 1f))
