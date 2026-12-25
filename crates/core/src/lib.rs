@@ -4165,7 +4165,12 @@ impl Shared {
         if st.shape.is_some() || st.filling.as_ref().is_some_and(|f| f.shown == lasso_fill::FillShown::Growing) {
             return;
         }
+        // kept to the guide as the stroke is, or what runs ahead strays off after the finger; a
+        // prediction never settles the direction, which is left to the input itself
+        let settled = st.assist_angle;
         let canvas_samples = st.to_canvas(&samples);
+        let canvas_samples = st.assisted(canvas_samples);
+        st.assist_angle = settled;
         st.predicting = !canvas_samples.is_empty();
         if st.stroke.is_none() || st.canvas.is_none() {
             return;
