@@ -5,7 +5,8 @@ use procraft_engine::fill;
 use procraft_engine::geom::Vec2;
 use procraft_engine::selection::Mask;
 
-use crate::{CanvasSession, GradientScope, State};
+use crate::gradient_fill::GradientScope;
+use crate::{CanvasSession, State};
 
 impl State {
     /// `mask` laid on the current layer, within the selection: `rgb` poured, or (none) erased.
