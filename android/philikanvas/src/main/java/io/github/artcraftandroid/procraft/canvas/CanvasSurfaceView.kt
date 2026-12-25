@@ -58,6 +58,14 @@ class CanvasSurfaceView(context: Context, private val vm: CanvasViewModel) : Sur
     private var penAt: Offset? = null
 
     private var strokePointer = -1
+    private var downAt = Offset.Zero
+
+    /** Filter yang jumlahnya sudah diatur lewat slider di panel. */
+    private fun swipeOff() = !vm.adjustPencil && vm.adjustment in listOf(
+        Adjustment.GAUSSIAN_BLUR, Adjustment.MOTION_BLUR, Adjustment.PERSPECTIVE_BLUR, Adjustment.SHARPEN,
+        Adjustment.NOISE, Adjustment.BLOOM, Adjustment.HALFTONE, Adjustment.GRADIENT_MAP,
+        Adjustment.GLITCH, Adjustment.CHROMATIC_ABERRATION,
+    )
 
     private val pickSide get() = (CanvasViewModel.PICK_WINDOW_DP * vm.density).toInt() or 1
 
@@ -192,6 +200,7 @@ class CanvasSurfaceView(context: Context, private val vm: CanvasViewModel) : Sur
                 val i = e.actionIndex
                 if (e.actionMasked == MotionEvent.ACTION_DOWN) {
                     strokePointer = e.getPointerId(i)
+                    downAt = Offset(e.getX(i), e.getY(i))
                     palms.clear()
                 }
                 landedAt = e.eventTime
@@ -218,7 +227,13 @@ class CanvasSurfaceView(context: Context, private val vm: CanvasViewModel) : Sur
                 if (penStrokes.summing) e.findPointerIndex(summedPointer).takeIf { it >= 0 }?.let { sumPressures(e, it) }
                 val grown =(0 until e.pointerCount).filter { i -> e.getPointerId(i) !in palms && isPalm(e, i) }
                 val back = grown.flatMap { i -> palms += e.getPointerId(i); s.touchCancelOne(e.getPointerId(i).toULong()) }
-                back + s.touchMoves((0 until e.pointerCount).filter { i -> e.getPointerId(i) !in palms }.map { i -> TouchMove(e.getPointerId(i).toULong(), samples(e, i)) })
+                back + if (swipeOff() && e.pointerCount == 1) {
+                    // satu jari yang bergeser dibuang; dua jari tetap bisa zoom dan putar
+                    val slop = android.view.ViewConfiguration.get(context).scaledTouchSlop
+                    if ((Offset(e.x, e.y) - downAt).getDistance() > slop) s.touchCancelOne(e.getPointerId(0).toULong()) else emptyList<TouchCommand>()
+                } else {
+                    s.touchMoves((0 until e.pointerCount).filter { i -> e.getPointerId(i) !in palms }.map { i -> TouchMove(e.getPointerId(i).toULong(), samples(e, i)) })
+                }
             }
             MotionEvent.ACTION_POINTER_UP, MotionEvent.ACTION_UP -> {
                 val i = e.actionIndex
