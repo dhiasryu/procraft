@@ -355,13 +355,13 @@ private fun frameLabel(vm: CanvasViewModel, slot: Int, frame: Int): String {
 /** A panel standing on the bar, its arrow pointing down at [arrowX] from its left edge. */
 @Composable
 private fun DownPopover(width: Dp, arrowX: Dp, modifier: Modifier, content: @Composable ColumnScope.() -> Unit) {
-    val fill = Pc.PopoverFill
+    val fill = BarFill
     Box(
         modifier.width(width).padding(bottom = 2.dp).drawBehind {
             val arrowH = Pc.ArrowHeight.toPx()
             val tipX = arrowX.toPx()
             val outline = Path().apply {
-                addRoundRect(RoundRect(0f, 0f, size.width, size.height - arrowH, CornerRadius(24.dp.toPx())))
+                addRoundRect(RoundRect(0f, 0f, size.width, size.height - arrowH, CornerRadius(4.dp.toPx())))
                 moveTo(tipX - arrowH, size.height - arrowH - 0.5f)
                 lineTo(tipX, size.height)
                 lineTo(tipX + arrowH, size.height - arrowH - 0.5f)
@@ -370,7 +370,7 @@ private fun DownPopover(width: Dp, arrowX: Dp, modifier: Modifier, content: @Com
             drawPath(outline, fill)
         }.pointerInput(Unit) { detectTapGestures { } },
     ) {
-        Column(Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = Pc.ArrowHeight + 8.dp), content = content)
+        Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = Pc.ArrowHeight + 8.dp), content = content)
     }
 }
 
@@ -378,22 +378,10 @@ private fun DownPopover(width: Dp, arrowX: Dp, modifier: Modifier, content: @Com
 @Composable
 private fun ColumnScope.AnimationSettingsPage(vm: CanvasViewModel, onColors: () -> Unit) {
     val a = vm.animation ?: return
-    Text("Settings", color = Pc.PanelTitle, fontSize = 23.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 14.dp, top = 11.dp, bottom = 21.dp))
-    Group {
-        for ((i, pair) in listOf(AnimationPlayback.LOOP to "Loop", AnimationPlayback.PING_PONG to "Ping-Pong", AnimationPlayback.ONE_SHOT to "One Shot").withIndex()) {
-            val (mode, label) = pair
-            val chosen = a.playback == mode
-            if (i > 0) RowLine()
-            Row(
-                Modifier.fillMaxWidth().height(40.dp).background(if (chosen) Pc.Accent else Color.Transparent).clickable { vm.changeAnimation { it.copy(playback = mode) } }.padding(horizontal = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(label, color = if (chosen) Color.White else Pc.PanelTitle, fontSize = 17.sp, modifier = Modifier.weight(1f))
-                if (chosen) Icon(PcIcons.MenuTick, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
-            }
-        }
+    Box(Modifier.fillMaxWidth().height(30.dp), contentAlignment = Alignment.CenterStart) {
+        Text("Settings", color = Pc.PanelTitle, fontSize = 15.sp, fontWeight = FontWeight.Bold)
     }
-    Spacer(Modifier.height(10.dp))
+    Spacer(Modifier.height(8.dp))
     SliderGroup {
         ValueSlider("Frames Per Second", "${a.fps}", (a.fps.toFloat() - 1f) / 59f) { v -> vm.changeAnimation { it.copy(fps = (1 + (v * 59f).roundToInt()).toUInt()) } }
         val onion = a.onionFrames.toInt()
@@ -402,12 +390,26 @@ private fun ColumnScope.AnimationSettingsPage(vm: CanvasViewModel, onColors: () 
         }
         ValueSlider("Onion skin opacity", "${(a.onionOpacity * 100).roundToInt()} %", a.onionOpacity) { v -> vm.changeAnimation { it.copy(onionOpacity = v) } }
     }
-    Spacer(Modifier.height(9.dp))
     Group {
-        ToggleRow("Blend primary frame", a.blendPrimary, 44.5.dp) { vm.changeAnimation { it.copy(blendPrimary = !it.blendPrimary) } }
-        RowLine()
-        Box(Modifier.fillMaxWidth().height(44.5.dp).clickable(onClick = onColors).padding(start = 16.dp), contentAlignment = Alignment.CenterStart) {
-            Text("Onion skin colors", color = Pc.PanelTitle, fontSize = 17.sp)
+        ToggleRow("Blend primary frame", a.blendPrimary, 40.dp) { vm.changeAnimation { it.copy(blendPrimary = !it.blendPrimary) } }
+        Box(Modifier.fillMaxWidth().height(40.dp).clickable(onClick = onColors), contentAlignment = Alignment.CenterStart) {
+            Text("Onion skin colors", color = Pc.PanelTitle, fontSize = 13.sp)
+        }
+        Text("Playback", color = Pc.PanelTitle, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
+        Row(Modifier.fillMaxWidth().height(36.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+            for ((mode, label) in listOf(AnimationPlayback.LOOP to "Loop", AnimationPlayback.PING_PONG to "Ping-Pong", AnimationPlayback.ONE_SHOT to "One Shot")) {
+                val chosen = a.playback == mode
+                val ring = if (chosen) Pc.Accent else BarInk
+                Row(Modifier.clickable { vm.changeAnimation { it.copy(playback = mode) } }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        Modifier.size(14.dp).drawBehind {
+                            drawCircle(ring, size.width / 2f - 1.dp.toPx(), style = Stroke(1.5.dp.toPx()))
+                            if (chosen) drawCircle(ring, size.width / 4f)
+                        },
+                    )
+                    Text(label, color = Pc.PanelTitle, fontSize = 12.sp, modifier = Modifier.padding(start = 5.dp))
+                }
+            }
         }
     }
 }
@@ -433,7 +435,7 @@ private fun ColumnScope.OnionColorsPage(vm: CanvasViewModel, onBack: () -> Unit)
         Box(Modifier.size(44.dp, 34.dp).clickable(onClick = onBack), contentAlignment = Alignment.Center) {
             Icon(PcIcons.ChevronLeft, contentDescription = "Back", tint = Pc.SlideValue, modifier = Modifier.requiredSize(34.dp))
         }
-        Text("Colors", color = Pc.PanelTitle, fontSize = 23.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+        Text("Colors", color = Pc.PanelTitle, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
         Text(
             "Reset", color = Pc.SlideValue, fontSize = 17.sp,
             modifier = Modifier.clickable {
@@ -487,7 +489,7 @@ private fun ColumnScope.FrameOptionsPage(vm: CanvasViewModel) {
     val last = vm.animationFrames.size - 1
     // re-read when the hold changes
     val hold = vm.holdVersion.let { vm.frameHold() }
-    Text(if (a.pages) "Page options" else "Frame options", color = Pc.PanelTitle, fontSize = 23.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 14.dp, top = 11.dp, bottom = 15.dp))
+    Text(if (a.pages) "Page options" else "Frame options", color = Pc.PanelTitle, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 6.dp, bottom = 10.dp))
     if (!a.pages) {
         SliderGroup(top = 4.dp) {
             ValueSlider("Hold duration", if (hold == 0) "None" else "$hold", hold / CanvasViewModel.MAX_HOLD.toFloat(), onEnd = vm::endFrameHold) { v ->
@@ -535,8 +537,8 @@ private fun ColumnScope.FrameOptionsPage(vm: CanvasViewModel) {
 
 @Composable
 private fun ToggleRow(label: String, on: Boolean, height: Dp, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().height(height).clickable(onClick = onClick).padding(start = 16.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, color = Pc.PanelTitle, fontSize = 17.sp, modifier = Modifier.weight(1f))
+    Row(Modifier.fillMaxWidth().height(height).clickable(onClick = onClick), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, color = Pc.PanelTitle, fontSize = 13.sp, modifier = Modifier.weight(1f))
         Switch(on, enabled = true)
     }
 }
@@ -549,15 +551,15 @@ private fun RowLine() {
 
 @Composable
 private fun Group(content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Pc.ActionsGroup), content = content)
+    Column(Modifier.fillMaxWidth(), content = content)
 }
 
 /** A group of sliders: [top] above the first, 11.5 between. */
 @Composable
 private fun SliderGroup(top: Dp = 8.dp, content: @Composable ColumnScope.() -> Unit) {
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Pc.ActionsGroup).padding(top = top),
-        verticalArrangement = Arrangement.spacedBy(11.5.dp),
+        Modifier.fillMaxWidth().padding(top = top),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
         content = content,
     )
 }
@@ -569,13 +571,15 @@ private val RowLineFill = Color(0x09FFFFFF)
 private fun ValueSlider(label: String, value: String, fraction: Float, onEnd: () -> Unit = {}, onChange: (Float) -> Unit) {
     val change by rememberUpdatedState(onChange)
     val end by rememberUpdatedState(onEnd)
-    Column(Modifier.fillMaxWidth().height(55.dp).padding(horizontal = 16.dp)) {
-        Row(Modifier.fillMaxWidth().padding(top = 6.5.dp)) {
-            Text(label, color = Pc.SlideLabel, fontSize = 17.sp, modifier = Modifier.weight(1f), maxLines = 1)
-            Text(value, color = Pc.SlideValue, fontSize = 17.sp, maxLines = 1)
+    Column(Modifier.fillMaxWidth().height(50.dp)) {
+        Row(Modifier.fillMaxWidth().height(25.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(label, color = Pc.SlideLabel, fontSize = 14.sp, modifier = Modifier.weight(1f), maxLines = 1)
+            Box(Modifier.size(50.dp, 18.dp).background(TrackFill), contentAlignment = Alignment.Center) {
+                Text(value, color = Pc.SlideValue, fontSize = 12.sp, maxLines = 1)
+            }
         }
         Box(
-            Modifier.fillMaxWidth().height(22.dp)
+            Modifier.fillMaxWidth().height(25.dp)
                 .pointerInput(Unit) {
                     detectTapGestures {
                         change((it.x / size.width).coerceIn(0f, 1f))
@@ -594,8 +598,8 @@ private fun ValueSlider(label: String, value: String, fraction: Float, onEnd: ()
                     val x = fraction.coerceIn(0f, 1f) * size.width
                     drawRect(Pc.SlideTrack, Offset(0f, y - h / 2f), Size(size.width, h))
                     drawRect(Pc.Accent, Offset(0f, y - h / 2f), Size(x, h))
-                    val knob = Size(16.dp.toPx(), 10.dp.toPx())
-                    drawRoundRect(Color.White, Offset((x - knob.width / 2f).coerceIn(0f, size.width - knob.width), y - knob.height / 2f), knob, CornerRadius(knob.height / 2f))
+                    val r = 7.dp.toPx()
+                    drawCircle(Color.White, r, Offset(x.coerceIn(r, size.width - r), y))
                 },
         )
     }
