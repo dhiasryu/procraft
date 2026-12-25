@@ -25,6 +25,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.ui.layout.LocalPinnableContainer
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -140,6 +144,12 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     // where the panel's box stands, to place the row that floats over it
     var origin by remember { mutableStateOf(Offset.Zero) }
     val rowGap = with(LocalDensity.current) { 1.dp.toPx() }
+    // a row held near the list's top or bottom scrolls it: how far it has gone since the row was taken up
+    val list = rememberLazyListState()
+    var listBox by remember { mutableStateOf(Rect.Zero) }
+    var scrolled by remember { mutableFloatStateOf(0f) }
+    val edge = with(LocalDensity.current) { 48.dp.toPx() }
+    val speed = with(LocalDensity.current) { 480.dp.toPx() }
 
     // An empty folder, as the original's button makes it. The engine only groups layers, and keeps a group whose
     // layers go: so a new layer is added, grouped, then taken out again, each step once the last one shows.
@@ -221,9 +231,16 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
 
     fun dragStart(l: LayerInfo) {
         swiped = null
-        val from = rows[l.id] ?: return
+        val at = rows[l.id] ?: return
         val unit = vm.movingWith(l) + l.id
-        val shown = vm.layers.filter { !vm.hidden(it) }.mapNotNull { row -> rows[row.id]?.let { row to it } }
+        val all = vm.layers.filter { !vm.hidden(it) }
+        val index = all.indexOfFirst { it.id == l.id }
+        // every row's place, those scrolled out of sight too: they are all one height, and the
+        // bounds of one cut off at the list's edge are only what shows of it
+        val height = rows.values.maxOf { it.height }
+        val top = if (at.height < height && at.top <= listBox.top + 1f) at.bottom - height else at.top
+        val from = Rect(at.left, top, at.right, top + height)
+        val shown = all.mapIndexed { i, row -> row to from.translate(0f, (i - index) * (height + rowGap)) }
         val rest = shown.filter { it.first.id !in unit }
         var y = shown.firstOrNull()?.second?.top ?: from.top
         val tops = rest.map { (_, r) ->
@@ -231,6 +248,7 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             y += r.height + rowGap
             top
         }
+        scrolled = 0f
         dragUnit = unit.toSet()
         moved = 0f
         onto = null
@@ -245,7 +263,7 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         val h = hold?.takeIf { it.id == l.id } ?: return
         moved += dy
         if (h.rest.isEmpty()) return
-        val y = h.from.center.y + moved
+        val y = h.from.center.y + moved + scrolled
         // several rows taken up: the list closes right up, no gap is held open
         val room = if (dragUnit.size > 1) 0f else h.from.height + rowGap
         fun topOf(i: Int) = h.tops[i] + if (i >= gapAt) room else 0f
@@ -299,6 +317,31 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         dragStop()
     }
 
+    LaunchedEffect(hold) {
+        val h = hold ?: return@LaunchedEffect
+        val held = vm.layers.firstOrNull { it.id == h.id } ?: return@LaunchedEffect
+        var last = withFrameNanos { it }
+        while (true) {
+            val now = withFrameNanos { it }
+            val seconds = (now - last) / 1e9f
+            last = now
+            // under the finger; only once the row has been taken toward that edge
+            val y = h.from.center.y + moved
+            val towards = when {
+                moved < 0f && y < listBox.top + edge -> (y - listBox.top - edge) / edge
+                moved > 0f && y > listBox.bottom - edge -> (y - listBox.bottom + edge) / edge
+                else -> 0f
+            }.coerceIn(-1f, 1f)
+            if (towards != 0f) {
+                val went = list.scrollBy(towards * speed * seconds)
+                if (went != 0f) {
+                    scrolled += went
+                    dragBy(held, 0f)
+                }
+            }
+        }
+    }
+
     // the current layer counts as selected already: the selection shows once a second one is
     val selecting = vm.anyPicked
     // the settings page is always the full panel
@@ -336,13 +379,19 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                     )
                     Box(Modifier.fillMaxWidth().height(1.dp).background(PanelLine))
                     val shown = vm.layers.filter { !vm.hidden(it) }
-                    LazyColumn(Modifier.heightIn(max = ListMax)) {
+                    LazyColumn(Modifier.heightIn(max = ListMax).onGloballyPositioned { listBox = it.boundsInWindow() }, state = list) {
                         itemsIndexed(shown, key = { _, l -> l.id.toLong() }) { _, l ->
                             val h = hold
                             val held = h?.id == l.id
                             val dragging = l.id in dragUnit
                             val many = dragUnit.size > 1
                             DisposableEffect(l.id) { onDispose { rows.remove(l.id) } }
+                            // the held row stays composed when scrolled past, or its gesture would end
+                            val pinnable = LocalPinnableContainer.current
+                            DisposableEffect(held, pinnable) {
+                                val pin = if (held) pinnable?.pin() else null
+                                onDispose { pin?.release() }
+                            }
                             // the other rows close up where the taken ones were and open a gap where they will land
                             val i = h?.rest?.indexOfFirst { it.first.id == l.id } ?: -1
                             val aside = if (h != null && i >= 0 && !many) {
@@ -385,7 +434,7 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                                     // the small panel's rows are thumbnails only
                                     vm, if (pinned) l.copy(name = "", opacity = 1f) else l, dragging,
                                     open = swiped == l.id,
-                                    shift = { if (hold?.id == l.id) moved else 0f },
+                                    shift = { if (hold?.id == l.id) moved + scrolled else 0f },
                                     // the places are those from before the rows were taken up
                                     onPos = { if (hold == null) rows[l.id] = it },
                                     onTap = {

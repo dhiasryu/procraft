@@ -61,3 +61,6 @@ Bagian ini menggantikan daftar "Yang dikerjakan" dan "Belum" di atas bila berbed
 
 - Semua jalur `Panel.LAYERS` (pintasan, menu cepat, dialog layer terkunci) kini membuka `PaintLayerPanel`; jendela layer lama yang mengambang ditutup.
 - Aksen panel layer dan top bar editor pakai `Pc.Accent` (bukan biru).
+
+## 2026-12-25 — Gulung otomatis saat menyeret layer
+- `ui/PaintLayerPanel.kt`: daftar menggulung saat baris diseret ke tepi atas/bawah (48dp); baris yang dipegang di-pin agar gesturnya tidak putus. Belum dikompilasi lokal.
