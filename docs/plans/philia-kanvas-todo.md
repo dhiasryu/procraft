@@ -44,7 +44,7 @@ Tanda: `[x]` selesai, `[ ]` belum, `[~]` sebagian atau perkiraan.
 - [x] Menu tool (ketuk tool = jalan) dengan titik tiga (`ic_dailog_setting`) yang membuka panel "Customize Toolbar Shortcuts" (switch per tool, tombol X, seret tahan untuk urut). Pilihan tersimpan di prefs `paint_bar` (`order`, `on`). Default aktif: Import, Symmetry, Guides, 3D.
 - [x] Slider ukuran (S) dan opacity (O) ala asli (lintasan 24dp, jempol cincin berhuruf), panel preset (ketuk angka; tombol + simpan/hapus; berlaku juga untuk opacity); panah ◀ ▶ ukuran = 1 piksel.
 - [x] Tombol empat kotak di luar guliran; jarak seragam 12dp; aksi tahan lama dihapus (asli tidak punya).
-- [ ] Tool yang baru tampil pesan "not available yet": Reference, Willow Leaf, Gradient Fill, Animation, Import, 3D. Dikerjakan bersama sub-fase terkait (Reference: 4e; Willow Leaf: 4b; Gradient: 4e; Animation dan Import: 4i; 3D: 4j).
+- [ ] Tool yang baru tampil pesan "not available yet": Willow Leaf, Animation, Import, 3D. Dikerjakan bersama sub-fase terkait (Willow Leaf: 4b; Animation dan Import: 4i; 3D: 4j).
 - [~] Ikon Symmetry (`ic_symmetry_lock`) dan Guides (`ic_persp_grid`) hanya tebakan; cocokkan dengan app asli. Ikon Shape digambar kotak karena tidak ada file ikon.
 - [ ] Angka preset opacity: asli menampilkan persen (sudah), ukuran piksel (sudah). Cek apakah angka ukuran asli sama dengan piksel kanvas atau piksel layar.
 - [ ] Mode lain top bar (`bg_left_view`), bar sudah ada tetapi varian terang belum dicek penuh.
@@ -111,14 +111,22 @@ Butuh engine (baru tampilan):
 - [ ] Onion skin (menunggu 4i), tag warna, unify layer visibility, "Disable mask".
 
 ### Fase 4e: seleksi, transformasi, referensi, gradien
+
+**Status: DITUTUP oleh Ias 2026-12-25.** Sisa di bawah dikerjakan nanti. Rincian per perubahan: `catatan/fase-4e.md`.
+
 **Survei XML (tanpa kode):**
 - `layout_xuanqu_setting_view`: dua panel. `view1` 280dp (seleksi): saklar tongkat ajaib (`magic_stick_sampler_switch_view`), tombol bentuk (lasso, `ic_xuan_qu`) dan tambah (`ic_xuanqu_add`), lalu teks Invert, Copy, Cut, Setting. `view2` 415dp (transformasi): saklar, menu deformasi, Create canvas, Align, Interpolation, Flip horizontal/vertical, Reset, Cancel, OK.
 - `layout_xuanqu_more_setting`: menu kecil (Invert, saklar Sawtooth optimize). `layout_xuanqu_move`: empat kotak panah (kiri, atas, kanan, bawah) untuk geser halus. `layout_xuanqu_select`: daftar pilihan.
 - Reference: `layout_pic_reference`. Gradient: `layout_gradient_opt`, `layout_gradient_map`, `item_gradient`, `dialog_gradient_fill_guide`.
 - Screenshot yang dibutuhkan (nama `f4e-...` di `docs/screenshots/asli/`): panel seleksi terbuka, panel transformasi, panel Reference, panel Gradient Fill.
-- [x] Bar seleksi (`PaintSelectionBar.kt`), bar transformasi (`PaintTransformBar.kt`), tombol Reference (jendela Philia), bar Gradient (`PaintGradientBar.kt`, tampilan saja).
-- [~] Gradient Fill (2026-12-24, menunggu cek build): seret di kanvas, Linear/Radial, cakupan 3 lapisan, warna (ke bening, ke putih, daftar gradien Gradient Map).
-- [~] Sisa 4e: Cut seleksi (sudah 2026-12-23), geser halus transformasi (sudah 2026-12-23), New layer (sudah, menunggu cek), penyamaan jendela Reference dengan asli (sudah 2026-12-23, menunggu cek); crop tidak ada di bar asli.
+- [x] Bar seleksi, bar transformasi, jendela Reference, Gradient Fill (garis digambar GPU, Settings gaya baru), Copy/Cut langsung ke transformasi.
+
+Sisa:
+- [ ] Gradient: titik warna tengah yang digeser langsung di garis, eyedropper di panel warna, dialog panduan (`dialog_gradient_fill_guide`).
+- [ ] Seleksi: pilihan "Brush" seperti app asli (cek dulu apakah engine/Philia sudah punya).
+- [ ] Transformasi: tombol "Create canvas" (cek apakah New layer sudah mewakili).
+- [ ] Tes Rust lasso lama disesuaikan.
+- [ ] Transformasi terasa lambat (Fase 9).
 
 ### Fase 4f: filter dan kurva
 - [ ] `FilterActivity`, `layout_filter_setting`, `layout_filter_pattern`.

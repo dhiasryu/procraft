@@ -102,3 +102,6 @@
 - Garis gradient dan titik ujungnya kini digambar kanvas (`set_gradient_line`, memakai jalur garis panduan), bukan lapisan Compose, supaya tidak goyang saat geser/zoom.
 - Settings gradient kini panel sendiri bergaya bar cat (susunan `layout_gradient_map`); panel Gradient Map dikembalikan seperti semula.
 - Belum dikompilasi lokal; perlu cek di HP.
+
+## 2026-12-25 — Fase 4e DITUTUP
+- Ias mengonfirmasi masalah selesai. Sisa dicatat di `docs/plans/philia-kanvas-todo.md`.

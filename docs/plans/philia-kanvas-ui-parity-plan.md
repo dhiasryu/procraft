@@ -25,7 +25,7 @@ Daftar kerja lengkap (centang per butir, aturan, fakta teknis): `docs/plans/phil
 | 4b | Panel kuas + kuas bawaan apk-artwork | Ditutup pengguna 2026-12-24. Sisa dikerjakan nanti: Ribbon dan beberapa baris setelan, parameter yang belum dipetakan, bentuk/grain, Willow Leaf, uji impor |
 | 4c | Panel warna | Tahap 1-5 (posisi, 5 tab, 310dp, menu bentuk, kartu warna); sisa: ikon tetes, centang default, menu set, setelan warna |
 | 4d | Layer dan history | Sebagian. Panel layer: tampilan, pin, folder, geser, seret ke folder, setelan dan ikon asli sudah. Build sudah bersih (laporan pengguna 2026-12-24); mask di samping layer perlu dicoba di perangkat. Belum: gulung saat seret, tombol + layer plugin/filter, angkat ke luar panel, jepit gabung, riwayat. Butuh engine: onion skin, tag warna, unify visibility, disable mask |
-| 4e | Seleksi, transformasi, referensi, gradien | Kode selesai (termasuk Gradient Fill, cut, geser); menunggu cek |
+| 4e | Seleksi, transformasi, referensi, gradien | DITUTUP 2026-12-25 (sisa kecil di todo) |
 | 4f | Filter dan kurva | Sedang dikerjakan: menu Filter baru, menu mode layer/kuas, slider filter dan plugin (`catatan/fase-4f.md`) |
 | 4g-4j | Teks, simetri/perspektif, GIF/ekspor, 3D | Belum |
 | 5-7 | Pengaturan (tema manual), Profil, layar lain | Belum |
