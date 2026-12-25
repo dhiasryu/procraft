@@ -142,3 +142,46 @@ fn fs_box(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
     }
     return vec4<f32>(color * alpha, alpha);
 }
+
+// The drawing guide's lines and dots: capsules round a segment, in window pixels.
+struct GuideIn {
+    @location(0) clip: vec2<f32>,
+    @location(1) at: vec2<f32>,
+    @location(2) a: vec2<f32>,
+    @location(3) b: vec2<f32>,
+    @location(4) half_width: f32,
+    @location(5) color: vec4<f32>,
+}
+
+struct GuideOut {
+    @builtin(position) pos: vec4<f32>,
+    @location(0) at: vec2<f32>,
+    @location(1) a: vec2<f32>,
+    @location(2) b: vec2<f32>,
+    @location(3) half_width: f32,
+    @location(4) color: vec4<f32>,
+}
+
+@vertex
+fn vs_guide(v: GuideIn) -> GuideOut {
+    return GuideOut(vec4<f32>(v.clip, 0.0, 1.0), v.at, v.a, v.b, v.half_width, v.color);
+}
+
+fn guide_cover(i: GuideOut) -> f32 {
+    let along = i.b - i.a;
+    let h = clamp(dot(i.at - i.a, along) / max(dot(along, along), 1e-6), 0.0, 1.0);
+    return clamp(i.half_width - distance(i.at, i.a + along * h) + 0.5, 0.0, 1.0) * i.color.a;
+}
+
+@fragment
+fn fs_guide(i: GuideOut) -> @location(0) vec4<f32> {
+    let a = guide_cover(i);
+    return vec4<f32>(i.color.rgb * a, a);
+}
+
+// (for a target that encodes sRGB itself)
+@fragment
+fn fs_guide_linear(i: GuideOut) -> @location(0) vec4<f32> {
+    let a = guide_cover(i);
+    return vec4<f32>(srgb_to_linear(i.color.rgb) * a, a);
+}

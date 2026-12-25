@@ -327,6 +327,45 @@ impl State {
         }
     }
 
+    /// The guide as the canvas draws it (canvas pixels): its lines while it is on or edited, and
+    /// the handles of a guide being edited (the ruler's are the app's).
+    pub(crate) fn guide_strokes(&self) -> Vec<procraft_gpu::GuideStroke> {
+        let editing = self.guide_before.is_some();
+        if !self.doc.guide.on && !editing {
+            return Vec::new();
+        }
+        let mut g = self.doc.guide.clone();
+        g.radial = self.hooks.as_ref().and_then(|hooks| hooks.radial_segments()).or(g.radial);
+        let look = g.look();
+        let density = self.interface_scale();
+        let [red, green, blue] = bar_color(look.color);
+        let color = [red, green, blue, look.opacity];
+        let half = (0.25 + 1.5 * look.thickness) * density * 0.5;
+        let mut out: Vec<procraft_gpu::GuideStroke> = g
+            .lines(self.doc.width(), self.doc.height())
+            .into_iter()
+            .map(|(a, b)| ([[a.x, a.y], [b.x, b.y]], half, color))
+            .collect();
+        if editing && g.kind != GuideKind::Ruler {
+            let mut node = |at: [f32; 2], fill: [f32; 4]| {
+                out.push(([at, at], 8.0 * density, [1.0; 4]));
+                out.push(([at, at], 6.0 * density, fill));
+            };
+            let blue = [0.04, 0.52, 1.0, 1.0];
+            if g.kind == GuideKind::Perspective {
+                for v in &g.vanishing {
+                    node([v[0], v[1]], blue);
+                }
+            } else {
+                let c = Vec2::new(g.centre[0], g.centre[1]);
+                let turn = c + Vec2::new(g.angle.sin(), -g.angle.cos()) * c.y.max(1.0);
+                node([turn.x, turn.y], [0.19, 0.82, 0.35, 1.0]);
+                node([c.x, c.y], blue);
+            }
+        }
+        out
+    }
+
     fn to_canvas_point(&self, x: f32, y: f32) -> Option<Vec2> {
         self.view?.screen_to_canvas(Vec2::new(x, y)).filter(|p| p.is_finite())
     }

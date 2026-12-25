@@ -9,7 +9,8 @@ use procraft_gpu::{Backdrop, Gpu, SelectionLook, Stripes, Target, wgpu};
 
 use crate::selection::SelectionDisplay;
 use crate::{
-    ANT_PERIOD_PT, BACKDROP_SIGMA_PT, DIM_COVERAGE, SELECTION_FILL, SELECTION_TINT, STRIPE_COVERAGE, STRIPE_PERIOD_PT, STRIPE_SPEED_PT, State,
+    ANT_PERIOD_PT, BACKDROP_SIGMA_PT, DIM_COVERAGE, SELECTION_FILL, SELECTION_TINT, STRIPE_COVERAGE, STRIPE_PERIOD_PT,
+    STRIPE_SPEED_PT, State,
 };
 
 impl State {
@@ -171,21 +172,27 @@ impl State {
         let flat = !self.scene_shown() && self.sphere.is_none();
         let crisp_from = self.crisp_from(self.display_scale);
         // the transform's box is drawn with the canvas (a warp's mesh is drawn by the app)
-        let handles = self.transform_box().filter(|_| flat && self.transform_mode != procraft_engine::transform::TransformMode::Warp).and_then(|b| {
-            let m = to_screen?;
-            let density = self.interface_scale();
-            let s = crate::transform::screen_box(b.corners, vec![m.a, m.b, m.c, m.d, m.e, m.f], density)?;
-            let [x0, y0, x1, y1, x2, y2, x3, y3] = s.corners[..] else { return None };
-            let [rx, ry] = s.rotate[..] else { return None };
-            let [tx, ty] = s.turn[..] else { return None };
-            Some(([[x0, y0], [x1, y1], [x2, y2], [x3, y3], [rx, ry], [tx, ty]], density))
-        });
+        let handles = self
+            .transform_box()
+            .filter(|_| flat && self.transform_mode != procraft_engine::transform::TransformMode::Warp)
+            .and_then(|b| {
+                let m = to_screen?;
+                let density = self.interface_scale();
+                let s = crate::transform::screen_box(b.corners, vec![m.a, m.b, m.c, m.d, m.e, m.f], density)?;
+                let [x0, y0, x1, y1, x2, y2, x3, y3] = s.corners[..] else { return None };
+                let [rx, ry] = s.rotate[..] else { return None };
+                let [tx, ty] = s.turn[..] else { return None };
+                Some(([[x0, y0], [x1, y1], [x2, y2], [x3, y3], [rx, ry], [tx, ty]], density))
+            });
+        let guide_lines = if flat { self.guide_strokes() } else { Vec::new() };
         if let Some(canvas) = self.canvas.as_mut() {
+            canvas.set_guide_lines(guide_lines);
             canvas.set_transform_box(handles);
             canvas.set_fill_preview(fill_preview.filter(|_| flat));
             // the line where the selection fades out, while its feathering is dragged
             canvas.set_selection_edge(
-                (self.feather_edge || (self.selection_display == SelectionDisplay::Dim && self.selection_before.is_none()))
+                (self.feather_edge
+                    || (self.selection_display == SelectionDisplay::Dim && self.selection_before.is_none()))
                     && self.selection.is_some()
                     && self.transform.is_none(),
             );

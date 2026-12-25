@@ -1025,6 +1025,26 @@ pub struct Stripes {
     pub coverage: f32,
 }
 
+/// A line of the drawing guide (or a dot, its ends the same): its ends in canvas pixels, half its
+/// width in window pixels and its straight sRGB colour with alpha.
+pub type GuideStroke = ([[f32; 2]; 2], f32, [f32; 4]);
+
+/// A corner of a guide line's quad.
+#[repr(C)]
+#[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
+struct GuideVertex {
+    clip: [f32; 2],
+    at: [f32; 2],
+    a: [f32; 2],
+    b: [f32; 2],
+    half: f32,
+    color: [f32; 4],
+}
+
+const GUIDE_ATTRIBUTES: [wgpu::VertexAttribute; 6] = wgpu::vertex_attr_array![
+    0 => Float32x2, 1 => Float32x2, 2 => Float32x2, 3 => Float32x2, 4 => Float32, 5 => Float32x4
+];
+
 #[repr(C)]
 #[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
 struct SelectionUniform {
@@ -3952,6 +3972,8 @@ struct ScreenPipelines {
     border: HashMap<wgpu::TextureFormat, wgpu::RenderPipeline>,
     /// The transform's box.
     transform_box: HashMap<wgpu::TextureFormat, wgpu::RenderPipeline>,
+    /// The drawing guide's lines.
+    guide: HashMap<wgpu::TextureFormat, wgpu::RenderPipeline>,
 }
 
 pub struct Canvas {
@@ -4306,6 +4328,8 @@ pub struct Canvas {
     /// The transform's box to draw over the canvas: its corners, rotate node and turn node
     /// (window pixels), and the pixels a point.
     transform_box: Option<([[f32; 2]; 6], f32)>,
+    /// The drawing guide's lines and dots (see [`Canvas::set_guide_lines`]).
+    guide_lines: Vec<GuideStroke>,
     /// Counts the undo steps ever made, so that a change since some moment shows.
     steps_made: u64,
     /// Whether the pixels each step changes (other than a stroke's) are kept to be taken (see
@@ -4837,6 +4861,7 @@ impl Canvas {
             fill_preview: None,
             selection_edge: false,
             transform_box: None,
+            guide_lines: Vec::new(),
             steps_made: 0,
             noting_steps: false,
             note_stroke: false,
@@ -8391,6 +8416,12 @@ impl Canvas {
     /// look, or alone where it has none (Color Fill's fill showing it).
     pub fn set_selection_edge(&mut self, shown: bool) {
         self.selection_edge = shown;
+    }
+
+    /// The drawing guide to draw from now on, over the canvas in the same frame, so it never lags
+    /// behind a view being moved or zoomed.
+    pub fn set_guide_lines(&mut self, lines: Vec<GuideStroke>) {
+        self.guide_lines = lines;
     }
 
     /// The transform's box to draw from now on (none: no box).
@@ -14597,6 +14628,7 @@ impl Canvas {
             veil: veil_pipelines,
             border: border_pipelines,
             transform_box: box_pipelines,
+            guide: guide_pipelines,
             ..
         } = &mut self.screen;
         let pipeline = display.entry(target.format).or_insert_with(|| {
@@ -14881,6 +14913,79 @@ impl Canvas {
             pass.set_pipeline(pipeline);
             pass.set_bind_group(1, &self.uniform_bind, &[offset]);
             pass.draw(0..3, 0..1);
+        }
+
+        // the drawing guide, placed by this frame's own view
+        if !self.guide_lines.is_empty() {
+            let mut vertices = Vec::with_capacity(self.guide_lines.len() * 6);
+            for &([from, to], half, color) in &self.guide_lines {
+                let at = |p: [f32; 2]| target.to_screen.apply(procraft_engine::geom::Vec2::new(p[0], p[1]));
+                let (a, b) = (at(from), at(to));
+                let (dx, dy) = (b.x - a.x, b.y - a.y);
+                let long = dx.hypot(dy);
+                let (ux, uy) = if long > 1e-3 { (dx / long, dy / long) } else { (1.0, 0.0) };
+                // a pixel to spare for anti-aliasing
+                let reach = half + 1.0;
+                let corner = |end: procraft_engine::geom::Vec2, along: f32, across: f32| {
+                    let w = procraft_engine::geom::Vec2::new(
+                        end.x + (ux * along - uy * across) * reach,
+                        end.y + (uy * along + ux * across) * reach,
+                    );
+                    let clip = to_clip.apply(w);
+                    let [r, g, bl] = convert_colour([color[0], color[1], color[2]], target.convert);
+                    GuideVertex {
+                        clip: [clip.x, clip.y],
+                        at: [w.x, w.y],
+                        a: [a.x, a.y],
+                        b: [b.x, b.y],
+                        half,
+                        color: [r, g, bl, color[3]],
+                    }
+                };
+                let quad = [corner(a, -1.0, -1.0), corner(b, 1.0, -1.0), corner(b, 1.0, 1.0), corner(a, -1.0, 1.0)];
+                let [p0, p1, p2, p3] = quad;
+                vertices.extend_from_slice(&[p0, p1, p2, p0, p2, p3]);
+            }
+            let buffer =
+                buffer_init(device, "guide lines", bytemuck::cast_slice(&vertices), wgpu::BufferUsages::VERTEX);
+            let pipeline = guide_pipelines.entry(target.format).or_insert_with(|| {
+                let entry = if srgb { "fs_guide_linear" } else { "fs_guide" };
+                crate::render_pipeline(
+                    device,
+                    &wgpu::RenderPipelineDescriptor {
+                        label: Some("drawing guide"),
+                        layout: None,
+                        vertex: wgpu::VertexState {
+                            module: selection_module,
+                            entry_point: Some("vs_guide"),
+                            compilation_options: Default::default(),
+                            buffers: &[Some(wgpu::VertexBufferLayout {
+                                array_stride: size_of::<GuideVertex>() as u64,
+                                step_mode: wgpu::VertexStepMode::Vertex,
+                                attributes: &GUIDE_ATTRIBUTES,
+                            })],
+                        },
+                        primitive: wgpu::PrimitiveState::default(),
+                        depth_stencil: None,
+                        multisample: wgpu::MultisampleState::default(),
+                        fragment: Some(wgpu::FragmentState {
+                            module: selection_module,
+                            entry_point: Some(entry),
+                            compilation_options: Default::default(),
+                            targets: &[Some(wgpu::ColorTargetState {
+                                format: target.format,
+                                blend: Some(PREMULTIPLIED_OVER),
+                                write_mask: wgpu::ColorWrites::ALL,
+                            })],
+                        }),
+                        multiview_mask: None,
+                        cache: kept,
+                    },
+                )
+            });
+            pass.set_pipeline(pipeline);
+            pass.set_vertex_buffer(0, buffer.slice(..));
+            pass.draw(0..u32::try_from(vertices.len()).unwrap_or(0), 0..1);
         }
 
         // the predicted tail of a painting stroke, over the canvas

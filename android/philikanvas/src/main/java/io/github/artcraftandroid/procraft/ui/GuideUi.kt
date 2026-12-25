@@ -100,36 +100,20 @@ private val BAR = listOf(
     0xFFD97644, 0xFFDA574A, 0xFFDC414D, 0xFFE53D71, 0xFFEC36AB, 0xFFF534DE, 0xFFF55CF9, 0xFFFB92FD, 0xFFFCCAFF, 0xFFE8E1E9,
 ).map { Color(it) }
 
-/** The drawing guide's lines over the canvas while it is on (and its handles while editing). */
+/** The ruler's two points over the canvas. The guide's lines and other handles are drawn with the canvas itself. */
 @Composable
 fun GuideOverlay(vm: CanvasViewModel) {
     val g = vm.guide ?: return
-    if (!g.on && !vm.guideEditing) return
+    // shown as it is drawn with, so that its direction can be set without opening the editor
+    if (g.kind != GuideType.RULER || !g.on) return
     val density = androidx.compose.ui.platform.LocalDensity.current.density
-    val color = Color(g.color.getOrElse(0) { 0f }, g.color.getOrElse(1) { 0f }, g.color.getOrElse(2) { 0f }, g.opacity)
     Canvas(Modifier.fillMaxSize()) {
-        val width = (0.25f + 1.5f * g.thickness) * density
-        val l = g.lines
-        for (i in 0 until l.size / 4) {
-            drawLine(color, Offset(l[i * 4], l[i * 4 + 1]), Offset(l[i * 4 + 2], l[i * 4 + 3]), width)
+        fun node(at: Offset, fill: Color) {
+            drawCircle(Color.White, 8.dp.toPx(), at)
+            drawCircle(fill, 6.dp.toPx(), at)
         }
-        // the editor shows its handles; the ruler shows its two points as it is drawn with, so
-        // that its direction can be set without opening the editor
-        if (vm.guideEditing || (g.kind == GuideType.RULER && g.on)) {
-            fun node(at: Offset, fill: Color) {
-                drawCircle(Color.White, 8.dp.toPx(), at)
-                drawCircle(fill, 6.dp.toPx(), at)
-            }
-            if (g.kind == GuideType.PERSPECTIVE) {
-                for (i in 0 until g.vanishing.size / 2) node(Offset(g.vanishing[i * 2], g.vanishing[i * 2 + 1]), GuideNodeCentre)
-            } else if (g.kind == GuideType.RULER) {
-                node(io.github.artcraftandroid.procraft.canvas.rulerTurnPoint(g, density), GuideNodeTurn)
-                node(Offset(g.centre[0], g.centre[1]), GuideNodeCentre)
-            } else {
-                node(Offset(g.handle[0], g.handle[1]), GuideNodeTurn)
-                node(Offset(g.centre[0], g.centre[1]), GuideNodeCentre)
-            }
-        }
+        node(io.github.artcraftandroid.procraft.canvas.rulerTurnPoint(g, density), GuideNodeTurn)
+        node(Offset(g.centre[0], g.centre[1]), GuideNodeCentre)
     }
 }
 

@@ -45,7 +45,7 @@ pub use canvas::{
     most_resident, read_texture, start_reading, textures_bytes,
 };
 pub use canvas::{
-    CanvasPaper, CarryFault, GREY_LOOK, PYRAMID_LEVELS, SPARSE_TILE_SIDE, STROKES_AT_ONCE, ViewLook,
+    CanvasPaper, CarryFault, GREY_LOOK, GuideStroke, PYRAMID_LEVELS, SPARSE_TILE_SIDE, STROKES_AT_ONCE, ViewLook,
     parked_tile_counts, pyramid_levels,
 };
 pub use choice::{
