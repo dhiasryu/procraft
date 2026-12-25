@@ -91,9 +91,9 @@ Belum:
 
 ### Fase 4d: layer dan riwayat
 
-**Status 2026-12-24:** panel layer sebagian besar selesai; build merah sejak `0feaa5e`; riwayat belum. Rincian: `catatan/fase-4d.md` ("Status terkini").
+**Status 2026-12-24:** panel layer sebagian besar selesai; build sudah bersih (laporan Ias); riwayat belum. Rincian: `catatan/fase-4d.md` ("Status terkini").
 
-Selesai (kecuali yang disebut di "Belum"):
+Selesai:
 - [x] Panel layer ala asli (`ui/PaintLayerPanel.kt`, `PaintLayerRow.kt`, `PaintLayerIcons.kt`): ukuran, panah, garis di samping mata, thumbnail kotak-kotak, ikon asli (`apk_*`, disalin `android/settings.gradle.kts`).
 - [x] Pin (panel kecil, status diingat) dan folder kosong dari tombol folder.
 - [x] Geser kiri (Duplicate, Delete) dan geser kanan (pilih; menu muncul mulai layer ke-2).
@@ -101,8 +101,7 @@ Selesai (kecuali yang disebut di "Belum"):
 - [x] Setelan layer sesuai daftar asli: blend, opacity, salin, bersihkan, nama, hapus, flip, referensi, gabung ke bawah, mask, seleksi, alpha lock, clipping, filter.
 
 Belum:
-- [ ] Build gagal setelah `0feaa5e` (thumbnail mask di samping layer induk, `PaintLayerRow.kt`). Pesan error belum didapat.
-- [ ] Mask di samping layer induk: kode sudah ada, belum lolos build. Ikon rantai (`layer_mask_link`) belum.
+- [~] Mask di samping layer induk: kode ada dan build bersih; perlu dicoba di HP. Ikon rantai (`layer_mask_link`) belum.
 - [ ] Daftar ikut menggulung saat layer diseret ke ujung.
 - [ ] Tombol + untuk layer plugin dan layer filter.
 - [ ] Angkat layer ke luar panel; jepit dua baris untuk gabung.
