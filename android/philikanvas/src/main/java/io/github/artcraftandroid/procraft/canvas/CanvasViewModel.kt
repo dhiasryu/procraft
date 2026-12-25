@@ -200,8 +200,7 @@ internal fun pendingBrushFileName(stamp: Long, name: String): String {
 /** A clip of a picture: one of the kinds of thing it says it holds is an image. */
 private fun isPicture(kinds: android.content.ClipDescription) = (0 until kinds.mimeTypeCount).any { kinds.getMimeType(it).startsWith("image/") }
 
-/** Gradient Fill's own colours: the colour fading to see-through, or to white. */
-internal /** What the paint bucket does with a touch. */
+/** What the paint bucket does with a touch. */
 enum class BucketMode(val label: String, val erases: Boolean = false, val stroked: Boolean = false) {
     FILL("Fill"),
     LASSO("Lasso fill", stroked = true),
@@ -210,7 +209,8 @@ enum class BucketMode(val label: String, val erases: Boolean = false, val stroke
     LASSO_ERASE("Lasso erase", erases = true, stroked = true),
 }
 
-const val GRADIENT_TO_CLEAR = -1
+/** Gradient Fill's own colours: the colour fading to see-through, or to white. */
+internal const val GRADIENT_TO_CLEAR = -1
 internal const val GRADIENT_TO_WHITE = -2
 
 /** The undo step's name, as crates/core gradient_fill.rs names it. */

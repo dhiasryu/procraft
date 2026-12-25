@@ -50,7 +50,7 @@ import io.github.artcraftandroid.procraft.core.GradientScope
 import kotlin.math.roundToInt
 
 private val Fill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF2F2F2F)
-private val Tab get() = if (Pc.light) Color(0xFFE0E0E0) else Color(0xFF3A3A3A)
+private val BarTrack get() = if (Pc.light) Color(0xFFE0E0E0) else Color(0xFF3A3A3A)
 private val Text1 get() = if (Pc.light) Color(0xFF444444) else Color(0xFFDDDDDD)
 
 /** The bucket's bottom bar, as the original's: what the area is found on, what a touch does, and Settings. */
@@ -68,7 +68,7 @@ fun PaintBucketBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                 Modifier.padding(top = 6.dp).width(320.dp).clip(RoundedCornerShape(8.dp)).background(Fill)
                     .pointerInput(Unit) { detectTapGestures { } }.padding(horizontal = 11.dp, vertical = 7.dp),
             ) {
-                Row(Modifier.fillMaxWidth().height(28.dp).clip(RoundedCornerShape(5.dp)).background(Tab)) {
+                Row(Modifier.fillMaxWidth().height(28.dp).clip(RoundedCornerShape(5.dp)).background(BarTrack)) {
                     listOf(
                         GradientScope.CURRENT_LAYER to "Current layer",
                         GradientScope.REFERENCE_LAYER to "Reference",
@@ -138,7 +138,7 @@ private fun Setting(vm: CanvasViewModel, label: String, shown: String, value: In
             onValueChange = { onChange(it.roundToInt()) },
             onValueChangeFinished = { vm.refillBucket() },
             valueRange = range.first.toFloat()..range.last.toFloat(),
-            colors = SliderDefaults.colors(thumbColor = Pc.Accent, activeTrackColor = Pc.Accent, inactiveTrackColor = Tab),
+            colors = SliderDefaults.colors(thumbColor = Pc.Accent, activeTrackColor = Pc.Accent, inactiveTrackColor = BarTrack),
             modifier = Modifier.height(28.dp),
         )
     }
