@@ -105,7 +105,8 @@ internal const val PAINT_FRAME = true
  * model's panel, so the first adjustments menu never comes up with it.
  */
 private var paintFiltersOpen by mutableStateOf(false)
-
+/** Opens the photo picker for the bar's Import button; set while PaintChrome is shown. */
+private var importPicture: (() -> Unit)? = null
 /** The editor's frame, over the canvas: the top bar at the right and the left bar. */
 @Composable
 fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
@@ -157,6 +158,28 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     val oldLayers = vm.floatingWindow(io.github.artcraftandroid.procraft.core.FloatingPanel.LAYERS) != null
     LaunchedEffect(oldLayers) {
         if (oldLayers) vm.closeFloating(io.github.artcraftandroid.procraft.core.FloatingPanel.LAYERS)
+    }
+        // Import: a picture from the gallery, on a new layer, ready to transform
+    val picturePicker = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia(),
+    ) { uri ->
+        if (uri != null) {
+            if (vm.transforming) vm.endTransform(true)
+            vm.insertPicture(uri)
+        }
+    }
+    DisposableEffect(picturePicker) {
+        importPicture = {
+            layersOpen = false
+            vm.leaveAdjustment()
+            vm.closePanels()
+            picturePicker.launch(
+                androidx.activity.result.PickVisualMediaRequest(
+                    androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly,
+                ),
+            )
+        }
+        onDispose { importPicture = null }
     }
     // the list does not stay open for the next artwork
     DisposableEffect(Unit) { onDispose { paintFiltersOpen = false } }
@@ -375,7 +398,8 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
                 vm.gradientOpen = !vm.gradientOpen
                 if (vm.gradientOpen) vm.showNotice("Drag on the canvas to fill with a gradient")
             }
-            LEAF, ANIMATION, IMPORT, THREE_D -> vm.showNotice("$label is not available yet")
+            IMPORT -> importPicture?.invoke()
+            LEAF, ANIMATION, THREE_D -> vm.showNotice("$label is not available yet")
         }
     }
 
