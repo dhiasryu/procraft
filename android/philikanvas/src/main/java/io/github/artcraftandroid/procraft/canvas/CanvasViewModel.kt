@@ -1428,6 +1428,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** The colours picked at the line's two ends (0xRRGGBB), over the chosen ones; none until picked. */
     var gradientStartRgb by mutableStateOf<Int?>(null)
     var gradientEndRgb by mutableStateOf<Int?>(null)
+    /** How strong the whole fill is (0..1). */
+    var gradientOpacity by mutableStateOf(1f)
     var gradientStartAlpha by mutableStateOf<Float?>(null)
     var gradientEndAlpha by mutableStateOf<Float?>(null)
 
@@ -1478,7 +1480,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The gradient fill's colours as the core takes them: position, red, green, blue, alpha each. */
     private fun gradientFillStops(): List<Float> = gradientFillColours().flatMap { (at, rgb, alpha) ->
-        listOf(at, ((rgb shr 16) and 0xFF) / 255f, ((rgb shr 8) and 0xFF) / 255f, (rgb and 0xFF) / 255f, alpha)
+        listOf(at, ((rgb shr 16) and 0xFF) / 255f, ((rgb shr 8) and 0xFF) / 255f, (rgb and 0xFF) / 255f, alpha * gradientOpacity)
     }
 
     /** The gradient laid and still being set: its line (canvas pixels, so it follows the view) and layer. None once kept. */
@@ -1488,22 +1490,11 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
 
     /** A new line dragged from window point [from] to [to]: it takes the place of the one being set. */
     fun fillGradient(start: Offset, end: Offset) {
-        val from = onCanvas(start)
-        val to = onCanvas(end)
         takeBackGradient()
         // (says why, when the layer takes no paint)
-        if (currentTakesChanges(paint = true)) layGradient(from, to)
+        if (currentTakesChanges(paint = true)) layGradient(start, end)
         refresh()
         if (layersShown) refreshThumbnails()
-    }
-
-    /** Window point [p] held inside the canvas (the gradient's line does not leave it). */
-    fun onCanvas(p: Offset): Offset {
-        val (w, h) = canvasSize()
-        val at = windowToCanvas(p)
-        if (w <= 0 || h <= 0 || at == null) return p
-        // (half a pixel in: the very edge is off the canvas)
-        return canvasToWindow(Offset(at.x.coerceIn(0.5f, w - 0.5f), at.y.coerceIn(0.5f, h - 0.5f)))
     }
 
     /** The gradient being set laid again, as the settings now say. */
@@ -10707,6 +10698,28 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     fun invertSelection() {
         session?.selectInvert()
         selectionChanged()
+    }
+
+    /**
+     * Copy or ([cut]) Cut of the selection bar, as the original does them: what is selected goes to
+     * a new layer and the transform tool opens on it. A cut takes it off the layer it was on.
+     */
+    fun selectionToTransform(cut: Boolean) {
+        val s = session ?: return
+        if (cut) {
+            val image = layerCut() ?: return
+            if (s.pasteFromSelection(image) == null) {
+                message = noRoom()
+                return
+            }
+        } else if (s.copySelectionToLayer() == null) {
+            return
+        }
+        s.selectNone()
+        selectionChanged()
+        refresh()
+        if (layersShown) refreshThumbnails()
+        if (!transforming) toggleTransform()
     }
 
     fun copySelectionToLayer() {

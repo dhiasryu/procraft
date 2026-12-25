@@ -551,32 +551,43 @@ private val CurveMenuFill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xF
  * it, a hold offers Delete and Duplicate, "+" makes a new one), or the gradient being edited.
  */
 @Composable
-fun GradientMapPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
+fun GradientMapPanel(
+    vm: CanvasViewModel,
+    modifier: Modifier = Modifier,
+    title: String = "Gradient Map",
+    chosen: Int = vm.gradientIndex,
+    onChoose: (Int) -> Unit = vm::chooseGradient,
+    /** Choices ahead of the library, each a name and its (negative) number for [onChoose]. */
+    lead: List<Pair<String, Int>> = emptyList(),
+) {
     val editing = vm.gradientEditing
     // wider in a wide window, showing more of the library
     val window = windowWidth()
     val width = if (sideBySide(window, GradientSideBySide)) toolbarWidth(835.dp, window) else 544.dp
     Column(modifier.offset(y = (-25).dp).size(width, 159.dp).clip(RoundedCornerShape(33.dp)).background(HsbPanelFill).padding(horizontal = 14.dp, vertical = 12.dp)) {
         Row(Modifier.fillMaxWidth().height(40.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(if (editing != null) "Gradient Map" else "Gradient Library", color = MenuText, fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f).padding(start = 14.dp))
+            Text(if (editing != null) title else "Gradient Library", color = MenuText, fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f).padding(start = 14.dp))
             if (editing != null) {
                 Box(Modifier.size(40.dp).clip(androidx.compose.foundation.shape.CircleShape).background(GradientDone).tap { vm.endGradientEdit() }, contentAlignment = Alignment.Center) {
                     Icon(PcIcons.DoneTick, contentDescription = "Done", tint = Color.White, modifier = Modifier.requiredSize(36.dp))
                 }
             } else {
                 val disc = androidx.compose.foundation.shape.CircleShape
-                Box(Modifier.size(40.dp).clip(disc).background(PlusDisc).border(1.dp, PlusRim, disc).tap { vm.newGradient() }, contentAlignment = Alignment.Center) {
+                Box(Modifier.size(40.dp).clip(disc).background(PlusDisc).border(1.dp, PlusRim, disc).tap {
+                    vm.newGradient()
+                    onChoose(vm.gradientIndex)
+                }, contentAlignment = Alignment.Center) {
                     Icon(PcIcons.Add, contentDescription = "New gradient", tint = PlusGlyph, modifier = Modifier.requiredSize(34.dp))
                 }
             }
         }
-        if (editing != null) GradientEditor(vm, editing) else GradientCards(vm)
+        if (editing != null) GradientEditor(vm, editing) else GradientCards(vm, chosen, onChoose, lead)
     }
 }
 
 /** The library's cards on a grey band: each dark, its name over a strip of it; the chosen one stands taller. */
 @Composable
-private fun GradientCards(vm: CanvasViewModel) {
+private fun GradientCards(vm: CanvasViewModel, picked: Int, onChoose: (Int) -> Unit, lead: List<Pair<String, Int>>) {
     var held by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<Int?>(null) }
     Row(
         Modifier.fillMaxWidth().padding(top = 11.dp).height(81.dp).clip(RoundedCornerShape(12.dp)).background(GradientBand)
@@ -584,13 +595,24 @@ private fun GradientCards(vm: CanvasViewModel) {
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.Bottom,
     ) {
+        lead.forEach { (name, choice) ->
+            val on = picked == choice
+            Box(
+                Modifier.padding(bottom = 5.5.dp).size(108.dp, if (on) 69.dp else 65.dp).clip(RoundedCornerShape(9.dp)).background(GradientCard)
+                    .tap { onChoose(choice) },
+                contentAlignment = Alignment.Center,
+            ) { Text(name, color = if (on) Pc.Accent else GradientName, fontSize = 12.sp, maxLines = 1) }
+        }
         vm.gradients.forEachIndexed { i, g ->
-            val chosen = vm.gradientIndex == i
+            val chosen = picked == i
             Column(
                 Modifier.padding(bottom = 5.5.dp).size(108.dp, if (chosen) 69.dp else 65.dp).clip(RoundedCornerShape(9.dp)).background(GradientCard)
-                    .pointerInput(i, chosen) {
+                    .pointerInput(i, chosen, picked) {
                         detectTapGestures(
-                            onTap = { if (chosen) vm.editGradient(i) else vm.chooseGradient(i) },
+                            onTap = {
+                                if (chosen) vm.editGradient(i)
+                                onChoose(i)
+                            },
                             onLongPress = { held = i },
                         )
                     },
@@ -600,10 +622,12 @@ private fun GradientCards(vm: CanvasViewModel) {
                     MenuItem(PcIcons.MenuTrash, "Delete", Pc.MenuDanger) {
                         held = null
                         vm.deleteGradient(i)
+                        if (picked >= 0) onChoose(vm.gradientIndex)
                     }
                     MenuItem(PcIcons.MenuDuplicate, "Duplicate") {
                         held = null
                         vm.duplicateGradient(i)
+                        onChoose(vm.gradientIndex)
                     }
                 }
                 Spacer(Modifier.weight(1f))

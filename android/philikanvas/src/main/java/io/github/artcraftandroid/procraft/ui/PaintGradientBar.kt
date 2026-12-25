@@ -84,13 +84,18 @@ fun PaintGradientBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     // a setting changed (the paint colour too) lays the gradient being set again, once it rests
     LaunchedEffect(
         vm.gradientRadial, vm.gradientScope, vm.gradientFillChoice, vm.colorRgb(), vm.gradientStartRgb, vm.gradientEndRgb,
-        vm.gradientStartAlpha, vm.gradientEndAlpha,
+        vm.gradientStartAlpha, vm.gradientEndAlpha, vm.gradients, vm.gradientOpacity,
     ) {
         delay(150)
         vm.refillGradient()
     }
     // leaving the tool keeps it
-    DisposableEffect(Unit) { onDispose { vm.keepGradient() } }
+    DisposableEffect(Unit) {
+        onDispose {
+            vm.endGradientEdit()
+            vm.keepGradient()
+        }
+    }
     Box(modifier.fillMaxSize()) {
         Column(
             Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 21.dp).width(210.dp)
@@ -110,7 +115,12 @@ fun PaintGradientBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             Row(Modifier.height(46.dp)) {
                 Box(Modifier.width(48.dp)) { Kind("Linear", !vm.gradientRadial, Brush.linearGradient(listOf(Color(0xFF1E88E5), Color(0xFF0D47A1)))) { vm.gradientRadial = false } }
                 Box(Modifier.width(48.dp)) { Kind("Radial", vm.gradientRadial, Brush.radialGradient(listOf(Color(0xFFBBBBBB), Color(0xFF444444)))) { vm.gradientRadial = true } }
-                Box(Modifier.width(48.dp).fillMaxSize().clickable { colours = true }) {
+                Box(
+                    Modifier.width(48.dp).fillMaxSize().clickable {
+                        colours = !colours
+                        if (!colours) vm.endGradientEdit()
+                    },
+                ) {
                     Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("\u2699", color = Ink, fontSize = 18.sp, textAlign = TextAlign.Center)
                         Text("Settings", color = Ink, fontSize = 9.sp, maxLines = 1)
@@ -118,12 +128,23 @@ fun PaintGradientBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                 }
             }
         }
+        // the original's settings: the gradient library over the bar, and how strong the fill is
         if (colours) {
-            val choices = listOf("Color to clear" to GRADIENT_TO_CLEAR, "Color to white" to GRADIENT_TO_WHITE) +
-                vm.gradients.mapIndexed { i, g -> g.name to i }
-            PanelChoice("Gradient colors", choices, vm.gradientFillChoice, "", { colours = false }) {
-                vm.chooseGradientColours(it)
-                colours = false
+            Column(
+                Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 100.dp, start = 8.dp, end = 8.dp)
+                    .pointerInput(Unit) { detectTapGestures { } },
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                GradientMapPanel(
+                    vm,
+                    title = "Gradient",
+                    chosen = vm.gradientFillChoice,
+                    onChoose = vm::chooseGradientColours,
+                    lead = listOf("Color to clear" to GRADIENT_TO_CLEAR, "Color to white" to GRADIENT_TO_WHITE),
+                )
+                Box(Modifier.width(280.dp).clip(RoundedCornerShape(8.dp)).background(BarFill)) {
+                    Opacity(vm.colorRgb() to vm.gradientOpacity) { vm.gradientOpacity = it }
+                }
             }
         }
     }
@@ -165,9 +186,11 @@ fun GradientDrag(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     val density = LocalDensity.current
     val reach = with(density) { 24.dp.toPx() }
     val slop = LocalViewConfiguration.current.touchSlop
-    // (read here, as the transform's overlay reads it: the line follows every move of the view)
-    val view = vm.viewMatrix
-    fun onScreen(p: Offset) = Offset(view[0] * p.x + view[2] * p.y + view[4], view[1] * p.x + view[3] * p.y + view[5]) - origin
+    // (the matrix is read each time, so drawing again follows every move of the view)
+    fun onScreen(p: Offset): Offset {
+        val view = vm.viewMatrix
+        return Offset(view[0] * p.x + view[2] * p.y + view[4], view[1] * p.x + view[3] * p.y + view[5]) - origin
+    }
     fun kept() = vm.gradientLine?.let { onScreen(it.first) to onScreen(it.second) }
     DisposableEffect(Unit) { onDispose { touch.forget() } }
     Canvas(
@@ -209,7 +232,7 @@ fun GradientDrag(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                                     touch.end == 0 && line != null -> at to line.second
                                     touch.end == 1 && line != null -> line.first to at
                                     else -> start to at
-                                }.let { vm.onCanvas(it.first + origin) - origin to vm.onCanvas(it.second + origin) - origin }
+                                }
                             }
                         }
                     }

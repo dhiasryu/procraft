@@ -108,7 +108,8 @@ fun PaintSelectionBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                     }
                 }
                 Box(Modifier.weight(1f)) { BarButton(PcIcons.Invert, "Invert", enabled = has) { vm.invertSelection() } }
-                Box(Modifier.weight(1f)) { BarButton(PcIcons.SelectCopyPaste, "Copy", enabled = has || drawing) { vm.copySelectionToLayer() } }
+                Box(Modifier.weight(1f)) { BarButton(PcIcons.SelectCopyPaste, "Copy", enabled = has || drawing) { vm.selectionToTransform(cut = false) } }
+                Box(Modifier.weight(1f)) { BarButton(PcIcons.CopyCut, "Cut", enabled = has) { vm.selectionToTransform(cut = true) } }
                 Box(Modifier.weight(1f)) {
                     BarButton(PcIcons.Feather, "More", selected = vm.colorFill || vm.selectionPopup != SelectionPopup.NONE) { moreMenu = true }
                     DropdownMenu(expanded = moreMenu, onDismissRequest = { moreMenu = false }) {
@@ -116,7 +117,6 @@ fun PaintSelectionBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                         DropdownMenuItem(text = { Text("Save & Load") }, enabled = has || drawing, onClick = { vm.openSelectionPopup(SelectionPopup.SAVED); moreMenu = false })
                         DropdownMenuItem(text = { Text(if (vm.colorFill) "Color Fill: on" else "Color Fill: off") }, onClick = { vm.toggleColorFill(); moreMenu = false })
                         if (vm.modelOpen) DropdownMenuItem(text = { Text(if (vm.selectionXRay) "X-Ray: on" else "X-Ray: off") }, onClick = { vm.toggleSelectionXRay(); moreMenu = false })
-                        DropdownMenuItem(text = { Text("Cut") }, enabled = has, onClick = { moreMenu = false; vm.cutLayer() })
                     }
                 }
             }

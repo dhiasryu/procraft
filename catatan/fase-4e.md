@@ -90,3 +90,10 @@
 
 ## 2026-12-24: transisi di titik warna diperhalus
 - `pour_gradient` memakai smoothstep antar titik warna, jadi tidak ada tepi terlihat di ujung. Shader asli apk-artwork terenkripsi, jadi rumus ini pilihan sendiri.
+
+## 2026-12-25 — Fase 4e: laporan Ias (gradien, Copy/Cut)
+- Gradient: ujung garis boleh di luar kanvas (seperti asli); garis mulai di luar kanvas mengisi dari piksel kanvas terdekat.
+- Gradient: matriks tampilan kini dibaca saat menggambar garis, supaya garis ikut geser/zoom kanvas (dugaan sebab; belum dicek di HP).
+- Gradient: Settings kini panel pustaka gradien (kartu, + baru, editor titik warna) dan slider opacity, menggantikan daftar teks.
+- Seleksi: Copy dan Cut kini tombol di bar; hasilnya di layer baru dan langsung masuk alat transformasi. Cut dipindah dari menu More.
+- Belum dikompilasi lokal.

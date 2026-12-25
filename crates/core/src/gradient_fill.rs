@@ -29,8 +29,7 @@ impl CanvasSession {
     /// Fills the area at window point (`x0`, `y0`) on the current layer with a gradient running to
     /// window point (`x1`, `y1`): along that line, or (`radial`) out from its start. `stops` are
     /// five numbers each (position, red, green, blue, alpha, 0..1); `threshold` (0..1) is how far
-    /// the area spreads, as a dropped colour's. False if nothing was filled: a start off the
-    /// canvas, fewer than two stops, or a layer that takes no fill (locked, text, a plugin's).
+    /// the area spreads, as a dropped colour's. False if nothing was filled: fewer than two stops, or a layer that takes no fill (locked, text, a plugin's).
     #[allow(clippy::too_many_arguments)]
     pub fn gradient_fill(
         &self,
@@ -55,15 +54,20 @@ impl CanvasSession {
         st.finish_stroke();
         st.settle();
         st.end_reveal();
-        let Some(seed) = st.window_texel(x0, y0) else { return false };
+        let texel = st.window_texel(x0, y0);
         let Some(view) = st.view else { return false };
-        // the end may be off the canvas
+        // either end may be off the canvas
         let (Some(from), Some(to)) =
             (view.screen_to_canvas(Vec2::new(x0, y0)), view.screen_to_canvas(Vec2::new(x1, y1)))
         else {
             return false;
         };
         let (width, height) = (st.doc.width(), st.doc.height());
+        // a line begun off the canvas fills the area at the canvas's nearest pixel
+        let seed = texel.unwrap_or((
+            (from.x.max(0.0) as u32).min(width.saturating_sub(1)),
+            (from.y.max(0.0) as u32).min(height.saturating_sub(1)),
+        ));
         let current = st.doc.current();
         let Some(layer) = st.doc.layer(current).cloned() else { return false };
         if st.doc.is_locked(current) || layer.plugin.is_some() || layer.drawn_from_data() {
