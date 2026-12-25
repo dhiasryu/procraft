@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
@@ -30,7 +31,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.artcraftandroid.procraft.R
@@ -58,7 +62,17 @@ private val MODES = listOf(
  * Rebuild, Sharpen, Reset, Cancel and Sure over the Size and Strength sliders.
  */
 @Composable
-fun PaintLiquifyBar(vm: CanvasViewModel, modifier: Modifier) {
+fun PaintLiquifyBar(vm: CanvasViewModel, shortSide: Dp, modifier: Modifier) {
+    // half the screen's short side, as the original: everything in the panel grows with it
+    val density = LocalDensity.current
+    val grown = (shortSide / 2 / 216.dp).coerceIn(1f, 1.6f)
+    CompositionLocalProvider(LocalDensity provides Density(density.density * grown, density.fontScale)) {
+        LiquifyColumn(vm, modifier)
+    }
+}
+
+@Composable
+private fun LiquifyColumn(vm: CanvasViewModel, modifier: Modifier) {
     val mode = MODES.firstOrNull { it.kind == vm.liquifyKind } ?: MODES[0]
     Column(modifier.padding(end = 8.dp, bottom = 10.dp).width(216.dp)) {
         if (vm.liquifyPopup == 1) ModeList(vm)

@@ -638,7 +638,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             val bottomPanel = vm.adjustment?.takeIf { !vm.barsHidden && it in BottomPanels && (!PAINT_FRAME || it == Adjustment.LIQUIFY ) }
             // a phone's Liquify bar sits at the bottom right, outside the floating bottom piece
             val phoneLiquify = bottomPanel == Adjustment.LIQUIFY && maxWidth < LiquifyFullFrom
-            if (phoneLiquify) PaintLiquifyBar(vm, Modifier.align(Alignment.BottomEnd))
+            if (phoneLiquify) PaintLiquifyBar(vm, minOf(maxWidth, maxHeight), Modifier.align(Alignment.BottomEnd))
             val shownPanel = androidx.compose.runtime.remember { arrayOfNulls<Adjustment>(1) }
             if (bottomPanel != null) shownPanel[0] = bottomPanel
             val bottomPiece = if (shownPanel[0] == Adjustment.LIQUIFY) io.github.artcraftandroid.procraft.core.LayoutPiece.LIQUIFY else io.github.artcraftandroid.procraft.core.LayoutPiece.ADJUSTING
