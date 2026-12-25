@@ -73,6 +73,7 @@ pub struct GuideInfo {
     /// The vanishing point last touched, and the three points' colours (red, green, blue each).
     pub point: u32,
     pub point_colors: Vec<f32>,
+    pub point_opacities: Vec<f32>,
     pub kind: GuideType,
     pub opacity: f32,
     pub thickness: f32,
@@ -333,6 +334,7 @@ impl State {
             radial_parts: g.radial_parts(),
             point: self.guide_point,
             point_colors: (0..3).flat_map(|i| point_colour(g, i)).collect(),
+            point_opacities: g.point_opacities.iter().map(|o| o.unwrap_or(look.opacity)).collect(),
             assisted: self.doc.is_assisted(self.doc.current()),
             centre: point(c).to_vec(),
             handle: point(c + up).to_vec(),
@@ -382,7 +384,8 @@ impl State {
             // the canvas
             for (i, fan) in g.fans(self.doc.width(), self.doc.height()).into_iter().enumerate() {
                 let [r, gr, b] = point_colour(&g, i);
-                out.extend(fan.into_iter().map(|(a, z)| ([[a.x, a.y], [z.x, z.y]], half, [r, gr, b, look.opacity])));
+                let opacity = g.point_opacities.get(i).copied().flatten().unwrap_or(look.opacity);
+                out.extend(fan.into_iter().map(|(a, z)| ([[a.x, a.y], [z.x, z.y]], half, [r, gr, b, opacity])));
             }
             if let Some(&[x, y]) = g.vanishing.first() {
                 let first = Vec2::new(x, y);
@@ -537,6 +540,16 @@ impl CanvasSession {
         })
     }
 
+    /// The touched vanishing point's line opacity.
+    pub fn set_guide_point_opacity(&self, opacity: f32) -> GuideInfo {
+        let i = self.shared.lock().guide_point as usize;
+        self.change_guide(|g| {
+            if let Some(slot) = g.point_opacities.get_mut(i) {
+                *slot = Some(opacity.clamp(0.0, 1.0));
+            }
+        })
+    }
+
     pub fn set_guide_radial_parts(&self, parts: u32) -> GuideInfo {
         self.change_guide(|g| g.radial = Some(parts))
     }
@@ -628,6 +641,9 @@ impl CanvasSession {
             if (index as usize) < g.vanishing.len() {
                 g.vanishing.remove(index as usize);
                 if let Some(after) = g.point_hues.get_mut(index as usize..) {
+                    after.rotate_left(1);
+                }
+                if let Some(after) = g.point_opacities.get_mut(index as usize..) {
                     after.rotate_left(1);
                 }
             }

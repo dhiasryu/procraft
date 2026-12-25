@@ -5058,6 +5058,10 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         guide = session?.setGuidePointHue(hue)
     }
 
+    fun setGuidePointOpacity(opacity: Float) {
+        guide = session?.setGuidePointOpacity(opacity)
+    }
+
     fun chooseGuideKind(kind: GuideType) {
         guide = session?.setGuideKind(kind)
         symmetryOptionsOpen = false

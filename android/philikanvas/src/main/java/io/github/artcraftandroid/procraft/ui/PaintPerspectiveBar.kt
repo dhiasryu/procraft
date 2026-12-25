@@ -90,7 +90,11 @@ fun PaintPerspectiveBar(vm: CanvasViewModel, modifier: Modifier) {
                 }
             }
             Sheet.SETTING -> Column(Modifier.fillMaxWidth().sheet().padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                OptionSlider("Opacity", g.opacity, shown(g.opacity, max = true), 320.dp) { vm.setGuideLook(opacity = it) }
+                // perspective: the touched point's own lines
+                val opacity = if (perspective) g.pointOpacities[g.point.toInt().coerceIn(0, 2)] else g.opacity
+                OptionSlider("Opacity", opacity, shown(opacity, max = true), 320.dp) {
+                    if (perspective) vm.setGuidePointOpacity(it) else vm.setGuideLook(opacity = it)
+                }
                 OptionSlider("Thickness", g.thickness, shown(g.thickness, max = true), 320.dp) { vm.setGuideLook(thickness = it) }
                 if (!perspective) {
                     OptionSlider("Grid size", g.sizeSlider, g.sizeLabel, 320.dp) { vm.setGuideSizeSlider(it) }
@@ -111,7 +115,10 @@ fun PaintPerspectiveBar(vm: CanvasViewModel, modifier: Modifier) {
             Item("Assist", g.assisted, { vm.setGuideAssisted(!g.assisted) }) {
                 Glyph(if (g.assisted) R.mipmap.ic_persp_assist_open else R.mipmap.ic_persp_assist_close, if (g.assisted) Pc.Accent else Ink, 22)
             }
-            Item("Setting", sheet == Sheet.SETTING, { show(Sheet.SETTING) }) { Glyph(R.mipmap.pot_setting, if (sheet == Sheet.SETTING) Pc.Accent else Ink, 22) }
+            Item("Setting", sheet == Sheet.SETTING, {
+                vm.readGuide()
+                show(Sheet.SETTING)
+            }) { Glyph(R.mipmap.pot_setting, if (sheet == Sheet.SETTING) Pc.Accent else Ink, 22) }
             Item("Color", sheet == Sheet.COLOUR, {
                 vm.readGuide()
                 show(Sheet.COLOUR)

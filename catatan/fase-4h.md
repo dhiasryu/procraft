@@ -27,3 +27,5 @@ Branch: Philia-kanvas-New-UI. Acuan: `layout_symmetry_setting.xml`, `SymmetrySet
 - `ui/PaintPerspectiveBar.kt`: bar (jenis, Assist, Setting, Color, Close, Sure), menu 1/2/3 Point, Grid, Isometric; alat Guides membukanya.
 - Warna per titik: titik yang disentuh yang diganti warnanya (`point_hues` di mesin, `set_guide_point_hue`). Horizon biru tebal sampai luar kanvas.
 - Editor lama masih ada lewat Actions > Edit Drawing Guide. Belum dicek compile dan belum dites.
+- Setting perspektif: Opacity sekarang per titik (yang disentuh), seperti app asli; tebal garis tetap untuk semua. Belum dites.
+- Fish eye: ditanyakan Ias, belum dikerjakan (perlu garis lengkung dan assist lengkung di mesin).

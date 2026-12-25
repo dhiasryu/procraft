@@ -95,6 +95,9 @@ pub struct Guide {
     /// Each vanishing point's colour along the guide colour bar; none: its usual one.
     #[serde(default)]
     pub point_hues: [Option<f32>; 3],
+    /// Each vanishing point's own line opacity; none: the guide's.
+    #[serde(default)]
+    pub point_opacities: [Option<f32>; 3],
     /// The guide has been on at some time: from then on the layers' menus offer Drawing Assist,
     /// on or off.
     #[serde(default)]
@@ -248,6 +251,7 @@ impl Guide {
             assisted: false,
             vanishing: Vec::new(),
             point_hues: [None; 3],
+            point_opacities: [None; 3],
             set_up: false,
             radial: None,
             ruler: RULER_START,
