@@ -30,3 +30,8 @@ Branch: Philia-kanvas-New-UI. Acuan: `layout_symmetry_setting.xml`, `SymmetrySet
 - Setting perspektif: Opacity sekarang per titik (yang disentuh), seperti app asli; tebal garis tetap untuk semua. Belum dites.
 - Fish eye: ditanyakan Ias, belum dikerjakan (perlu garis lengkung dan assist lengkung di mesin).
 - Bug assist (Ias): ujung coretan mengikuti jari dan berkedip. Penyebab: input prediksi (`predict_samples`) tidak dikunci ke garis panduan. Diperbaiki di `crates/core/src/lib.rs`. Belum dites.
+
+## Liquify (bar HP)
+
+- `ui/PaintLiquifyBar.kt`: panel kanan bawah seperti `liquid_setting_phone.xml`: mode (popup 6 mode), Rebuild (slider amount), Sharpen (redup, butuh engine), Reset, Cancel, Sure, slider Size dan Strength.
+- Layar lebar (>= 1000dp) tetap pakai panel lama.

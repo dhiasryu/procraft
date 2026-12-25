@@ -281,7 +281,7 @@ private val GlitchSideBySide = 820.dp
 private val NoiseSideBySide = 904.dp
 private val BloomSideBySide = 800.dp
 private val GradientSideBySide = 800.dp
-private val LiquifyFullFrom = 1000.dp
+internal val LiquifyFullFrom = 1000.dp
 
 /** Whether a toolbar lays its sliders side by side in a window [window] wide, from [from]. */
 internal fun sideBySide(window: Dp, from: Dp): Boolean = window - 16.dp >= from
