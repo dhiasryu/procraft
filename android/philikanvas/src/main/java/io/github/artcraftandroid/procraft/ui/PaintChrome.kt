@@ -292,7 +292,11 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             )
         }
         // the colour panel (view_palette_quse) beside the left bar, its arrow at the colour dot; a tap outside closes it
-        if (vm.panel == Panel.COLOR) {
+        // (the background's colour, picked from the layer panel, shows in the same panel; closed any way at
+        // all, it is kept and the layer panel comes back after its tick)
+        val forBackground = vm.panel == Panel.LAYERS && vm.backgroundPicking
+        if (vm.panel == Panel.COLOR || forBackground) {
+            if (forBackground) DisposableEffect(Unit) { onDispose { vm.endBackgroundPick() } }
             Box(
                 Modifier.fillMaxSize().clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) { vm.closePanels() },
             )
@@ -304,6 +308,7 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                 arrowX = 5.dp + ItemHeight * 3 + ItemHeight / 2,
                 screenHeight = height - barTop + Pc.BarHeight,
                 modifier = Modifier.align(Alignment.TopStart).padding(start = LeftWidth, top = barTop),
+                background = forBackground,
                 side = ArrowSide.LEFT,
             )
         }

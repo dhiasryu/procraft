@@ -275,7 +275,7 @@ fun ColorPanel(vm: CanvasViewModel, arrowX: Dp, screenHeight: Dp, modifier: Modi
 
     val short = screenHeight < ShortScreen
     // beside the left bar: the original's 310 wide, the pages at the compact picker's size, centred
-    val beside = side == ArrowSide.LEFT && !background
+    val beside = side == ArrowSide.LEFT
     // short, the disc reaches up into the header's last 7
     val headerHeight = if (short && vm.colorMode == ColorMode.DISC) 57.dp else 64.dp
     val c: ColorPick = if (background) {
