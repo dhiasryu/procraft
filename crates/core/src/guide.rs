@@ -279,7 +279,7 @@ impl State {
     fn guide_info(&self) -> GuideInfo {
         // radial symmetry's lines as a plugin has them, if one says
         let mut seen = self.doc.guide.clone();
-        seen.radial = self.hooks.as_ref().and_then(|hooks| hooks.radial_segments());
+        seen.radial = self.hooks.as_ref().and_then(|hooks| hooks.radial_segments()).or(seen.radial);
         let g = &seen;
         let look = g.look();
         let dpi = self.dpi();

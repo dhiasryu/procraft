@@ -97,7 +97,7 @@ private fun RowScope.Item(icon: Int, label: String, chosen: Boolean, onClick: ()
         Spacer(Modifier.height(8.dp))
         Image(painterResource(icon), contentDescription = label, colorFilter = ColorFilter.tint(ink), modifier = Modifier.size(22.dp))
         Spacer(Modifier.height(3.dp))
-        Text(label, color = ink, fontSize = 10.sp, maxLines = 1)
+        Text(label, color = ink, fontSize = 9.sp, maxLines = 1, softWrap = false)
     }
 }
 

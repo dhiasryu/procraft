@@ -18,3 +18,5 @@ Branch: Philia-kanvas-New-UI. Acuan: `layout_symmetry_setting.xml`, `SymmetrySet
 - Slider jumlah diganti slider sendiri (slider Material tidak bisa digeser).
 - Horizontal/Vertical tertukar: diperbaiki mengikuti ikon asli.
 - Gaya bar belum sama penuh; perlu screenshot app asli. Belum dites.
+- Slider tidak bisa digeser: penyebab asli ada di mesin, `guide_info` menimpa jumlah radial dengan nilai plugin (kosong = 8). Diperbaiki di `crates/core/src/guide.rs`. Belum dites.
+- Belum: garis simetri bergoyang saat zoom/geser. Garis digambar Compose (`GuideOverlay`), tidak satu frame dengan kanvas; perlu digambar di render GPU.
