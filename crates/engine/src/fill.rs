@@ -705,8 +705,160 @@ fn dither(x: usize, y: usize) -> f32 {
     0.01 + 0.98 * (52.982_918 * inner).fract()
 }
 
+/// Each pixel taken (not zero) within `r` pixels (a square) of one that was, at the most of them.
+fn spread(data: &[u8], width: usize, r: usize, most: bool) -> Vec<u8> {
+    let pick = |a: u8, b: u8| if most { a.max(b) } else { a.min(b) };
+    let run = |line: &[u8]| -> Vec<u8> {
+        (0..line.len())
+            .map(|i| {
+                let near = line.get(i.saturating_sub(r)..(i + r + 1).min(line.len())).unwrap_or(&[]);
+                near.iter().copied().reduce(pick).unwrap_or(0)
+            })
+            .collect()
+    };
+    let width = width.max(1);
+    let across: Vec<u8> = data.chunks(width).flat_map(&run).collect();
+    let height = across.len() / width;
+    let mut out = vec![0; across.len()];
+    for x in 0..width {
+        let column: Vec<u8> = (0..height).map(|y| across.get(y * width + x).copied().unwrap_or(0)).collect();
+        for (y, v) in run(&column).into_iter().enumerate() {
+            if let Some(o) = out.get_mut(y * width + x) {
+                *o = v;
+            }
+        }
+    }
+    out
+}
+
+/// `mask` grown by `by` pixels all round, or (negative) shrunk.
+pub fn grow(mask: &mut Mask, by: i32) {
+    if by != 0 {
+        mask.data = spread(&mask.data, mask.width as usize, by.unsigned_abs() as usize, by > 0);
+    }
+}
+
+/// `mask` with no partly taken pixels: each in or out, by half.
+pub fn harden(mask: &mut Mask) {
+    for m in &mut mask.data {
+        *m = if *m >= 128 { 255 } else { 0 };
+    }
+}
+
+/// The fill from `seed` at `threshold` (0..1) that does not get through openings up to `gap` pixels
+/// across in what stops it. With no gap, or a seed too near an edge to tell, the plain fill.
+pub fn gapped(width: u32, height: u32, pixels: &[u8], seed: (u32, u32), threshold: f32, gap: u32) -> Option<Mask> {
+    let flood = Flood::new(width, height, pixels, seed)?;
+    let mut mask = flood.mask(threshold);
+    let r = gap.div_ceil(2) as usize;
+    if r == 0 {
+        return Some(mask);
+    }
+    let (w, h) = (width as usize, height as usize);
+    let cut = farthest(threshold);
+    let open: Vec<u8> = pixels
+        .as_chunks::<4>()
+        .0
+        .iter()
+        .take(w * h)
+        .map(|p| if distance(p, &flood.colour) <= cut { 255 } else { 0 })
+        .collect();
+    // the open area drawn back from what stops it, so narrow openings shut
+    let inner = spread(&open, w, r, false);
+    let start = seed.1 as usize * w + seed.0 as usize;
+    if inner.get(start).is_none_or(|&v| v == 0) {
+        return Some(mask);
+    }
+    let mut reached = vec![0u8; w * h];
+    let mut next = vec![start];
+    while let Some(at) = next.pop() {
+        if inner.get(at).is_none_or(|&v| v == 0) {
+            continue;
+        }
+        let Some(seen) = reached.get_mut(at).filter(|v| **v == 0) else { continue };
+        *seen = 255;
+        let (x, y) = (at % w, at / w);
+        if x > 0 {
+            next.push(at - 1);
+        }
+        if x + 1 < w {
+            next.push(at + 1);
+        }
+        if y > 0 {
+            next.push(at - w);
+        }
+        if y + 1 < h {
+            next.push(at + w);
+        }
+    }
+    // back out to the edges it was drawn from
+    let out = spread(&reached, w, r, true);
+    for ((m, out), open) in mask.data.iter_mut().zip(out).zip(open) {
+        *m = if out > 0 && open > 0 { 255 } else { 0 };
+    }
+    Some(mask)
+}
+
+/// The mask of a stroke through `points` (canvas pixels), `radius` pixels to each side.
+pub fn stroke_mask(width: u32, height: u32, points: &[(f32, f32)], radius: f32) -> Mask {
+    let (w, h) = (width as usize, height as usize);
+    let mut data = vec![0u8; w * h];
+    let radius = if radius.is_finite() { radius.max(0.5) } else { 0.5 };
+    let lone = points.first().filter(|_| points.len() == 1).map(|&p| (p, p));
+    for (a, b) in points.windows(2).filter_map(|s| Some((*s.first()?, *s.get(1)?))).chain(lone) {
+        let (dx, dy) = (b.0 - a.0, b.1 - a.1);
+        let long = (dx * dx + dy * dy).max(1e-6);
+        let left = (a.0.min(b.0) - radius - 1.0).max(0.0) as usize;
+        let right = ((a.0.max(b.0) + radius + 2.0).max(0.0) as usize).min(w);
+        let top = (a.1.min(b.1) - radius - 1.0).max(0.0) as usize;
+        let bottom = ((a.1.max(b.1) + radius + 2.0).max(0.0) as usize).min(h);
+        for y in top..bottom {
+            for x in left..right {
+                let (px, py) = (x as f32 + 0.5 - a.0, y as f32 + 0.5 - a.1);
+                let t = ((px * dx + py * dy) / long).clamp(0.0, 1.0);
+                let (ex, ey) = (px - dx * t, py - dy * t);
+                let cover = ((radius - (ex * ex + ey * ey).sqrt() + 0.5).clamp(0.0, 1.0) * 255.0) as u8;
+                if let Some(m) = data.get_mut(y * w + x) {
+                    *m = (*m).max(cover);
+                }
+            }
+        }
+    }
+    Mask { width, height, data }
+}
+
+/// Takes `pixels` (premultiplied RGBA8) away as much as `mask` takes them.
+pub fn erase(pixels: &mut [u8], mask: &Mask) {
+    for (px, &m) in pixels.as_chunks_mut::<4>().0.iter_mut().zip(&mask.data) {
+        let left = 255 - u16::from(m);
+        for c in px.iter_mut() {
+            *c = ((u16::from(*c) * left + 127) / 255) as u8;
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
+
+    #[test]
+    fn a_bucket_does_not_leak_through_a_small_gap() {
+        // a wall down the middle of 20 x 9 with a one pixel hole
+        let (w, h) = (20u32, 9u32);
+        let mut pixels = vec![0u8; (w * h * 4) as usize];
+        for y in (0..9).filter(|&y| y != 4) {
+            pixels[(y * 20 + 10) * 4 + 3] = 255;
+        }
+        let leaks = super::gapped(w, h, &pixels, (3, 4), 0.1, 0).unwrap();
+        assert_eq!(leaks.data[4 * 20 + 16], 255);
+        let held = super::gapped(w, h, &pixels, (3, 4), 0.1, 3).unwrap();
+        assert_eq!((held.data[4 * 20 + 16], held.data[4 * 20 + 3], held.data[9 + 4 * 20]), (0, 255, 255));
+        let mut small = held.clone();
+        super::grow(&mut small, -1);
+        super::grow(&mut small, 1);
+        assert_eq!(small.data[4 * 20 + 3], 255);
+        let line = super::stroke_mask(w, h, &[(2.5, 4.5), (8.5, 4.5)], 1.0);
+        assert_eq!((line.data[4 * 20 + 5], line.data[5]), (255, 0));
+    }
     use super::*;
 
     const ORANGE: [f32; 3] = [1.0, 136.0 / 255.0, 72.0 / 255.0];

@@ -180,6 +180,7 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         // (the selection tool's dim is the engine's: it covers the canvas whenever nothing is selected)
         // under the bars and panels: the drag that fills with a gradient
         if (vm.gradientOpen && !vm.selecting && vm.panel == Panel.NONE && !(layersOpen && !layersPinned)) GradientDrag(vm)
+        if (vm.bucketOpen && !vm.selecting && !vm.transforming && !vm.pickNext && vm.panel == Panel.NONE && !(layersOpen && !layersPinned)) BucketTouch(vm)
         PaintLeftBar(
             vm, order.filter { it in on }.map { BarTool.valueOf(it) },
             Modifier.align(Alignment.CenterStart).onGloballyPositioned { vm.sideBarOnWindow = it.boundsInWindow() },
@@ -202,6 +203,9 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         if (vm.selecting && !vm.barsHidden) PaintSelectionBar(vm)
         // the gradient fill's bar (layout_gradient_opt)
         if (vm.gradientOpen && !vm.selecting && !vm.transforming && !vm.barsHidden) PaintGradientBar(vm)
+        if (vm.bucketOpen && !vm.selecting && !vm.transforming && !vm.pickNext && !vm.barsHidden) PaintBucketBar(vm)
+        // the eyedropper's choice of what it reads
+        if (vm.pickNext && !vm.barsHidden) PaintPickerBar(vm)
         if (layersOpen && !vm.barsHidden) {
             PaintLayerPanel(vm, Modifier.align(Alignment.TopEnd).padding(top = Pc.barDrop + TopHeight + 4.dp, end = 4.dp))
         }
@@ -327,6 +331,9 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
     fun run(vm: CanvasViewModel) {
         // another tool picked (from the tools menu, say) shuts the filter list
         if (this != FILTER) paintFiltersOpen = false
+        // another tool closes the fill tools' bars
+        if (this != BUCKET) vm.bucketOpen = false
+        if (this != GRADIENT) vm.gradientOpen = false
         when (this) {
             EYEDROPPER -> vm.toggleEyedropper()
             REFERENCE -> vm.runQuickAction(QuickAction.REFERENCE, Offset.Zero)
@@ -338,7 +345,11 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
                 vm.closePanels()
                 paintFiltersOpen = !paintFiltersOpen
             }
-            BUCKET -> { vm.leaveAdjustment(); vm.runQuickAction(QuickAction.FILL_LAYER, Offset.Zero) }
+            BUCKET -> {
+                vm.leaveAdjustment()
+                vm.closePanels()
+                vm.bucketOpen = !vm.bucketOpen
+            }
             SHAPE -> { vm.leaveAdjustment(); vm.runQuickAction(QuickAction.QUICKSHAPE, Offset.Zero) }
             TEXT -> vm.toggleText()
             SYMMETRY -> { vm.leaveAdjustment(); vm.openSymmetryBar() }
@@ -356,6 +367,7 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
         MOVE -> vm.transforming
         REFERENCE -> vm.referenceOn
         GRADIENT -> vm.gradientOpen
+        BUCKET -> vm.bucketOpen
         SELECTION -> vm.selecting || vm.hasSelection
         // (liquify is an adjustment too, but it lights its own button, not the filter's)
         FILTER -> paintFiltersOpen || vm.panel == Panel.ADJUSTMENTS || (vm.adjustment != null && vm.adjustment != io.github.artcraftandroid.procraft.core.Adjustment.LIQUIFY) || vm.opacityLayer != null || vm.recoloring
@@ -421,6 +433,7 @@ private fun PaintLeftBar(vm: CanvasViewModel, shown: List<BarTool>, modifier: Mo
                     selected = vm.adjustPencil || (!panelOpen && vm.tool == ToolKind.PAINT),
                 ) {
                     paintFiltersOpen = false
+                    vm.closeFillTools()
                     vm.toolPressed(ToolKind.PAINT)
                 }
                 Image(
@@ -435,14 +448,16 @@ private fun PaintLeftBar(vm: CanvasViewModel, shown: List<BarTool>, modifier: Mo
                 selected = !panelOpen && vm.tool == ToolKind.SMUDGE,
             ) {
                 paintFiltersOpen = false
-                vm.toolPressed(ToolKind.SMUDGE)
+                vm.closeFillTools()
+                    vm.toolPressed(ToolKind.SMUDGE)
             }
             LeftTool(
                 R.mipmap.ic_eraser, null, "Erase",
                 selected = !panelOpen && vm.tool == ToolKind.ERASE,
             ) {
                 paintFiltersOpen = false
-                vm.toolPressed(ToolKind.ERASE)
+                vm.closeFillTools()
+                    vm.toolPressed(ToolKind.ERASE)
             }
             // the colour: held, the one before; dragged out onto the canvas, it fills there
             val rgb = vm.colorRgb()

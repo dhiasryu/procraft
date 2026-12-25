@@ -76,6 +76,7 @@ mod gallery;
 mod gallery_kept_tests;
 mod gestures;
 mod gradient_fill;
+mod bucket;
 mod gradients;
 mod grain_store;
 mod guide;
@@ -1175,6 +1176,8 @@ pub(crate) struct State {
     pub(crate) guide_fixed_points: bool,
     /// The gradient fill's line while it is set (see `gradient_fill.rs`).
     pub(crate) gradient_line: Option<[f32; 12]>,
+    /// The eyedropper reads the current layer alone.
+    pub(crate) pick_current: bool,
 }
 
 impl State {
@@ -3438,6 +3441,7 @@ impl CanvasSession {
             guide_point: 0,
             guide_fixed_points: false,
             gradient_line: None,
+            pick_current: false,
             name,
             pending_pixels: project::opened(pixels),
             canvas_failed: false,

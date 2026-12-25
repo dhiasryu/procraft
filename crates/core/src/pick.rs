@@ -88,7 +88,7 @@ impl CanvasSession {
             // clear with the background hidden, that is what the composite holds, not the surround
             let (w, h) = (st.doc.width() as f32, st.doc.height() as f32);
             let at = view.screen_to_canvas(Vec2::new(x, y)).filter(|p| p.x >= 0.0 && p.y >= 0.0 && p.x < w && p.y < h);
-            if st.hooks.as_ref().is_some_and(|hooks| hooks.pick_layer()) {
+            if st.pick_current || st.hooks.as_ref().is_some_and(|hooks| hooks.pick_layer()) {
                 // the current layer's own pixel (kept premultiplied): its colour, where it isn't clear
                 let colour = at.and_then(|p| {
                     let (px, py) = (p.x as i32, p.y as i32);

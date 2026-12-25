@@ -201,7 +201,16 @@ internal fun pendingBrushFileName(stamp: Long, name: String): String {
 private fun isPicture(kinds: android.content.ClipDescription) = (0 until kinds.mimeTypeCount).any { kinds.getMimeType(it).startsWith("image/") }
 
 /** Gradient Fill's own colours: the colour fading to see-through, or to white. */
-internal const val GRADIENT_TO_CLEAR = -1
+internal /** What the paint bucket does with a touch. */
+enum class BucketMode(val label: String, val erases: Boolean = false, val stroked: Boolean = false) {
+    FILL("Fill"),
+    LASSO("Lasso fill", stroked = true),
+    BRUSH("Brush fill", stroked = true),
+    ERASE("Erase", erases = true),
+    LASSO_ERASE("Lasso erase", erases = true, stroked = true),
+}
+
+const val GRADIENT_TO_CLEAR = -1
 internal const val GRADIENT_TO_WHITE = -2
 
 /** The undo step's name, as crates/core gradient_fill.rs names it. */
@@ -1417,6 +1426,89 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** The feather popover's amount, 0..1. */
     var featherAmount by mutableFloatStateOf(0f)
         private set
+
+    /** The paint bucket's bar is open: a touch on the canvas fills or erases as [bucketMode] says. */
+    var bucketOpen by mutableStateOf(false)
+    var bucketMode by mutableStateOf(BucketMode.FILL)
+    var bucketScope by mutableStateOf(GradientScope.CURRENT_LAYER)
+    /** Pixels the flood is grown (or shrunk) by, how far it spreads (0..255), the openings it closes. */
+    var bucketExpand by mutableStateOf(1)
+    var bucketTolerance by mutableStateOf(16)
+    var bucketGap by mutableStateOf(0)
+    var bucketAntialias by mutableStateOf(true)
+    /** After a fill, changing the settings fills it again. */
+    var bucketAdjust by mutableStateOf(true)
+    /** The Brush modes' width, dp. */
+    var bucketBrush by mutableStateOf(24)
+    /** The last flood, in canvas pixels, while it can still be adjusted. */
+    private var bucketSeed: Offset? = null
+    private var bucketStep = ""
+
+    /** A tap at window point [at] floods from there. */
+    fun bucketTap(at: Offset) {
+        keepBucket()
+        layBucket(at)
+    }
+
+    /** A loop, or a brushed stroke of [radius] window pixels, through [points] (window pixels). */
+    fun bucketStroke(points: List<Offset>, radius: Float) {
+        keepBucket()
+        val s = session ?: return
+        if (!currentTakesChanges(paint = true)) return
+        val c = colorRgb()
+        val done = s.bucketArea(
+            points.flatMap { listOf(it.x, it.y) }, radius,
+            ((c shr 16) and 0xFF) / 255f, ((c shr 8) and 0xFF) / 255f, (c and 0xFF) / 255f,
+            bucketMode.erases, bucketAntialias,
+        )
+        if (!done) showNotice("Nothing to fill there")
+        refresh()
+        if (layersShown) refreshThumbnails()
+    }
+
+    private fun layBucket(at: Offset) {
+        val s = session ?: return
+        if (!currentTakesChanges(paint = true)) return
+        val c = colorRgb()
+        val done = s.bucketFill(
+            at.x, at.y, ((c shr 16) and 0xFF) / 255f, ((c shr 8) and 0xFF) / 255f, (c and 0xFF) / 255f,
+            bucketMode.erases, bucketScope, bucketTolerance / 255f, bucketExpand, bucketGap.toUInt(), bucketAntialias,
+        )
+        bucketStep = if (bucketMode.erases) "Bucket Erase" else "Bucket Fill"
+        bucketSeed = if (done && bucketAdjust) windowToCanvas(at) else null
+        if (!done) showNotice("Nothing to fill there")
+        refresh()
+        if (layersShown) refreshThumbnails()
+    }
+
+    /** The settings changed: the last flood is made again, if it is still the last step. */
+    fun refillBucket() {
+        val seed = bucketSeed ?: return
+        val s = session ?: return
+        bucketSeed = null
+        val name = s.undo()
+        if (name == bucketStep) layBucket(canvasToWindow(seed)) else if (name != null) s.redo()
+        refresh()
+    }
+
+    fun keepBucket() {
+        bucketSeed = null
+    }
+
+    /** The eyedropper reads the current layer alone, or all the layers. */
+    var pickCurrentLayer by mutableStateOf(false)
+        private set
+
+    fun choosePickCurrentLayer(on: Boolean) {
+        pickCurrentLayer = on
+        session?.setPickCurrentLayer(on)
+    }
+
+    /** A tool of the left bar's own taken up: the fill tools' bars close. */
+    fun closeFillTools() {
+        bucketOpen = false
+        gradientOpen = false
+    }
 
     /** The gradient fill's bar is open: a drag on the canvas fills with a gradient. */
     var gradientOpen by mutableStateOf(false)
@@ -9548,6 +9640,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         // a dropped colour's fill still being made is undone once it is (the main thread not held)
         if (drops.pending > 0) return drops.afterFills { undo() }
         keepGradient()
+        keepBucket()
         feedback()
         // editing text, a change to its box's width goes back a step at a time, still editing
         if (textInfo != null && stepTextBox(undo = true)) return
@@ -9657,6 +9750,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     fun redo() {
         if (drops.pending > 0) return drops.afterFills { redo() }
         keepGradient()
+        keepBucket()
         feedback()
         if (transforming) return
         if (textInfo != null && stepTextBox(undo = false)) return

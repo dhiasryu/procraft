@@ -105,3 +105,8 @@
 
 ## 2026-12-25 — Fase 4e DITUTUP
 - Ias mengonfirmasi masalah selesai. Sisa dicatat di `docs/plans/philia-kanvas-todo.md`.
+
+## 2026-12-25 — Color picker dan ember cat
+- Color picker: bar "Current layer / All layers" (engine: `set_pick_current_layer`).
+- Ember cat: tombol kini membuka bar (cakupan 3 lapisan; Fill, Lasso fill, Brush fill, Erase, Lasso erase; Settings: Expand, Tolerance, Gap detection, Anti-aliasing, Adjust after fill). Baru `crates/core/src/bucket.rs`, `ui/PaintBucketBar.kt`.
+- Tes mesin celah dan goresan lulus (berdiri sendiri, `Flood` tiruan). Core dan Kotlin belum dikompilasi lokal.
