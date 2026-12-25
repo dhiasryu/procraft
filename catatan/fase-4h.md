@@ -35,3 +35,7 @@ Branch: Philia-kanvas-New-UI. Acuan: `layout_symmetry_setting.xml`, `SymmetrySet
 
 - `ui/PaintLiquifyBar.kt`: panel kanan bawah seperti `liquid_setting_phone.xml`: mode (popup 6 mode), Rebuild (slider amount), Sharpen (redup, butuh engine), Reset, Cancel, Sure, slider Size dan Strength.
 - Layar lebar (>= 1000dp) tetap pakai panel lama.
+
+## Ikon ember cat dan color picker
+
+- Bar ember cat dan bar pipet: ikon di atas nama. Mode lingkar: ikon dalam cincin putus-putus (ikon asli mode itu tidak ketemu sebagai berkas).

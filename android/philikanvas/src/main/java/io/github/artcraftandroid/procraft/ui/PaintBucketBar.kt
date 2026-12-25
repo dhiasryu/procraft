@@ -2,10 +2,12 @@ package io.github.artcraftandroid.procraft.ui
 
 import android.view.MotionEvent
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -31,6 +33,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
@@ -41,9 +45,11 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.artcraftandroid.procraft.R
 import io.github.artcraftandroid.procraft.canvas.BucketMode
 import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
 import io.github.artcraftandroid.procraft.core.GradientScope
@@ -82,24 +88,46 @@ fun PaintBucketBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                         ) { Text(name, color = if (on) Pc.Accent else Text1, fontSize = 11.sp, maxLines = 1) }
                     }
                 }
-                Row(Modifier.fillMaxWidth().height(40.dp).padding(top = 4.dp)) {
+                Row(Modifier.fillMaxWidth().height(44.dp).padding(top = 4.dp)) {
                     BucketMode.entries.forEach { mode ->
-                        Button(mode.label, vm.bucketMode == mode, Modifier.weight(1f)) {
+                        Button(mode.icon, mode.label, vm.bucketMode == mode, Modifier.weight(1f), looped = mode == BucketMode.LASSO || mode == BucketMode.LASSO_ERASE) {
                             vm.keepBucket()
                             vm.bucketMode = mode
                         }
                     }
-                    Button("Settings", settings, Modifier.weight(1f)) { settings = !settings }
+                    Button(R.mipmap.pot_setting, "Settings", settings, Modifier.weight(1f)) { settings = !settings }
                 }
             }
         }
     }
 }
 
+private val BucketMode.icon: Int
+    get() = when (this) {
+        BucketMode.FILL, BucketMode.LASSO -> R.mipmap.ic_bucket
+        BucketMode.BRUSH -> R.mipmap.ic_brush
+        BucketMode.ERASE, BucketMode.LASSO_ERASE -> R.mipmap.ic_eraser
+    }
+
+/** An icon over its name; [looped] rings the icon with dashes, for the modes that draw a loop. */
 @Composable
-private fun Button(label: String, on: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    Box(modifier.fillMaxSize().clickable(onClick = onClick), contentAlignment = Alignment.Center) {
-        Text(label, color = if (on) Pc.Accent else Text1, fontSize = 10.sp, lineHeight = 12.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+private fun Button(icon: Int, label: String, on: Boolean, modifier: Modifier, looped: Boolean = false, onClick: () -> Unit) {
+    val ink = if (on) Pc.Accent else Text1
+    Column(
+        modifier.fillMaxSize().clickable(onClick = onClick),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Box(Modifier.size(22.dp), contentAlignment = Alignment.Center) {
+            if (looped) {
+                Canvas(Modifier.fillMaxSize()) {
+                    val dashes = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 2.dp.toPx()))
+                    drawCircle(ink, size.minDimension / 2f, style = Stroke(1.dp.toPx(), pathEffect = dashes))
+                }
+            }
+            Image(painterResource(icon), contentDescription = null, colorFilter = ColorFilter.tint(ink), modifier = Modifier.size(if (looped) 13.dp else 20.dp))
+        }
+        Text(label, color = ink, fontSize = 9.sp, lineHeight = 11.sp, maxLines = 1, softWrap = false)
     }
 }
 
@@ -157,11 +185,11 @@ private fun Toggle(label: String, on: Boolean, onChange: (Boolean) -> Unit) {
 fun PaintPickerBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxSize()) {
         Row(
-            Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 21.dp).size(180.dp, 40.dp)
+            Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 21.dp).size(180.dp, 46.dp)
                 .clip(RoundedCornerShape(8.dp)).background(Fill).pointerInput(Unit) { detectTapGestures { } },
         ) {
-            Button("Current layer", vm.pickCurrentLayer, Modifier.weight(1f)) { vm.choosePickCurrentLayer(true) }
-            Button("All layers", !vm.pickCurrentLayer, Modifier.weight(1f)) { vm.choosePickCurrentLayer(false) }
+            Button(R.mipmap.ic_layer_empty, "Current layer", vm.pickCurrentLayer, Modifier.weight(1f)) { vm.choosePickCurrentLayer(true) }
+            Button(R.mipmap.ic_layer, "All layers", !vm.pickCurrentLayer, Modifier.weight(1f)) { vm.choosePickCurrentLayer(false) }
         }
     }
 }
