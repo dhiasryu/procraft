@@ -92,6 +92,9 @@ pub struct Guide {
     pub assisted: bool,
     /// Perspective's vanishing points (canvas pixels), one to three.
     pub vanishing: Vec<[f32; 2]>,
+    /// Each vanishing point's colour along the guide colour bar; none: its usual one.
+    #[serde(default)]
+    pub point_hues: [Option<f32>; 3],
     /// The guide has been on at some time: from then on the layers' menus offer Drawing Assist,
     /// on or off.
     #[serde(default)]
@@ -244,6 +247,7 @@ impl Guide {
             rotational: false,
             assisted: false,
             vanishing: Vec::new(),
+            point_hues: [None; 3],
             set_up: false,
             radial: None,
             ruler: RULER_START,
@@ -336,6 +340,15 @@ impl Guide {
     pub fn lines(&self, width: u32, height: u32) -> Vec<(Vec2, Vec2)> {
         let (w, h) = (width as f32, height as f32);
         self.unclipped(width, height).into_iter().filter_map(|(a, b)| clip(a, b, w, h)).collect()
+    }
+
+    /// Perspective's rays kept within the canvas, one list for each vanishing point.
+    pub fn fans(&self, width: u32, height: u32) -> Vec<Vec<(Vec2, Vec2)>> {
+        let (w, h) = (width as f32, height as f32);
+        let points: Vec<Vec2> = self.vanishing.iter().map(|v| Vec2::new(v[0], v[1])).collect();
+        (0..points.len())
+            .map(|i| perspective_rays(&points, i, w, h).into_iter().filter_map(|(a, b)| clip(a, b, w, h)).collect())
+            .collect()
     }
 
     fn unclipped(&self, width: u32, height: u32) -> Vec<(Vec2, Vec2)> {

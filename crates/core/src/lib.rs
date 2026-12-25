@@ -1169,6 +1169,10 @@ pub(crate) struct State {
     /// tell: chosen then and kept to its end, so a wavering hand doesn't switch it.
     assist_angle: Option<f32>,
     pub(crate) guide_before: Option<(procraft_engine::guide::Guide, Option<View>)>,
+    /// The vanishing point last touched (its colour is the one picked), and whether the points
+    /// are as many as the guide's type says, so a tap adds none.
+    pub(crate) guide_point: u32,
+    pub(crate) guide_fixed_points: bool,
 }
 
 impl State {
@@ -3429,6 +3433,8 @@ impl CanvasSession {
             assist_from: None,
             assist_angle: None,
             guide_before: None,
+            guide_point: 0,
+            guide_fixed_points: false,
             name,
             pending_pixels: project::opened(pixels),
             canvas_failed: false,

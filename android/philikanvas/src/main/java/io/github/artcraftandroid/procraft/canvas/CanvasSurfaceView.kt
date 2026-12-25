@@ -349,7 +349,9 @@ class CanvasSurfaceView(context: Context, private val vm: CanvasViewModel) : Sur
             // added a point; a handle tapped shows its menu
             TouchCommand.GuideTouched -> vm.guideTouched(touched = true)
             TouchCommand.GuideChanged -> vm.guideTouched(touched = false)
-            is TouchCommand.GuideNodeTapped -> vm.guideNodeMenu = CanvasViewModel.GuideNodeMenu(c.point?.toInt(), Offset(c.x, c.y))
+            is TouchCommand.GuideNodeTapped ->
+                // the guides bar has no menu: a tapped point is the one whose colour is picked
+                if (vm.perspectiveBar) vm.readGuide() else vm.guideNodeMenu = CanvasViewModel.GuideNodeMenu(c.point?.toInt(), Offset(c.x, c.y))
             // Crop and Resize: the touch moved its frame or let it go
             TouchCommand.CropChanged -> vm.cropTouched()
         }

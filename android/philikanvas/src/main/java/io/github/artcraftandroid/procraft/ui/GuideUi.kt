@@ -132,6 +132,13 @@ fun GuideEditor(vm: CanvasViewModel) {
     // up while the kind has a grid
     val open = keypad?.takeIf { g.kind == GuideType.GRID || g.kind == GuideType.ISOMETRIC }
     BackHandler(open != null) { keypad = null }
+    if (vm.perspectiveBar) {
+        Box(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize().pointerInteropFilter { e -> vm.canvasTouch?.invoke(e) ?: true })
+            PaintPerspectiveBar(vm, Modifier.align(Alignment.BottomCenter))
+        }
+        return
+    }
     if (vm.symmetryBar) {
         Box(Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxSize().pointerInteropFilter { e -> vm.canvasTouch?.invoke(e) ?: true })
@@ -276,7 +283,7 @@ private fun PadKey(label: String, fill: Color, ink: Color, size: TextUnit, width
 
 /** The colour bar: the guide's colour picked by dragging along it. */
 @Composable
-private fun ColorBar(hue: Float, modifier: Modifier, onChange: (Float) -> Unit) {
+internal fun ColorBar(hue: Float, modifier: Modifier, onChange: (Float) -> Unit) {
     val change by rememberUpdatedState(onChange)
     Canvas(
         modifier.fillMaxWidth().height(10.dp).pointerInput(Unit) {

@@ -10,6 +10,16 @@ use procraft_gpu::{LiquifyMode, LiquifyStamp};
 
 use crate::{CanvasSession, State, ViewCurve, ViewMotion};
 
+/// The usual colours of the vanishing points: left green, right blue, the third red.
+const POINT_COLOURS: [[f32; 3]; 3] = [[0.35, 0.95, 0.35], [0.4, 0.4, 0.95], [1.0, 0.35, 0.35]];
+
+fn point_colour(g: &Guide, i: usize) -> [f32; 3] {
+    match g.point_hues.get(i).copied().flatten() {
+        Some(hue) => bar_color(hue),
+        None => POINT_COLOURS.get(i).copied().unwrap_or([0.5; 3]),
+    }
+}
+
 /// Half the width of symmetry's dashed lines, window pixels.
 const SYMMETRY_HALF: f32 = 1.0;
 
@@ -60,6 +70,9 @@ pub struct GuideInfo {
     pub on: bool,
     /// How many parts radial symmetry makes.
     pub radial_parts: u32,
+    /// The vanishing point last touched, and the three points' colours (red, green, blue each).
+    pub point: u32,
+    pub point_colors: Vec<f32>,
     pub kind: GuideType,
     pub opacity: f32,
     pub thickness: f32,
@@ -318,6 +331,8 @@ impl State {
             },
             rotational: g.rotational,
             radial_parts: g.radial_parts(),
+            point: self.guide_point,
+            point_colors: (0..3).flat_map(|i| point_colour(g, i)).collect(),
             assisted: self.doc.is_assisted(self.doc.current()),
             centre: point(c).to_vec(),
             handle: point(c + up).to_vec(),
@@ -344,8 +359,9 @@ impl State {
         let [red, green, blue] = bar_color(look.color);
         let color = [red, green, blue, look.opacity];
         let half = (0.25 + 1.5 * look.thickness) * density * 0.5;
-        let mut out: Vec<procraft_gpu::GuideStroke> = g
-            .lines(self.doc.width(), self.doc.height())
+        let perspective = g.kind == GuideKind::Perspective;
+        let plain = if perspective { Vec::new() } else { g.lines(self.doc.width(), self.doc.height()) };
+        let mut out: Vec<procraft_gpu::GuideStroke> = plain
             .into_iter()
             .map(|(a, b)| {
                 if g.kind != GuideKind::Symmetry {
@@ -361,6 +377,24 @@ impl State {
                 ([[from.x, from.y], [to.x, to.y]], -SYMMETRY_HALF, color)
             })
             .collect();
+        if perspective {
+            // each point's rays in its own colour, and the horizon through the first two, on past
+            // the canvas
+            for (i, fan) in g.fans(self.doc.width(), self.doc.height()).into_iter().enumerate() {
+                let [r, gr, b] = point_colour(&g, i);
+                out.extend(fan.into_iter().map(|(a, z)| ([[a.x, a.y], [z.x, z.y]], half, [r, gr, b, look.opacity])));
+            }
+            if let Some(&[x, y]) = g.vanishing.first() {
+                let first = Vec2::new(x, y);
+                let other = g.vanishing.get(1).map_or(first + Vec2::new(1.0, 0.0), |v| Vec2::new(v[0], v[1]));
+                let along = other - first;
+                let long = along.x.hypot(along.y).max(1e-3);
+                let far = along * ((self.doc.width() as f32).hypot(self.doc.height() as f32) * 8.0 / long);
+                let (from, to) = (first - far, first + far);
+                let wide = if editing { 2.5 * density } else { half };
+                out.push(([[from.x, from.y], [to.x, to.y]], wide, [0.0, 0.47, 1.0, 1.0]));
+            }
+        }
         if editing && g.kind != GuideKind::Ruler {
             let mut node = |at: [f32; 2], fill: [f32; 4]| {
                 out.push(([at, at], 8.0 * density, [1.0; 4]));
@@ -368,8 +402,10 @@ impl State {
             };
             let blue = [0.04, 0.52, 1.0, 1.0];
             if g.kind == GuideKind::Perspective {
-                for v in &g.vanishing {
-                    node([v[0], v[1]], blue);
+                // the touched one filled, the others white
+                for (i, v) in g.vanishing.iter().enumerate() {
+                    let chosen = i == self.guide_point as usize;
+                    node([v[0], v[1]], if chosen { blue } else { [1.0; 4] });
                 }
             } else {
                 let c = Vec2::new(g.centre[0], g.centre[1]);
@@ -469,6 +505,38 @@ impl CanvasSession {
     }
 
     /// How many parts radial symmetry makes.
+    /// A perspective guide of `count` points (one to three), placed where each usually starts
+    /// unless there are that many already.
+    pub fn set_perspective_points(&self, count: u32) -> GuideInfo {
+        let count = count.clamp(1, 3);
+        let (w, h) = {
+            let mut st = self.shared.lock();
+            st.guide_fixed_points = true;
+            st.guide_point = count - 1;
+            (st.doc.width() as f32, st.doc.height() as f32)
+        };
+        self.change_guide(|g| {
+            g.kind = GuideKind::Perspective;
+            if g.vanishing.len() != count as usize {
+                g.vanishing = match count {
+                    1 => vec![[w / 2.0, h / 2.0]],
+                    2 => vec![[0.0, h / 2.0], [w, h / 2.0]],
+                    _ => vec![[0.0, h / 2.0], [w, h / 2.0], [w / 2.0, 0.0]],
+                };
+            }
+        })
+    }
+
+    /// The touched vanishing point's colour, along the guide colour bar.
+    pub fn set_guide_point_hue(&self, hue: f32) -> GuideInfo {
+        let i = self.shared.lock().guide_point as usize;
+        self.change_guide(|g| {
+            if let Some(slot) = g.point_hues.get_mut(i) {
+                *slot = Some(hue.clamp(0.0, 1.0));
+            }
+        })
+    }
+
     pub fn set_guide_radial_parts(&self, parts: u32) -> GuideInfo {
         self.change_guide(|g| g.radial = Some(parts))
     }
@@ -559,6 +627,9 @@ impl CanvasSession {
         self.change_guide(|g| {
             if (index as usize) < g.vanishing.len() {
                 g.vanishing.remove(index as usize);
+                if let Some(after) = g.point_hues.get_mut(index as usize..) {
+                    after.rotate_left(1);
+                }
             }
         })
     }
@@ -603,6 +674,7 @@ impl CanvasSession {
     pub fn guide_edit_end(&self, keep: bool) -> GuideInfo {
         let mut guard = self.shared.lock();
         let st = &mut *guard;
+        st.guide_fixed_points = false;
         if let Some((guide, view)) = st.guide_before.take() {
             if !keep {
                 st.doc.guide = guide;
@@ -645,6 +717,7 @@ impl CanvasSession {
             .iter()
             .position(|v| to_screen.apply(Vec2::new(v[0], v[1])).distance(Vec2::new(x, y)) <= reach);
         if let Some(i) = near {
+            st.guide_point = i as u32;
             return Some(i as u32);
         }
         if !add || st.doc.guide.vanishing.len() >= 3 {
@@ -659,7 +732,7 @@ impl CanvasSession {
     /// A tap on the guide editor's canvas at window point (`x`, `y`) away from its handles: a
     /// perspective guide with fewer than three points gets one there. Whether it did.
     pub(crate) fn guide_tap(&self, x: f32, y: f32) -> bool {
-        if self.guide().kind != GuideType::Perspective {
+        if self.guide().kind != GuideType::Perspective || self.shared.lock().guide_fixed_points {
             return false;
         }
         let before = self.shared.lock().doc.guide.vanishing.len();

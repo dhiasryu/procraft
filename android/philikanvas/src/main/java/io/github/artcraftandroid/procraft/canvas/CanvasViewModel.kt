@@ -4980,6 +4980,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         guideEditing = false
         symmetryOptionsOpen = false
         symmetryBar = false
+        perspectiveBar = false
         guideNodeMenu = null
         followView()
     }
@@ -5018,6 +5019,43 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
 
     fun resetSymmetryPlace() {
         guide = session?.resetGuidePlace()
+    }
+
+    /** The guides tool's bar (perspective, grid and isometric), in place of the whole guide editor. */
+    var perspectiveBar by mutableStateOf(false)
+        private set
+
+    fun openPerspectiveBar() {
+        if (perspectiveBar) return closeGuideEditor(keep = true)
+        leaveAdjustment()
+        if (guideEditing) closeGuideEditor(keep = true)
+        val was = guide
+        openGuideEditor()
+        if (!guideEditing) return
+        perspectiveBar = true
+        when (was?.kind) {
+            GuideType.GRID, GuideType.ISOMETRIC -> chooseGuideKind(was?.kind ?: GuideType.GRID)
+            else -> choosePerspective(if (was?.kind == GuideType.PERSPECTIVE && was.vanishing.size >= 2) was.vanishing.size / 2 else 1)
+        }
+    }
+
+    fun choosePerspective(points: Int) {
+        guide = session?.setPerspectivePoints(points.toUInt())
+    }
+
+    /** The bar's Close: what was changed is dropped and the guide goes off. */
+    fun closePerspective() {
+        closeGuideEditor(keep = false)
+        setGuideOn(false)
+    }
+
+    /** The touched point as it now is, read before its colour is picked. */
+    fun readGuide() {
+        guide = session?.guide()
+    }
+
+    fun setGuidePointHue(hue: Float) {
+        guide = session?.setGuidePointHue(hue)
     }
 
     fun chooseGuideKind(kind: GuideType) {

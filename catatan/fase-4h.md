@@ -22,3 +22,8 @@ Branch: Philia-kanvas-New-UI. Acuan: `layout_symmetry_setting.xml`, `SymmetrySet
 - Belum: garis simetri bergoyang saat zoom/geser. Garis digambar Compose (`GuideOverlay`), tidak satu frame dengan kanvas; perlu digambar di render GPU.
 - Garis goyang saat zoom/geser: garis dan titik panduan (simetri, grid, isometric, perspektif) sekarang digambar GPU di frame yang sama dengan kanvas (`set_guide_lines` di `crates/gpu`, `guide_strokes` di `crates/core`). Titik ruler masih digambar Compose. Belum dicek compile dan belum dites.
 - Ias: garis menempel, hasil bagus. Lalu disamakan dengan screenshot asli: garis simetri putus-putus hitam-putih sampai keluar kanvas; ikon Radial/Mandala ditukar; slider diberi label "Sections". Belum dites.
+
+## Tahap 2: perspektif
+- `ui/PaintPerspectiveBar.kt`: bar (jenis, Assist, Setting, Color, Close, Sure), menu 1/2/3 Point, Grid, Isometric; alat Guides membukanya.
+- Warna per titik: titik yang disentuh yang diganti warnanya (`point_hues` di mesin, `set_guide_point_hue`). Horizon biru tebal sampai luar kanvas.
+- Editor lama masih ada lewat Actions > Edit Drawing Guide. Belum dicek compile dan belum dites.
