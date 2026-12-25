@@ -21,3 +21,4 @@ Branch: Philia-kanvas-New-UI. Acuan: `layout_symmetry_setting.xml`, `SymmetrySet
 - Slider tidak bisa digeser: penyebab asli ada di mesin, `guide_info` menimpa jumlah radial dengan nilai plugin (kosong = 8). Diperbaiki di `crates/core/src/guide.rs`. Belum dites.
 - Belum: garis simetri bergoyang saat zoom/geser. Garis digambar Compose (`GuideOverlay`), tidak satu frame dengan kanvas; perlu digambar di render GPU.
 - Garis goyang saat zoom/geser: garis dan titik panduan (simetri, grid, isometric, perspektif) sekarang digambar GPU di frame yang sama dengan kanvas (`set_guide_lines` di `crates/gpu`, `guide_strokes` di `crates/core`). Titik ruler masih digambar Compose. Belum dicek compile dan belum dites.
+- Ias: garis menempel, hasil bagus. Lalu disamakan dengan screenshot asli: garis simetri putus-putus hitam-putih sampai keluar kanvas; ikon Radial/Mandala ditukar; slider diberi label "Sections". Belum dites.

@@ -1026,7 +1026,8 @@ pub struct Stripes {
 }
 
 /// A line of the drawing guide (or a dot, its ends the same): its ends in canvas pixels, half its
-/// width in window pixels and its straight sRGB colour with alpha.
+/// width in window pixels and its straight sRGB colour with alpha. A negative half width makes it
+/// dashed, black and white by turns (the colour unused).
 pub type GuideStroke = ([[f32; 2]; 2], f32, [f32; 4]);
 
 /// A corner of a guide line's quad.
@@ -14925,7 +14926,7 @@ impl Canvas {
                 let long = dx.hypot(dy);
                 let (ux, uy) = if long > 1e-3 { (dx / long, dy / long) } else { (1.0, 0.0) };
                 // a pixel to spare for anti-aliasing
-                let reach = half + 1.0;
+                let reach = half.abs() + 1.0;
                 let corner = |end: procraft_engine::geom::Vec2, along: f32, across: f32| {
                     let w = procraft_engine::geom::Vec2::new(
                         end.x + (ux * along - uy * across) * reach,

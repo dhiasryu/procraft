@@ -10,6 +10,9 @@ use procraft_gpu::{LiquifyMode, LiquifyStamp};
 
 use crate::{CanvasSession, State, ViewCurve, ViewMotion};
 
+/// Half the width of symmetry's dashed lines, window pixels.
+const SYMMETRY_HALF: f32 = 1.0;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
 pub enum GuideType {
     Grid,
@@ -344,7 +347,19 @@ impl State {
         let mut out: Vec<procraft_gpu::GuideStroke> = g
             .lines(self.doc.width(), self.doc.height())
             .into_iter()
-            .map(|(a, b)| ([[a.x, a.y], [b.x, b.y]], half, color))
+            .map(|(a, b)| {
+                if g.kind != GuideKind::Symmetry {
+                    return ([[a.x, a.y], [b.x, b.y]], half, color);
+                }
+                // symmetry's lines as apk-artwork's: dashed, and on past the canvas; as far each
+                // way from the centre, so the dashes stay put as the view moves
+                let along = b - a;
+                let long = along.x.hypot(along.y).max(1e-3);
+                let reach = (self.doc.width() as f32).hypot(self.doc.height() as f32) * 8.0 / long;
+                let c = Vec2::new(g.centre[0], g.centre[1]);
+                let (from, to) = (c - along * reach, c + along * reach);
+                ([[from.x, from.y], [to.x, to.y]], -SYMMETRY_HALF, color)
+            })
             .collect();
         if editing && g.kind != GuideKind::Ruler {
             let mut node = |at: [f32; 2], fill: [f32; 4]| {

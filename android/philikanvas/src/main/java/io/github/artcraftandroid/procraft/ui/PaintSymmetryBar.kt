@@ -71,8 +71,8 @@ fun PaintSymmetryBar(vm: CanvasViewModel, modifier: Modifier) {
             Row(Modifier.fillMaxWidth().padding(start = 5.dp), verticalAlignment = Alignment.CenterVertically) {
                 Item(R.mipmap.ic_hori, "Horizontal", upright) { vm.setSymmetryAxes(!upright, level) }
                 Item(R.mipmap.ic_vertical, "Vertical", level) { vm.setSymmetryAxes(upright, !level) }
-                Item(R.mipmap.ic_ordial, if (radial) "$count" else "Radial", radial) { vm.setSymmetryRadial(false, if (radial) count else 8) }
-                Item(R.mipmap.ic_ordial1, if (mandala) "$count" else "Mandala", mandala) { vm.setSymmetryRadial(true, if (mandala) count else 8) }
+                Item(R.mipmap.ic_ordial1, if (radial) "$count" else "Radial", radial) { vm.setSymmetryRadial(false, if (radial) count else 8) }
+                Item(R.mipmap.ic_ordial, if (mandala) "$count" else "Mandala", mandala) { vm.setSymmetryRadial(true, if (mandala) count else 8) }
                 Item(R.mipmap.ic_reset, "Reset", false) { vm.resetSymmetryPlace() }
                 Item(R.mipmap.ic_close_circle, "Close", false) { vm.closeSymmetry() }
                 Item(R.mipmap.ic_filter_sure, "Sure", false) { vm.closeGuideEditor(keep = true) }
@@ -108,6 +108,8 @@ private fun CountSlider(count: Int, least: Int, onChange: (Int) -> Unit) {
     val ink = BarInk
     val accent = Pc.Accent
     Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text("Sections", color = ink, fontSize = 14.sp)
+        Spacer(Modifier.width(6.dp))
         Canvas(
             Modifier.weight(1f).height(40.dp).pointerInput(least) {
                 awaitEachGesture {

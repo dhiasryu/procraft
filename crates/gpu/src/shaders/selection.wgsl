@@ -170,18 +170,29 @@ fn vs_guide(v: GuideIn) -> GuideOut {
 fn guide_cover(i: GuideOut) -> f32 {
     let along = i.b - i.a;
     let h = clamp(dot(i.at - i.a, along) / max(dot(along, along), 1e-6), 0.0, 1.0);
-    return clamp(i.half_width - distance(i.at, i.a + along * h) + 0.5, 0.0, 1.0) * i.color.a;
+    let cover = clamp(abs(i.half_width) - distance(i.at, i.a + along * h) + 0.5, 0.0, 1.0);
+    return select(cover * i.color.a, cover, i.half_width < 0.0);
+}
+
+// A dashed line (negative half width): black and white, 7 pixels each, counted from its middle.
+fn guide_ink(i: GuideOut) -> vec3<f32> {
+    if (i.half_width >= 0.0) {
+        return i.color.rgb;
+    }
+    let along = i.b - i.a;
+    let s = dot(i.at - (i.a + i.b) * 0.5, along) / max(length(along), 1e-3);
+    return vec3<f32>(select(1.0, 0.0, fract(s / 14.0) < 0.5));
 }
 
 @fragment
 fn fs_guide(i: GuideOut) -> @location(0) vec4<f32> {
     let a = guide_cover(i);
-    return vec4<f32>(i.color.rgb * a, a);
+    return vec4<f32>(guide_ink(i) * a, a);
 }
 
 // (for a target that encodes sRGB itself)
 @fragment
 fn fs_guide_linear(i: GuideOut) -> @location(0) vec4<f32> {
     let a = guide_cover(i);
-    return vec4<f32>(srgb_to_linear(i.color.rgb) * a, a);
+    return vec4<f32>(srgb_to_linear(guide_ink(i)) * a, a);
 }
