@@ -94,6 +94,11 @@ impl State {
         match self.selection_display {
             SelectionDisplay::Stripes => self.stripes_shown(started),
             SelectionDisplay::Dim => self.dim_shown(started),
+            // the ants alone: the dim look with nothing shaded
+            SelectionDisplay::Ants => match self.dim_shown(started) {
+                SelectionLook::Stripes(stripes) => SelectionLook::Stripes(Stripes { coverage: 0.0, ..stripes }),
+                other => other,
+            },
             SelectionDisplay::Tint => SelectionLook::Tint(Profile::Srgb.convert(SELECTION_TINT, screen)),
             SelectionDisplay::Fill => SelectionLook::Fill(Profile::Srgb.convert(SELECTION_FILL, screen)),
             // the paint colour is in the canvas's colours (a model shows it over what is selected)
