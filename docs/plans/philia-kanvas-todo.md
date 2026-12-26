@@ -110,7 +110,7 @@ Belum:
 Butuh engine (baru tampilan):
 - [~] Disable/Enable mask (Kotlin, tanpa ubah engine) dan menu setelan folder sesuai app asli: dibuat 2026-12-26. Belum dites.
 - [ ] Unify layer visibility (masih redup; perilaku asli belum diketahui).
-- [ ] Butuh engine: tag warna. Onion skin di panel layer menunggu 4i.
+- [~] Tag warna (lewat plugin Colour label) dan tombol onion skin (membuka setelan animasi): dibuat 2026-12-26. Belum dites.
 
 ### Fase 4e: seleksi, transformasi, referensi, gradien
 
