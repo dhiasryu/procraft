@@ -25,6 +25,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -264,7 +267,7 @@ private const val PREVIEW_FPS = 15
 @Composable
 private fun Segments(labels: List<String>, chosen: Int, onChoose: (Int) -> Unit) {
     Row(
-        Modifier.padding(start = 7.5.dp).width(384.dp).height(34.dp).clip(CircleShape).background(SegmentTrack).padding(2.dp),
+        Modifier.padding(horizontal = 20.dp).fillMaxWidth().height(32.dp).clip(CircleShape).background(SegmentTrack).padding(2.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         labels.forEachIndexed { i, label ->
@@ -272,17 +275,17 @@ private fun Segments(labels: List<String>, chosen: Int, onChoose: (Int) -> Unit)
                 Modifier.weight(1f).fillMaxHeight().clip(CircleShape).background(if (i == chosen) Pc.Accent else Color.Transparent).clickable { onChoose(i) },
                 contentAlignment = Alignment.Center,
             ) {
-                Text(label, color = if (i == chosen) Color.White else RowInk, fontSize = 15.sp, maxLines = 1)
+                Text(label, color = if (i == chosen) Color.White else RowInk, fontSize = 13.sp, maxLines = 1)
             }
         }
     }
 }
 
-/** A setting's name and its switch, 52 tall. */
+/** A setting's name and its switch, 40 tall. */
 @Composable
 private fun SettingRow(label: String, on: Boolean, onChange: (Boolean) -> Unit) {
-    Row(Modifier.height(52.dp).clickable { onChange(!on) }.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, color = RowInk, fontSize = 17.sp, maxLines = 1, modifier = Modifier.width(307.dp))
+    Row(Modifier.fillMaxWidth().height(40.dp).clickable { onChange(!on) }.padding(start = 20.dp, end = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, color = RowInk, fontSize = 14.sp, maxLines = 1, modifier = Modifier.weight(1f))
         Switch(on, enabled = true)
     }
 }
@@ -302,8 +305,8 @@ private fun FpsSlider(fraction: Float, value: String, onChange: (Float) -> Unit)
     val change by androidx.compose.runtime.rememberUpdatedState(onChange)
     val current by androidx.compose.runtime.rememberUpdatedState(fraction)
     Box(Modifier.fillMaxWidth().height(FpsRowHeight)) {
-        Text("Frames per second", color = RowInk, fontSize = 17.sp, maxLines = 1, modifier = Modifier.padding(start = FpsLabelX, top = FpsLabelY))
-        Text(value, color = RowInk, fontSize = 17.sp, maxLines = 1, modifier = Modifier.align(Alignment.TopEnd).padding(end = FpsValueRight, top = FpsLabelY))
+        Text("Frames per second", color = RowInk, fontSize = 14.sp, maxLines = 1, modifier = Modifier.padding(start = FpsLabelX, top = FpsLabelY))
+        Text(value, color = RowInk, fontSize = 14.sp, maxLines = 1, modifier = Modifier.align(Alignment.TopEnd).padding(end = FpsValueRight, top = FpsLabelY))
         androidx.compose.foundation.Canvas(
             Modifier.fillMaxWidth().height(28.dp).offset(y = FpsTrackY - 14.dp).pointerInput(Unit) {
                 awaitEachGesture {
