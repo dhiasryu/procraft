@@ -268,7 +268,13 @@ internal fun PaintLayerRow(
                 contentAlignment = Alignment.Center,
             ) { LayerEye(l.visible && !l.soloedOut, PanelInk) }
             Box(Modifier.width(1.dp).fillMaxHeight().background(PanelLine))
-            Row(Modifier.weight(1f).fillMaxHeight().background(fill), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier.weight(1f).fillMaxHeight().background(fill).drawBehind {
+                    // the colour a plugin labels the layer with, down the left edge
+                    l.label?.let { drawRect(Color(0xFF000000L or it.toLong()), size = Size(5.dp.toPx(), size.height)) }
+                },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Spacer(Modifier.width(10.dp + 14.dp * l.depth.toInt()))
                 // iv_mask: the small mark of a clipping mask
                 if (l.clipped) {
