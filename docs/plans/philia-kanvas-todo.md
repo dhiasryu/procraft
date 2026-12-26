@@ -102,7 +102,7 @@ Selesai:
 
 Belum:
 - [~] Mask di samping layer induk: kode ada dan build bersih; perlu dicoba di HP. Ikon rantai (`layer_mask_link`) belum.
-- [ ] Daftar ikut menggulung saat layer diseret ke ujung.
+- [~] Daftar ikut menggulung saat layer diseret ke ujung: dibuat 2026-12-26, belum dikonfirmasi di HP.
 - [ ] Tombol + untuk layer plugin dan layer filter.
 - [ ] Angkat layer ke luar panel; jepit dua baris untuk gabung.
 - [ ] Panel riwayat (belum dicek apakah engine punya daftar riwayat). Fix macet panel layer 70+ ada di Polish.
@@ -124,7 +124,8 @@ Butuh engine (baru tampilan):
 - [x] Bar seleksi, bar transformasi, jendela Reference, Gradient Fill (garis digambar GPU, Settings gaya baru), Copy/Cut langsung ke transformasi.
 
 Sisa:
-- [ ] Gradient: titik warna tengah yang digeser langsung di garis, eyedropper di panel warna, dialog panduan (`dialog_gradient_fill_guide`).
+- [~] Gradient: titik warna tengah di garis dibuat 2026-12-26, belum dites di HP.
+- [ ] Gradient: eyedropper di panel warna, dialog panduan (`dialog_gradient_fill_guide`).
 - [ ] Seleksi: pilihan "Brush" seperti app asli (cek dulu apakah engine/Philia sudah punya).
 - [ ] Transformasi: tombol "Create canvas" (cek apakah New layer sudah mewakili).
 - [ ] Tes Rust lasso lama disesuaikan.
@@ -152,9 +153,11 @@ Sisa:
 - [ ] Semua layar di plan bagian 3.6. Tema manual terang/gelap di sini (default ikut sistem; app asli juga punya hitam gelap manual; sistem gelap = default gelap tapi tetap bisa diganti).
 
 ### Fase 6: profil, akun, keamanan (tampilan saja)
+Dilewati 2026-12-26 (keputusan Ias).
 - [ ] Bagian 3.7 di plan. Nama "Philia Kanvas" pengganti foto profil; ikon app di drawer (sudah di Fase 2).
 
 ### Fase 7: layar lain
+Ditunda 2026-12-26 (keputusan Ias: utamakan yang berefek ke menggambar). Sisa layarnya tidak memengaruhi proses menggambar; impor gambar sudah ada lewat tombol Import.
 - [ ] Bagian 3.8 di plan (replay, ide gambar, kursus lokal, dsb.).
 
 ### Fase 9 (usulan): engine dan optimasi
