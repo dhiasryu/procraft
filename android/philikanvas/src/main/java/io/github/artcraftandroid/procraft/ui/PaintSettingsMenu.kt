@@ -157,10 +157,8 @@ private fun CanvasTab(vm: CanvasViewModel) {
         }
     }
     Spacer(Modifier.height(8.dp))
-    fun openInfo() {
-        vm.closePanels()
-        vm.canvasInfoOpen = true
-    }
+    var profile by remember { mutableStateOf(false) }
+    if (profile) ColorProfileDialog(vm) { profile = false }
     Grid(
         vm,
         listOf(
@@ -180,27 +178,29 @@ private fun CanvasTab(vm: CanvasViewModel) {
                 vm.closePanels()
                 vm.beginCrop()
             },
-            Cell(R.mipmap.ic_canvas_ppi, "Image info", ::openInfo),
+            Cell(R.mipmap.ic_canvas_ppi, "Image size") {
+                vm.closePanels()
+                vm.beginImageResize()
+            },
             Cell(R.mipmap.ic_reverse_hori, "Flip H") { vm.flipCanvas(horizontal = true) },
             Cell(R.mipmap.ic_reverse_vertical, "Flip V") { vm.flipCanvas(horizontal = false) },
             Cell(R.mipmap.ic_canvas_gaiyin, "Stamp", null),
-            Cell(R.mipmap.ic_canvas_color_icc, "Color profile", ::openInfo),
+            Cell(R.mipmap.ic_canvas_color_icc, "Color profile") { profile = true },
         ),
     )
 }
 
 @Composable
 private fun ExportTab(vm: CanvasViewModel) {
-    val context = LocalContext.current
     fun send(kind: CanvasViewModel.Export) {
         vm.viewModelScope.launch {
             val files = vm.export(kind, 100)
-            if (files.isNotEmpty()) offerToShare(vm, context, files, kind.mime)
+            if (files.isNotEmpty()) vm.exported = files to kind.mime
         }
     }
     fun picture(jpeg: Boolean) {
         vm.viewModelScope.launch {
-            vm.exportImage(jpeg)?.let { offerToShare(vm, context, listOf(it), if (jpeg) "image/jpeg" else "image/png") }
+            vm.exportImage(jpeg)?.let { vm.exported = listOf(it) to (if (jpeg) "image/jpeg" else "image/png") }
         }
     }
     MenuRow(R.mipmap.ic_import_pic, "PNG") { picture(jpeg = false) }
@@ -211,7 +211,7 @@ private fun ExportTab(vm: CanvasViewModel) {
     MenuRow(R.mipmap.ic_publish_export, "TIFF") { send(CanvasViewModel.Export.TIFF) }
     MenuRow(R.mipmap.ic_publish_export, "Philia draft") {
         vm.viewModelScope.launch {
-            vm.exportPackageFile(CanvasViewModel.OWN_EXTENSION)?.let { offerToShare(vm, context, listOf(it), "application/octet-stream") }
+            vm.exportPackageFile(CanvasViewModel.OWN_EXTENSION)?.let { vm.exported = listOf(it) to "application/octet-stream" }
         }
     }
     Divider()
@@ -227,7 +227,7 @@ private fun ExportTab(vm: CanvasViewModel) {
     Divider()
     MenuRow(R.mipmap.ic_share, "Share drawing progress", enabled = vm.timeLapseRecorded) {
         vm.viewModelScope.launch {
-            vm.exportTimeLapse(null)?.let { offerToShare(vm, context, listOf(it), "video/mp4") }
+            vm.exportTimeLapse(null)?.let { vm.exported = listOf(it) to "video/mp4" }
         }
     }
 }

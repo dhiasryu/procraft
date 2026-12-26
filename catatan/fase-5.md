@@ -22,3 +22,9 @@
 - Label warna: pilihan warna di dalam panel layer; warna tampil di belakang ikon mata.
 - Preview layer dipotong ke bagian yang tergambar.
 - Daftar layer memanjang sampai hampir bawah layar, lalu baru scroll.
+
+## Panel lama diganti (ss user)
+- Color profile: jendela kecil. Crop dan ukuran gambar: panel di kanan bawah.
+- Ekspor dari menu gerigi: jendela "Export to" (Gallery, Files).
+- Preview layer: panel baru sekarang meminta thumbnail.
+- Teks: panel warna di atas editor; sudut garis luar dibulatkan.

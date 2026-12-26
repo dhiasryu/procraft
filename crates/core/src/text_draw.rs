@@ -14,7 +14,7 @@ use cosmic_text::{
     SwashCache, SwashContent, Weight, fontdb,
 };
 use swash::scale::{Render, ScaleContext, Source};
-use swash::zeno::{Angle, Format, Stroke, Transform, Vector};
+use swash::zeno::{Angle, Format, Join, Stroke, Transform, Vector};
 
 use crate::text::{TextAlignment, TextInfo};
 
@@ -1092,6 +1092,9 @@ fn stroked(f: &mut Fonts, key: CacheKey, width: f32) -> Option<swash::scale::ima
         let weight = f32::from(key.font_weight.0).min(axis.max_value()).max(axis.min_value());
         builder = builder.normalized_coords(font.as_swash().variations().normalized_coords([(wght, weight)]));
     }
+    // round joins: the outline's sharp corners stuck out as spikes
+    let mut pen = Stroke::new(width);
+    pen.join = Join::Round;
     let mut scaler = builder.build();
     Render::new(&[Source::Outline])
         .format(Format::Alpha)
@@ -1101,7 +1104,7 @@ fn stroked(f: &mut Fonts, key: CacheKey, width: f32) -> Option<swash::scale::ima
                 .contains(CacheKeyFlags::FAKE_ITALIC)
                 .then(|| Transform::skew(Angle::from_degrees(14.0), Angle::from_degrees(0.0))),
         )
-        .style(Stroke::new(width))
+        .style(pen)
         .render(&mut scaler, key.glyph_id)
 }
 

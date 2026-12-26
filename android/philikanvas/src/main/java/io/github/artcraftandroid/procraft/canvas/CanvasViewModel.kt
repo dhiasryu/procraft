@@ -1983,7 +1983,17 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         shownPiece(pieceOf(panel))
 
     /** The Layers panel shows: hanging from its button, or floating. */
-    val layersShown: Boolean get() = panel == Panel.LAYERS || floatingWindow(io.github.artcraftandroid.procraft.core.FloatingPanel.LAYERS) != null
+    /** The new frame's layer panel is up (it isn't [panel]): its thumbnails are kept read. */
+    var paintLayersOpen = false
+        set(value) {
+            field = value
+            if (value) refreshThumbnailsShown()
+        }
+
+    /** Files just exported, waiting to be told where to go (the "Export to" window). */
+    var exported by mutableStateOf<Pair<List<java.io.File>, String>?>(null)
+
+    val layersShown: Boolean get() = paintLayersOpen || panel == Panel.LAYERS || floatingWindow(io.github.artcraftandroid.procraft.core.FloatingPanel.LAYERS) != null
 
     /** The layout changed: shown again, and what docked panels take from the drawing area told to the canvas. */
     private fun layoutChanged() {
@@ -6654,7 +6664,21 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** The canvas's size, pixels. */
     fun canvasSize(): Pair<Int, Int> = session?.info()?.let { it.width.toInt() to it.height.toInt() } ?: (0 to 0)
 
-    fun beginCrop() = startCrop(reset = false)
+    /** Crop and Resize opened to scale the whole picture instead. */
+    var cropImageMode by mutableStateOf(false)
+        private set
+
+    fun beginCrop() {
+        cropImageMode = false
+        startCrop(reset = false)
+    }
+
+    fun beginImageResize() {
+        cropImageMode = true
+        startCrop(reset = false)
+        changeCropResample(true)
+        changeCropAspectLocked(true)
+    }
 
     /** Reset: as Crop and Resize starts, but snapping stays as it is. */
     fun resetCrop() = startCrop(reset = true)

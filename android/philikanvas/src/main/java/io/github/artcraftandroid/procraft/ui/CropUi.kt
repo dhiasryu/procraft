@@ -1,5 +1,9 @@
 package io.github.artcraftandroid.procraft.ui
 
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.border
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
@@ -150,6 +154,10 @@ fun BoxScope.CropOverlay(vm: CanvasViewModel) {
         }
     }
     SizeReadout(vm)
+    if (PAINT_FRAME) {
+        CropPanel(vm)
+        return
+    }
     ToolHeader(
         "Crop and Resize",
         listOf(
@@ -295,5 +303,68 @@ private fun RotationSlider(radians: Float, onChange: (Float) -> Unit) {
                 drawRoundRect(Color.White, Offset(x - knob.width / 2f, y - knob.height / 2f), knob, CornerRadius(knob.height / 2f))
             },
         )
+    }
+}
+
+/** The original's crop panel at the foot, on the right: the size, Reset, cancel and done. */
+@Composable
+private fun BoxScope.CropPanel(vm: CanvasViewModel) {
+    val image = vm.cropImageMode
+    val fill = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF262626)
+    val (w, h) = if (image) vm.cropSize else (vm.cropRect?.let { it.width.roundToInt() to it.height.roundToInt() } ?: (0 to 0))
+    Column(
+        Modifier.align(Alignment.BottomEnd).navigationBarsPadding().imePadding().padding(end = 12.dp, bottom = 14.dp).width(360.dp)
+            .clip(RoundedCornerShape(8.dp)).background(fill).pointerInput(Unit) { detectTapGestures { } }.padding(16.dp),
+    ) {
+        Row(Modifier.fillMaxWidth().height(32.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(if (image) "Image size" else "Canvas crop", color = SettingsInk, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            Text("Reset", color = SettingsInk, fontSize = 13.sp, modifier = Modifier.clickable { if (image) vm.beginImageResize() else vm.resetCrop() }.padding(8.dp))
+            Text("✕", color = SettingsInk, fontSize = 18.sp, modifier = Modifier.clickable { vm.endCrop(false) }.padding(horizontal = 12.dp, vertical = 4.dp))
+            Text("✓", color = SettingsInk, fontSize = 20.sp, modifier = Modifier.clickable { vm.endCrop(true) }.padding(horizontal = 8.dp, vertical = 2.dp))
+        }
+        Row(Modifier.padding(top = 10.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SizeField("Width", w, Modifier.weight(1f)) { vm.changeCropSize(it, null) }
+            SizeField("Height", h, Modifier.weight(1f)) { vm.changeCropSize(null, it) }
+        }
+        Row(Modifier.padding(top = 10.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            if (!image) Check("Snap", vm.cropSnapping) { vm.changeCropSnapping(it) }
+            Check("Lock aspect ratio", vm.cropAspectLocked) { vm.changeCropAspectLocked(it) }
+            if (image) Text("${vm.cropDpi.roundToInt()} ppi", color = SettingsInk, fontSize = 12.sp)
+        }
+    }
+}
+
+@Composable
+private fun SizeField(name: String, value: Int, modifier: Modifier, onDone: (Int) -> Unit) {
+    var text by remember(value) { mutableStateOf(value.toString()) }
+    Row(
+        modifier.height(38.dp).clip(RoundedCornerShape(4.dp)).background(FieldFill).padding(horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(name, color = SettingsInk, fontSize = 13.sp, modifier = Modifier.weight(1f))
+        BasicTextField(
+            text,
+            { t ->
+                text = t.filter { it.isDigit() }.take(5)
+                text.toIntOrNull()?.takeIf { it > 0 }?.let(onDone)
+            },
+            singleLine = true,
+            textStyle = TextStyle(color = SettingsInk, fontSize = 13.sp, textAlign = TextAlign.End),
+            cursorBrush = SolidColor(Pc.Accent),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            modifier = Modifier.width(56.dp),
+        )
+    }
+}
+
+@Composable
+private fun Check(label: String, on: Boolean, onChange: (Boolean) -> Unit) {
+    Row(Modifier.clickable { onChange(!on) }.padding(end = 18.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            Modifier.size(16.dp).clip(RoundedCornerShape(3.dp)).background(if (on) Pc.Accent else Color.Transparent)
+                .border(1.5.dp, if (on) Pc.Accent else SettingsInk, RoundedCornerShape(3.dp)),
+            contentAlignment = Alignment.Center,
+        ) { if (on) Text("✓", color = Color.White, fontSize = 10.sp, lineHeight = 12.sp) }
+        Text(label, color = SettingsInk, fontSize = 13.sp, modifier = Modifier.padding(start = 8.dp))
     }
 }

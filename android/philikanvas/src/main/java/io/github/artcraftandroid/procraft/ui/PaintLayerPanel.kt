@@ -130,6 +130,10 @@ private class Hold(val id: ULong, val from: Rect, val rest: List<Pair<LayerInfo,
 /** The layer manager, hung under the top bar at the right. */
 @Composable
 fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
+    DisposableEffect(Unit) {
+        vm.paintLayersOpen = true
+        onDispose { vm.paintLayersOpen = false }
+    }
     val context = LocalContext.current
     val prefs = remember(context) { context.getSharedPreferences("paint_layers", android.content.Context.MODE_PRIVATE) }
     var pinned by remember { mutableStateOf(prefs.getBoolean("pinned", false)) }

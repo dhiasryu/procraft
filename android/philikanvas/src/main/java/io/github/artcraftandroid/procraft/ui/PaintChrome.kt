@@ -252,6 +252,7 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         if (vm.bucketOpen && !vm.selecting && !vm.transforming && !vm.pickNext && !vm.barsHidden) PaintBucketBar(vm)
         // the eyedropper's choice of what it reads
         if (vm.pickNext && !vm.barsHidden) PaintPickerBar(vm)
+        ExportToDialog(vm)
         if (layersOpen && !vm.barsHidden) {
             PaintLayerPanel(vm, Modifier.align(Alignment.TopEnd).navigationBarsPadding().padding(top = Pc.barDrop + TopHeight + 4.dp, end = 4.dp, bottom = 14.dp))
         }
@@ -338,7 +339,8 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         // (the background's colour, picked from the layer panel, shows in the same panel; closed any way at
         // all, it is kept and the layer panel comes back after its tick)
         val forBackground = vm.panel == Panel.LAYERS && vm.backgroundPicking
-        if (vm.panel == Panel.COLOR || forBackground) {
+        // (a text's colour is picked on the panel AppRoot draws over the text editor)
+        if ((vm.panel == Panel.COLOR && vm.textInfo == null) || forBackground) {
             if (forBackground) DisposableEffect(Unit) { onDispose { vm.endBackgroundPick() } }
             Box(
                 Modifier.fillMaxSize().clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) { vm.closePanels() },
