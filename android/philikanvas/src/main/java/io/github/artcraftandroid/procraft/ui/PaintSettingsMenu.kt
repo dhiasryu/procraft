@@ -259,12 +259,7 @@ private fun SettingsTab(vm: CanvasViewModel, onPage: (SettingsPage) -> Unit, onS
         Text("Stabilization", color = Ink, fontSize = 13.sp, modifier = Modifier.weight(1f))
         Text("${(vm.inputStabilization * 100).toInt()}%", color = Dim, fontSize = 12.sp)
     }
-    androidx.compose.material3.Slider(
-        value = vm.inputStabilization,
-        onValueChange = { vm.changeInput(stabilization = it) },
-        colors = androidx.compose.material3.SliderDefaults.colors(thumbColor = Pc.Accent, activeTrackColor = Pc.Accent, inactiveTrackColor = Line),
-        modifier = Modifier.fillMaxWidth().height(32.dp),
-    )
+    LineSlider(vm.inputStabilization, 0f..1f) { vm.changeInput(stabilization = it) }
 }
 
 /** A row with an icon before its name, or (with none) an arrow after it. */

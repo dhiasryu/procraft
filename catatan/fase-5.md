@@ -16,3 +16,9 @@
 - Aktif: notifikasi undo, reset opacity saat ambil warna, simpan warna yang diambil.
 - "More settings" jadi halaman gaya baru. Masih gaya lama: plugin, video stroke, lisensi.
 - Semua gesture sekarang halaman di dalam menu gerigi (tanpa layar penuh lama).
+
+## Enam perbaikan (ss user)
+- Slider dan switch gaya asli (`ui/OriginalControls.kt`): pengaturan, ember cat.
+- Label warna: pilihan warna di dalam panel layer; warna tampil di belakang ikon mata.
+- Preview layer dipotong ke bagian yang tergambar.
+- Daftar layer memanjang sampai hampir bawah layar, lalu baru scroll.

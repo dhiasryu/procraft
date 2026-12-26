@@ -18,8 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -159,16 +157,11 @@ private fun Setting(vm: CanvasViewModel, label: String, shown: String, value: In
     Column(Modifier.padding(top = 6.dp)) {
         Row(Modifier.fillMaxWidth()) {
             Text(label, color = Text1, fontSize = 12.sp, modifier = Modifier.weight(1f))
-            Text(shown, color = Text1, fontSize = 12.sp)
+            Box(Modifier.size(50.dp, 22.dp).clip(RoundedCornerShape(11.dp)).background(BarTrack), contentAlignment = Alignment.Center) {
+                Text(shown, color = Text1, fontSize = 11.sp, maxLines = 1)
+            }
         }
-        Slider(
-            value = value.toFloat(),
-            onValueChange = { onChange(it.roundToInt()) },
-            onValueChangeFinished = { vm.refillBucket() },
-            valueRange = range.first.toFloat()..range.last.toFloat(),
-            colors = SliderDefaults.colors(thumbColor = Pc.Accent, activeTrackColor = Pc.Accent, inactiveTrackColor = BarTrack),
-            modifier = Modifier.height(28.dp),
-        )
+        LineSlider(value.toFloat(), range.first.toFloat()..range.last.toFloat(), onDone = { vm.refillBucket() }) { onChange(it.roundToInt()) }
     }
 }
 
@@ -176,7 +169,7 @@ private fun Setting(vm: CanvasViewModel, label: String, shown: String, value: In
 private fun Toggle(label: String, on: Boolean, onChange: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth().height(36.dp).clickable { onChange(!on) }, verticalAlignment = Alignment.CenterVertically) {
         Text(label, color = Text1, fontSize = 12.sp, modifier = Modifier.weight(1f))
-        Switch(on, true)
+        SlimSwitch(on)
     }
 }
 

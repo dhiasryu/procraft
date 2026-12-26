@@ -1132,6 +1132,20 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** The Colour label plugin's action [key] and the touch on its panel in one go ([colour] below 0: no label), its panel never shown. */
+    fun setColourLabel(key: String, colour: Int) {
+        val s = session ?: return
+        viewModelScope.launch {
+            withContext(Dispatchers.Default) {
+                plugins.runAction(key, s)
+                plugins.panelTouched(if (colour < 0) 1u else 0u, colour.coerceAtLeast(0).toFloat(), s)
+            }
+            pluginPanel = plugins.panel()
+            s.takeFailure()?.let { showNotice(it) }
+            refresh()
+        }
+    }
+
     fun closePluginPanel() {
         plugins.closePanel()
         pluginPanel = null

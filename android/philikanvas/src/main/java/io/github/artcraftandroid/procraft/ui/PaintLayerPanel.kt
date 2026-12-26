@@ -1,5 +1,8 @@
 package io.github.artcraftandroid.procraft.ui
 
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.animation.core.animateFloatAsState
@@ -96,7 +99,6 @@ private val PinnedWidth = 168.dp
 private val HeadHeight = 40.dp
 private val BgHeight = 40.dp
 private val EyeWidth = 30.dp
-private val ListMax = 400.dp
 
 /** Tall enough for all the original's rows with none cut off (it scrolls on a shorter screen). */
 private val SettingsMax = 760.dp
@@ -108,6 +110,9 @@ private val PanelInk get() = if (Pc.light) Color(0xFF444444) else Color(0xFFDDDD
 private val PanelLine get() = if (Pc.light) Color(0xFFD9D9D9) else Color(0xFF424242)
 private val FieldFill get() = if (Pc.light) Color(0xFFE2E2E2) else Color(0xFF393939)
 private val CurrentFill get() = Pc.Accent
+
+/** The Colour label plugin's eight, in its order (plugins/colour-tools/src/labels.rs). */
+private val LabelColours = listOf(0xFFE5484D, 0xFFF2862E, 0xFFEFC11F, 0xFF46A758, 0xFF14A6A0, 0xFF3E7BFA, 0xFF9A5CD0, 0xFF8B8D98).map { Color(it) }
 
 private val ArrowUp = GenericShape { size, _ ->
     moveTo(0f, size.height)
@@ -381,7 +386,7 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                     )
                     Box(Modifier.fillMaxWidth().height(1.dp).background(PanelLine))
                     val shown = vm.layers.filter { !vm.hidden(it) }
-                    LazyColumn(Modifier.heightIn(max = ListMax).onGloballyPositioned { listBox = it.boundsInWindow() }, state = list) {
+                    LazyColumn(Modifier.weight(1f, fill = false).onGloballyPositioned { listBox = it.boundsInWindow() }, state = list) {
                         itemsIndexed(shown, key = { _, l -> l.id.toLong() }) { _, l ->
                             val h = hold
                             val held = h?.id == l.id
@@ -634,7 +639,7 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
 
     // bg_blend_view: the blend modes take the page's place
     if (blending) {
-        Column(Modifier.heightIn(max = ListMax + 60.dp).verticalScroll(rememberScrollState())) {
+        Column(Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState())) {
             vm.blendModeList.forEach { m ->
                 Row(
                     Modifier.fillMaxWidth().height(36.dp).background(if (l.blend == m.id) CurrentFill else Color.Transparent)
@@ -684,19 +689,17 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
         SettingRow(label, res, checked = r?.switchOn == true, enabled = r?.enabled == true) { run(option) }
     }
 
+    var labelling by remember(l.id) { mutableStateOf(false) }
+    val labelKey = vm.plugins.actionsIn(io.github.artcraftandroid.procraft.core.PluginPlace.LAYER)
+        .firstOrNull { it.label == "Colour label" }?.key
+
     Column(Modifier.heightIn(max = SettingsMax).verticalScroll(rememberScrollState()).padding(bottom = 8.dp)) {
         Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 12.dp)) {
             // tag_color_bg_view: the colour tools plugin's label, its panel of colours
             Row(
                 Modifier.size(50.dp, 30.dp).clip(RoundedCornerShape(4.dp)).background(FieldFill)
                     .clickable {
-                        val tag = vm.plugins.actionsIn(io.github.artcraftandroid.procraft.core.PluginPlace.LAYER)
-                            .firstOrNull { it.label == "Colour label" }
-                        if (tag == null) vm.showNotice("Turn on the Colour label plugin") else {
-                            // the plugin labels the current layer
-                            if (!l.current) vm.selectLayer(l.id)
-                            vm.runPluginAction(tag.key)
-                        }
+                        if (labelKey == null) vm.showNotice("Turn on the Colour label plugin") else labelling = !labelling
                     },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -719,6 +722,24 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
                 Text("Blend mode", color = PanelInk, fontSize = 13.sp, modifier = Modifier.weight(1f), maxLines = 1)
                 Text(vm.blendModeList.firstOrNull { it.id == l.blend }?.name ?: "Normal", color = PanelInk, fontSize = 12.sp, maxLines = 1)
                 Image(painterResource(R.mipmap.ic_right), null, Modifier.padding(start = 3.dp).size(15.dp), colorFilter = ColorFilter.tint(PanelInk))
+            }
+        }
+        if (labelling && labelKey != null) {
+            Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 10.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                for (i in -1..LabelColours.lastIndex) {
+                    val colour = LabelColours.getOrNull(i)
+                    val chosen = colour?.let { (it.toArgb() and 0xFFFFFF) == l.label?.toInt() } ?: (l.label == null)
+                    Box(
+                        Modifier.size(24.dp).clip(CircleShape).background(colour ?: FieldFill)
+                            .border(2.dp, if (chosen) PanelInk else Color.Transparent, CircleShape)
+                            .clickable {
+                                if (!l.current) vm.selectLayer(l.id)
+                                vm.setColourLabel(labelKey, i)
+                                labelling = false
+                            },
+                        contentAlignment = Alignment.Center,
+                    ) { if (colour == null) Text("✕", color = PanelInk, fontSize = 11.sp) }
+                }
             }
         }
         Row(Modifier.padding(start = 18.dp, end = 18.dp, top = 10.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

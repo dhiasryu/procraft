@@ -31,10 +31,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -93,12 +89,7 @@ private fun SwitchRow(label: String, on: Boolean, enabled: Boolean = true, vm: C
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(label, color = if (enabled) Ink else Ink.copy(alpha = 0.35f), fontSize = 13.sp, modifier = Modifier.weight(1f))
-        Switch(
-            checked = on,
-            onCheckedChange = null,
-            enabled = enabled,
-            colors = SwitchDefaults.colors(checkedTrackColor = Pc.Accent, checkedThumbColor = Color.White),
-        )
+        SlimSwitch(on, enabled)
     }
 }
 
@@ -122,14 +113,7 @@ private fun SliderRow(label: String, value: String, at: Float, range: ClosedFloa
         Text(label, color = if (enabled) Ink else Ink.copy(alpha = 0.35f), fontSize = 13.sp, modifier = Modifier.weight(1f))
         Text(value, color = Dim, fontSize = 12.sp)
     }
-    Slider(
-        value = at,
-        onValueChange = onChange,
-        valueRange = range,
-        enabled = enabled,
-        colors = SliderDefaults.colors(thumbColor = Pc.Accent, activeTrackColor = Pc.Accent, inactiveTrackColor = Line),
-        modifier = Modifier.fillMaxWidth().height(32.dp),
-    )
+    LineSlider(at, range, enabled, onChange = onChange)
 }
 
 @Composable
@@ -207,7 +191,7 @@ private fun PurposePage(vm: CanvasViewModel, purpose: GesturePurpose, onBack: ()
                 Text(o.label, color = Ink, fontSize = 13.sp)
                 Text(o.detail, color = Dim, fontSize = 10.sp)
             }
-            Switch(checked = on, onCheckedChange = null, colors = SwitchDefaults.colors(checkedTrackColor = Pc.Accent, checkedThumbColor = Color.White))
+            SlimSwitch(on)
         }
         if (o.delayed) {
             val delay = g.delay(purpose)

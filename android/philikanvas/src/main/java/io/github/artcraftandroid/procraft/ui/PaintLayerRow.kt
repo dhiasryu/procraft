@@ -1,5 +1,8 @@
 package io.github.artcraftandroid.procraft.ui
 
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.spring
@@ -264,17 +267,15 @@ internal fun PaintLayerRow(
         ) {
             // iv_visible_eye, then iv_layer_line
             Box(
-                Modifier.width(EyeWidth).fillMaxHeight().pointerInput(l) {
+                // the colour a plugin labels the layer with, behind the eye
+                Modifier.width(EyeWidth).fillMaxHeight().background(l.label?.let { Color(0xFF000000L or it.toLong()) } ?: Color.Transparent).pointerInput(l) {
                     detectTapGestures(onTap = { vm.toggleVisible(l) }, onLongPress = { vm.toggleSolo(l) })
                 },
                 contentAlignment = Alignment.Center,
-            ) { LayerEye(l.visible && !l.soloedOut, PanelInk) }
+            ) { LayerEye(l.visible && !l.soloedOut, if (l.label != null) Color.White else PanelInk) }
             Box(Modifier.width(1.dp).fillMaxHeight().background(PanelLine))
             Row(
-                Modifier.weight(1f).fillMaxHeight().background(fill).drawBehind {
-                    // the colour a plugin labels the layer with, down the left edge
-                    l.label?.let { drawRect(Color(0xFF000000L or it.toLong()), size = Size(5.dp.toPx(), size.height)) }
-                },
+                Modifier.weight(1f).fillMaxHeight().background(fill),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Spacer(Modifier.width(10.dp + 14.dp * l.depth.toInt()))
@@ -302,7 +303,8 @@ internal fun PaintLayerRow(
                             Icon(PcIcons.TextLayer, contentDescription = null, tint = Pc.TextLayerGlyph, modifier = Modifier.fillMaxHeight())
                         } else {
                             vm.thumbnails[l.id]?.let {
-                                Image(it, contentDescription = null, contentScale = ContentScale.Fit, filterQuality = FilterQuality.None, modifier = Modifier.fillMaxHeight().fillMaxWidth())
+                                val cut = remember(it) { paintedPart(it) }
+                                Image(cut, contentDescription = null, contentScale = ContentScale.Fit, filterQuality = FilterQuality.Medium, modifier = Modifier.fillMaxHeight().fillMaxWidth().padding(2.dp))
                             }
                         }
                     }
@@ -348,6 +350,37 @@ internal fun PaintLayerRow(
         }
     }
     Box(Modifier.fillMaxWidth().height(1.dp).background(PanelLine))
+}
+
+/** [thumbnail] cut to its painted pixels (kept whole when it is empty or painted all over). */
+private fun paintedPart(thumbnail: ImageBitmap): ImageBitmap {
+    val bitmap = thumbnail.asAndroidBitmap()
+    val w = bitmap.width
+    val h = bitmap.height
+    val pixels = IntArray(w * h)
+    bitmap.getPixels(pixels, 0, w, 0, 0, w, h)
+    var left = w
+    var top = h
+    var right = -1
+    var bottom = -1
+    for (y in 0 until h) {
+        for (x in 0 until w) {
+            if (pixels[y * w + x] ushr 24 > 8) {
+                if (x < left) left = x
+                if (x > right) right = x
+                if (y < top) top = y
+                if (y > bottom) bottom = y
+            }
+        }
+    }
+    if (right < left || bottom < top) return thumbnail
+    // no closer than a fifth of the picture, or a single dot would fill the box
+    val side = maxOf(right - left + 1, bottom - top + 1, maxOf(w, h) / 5)
+    val cutW = minOf(side, w)
+    val cutH = minOf(side, h)
+    val x = ((left + right + 1 - cutW) / 2).coerceIn(0, w - cutW)
+    val y = ((top + bottom + 1 - cutH) / 2).coerceIn(0, h - cutH)
+    return android.graphics.Bitmap.createBitmap(bitmap, x, y, cutW, cutH).asImageBitmap()
 }
 
 /** A mask's thumbnail, beside its layer's: faint while the mask is off. */
