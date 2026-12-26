@@ -5,3 +5,8 @@
 - Redup (belum ada): Save as, Repair, Stamp. Saklar "UI di kanan" belum dibuat (bingkai baru belum mendukung).
 - Acuan: `docs/screenshots/asli/Screenshot_20261225_2056*.jpg`.
 - Panel Actions lama tetap untuk halaman rinci dan karya 3D.
+
+## Halaman dalam tab Settings (sesuai ss f5)
+- View display, Gestures, Stylus settings, Tool settings: halaman di dalam menu gerigi, ada tombol kembali. Berkas `ui/PaintSettingsPages.kt`.
+- Shortcuts: jendela sendiri, tab per kelompok. Hanya baca.
+- Redup (butuh engine): Quick slider, mode panel warna, zoom interpolation, grid saat zoom, notifikasi undo, background kanvas, background preview layer, ketuk ganda pilih layer, keep pressure, tahan stylus ambil warna, eraser cursor, stylus long press, tiga opsi Tool settings, ubah shortcut.

@@ -1,6 +1,7 @@
 package io.github.artcraftandroid.procraft.ui
 
 import android.text.format.Formatter
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -60,9 +61,25 @@ private val Line get() = if (Pc.light) Color(0xFFDDDDDD) else Color(0xFF383838)
 @Composable
 fun PaintSettingsMenu(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     var tab by remember { mutableIntStateOf(0) }
+    // a page opened from the Settings tab takes the menu's place until its back arrow
+    var page by remember { mutableStateOf<SettingsPage?>(null) }
+    var shortcuts by remember { mutableStateOf(false) }
+    if (shortcuts) ShortcutsDialog(vm) { shortcuts = false }
     Column(
         modifier.width(320.dp).clip(RoundedCornerShape(8.dp)).background(Fill).pointerInput(Unit) { detectTapGestures { } },
     ) {
+        val open = page
+        if (open != null) {
+            BackHandler { page = null }
+            Row(Modifier.fillMaxWidth().height(48.dp).clickable { page = null }, verticalAlignment = Alignment.CenterVertically) {
+                androidx.compose.material3.Icon(PcIcons.ChevronLeft, contentDescription = "Back", tint = Ink, modifier = Modifier.padding(start = 10.dp).size(22.dp))
+                Text(open.title, color = Ink, fontSize = 15.sp, modifier = Modifier.padding(start = 8.dp))
+            }
+            Column(Modifier.heightIn(max = 520.dp).verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
+                SettingsPageBody(vm, open)
+            }
+            return@Column
+        }
         Row(Modifier.fillMaxWidth().height(56.dp)) {
             listOf("Canvas" to PcIcons.TabCanvas, "Export" to PcIcons.TabShare, "Settings" to PcIcons.TabPrefs).forEachIndexed { i, (name, icon) ->
                 val ink = if (tab == i) Pc.Accent else Dim
@@ -80,7 +97,7 @@ fun PaintSettingsMenu(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             when (tab) {
                 0 -> CanvasTab(vm)
                 1 -> ExportTab(vm)
-                else -> SettingsTab(vm)
+                else -> SettingsTab(vm, onPage = { page = it }, onShortcuts = { shortcuts = true })
             }
         }
     }
@@ -216,9 +233,8 @@ private fun ExportTab(vm: CanvasViewModel) {
 }
 
 @Composable
-private fun SettingsTab(vm: CanvasViewModel) {
-    val context = LocalContext.current
-    fun page(name: String) {
+private fun SettingsTab(vm: CanvasViewModel, onPage: (SettingsPage) -> Unit, onShortcuts: () -> Unit) {
+    fun more(name: String) {
         vm.allActionsPage = name
     }
     Row(Modifier.fillMaxWidth().height(40.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -233,23 +249,15 @@ private fun SettingsTab(vm: CanvasViewModel) {
             )
         }
     }
-    MenuRow(null, "View display") { page("CURSOR") }
+    MenuRow(null, "View display") { onPage(SettingsPage.VIEW) }
     Divider()
-    MenuRow(null, "Gestures") {
-        vm.closePanels()
-        vm.gestureControlsOpen = true
-    }
+    MenuRow(null, "Gestures") { onPage(SettingsPage.GESTURES) }
     Divider()
-    MenuRow(null, "Stylus buttons") { page("PEN_BUTTONS") }
-    MenuRow(null, "Keyboard shortcuts") {
-        // the system's list of them, which the app fills in (MainActivity)
-        var c = context
-        while (c is android.content.ContextWrapper && c !is android.app.Activity) c = c.baseContext
-        (c as? android.app.Activity)?.requestShowKeyboardShortcuts()
-    }
-    MenuRow(null, "Pressure & smoothing") { page("PRESSURE") }
+    MenuRow(null, "Stylus settings") { onPage(SettingsPage.STYLUS) }
+    MenuRow(null, "Shortcuts", onClick = onShortcuts)
+    MenuRow(null, "Tool settings") { onPage(SettingsPage.TOOLS) }
     // everything else the menu held before: time-lapse, plugins, about, advanced settings
-    MenuRow(null, "More settings") { page("TABS") }
+    MenuRow(null, "More settings") { more("TABS") }
     Row(Modifier.fillMaxWidth().padding(top = 6.dp)) {
         Text("Stabilization", color = Ink, fontSize = 13.sp, modifier = Modifier.weight(1f))
         Text("${(vm.inputStabilization * 100).toInt()}%", color = Dim, fontSize = 12.sp)
