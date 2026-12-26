@@ -6,6 +6,9 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
 import android.media.MediaFormat
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import io.github.artcraftandroid.procraft.AppLog
 import io.github.artcraftandroid.procraft.core.CanvasSession
 import java.io.File
@@ -21,6 +24,8 @@ object StrokeVideo {
     /** The lengths the video can be, seconds. */
     val LENGTHS = listOf(6, 10, 30, 60, 120, 180, 300)
 
+    /** HD (longest side 1920) or Standard (1080); kept while the app runs. */
+    var hd by mutableStateOf(true)
     /**
      * The video of [log] at [out], [seconds] long, as [settings] says its size and quality; [going]
      * hears how far it has come (0..1) before each frame and stops it by saying false. False if it
@@ -34,7 +39,8 @@ object StrokeVideo {
         val steps = replay.steps().toInt()
         if (steps == 0) return false.also { AppLog.w("Philia Kanvas", "the stroke log has no steps to replay") }
         val mime = MediaFormat.MIMETYPE_VIDEO_AVC
-        val (w, h) = VideoWriter.fit(replay.width().toInt(), replay.height().toInt(), settings.side, mime, 16) ?: return false
+        val side = if (hd) 1920 else 1080
+        val (w, h) = VideoWriter.fit(replay.width().toInt(), replay.height().toInt(), side, mime, 16) ?: return false
         val fps = TimeLapse.FPS
         val frames = seconds * fps
         // the last frames hold the finished picture
