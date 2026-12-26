@@ -26,6 +26,11 @@ object StrokeVideo {
 
     /** HD (longest side 1920) or Standard (1080); kept while the app runs. */
     var hd by mutableStateOf(true)
+
+    /** How much the drawing's own time is compressed, 0..1. */
+    var compression by mutableStateOf(0.2f)
+
+    fun speed(): Int = (30 * compression + 2).toInt()
     /**
      * The video of [log] at [out], [seconds] long, as [settings] says its size and quality; [going]
      * hears how far it has come (0..1) before each frame and stops it by saying false. False if it
@@ -42,7 +47,9 @@ object StrokeVideo {
         val side = if (hd) 1920 else 1080
         val (w, h) = VideoWriter.fit(replay.width().toInt(), replay.height().toInt(), side, mime, 16) ?: return false
         val fps = TimeLapse.FPS
-        val frames = seconds * fps
+        // (a replayed step is about a thirtieth of a second of drawing)
+        val length = (steps / 30 / speed()).coerceIn(3, 300)
+        val frames = length * fps
         // the last frames hold the finished picture
         val hold = minOf(fps, frames / 6)
         val moving = (frames - hold).coerceAtLeast(1)
@@ -51,7 +58,7 @@ object StrokeVideo {
         val paint = Paint(Paint.FILTER_BITMAP_FLAG)
         var shown = -1
         val started = android.os.SystemClock.elapsedRealtime()
-        AppLog.i("Philia Kanvas", "making a ${seconds}s video of $steps replayed steps, ${w}x$h, $frames frames")
+        AppLog.i("Philia Kanvas", "making a ${length}s video (asked $seconds) of $steps replayed steps, ${w}x$h, $frames frames")
         try {
             val made = VideoWriter.make(out, w, h, fps.toFloat(), frames, mime, settings.bitsPerPixel, check = false) { n, pixels ->
                 if (!going(n / frames.toFloat())) return@make false
