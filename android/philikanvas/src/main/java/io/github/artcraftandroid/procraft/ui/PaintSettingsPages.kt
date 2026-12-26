@@ -52,7 +52,7 @@ import kotlin.math.roundToInt
 private val Ink get() = if (Pc.light) Color(0xFF39393B) else Color(0xFFE0E0E0)
 private val Dim get() = if (Pc.light) Color(0xFF8A8A8E) else Color(0xFF999999)
 private val Line get() = if (Pc.light) Color(0xFFDDDDDD) else Color(0xFF383838)
-private val Field get() = if (Pc.light) Color(0xFFE8E8E8) else Color(0xFF353535)
+private val DropFill get() = if (Pc.light) Color(0xFFE8E8E8) else Color(0xFF353535)
 
 internal enum class SettingsPage(val title: String) {
     VIEW("View display"),
@@ -179,7 +179,7 @@ private fun Dropdown(vm: CanvasViewModel, label: String, value: String, choices:
     val enabled = choices.isNotEmpty()
     Text(label, color = if (enabled) Ink else Ink.copy(alpha = 0.35f), fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
     Row(
-        Modifier.fillMaxWidth().height(32.dp).clip(RoundedCornerShape(5.dp)).background(Field)
+        Modifier.fillMaxWidth().height(32.dp).clip(RoundedCornerShape(5.dp)).background(DropFill)
             .clickable { if (enabled) open = !open else vm.later(label) }.padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -231,7 +231,7 @@ private fun StylusPage(vm: CanvasViewModel) {
     }
     Text("Global pressure curve", color = Ink, fontSize = 13.sp, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))
     Text("If a pen feels wrong on your device, try the second curve.", color = Dim, fontSize = 11.sp)
-    Box(Modifier.padding(top = 8.dp).fillMaxWidth().aspectRatio(1f).background(Field)) {
+    Box(Modifier.padding(top = 8.dp).fillMaxWidth().aspectRatio(1f).background(DropFill)) {
         PressureCurve(vm.inputCurve, Modifier.fillMaxWidth().aspectRatio(1f), grid = Line, edge = Line, line = Ink) { vm.changeInput(curve = it) }
     }
     Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
