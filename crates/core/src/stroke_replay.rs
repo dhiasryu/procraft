@@ -192,6 +192,21 @@ pub(crate) struct Replayer {
     next: usize,
     shown: Option<u32>,
     made: Replayed,
+    /// The stroke being laid a part at a time: its samples not yet given, and how many of them have been.
+    open: Option<(Vec<PenSample>, usize)>,
+    /// How many parts have been gone through.
+    parts_done: usize,
+}
+
+/// How many samples of a stroke one part of it has.
+const PART_SAMPLES: usize = 4;
+
+/// How many parts `step` is laid in: a stroke by its samples (the first starts it), all else in one.
+fn parts_of(step: &Event) -> usize {
+    match step {
+        Event::Stroke(record) => record.samples.len().saturating_sub(1).div_ceil(PART_SAMPLES).max(1),
+        _ => 1,
+    }
 }
 
 impl Replayer {
@@ -234,7 +249,7 @@ impl Replayer {
             .into_iter()
             .map(|(step, riders)| (step.clone(), riders.into_iter().cloned().collect()))
             .collect();
-        Replayer { bank, doc, steps, next: 0, shown: None, made: Replayed::default() }
+        Replayer { bank, doc, steps, next: 0, shown: None, made: Replayed::default(), open: None, parts_done: 0 }
     }
 
     /// How many steps there are to lay.
@@ -250,6 +265,57 @@ impl Replayer {
     /// What has been done so far.
     pub(crate) fn made(&self) -> Replayed {
         self.made
+    }
+
+    /// How many parts there are to lay.
+    pub(crate) fn total_parts(&self) -> usize {
+        self.steps.iter().map(|(step, _)| parts_of(step)).sum()
+    }
+
+    pub(crate) fn parts_gone_through(&self) -> usize {
+        self.parts_done
+    }
+
+    /// Lays the next part: a few samples of a stroke, or a whole step of any other kind. False when
+    /// there are no more. (Not to be mixed with [`Replayer::lay_next`] on one replay.)
+    pub(crate) fn lay_part(&mut self, session: &CanvasSession) -> bool {
+        if self.open.is_none() {
+            let Some((step, _)) = self.steps.get(self.next) else { return false };
+            let Event::Stroke(record) = step else {
+                self.parts_done += 1;
+                return self.lay_next(session).is_some();
+            };
+            match session.begin_replay_stroke(record, &self.bank, &mut self.shown) {
+                Some(rest) => self.open = Some((rest, 0)),
+                None => {
+                    self.parts_done += parts_of(step);
+                    self.next += 1;
+                    self.made.left += 1;
+                    return true;
+                }
+            }
+        }
+        let Some((rest, given)) = self.open.as_mut() else { return false };
+        let end = (*given + PART_SAMPLES).min(rest.len());
+        if let Some(part) = rest.get(*given..end).filter(|part| !part.is_empty()) {
+            session.stroke_add(part.to_vec());
+        }
+        *given = end;
+        let finished = end == rest.len();
+        self.parts_done += 1;
+        if finished {
+            self.open = None;
+            session.stroke_end(Vec::new());
+            if let Some((_, riders)) = self.steps.get(self.next) {
+                for rider in riders {
+                    session.replay_patch(rider);
+                }
+            }
+            self.next += 1;
+            self.made.laid += 1;
+        }
+        session.shared.lock().flush();
+        true
     }
 
     /// Lays the next step; none when there are no more, else whether it could be.
@@ -421,8 +487,23 @@ impl CanvasSession {
 
     /// Lays one stroke; whether it could be.
     fn replay_stroke(&self, record: &Record, bank: &HashMap<u32, Brush>, shown: &mut Option<u32>) -> bool {
-        let (Some(made), Some(pointer)) = (made_of(&record.meta), pointer_of(record.pointer)) else { return false };
-        let Some(brush) = bank.get(&made.brush) else { return false };
+        let Some(rest) = self.begin_replay_stroke(record, bank, shown) else { return false };
+        if !rest.is_empty() {
+            self.stroke_add(rest);
+        }
+        self.stroke_end(Vec::new());
+        true
+    }
+
+    /// Sets the session up as `record`'s stroke was made and begins it; its samples after the first.
+    fn begin_replay_stroke(
+        &self,
+        record: &Record,
+        bank: &HashMap<u32, Brush>,
+        shown: &mut Option<u32>,
+    ) -> Option<Vec<PenSample>> {
+        let (made, pointer) = (made_of(&record.meta)?, pointer_of(record.pointer)?);
+        let brush = bank.get(&made.brush)?;
         let samples: Vec<PenSample> = record
             .samples
             .iter()
@@ -436,7 +517,7 @@ impl CanvasSession {
                 roll: s.roll,
             })
             .collect();
-        let Some((first, rest)) = samples.split_first() else { return false };
+        let (first, rest) = samples.split_first()?;
         let new_brush = *shown != Some(made.brush);
         {
             let mut st = self.shared.lock();
@@ -446,7 +527,7 @@ impl CanvasSession {
                 st.sliders.clear();
             }
             if !st.doc.set_current(LayerId(u64::from(record.layer))) {
-                return false;
+                return None;
             }
             st.color = made.colour;
             st.secondary = made.secondary;
@@ -471,11 +552,7 @@ impl CanvasSession {
         self.set_brush_size(made.sliders[0]);
         self.set_brush_opacity(made.sliders[1]);
         self.stroke_begin(pointer, vec![*first]);
-        if !rest.is_empty() {
-            self.stroke_add(rest.to_vec());
-        }
-        self.stroke_end(Vec::new());
-        true
+        Some(rest.to_vec())
     }
 }
 
@@ -551,7 +628,7 @@ impl CanvasSession {
 impl StrokeReplay {
     /// How many steps (strokes and changes to the layers) the replay has.
     pub fn steps(&self) -> u32 {
-        u32::try_from(self.replayer().total()).unwrap_or(u32::MAX)
+        u32::try_from(self.replayer().total_parts()).unwrap_or(u32::MAX)
     }
 
     /// The canvas's size.
@@ -573,8 +650,8 @@ impl StrokeReplay {
     pub fn advance(&self, upto: u32) -> u32 {
         let mut replayer = self.replayer();
         let upto = usize::try_from(upto).unwrap_or(usize::MAX);
-        while replayer.gone_through() < upto && replayer.lay_next(&self.session).is_some() {}
-        u32::try_from(replayer.gone_through()).unwrap_or(u32::MAX)
+        while replayer.parts_gone_through() < upto && replayer.lay_part(&self.session) {}
+        u32::try_from(replayer.parts_gone_through()).unwrap_or(u32::MAX)
     }
 
     /// The canvas as it is, no larger than `max_side` a side, without its private layers (premultiplied
