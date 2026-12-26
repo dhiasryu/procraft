@@ -234,9 +234,6 @@ private fun ExportTab(vm: CanvasViewModel) {
 
 @Composable
 private fun SettingsTab(vm: CanvasViewModel, onPage: (SettingsPage) -> Unit, onShortcuts: () -> Unit) {
-    fun more(name: String) {
-        vm.allActionsPage = name
-    }
     Row(Modifier.fillMaxWidth().height(40.dp), verticalAlignment = Alignment.CenterVertically) {
         Text("Theme", color = Ink, fontSize = 13.sp, modifier = Modifier.weight(1f))
         for (light in listOf(true, false)) {
@@ -257,7 +254,7 @@ private fun SettingsTab(vm: CanvasViewModel, onPage: (SettingsPage) -> Unit, onS
     MenuRow(null, "Shortcuts", onClick = onShortcuts)
     MenuRow(null, "Tool settings") { onPage(SettingsPage.TOOLS) }
     // everything else the menu held before: time-lapse, plugins, about, advanced settings
-    MenuRow(null, "More settings") { more("TABS") }
+    MenuRow(null, "More settings") { onPage(SettingsPage.MORE) }
     Row(Modifier.fillMaxWidth().padding(top = 6.dp)) {
         Text("Stabilization", color = Ink, fontSize = 13.sp, modifier = Modifier.weight(1f))
         Text("${(vm.inputStabilization * 100).toInt()}%", color = Dim, fontSize = 12.sp)

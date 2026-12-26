@@ -719,6 +719,29 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The light interface: light grey panels and bars with dark text. */
     /** The older Actions panel's page asked for from the gear's menu (its ActionsPage's name); null, the menu shows. */
+    // the Settings tab's switches that only the app looks at
+    var undoNotice by mutableStateOf(interfacePrefs.getBoolean("undo_notice", true))
+        private set
+    var keepPicked by mutableStateOf(interfacePrefs.getBoolean("keep_picked", true))
+        private set
+    var opacityResetOnPick by mutableStateOf(interfacePrefs.getBoolean("opacity_reset_on_pick", false))
+        private set
+
+    fun changeUndoNotice(on: Boolean) {
+        undoNotice = on
+        interfacePrefs.edit().putBoolean("undo_notice", on).apply()
+    }
+
+    fun changeKeepPicked(on: Boolean) {
+        keepPicked = on
+        interfacePrefs.edit().putBoolean("keep_picked", on).apply()
+    }
+
+    fun changeOpacityResetOnPick(on: Boolean) {
+        opacityResetOnPick = on
+        interfacePrefs.edit().putBoolean("opacity_reset_on_pick", on).apply()
+    }
+
     var allActionsPage by mutableStateOf<String?>(null)
 
     var lightInterface by mutableStateOf(interfacePrefs.getBoolean(LIGHT_INTERFACE, false).also { io.github.artcraftandroid.procraft.ui.Pc.light = it })
@@ -8971,7 +8994,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             val before = colorRgb()
             setRgb(it)
             // the colour it replaced is the one the colour button's hold goes back to
-            colourHistory.chose(before.toUInt(), colorRgb().toUInt(), onMask)
+            if (keepPicked) colourHistory.chose(before.toUInt(), colorRgb().toUInt(), onMask)
+            if (opacityResetOnPick) changeOpacity(1f)
         }
         picking = null
     }
@@ -9698,7 +9722,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         val began = System.nanoTime()
         val name = session?.let { s -> if (recoloring) pourNow { s.undo() } else s.undo() }
         val coreTook = System.nanoTime() - began
-        if (could || name != null) session?.stepNotice(true, name)?.let { showNotice(it) }
+        if (could || name != null) session?.stepNotice(true, name)?.let { if (undoNotice) showNotice(it) }
         // a freehand selection being drawn: the core took its last stretch or point back; a kept
         // selection deleted comes back
         if (selecting) freehandChanged()
@@ -9803,7 +9827,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         // recoloring, the core steps the open fill aside and makes it again over what comes back
         val name = session?.let { s -> if (recoloring) pourNow { s.redo() } else s.redo() }
         val coreTook = System.nanoTime() - began
-        if (could) session?.stepNotice(false, name)?.let { showNotice(it) }
+        if (could) session?.stepNotice(false, name)?.let { if (undoNotice) showNotice(it) }
         if (selecting) freehandChanged()
         followSavedSelections()
         followQuickShape()

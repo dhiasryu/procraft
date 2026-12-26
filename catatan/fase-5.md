@@ -10,3 +10,8 @@
 - View display, Gestures, Stylus settings, Tool settings: halaman di dalam menu gerigi, ada tombol kembali. Berkas `ui/PaintSettingsPages.kt`.
 - Shortcuts: jendela sendiri, tab per kelompok. Hanya baca.
 - Redup (butuh engine): Quick slider, mode panel warna, zoom interpolation, grid saat zoom, notifikasi undo, background kanvas, background preview layer, ketuk ganda pilih layer, keep pressure, tahan stylus ambil warna, eraser cursor, stylus long press, tiga opsi Tool settings, ubah shortcut.
+
+## Perapian halaman pengaturan
+- Stylus: nama di kiri, kotak pilihan di kanan; grid kurva, tombol Reset, gambar preset dari apk-artwork.
+- Aktif: notifikasi undo, reset opacity saat ambil warna, simpan warna yang diambil.
+- "More settings" jadi halaman gaya baru. Masih gaya lama: plugin, video stroke, lisensi, "All gesture controls".

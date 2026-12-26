@@ -1,5 +1,13 @@
 package io.github.artcraftandroid.procraft.ui
 
+import io.github.artcraftandroid.procraft.R
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.Canvas
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -59,6 +67,7 @@ internal enum class SettingsPage(val title: String) {
     GESTURES("Gestures"),
     STYLUS("Stylus settings"),
     TOOLS("Tool settings"),
+    MORE("More settings"),
 }
 
 @Composable
@@ -68,6 +77,7 @@ internal fun SettingsPageBody(vm: CanvasViewModel, page: SettingsPage) {
         SettingsPage.GESTURES -> GesturesPage(vm)
         SettingsPage.STYLUS -> StylusPage(vm)
         SettingsPage.TOOLS -> ToolsPage(vm)
+        SettingsPage.MORE -> MorePage(vm)
     }
 }
 
@@ -136,7 +146,7 @@ private fun ViewPage(vm: CanvasViewModel) {
     SwitchRow("Canvas rotatable", vm.gestures.isOn(GesturePurpose.GENERAL, "ROTATE")) { vm.gestures.set(GesturePurpose.GENERAL, "ROTATE", it) }
     SwitchRow("Zoom interpolation", true, enabled = false, vm = vm)
     SwitchRow("Show grid when zoomed", false, enabled = false, vm = vm)
-    SwitchRow("Undo notification", true, enabled = false, vm = vm)
+    SwitchRow("Undo notification", vm.undoNotice) { vm.changeUndoNotice(it) }
     SwitchRow("Canvas background", false, enabled = false, vm = vm)
     SwitchRow("Layer preview background", true, enabled = false, vm = vm)
 }
@@ -177,25 +187,27 @@ private fun GesturesPage(vm: CanvasViewModel) {
 private fun Dropdown(vm: CanvasViewModel, label: String, value: String, choices: List<String> = emptyList(), onChoose: (Int) -> Unit = {}) {
     var open by remember { mutableStateOf(false) }
     val enabled = choices.isNotEmpty()
-    Text(label, color = if (enabled) Ink else Ink.copy(alpha = 0.35f), fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
-    Row(
-        Modifier.fillMaxWidth().height(32.dp).clip(RoundedCornerShape(5.dp)).background(DropFill)
-            .clickable { if (enabled) open = !open else vm.later(label) }.padding(horizontal = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(value, color = if (enabled) Ink else Dim, fontSize = 12.sp, modifier = Modifier.weight(1f), maxLines = 1)
-        Text(if (open) "▴" else "▾", color = Dim, fontSize = 12.sp)
-    }
-    if (open) {
-        for ((i, name) in choices.withIndex()) {
-            Box(
-                Modifier.fillMaxWidth().height(32.dp).clickable {
-                    onChoose(i)
-                    open = false
-                }.padding(horizontal = 10.dp),
-                contentAlignment = Alignment.CenterStart,
+    Row(Modifier.fillMaxWidth().height(40.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, color = if (enabled) Ink else Ink.copy(alpha = 0.35f), fontSize = 13.sp, modifier = Modifier.weight(1f))
+        Box {
+            Row(
+                Modifier.width(150.dp).height(28.dp).border(1.dp, Line, RoundedCornerShape(5.dp))
+                    .clickable { if (enabled) open = true else vm.later(label) }.padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(name, color = if (name == value) Pc.Accent else Ink, fontSize = 12.sp)
+                Text(value, color = if (enabled) Ink else Dim, fontSize = 11.sp, modifier = Modifier.weight(1f), maxLines = 1)
+                Text("▾", color = Dim, fontSize = 11.sp)
+            }
+            DropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.background(DropFill)) {
+                for ((i, name) in choices.withIndex()) {
+                    DropdownMenuItem(
+                        text = { Text(name, color = if (name == value) Pc.Accent else Ink, fontSize = 12.sp) },
+                        onClick = {
+                            onChoose(i)
+                            open = false
+                        },
+                    )
+                }
             }
         }
     }
@@ -229,28 +241,81 @@ private fun StylusPage(vm: CanvasViewModel) {
     Dropdown(vm, "Stylus second click", vm.penButtonActions.getOrNull(1)?.label ?: "Gesture controls", names) {
         vm.setPenButtonAction(true, choices.getOrNull(it))
     }
-    Text("Global pressure curve", color = Ink, fontSize = 13.sp, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))
-    Text("If a pen feels wrong on your device, try the second curve.", color = Dim, fontSize = 11.sp)
-    Box(Modifier.padding(top = 8.dp).fillMaxWidth().aspectRatio(1f).background(DropFill)) {
-        PressureCurve(vm.inputCurve, Modifier.fillMaxWidth().aspectRatio(1f), grid = Line, edge = Line, line = Ink) { vm.changeInput(curve = it) }
+    Row(Modifier.padding(top = 10.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text("Pressure curve", color = Ink, fontSize = 13.sp)
+        Text("Feels wrong? Try the second curve.", color = Dim, fontSize = 9.sp, modifier = Modifier.padding(start = 8.dp), maxLines = 1)
     }
-    Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-        for ((name, points) in listOf("Reset" to CurvePresets[0].second) + CurvePresets) {
-            Text(
-                name,
-                color = if (vm.inputCurve == points && name != "Reset") Pc.Accent else Ink,
-                fontSize = 11.sp,
-                modifier = Modifier.clickable { vm.changeInput(curve = points) }.padding(vertical = 6.dp),
+    Box(Modifier.fillMaxWidth().aspectRatio(1.63f).background(DropFill)) {
+        Canvas(Modifier.matchParentSize()) {
+            for (i in 0..4) {
+                val x = size.width * i / 4
+                val y = size.height * i / 4
+                drawLine(Line, Offset(x, 0f), Offset(x, size.height), 2f)
+                drawLine(Line, Offset(0f, y), Offset(size.width, y), 2f)
+            }
+        }
+        PressureCurve(vm.inputCurve, Modifier.matchParentSize(), grid = Color.Transparent, edge = Color.Transparent, line = Ink) { vm.changeInput(curve = it) }
+    }
+    Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            Modifier.width(60.dp).height(24.dp).clip(RoundedCornerShape(4.dp)).background(DropFill).clickable { vm.changeInput(curve = CurvePresets[0].second) },
+            contentAlignment = Alignment.Center,
+        ) { Text("Reset", color = Ink, fontSize = 11.sp) }
+        Spacer(Modifier.weight(1f))
+        val pictures = if (Pc.light) {
+            listOf(R.mipmap.ic_curve_0, R.mipmap.ic_curve_1, R.mipmap.ic_curve_2, R.mipmap.ic_curve_3, R.mipmap.ic_curve_4)
+        } else {
+            listOf(R.mipmap.ic_curve_0_dark, R.mipmap.ic_curve_1_dark, R.mipmap.ic_curve_2_dark, R.mipmap.ic_curve_3_dark, R.mipmap.ic_curve_4_dark)
+        }
+        CurvePresets.forEachIndexed { i, (name, points) ->
+            Image(
+                painterResource(pictures[i]),
+                contentDescription = name,
+                modifier = Modifier.padding(start = 10.dp).size(24.dp).clickable { vm.changeInput(curve = points) },
             )
         }
     }
 }
 
 @Composable
+private fun LinkRow(label: String, enabled: Boolean = true, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().height(40.dp).clickable(enabled = enabled, onClick = onClick), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, color = if (enabled) Ink else Ink.copy(alpha = 0.35f), fontSize = 13.sp, modifier = Modifier.weight(1f))
+        Text("›", color = Dim, fontSize = 16.sp)
+    }
+}
+
+/** What the original has no page for: the app's own extras, in the same style. */
+@Composable
+private fun MorePage(vm: CanvasViewModel) {
+    val context = LocalContext.current
+    SwitchRow("Right-hand interface", vm.rightHanded) { vm.changeRightHanded(it) }
+    SwitchRow("Project canvas", vm.projectCanvas) { vm.changeProjectCanvas(it) }
+    SwitchRow("Size & opacity sidebar", vm.showSideBar) { vm.showSideBar = it }
+    Separator()
+    SwitchRow("Time-lapse recording", vm.timeLapseRecording) { vm.changeTimeLapseRecording(it) }
+    LinkRow("Time-lapse replay", vm.timeLapseRecorded) {
+        vm.closePanels()
+        vm.timeLapseReplaying = true
+    }
+    SwitchRow("Stroke log recording", vm.strokeLogOn) { vm.changeStrokeLog(it) }
+    Separator()
+    val low = CanvasViewModel.RAPID_UNDO_MIN_S
+    val high = CanvasViewModel.RAPID_UNDO_MAX_S
+    SliderRow("Rapid undo delay", seconds(vm.rapidUndoDelay.toFloat()), vm.rapidUndoDelay.toFloat(), low.toFloat()..high.toFloat()) { vm.changeRapidUndoDelay(it) }
+    SliderRow("Selection mask visibility", "${(vm.selectionVisibility * 100).roundToInt()}%", vm.selectionVisibility, 0f..1f) { vm.changeSelectionVisibility(it) }
+    Separator()
+    LinkRow("App settings") {
+        runCatching { context.startActivity(Intent(context, io.github.artcraftandroid.procraft.SettingsActivity::class.java)) }
+    }
+    LinkRow("Plugins, stroke video, licences") { vm.allActionsPage = "TABS" }
+}
+
+@Composable
 private fun ToolsPage(vm: CanvasViewModel) {
     SwitchRow("Optimize canvas picking position", true, enabled = false, vm = vm)
-    SwitchRow("Reset brush opacity when picking", false, enabled = false, vm = vm)
-    SwitchRow("Add picked color to memory colors", true, enabled = false, vm = vm)
+    SwitchRow("Reset brush opacity when picking", vm.opacityResetOnPick) { vm.changeOpacityResetOnPick(it) }
+    SwitchRow("Add picked color to memory colors", vm.keepPicked) { vm.changeKeepPicked(it) }
     Separator()
     // only an artwork with an animation has onion skins
     val moving = vm.animation
