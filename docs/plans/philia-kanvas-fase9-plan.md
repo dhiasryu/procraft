@@ -43,6 +43,13 @@ Urutan baru: (1) layar tidak menunggu kunci kanvas (OPT-08), (2) anggaran memori
 
 Dikerjakan 2026-12-26 untuk (1): baris layer tidak lagi memanggil `layerOptions` (tanda reference dari `LayerInfo`); halaman setelan layer mengingat hasilnya.
 
+## Hasil log HP kedua (build eb6fff16, 2026-12-26, sambil memutar musik)
+- `layerOptions` tidak muncul lagi di catatan macet.
+- Macet baru terpanjang: `brushSetChoice` 4162 ms. Dipindah ke luar thread layar.
+- Memori kritis lagi: tekstur 425-458 MB, 30 layer, 0 diparkir (anggaran 613 MB).
+- Goresan: median ~25 ms; antrean paling banyak 9 sampel. Langkah antrean tetap ditunda.
+- OPT-02 bagian 1: HP <= 3 GB, tekstur resident 15% RAM (sebelumnya 25%). Batas jumlah layer tidak diubah. Cache aset berbatas (bagian 2) belum.
+
 ## Aturan
 - Satu langkah, satu commit, satu build; bandingkan log sebelum dan sesudah di HP.
 - Angka target di `optimasi.txt` bagian 7 masih hipotesis.

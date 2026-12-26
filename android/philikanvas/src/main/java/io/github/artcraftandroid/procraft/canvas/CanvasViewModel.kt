@@ -1855,10 +1855,15 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         // layers may take half the device's memory, their textures a quarter: past that, those not
         // worked on are kept compressed off the GPU until needed (set before Custom Canvas asks)
         val memory = android.app.ActivityManager.MemoryInfo()
-        app.getSystemService(android.app.ActivityManager::class.java)?.getMemoryInfo(memory)
+        val activities = app.getSystemService(android.app.ActivityManager::class.java)
+        activities?.getMemoryInfo(memory)
         if (memory.totalMem > 0) {
             io.github.artcraftandroid.procraft.core.setLayerBudget((memory.totalMem / 2).toULong())
-            io.github.artcraftandroid.procraft.core.setResidentBudget((memory.totalMem / 4).toULong())
+            // a device short of memory (3 GB or less) keeps less on the GPU: 15% (OPT-02); a quarter
+            // left a 2.9 GB phone warned of memory with every layer of 30 still on it
+            val small = activities?.isLowRamDevice == true || memory.totalMem <= 3L shl 30
+            val resident = if (small) memory.totalMem / 20 * 3 else memory.totalMem / 4
+            io.github.artcraftandroid.procraft.core.setResidentBudget(resident.toULong())
         }
     }
 
@@ -6214,7 +6219,14 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         }
         // the set's last chosen brush becomes the current one, as choosing it again would: the
         // brush it shows highlighted is the one that paints
-        session?.brushSetChoice(index.toUInt())?.let { chooseBrush(it) }
+        // (asked off the app's thread: the core waits for the canvas, which an artwork opening or a
+        // save can hold for seconds; 4 s in one log)
+        val s = session ?: return
+        viewModelScope.launch {
+            val choice = withContext(Dispatchers.Default) { s.brushSetChoice(index.toUInt()) }
+            // another set shown meanwhile has the say
+            if (session === s && shownSet == index) choice?.let { chooseBrush(it) }
+        }
     }
 
     // ---- time-lapse ----
