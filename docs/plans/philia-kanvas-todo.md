@@ -110,7 +110,7 @@ Belum:
 Butuh engine (baru tampilan):
 - [~] Disable/Enable mask (Kotlin, tanpa ubah engine) dan menu setelan folder sesuai app asli: dibuat 2026-12-26. Belum dites.
 - [ ] Unify layer visibility (masih redup; perilaku asli belum diketahui).
-- [~] Tag warna (lewat plugin Colour label) dan tombol onion skin (membuka setelan animasi): dibuat 2026-12-26. Belum dites.
+- [x] Tag warna (plugin Colour label) dan tombol onion skin (setelan animasi): aktif, dikonfirmasi Ias 2026-12-26.
 
 ### Fase 4e: seleksi, transformasi, referensi, gradien
 
