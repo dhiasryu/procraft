@@ -591,7 +591,7 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
                 renaming = false
             }
         } else {
-            Text(if (blending) "Blend mode" else "Layer settings", color = PanelInk, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 8.dp))
+            Text(if (blending) "Blend mode" else if (l.kind == LayerType.GROUP) "Layer group settings" else "Layer settings", color = PanelInk, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 8.dp))
         }
     }
     Box(Modifier.fillMaxWidth().height(1.dp).background(PanelLine))
@@ -700,6 +700,15 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
             Option(LayerOption.INVERT, "Invert mask", R.mipmap.apk_reverse_layer_mask)
             Option(LayerOption.MERGE_MASK, "Apply mask", R.mipmap.apk_combine_layer_mask)
             SettingRow("Filter", R.mipmap.apk_ic_filter_small) { onFilter() }
+        } else if (l.kind == LayerType.GROUP) {
+            // a folder's own list, in the original's order
+            SettingRow("Copy group", R.mipmap.apk_ic_layer_copy_small) { vm.duplicate(l) }
+            Option(LayerOption.RENAME, "Rename", R.mipmap.apk_ic_layer_rename_small)
+            SettingRow("Delete group", trash) { delete() }
+            Option(LayerOption.MASK, "Add group mask", R.mipmap.apk_layer_mask_flag)
+            Option(LayerOption.CLIPPING_MASK, "Create clipping mask", R.mipmap.ic_down_merges)
+            Option(LayerOption.UNGROUP, "Ungroup", R.mipmap.ic_folder_open)
+            Option(LayerOption.FLATTEN, "Merge group", R.mipmap.apk_ic_layer_down_merge_small)
         } else {
             // layer_or_group_layout, in the original's order
             SettingRow("Copy layer", R.mipmap.apk_ic_layer_copy_small) { vm.duplicate(l) }
@@ -710,14 +719,8 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
             SettingRow("Flip vertical", R.mipmap.apk_ic_reverse_vertical_small, enabled = !l.locked) { onFlip(TransformAction.FLIP_VERTICAL) }
             Option(LayerOption.REFERENCE, "Reference", R.mipmap.apk_layer_refer)
             Option(LayerOption.MERGE_DOWN, "Merge down", R.mipmap.apk_ic_layer_down_merge_small)
-            // greyed for a plain layer, as the original's; a folder's layers all take its visibility
-            SettingRow("Unify layer visibility", R.mipmap.apk_ic_layer_visible_small, enabled = l.kind == LayerType.GROUP) {
-                val all = vm.layers.toList()
-                all.drop(all.indexOfFirst { it.id == l.id } + 1)
-                    .takeWhile { it.depth > l.depth }
-                    .filter { it.visible != l.visible }
-                    .forEach { vm.toggleVisible(it) }
-            }
+            // greyed in the original for a plain layer
+            SettingRow("Unify layer visibility", R.mipmap.apk_ic_layer_visible_small, enabled = false) {}
             Option(LayerOption.MASK, "Add layer mask", R.mipmap.apk_layer_mask_flag)
             Option(LayerOption.SELECT, "Create selection", R.mipmap.apk_ic_xuan_qu_small)
             Option(LayerOption.ALPHA_LOCK, "Lock transparency", R.mipmap.apk_ic_opacity_small)
