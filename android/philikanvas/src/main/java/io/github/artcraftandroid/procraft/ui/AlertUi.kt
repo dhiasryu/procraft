@@ -55,13 +55,13 @@ private val AlertTextSide = 27.5.dp
 private val AlertMostWidth get() = AlertButtonWidth * 3 + AlertButtonGap * 2 + AlertSide * 2
 private val AlertSide = 15.dp
 // dark glass, or light with the light interface
-private val AlertFill get() = if (Pc.light) Color(0xF2E3E3E3) else Color(0xF21E1E1E)
+private val AlertFill get() = if (Pc.light) Color(0xFFF5F5F5) else Color(0xFF323232)
 private val AlertInk get() = if (Pc.light) Color(0xFF222222) else Color(0xFFC5C5C5)
 private val AlertCancelFill get() = if (Pc.light) Color(0xFFD9D9D9) else Color(0xFF2D2D2D)
 private val AlertCancelInk get() = if (Pc.light) Color.Black else Color.White
 private val AlertDestroyFill get() = if (Pc.light) Color(0xFFFD0100) else Color(0xFFFE2D2E)
-private const val ALERT_DIM = 0.7f
-private const val ALERT_START_SCALE = 1.1f
+private const val ALERT_DIM = 0.6f
+private const val ALERT_START_SCALE = 1f
 
 /**
  * An alert over everything while [value] is not null: the screen dims to 70% black as a dark glass
@@ -124,14 +124,14 @@ fun <T : Any> Alert(
             val density = androidx.compose.ui.platform.LocalDensity.current
             val said = message(kept)
             val titled = with(density) {
-                measurer.measure(title(kept), androidx.compose.ui.text.TextStyle(fontSize = 26.sp, fontWeight = FontWeight.Bold)).size.width.toDp() +
+                measurer.measure(title(kept), androidx.compose.ui.text.TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Bold)).size.width.toDp() +
                     if (icon != null) 32.dp else 0.dp
             }
             val words = with(density) {
                 val m = if (said.isEmpty()) 0 else measurer.measure(said, androidx.compose.ui.text.TextStyle(fontSize = 16.sp, lineHeight = 20.sp)).size.width
                 maxOf(m.toDp(), titled)
             }
-            val width = (words + AlertTextSide * 2).coerceIn(need, maxOf(AlertMostWidth, need))
+            val width = 300.dp
             // a title wider than the panel at its widest goes onto a second line, rather than cut off
             val titleWraps = titled > width - AlertSide * 2
             Column(
@@ -140,34 +140,34 @@ fun <T : Any> Alert(
                     val k = ALERT_START_SCALE + (1f - ALERT_START_SCALE) * shown
                     scaleX = k
                     scaleY = k
-                }.clip(RoundedCornerShape(24.dp)).background(AlertFill).border(1.dp, Pc.GlassMenuEdge, RoundedCornerShape(24.dp))
+                }.clip(RoundedCornerShape(4.dp)).background(AlertFill)
                     // a tap on the panel itself is not one beside it
                     .pointerInput(Unit) { awaitEachGesture { awaitFirstDown().consume() } }
-                    .padding(start = AlertSide, end = AlertSide, top = 21.dp, bottom = 16.dp),
+                    .padding(start = AlertSide, end = AlertSide, top = 14.dp, bottom = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Row(if (titleWraps) Modifier.heightIn(min = 31.dp) else Modifier.height(31.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(if (titleWraps) Modifier.heightIn(min = 24.dp) else Modifier.height(24.dp), verticalAlignment = Alignment.CenterVertically) {
                     icon?.let {
-                        Icon(it, contentDescription = null, tint = Pc.Accent, modifier = Modifier.size(24.dp))
+                        Icon(it, contentDescription = null, tint = Pc.Accent, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
                     }
-                    Text(title(kept), color = AlertInk, fontSize = 26.sp, fontWeight = FontWeight.Bold, maxLines = if (titleWraps) 2 else 1, textAlign = TextAlign.Center)
+                    Text(title(kept), color = AlertInk, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = if (titleWraps) 2 else 1, textAlign = TextAlign.Center)
                 }
-                Spacer(Modifier.height(13.dp))
-                said.takeIf { it.isNotEmpty() }?.let { Text(it, color = AlertInk, fontSize = 16.sp, lineHeight = 20.sp, textAlign = TextAlign.Center) }
+                Spacer(Modifier.height(10.dp))
+                said.takeIf { it.isNotEmpty() }?.let { Text(it, color = AlertInk, fontSize = 14.sp, lineHeight = 19.sp, textAlign = TextAlign.Center) }
                 // a field for a name (a layout saved or renamed), when there is one
                 field?.let { text ->
                     androidx.compose.foundation.text.BasicTextField(
                         text,
                         onValueChange = onField,
                         singleLine = true,
-                        textStyle = androidx.compose.ui.text.TextStyle(color = AlertInk, fontSize = 17.sp),
+                        textStyle = androidx.compose.ui.text.TextStyle(color = AlertInk, fontSize = 14.sp),
                         cursorBrush = androidx.compose.ui.graphics.SolidColor(Pc.Accent),
                         modifier = Modifier.fillMaxWidth().padding(horizontal = AlertTextSide - AlertSide).height(40.dp)
-                            .clip(RoundedCornerShape(10.dp)).background(AlertCancelFill).padding(horizontal = 12.dp, vertical = 10.dp),
+                            .clip(RoundedCornerShape(4.dp)).background(AlertCancelFill).padding(horizontal = 12.dp, vertical = 10.dp),
                     )
                 }
-                Spacer(Modifier.height(27.dp))
+                Spacer(Modifier.height(16.dp))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AlertButtonGap)) {
                     // a first choice of three, blue too (a tap outside still cancels), or Cancel; a
                     // notice has its action alone
@@ -188,7 +188,7 @@ fun <T : Any> Alert(
 
 // the export card, as measured: 398 across, its one button 17 in from the sides, a pie 76 across
 // (its ring 4 wide) 40 under the title and 22 over the button, 15 under that
-private val ExportCardWidth = 398.dp
+private val ExportCardWidth = 300.dp
 private val ExportPie = 76.dp
 private val ExportRing = 4.dp
 // the check drawn in the full pie: through these points about its middle, 6 wide, round
@@ -270,7 +270,7 @@ private fun ProgressCard(shown: CardShown?, title: String, glyph: ImageVector, o
                     val k = ALERT_START_SCALE + (1f - ALERT_START_SCALE) * appear
                     scaleX = k
                     scaleY = k
-                }.clip(RoundedCornerShape(24.dp)).background(AlertFill).border(1.dp, Pc.GlassMenuEdge, RoundedCornerShape(24.dp))
+                }.clip(RoundedCornerShape(4.dp)).background(AlertFill)
                     .padding(start = 17.dp, end = 17.dp, top = 21.dp + if (kept.detail != null) ImportTitleDrop else 0.dp, bottom = 15.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
@@ -284,7 +284,7 @@ private fun ProgressCard(shown: CardShown?, title: String, glyph: ImageVector, o
                         Icon(glyph, contentDescription = null, tint = Pc.Accent, modifier = Modifier.requiredSize(59.dp))
                     }
                     Spacer(Modifier.width(if (importing) ImportGlyphGap else 13.dp))
-                    Text(title, color = AlertInk, fontSize = 26.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                    Text(title, color = AlertInk, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                 }
                 val detail = kept.detail
                 if (detail == null) {
@@ -343,8 +343,8 @@ private fun ProgressCard(shown: CardShown?, title: String, glyph: ImageVector, o
 
 @Composable
 private fun AlertButton(label: String, fill: Color, ink: Color, modifier: Modifier, onClick: () -> Unit) {
-    Box(modifier.height(48.dp).clip(CircleShape).background(fill).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
-        Text(label, color = ink, fontSize = 17.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+    Box(modifier.height(40.dp).clip(RoundedCornerShape(4.dp)).background(fill).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+        Text(label, color = ink, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1)
     }
 }
 
