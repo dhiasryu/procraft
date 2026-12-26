@@ -558,12 +558,6 @@ fun GalleryScreen(vm: CanvasViewModel, openNewCanvas: Boolean = false, onNewCanv
                                         Thumbnail(a, vm.galleryVersion, if (selecting) chosen else null, wash = dropOnto == a.dir.name) {
                                             if (vm.galleryZoom == null) vm.thumbAt[a.dir.name] = it
                                         }
-                                        val logged = remember(a.dir, vm.galleryVersion) { strokeLogOf(a.dir).length() > 0L }
-                                        if (logged && !selecting) Box(
-                                            Modifier.align(Alignment.BottomEnd).padding(6.dp).size(34.dp).clip(CircleShape)
-                                                .background(Color(0xB3000000)).clickable { replaying = a },
-                                            contentAlignment = Alignment.Center,
-                                        ) { Text("▶", color = Color.White, fontSize = 14.sp) }
                                     }
                                     Text(
                                         a.name,
@@ -576,6 +570,14 @@ fun GalleryScreen(vm: CanvasViewModel, openNewCanvas: Boolean = false, onNewCanv
                                     )
                                     Text("${a.width} × ${a.height}px", color = Pc.GallerySize, fontSize = 10.sp)
                                 }
+                                // over the cell, not inside it: the cell's own gestures would take the tap
+                                val logged = remember(a.dir, vm.galleryVersion) { strokeLogOf(a.dir).length() > 0L }
+                                if (logged && !selecting && open <= 0f) Box(
+                                    Modifier.align(Alignment.TopCenter).padding(top = 39.dp + cell.thumb - 46.dp)
+                                        .offset(x = cell.width / 2 - 26.dp).size(44.dp).clip(CircleShape)
+                                        .background(Color(0xB3000000)).clickable { replaying = a },
+                                    contentAlignment = Alignment.Center,
+                                ) { Text("▶", color = Color.White, fontSize = 16.sp) }
                                 if (open > 0f) {
                                     SwipeActions(
                                         open,
