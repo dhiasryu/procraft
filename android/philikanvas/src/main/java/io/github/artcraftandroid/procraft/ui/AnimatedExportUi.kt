@@ -147,10 +147,9 @@ private fun fileSize(bytes: Long): String =
     if (bytes >= 1_000_000) "%.1f MB".format(bytes / 1_000_000.0) else "${(bytes / 1000).coerceAtLeast(1)} KB"
 
 /**
- * An export screen. Wide, the settings stay in a 400-wide panel on the left, and the artwork's
- * name and the file's [size] sit over the preview, which fills the rest (41 in at the sides,
- * 110 down). Upright, "Export Settings" opens the panel over a square preview (24 in), a tap
- * beside it closing it again. Cancel and the round Done are at the top right.
+ * An export dialog, after the original's GIF option dialog: a small card over a dimmed screen with
+ * the format's name, the preview, the file's name and [size], the settings, and Cancel / Export.
+ * It scrolls when the screen is too short for it.
  */
 @Composable
 private fun ExportScreen(
@@ -163,60 +162,31 @@ private fun ExportScreen(
     preview: @Composable (side: Int) -> Unit,
     panel: @Composable ColumnScope.() -> Unit,
 ) {
-    var settingsOpen by remember { mutableStateOf(false) }
-    BoxWithConstraints(Modifier.fillMaxSize().background(ScreenFill).pointerInput(Unit) { detectTapGestures { } }) {
-        val wide = maxWidth > maxHeight
-        BackHandler { if (settingsOpen && !wide) settingsOpen = false else onCancel() }
-        val left = if (wide) PanelWidth + 10.dp else 0.dp
-        val inset = if (wide) 41.dp else 24.dp
-        val boxWidth = maxWidth - left - inset * 2
-        val boxHeight = if (wide) minOf(boxWidth, maxHeight - 104.dp) else boxWidth
-        val side = with(LocalDensity.current) { minOf(boxWidth, boxHeight).roundToPx() }
-        Box(Modifier.offset(x = left + inset, y = 110.dp).size(boxWidth, boxHeight), contentAlignment = Alignment.Center) { preview(side) }
-        if (wide) {
-            // the name and size centred between the panel and the buttons
-            Column(
-                Modifier.offset(x = left + 24.dp, y = 23.dp).width(maxWidth - left - 24.dp - 224.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text(name, color = TitleInk, fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.height(30.dp))
-                Text(size ?: "", color = SizeInk, fontSize = 13.sp, maxLines = 1, modifier = Modifier.height(20.dp))
-            }
-        } else {
-            Row(Modifier.offset(x = 14.dp, y = 20.dp).clickable { settingsOpen = !settingsOpen }.padding(end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.width(60.dp), contentAlignment = Alignment.Center) {
-                    Icon(PcIcons.ChevronLeft, contentDescription = null, tint = TitleInk, modifier = Modifier.size(28.dp))
-                }
-                // on two lines, as there
-                Text("Export\nSettings", color = TitleInk, fontSize = 24.sp, fontWeight = FontWeight.Bold, lineHeight = 29.sp)
-            }
-        }
-        Row(Modifier.align(Alignment.TopEnd).padding(top = 16.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                Modifier.height(43.dp).clip(CircleShape).background(CapsuleFill).border(1.dp, CapsuleEdge, CircleShape).clickable(onClick = onCancel).padding(horizontal = 13.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text("Cancel", color = Color(0xFFA5A5A5), fontSize = 17.sp)
-            }
-            Spacer(Modifier.width(13.dp))
-            Box(
-                Modifier.size(44.dp, 45.dp).clip(CircleShape).background(DoneBlue).clickable(enabled = !exporting, onClick = onDone),
-                contentAlignment = Alignment.Center,
-            ) {
+    BackHandler { onCancel() }
+    Box(
+        Modifier.fillMaxSize().background(Color(0x99000000)).pointerInput(Unit) { detectTapGestures { } },
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            Modifier.padding(16.dp).widthIn(max = 340.dp).fillMaxWidth().clip(RoundedCornerShape(4.dp)).background(PanelFill)
+                .verticalScroll(rememberScrollState()).padding(vertical = 16.dp),
+        ) {
+            Text(title, color = TitleInk, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.padding(horizontal = 20.dp))
+            val box = 180.dp
+            val side = with(LocalDensity.current) { box.roundToPx() }
+            Box(Modifier.padding(top = 12.dp).align(Alignment.CenterHorizontally).size(box), contentAlignment = Alignment.Center) { preview(side) }
+            Text(
+                listOfNotNull(name, size).joinToString("  ·  "), color = SizeInk, fontSize = 12.sp, maxLines = 1,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp).align(Alignment.CenterHorizontally),
+            )
+            panel()
+            Row(Modifier.fillMaxWidth().padding(top = 8.dp, end = 8.dp), horizontalArrangement = Arrangement.End) {
+                Text("Cancel", color = RowInk, fontSize = 14.sp, modifier = Modifier.clickable(onClick = onCancel).padding(horizontal = 14.dp, vertical = 10.dp))
                 // while it exports the card over the screen shows how far it has come
-                Icon(PcIcons.DoneTick, contentDescription = "Export", tint = Color.White, modifier = Modifier.requiredSize(40.dp))
-            }
-        }
-        if (wide || settingsOpen) {
-            // upright, a tap outside the panel closes it
-            if (!wide) Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { settingsOpen = false } })
-            Column(
-                Modifier.padding(10.dp).width(PanelWidth).fillMaxHeight().clip(RoundedCornerShape(20.dp)).background(PanelFill).border(1.dp, PanelEdge, RoundedCornerShape(20.dp))
-                    .pointerInput(Unit) { detectTapGestures { } },
-            ) {
-                Text(title, color = TitleInk, fontSize = 24.sp, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.padding(start = 24.dp, top = 19.dp).height(36.dp))
-                Spacer(Modifier.height(11.5.dp))
-                panel()
+                Text(
+                    "Export", color = Pc.Accent, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+                    modifier = Modifier.clickable(enabled = !exporting, onClick = onDone).padding(horizontal = 14.dp, vertical = 10.dp),
+                )
             }
         }
     }
