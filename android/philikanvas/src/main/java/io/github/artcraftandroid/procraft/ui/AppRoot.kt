@@ -207,6 +207,8 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             }
             // the frame of the original (activity_paint.xml): its top bar and left bar in place of the first bars
             // the Reference window lies just over the canvas: every bar, panel and menu of the frame opens over it
+            // the text's box belongs to the canvas: under the Reference window, bars and panels
+            if (PAINT_FRAME) vm.textInfo?.let { TextBox(vm, it) }
             if (PAINT_FRAME) ReferenceWindow(vm)
             if (barsShown > 0f && PAINT_FRAME && (vm.adjustment == null || vm.adjustment == Adjustment.LIQUIFY || vm.adjustPencil)) {
                 PaintChrome(vm, Modifier.graphicsLayer { alpha = barsShown })
