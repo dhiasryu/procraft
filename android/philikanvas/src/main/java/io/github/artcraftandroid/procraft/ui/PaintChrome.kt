@@ -107,6 +107,10 @@ internal const val PAINT_FRAME = true
 private var paintFiltersOpen by mutableStateOf(false)
 /** Opens the photo picker for the bar's Import button; set while PaintChrome is shown. */
 private var importPicture: (() -> Unit)? = null
+
+/** A tool's panel or bar is up: the animation bar steps aside until it closes (the mode stays on). */
+internal var animationBarCovered by mutableStateOf(false)
+    private set
 /** The editor's frame, over the canvas: the top bar at the right and the left bar. */
 @Composable
 fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
@@ -195,6 +199,11 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             rootHeight = it.size.height
         },
     ) {
+        val covering = vm.panel != Panel.NONE || layersOpen || paintFiltersOpen || more || custom ||
+            vm.sliderPanel != null || vm.selecting || vm.gradientOpen || vm.bucketOpen || vm.pickNext ||
+            vm.transforming || vm.adjustment != null || vm.opacityLayer != null || vm.recoloring ||
+            vm.textInfo != null || vm.quickShapeEditing || vm.guideEditing
+        androidx.compose.runtime.SideEffect { animationBarCovered = covering }
         // transform mode has the screen to itself (the original's): its bar and arrows only, until Cancel or OK
         if (vm.transforming && !QuietTransform.on) {
             more = false
