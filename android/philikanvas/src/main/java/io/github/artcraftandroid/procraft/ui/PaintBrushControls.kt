@@ -418,7 +418,7 @@ private fun AsliAbout(vm: CanvasViewModel) {
         Text("Last reset point: $at", color = OffInk, fontSize = 11.sp, modifier = Modifier.padding(start = 2.dp, top = 8.dp))
     }
     if (renaming) androidx.compose.material3.AlertDialog(
-                containerColor = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF262626), shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
+                containerColor = if (Pc.light) Color(0xFFF5F5F5) else Color(0xFF323232), shape = androidx.compose.foundation.shape.RoundedCornerShape(4.dp),
         onDismissRequest = { renaming = false },
         title = { Text("Rename brush") },
         text = { androidx.compose.material3.OutlinedTextField(typed, { typed = it }, singleLine = true) },
@@ -427,7 +427,7 @@ private fun AsliAbout(vm: CanvasViewModel) {
     )
     asking?.let { make ->
         androidx.compose.material3.AlertDialog(
-                containerColor = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF262626), shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
+                containerColor = if (Pc.light) Color(0xFFF5F5F5) else Color(0xFF323232), shape = androidx.compose.foundation.shape.RoundedCornerShape(4.dp),
             onDismissRequest = { asking = null },
             title = { Text(if (make) "New reset point?" else "Reset this brush?") },
             text = { Text(if (make) "Resetting the brush will bring it back to how it is now. It can't be undone." else "It goes back to its last reset point, or to how it came. It can't be undone.") },
