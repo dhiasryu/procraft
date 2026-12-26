@@ -7537,6 +7537,16 @@ impl Canvas {
         }
     }
 
+    /// Only which layers show changed since `before` (a layer hidden or shown, solo visibility):
+    /// no layer's pixels did, so the caches are kept and made again only where what they were made
+    /// from changed (their keys hold every setting of every layer in them). Let go each time, as by
+    /// [`Canvas::record_document`], both pictures were made again from every layer at each tap of an
+    /// eye, the layers kept off the GPU brought back for it, even when the layer tapped was one
+    /// composited live and neither picture changed at all.
+    pub fn record_visibility(&mut self, before: Document) {
+        self.record_chosen(before);
+    }
+
     /// `to` (already in the document) was made as a copy of `from`; `before` is the document
     /// without it.
     pub fn duplicate_layer(&mut self, from: LayerId, to: LayerId, before: Document) {

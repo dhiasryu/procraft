@@ -391,7 +391,10 @@ pub(crate) fn draw_loop<S: Screen>(shared: &Shared, screen: &mut S, mut presente
                 log::warn!("{}{note}", slow_frame_line(took, waited));
             }
             // the numbers optimisations are compared by (see `frame_tally.rs`)
-            if let Some(line) = st.tally.drawn(now) {
+            // (while the caches are remade the picture still shows as it was)
+            if st.canvas.as_ref().is_none_or(|c| !c.busy())
+                && let Some(line) = st.tally.drawn(now)
+            {
                 log::info!(target: "perf", "{line}");
             }
             if let Some(line) = st.tally.frame(now, took) {

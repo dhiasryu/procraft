@@ -1629,6 +1629,8 @@ impl CanvasSession {
         moved: Option<Option<LayerId>>,
         f: impl FnOnce(&mut Document) -> Option<T>,
     ) -> Option<T> {
+        // (from before the lock: what the wait for it costs is felt too)
+        let asked = std::time::Instant::now();
         let mut guard = self.shared.lock();
         let st = &mut *guard;
         st.finish_stroke();
@@ -1645,12 +1647,14 @@ impl CanvasSession {
             // (another layer chosen, nothing else: the composite's caches kept, #484)
             if chosen_only {
                 canvas.record_chosen(before);
+            } else if matches!(name, "Toggle visibility" | "Solo visibility") {
+                canvas.record_visibility(before);
             } else {
                 canvas.record_document(before);
             }
         }
         st.revision += 1;
-        st.tally.asked(name, std::time::Instant::now());
+        st.tally.asked(name, asked);
         self.shared.frame(st);
         Some(out)
     }
