@@ -14,4 +14,5 @@
 ## Perapian halaman pengaturan
 - Stylus: nama di kiri, kotak pilihan di kanan; grid kurva, tombol Reset, gambar preset dari apk-artwork.
 - Aktif: notifikasi undo, reset opacity saat ambil warna, simpan warna yang diambil.
-- "More settings" jadi halaman gaya baru. Masih gaya lama: plugin, video stroke, lisensi, "All gesture controls".
+- "More settings" jadi halaman gaya baru. Masih gaya lama: plugin, video stroke, lisensi.
+- Semua gesture sekarang halaman di dalam menu gerigi (tanpa layar penuh lama).

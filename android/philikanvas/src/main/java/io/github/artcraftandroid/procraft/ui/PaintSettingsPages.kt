@@ -1,5 +1,8 @@
 package io.github.artcraftandroid.procraft.ui
 
+import io.github.artcraftandroid.procraft.canvas.title
+import io.github.artcraftandroid.procraft.canvas.GestureOptions
+import androidx.activity.compose.BackHandler
 import io.github.artcraftandroid.procraft.R
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalContext
@@ -154,6 +157,12 @@ private fun ViewPage(vm: CanvasViewModel) {
 @Composable
 private fun GesturesPage(vm: CanvasViewModel) {
     val g = vm.gestures
+    // one of the other things gestures can do, listed under the common switches
+    var purpose by remember { mutableStateOf<GesturePurpose?>(null) }
+    purpose?.let {
+        PurposePage(vm, it) { purpose = null }
+        return
+    }
     // one switch in the engine covers both taps
     SwitchRow("Two / three-finger tap undo, redo", !g.isOn(GesturePurpose.GENERAL, "NO_UNDO")) { g.set(GesturePurpose.GENERAL, "NO_UNDO", !it) }
     SwitchRow("Double tap to select layer", false, enabled = false, vm = vm)
@@ -171,14 +180,39 @@ private fun GesturesPage(vm: CanvasViewModel) {
     val pickDelay = g.delay(GesturePurpose.EYEDROPPER)
     SliderRow("Pick delay", seconds(pickDelay), pickDelay, 0.1f..1.5f, pick) { g.setDelay(GesturePurpose.EYEDROPPER, it) }
     Separator()
-    Row(
-        Modifier.fillMaxWidth().height(40.dp).clickable {
-            vm.closePanels()
-            vm.gestureControlsOpen = true
-        },
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text("All gesture controls", color = Ink, fontSize = 13.sp)
+    for (p in GesturePurpose.entries) {
+        LinkRow(p.title) { purpose = p }
+    }
+    Separator()
+    LinkRow("Reset gestures to defaults") {
+        g.resetAll()
+        vm.showNotice("Gestures reset")
+    }
+}
+
+/** The switches of one thing gestures can do, a delay under the held ones. */
+@Composable
+private fun PurposePage(vm: CanvasViewModel, purpose: GesturePurpose, onBack: () -> Unit) {
+    BackHandler(onBack = onBack)
+    val g = vm.gestures
+    Row(Modifier.fillMaxWidth().height(36.dp).clickable(onClick = onBack), verticalAlignment = Alignment.CenterVertically) {
+        Text("‹", color = Dim, fontSize = 18.sp, modifier = Modifier.padding(end = 8.dp))
+        Text(purpose.title, color = Pc.Accent, fontSize = 13.sp)
+    }
+    Separator()
+    for (o in GestureOptions[purpose].orEmpty()) {
+        val on = g.isOn(purpose, o.key)
+        Row(Modifier.fillMaxWidth().clickable { g.set(purpose, o.key, !on) }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).padding(end = 8.dp)) {
+                Text(o.label, color = Ink, fontSize = 13.sp)
+                Text(o.detail, color = Dim, fontSize = 10.sp)
+            }
+            Switch(checked = on, onCheckedChange = null, colors = SwitchDefaults.colors(checkedTrackColor = Pc.Accent, checkedThumbColor = Color.White))
+        }
+        if (o.delayed) {
+            val delay = g.delay(purpose)
+            SliderRow("Delay", seconds(delay), delay, 0.1f..1.5f, on) { g.setDelay(purpose, it) }
+        }
     }
 }
 
