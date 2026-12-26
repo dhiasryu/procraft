@@ -1,5 +1,7 @@
 package io.github.artcraftandroid.procraft.ui
 
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
@@ -520,7 +522,7 @@ private fun LayerHead(
             HeadIcon(R.mipmap.apk_ic_layer_down_merge_small, "Merge", onClick = onMerge)
             HeadIcon(R.mipmap.ic_delete_for_base_color_small, "Delete", onClick = onDeleteChosen)
         } else {
-            HeadIcon(R.mipmap.ic_add, "New layer", width = 40.dp) { vm.addLayer() }
+            AddLayerButton(vm)
             Spacer(Modifier.weight(1f))
             HeadIcon(R.mipmap.ic_folder, "New folder", onClick = onNewFolder)
             if (!pinned) {
@@ -541,6 +543,36 @@ private fun LayerHead(
             // the onion skin belongs to the animation phase
             if (!pinned) HeadIcon(R.mipmap.ic_yangcongpi, "Onion skin") { vm.showNotice("Onion skin needs the engine (Animation)") }
         }
+    }
+}
+
+/**
+ * The + of the head: a tap adds a layer; held, where plugins offer other kinds (plugin layers, filter
+ * layers), it lists them.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun AddLayerButton(vm: CanvasViewModel) {
+    var menu by remember { mutableStateOf(false) }
+    var filterList by remember { mutableStateOf(false) }
+    val kinds = vm.layerKinds()
+    val filters = vm.layerFilters()
+    val more = kinds.isNotEmpty() || filters.isNotEmpty()
+    Box(
+        Modifier.size(40.dp, HeadHeight).combinedClickable(
+            onLongClick = if (more) ({ menu = true }) else null,
+            onClick = { vm.addLayer() },
+        ),
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(
+            painterResource(R.mipmap.ic_add), contentDescription = "New layer", modifier = Modifier.size(24.dp),
+            colorFilter = ColorFilter.tint(PanelInk),
+        )
+        NewLayerMenu(menu && more, kinds, filters.isNotEmpty(), vm, onDismiss = { menu = false }, onFilters = { filterList = true })
+    }
+    if (filterList) {
+        FilterLayerList(filters, onPick = { filterList = false; vm.addFilterLayer(it) }, onClose = { filterList = false })
     }
 }
 

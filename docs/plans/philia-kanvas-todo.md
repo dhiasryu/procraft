@@ -46,7 +46,7 @@ Tanda: `[x]` selesai, `[ ]` belum, `[~]` sebagian atau perkiraan.
 - [x] Tombol empat kotak di luar guliran; jarak seragam 12dp; aksi tahan lama dihapus (asli tidak punya).
 - [ ] Tool yang baru tampil pesan "not available yet": Willow Leaf, Animation, Import, 3D. Dikerjakan bersama sub-fase terkait (Willow Leaf: 4b; Animation dan Import: 4i; 3D: 4j).
 - [~] Ikon Symmetry (`ic_symmetry_lock`) dan Guides (`ic_persp_grid`) hanya tebakan; cocokkan dengan app asli. Ikon Shape digambar kotak karena tidak ada file ikon.
-- [ ] Angka preset opacity: asli menampilkan persen (sudah), ukuran piksel (sudah). Cek apakah angka ukuran asli sama dengan piksel kanvas atau piksel layar.
+- [x] Angka ukuran = diameter dalam piksel kanvas (`slider_size_pixels`); ikut zoom hanya bila Brush scaling = Screen (default Canvas). Kesamaan dengan app asli belum dibandingkan di HP (dicek 2026-12-26).
 - [ ] Mode lain top bar (`bg_left_view`), bar sudah ada tetapi varian terang belum dicek penuh.
 - [ ] Bandingkan screenshot lengkap lagi setelah build bersih (daftar di `docs/screenshots/README.md`, bagian Fase 4a).
 - Kode lama (bar lama Chrome.kt) masih ada; `PAINT_FRAME = true` memilih kerangka baru. Hapus kode lama pada Polish.
@@ -103,7 +103,7 @@ Selesai:
 Belum:
 - [~] Mask di samping layer induk: kode ada dan build bersih; perlu dicoba di HP. Ikon rantai (`layer_mask_link`) belum.
 - [~] Daftar ikut menggulung saat layer diseret ke ujung: dibuat 2026-12-26, belum dikonfirmasi di HP.
-- [ ] Tombol + untuk layer plugin dan layer filter.
+- [~] Tombol + untuk layer plugin dan layer filter: tahan tombol + membuka daftar (2026-12-26). Belum dites.
 - [ ] Angkat layer ke luar panel; jepit dua baris untuk gabung.
 - [ ] Panel riwayat (belum dicek apakah engine punya daftar riwayat). Fix macet panel layer 70+ ada di Polish.
 

@@ -64,3 +64,6 @@ Bagian ini menggantikan daftar "Yang dikerjakan" dan "Belum" di atas bila berbed
 
 ## 2026-12-25 — Gulung otomatis saat menyeret layer
 - `ui/PaintLayerPanel.kt`: daftar menggulung saat baris diseret ke tepi atas/bawah (48dp); baris yang dipegang di-pin agar gesturnya tidak putus. Belum dikompilasi lokal.
+
+## 2026-12-26 — Tombol + layer plugin/filter
+- Ketuk + = layer biasa. Tahan + = menu layer plugin dan Filter Layer (muncul hanya bila ada plugin). Belum dikompilasi lokal.

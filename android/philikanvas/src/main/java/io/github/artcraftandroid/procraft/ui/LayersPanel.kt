@@ -644,7 +644,7 @@ private fun LayersTitleMenu(open: Boolean, vm: CanvasViewModel, onDismiss: () ->
  * filter layers offered ([filters]), a Filter Layer that lists them ([onFilters]).
  */
 @Composable
-private fun NewLayerMenu(
+internal fun NewLayerMenu(
     open: Boolean,
     kinds: List<io.github.artcraftandroid.procraft.core.PluginKind>,
     filters: Boolean,
