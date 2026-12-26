@@ -1,0 +1,1239 @@
+TIMELAPSE — RANCANGAN DARI APK-ARTWORK UNTUK PHILIA KANVAS
+===========================================================
+Tanggal        : 2026-12-26
+Repo kerja     : /workspace/chats/486e8c6cf765481c590f3d2c
+Branch tujuan  : Philia-kanvas-New-UI (dhiasryu/procraft)
+Base commit    : 4f5d95fe8
+Sifat dokumen  : RANCANGAN / riset. Hanya file ini yang dibuat.
+                 Tidak ada kode app, engine, signing, atau workflow yang diubah.
+Objek riset    : /workspace/chats/486e8c6cf765481c590f3d2c/apk-artwork
+                 (smali + resource, hanya dibaca sebagai referensi ide)
+Dokumen terkait: optimasi.txt (OPT-12, OPT-15), rencana-timelapse-stroke.md,
+                 catatan/timelapse-log.md,
+                 docs/plans/philia-kanvas-memory-plan.md
+
+PETUNJUK UNTUK AI LAIN YANG MEMBACA FILE INI
+============================================
+1. File ini ditulis untuk dibaca mesin dan manusia. Setiap klaim punya
+   penanda salah satu dari:
+     [FAKTA-APK]      = terlihat langsung di smali/XML apk-artwork.
+     [FAKTA-PHILIA]   = ada di kode/dokumen Philia saat base commit di atas.
+     [HIPOTESIS]      = usulan/angka awal, BELUM diukur atau diuji.
+     [KEPUTUSAN]      = pilihan rancangan yang disarankan (bukan fakta).
+     [BELUM-TERBUKTI] = perilaku apk-artwork yang belum selesai dilacak.
+     [BUKTI]          = path:baris di workspace ini.
+2. Jangan mengutip docs/references/ibis-paint-x-analysis.md sebagai bukti
+   apk-artwork. Itu analisis aplikasi lain.
+3. Jangan menyalin kode, aset, atau biner dari apk-artwork. Ambil ide dan
+   alur saja, tulis ulang dalam arsitektur Philia.
+4. Jangan mengubah kode apa pun sebelum pemilik repo memberi izin. Semua
+   daftar berkas di bagian 13 adalah calon berkas, bukan perintah edit.
+5. Semua nomor baris smali merujuk file di folder apk-artwork pada
+   workspace ini. Nomor bisa bergeser bila apk-artwork diganti versi.
+6. Pembacaan apk-artwork dilakukan statis (smali/XML). Tidak ada APK yang
+   dijalankan, jadi klaim "tampil", "cepat", atau "berhasil" untuk
+   apk-artwork tidak boleh dibuat tanpa pengujian perangkat.
+7. Singkatan path Android di dokumen ini:
+     android/.../  = android/philikanvas/src/main/java/io/github/
+                     artcraftandroid/procraft/
+   Path lain ditulis lengkap dari akar repo.
+
+1. RINGKASAN EKSEKUTIF
+=====================
+[FAKTA-APK] Di apk-artwork tidak ada perekam timelapse terpisah yang
+menyimpan gambar tiap perubahan. "Timelapse" memakai riwayat aksi protobuf
+milik draf itu sendiri: setiap aksi (goresan, layer, filter, transform,
+dll.) sudah tersimpan sebagai ActionFragment di DrawData. Saat pengguna
+membuka Replay atau menekan ekspor video, ReplayManager memutar ulang
+aksi-aksi itu di PaintView (GL), lalu saat ekspor hasil render ditangkap
+lewat input Surface MediaCodec dan ditulis sebagai MP4 H.264.
+
+[FAKTA-APK] Karena itu bebannya saat menggambar bukan "satu gambar per
+goresan", melainkan "satu data aksi per langkah + data kuas yang
+dideduplikasi". Data gambar (piksel) tetap disimpan sekali sebagai
+dokumen/layer draf, bukan sebagai frame timelapse.
+
+[FAKTA-APK] Mode ekspor apk-artwork sederhana tetapi terkendali:
+- tombol mutu: 标清 (BIAOQING, target sisi panjang 1080) dan 高清
+  (GAOQING, target 1920, dibatasi layar dan minimal 720);
+- slider 时长压缩 (kompresi durasi 0..1) yang mengatur kecepatan putar
+  2x..32x dan juga memilih fps target ekspor;
+- minimal 10 hitungan aksi/gambar; di bawah itu ekspor ditolak;
+- video hanya H.264 (video/avc) MP4, lewat MediaCodec input Surface +
+  MediaMuxer, di thread encoder terpisah;
+- bitrate = clamp(3 x lebar x tinggi, min..max codec), bukan angka tetap;
+- sebelum ekspor, mode "export painting video" dinyalakan dan preview GIF
+  dihentikan; setelah encoder siap, replay dimulai dari awal.
+
+[FAKTA-PHILIA] Philia sudah punya dua jalur:
+(a) timelapse lama berbasis frame JPEG + segmen MP4 (crates/core/src/
+    timelapse.rs, android TimeLapse.kt);
+(b) log goresan kecil + replay GPU headless + video dari log
+    (stroke_log.rs, stroke_replay.rs, StrokeVideo.kt, VideoWriter.kt).
+Log goresan sudah terbukti kecil (catatan: 171 goresan = 32,9 KB, kanvas
+12,99 MB) dan replay sudah diuji piksel (selisih maks 2/255 pada 6/6
+langkah). Yang belum setara dengan apk-artwork adalah kelengkapan operasi
+yang diputar ulang, pengaman tulis (sisa disk, antrean, batas ukuran),
+UI replay yang lengkap, serta penyatuan kontrol ekspor (Standar/HD,
+kompresi durasi, fps/bitrate yang dijepit kapabilitas encoder).
+
+[KEPUTUSAN] Rancangan Philia: jadikan log goresan sebagai perekam
+timelapse utama untuk karya baru (setara peran DrawData di apk-artwork),
+dengan fallback ke snapshot/patch untuk operasi yang belum bisa direplay.
+Pertahankan timelapse frame lama untuk dibaca dan diekspor. Jangan
+menghapus data lama. Ekspor memakai replay headless yang sudah ada dan
+VideoWriter milik Philia, ditambah kontrol mutu ala apk-artwork.
+
+Bagan besar:
+
+  apk-artwork:
+    aksi gambar -> ActionFragment/Any -> DrawData (paint.dat)
+                                      -> autosave draf
+    ReplayActivity -> ReplayManager -> antrean aksi -> PaintView (GL)
+                                      -> (ekspor) Surface -> MediaCodec
+                                                   -> MediaMuxer -> MP4 H.264
+
+  Philia yang dirancang:
+    goresan/operasi -> log event kecil (timelapse/strokes.log)
+                       + Brush/Doc/Change/Patch/Copy/Base (dedup)
+                       + Snapshot cadangan untuk operasi tak didukung
+    Replay/ekspor -> StrokeReplay headless (GPU sesi sendiri)
+                   -> frame RGBA satu per satu -> VideoWriter (MediaCodec)
+                   -> MP4 H.264/HEVC, resolusi & bitrate terkendali
+
+2. ALUR LENGKAP APK-ARTWORK: DARI MENGGAMBAR SAMPAI VIDEO
+=========================================================
+[FAKTA-APK] Rangkaian yang terlihat di kode:
+
+  Menggambar
+    PaintView memproses ActionFragment dari ActionManager
+      -> ActionFragment.getAction() (google.protobuf.Any)
+      -> DrawInfo.getAutoSaveDrawDataBuilder().addAllActions(any)
+      -> autoSaveDraft() (draf disimpan berkala)
+    DrawInfo menyimpan DrawData + BrushData + data lain ke berkas.
+
+  Membuka replay
+    DraftAdapter / galeri -> ReplayActivity
+      -> ReplayPaintBundle (REPLAY_TYPE_LOCAL atau EXTERNAL)
+      -> DrawInfo/DrawInfo.autoSaveDrawDataBuilder dimuat
+      -> PaintView.setPaintVariables/setDrawInfo
+      -> ReplayManager.o000o0OO() menyiapkan urutan replay
+      -> o0000O00() mulai; tick Handler memanggil aksi satu per satu.
+
+  Ekspor video
+    ReplayActivity tombol replay_more
+      -> cek ReplayManager.o000000o() < 10 ? tolak
+      -> dialog export_painting_setting (标清/高清 + 时长压缩)
+      -> ReplayManager.oooo00o(path, ..., ExportVideoSizeType, float, ...)
+      -> ReplayManager$OooO.run():
+           setExportPaintingVideo(true), stopPreviewGif()
+           buat encoder dengan EGL context PaintView
+           hitung speed, resolusi, fps, bitrate
+           encoder.OooOoOO(...)
+           mulai replay dari awal (o000o0O0)
+      -> tiap aksi digambar ke Surface encoder oleh draw loop
+      -> MediaCodec H.264 -> MediaMuxer MP4
+      -> listener progres/selesai memberi tahu activity.
+
+3. MEREKAM SAAT MENGGAMBAR (BAGAIMANA APK-ARTWORK MENCATAT)
+===========================================================
+3.1 Pipeline aksi
+-----------------
+[FAKTA-APK] PaintView$oOO00O (proses dari ActionManager) mengambil aksi
+ActionFragment lalu menambahkannya ke DrawData builder dengan
+addAllActions, kemudian memanggil autoSaveDraft().
+  [BUKTI] apk-artwork/smali_classes4/net/huanci/paintlib/views/
+          PaintView$oOO00O.smali:253, 405, 519
+  [BUKTI] apk-artwork/smali_classes4/net/huanci/paintlib/views/
+          PaintView.smali:6194, 6203, 20633 (addAllActions)
+
+[FAKTA-APK] Sebelum disimpan/dimasukkan, PaintView.clearNoUseDataInAction
+membuang field yang tidak perlu dari protobuf aksi (contoh: data
+perubahan parent/clip mask pada MoveItemsAction, ReleaseGroupAction,
+GroupHideShowActionV2) supaya data draf/replay lebih ramping. Ini bukan
+dedikasi timelapse, tetapi mengurangi ukuran yang ikut tersimpan.
+  [BUKTI] PaintView.smali:5571-5607, 2747
+  [BUKTI] PaintView.smali:29587-30018 (pemakaian preBoundRect/
+          afterBoundRect untuk render ulang area kotor)
+
+[FAKTA-APK] DrawInfo menyimpan beberapa builder terpisah: drawData
+(DrawData), autoSaveDrawData, brushData, autoSaveBrushData, personal,
+anim, audio. Nama berkas yang terlihat antara lain paint.dat, brush.dat,
+pdata.dat, anim.dat, audio.dat, personal.dat, beserta varian TMP untuk
+autosave.
+  [BUKTI] apk-artwork/smali_classes4/net/huanci/paintlib/model/
+          DrawInfo.smali:17-65, 124-130
+
+3.2 Apa isi data yang direkam
+-----------------------------
+[FAKTA-APK] DrawData punya daftar/map aksi antara lain:
+  allActions, redoUndoActions, otherReplayActions, transferActions,
+  layer/group/frame info, dan pengaturan kanvas.
+  [BUKTI] DrawModel$DrawData dipakai di ReplayManager.smali dan
+          ReplayManager.o000o0OO(); lihat ReplayManager.smali:20169-20744
+
+[FAKTA-APK] DrawLine menyimpan goresan sebagai data titik, bukan gambar:
+x, y, pressure, rotAngle, brushType, layerId, lineType, magicStick,
+mirror, penId, perspLineInfo, randomSeed, scaleLessThan100, shapeInfo,
+ver, wigglyLineInfo, drawInMask, dll.
+  [BUKTI] apk-artwork/smali_classes4/net/huanci/paintlib/model/
+          DrawModel$DrawLine*.smali; DrawModel$DrawPoint*.smali
+          (kelas dirujuk di ReplayManager.smali:11754-19419)
+
+[FAKTA-APK] ActionFragment (pembungkus tiap langkah) membawa:
+  action (Any), number, oldNumber, preBoundRect, afterBoundRect,
+  cacheSize, redoUndoType, subActionFragments, isDelayAction,
+  hasDelete, dll. Jadi tiap langkah tahu nomor urut, area kotor sebelum/
+  sesudah, dan ukuran cache-nya.
+  [BUKTI] ActionFragmentModel.ActionFragmentProto; ActionFragment dipakai
+          di ReplayManager.smali:20169-20744 dan PaintView.smali:30393-
+          30418, 30933
+
+[FAKTA-APK] Kuas disimpan terpisah di BrushData (map brushInfos) dan
+dirujuk goresan lewat penId/brush; PaintView menyimpan autoSaveBrushData
+dan ReplayManager.o000OoO() menyalin map kuas yang dipakai ke data
+autosave. Ini membuat kuas yang sama tidak disalin ke tiap goresan.
+  [BUKTI] ReplayManager.smali:19792-19882 (o000OoO, putAllBrushInfos)
+  [BUKTI] ReplayManager.smali:1373-1571 (o0000o, pemetaan brush)
+  [BUKTI] ReplayManager.smali:1638-1834 (o0000oO0, pemetaan brush)
+
+[FAKTA-APK] Foto/gambar yang ditempel (PlacePhotoAction) dan data piksel
+lain adalah pengecualian: aksi itu memang membawa data gambar. Jadi
+"ringan" bukan berarti nol byte gambar; yang dihindari adalah menyimpan
+ulang seluruh kanvas tiap perubahan.
+  [BUKTI] LayerAction$PlacePhotoAction* dirujuk di ReplayManager.smali
+          (11754-19419); "photos/" di ReplayManager.smali:13386
+
+3.3 Cara menulis berkas
+-----------------------
+[FAKTA-APK] FileHelper.OooOO0O(Context, path, GeneratedMessageV3)
+menulis protobuf dengan BufferedOutputStream: getSerializedSize ->
+writeTo(stream) -> flush, lalu untuk FileOutputStream memanggil
+FileChannel.force(true) / FileDescriptor.sync() sebelum ditutup. Artinya
+draf/aksi ditulis sebagai protobuf biner, bukan teks/JSON, dan ada
+sinkronisasi disk.
+  [BUKTI] apk-artwork/smali_classes4/net/huanci/paintlib/utils/
+          FileHelper.smali:1046-1257 (terutama 1080-1126, 1138-1160)
+
+[FAKTA-APK] FileHelper juga punya enum ZipType (NONE/SNAPPY/DEFLATE/LZ4)
+untuk jalur data lain. Untuk paint.dat yang dipakai ReplayManager,
+pemanggilan yang terbaca adalah tulis protobuf langsung; kompresi
+tambahan untuk paint.dat belum bisa dipastikan dari potongan yang dibaca.
+  [BUKTI] FileHelper.smali (ZipType); pemanggil OooOO0O di atas
+  [BELUM-TERBUKTI] apakah ada lapisan kompresi di luar OooOO0O untuk
+                   paint.dat pada semua jalur.
+
+[FAKTA-APK] autosave berjalan di latar: PaintView.autoSaveDraftReal
+memakai util data layer (mSaveDraftLayersDataUtil) dan AutoSaveManager,
+bukan menunggu UI selesai menggambar.
+  [BUKTI] PaintView.smali:4147 (autoSaveDraftReal), 4232, 4779, 5000,
+          11472-11481 (lambda autoSaveDraft)
+  [FAKTA-APK] autoSave dapat dipicu setelah batch aksi diproses
+          (PaintView$oOO00O.smali:519)
+
+3.4 Merapikan urutan replay sebelum diputar
+--------------------------------------------
+[FAKTA-APK] ReplayManager.o000o0OO() (602 baris) menyiapkan bahan replay:
+  - mengambil daftar redoUndoActions dan otherReplayActions dari
+    autoSaveDrawDataBuilder;
+  - membuat SparseArray per key untuk mengelompokkan PaintMsg;
+  - mengubah/menormalkan PaintMsg (msg + userId/key) dan menyalin isinya;
+  - mengurutkan ActionFragment (Comparator), lalu menulis ulang daftar
+    redoUndoActions, mengosongkan otherReplayActions;
+  - menghitung jumlah allActions / redoUndoActions dan menyimpan daftar
+    replay (OoooO00).
+  [BUKTI] apk-artwork/smali_classes4/net/huanci/paintlib/manager/
+          ReplayManager.smali:20143-20744 (terutama 20169-20194,
+          20219-20322, 20656-20744)
+
+[FAKTA-APK] ReplayManager.o000OoO() (pembersih) mengosongkan
+redoUndoActions/allActions/otherReplayActions pada builder data dan
+autosave dalam kondisi tertentu, menyalin allActions ke autoSave, menyalin
+brushInfos, lalu menghapus pdata.dat. Ini menunjukkan data replay
+menumpang pada data draf dan bisa dipangkas/di-reset.
+  [BUKTI] ReplayManager.smali:19792-19882
+
+3.5 Jenis aksi yang bisa muncul di replay
+-----------------------------------------
+[FAKTA-APK] Method dispatch replay o000O0o(Any, boolean) panjangnya
+sekitar 7.665 baris dan menyebut 98 kelas model (hitungan statis dari
+body method). Kelompoknya:
+  - goresan: DrawLine (+ DrawPoint, BrushType, LineType), PaintMsg;
+  - layer/grup/frame: AddLayer/AddGroup/AddLayerMask/AddFrame/DeleteLayer/
+    DeleteItems/DeleteFrame/CopyLayer/CopyGroup/MergeLayerDown/
+    MergeItems/MergeAllToNewLayer/MoveItems/MoveItemsToNewGroup/
+    ReorderLayer/ReorderFrame/LayerToFrame/ReleaseGroup/GroupHideShow/
+    GroupHideShowV2/HideShow/HideShowV2/LayerVisibleInAllFrames;
+  - properti layer: ChangeLayerOpacity/ChangeGroupOpacity/
+    ChangeLayerBlendModel/ChangeLayerName/ModifyLayerName/ModifyGroupName/
+    ChangeReferLayer/LockLayerAlpha/LockLayerOrGroup/UnlockLayerOrGroup/
+    LockLayerAlpha;
+  - kanvas/latar: ChangeCanvasSize/InitCanvasAction/WindowSizeChange/
+    BgPaperAction/ChangeBgColor/ChangeBgPaper/ChangeBgVisible dan V2;
+  - seleksi/mask/klip: ClearSelectionArea/ReverseSelectionArea/
+    LayerToSelArea/ClipMask/AddLayerMask/DeleteLayerMask/ClearLayerMask/
+    StopLayerMask/ReverseLayerMask/CombineLayerMask;
+  - efek piksel: FilterAction (banyak FilterType), GradientFill,
+    PaintPotAction, LiquefyAction/LiquefyRecreate/LiquefyReset,
+    DeformationAction/DeformationMultiLayers/LayerSelectionDeformation/
+    MultiLayersSelectionDeformation/LayerSelectionMove dan V2,
+    PlacePhotoAction V1/V2/V3, FlipAction, ScaleAction, ClearLayer;
+  - pesan/redo-undo: LayerAction$RedoUndoMsg, PaintMsg;
+  - lain-lain: ChangeTouguangtaiOpacity/SwitchTouguangtai (nama asli
+    smali), ModifyGroupNameAct, ModifyLayerNameAct, dst.
+  [BUKTI] ReplayManager.smali:11754-19419 (daftar kelas hasil scan
+          body o000O0o; referensi model juga muncul di seluruh kelas)
+  [BUKTI] daftar kelas referensi ReplayManager.smali (1899-19419)
+
+[KEPUTUSAN] Philia tidak perlu meniru 98 kelas itu satu per satu.
+Gunakan prinsip apk-artwork: operasi yang bisa direplay dengan murah
+(goresan, perubahan dokumen, salin layer) disimpan sebagai event log;
+operasi piksel berat (filter, transform, liquify, fill, merge, teks)
+disimpan sebagai Patch area berubah yang sudah dikompres (sudah ada di
+Philia), dan operasi yang belum tercakup diberi Snapshot cadangan.
+
+3.6 Yang BUKAN timelapse di apk-artwork
+---------------------------------------
+[FAKTA-APK] Ada fitur animasi/GIF terpisah: GifMakeData, genGifFrameBitmap,
+paint/anim*, layout_gif_setting.xml, gif_audio_add_layout.xml,
+anim_make_view.xml, onion skin. ReplayManager juga punya
+stopPreviewGif() sebelum ekspor video. Ini bukan bukti bahwa GIF/animasi
+adalah bagian timelapse.
+  [BUKTI] apk-artwork/res/layout/layout_gif_setting.xml,
+          gif_make_view.xml, anim_make_view.xml, anim_onion_layout.xml
+  [BUKTI] ReplayManager$OooO.smali:89 (stopPreviewGif)
+  [KEPUTUSAN] Di Philia, animasi/GIF/onion skin tetap jalur terpisah;
+             rancangan ini hanya timelapse/replay/ekspor MP4.
+
+4. MEMUTAR ULANG (REPLAY) DI APK-ARTWORK
+========================================
+4.1 Pintu masuk dan jenis replay
+---------------------------------
+[FAKTA-APK] ReplayActivity memakai ReplayPaintBundle dengan
+ReplayType: REPLAY_TYPE_LOCAL, REPLAY_TYPE_EXTERNAL, REPLAY_TYPE_NONE.
+Local = draf/replay dari karya sendiri; external = karya pihak lain/
+unduhan. Activity memuat DrawInfo + PaintVariables, lalu memanggil
+PaintView.setPaintVariables/setDrawInfo. ReplayPaintBundle menolak
+REPLAY_TYPE_NONE ("replayType can not be REPLAY_TYPE_NONE").
+  [BUKTI] apk-artwork/smali_classes3/net/huanci/hsjpro/activities/
+          ReplayActivity.smali:633, 1508-1552, 1626-1658
+  [BUKTI] apk-artwork/smali_classes3/net/huanci/hsjpro/activityBundles/
+          ReplayPaintBundle.smali:272, 430, 438
+
+[FAKTA-APK] Perangkat tanpa OpenGL ES 3.0 tidak bisa membuka replay
+(notSupportActivity). Saat sedang menggambar, replay ditolak dengan pesan
+"paint_used_cant_replay". Data rusak diberi pesan
+"data_broken_can_not_replay". Draf baru tidak boleh dibuat sebelum
+pemutaran selesai ("需要播放完毕才能生成新草稿").
+  [BUKTI] ReplayActivity.smali:2301 (notSupportActivity)
+  [BUKTI] apk-artwork/res/values/strings.xml:619, 1568
+  [BUKTI] ReplayActivity.smali:516
+
+4.2 Layar dan kontrol replay
+----------------------------
+[FAKTA-APK] Layout activity_replay.xml berisi:
+  - PaintView@replay_paintview (kanvas pemutaran);
+  - clickview;
+  - seekbar progres replay_progress;
+  - back_btn;
+  - pause_btn dan play_btn (silih tampil);
+  - normal_mode dan strengthen_mode (silih tampil);
+  - speed_btn (teks awal "x1");
+  - replay_more (tombol ekspor);
+  - replay_tools.
+  [BUKTI] apk-artwork/res/layout/activity_replay.xml:4-27
+
+[FAKTA-APK] Mode replay: REPLAY_MODE_NORMAL dan REPLAY_MODE_STRENGTHEN.
+ReplayActivity memanggil PaintView.setReplayMode(...)
+(normal di :2736-2738, strengthen di :3310-3312). Tombol normal/strengthen
+di layout adalah dua tombol terpisah.
+  [BUKTI] ReplayActivity.smali:2736-2738, 3310-3312
+  [BUKTI] apk-artwork/smali_classes4/net/huanci/paintlib/enums/
+          REPLAY_MODE.smali
+  [FAKTA-APK] PaintView punya pauseReplay, resumeReplay, setReplayMode,
+          speedReplay (lambda :18319, :19046, :19394, :19537).
+  [BELUM-TERBUKTI] Efek visual persis mode strengthen belum dilacak
+          sampai selesai. Yang terlihat: mode dikirim ke PaintView;
+          jalur replay punya o0ooOO0(Any) untuk mengubah/menormalkan
+          aksi dan o000O0Oo(...) yang memakai ValueAnimator untuk
+          transformasi. Jangan mengklaim "strengthen = efek X" tanpa uji.
+
+4.3 Mesin pemutaran
+-------------------
+[FAKTA-APK] ReplayManager.o000000o() menghitung jumlah "gambar/aksi"
+yang dipakai untuk syarat ekspor (lihat 4.4 dan 5.1); isinya memeriksa
+daftar aksi DrawData (getAllActionsList dsb.).
+  [BUKTI] ReplayManager.smali:9473-9620
+
+[FAKTA-APK] o000o0OO() membangun antrean/urutan replay (bagian 3.4).
+ReplayManager.o0000O00(ZZ) memulai/mengatur pemutaran; o000O0(Z)
+menghentikan/menjeda (pause/resume). Runnable OooOOO0 (kelas dalam) adalah
+tick pemutaran:
+  - hanya jalan bila status replay == 1;
+  - memeriksa GL context PaintView masih valid; bila tidak, postDelayed
+    300 ms lalu coba lagi;
+  - mengambil aksi berikutnya, memprosesnya di thread GL lewat
+    queueEvent/pembungkus OooOo (lihat ReplayManager$OooOo$OooO00o.run),
+    lalu menjadwalkan tick berikutnya;
+  - bila antrean habis, memanggil penyelesaian replay; saat kondisi
+    tertentu memanggil FilterAction helper, update status, dan
+    memberi tahu selesai.
+  [BUKTI] apk-artwork/smali_classes4/net/huanci/paintlib/manager/
+          ReplayManager$OooOOO0.smali:38-352 (terutama 331-349)
+  [BUKTI] ReplayManager$OooOo.smali, ReplayManager$OooOo$OooO00o.smali:42-56
+  [BUKTI] ReplayManager.smali:10386 (o0000O00), :11216 (o000O0),
+          :20120 (o000o0O0)
+
+[FAKTA-APK] Tiap aksi dieksekusi oleh o000O0o(Any, boolean) di atas
+kanvas PaintView; method ini menangani goresan, layer, filter, transform,
+liquify, seleksi, latar, dsb. (98 kelas, lihat 3.5). Untuk aksi tertentu
+ada transformasi animasi/opacity terpisah: kelas OooO0OO menjalankan tick
+yang memanggil PaintView.changeLayerOpacity(...) dan memakai
+ValueAnimator; jadi perubahan opacity layer tidak harus melompat kaku.
+  [BUKTI] ReplayManager.smali:11754-19419 (o000O0o)
+  [BUKTI] ReplayManager$OooO0OO$OooO00o.smali:239 (changeLayerOpacity),
+          :324 (postDelayed)
+  [BUKTI] ReplayManager.smali:11630 (o000O0Oo, ValueAnimator)
+
+[FAKTA-APK] Progres replay bisa dilompati lewat seekbar
+(replay_progress) dan tombol play/pause mengganti tampilan pause_btn/
+play_btn. Saat ekspor, state replay dipakai ulang: OooO.run memanggil
+o000o0O0(ZZ) untuk menjalankan replay dari awal setelah encoder siap.
+  [BUKTI] activity_replay.xml:7, 13-14
+  [BUKTI] ReplayManager$OooO.smali:536
+
+4.4 Kecepatan putar dan mode
+----------------------------
+[FAKTA-APK] Kecepatan replay disimpan oleh o000o00o(I):
+  - simpan nilai speed (OooOOoo);
+  - hitung OooOo00 = o00000(speed);
+  - o00000(I) = (I*4 - 3) * 3.
+  [BUKTI] ReplayManager.smali:20026-20044, 20026 (o000o00o) dan body
+          o00000(I) (mul 4, add -3, mul 3)
+  [BUKTI] PaintView.speedReplay(I) dipanggil dari activity
+          (ReplayActivity.smali; lihat juga PaintView.smali:2364,
+          lambda speedReplay :19537)
+
+[FAKTA-APK] UI kecepatan dibatasi oleh indeks/konstanta di
+ReplayActivity; tombol speed_btn menampilkan "xN". Nilai batas atas
+persisnya ditentukan kode activity (bukan angka tetap di layout).
+  [BUKTI] activity_replay.xml:21; ReplayActivity.smali (bagian onClick
+          speed_btn, sekitar 2700-3000)
+  [FAKTA-APK] Saat ekspor, slider kompresi 0..1 langsung menentukan
+          speed = round(30 * kompresi + 2) -> 2x..32x (lihat 5.2).
+
+5. EKSPOR VIDEO DI APK-ARTWORK
+==============================
+5.1 Tombol ekspor dan syarat minimum
+------------------------------------
+[FAKTA-APK] Tombol replay_more membuka alur ekspor. Sebelum dialog
+tampil, activity memeriksa ReplayManager.o000000o() < 10; bila kurang dari
+10, muncul dialog "绘制笔数太少，不能导出视频" (jumlah goresan terlalu
+sedikit, tidak bisa ekspor video). Bila lolos, tampil dialog
+export_painting_setting.xml.
+  [BUKTI] ReplayActivity.smali:3012-3060 (cek di :3026, pesan di :3049)
+  [BUKTI] apk-artwork/res/layout/export_painting_setting.xml:1-10
+  [BUKTI] ReplayActivity.smali:3150-3210 (label "时长压缩" :3180,
+          BrushSeekbarView$SettingType$SettingType_Persent)
+
+[FAKTA-APK] Ada dua pilihan mutu:
+  - biaoqing_btn, teks 标清 -> ExportVideoSizeType.BIAOQING
+  - gaoqing_btn, teks 高清 -> ExportVideoSizeType.GAOQING
+  dan slider "时长压缩" (persen 0..1) untuk mengatur kompresi durasi.
+  [BUKTI] export_painting_setting.xml:6-10
+  [BUKTI] apk-artwork/smali_classes4/net/huanci/paintlib/manager/
+          ReplayManager$ExportVideoSizeType.smali (BIAOQING, GAOQING)
+  [BUKTI] ReplayActivity.smali:3180-3198
+
+[FAKTA-APK] Dialog memakai ExportPictureView sebagai pemilih lokasi/nama
+berkas; callback-nya memanggil ReplayManager.oooo00o(path, ..., tipe
+ukuran, float kompresi, boolean, listener, list). Signature lengkap:
+oooo00o(String, OooOO0O, ExportVideoSizeType, float, boolean,
+         o000oOoO, List).
+  [BUKTI] ReplayActivity$OooOOOO.onClick:99-133 (ExportPictureView,
+          listener OooO00o)
+  [BUKTI] ReplayManager.smali:21831 (oooo00o)
+  [BUKTI] ReplayManager$o000oOoO.smali (OooO00o(I), OooO0O0())
+  [BUKTI] ReplayManager$o000oOoO.smali:18-21
+  [BUKTI] oo0oOO0.smali:7 (OooO00o(String, boolean) - hasil ekspor)
+
+5.2 Menghitung kecepatan dan kompresi
+-------------------------------------
+[FAKTA-APK] Di ReplayManager$OooO.run:
+  - kompresi c dijepit ke 0..1;
+  - speed = round(30*c + 2); dipanggil o000o00o(speed) -> 2..32;
+  - bila c = 0 speed 2x; c = 1 speed 32x.
+  [BUKTI] ReplayManager$OooO.smali:125-179
+  [FAKTA-APK] Mode export video dinyalakan lewat
+  PaintView.setExportPaintingVideo(true) dan preview GIF dihentikan
+  dengan stopPreviewGif() sebelum encoder dibuat.
+  [BUKTI] ReplayManager$OooO.smali:80, 89
+
+5.3 Resolusi keluaran
+---------------------
+[FAKTA-APK] Di OooO.run:
+  1. target sisi panjang awal:
+       GAOQING (高清) = 1920 (0x780)
+       BIAOQING (标清) = 1080 (0x438)
+  2. bila target > 1080:
+       target = min(target, min(screenW, screenH) * 1.3333f)
+     lalu bila hasil < 720: target = 720.
+     (Jadi HD = min(1920, sisi pendek layar x 4/3), lantai 720.)
+  3. rasio kanvas dinormalkan ke rentang 0,5..2,0:
+       bila w/h < 0,5 -> w = h * 0,5
+       bila h/w < 0,5 -> h = w * 0,5
+  4. skala = min(target/w, target/h); W = floor(w*skala);
+     H = floor(h*skala) (mempertahankan rasio, sisi panjang = target).
+  [BUKTI] ReplayManager$OooO.smali:245-317 (target :266, :271;
+          rasio/skala :300-317)
+
+[FAKTA-APK] Ukuran akhir diserahkan ke encoder: OooOo0(VideoCapabilities,
+w, h) menyesuaikan lebar/tinggi ke dukungan codec:
+  - ambil getWidthAlignment/getHeightAlignment, minimal 16, bulatkan
+    ke bawah kelipatan itu;
+  - cek getSupportedWidths/Heights dan getSupportedHeightsFor/WidthsFor,
+    sesuaikan bila ukuran tidak didukung;
+  - hitung bitrate = 3 * w * h (3 bit per piksel), lalu jepit ke
+    getBitrateRange codec;
+  - hasil array [w, h, bitrate].
+  [BUKTI] o00o0o0o/o00O0O0.smali:488-884 (alignment :622; ukuran
+          didukung :650-800; bitrate 3*w*h :805-807; clamp
+          getBitrateRange :810-870)
+
+5.4 FPS dan bitrate
+-------------------
+[FAKTA-APK] fps ekspor dihitung dari kapabilitas encoder, bukan konstanta:
+  - ambil dua kandidat fps yang didukung untuk ukuran hasil;
+  - flag boolean OooO0oo (parameter p4 konstruktor OooO; sumber pemanggil
+    belum dinamai di smali):
+      * bila true: kandidat = 10 dan 10 -> hasil 10 fps;
+      * bila false: kandidat = 120 dan 24 (dijepit ke rentang fps codec).
+  - faktor f = (c + 1) * sqrt(jumlahAksi / 3000), dijepit 1..4;
+  - t = (f - 1) / 3;
+  - fps = round(fpsTinggi * t + fpsRendah * (1 - t));
+  - frame interval = ceil(1e9 / fps) nanodetik.
+  [BUKTI] ReplayManager$OooO.smali:101-125 (flag OooO0oo),
+          :303-317 (kandidat fps), :349-361 (jumlah aksi),
+          :430-478 (blend fps + frame interval)
+  [BUKTI] o00o0o0o/o00O0O0.smali:365-488 (OooOo: pilih fps yang
+          didukung codec)
+  [FAKTA-APK] Bitrate MediaFormat diambil dari hasil OooOo0 (3*w*h yang
+  dijepit); frame-rate = fps; i-frame-interval = fps (GOP 1 detik).
+  [BUKTI] o00o0o0o/o00O0O0.smali:1205-1275 (bitrate :1256-1261,
+          frame-rate :1263-1268, i-frame-interval :1270-1275)
+  [BELUM-TERBUKTI] Apa arti bisnis flag OooO0oo (mungkin mode replay
+          tertentu). Jangan menyalin percabangan 10 vs 24..120 fps
+          tanpa memahami maksudnya.
+
+5.5 Encoder dan muxer
+---------------------
+[FAKTA-APK] o00o0o0o/o00O0O0 adalah pembungkus encoder:
+  - MediaCodec.createEncoderByType("video/avc") -> hanya H.264;
+  - MediaFormat: color-format = 0x7f000789 (COLOR_FormatSurface),
+    bitrate, frame-rate, i-frame-interval;
+  - configure(... CONFIGURE_FLAG_ENCODE) dengan Surface dari
+    createInputSurface();
+  - MediaMuxer(path, MUXER_OUTPUT_MPEG_4) untuk MP4;
+  - HandlerThread "elgCodec" + Handler untuk thread encoder;
+  - PTS output diskalakan oleh field OooO0Oo (1.0f pada pemanggilan ini);
+  - addTrack(outputFormat) -> start() -> writeSampleData(...);
+  - listener record (String, boolean) untuk melaporkan hasil.
+  [BUKTI] o00o0o0o/o00O0O0.smali:1134-1356 (format :1243-1275,
+          configure/input surface :1278-1291, muxer :1294-1300,
+          handler thread :1305-1323)
+  [BUKTI] o00o0o0o/o00O0O0.smali:1042-1122 (addTrack/start/
+          writeSampleData)
+  [BUKTI] o00o0o0o/o00O0O0.smali:1084-1105 (PTS / OooO0Oo)
+  [BUKTI] ReplayManager$OooO.smali:105-118 (buat encoder dengan EGL
+          context PaintView), :522 (OooOoOO dengan fps, path, W, H)
+
+[FAKTA-APK] Alur frame saat ekspor: PaintView yang sedang replay
+dirender ke Surface encoder (bukan bitmap per frame ke MediaCodec biasa);
+setiap aksi replay menggambar seperti biasa, lalu output encoder
+di-mux ke MP4. Karena memakai EGL context yang sama dengan PaintView,
+ekspor berjalan di jalur GL aplikasi dan tidak membuka ulang segel
+kanvas.
+  [BUKTI] ReplayManager$OooO.smali:105-118, 522, 536
+  [BUKTI] o00o0o0o/o00O0O0.smali:1287 (createInputSurface), 1134-1356
+  [BELUM-TERBUKTI] Detail kapan frame dikirim (setiap aksi atau tiap
+          interval waktu) ada di kelas OooO00o/OooO0O0 encoder; belum
+          dilacak baris per baris. Jangan mengklaim satu frame = satu aksi.
+
+[FAKTA-APK] Status UI saat ekspor memakai string generate_video_ing:
+"正在导出绘画过程视频，请不要退出当前界面" (sedang mengekspor video,
+jangan keluar dari layar ini).
+  [BUKTI] apk-artwork/res/values/strings.xml:956
+  [FAKTA-APK] Activity punya jalur notSupportActivity (cek dukungan
+  OpenGL) dan penanganan data rusak seperti bagian 4.1.
+
+5.6 Batas dan pesan galat yang terlihat
+---------------------------------------
+[FAKTA-APK]
+  - < 10 hitungan aksi/gambar -> tolak ekspor ("绘制笔数太少...").
+  - tidak ada OpenGL ES 3.0 -> tidak bisa replay.
+  - sedang menggambar -> tidak bisa replay ("paint_used_cant_replay").
+  - data rusak -> "data_broken_can_not_replay".
+  - harus selesai memutar sebelum membuat draf baru.
+  - ekspor menampilkan pesan agar tidak keluar layar.
+  - kegagalan encoder dilaporkan lewat listener (String, boolean);
+    detail penanganan error per langkah belum dilacak.
+  [BUKTI] ReplayActivity.smali:3026, 3049, 2301, 516; strings.xml:619,
+          956, 1568; o00o0o0o/o00O0O0.smali:1134-1356;
+          ReplayManager$OooO$OooO00o.smali:38-48
+
+6. TABEL MEKANISME APK-ARTWORK -> ADAPTASI PHILIA
+=================================================
+| Mekanisme apk-artwork | Bukti | Adaptasi usulan di Philia |
+|---|---|---|
+| Rekam aksi, bukan frame gambar | PaintView$oOO00O:253,405,519; DrawModel | Pakai stroke log + event dokumen/patch (sudah ada) |
+| ActionFragment + DrawData + autosave | ReplayManager:20143-20744; FileHelper:1046-1257 | Log append-only + penanda langkah + flush async |
+| DrawLine berisi titik/tekanan, brush via penId | DrawModel$DrawLine; ReplayManager:19792-19882 | Record + Brush/Sample varint delta (sudah ada) |
+| Kuas dedup (brushInfos) | ReplayManager:19792-19882 | Brush + BrushSame sidik jari (sudah ada) |
+| Buang field tak perlu dari aksi | PaintView.clearNoUseDataInAction:5571 | Patch dipotong ke kotak beda + PNG/LZ4 (sudah ada) |
+| Replay local/external, butuh GLES 3.0 | ReplayActivity:633,1508,1626,2301 | Replay log headless di GPU; UI replay dari galeri; cek dukungan GPU |
+| Layar replay: play/pause/seek/speed/mode | activity_replay.xml:4-27; ReplayManager:11216,20026 | Tambah kontrol ke UI replay Philia; mode normal/sorotan |
+| Mode normal/strengthen | REPLAY_MODE; ReplayActivity:2736,3310 | Mode normal = laju rata; mode sorotan = tahan/ease langkah besar (hipotesis) |
+| Ekspor: minimal 10 aksi | ReplayManager.o000000o:9473; ReplayActivity:3026,3049 | Minimal langkah replay (nilai disepakati, mis. 2 goresan/1 langkah) |
+| Dialog Standard/HD + kompresi durasi | export_painting_setting.xml:6-10; ReplayActivity:3180 | Pilihan Standar/HD + slider kompresi + durasi target |
+| Resolusi: 1080/1920, batas layar, lantai 720, rasio 0.5-2 | ReplayManager$OooO:245-317 | Terapkan batas sama pada sisi keluaran; alignment 16 |
+| fps dari kapabilitas encoder + faktor kompresi/aksi | ReplayManager$OooO:303-478 | 30 fps tetap (mudah diprediksi) atau ikut kapabilitas; jangan ikut flag 10 fps |
+| Bitrate 3 bit/pixel dijepit codec | o00O0O0:488-884, 1256-1275 | Bitrate dari setelan bpp (2/4/8/16) dijepit range codec |
+| H.264 MP4 via Surface + MediaMuxer + HandlerThread | o00O0O0:1134-1356 | Pakai VideoWriter Philia; H.264 default, HEVC opsional + fallback |
+| Ekspor mulai replay dari awal | OooO:536 | Replay headless dari langkah 0; batal = buang berkas |
+| Stop GIF preview saat ekspor | OooO:89 | Pastikan tidak ada preview/export lain berjalan (ExportRunner) |
+| Pesan tak boleh keluar saat ekspor | strings.xml:956 | Status ekspor + tombol batal; jangan blokir sistem |
+| GIF/animasi terpisah | layout_gif_setting, anim_* | Tetap fitur terpisah |
+
+7. KONDISI PHILIA SAAT INI (BASE 4f5d95fe8)
+===========================================
+7.1 Timelapse lama berbasis frame JPEG
+--------------------------------------
+[FAKTA-PHILIA] crates/core/src/timelapse.rs menyimpan frame JPEG saat
+kanvas berubah, lalu aplikasi menyusunnya jadi MP4:
+  - TIME_LAPSE_FPS = 30;
+  - FRAME_SIDE = 1280; JPEG_QUALITY = 72;
+  - KEEP_MOST = 5 detik; WAITING_MOST = 16 frame;
+  - MOST_SEGMENTS = 32; TIME_LAPSE_FORMAT = 2;
+  - setelan: resolution 0..2 (sisi 1920 / 2732 / 3840), quality 0..3
+    (bit per piksel 2 / 4 / 8 / 16), hevc;
+  - intro 50 frame; time_lapse_picks() memilih frame untuk durasi target
+    (ease + ekor);
+  - record() menyimpan JPEG; frame ditulis atomik; kegagalan penuh
+    dilaporkan lewat take_problem() (tidak crash).
+  [BUKTI] crates/core/src/timelapse.rs:30-53, 175-282, 311, 450-574
+  [BUKTI] android/.../canvas/TimeLapse.kt:25-43, 289-330
+
+[FAKTA-PHILIA] TimeLapse.kt mengekspor frame/segmen memakai
+VideoWriter (MediaCodec), dengan intro, penggabungan segmen lama, baca
+balik frame (readback check) dan fallback HEVC -> H.264. TimeLapseUi.kt
+memutar frame JPEG dengan autoplay 30 fps + geser (scrub); belum ada
+tombol pause/kecepatan/mode.
+  [BUKTI] TimeLapse.kt:289-380; TimeLapseUi.kt:66-135
+
+7.2 Log goresan dan replay
+--------------------------
+[FAKTA-PHILIA] stroke_log.rs:
+  - format event: [panjang u32 LE][payload][checksum u32 LE], append-only,
+    tahan potong; event: Stroke, Undo, Redo, Brush, BrushSame, Change,
+    Doc, Patch, Base, Copy;
+  - sampel varint delta: posisi 1/64 px, tekanan 1/1024, sudut 1/256;
+  - Brush disimpan utuh + dedup sidik jari; Patch = piksel area berubah
+    (premultiplied RGBA8, PNG/LZ4); Base = isi layer saat log dimulai;
+  - catatan ukur: 171 goresan = 32,9 KB (~190 B/goresan) vs kanvas
+    12,99 MB;
+  - tulis: buka-append-write per event (tanpa antrean, tanpa cek sisa
+    ruang, tanpa batas ukuran); bila gagal, log berhenti dan data
+    sebelumnya tetap.
+  [BUKTI] crates/core/src/stroke_log.rs:1-17, 60-100, 540-625
+  [BUKTI] catatan/timelapse-log.md (bagian 2026-12-13 s.d. 2026-12-14)
+
+[FAKTA-PHILIA] stroke_replay.rs:
+  - Replayer dan StrokeReplay (uniffi): CanvasSession.open_stroke_replay
+    membuat sesi kanvas sendiri di GPU yang sama;
+  - advance(upto), picture(max_side), steps(), left_out();
+  - pengaman memori: saat berbagi GPU, resident_budget dibagi 3 (dengan
+    lantai 4 layer); ada penjaga di Android;
+  - tes GPU: 6/6 langkah selisih piksel maks 2/255; kasus flip + fill +
+    goresan + undo: 0 piksel beda; Base/Copy lolos.
+  [BUKTI] crates/core/src/stroke_replay.rs:480-600, 553;
+          catatan/timelapse-log.md; docs/plans/philia-kanvas-memory-plan.md
+
+[FAKTA-PHILIA] Yang belum tercatat/direplay (dari catatan):
+  - kurva tekanan input, simetri/penggaris, klip seleksi (meta kuas);
+  - Smudge stroke belum dicatat (penanda undo/redo-nya dihentikan);
+  - perubahan piksel tanpa langkah undo (teks yang sedang diketik,
+    layer plugin);
+  - gerakan liquify; layer plugin dan teks bergantung kode plugin;
+  - base piksel kanvas lama sudah ada (Base), tetapi log yang dimulai
+    pada artwork berisi ikut membayar ukuran Base tersebut;
+  - log default aktif untuk karya baru (memory plan), tetapi menu lama
+    menyebut default mati; status kode harus dicek sebelum implementasi.
+  [BUKTI] rencana-timelapse-stroke.md; catatan/timelapse-log.md;
+          docs/plans/philia-kanvas-memory-plan.md:34-38
+
+7.3 Video dari log goresan
+--------------------------
+[FAKTA-PHILIA] StrokeVideo.kt sudah ada:
+  - durasi 6/10/30/60/120/180/300 detik;
+  - buka stroke log -> steps; fit ukuran dengan VideoWriter.fit(...,
+    align 16); fps 30; total frame = detik * 30;
+  - hold = min(30, frame/6) untuk menahan gambar akhir;
+  - frame ke-n melangkah ke target = ceil(n * steps / moving); gambar
+    hanya diambil bila jumlah langkah berubah; ditempel ke bitmap
+    berwarna putih di tengah; satu bitmap per frame;
+  - MIME ditulis tetap AVC (H.264), tanpa intro, check=false.
+  [BUKTI] android/.../canvas/StrokeVideo.kt:20-100
+
+[FAKTA-PHILIA] VideoWriter.kt:
+  - memilih encoder MediaCodec yang mendukung MIME & ukuran;
+  - bitrate = bitRate(width, height, bitsPerPixel); VBR bila didukung;
+  - KEY_I_FRAME_INTERVAL = 2 detik;
+  - tulis frame YUV ke buffer encoder; PTS per frame eksak;
+  - fallback mencoba encoder lain; readback check opsional;
+  - join() untuk menyambung MP4.
+  [BUKTI] android/.../canvas/VideoWriter.kt:16-110,
+          130-180, 260-369
+
+[FAKTA-PHILIA] CanvasViewModel.makeStrokeVideo memakai ExportRunner:
+  - batas waktu stuck STROKE_VIDEO_STUCK_MS, progres, pembatalan;
+  - berkas setengah jadi dihapus;
+  - log dari galeri: File(dir, "timelapse/strokes.log").
+  [BUKTI] android/.../canvas/CanvasViewModel.kt:6255-6300
+
+7.4 Selisih dengan apk-artwork (gap)
+------------------------------------
+[FAKTA-PHILIA]
+  G1. Log belum punya cek sisa ruang sebelum tulis, antrean/thread tulis,
+      dan batas ukuran per karya.
+  G2. Replay belum mencakup semua operasi gambar (lihat 7.2); belum ada
+      fallback otomatis "berhenti dan pakai gambar jadi" atau snapshot
+      untuk operasi yang belum bisa direplay.
+  G3. StrokeVideo: durasi hanya preset; belum ada slider kompresi durasi,
+      pilihan Standar/HD, fps/bitrate yang mengikuti kapabilitas codec,
+      dan setelan HEVC dari TimeLapseSettings belum dipakai (masih AVC).
+  G4. UI replay Philia baru memutar frame JPEG (autoplay + scrub); belum
+      ada play/pause, kecepatan, mode normal/sorotan, atau replay dari
+      log goresan.
+  G5. Timelapse lama (JPEG + segmen) dan log goresan berjalan sebagai
+      dua dunia; belum ada kebijakan mana yang menulis untuk karya baru
+      dan bagaimana fallback.
+  G6. Belum ada cek ruang disk/estimasi ukuran sebelum ekspor video.
+  G7. Pengujian perangkat untuk replay/ekspor lengkap belum tercatat di
+      dokumen ini.
+  [BUKTI] docs/plans/philia-kanvas-memory-plan.md:34-38;
+          rencana-timelapse-stroke.md; optimasi.txt:721-821;
+          stroke_log.rs:601-615
+
+8. RANCANGAN ADAPTASI UNTUK PHILIA KANVAS
+=========================================
+8.1 Prinsip
+-----------
+[KEPUTUSAN]
+  P1. Satu sumber kebenaran untuk timelapse karya baru: stroke log.
+      Frame JPEG lama tidak diwajibkan lagi untuk karya baru setelah log
+      terbukti lengkap, tetapi tetap dibaca/diekspor untuk karya lama.
+  P2. Perekaman tidak boleh mengganggu menggambar: tulis di antrean +
+      thread terpisah, tanpa fsync di thread frame.
+  P3. Ekspor tidak pernah bergantung pada resolusi layar atau EGL
+      PaintView utama; replay headless -> bitmap frame -> VideoWriter.
+      (Berbeda implementasi dari apk-artwork, tetapi tujuan sama:
+      hasil jelas, tidak mengganggu kanvas.)
+  P4. Jangan menyalin nomor ajaib apk-artwork tanpa alasan. Ambil
+      kontrolnya (Standar/HD, kompresi, batas 720, bitrate codec) dan
+      sesuaikan dengan setelan Philia (bpp 2/4/8/16, HEVC).
+  P5. Operasi tak terdukung harus jujur: snapshot/patch pengganti atau
+      log berhenti dengan pesan. Jangan hasilkan video yang diam-diam
+      salah.
+
+8.2 Data yang direkam (peta dari apk-artwork)
+---------------------------------------------
+[KEPUTUSAN] Format tetap log event Philia yang sudah ada; tambahan usulan:
+
+  | Kebutuhan apk-artwork | Event Philia sekarang | Tambahan usulan |
+  |---|---|---|
+  | DrawLine (titik, tekanan, seed, layer) | Stroke(Record) | sudah cukup; pastikan semua alat (Paint/Erase/Smudge) tercatat |
+  | Brush dedup via brushInfos | Brush + BrushSame | sudah ada; tambah state kuas yang hilang |
+  | Aksi layer (add/hapus/urut/opacity/blend/visible/nama/klip) | Change (selisih JSON dokumen) | sudah ada |
+  | Filter/fill/transform/liquify/teks/merge | Patch (area kotak beda, PNG/LZ4) + Copy | sudah ada; wajib diuji untuk semua operasi |
+  | Aksi yang tak punya langkah undo (teks aktif, plugin) | belum ada | Patch setelah commit; bila tak memungkinkan -> Snapshot |
+  | Base artwork lama | Base | sudah ada; ukur biaya Base dan beri tahu pengguna |
+  | Urutan/aksi gabungan | step_groups(), ride | sudah ada |
+  | Mode strengthening / animasi opacity | belum ada | Timing/ease di player, bukan event baru |
+
+[KEPUTUSAN] Meta kuas versi berikutnya (v3) sebaiknya menambah yang
+belum tercatat: kurva tekanan, simetri/penggaris, klip seleksi, kunci
+alfa (bila belum). Untuk log lama tanpa field ini, replay memakai default
+sesi seperti sekarang dan menandai left_out; jangan mengubah log lama.
+
+[KEPUTUSAN] Event baru `Snapshot` (hanya untuk cadangan):
+  - payload: layer/kanvas, rect, gambar terkompresi (PNG/LZ4), nomor
+    langkah;
+  - ditulis paling banyak satu per operasi tak didukung, dengan batas
+    ukuran (mis. maks 2 MiB per snapshot dan maks 8 snapshot per karya
+    pada tahap awal; angka final setelah ukur);
+  - replay: setelah langkah sebelumnya, tempel snapshot sebagai gambar
+    dasar (bukan langkah undo); langkah sesudahnya lanjut di atasnya;
+  - pembaca lama yang tidak mengenal event ini harus berhenti di batas
+    aman (cek versi/format); jangan merusak log lama.
+  [HIPOTESIS] Snapshot lebih murah dan lebih jujur daripada memaksa
+  replay plugin/teks yang belum tentu sama.
+
+[KEPUTUSAN] Operasi yang harus dipastikan tercatat/diuji:
+  - Smudge stroke (sekarang belum dicatat);
+  - teks (commit dan perubahan saat mengetik);
+  - layer plugin (minimal patch/snapshot hasil commit);
+  - liquify (gerakan dan reset);
+  - fill/gradient, filter, transform, hapus/gabung/duplikat layer;
+  - undo/redo setelah operasi campuran (hitungan langkah harus sinkron).
+
+8.3 Penyimpanan ringan dan aman
+--------------------------------
+[FAKTA-PHILIA] stroke_log.rs saat ini menulis tiap event dengan
+OpenOptions append + write_all, membuka/menutup berkas per event; flood
+Patch besar bisa membuat log beberapa MB per langkah.
+  [BUKTI] crates/core/src/stroke_log.rs:601-615;
+          catatan/timelapse-log.md (2026-12-14)
+
+[KEPUTUSAN] Perubahan jalur tulis:
+  1. Cek sisa ruang sebelum menulis event (pakai pola storage.rs):
+     sisakan minimal 100 MiB untuk aplikasi + perkiraan ukuran event.
+     Bila kurang -> hentikan log dengan status jelas di UI (bukan crash),
+     data lama tetap.
+  2. Batas ukuran log per karya mengikuti kelas RAM dari OPT-12:
+     Rendah 32 MiB, Sedang 128 MiB, Tinggi 512 MiB. Saat batas tercapai:
+     hentikan perekaman + tawarkan ekspor dari log yang ada; jangan
+     potong diam-diam.
+  3. Antrean tulis berukuran terbatas (mis. 64/256/1024 KiB sesuai kelas
+     RAM; HIPOTESIS) + satu thread penulis; event dibatch; flush berkala
+     (mis. 500 ms); fsync berkala (mis. 2 detik) di thread penulis, bukan
+     di thread gambar. Bila antrean penuh: buang event non-kritis? Jangan:
+     hentikan log dengan status penuh agar replay tidak bolong.
+  4. Patch besar: potong ke kotak beda (sudah), PNG/LZ4 pilih terkecil
+     (sudah); bila masih > ambang (mis. 512 KiB per langkah; HIPOTESIS),
+     pertimbangkan menyimpan rujukan berkas/ubin (OPT-05) atau Snapshot
+     terkompresi yang lebih kecil; ukur dulu.
+  5. Jangan mencatat pratinjau yang belum commit; catat satu langkah final.
+  6. Pertahankan framing [panjang][payload][checksum] yang tahan crash;
+     tambah tes: disk penuh, berkas terpotong, log melewati batas,
+     aplikasi mati saat menulis, event tak dikenal.
+
+[HIPOTESIS] Target ukuran: 1.000 goresan tipikal <= 1-2 MB di luar
+Brush/Patch besar; overhead log tidak menambah slow frame > 5 ms di
+perangkat Rendah; delta RSS perekaman 60 detik <= 10 MB (sama dengan
+target OPT-12, belum diukur).
+
+8.4 Replay: mesin, langkah, waktu
+---------------------------------
+[KEPUTUSAN] Tetap memakai StrokeReplay/Replayer headless yang sudah ada
+(tidak membuka kanvas utama). Alur per frame:
+
+  for frame n in 0..frames-1:
+    target_step = map(n, steps, moving_frames)  // seperti StrokeVideo
+    replay.advance(target_step)
+    if langkah berubah: rgba = replay.picture(max(w,h))
+    tulis rgba ke VideoWriter frame n (satu frame hidup)
+
+[KEPUTUSAN] Peta waktu (pilih satu, usulkan default A):
+  A. Durasi tetap (preset 6/10/30/60/120/180/300 s): langkah dibagi rata
+     ke moving_frames = frames - hold. Ini yang sudah ada; deterministik,
+     cocok untuk hasil cepat.
+  B. Ritme kuas (opsional, "setia waktu"): pakai time_ms pada sampel;
+     waktu tiap langkah dari selisih waktu rekaman, jeda diam dipotong
+     (cap, mis. 0,5 s per langkah; total diskalakan ke durasi target).
+     Memenuhi sisa "ritme mengikuti waktu kuas" di memory plan.
+  C. Mode sorotan (adaptasi strengthen): langkah besar (Patch/filter/
+     layer merge, atau steps dengan perubahan area lebar) diberi jendela
+     frame lebih panjang / ease halus; mode normal = laju rata.
+     [BELUM-TERBUKTI] Semantik strengthen apk-artwork belum dilacak;
+     usulan ini adalah hipotesis rancangan, bukan klaim kesamaan.
+
+[KEPUTUSAN] Penutup: pertahankan hold gambar akhir (min 1 detik atau
+frames/6 seperti StrokeVideo) dan intro Philia yang sudah ada (50 frame
+dari gambar akhir) agar konsisten dengan timelapse lama. Intro bisa
+dimatikan untuk ekspor sangat pendek.
+
+[KEPUTUSAN] Speed/kompresi:
+  - Kompresi c 0..1 (ala apk-artwork) -> speed = round(30*c + 2) -> 2..32x;
+  - untuk video berbasis langkah, "durasi alami" base = perkiraan waktu
+    aktif rekaman (dari time_ms, dengan jeda dipotong) atau, bila log
+    lama tanpa waktu, base = steps / 8 langkah per detik (HIPOTESIS);
+  - durasi target = clamp(round(base / speed), 6, 300) detik;
+  - bila pengguna memilih preset durasi (6/10/...), preset itu yang
+    dipakai dan slider ditampilkan sebagai info kecepatan efektif;
+  - semua perubahan hanya mengubah pemetaan frame, tidak membuka ulang
+    replay/log.
+
+8.5 Ekspor video: mutu, resolusi, bitrate, codec
+------------------------------------------------
+[KEPUTUSAN] Kontrol ekspor mengikuti apk-artwork tetapi memakai mesin
+Philia:
+  - Mutu: Standar (sisi panjang target 1080) dan HD (sisi panjang target
+    1920, dibatasi min(sisi pendek layar * 4/3), lantai 720), sama dengan
+    rumus apk-artwork bagian 5.3; sisi dibulatkan ke kelipatan 16 (sudah
+    di VideoWriter.fit).
+  - Setelan lanjut tetap memakai TimeLapseSettings: resolusi (1080p/2K/
+    4K untuk timelapse lama), quality (2/4/8/16 bit per piksel), codec
+    (H.264 default, HEVC bila dipilih). Untuk StrokeVideo, baca
+    settings.hevc saat ini belum dipakai; usulkan: HEVC dipakai bila
+    tersedia, fallback H.264; jangan gagal total.
+  - fps: 30 fps tetap (TIME_LAPSE_FPS) untuk semua replay/ekspor Philia.
+    [KEPUTUSAN] Tidak meniru fps adaptif 10/24..120 apk-artwork karena
+    artinya belum jelas dan 30 fps konsisten dengan VideoWriter.
+  - Bitrate: pakai bitRate(width, height, bitsPerPixel) yang sudah ada;
+    jepit ke MediaCodecInfo range bitrate codec (adaptasi OooOo0) dan
+    catat di log; I-frame interval 2 detik (sudah).
+  - Encoder: MediaCodec + MediaMuxer MP4 (VideoWriter sudah); tulis satu
+    frame per waktu, PTS eksak; satu encoder dicoba per nama bila gagal;
+    readback check boleh dinyalakan untuk ekspor final (biaya ukur) atau
+    minimal untuk debug; batal = hapus berkas setengah jadi.
+  - Pra-cek disk sebelum ekspor: perkirakan ukuran = bitrate/8 * durasi
+    (atau pakai ukuran nyata setelah beberapa saat) + margin 100 MiB;
+    tolak dengan pesan jelas bila kurang.
+  - Tidak blokir UI; progres dan tombol batal lewat ExportRunner
+    (STROKE_VIDEO_STUCK_MS/watchdog) seperti sekarang.
+  - Watermark/atribusi tidak diperlukan untuk karya sendiri; bila nanti
+    ada replay karya pihak lain, ikuti kebijakan terpisah.
+
+[Cek angka] Dengan rumus apk-artwork, bitrate 3 bit/piksel untuk 1080p
+(1920x1080) ~ 6,2 Mbps; HD 1920 bisa turun ke 1440/1080 bila layar
+pendek; 720 lantai ~ 2,8 Mbps. Ini hanya pembanding; Philia memakai
+bpp dari setelan (default 4 bpp untuk quality 1), lalu dijepit codec.
+
+8.6 UI replay dan dialog ekspor
+-------------------------------
+[KEPUTUSAN] Replay dari log goresan (layar baru / TimeLapseUi yang
+diperluas):
+  - sumber: StrokeReplay (bila artwork punya log) atau frame lama (bila
+    hanya punya timelapse JPEG);
+  - kontrol: play/pause, seek/scrub (latest-wins), indikator waktu,
+    tombol kecepatan (x1, x2, x4, ... atau slider), mode Normal/Sorotan
+    (bila diimplementasikan), tombol Ekspor;
+  - pratinjau dirender dari replay headless ke bitmap layar; jangan
+    memutar di kanvas utama atau mengunci sesi gambar;
+  - saat scrub cepat, hanya permintaan terbaru yang diproses; jangan
+    antrekan banyak RGBA penuh;
+  - bila langkah tidak didukung: tampilkan penanda "sebagian langkah
+    dilewati" (dari left_out) — jangan diam-diam;
+  - untuk karya baru, buka replay langsung dari log; untuk karya lama,
+    tetap pakai frame JPEG.
+
+[KEPUTUSAN] Dialog ekspor (adaptasi export_painting_setting):
+  - pilihan ukuran: Standar / HD (default HD bila RAM cukup? usulkan
+    default Standar untuk perangkat Rendah, HD untuk Sedang/Tinggi);
+  - slider "Kompresi durasi" 0..100% (2x..32x) bila mode durasi otomatis;
+  - daftar durasi 6/10/30/60/120/180/300 detik sebagai pintasan;
+  - setelan lanjut: codec H.264/HEVC, kualitas (bpp), intro on/off;
+  - ringkasan hasil: perkiraan ukuran, resolusi, fps, durasi;
+  - estimasi bitrate/resolusi memakai kapabilitas encoder perangkat
+    (bila encoder tidak mendukung, perkecil ukuran sebelum mulai).
+  [KEPUTUSAN] Minimal langkah ekspor: apk-artwork memakai <10 aksi.
+  Untuk Philia, gunakan syarat berbasis langkah/gorensan nyata (mis.
+  minimal 2 langkah LULUS atau 1 goresan; angka disepakati pemilik)
+  agar karya 1 goresan tidak ditolak tanpa alasan, tetapi log kosong
+  tetap ditolak.
+
+8.7 Kompatibilitas dan data lama
+--------------------------------
+[KEPUTUSAN]
+  - Timelapse lama tetap dibaca/diekspor apa adanya (format 1/2,
+    segments.json, frame JPEG, segmen MP4, intro 50 frame). Jangan
+    mengubah atau menghapus data tanpa izin pengguna.
+  - Karya baru dengan log aktif: catat log sebagai sumber timelapse.
+    Bila Snapshot/patch tersedia untuk semua operasi, hentikan
+    perekaman frame JPEG baru untuk menghemat ruang; sampai itu terbukti,
+    boleh tetap dual-record sementara (frame JPEG sebagai jaring aman)
+    dengan pengaturan hemat (kurangi WAITING_MOST / frame side untuk
+    kelas Rendah) atau hanya snapshot saat operasi tak didukung.
+  - Karya lama yang log-nya belum ada: tetap jalur frame; tidak ada
+    konversi paksa. Bila pengguna ingin ekspor log, mulai log baru
+    (akan menulis Base) dan jelaskan biayanya.
+  - Ekspor paket/galeri: pakai jalur yang tahu apakah karya punya log
+    (prioritas log) atau frame (fallback).
+  - Menu "Time-lapse" di Actions: sederhanakan menjadi "Replay",
+    "Ekspor video", "Ukuran log", "Hapus data timelapse" (hanya setelah
+    izin pemilik; teks menu final ditentukan nanti).
+
+8.8 Galat dan pemulihan
+-----------------------
+[KEPUTUSAN]
+  - Log rusak/terpotong: baca event sebelum kerusakan (sudah); replay
+    berhenti di langkah terakhir yang utuh dan memberi tahu.
+  - Disk penuh: hentikan perekaman log, jangan crash; tampilkan pesan
+    sekali; ekspor yang sedang berjalan dibatalkan dan file setengah
+    jadi dihapus.
+  - Memori/GPU: watchdog replay, batalkan saat onTrimMemory, bersihkan
+    StrokeReplay di thread GL; jangan memegang lock kanvas utama.
+  - Encoder gagal: coba encoder lain; fallback HEVC -> H.264; bila
+    semua gagal, laporkan langkah dan ukuran (pola AppLog sekarang).
+  - Ekspor ganda: ExportRunner menolak bila ada ekspor lain berjalan.
+  - Tidak ada GLES/GPU: replay log tidak tersedia; untuk karya lama,
+    pesan jelas; jangan crash.
+
+9. ANGKA, ANGGARAN, DAN TARGET AWAL
+===================================
+[FAKTA-APK] Angka yang terbaca dari apk-artwork:
+  - minimal 10 hitungan aksi untuk ekspor;
+  - target sisi: 标清 1080, 高清 1920;
+  - batas HD: min(1920, sisi pendek layar * 4/3), lantai 720;
+  - rasio keluaran dijepit 0,5..2,0;
+  - kompresi c 0..1 -> speed 2..32x;
+  - fps: flag true 10; flag false 24..120 (di-blend);
+  - bitrate: 3 bit/piksel, dijepit range codec;
+  - GOP 1 detik (i-frame-interval = fps);
+  - kodek: H.264 saja.
+
+[FAKTA-PHILIA] Angka yang sudah ada:
+  - FPS 30; FRAME_SIDE 1280; JPEG_QUALITY 72; KEEP_MOST 5 s;
+    WAITING_MOST 16; MOST_SEGMENTS 32; TIME_LAPSE_FORMAT 2;
+  - resolusi 1920/2732/3840; bpp 2/4/8/16; intro 50 frame;
+  - durasi StrokeVideo 6/10/30/60/120/180/300 s; align 16;
+    hold min(30, frame/6); I-frame 2 s;
+  - log: 171 goresan = 32,9 KB (satu pengukuran HP, 2026-12-13).
+
+[HIPOTESIS] Target yang belum diukur (jangan ditulis sebagai fakta):
+  - log 1.000 goresan tipikal <= 1-2 MB di luar Brush/Patch besar;
+  - delta RSS 60 dtk merekam <= 10 MB (target OPT-12);
+  - tidak ada slow frame > 5-10 ms akibat log di perangkat Rendah;
+  - sisa ruang minimal 100 MiB; batas log 32/128/512 MiB per kelas;
+  - antrean tulis 64/256/1024 KiB; batch flush 500 ms; fsync 2 s;
+  - Patch > 512 KiB dipertimbangkan rujukan/Snapshot (batas awal);
+  - Snapshot maks 2 MiB x 8 per karya (batas awal);
+  - ekspor 30 dtk 1080p selesai < 60 dtk di perangkat Sedang
+    (tergantung panjang log; ukur).
+  Semua angka ini wajib dikunci lewat pengukuran (bagian 12).
+
+10. ROADMAP BERTAHAP
+====================
+Fase 0 — Dasar & keputusan (tanpa edit kode)
+  - Konfirmasi pemilik: format Snapshot, batas log, syarat minimum
+    ekspor, pilihan kontrol UI.
+  - Ukur baseline: ukuran log, waktu tulis, RSS, waktu replay/ekspor,
+    encoder yang tersedia di perangkat uji.
+  - Gate: dokumen ukur terisi; tidak ada perubahan perilaku.
+
+Fase 1 — Pengaman log (core)
+  - Cek sisa ruang + batas ukuran + antrean/thread tulis + status UI.
+  - Tes: disk penuh, log terpotong, log batas, mati saat menulis.
+  - Gate: log tetap terbaca sampai event terakhir utuh; tidak ada
+    penulisan di thread frame; tes lulus.
+
+Fase 2 — Kelengkapan replay
+  - Tutup celah: Smudge, kurva tekanan/simetri/klip, teks, liquify,
+    layer plugin (patch/snapshot); sinkronkan undo/redo.
+  - Uji piksel untuk tiap jenis operasi (pola tes GPU yang ada).
+  - Gate: left_out = 0 untuk daftar operasi yang dijanjikan; selisih
+    piksel maks <= 2/255 (atau ambang yang disepakati) di perangkat uji.
+
+Fase 3 — Ekspor video
+  - Tambah pengaturan Standar/HD, kompresi/durasi, fps 30, bitrate
+    dijepit codec, HEVC + fallback, pre-cek disk, intro/hold.
+  - Tes VideoWriter: resolusi, bitrate, PTS, batal, encoder gagal.
+  - Gate: video bisa diputar ulang di HP dan PC; ukuran/bitrate sesuai
+    setelan; pembatalan menghapus berkas.
+
+Fase 4 — UI replay dan dialog ekspor
+  - Layar replay log: play/pause/seek/kecepatan/mode; progres ekspor.
+  - Dialog ekspor: Standar/HD, kompresi, durasi, info perkiraan ukuran.
+  - Gate: uji manual di perangkat Rendah/Sedang/Tinggi; tidak ada ANR;
+    kontrol tidak membuka ulang log.
+
+Fase 5 — Kompatibilitas dan migrasi
+  - Kebijakan karya baru: log utama vs dual-record; karya lama tetap.
+  - Bersihkan/menonaktifkan frame JPEG baru hanya setelah Fase 2-3
+    lolos; jangan hapus data pengguna yang sudah ada.
+  - Gate: karya lama tetap bisa dibuka/diekspor; karya baru memakai log.
+
+Fase 6 — Ukur & kunci angka
+  - Isi tabel target dengan hasil ukur; sesuaikan batas kelas.
+  - Gate: semua target terukur atau ditandai gagal/tidak berlaku.
+
+11. RISIKO DAN KEPUTUSAN YANG DIPERLUKAN
+========================================
+| Risiko / pertanyaan | Dampak | Mitigasi / keputusan |
+|---|---|---|
+| Patch filter/transform besar membuat log MB-an | Log cepat besar, tulis lambat | Kotak beda + PNG/LZ4; ambang -> snapshot/ubin; batas log + stop |
+| Operasi tak tercatat (Smudge, teks, plugin, liquify) | Video replay tidak sama dengan karya | Tutup di Fase 2; fallback Snapshot; left_out dilaporkan |
+| GPU/memori replay berat di HP Rendah | OOM/ANR | Budget resident /3, watchdog, batalkan saat trim, resolusi pratinjau lebih kecil |
+| Encoder vendor menolak ukuran/format | Ekspor gagal | Pilih encoder yang mendukung, alignment 16, perkecil bertahap, fallback encoder/H.264 |
+| Disk penuh saat merekam/ekspor | Data rusak / crash | Cek ruang sebelum tulis/ekspor, margin 100 MiB, hentikan dengan pesan, file setengah jadi dihapus |
+| Dual-record JPEG + log membebani | Penyimpanan dobel | Transisi setelah replay lengkap; hemat frame di kelas Rendah |
+| Log lama tanpa Base/versi | Replay kosong | Deteksi langkah tak didukung; Base hanya untuk log baru; jangan ubah log lama |
+| Apakah Snapshot perlu event baru? | Kompatibilitas pembaca lama | [KEPUTUSAN] Ya, dengan cek batas aman; atau simpan sebagai Patch berlapis. Pilih sebelum Fase 1 |
+| Syarat minimum ekspor | Karya 1 goresan ditolak bila memakai aturan apk-artwork | Tetapkan aturan Philia (mis. 1 langkah nyata / 2 goresan) |
+| Arti strengthen apk-artwork belum pasti | Salah meniru | Anggap usulan Philia; uji visual, jangan klaim setara |
+
+[PERLU-KEPUTUSAN] Sebelum implementasi:
+  D1. Event Snapshot vs Patch berlapis untuk operasi tak didukung.
+  D2. Batas log per kelas & apakah dual-record tetap untuk karya baru.
+  D3. Syarat minimum ekspor (angka dan jenis hitungan).
+  D4. Default ukuran (Standar/HD) per kelas RAM.
+  D5. Apakah mode Sorotan diimplementasikan sekarang atau nanti.
+  D6. Perlakuan karya lama: tetap, konversi, atau hanya baca.
+
+12. RENCANA UJI DAN PENGUKURAN
+==============================
+12.1 Unit/core (tanpa GPU)
+  - encode/decode varint delta: titik, tekanan, sudut, waktu;
+  - framing: potong di tengah event -> event sebelum utuh;
+  - disk penuh / folder hilang -> log berhenti, status jelas;
+  - antrean penuh / batas ukuran -> hentikan, tidak crash;
+  - Patch: PNG vs LZ4 terkecil, area kosong dilewati, ride flag;
+  - Snapshot: encode/decode, batas ukuran, urutan langkah;
+  - undos/redo campuran: langkah log cocok dengan langkah dokumen.
+
+12.2 GPU/replay
+  - tes piksel untuk tiap operasi: goresan, fill, flip, transform,
+    filter, liquify, teks, merge/delete/duplicate layer, plugin;
+  - undo/redo setelah operasi campuran;
+  - replay dari Base (artwork lama) + langkah baru;
+  - left_out = 0 untuk daftar yang dijanjikan; uji tekanan memori;
+  - batal di tengah replay -> sumber daya dilepas.
+
+12.3 Ekspor video
+  - resolusi: 1080/HD/720 lantai, rasio 0,5-2,0, kelipatan 16;
+  - bitrate: 2/4/8/16 bpp dijepit range codec;
+  - fps 30, PTS eksak, I-frame 2 s;
+  - H.264 dan HEVC (henti bila tidak ada), fallback H.264;
+  - readback (VideoFrames.check) pada ekspor final;
+  - durasi: 6..300 s, intro, hold akhir, kompresi 0..1;
+  - pre-cek disk, batal, file setengah jadi hilang;
+  - encoder sibuk/gagal: coba berikutnya, laporkan langkah.
+
+12.4 Perangkat dan protokol ukur
+  - perangkat kelas D1 (Rendah), K3 (Sedang), dan satu Tinggi;
+  - rekam 60 detik: catat ukuran log, jumlah event, delta RSS,
+    slow frame maks (log waktu frame), waktu tulis;
+  - ekspor 10 dan 30 detik: catat waktu, ukuran MP4, resolusi, fps,
+    bitrate nyata, hasil putar di HP & PC, ambil 3 frame acak untuk
+    cek visual;
+  - bandingkan replay lawan kanvas asli per langkah (selisih piksel);
+  - catat nama encoder dan hasil fallback; semua data masuk catatan
+    terpisah (bukan di file ini) sebelum angka target diubah.
+
+13. CALON BERKAS YANG DISENTUH (SETELAH IZIN)
+=============================================
+[KEPUTUSAN] Jangan edit sekarang. Daftar calon:
+  Core Rust:
+    crates/core/src/stroke_log.rs     (cek ruang, batas, antrean, Snapshot)
+    crates/core/src/stroke_log_doc.rs (meta/versi, perubahan dokumen)
+    crates/core/src/stroke_replay.rs  (kelengkapan operasi, timing)
+    crates/core/src/timelapse.rs      (kebijakan lama/baru, pilihan frame)
+    crates/core/src/lib.rs            (API export/uniffi, status log)
+    crates/core/src/quickshape.rs, layers.rs, layer_ops.rs,
+      filter_layers.rs, guide.rs      (titik pencatatan; hanya bila perlu)
+  Android Kotlin:
+    android/.../canvas/StrokeVideo.kt (setelan, kompresi, intro/hold)
+    android/.../canvas/VideoWriter.kt (jepit bitrate/fps codec, check)
+    android/.../canvas/TimeLapse.kt   (kompatibilitas lama)
+    android/.../ui/TimeLapseUi.kt     (kontrol replay)
+    android/.../canvas/CanvasViewModel.kt (alur ekspor, status)
+    android/.../ExportRunner.kt       (bila ada; pre-cek/batal)
+    (baru) layar/dialog replay & ekspor bila dipisah
+  Dokumen:
+    catatan/timelapse-log.md (hasil ukur), rencana-timelapse-stroke.md
+    (status), docs/plans/philia-kanvas-memory-plan.md (setelah selesai)
+  Jangan sentuh: android/app, engine (kecuali disepakati), signing,
+  workflow CI, aset apk-artwork.
+
+14. DAFTAR PERIKSA UNTUK AI BERIKUTNYA
+=======================================
+[ ] Baca bagian 0, 1, 6, 7, 8 sebelum menulis kode.
+[ ] Pastikan izin pemilik untuk berkas yang akan diedit.
+[ ] Cek dulu isi kode terkini (base commit bisa maju); jangan percaya
+    nomor baris lama tanpa verifikasi.
+[ ] Jalankan tes yang ada sebelum mengubah (catat kegagalan awal).
+[ ] Kerjakan satu fase; jangan gabung Fase 2 dan 4 dalam satu patch.
+[ ] Setiap perubahan replay harus punya uji piksel/left_out.
+[ ] Setiap perubahan tulis log harus punya uji disk penuh/terpotong.
+[ ] Catat hasil ukur di catatan/timelapse-log.md; jangan mengarang angka.
+[ ] Jangan menyentuh branch lain; push hanya ke Philia-kanvas-New-UI
+    bila diminta.
+[ ] Jangan mengklaim UI "terlihat benar" tanpa membuka aplikasi.
+
+15. INDEKS BUKTI
+================
+apk-artwork (semua relatif ke folder apk-artwork/):
+  A1. smali_classes4/net/huanci/paintlib/views/PaintView$oOO00O.smali
+      :253, 405, 519  -- addAllActions, autoSaveDraft
+  A2. smali_classes4/net/huanci/paintlib/views/PaintView.smali
+      :2747, 4147, 5571-5607, 6194, 6203, 18319, 19046, 19394, 19537,
+      20633, 30393-30418, 30933
+  A3. smali_classes4/net/huanci/paintlib/model/DrawInfo.smali
+      :17-65, 124-130 -- nama berkas paint.dat/brush.dat/dll
+  A4. smali_classes4/net/huanci/paintlib/utils/FileHelper.smali
+      :1046-1257 -- tulis protobuf + sync; ZipType
+  A5. smali_classes4/net/huanci/paintlib/manager/ReplayManager.smali
+      :1373-1571, 1638-1834 -- pemetaan brush
+      :1845-1851 -- o00O0O flag OooO0oo
+      :9473-9620 -- o000000o hitungan aksi
+      :10386 -- o0000O00 mulai replay
+      :11216 -- o000O0 pause/resume
+      :11630 -- o000O0Oo ValueAnimator
+      :11754-19419 -- o000O0o dispatch aksi (98 kelas)
+      :19792-19882 -- o000OoO pembersih/pindah data
+      :20026 -- o000o00o set kecepatan
+      :20120 -- o000o0O0
+      :20143-20744 -- o000o0OO urutan replay
+      :21831 -- oooo00o pintu ekspor
+  A6. smali_classes4/net/huanci/paintlib/manager/
+      ReplayManager$OooO.smali
+      :80 setExportPaintingVideo; :89 stopPreviewGif; :105-118 encoder
+      dengan EGL; :125-179 kompresi->speed; :245-317 resolusi;
+      :303-478 fps/bitrate/frame interval; :522 OooOoOO; :536 mulai replay
+  A7. smali_classes4/o00o0o0o/o00O0O0.smali
+      :365-488 OooOo; :488-884 OooOo0; :998-1110 PTS/time scale;
+      :1134-1356 OooOoOO (format, input surface, muxer, HandlerThread)
+  A8. smali_classes4/net/huanci/paintlib/manager/
+      ReplayManager$ExportVideoSizeType.smali -- BIAOQING/GAOQING
+  A9. smali_classes4/net/huanci/paintlib/enums/REPLAY_MODE.smali
+  A10. smali_classes3/net/huanci/hsjpro/activities/ReplayActivity.smali
+      :516, 633, 1508-1552, 1626-1658, 2301, 2736-2738, 3012-3060,
+      3150-3210, 3310-3312
+  A11. smali_classes3/net/huanci/hsjpro/activityBundles/
+       ReplayPaintBundle.smali :272, 430, 438
+  A12. smali_classes4/net/huanci/paintlib/manager/
+       ReplayManager$OooOOO0.smali :38-352 (tick replay)
+       ReplayManager$OooOOO0$OooO00o.smali
+       ReplayManager$OooOo.smali, $OooOo$OooO00o.smali
+       ReplayManager$OooO0OO$OooO00o.smali :239, :324 (opacity animation)
+       ReplayManager$OooO$OooO00o.smali :38-48 (listener hasil)
+       ReplayManager$o000oOoO.smali :18-21 (listener progres)
+  A13. res/layout/activity_replay.xml :4-27
+       res/layout/export_painting_setting.xml :1-10
+       res/values/strings.xml :619, 956, 1568
+  A14. res/layout/layout_gif_setting.xml, gif_make_view.xml,
+       anim_make_view.xml, anim_onion_layout.xml (fitur terpisah)
+
+Philia:
+  P1. crates/core/src/timelapse.rs
+      :30-53 konstanta; :175-282 setelan/intro/picks; :311 status penuh;
+      :441 bytes; :450-574 record JPEG
+  P2. crates/core/src/stroke_log.rs
+      :1-17 format; :60-100 Event; :540-625 tulis/bytes
+  P3. crates/core/src/stroke_replay.rs
+      :480-600 open/replay; :553 steps
+  P4. android/philikanvas/src/main/java/io/github/artcraftandroid/
+      procraft/canvas/StrokeVideo.kt :20-100
+  P5. .../canvas/VideoWriter.kt :16-110, 130-180, 260-369
+  P6. .../canvas/TimeLapse.kt :25-43, 289-380
+  P7. .../canvas/CanvasViewModel.kt :6255-6300
+  P8. .../ui/TimeLapseUi.kt :66-135
+  P9. rencana-timelapse-stroke.md; catatan/timelapse-log.md;
+      docs/plans/philia-kanvas-memory-plan.md:34-38
+  P10. optimasi.txt:721-821 (OPT-12), :965-1110 (OPT-15)
+
+16. PERTANYAAN TERBUKA
+======================
+[?] Apakah flag OooO0oo di OooO.run berarti replay eksternal/berbagi
+    atau mode perangkat lemah? (Bukti hanya menunjukkan efek fps 10 vs
+    24..120; belum ada nama method yang menjelaskan.)
+[?] Bagaimana persisnya frame dikirim ke Surface encoder di
+    OooO0O0$OooO00o/OooO0O0$OooO00o (tiap aksi, tiap tick, atau tiap
+    perubahan)? Belum dilacak baris per baris.
+[?] Apakah mode strengthen hanya mengubah kecepatan/ease atau juga
+    menyisipkan aksi tambahan? Perlu uji atau pelacakan lanjut.
+[?] Apakah paint.dat selalu tanpa kompresi tambahan di semua jalur
+    FileHelper? (ZipType ada untuk jalur lain.)
+[?] Berapa biaya Base di Philia untuk karya besar? Belum diukur.
+Catatan: jawaban [?] di atas tidak boleh diisi dengan tebakan; tandai
+tetap belum terbukti sampai ada bukti baru.
