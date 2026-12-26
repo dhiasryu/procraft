@@ -1,9 +1,9 @@
 RANCANGAN OPTIMASI PHILIA KANVAS (ENGINE RUST) BERDASARKAN apk-artwork
 ===============================================================================
-Tanggal      : 2026-12-24 (revisi cakupan 2026-12-25)
+Tanggal      : 2026-12-24 (revisi cakupan 2026-12-25; revisi OPT-15 2026-12-26)
 Repo/branch  : dhiasryu/procraft — Philia-kanvas-New-UI
-Pangkal kerja: freebuff/486e8c6cf765481c590f3d2c (base = ff2f20d70; revisi 2026-12-25
-               di atas kepala branch Philia-kanvas-New-UI 95528f668)
+Pangkal kerja: freebuff/486e8c6cf765481c590f3d2c (base = 7b1c2be55; revisi 2026-12-26
+               di atas kepala branch Philia-kanvas-New-UI 7b1c2be55)
 Sifat berkas : RANCANGAN saja. Tidak ada kode aplikasi yang diubah.
 Cakupan revisi: semua bidang fitur apk-artwork (kanvas, alat, kuas, layer, seleksi,
                transformasi, filter/warna, timelapse/replay, animasi/GIF, impor/ekspor,
@@ -73,19 +73,21 @@ Celah Philia terhadap pendekatan itu (yang belum ada / belum penuh di Rust):
      PreviewMemory 1/64 totalMem, cache pipeline 16 MiB); belum satu pengelola byte
      dengan batas keras per kelas RAM seperti cache 75 MiB apk-artwork.
 
-Rancangan ini berisi 14 usulan (OPT-01..OPT-14) yang saling menguatkan. Dampak
+Rancangan ini berisi 15 usulan (OPT-01..OPT-15) yang saling menguatkan. Dampak
 terbesar ke HP RAM kecil datang dari OPT-02 (kelas RAM + batas keras), OPT-03 (layer
-ubin jarang), OPT-04 (undo ke disk), OPT-05 (format ubin + muat malas), dan OPT-06
-(pisah host plugin). OPT-07 (jalur GL tipis) adalah riset beralasan, bukan janji.
+ubin jarang), OPT-04 (undo ke disk), OPT-05 (format ubin + muat malas), OPT-06
+(pisah host plugin), dan OPT-15 (anggaran penyimpanan + ukuran kanvas hemat). OPT-07
+(jalur GL tipis) adalah riset beralasan, bukan janji.
 
-Cakupan fitur (revisi 2026-12-25): OPT-01..OPT-10 menjawab inti mesin gambar dan
-memori. Empat usulan tambahan menutup fitur apk-artwork yang belum dibahas:
+Cakupan fitur (revisi 2026-12-26): OPT-01..OPT-10 menjawab inti mesin gambar dan
+memori. Lima usulan tambahan menutup fitur apk-artwork yang belum dibahas:
   OPT-11 alat gambar dan kanvas (kuas, isi, gradien, bentuk, teks, liquify, seleksi,
          transformasi, simetri, penuntun, 3D) lewat satu jalur kotak kotor + pratinjau hemat.
   OPT-12 timelapse, replay, animasi/GIF, onion skin, audio, dan ekspor video.
   OPT-13 filter/kurva, manajemen warna (ICC/CMYK/wide color), impor/ekspor dan format
          berkas (PSD, PNG/JPG/TIFF/PDF, ABR/brush, draft, font).
   OPT-14 input, stylus (S Pen/Huawei), gestur, tombol pintas, quick menu, dan UI responsif.
+  OPT-15 anggaran penyimpanan, cek ruang disk, dan ukuran kanvas ringan tetapi nyaman.
 Peta lengkap tiap fitur apk-artwork ada di bagian 4A. Tidak ada fitur apk-artwork yang
 dibiarkan tanpa status: ada di Philia, sebagian, belum, atau memang di luar lingkup.
 
@@ -229,7 +231,7 @@ agar implementasinya nanti tidak menambah beban RAM.
 
 | Bidang | Fitur apk-artwork (bukti path) | Status Philia (bukti path) | OPT |
 |---|---|---|---|
-| Kanvas & dokumen | Buat kanvas baru (preset, ukuran kustom, dari gambar, templat); ubah ukuran, crop, putar, flip; latar warna/kertas; zoom/putar tampilan; jendela referensi; 3D canvas. Layout: `activity_create_canvas_2.xml`, `canvas_crop_view.xml`, `fragment_canvas_bg_color.xml`, `fragment_canvas_bg_paper_2.xml`, `layout_pic_reference.xml`, `activity_cavans_size_change.xml`; modul: `paintlib/module/D3/`. | Ada: `crates/core/src/crop.rs`, `big_pictures.rs`, `paper_picture.rs`, `reference_view.rs`, `scene3d.rs`; UI `CropUi.kt`, `CustomCanvasUi.kt`, `GalleryCreate.kt`, `ReferenceUi.kt`. Ukuran/putar/3D perlu dicek setara. | 03,05,09,11,13 |
+| Kanvas & dokumen | Buat kanvas baru (preset, ukuran kustom, dari gambar, templat); ubah ukuran, crop, putar, flip; latar warna/kertas; zoom/putar tampilan; jendela referensi; 3D canvas. Layout: `activity_create_canvas_2.xml`, `canvas_crop_view.xml`, `fragment_canvas_bg_color.xml`, `fragment_canvas_bg_paper_2.xml`, `layout_pic_reference.xml`, `activity_cavans_size_change.xml`; modul: `paintlib/module/D3/`. | Ada: `crates/core/src/crop.rs`, `big_pictures.rs`, `paper_picture.rs`, `reference_view.rs`, `scene3d.rs`; UI `CropUi.kt`, `CustomCanvasUi.kt`, `GalleryCreate.kt`, `ReferenceUi.kt`. Ukuran/putar/3D perlu dicek setara. | 03,05,09,11,13,15 |
 | Menggambar & kuas | Paint, erase, smudge, cat basah; 150 parameter kuas; kuas ganda; bentuk/grain/tekstur; scatter, taper, pressure, color mix, wet edge, depth, brightness, hollow, ribbon; kuas Willow Leaf; impor .abr/.brush/.brushset. Bukti: `res/layout/brush_*_setting_view.xml`, `fragment_brush_params_setting.xml`, `paintlib/psbrush/`, `paintlib/model/BrushModel*.smali`, `BRUSH_SETTINGS_KEY.md`, `assets/brushpkgs/`. | Ada inti Paint/Erase/Smudge (`ToolKind` di `crates/core/src/lib.rs:581`), kuas (`crates/engine/src/brush.rs`, `studio.rs`), 18 set (`tools/convert.py`, `PaintBrushSettings.kt`). Sebagian parameter redup/belum dipetakan (todo Fase 4b); Willow Leaf belum. | 02,03,07,11,14 |
 | Alat isi, bentuk, teks | Bucket fill, lasso fill, gradient fill + gradient map, shape/sudut membulat, quick shape, text dengan font. Bukti: string `bucket_fill`, `gradient_fill`, `shape`, `text`; layout `layout_shape_setting.xml`, `layout_gradient_opt.xml`, `layout_font_setting_view.xml`; `paintlib/module/ShapeModule*.smali`, `GradientModule*.smali`; `paintlib/algorithm/QuickShape*.smali`. | Ada: `crates/core/src/{gradient_fill,lasso_fill,quickshape,text_draw}.rs`, `crates/engine/src/{fill,quickshape}.rs`; UI `PaintGradientBar.kt`, `TextUi.kt`, `PaintChrome.kt`. Teks/font (Fase 4g) belum selesai (todo). | 03,11,13,14 |
 | Seleksi & transformasi | Magic wand, lasso, tambah/kurang/seleksi, invert, copy/cut/paste, transformasi bebas, warp/perspective, interpolasi, flip, align, crop. Bukti: string `magic_stick`, `selection`, `perspective`; `layout_xuanqu_setting_view.xml`, `layout_perspective_setting.xml`, `clear_select_area_view.xml`; `paintlib/module/PerspectiveModule*.smali`, `paintlib/deformation/`. | Ada: `crates/core/src/{selection,transform,liquify}.rs`, `clipboard.rs`; UI `SelectionUi.kt`, `TransformUi.kt`, `PaintSelectionBar.kt`, `PaintTransformBar.kt`, `CropUi.kt`. Sebagian (cut, geser halus, new layer, reference sudah dicatat; warp overlay masih overlay; simetri tahap 1 di `PaintSymmetryBar.kt`, perspektif/liquify/pot kuas belum; lihat `catatan/fase-4e.md`, `fase-4h.md`). | 03,11 |
@@ -241,13 +243,15 @@ agar implementasinya nanti tidak menambah beban RAM.
 | Templat & watermark | Templat kanvas (offline/lokal; katalog online di luar lingkup), watermark ekspor (teks/gambar, posisi, bisa dimatikan). Bukti: `canvas_templete_item.xml`, `layout_template_detail.xml`, `activity_water_mark_setting.xml`, `activity_water_mark_pos_setting.xml`, `water_mark_item.xml`; string `template_*`, `watermark`, `cant_modify_watermark`; pemakai katalog: `net/param/template/` (online). | Sebagian: `GalleryCreate.kt` menyebut Template belum ada engine; `GalleryDrawerScreens.kt:210` Watermark masih placeholder (`soon`). Belum ada watermark ekspor. | 13 |
 | 3D | Kanvas 3D dari layer/model, impor model (OBJ/USD/USDZ), texture set, kamera, pencahayaan, keyframe, mode edit/draw. Bukti: `paintlib/module/D3/` (16 berkas), `D3Module.smali`, `layout_3d_*`, `layout_preview_3d.xml`, `fragment_paint3d.xml`, `top_3d_*`; string `_3D`, `create_3d_canvas_from_layers`. | Ada: `crates/core/src/scene3d.rs`, `crates/engine/src/{gltf,mesh,usd}.rs`, `crates/gpu/src/{scene,mesh,lighting}.rs`; UI `LightingStudioUi.kt`, `ModelPictureUi.kt`, `PaintChrome.kt`. Sebagian: Fase 4j 3D di UI (todo). | 06,11 |
 | Input, stylus, gestur | Pena tekanan/kemiringan, tombol pena, eraser pena, S Pen remote (Samsung), Huawei/Honor pencil double-click, palm rejection, gestur (undo dua jari, zoom, putar), tombol pintas keyboard/tool key, bilah cepat (`fast_seekbar`). Bukti: manifest izin `com.samsung.android.sdk.penremote.BIND_SPEN_REMOTE`, receiver double-click Huawei/Honor/Lenovo/Samsung/Xiaomi; `paintlib/huaweipencilengine/`, `paintlib/module/TouchModule.smali`, `manager/KeyManager.smali`, `manager/GestureManager.smali`; layout `activity_gesture_setting.xml`, `activity_keyboard.xml`, `activity_tool_key_setting.xml`, `layout_paint_top_setting.xml`, `layout_paint_left_setting.xml`. | Ada: `crates/core/src/{gestures,pressure,keys,quick_menu,touch,stroke_lag}.rs`; `crates/engine/src/input.rs`; Android `Gestures.kt`, `PenKeys.kt`, `PenLean.kt`, `PenHeight.kt`, `GestureControlsUi.kt`, `QuickMenuUi.kt`. Sebagian: pengaturan gestur/tool key baru UI (Fase 4a/5); uji stylus nyata perlu log. | 08,14 |
-| Penyimpanan, memori, pemulihan | Cache aset berbatas byte, undo/redo eksplisit, pemulihan crash, draft terhapus, simpan otomatis, pengaturan penyimpanan draft, backup/cloud, hemat penyimpanan. Bukti: `TextureMemoryCache.smali`, `ActionFragment.smali`, `PaintView.freeRedoUndoCache`, `activity_draft_storage_setting.xml`, `GeneralSettingActivity.open_gif_setting`, `BackupActivity`. | Ada: `project.rs`, `previous.rs`, `layer_store.rs`, `memory_ceiling.rs`, `storage.rs`, `gallery.rs`, `stroke_log.rs`; Android `ArtworkStore.kt`, `GalleryTrash.kt`, `PreviewMemory.kt`, `MainActivity.onTrimMemory`. Sebagian: undo ke disk (OPT-04) masih rencana; batas cache aset tunggal belum ada (OPT-02). | 01-05,08,09 |
+| Penyimpanan, memori, pemulihan | Cache aset berbatas byte, undo/redo eksplisit, pemulihan crash, draft terhapus, simpan otomatis, pengaturan penyimpanan draft, backup/cloud, hemat penyimpanan. Bukti: `TextureMemoryCache.smali`, `ActionFragment.smali`, `PaintView.freeRedoUndoCache`, `activity_draft_storage_setting.xml`, `GeneralSettingActivity.open_gif_setting`, `BackupActivity`. | Ada: `project.rs`, `previous.rs`, `layer_store.rs`, `memory_ceiling.rs`, `storage.rs`, `gallery.rs`, `stroke_log.rs`; Android `ArtworkStore.kt`, `GalleryTrash.kt`, `PreviewMemory.kt`, `MainActivity.onTrimMemory`. Sebagian: undo ke disk (OPT-04) masih rencana; batas cache aset tunggal belum ada (OPT-02); belum ada estimasi ukuran/cek ruang awal (OPT-15). | 01-05,08,09,15 |
 | Plugin & fitur opsional | Host plugin/filter layer dari plugin (apk-artwork memakai plugin eksternal/filter layer); Philia punya host wasm/plugin sendiri. Bukti apk: `paintlib/filter/`, `assets/gdt_plugin` (SDK iklan, bukan plugin gambar), `plugin_filter` di string. | Ada: `crates/craft-plugin-host`, `crates/core/src/{plugin_*,plugins,host}.rs`. JIT wasmtime ditautkan ke core (OPT-06). | 06 |
 | Online, akun, VIP, iklan, sosial, kursus, cloud | Login/register, VIP/bayar, iklan, publikasi/kursus, cloud draft, pelacakan. Bukti: `LoginActivity`, `VipCenterActivity`, `MemberPayActivity`, `PublishActivity`, `MyCloudDeskActivity`, `smali/*/com.beizi.*`, `assets/gdt_plugin/`, `assets/wm7.18.20-src/`. | Sengaja TIDAK diadaptasi (CLAUDE.md, rencana UI: tanpa iklan/VIP/bayar; `vip_view` disembunyikan; bahasa Inggris). Tidak diberi OPT; jangan tambah beban/izin untuk ini. | - |
 
 Kesimpulan matriks: seluruh bidang fitur offline apk-artwork sudah punya tempat di rancangan.
-Bidang yang belum punya usulan khusus sebelum revisi ini: alat gambar/kanvas (OPT-11),
+Bidang yang belum punya usulan khusus sebelum revisi 2026-12-25: alat gambar/kanvas (OPT-11),
 timelapse/animasi (OPT-12), filter/warna/format (OPT-13), dan input/stylus/UI (OPT-14).
+Revisi 2026-12-26 menambah OPT-15 untuk penyimpanan dan ukuran kanvas hemat (baris
+"Penyimpanan, memori, pemulihan" dan "Kanvas & dokumen").
 
 
 5. RANCANGAN RINCI
@@ -958,6 +962,118 @@ quick_menu,touch,stroke_lag,input_tests}.rs; crates/engine/src/input.rs; Android
 `GestureControlsUi.kt`, `CanvasSurfaceView.kt`, panel ui/*.kt.
 
 
+OPT-15 — ANGGARAN PENYIMPANAN DAN UKURAN KANVAS RINGAN NAMUN NYAMAN
+---------------------------------------------------------------------
+Ide dari apk-artwork: Create Canvas memakai preset dan ukuran kustom (lebar, tinggi,
+DPI, satuan), sedangkan pengaturan penyimpanan draft menampilkan ukuran cache
+undo/redo, tombol hapus semua cache, saklar simpan undo/redo di draft, jumlah langkah
+undo draft 1..5, dan saklar buang draft. Bukti: `res/layout/activity_create_canvas_2.xml`,
+`smali_classes3/net/huanci/hsjpro/activities/CreateCanvasActivity.smali`,
+`res/layout/activity_draft_storage_setting.xml` (id `cache_size`, `clear_all_btn`,
+`can_redo_undo_draft`, `can_undo_draft_count`, `can_discard_draft`),
+`smali_classes3/.../DraftStorageSettingActivity.smali`. Ini menunjukkan disiplin
+"ukuran data dibatasi dan pengguna bisa melihat/bersihkan cache", bukan berarti
+apk-artwork memakai format ubin milik Philia.
+
+Masalah Philia (fakta repo):
+- Batas ukuran kanvas: `MAX_SIDE=16384` di crates/core/src/presets.rs:8, juga dibatasi
+  `canvas_edge_most()` (MAX_CANVAS_EDGE=16384, lalu limit tekstur GPU) di
+  crates/engine/src/document.rs:621-635.
+- Custom Canvas default 2048x2048 px, 132 DPI (`presets.rs` custom_canvas_start);
+  preset standar termasuk 1080x1920 dan A4 (2480x3508). `new_custom` langsung membuat
+  dokumen setelah clamp ukuran (`crates/core/src/project.rs:1451+`).
+- Belum ada perkiraan ukuran folder/disk, belum ada rekomendasi ukuran per kelas RAM
+  atau sisa ruang, dan belum ada cek ruang awal sebelum buat/simpan/ekspor.
+- `crates/core/src/storage.rs` sudah aman saat disk penuh, tetapi baru bereaksi setelah
+  tulisan gagal (`NO_ROOM`, `storage_full_writes`); belum mencegah pengguna memilih
+  kanvas yang tidak muat.
+- Ukuran kanvas kecil belum didefinisikan "nyaman": tidak boleh sekadar diperkecil
+  sampai buram atau tidak cukup untuk teks/kuas normal.
+
+Rancangan:
+A. Satu fungsi hitung anggaran (murni, dapat dites):
+  - `layer_raw = 4 x lebar x tinggi` byte (RGBA8). Contoh: 1080x1920 = 8,3 MB/layer;
+    2048x2048 = 16,8 MB/layer; 4096x4096 = 67,1 MB/layer; 8192x8192 = 268,4 MB/layer.
+  - `project_upper = jumlah_layer x layer_raw + metadata`. Ini batas atas aman.
+  - `project_estimate = jumlah_layer x layer_raw x f` dengan `f` faktor kompresi
+    terukur per kodek/kepadatan (OPT-05). Sebelum OPT-05/OPT-01 mengukur, pakai `f=1,0`
+    untuk cek aman; untuk tampilan perkiraan, ambil `f` dari K1-K6, jangan menebak.
+  - `reserve = 100 MiB` (sama dengan OPT-04/OPT-12). `need_create` =
+    `project_estimate(1 layer) + metadata + reserve`; `need_save` = perkiraan ubin/baris
+    yang ditulis ulang (atau `project_upper` bila belum ada format PCKT) + reserve;
+    `need_export` = perkiraan berkas keluaran + reserve.
+  - Satu fungsi mengembalikan: ukuran per layer, perkiraan karya, sisa ruang, status
+    (cukup / peringatan / tidak cukup), dan ukuran kecil yang disarankan (bila ada).
+  - Ambil `free_bytes` dari abstraksi kecil lintas-platform (Android: `StatFs`/
+    StorageManager lewat Kotlin atau FFI OS yang sudah ada; desktop: API OS). Jangan
+    tambah pustaka besar hanya untuk ini. Kalau angka ruang tidak tersedia, `storage.rs`
+    tetap jadi pengaman terakhir; jangan anggap "cukup".
+B. Aturan per operasi:
+  - Buat kanvas baru: cek `need_create` sebelum `CanvasSession::new_custom`. Jika tidak
+    cukup: jangan buat dokumen, tampilkan "butuh X, tersisa Y" dan tombol "Pakai ukuran
+    lebih kecil" (rasio sama, dibulatkan genap, tidak di bawah batas nyaman). Jika cukup
+    tetapi di atas batas peringatan kelas RAM: tampilkan perkiraan dan izinkan lanjut.
+    Tidak boleh mengecilkan diam-diam.
+  - Tambah layer: hitung ulang; jangan blokir menggambar hanya karena disk, tetapi beri
+    peringatan sekali dan biarkan `storage.rs` menahan simpan gagal dengan aman. Batas
+    jumlah layer RAM tetap dari OPT-02.
+  - Simpan otomatis/simpan: cek ruang untuk data yang berubah + reserve. Format PCKT
+    (OPT-05) hanya menulis ubin kotor; cek perkiraan byte ubin itu. Jika tidak cukup:
+    lewati simpan dengan pesan jelas, karya tetap di memori, jangan hapus simpan lama.
+  - Ekspor/impor: cek perkiraan hasil (PNG/JPG/PSD/GIF/MP4/PDF) + reserve sebelum mulai;
+    streaming per ubin/strip (OPT-13) supaya perkiraan tidak perlu menahan seluruh berkas
+    di RAM. Saat gagal karena ruang, hapus berkas sementara, jangan tinggalkan hasil
+    setengah jadi.
+  - Undo/log/timelapse: tetap ikuti batas OPT-04/OPT-12; tiap tulisan menjaga reserve
+    100 MiB. Saat batas tercapai, hentikan fitur bantu (riwayat/log), bukan karya.
+C. Ukuran kanvas "ringan tapi nyaman" (usulan awal, kalibrasi OPT-01):
+  - Nyaman = kanvas awal mengikuti ukuran layar perangkat (rasio layar dipertahankan),
+    atau untuk preset non-layar minimal 720 px sisi terpendek; kanvas tidak diperkecil
+    tanpa persetujuan. Preset "Screen" tidak boleh lebih kecil dari ukuran layar.
+  - Tabel default dan batas peringatan (bukan batas keras):
+    | Kelas RAM | Default disarankan | Peringatan bila | 1 layer RGBA |
+    | Rendah <=3 GB | 720x1280-1080x1920 (ukuran layar) | sisi > 2048 px atau > 4 MP | 3,5-8,3 MB |
+    | Sedang 3-6 GB | 1080x1920-2048x2048 | sisi > 4096 px atau > 16 MP | 8,3-16,8 MB |
+    | Tinggi >6 GB | 2048x2048 atau ukuran layar | sisi > 8192 px atau > 32 MP | 16,8 MB |
+    Contoh aman: 1080x1920 = 2,1 MP; 5 layer RGBA = 41,5 MB. 4096x4096 = 16,8 MP;
+    5 layer = 335,5 MB. Angka ini batas atas; kompresi PCKT/PNG bisa lebih kecil.
+  - Pengguna tetap boleh memilih kanvas besar di atas peringatan bila ruang cukup;
+    setelah konfirmasi, engine memakai batas keras yang ada (MAX_SIDE + limit GPU).
+    Peringatan menyebut risiko RAM; batas layer RAM OPT-02 tetap berlaku.
+  - Layar "Screen Size" yang sudah ada (`GalleryScreen.kt:1952`) menjadi default kelas
+    Rendah; jangan pakai 2048x2048 sebagai default di HP <= 3 GB bila memungkinkan.
+  - Untuk storage settings (UI, setelah izin): tampilkan total ukuran karya, riwayat
+    undo, log, cache preview; tombol bersihkan cache riwayat/log yang sudah aman
+    (tidak menghapus karya/ekspor). Ide dari apk-artwork di atas; jangan salin layout.
+D. Urutan kerja:
+  1. OPT-01 ukur K1-K6: ukuran folder nyata, byte per layer, rasio kompresi PCKT/PNG,
+     free space. Isi `f` dan verifikasi tabel di atas.
+  2. Buat `storage_budget.rs` (fungsi murni + tes) dan `free_bytes` platform; sambung
+     preflight di `new_custom`, simpan, ekspor. Tanpa UI dulu.
+  3. Setelah izin UI: tampilkan perkiraan/peringatan/saran di Custom Canvas, New canvas,
+     dan halaman pengaturan penyimpanan. Jangan ubah UI di luar izin.
+E. Tes:
+  - Unit: 1080x1920 vs 2048x2048 vs 4096x4096 (byte/layer, overflow u64), saran ukuran
+    mempertahankan rasio, tidak menawarkan di bawah 720 px sisi terpendek atau di bawah
+    ukuran layar untuk mode Screen, menghormati MAX_SIDE, `free < need` -> tidak cukup,
+    `free >= need + reserve` -> cukup, layer bertambah.
+  - Perangkat/disk: isi disk sampai sisa < need; buat kanvas kecil/besar; simpan;
+    ekspor; pastikan pesan jelas, tidak crash, simpan lama utuh; setelah ruang dilepas,
+    operasi kembali normal. Tes `storage.rs` FullDisk tetap hijau.
+Target (hipotesis): di D1 sisa disk < need, buat kanvas ditolak sebelum dokumen/tekstur
+dibuat (0 crash, 0 kehilangan data); selisih perkiraan vs ukuran folder nyata <= 30%
+setelah kalibrasi OPT-05; default kelas Rendah <= ukuran layar dan <= 2,1 MP
+(1 layer RGBA <= 8,3 MB).
+Biaya: rendah-sedang (3-7 hari untuk formula + preflight + tes; UI + pengaturan
+penyimpanan 2-4 hari lagi setelah izin). Risiko: sedang (perkiraan salah membuat
+pengguna tertahan; angka terlalu longgar membuat disk cepat penuh). Mitigasi: cek aman
+pakai batas atas `f=1,0`, kalibrasi K1-K6, tombol saran ukuran, jangan blokir karya
+yang sudah ada, `storage.rs` tetap jaga kegagalan nyata.
+Berkas terkait: crates/core/src/{storage_budget,storage,presets,project}.rs;
+crates/engine/src/document.rs; Android `CanvasViewModel.kt`, `ui/CustomCanvasUi.kt`,
+`ui/GalleryCreate.kt`, `ui/GalleryScreen.kt` (UI hanya setelah izin).
+
+
 6. URUTAN KERJA DAN GERBANG KEPUTUSAN
 -------------------------------------
 Sprint 0 (wajib, kecil):
@@ -968,9 +1084,12 @@ Sprint 1 (HP RAM kecil, risiko rendah-sedang):
   OPT-02 (kelas RAM + cache aset berbatas) -> uji -> OPT-06 A/B (lazy + wasmi di
   kelas Rendah) -> OPT-09 tahap 1-3 (log buka + tunda pipeline).
   Boleh ikut di sini (kecil): OPT-12 tahap B (log goresan: cek ruang disk, antrean +
-  thread tulis, batas ukuran) dan OPT-14 tahap A/B (antrean input berbatas + LUT tekanan).
+  thread tulis, batas ukuran), OPT-15 tahap A/B (rumus anggaran disk + cek ruang
+  sebelum buat/simpan/ekspor, tanpa UI dulu), dan OPT-14 tahap A/B (antrean input
+  berbatas + LUT tekanan).
   Gerbang G1: puncak RSS turun, cold start turun, tidak ada regresi kuas/plugin;
-  log berhenti aman saat disk penuh; sampel pena tidak menumpuk tanpa batas.
+  log berhenti aman saat disk penuh; sampel pena tidak menumpuk tanpa batas; cek ruang
+  disk menolak dengan pesan jelas tanpa crash.
 
 Sprint 2 (RAM riwayat, risiko sedang):
   OPT-04 undo ke disk + bertahan setelah buka. Tes korupsi/disk penuh.
@@ -987,10 +1106,12 @@ Sprint 4 (fitur apk-artwork, setelah ubin/tool path siap):
   OPT-14 tahap C/D (gestur, quick menu, panel malas) -> OPT-12 tahap C-F (replay UI,
   budget timelapse, GIF/animasi/onion skin, video, audio bila diminta) ->
   OPT-13 tahap A/B (filter/kurva per ubin, ICC/CMYK) -> OPT-11 prioritas alat (fill,
-  seleksi, transformasi, teks, liquify) -> OPT-13 tahap C/D (impor/ekspor streaming).
+  seleksi, transformasi, teks, liquify) -> OPT-13 tahap C/D (impor/ekspor streaming)
+  -> OPT-15 tahap C (label Ringan/peringatan ukuran + info/bersihkan cache, setelah izin UI).
   Gerbang G4: alat prioritas gambar identik; filter/impor/ekspor tidak ANR; RSS alat
   sementara <= 1/8 anggaran resident; ekspor replay/GIF/MP4 <= baseline + 32 MB di D1;
-  log/timelapse tidak melewati batas kelas.
+  log/timelapse tidak melewati batas kelas; selisih estimasi ukuran karya <= 30% dari
+  ukuran folder nyata.
 
 Sprint 5 (opsional, data-driven):
   OPT-06 C (pisah libprocraft_plugins.so), OPT-07 (optimasi wgpu; riset GL tipis
@@ -1024,6 +1145,9 @@ Baseline angka di kolom "dari" berasal dari dokumen/komentar repo (SM-A042F).
 | (K6) Impor PSD/ekspor PNG-JPG K3             | belum diukur | puncak RSS <= baseline + 48 MB; tanpa ANR | 13 |
 | (K5/K6) Latensi input->tampil p95            | belum diukur | <= 50 ms di D1 (ukur baseline dulu) | 01/14 |
 | Panel 85 layer (buka/gulir)                  | belum diukur | RSS panel <= +8 MB; tanpa ANR | 14 |
+| (K1-K6) Perkiraan ukuran karya vs folder nyata | belum diukur | selisih <= 30% setelah kalibrasi OPT-05 | 15 |
+| (K1-K6) Kanvas default kelas Rendah          | custom awal 2048x2048 | 720x1280-1080x1920 (<= 2,1 MP; 1 layer RGBA <= 8,3 MB) | 15 |
+| (K1-K6) Buat/simpan/ekspor saat sisa disk < perlu | belum diukur | ditolak ramah sebelum kerja; 0 crash/kehilangan data | 15 |
 JANGAN kutip tabel ini sebagai hasil. Ganti dengan angka log setelah tiap sprint.
 
 
@@ -1047,6 +1171,10 @@ Prosedur tiap percobaan (ulangi 3x, ambil median):
    ekspor replay video, GIF animasi, MP4; geser onion skin; pada K6: bucket fill,
    gradien, seleksi magic wand/lasso + transformasi + liquify + teks, filter/kurva
    penuh, impor PSD, ekspor PNG/JPG; buka panel layer 85 item dan gulir.
+2c. Skenario disk (K1/K2, setelah OPT-15 ada): isi penyimpanan (atau pakai folder uji
+   dengan sisa < need + 100 MiB) lalu coba buat kanvas 1080x1920 dan 2048x2048, tambah
+   layer, simpan, ekspor PNG/JPG. Catat free sebelum, need, pesan, dan apakah berkas
+   lama tetap utuh. Lepas ruang lalu ulangi.
 3. Catat:
    * dumpsys meminfo com.iasryu.app: TOTAL PSS, Native Heap, Graphics, GL mtrack
      (bila ada), Views/Code; catat juga sebelum buka kanvas dan puncak selama sesi.
@@ -1055,6 +1183,8 @@ Prosedur tiap percobaan (ulangi 3x, ambil median):
    * dumpsys gfxinfo com.iasryu.app framestats (bila SurfaceView tercatat; kalau
      tidak, andalkan log frame_loop + frame_costs).
    * ukuran folder karya, waktu simpan (dari log), jumlah ubin terisi/kosong.
+   * (OPT-15) ruang disk bebas, perkiraan ukuran (byte/layer, folder), ukuran folder
+     nyata, hasil saran ukuran.
    * battery/thermal dari log (state) agar tidak salah menyimpulkan karena throttling.
 4. Bandingkan dengan build sebelumnya di perangkat yang sama, karya sama, suhu
    baterai mirip (catat suhu). Ganti hanya satu OPT per build bila mungkin.
@@ -1070,6 +1200,8 @@ Definisi metrik:
   registered accounting), bukan angka tebakan dari ukuran kanvas.
 - Puncak RSS: nilai tertinggi TOTAL PSS dari dumpsys meminfo selama skenario.
 - Jank: jumlah baris "a frame held the canvas > 200 ms" per sesi (frame_loop.rs:120).
+- Perkiraan penyimpanan: ruang bebas dan `need` OPT-15 saat preflight; selisih =
+  |perkiraan - ukuran folder nyata| / ukuran folder nyata.
 
 Kriteria lulus per OPT:
 - Angka target di bagian 7 tercapai di D1 (dan tidak memburuk >5% di D3).
@@ -1106,6 +1238,10 @@ Kriteria lulus per OPT:
 - Stylus/gestur/UI (OPT-14): vendor pena tidak dikenal, receiver selalu aktif (baterai),
   gestur bentrok dengan goresan. Mitigasi: deteksi perangkat, lepas receiver, aturan
   prioritas pointer, tes di perangkat nyata; tanpa perangkat cukup, tandai belum teruji.
+- Anggaran penyimpanan/ukuran kanvas (OPT-15): perkiraan terlalu kecil (simpan gagal)
+  atau terlalu besar (pengguna tertahan). Mitigasi: cek aman dengan `f=1,0`, kalibrasi
+  dari K1-K6, tombol saran ukuran, jangan blokir karya yang sudah ada, jangan
+  mengecilkan diam-diam; `storage.rs` tetap menangani disk penuh setelah gagal.
 - Patuh lint Rust: tanpa unwrap/expect/panic/indexing di luar tes; fungsi bantu
   UniFFI di luar blok export; jangan ubah nama package `io.github.artcraftandroid.procraft`,
   crate `procraft-*`, atau nama app.
@@ -1121,6 +1257,7 @@ Baru (usulan):
 - crates/gpu/src/tiles.rs / canvas/tiles.rs (OPT-03; nama bebas, ikuti gaya modul kini)
 - crates/core/src/history_store.rs       (OPT-04, bisa memakai layer_store.rs sebagai pola)
 - crates/core/src/layer_file.rs atau perluas project.rs (OPT-05, format PCKT)
+- crates/core/src/storage_budget.rs        (OPT-15, anggaran disk + saran ukuran)
 - crates/craft-plugin-host / crates/core: modul pemuatan plugin dinamis (OPT-06 C)
 - optimasi.txt ini (sudah ada), nanti catatan/fase-9.md (belum dibuat).
 Diubah bila OPT dikerjakan:
@@ -1141,6 +1278,9 @@ Diubah bila OPT dikerjakan:
 - OPT-14: crates/core/src/{gestures,pressure,keys,quick_menu,touch,stroke_lag}.rs;
   crates/engine/src/input.rs; Android `Gestures.kt`, `PenKeys.kt`, `PenLean.kt`,
   `PenHeight.kt`, `QuickMenuUi.kt`, `GestureControlsUi.kt`, panel ui/*.kt.
+- OPT-15: crates/core/src/{storage_budget,storage,presets,project}.rs;
+  crates/engine/src/document.rs; Android `CanvasViewModel.kt`, `ui/CustomCanvasUi.kt`,
+  `ui/GalleryCreate.kt`, `ui/GalleryScreen.kt` (UI hanya setelah izin).
 - android/philikanvas/build.gradle.kts hanya bila OPT-06 C butuh pustaka kedua.
 Jangan ubah: apk-artwork/, android/app/ (tablet lama), engine untuk fitur UI fase
 lain, tanda tangan build, workflows.
@@ -1198,6 +1338,13 @@ apk-artwork:
   `activity_tool_key_setting.xml`, `layout_paint_top_setting.xml`,
   `layout_paint_left_setting.xml`, string `fast_seekbar`; `manager/{GestureManager,
   KeyManager}.smali`.
+- Fitur penyimpanan/ukuran kanvas (OPT-15): `res/layout/activity_create_canvas_2.xml`;
+  `smali_classes3/net/huanci/hsjpro/activities/CreateCanvasActivity.smali` dan
+  `CreateCanvasActivity$OooO00o.smali` (lebar/tinggi kustom dari unitType/DPI);
+  `res/layout/activity_draft_storage_setting.xml` (id `cache_size`, `clear_all_btn`,
+  `can_redo_undo_draft`, `can_undo_draft_count` 1..5, `can_discard_draft`);
+  `smali_classes3/net/huanci/hsjpro/activities/DraftStorageSettingActivity.smali`;
+  string `draft_storage_size` menampilkan lokasi dan total ukuran draft.
 - Catatan: semua path "layout_*" di atas berada di `apk-artwork/res/layout*`; jangan
   menyalin isi/aset/smali/shader apk-artwork ke repo.
 
@@ -1223,7 +1370,15 @@ Philia (bukti bahwa mekanisme sudah ada / celah nyata):
   antrean input; :3164 CanvasSession.
 - crates/core/src/frame_loop.rs:120 SLOW_FRAME=200 ms; COALESCE_MOST 3 dtk.
 - crates/core/src/project.rs:4-9 layers/<id>.png, layers/<id>.store, thumb.png;
-  :1050+ read_layers_ahead; :1555 decode saat naik GPU; :2863+ write_layer_file.
+  :1050+ read_layers_ahead; :1555 decode saat naik GPU; :2863+ write_layer_file;
+  :1451+ new_custom clamp ukuran tanpa cek ruang awal (OPT-15).
+- OPT-15 (bukti celah): crates/core/src/presets.rs:8 MAX_SIDE=16384;
+  custom_canvas_start default 2048x2048 px 132 DPI; standard_presets memuat
+  1080x1920 dan A4 (2480x3508); crates/engine/src/document.rs:621-635 MAX_CANVAS_EDGE
+  + canvas_edge_most; crates/core/src/storage.rs:17 NO_ROOM + storage_full_writes
+  (reaksi setelah gagal); GalleryCreate.kt MAX_SIDE=16384 + valid(); CustomCanvasUi.kt
+  field lebar/tinggi/DPI; GalleryScreen.kt:1952 baris Screen Size; CanvasViewModel.kt:2877+
+  finishCustomCanvas.
 - crates/core/src/layer_store.rs: format PCSTORE\0 (contoh format + validasi hash).
 - crates/core/Cargo.toml: craft-plugin-host features=["jit"]; Cargo.lock berisi
   wasmtime 51, cranelift-codegen, tiny-skia, cosmic-text.
@@ -1282,7 +1437,10 @@ Philia (bukti bahwa mekanisme sudah ada / celah nyata):
 [ ] Minta izin Ias untuk mengeksekusi OPT-01/OPT-02 (atau sprint yang disetujui).
 [ ] Jalankan OPT-01 dulu: ukur ukuran libprocraft_core.so release (ls -lh, llvm-size),
     baseline K1-K6 di D1-D3, simpan log. Isi tabel angka nyata (ganti hipotesis).
-[ ] Sebelum OPT-11..14: baca ulang bagian 4A dan cocokkan status fitur dengan kode
+[ ] Untuk OPT-15: ukur faktor kompresi PCKT/PNG dan ukuran folder K1-K6 di OPT-01/05
+    sebelum memakai angka perkiraan/peringatan; cek API ruang kosong platform dan
+    pastikan default kelas Rendah tidak memakai 2048x2048 tanpa peringatan.
+[ ] Sebelum OPT-11..15: baca ulang bagian 4A dan cocokkan status fitur dengan kode
     terbaru (status "sebagian/belum" bisa berubah setelah fase UI berikutnya).
 [ ] Fitur apk-artwork yang belum siap di Philia (mis. audio track editor, PDF, HSJ)
     hanya dikerjakan bila Ias setuju; jangan meniru format/aset proprietary.
