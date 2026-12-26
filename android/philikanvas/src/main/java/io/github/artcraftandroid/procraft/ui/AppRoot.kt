@@ -381,7 +381,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             val pageOver = vm.canvasInfoOpen || vm.gestureControlsOpen || vm.cropRect != null || vm.timeLapseReplaying ||
                 vm.animatedExport != null || vm.modelAnimatedExport != null ||
                 (PAINT_FRAME && vm.transforming && !QuietTransform.on)
-            if (!vm.barsHidden && !pageOver) AnimationBar(vm)
+            if (!vm.barsHidden && !pageOver && !(PAINT_FRAME && animationBarCovered)) AnimationBar(vm)
             // the bottom toolbars rise from below the screen, and drop away
             FloatableBottom(
                 vm,
