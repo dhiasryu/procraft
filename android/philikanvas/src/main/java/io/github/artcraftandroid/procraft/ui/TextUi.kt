@@ -29,6 +29,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
@@ -261,7 +263,8 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
             }
         }
     })
-    TextBox(vm, info)
+    // in the frame the box is drawn under the bars and panels (AppRoot)
+    if (!PAINT_FRAME) TextBox(vm, info)
     // undo and redo are the app's, not the field's (a width change goes back a step at a time);
     // Ctrl+Y redoes too, as on the canvas
     BasicTextField(
@@ -394,7 +397,7 @@ private fun windowBox(vm: CanvasViewModel, info: TextInfo): androidx.compose.ui.
 
 /** The text's box: a thin blue line around where it is drawn, a dot at the middle of each side (dragged, its width). */
 @Composable
-private fun TextBox(vm: CanvasViewModel, info: TextInfo) {
+internal fun TextBox(vm: CanvasViewModel, info: TextInfo) {
     val box = remember(info) { TextRenderer.bounds(info) }
     val corners = listOf(Offset(box.left, box.top), Offset(box.right, box.top), Offset(box.right, box.bottom), Offset(box.left, box.bottom)).map(vm::canvasToWindow)
     val selection = vm.textField.selection
@@ -407,7 +410,18 @@ private fun TextBox(vm: CanvasViewModel, info: TextInfo) {
         if (info.vertical || start == end) null
         else TextRenderer.chosen(info, start, end, BoxLine.toArgb())?.let(::ringBitmap)
     }
-    Canvas(Modifier.fillMaxSize()) {
+    // nothing of the box shows outside the artwork: it is cut at the canvas's edges
+    val (w, h) = vm.canvasSize()
+    val art = listOf(Offset(0f, 0f), Offset(w.toFloat(), 0f), Offset(w.toFloat(), h.toFloat()), Offset(0f, h.toFloat())).map(vm::canvasToWindow)
+    val cut = Modifier.drawWithContent {
+        val edge = Path().apply {
+            moveTo(art[0].x, art[0].y)
+            art.drop(1).forEach { lineTo(it.x, it.y) }
+            close()
+        }
+        clipPath(edge) { this@drawWithContent.drawContent() }
+    }
+    Canvas(Modifier.fillMaxSize().then(cut)) {
         val path = Path().apply {
             moveTo(corners[0].x, corners[0].y)
             corners.drop(1).forEach { lineTo(it.x, it.y) }
