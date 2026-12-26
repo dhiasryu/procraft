@@ -108,7 +108,8 @@ Belum:
 - [ ] Panel riwayat (belum dicek apakah engine punya daftar riwayat). Fix macet panel layer 70+ ada di Polish.
 
 Butuh engine (baru tampilan):
-- [ ] Onion skin (menunggu 4i), tag warna, unify layer visibility, "Disable mask".
+- [~] Disable/Enable mask dan Unify layer visibility (untuk folder): dibuat 2026-12-25 di Kotlin, tanpa ubah engine. Belum dites.
+- [ ] Butuh engine: tag warna. Onion skin di panel layer menunggu 4i.
 
 ### Fase 4e: seleksi, transformasi, referensi, gradien
 
@@ -132,14 +133,15 @@ Sisa:
 - [ ] `FilterActivity`, `layout_filter_setting`, `layout_filter_pattern`.
 
 ### Fase 4g: teks
-- [ ] `layout_font_setting_view`, `TextUi`, daftar font.
+- [~] Panel teks gaya apk-artwork (`ui/TextPanel.kt`), dibuat 2026-12-25; lihat `catatan/fase-4g.md`.
 
 ### Fase 4h: simetri, perspektif, liquify, pot kuas
 - [~] `layout_symmetry_setting` (dibuat, belum dites; lihat `catatan/fase-4h.md`).
 - [ ] `layout_perspective_setting`, `liquefy_setting_view`, `paint_pot_setting_layout`.
 
 ### Fase 4i: GIF, animasi, replay, ekspor, impor
-- [ ] `layout_gif_setting`, `gif_make_view`, `anim_make_view`, `ReplayActivity`, `layout_export_popwindow`, tombol Import (`ic_import_pic`) dan Animation (`ic_create_anim`).
+- [~] Bar animasi gaya asli dan tombol Animation: selesai 2026-12-25, hasil disetujui Ias. Menu setelan animasi dikerjakan AI lain.
+- [ ] `layout_gif_setting`, `gif_make_view`, `ReplayActivity`, `layout_export_popwindow`, tombol Import (cek ulang).
 - [ ] Replay/timelapse akan mengikuti sistem apk-artwork (log goresan); rencana di `rencana-timelapse-stroke.md` (branch `timelapse-stroke`). Ikon replay sudah ada di draft, fungsinya belum.
 
 ### Fase 4j: 3D
