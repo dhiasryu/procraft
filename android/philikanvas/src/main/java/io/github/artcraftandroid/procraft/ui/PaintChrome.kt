@@ -86,6 +86,8 @@ private val LineInk get() = if (Pc.light) Color(0xFFD9D9D9) else Color(0xFF38383
 
 internal val TopHeight = 40.dp
 internal val LeftWidth = 40.dp
+// a hairline round the light bars, which are near the light surround's and canvas's own shade
+private val BarEdge get() = if (Pc.light) Color(0xFFBDBDBD) else Color.Transparent
 private val IconSize = 22.dp
 private val ItemHeight = 38.dp
 
@@ -445,7 +447,8 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
 @Composable
 private fun PaintTopBar(vm: CanvasViewModel, layersOpen: Boolean, onLayers: () -> Unit, modifier: Modifier) {
     Row(
-        modifier.height(TopHeight).clip(RoundedCornerShape(bottomStart = BarCorner)).background(BarFill).keepsItsTouches()
+        modifier.height(TopHeight).clip(RoundedCornerShape(bottomStart = BarCorner)).background(BarFill)
+            .border(1.dp, BarEdge, RoundedCornerShape(bottomStart = BarCorner)).keepsItsTouches()
             .padding(horizontal = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -479,7 +482,8 @@ private fun PaintLeftBar(vm: CanvasViewModel, shown: List<BarTool>, modifier: Mo
     val panelOpen = paintFiltersOpen || vm.panel == Panel.LAYERS || vm.panel == Panel.COLOR || vm.transforming || vm.selecting || vm.adjustment != null
     Column(
         modifier.width(LeftWidth).fillMaxHeight().padding(top = Pc.barDrop + TopHeight + 6.dp, bottom = BarBottomMargin)
-            .clip(RoundedCornerShape(topEnd = BarCorner, bottomEnd = BarCorner)).background(BarFill).keepsItsTouches(),
+            .clip(RoundedCornerShape(topEnd = BarCorner, bottomEnd = BarCorner)).background(BarFill)
+            .border(1.dp, BarEdge, RoundedCornerShape(topEnd = BarCorner, bottomEnd = BarCorner)).keepsItsTouches(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Column(

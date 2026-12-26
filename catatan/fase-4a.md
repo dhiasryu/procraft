@@ -34,3 +34,7 @@
 ## 2026-12-22 — Tombol alat: tekan lagi menutup, alat lain menggantikan
 - `CanvasViewModel`: `toggleLiquify`, `filterPressed`, `toggleEyedropper`, `toggleGuideEditor`, `toggleText`, `leaveAdjustment`. Liquify ditekan lagi menutupnya (hasil disimpan). Liquify terbuka lalu alat lain ditekan: Liquify ditutup dan alat itu jalan.
 - `PaintChrome.kt` `BarTool.run` memakai fungsi itu. Move, Selection, Referensi, Symmetry sudah toggle dari aturan `mode_switch` di core.
+
+## 2026-12-26 — Mode terang: tepi bar dan slider S/O
+- Lintasan slider S/O di mode terang pakai `seekbar_bg` app asli (#CCCCCC), sebelumnya hampir sewarna bar. Garis takik digelapkan.
+- Bar kiri dan atas diberi garis tepi tipis di mode terang (pilihan sendiri). Belum dikompilasi lokal.

@@ -736,11 +736,12 @@ fun BrushSlider(value: Float, onChange: (Float) -> Unit, modifier: Modifier = Mo
                 val knob = RoundRect(at.x, at.y, at.x + thumb.width, at.y + thumb.height, CornerRadius(thumb.height / 2f))
                 if (label != null) {
                     // the original's: a plain rounded track, the notches across it, and a ring for a thumb
-                    drawRoundRect(Pc.SliderTrack, Offset.Zero, size, CornerRadius(8.dp.toPx()))
+                    // on a light bar, the original's seekbar_bg, so the track stands apart from it
+                    drawRoundRect(if (Pc.light) Color(0xFFCCCCCC) else Pc.SliderTrack, Offset.Zero, size, CornerRadius(8.dp.toPx()))
                     val span = size.height - thumb.height
                     for (n in notches) {
                         val y = thumb.height / 2f + span * (1f - n)
-                        drawLine(Color(0x55FFFFFF), Offset(size.width * 0.3f, y), Offset(size.width * 0.7f, y), 1.dp.toPx())
+                        drawLine(if (Pc.light) Color(0x88000000) else Color(0x55FFFFFF), Offset(size.width * 0.3f, y), Offset(size.width * 0.7f, y), 1.dp.toPx())
                     }
                     val centre = Offset(size.width / 2f, at.y + thumb.height / 2f)
                     drawCircle(Color(0xFF303030), thumb.width / 2f - 0.5.dp.toPx(), centre)
