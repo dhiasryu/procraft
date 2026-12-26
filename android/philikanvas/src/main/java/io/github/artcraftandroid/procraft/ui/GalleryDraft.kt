@@ -153,6 +153,26 @@ internal fun DraftTab(
     var renameText by remember { mutableStateOf("") }
     var deleteAsk by remember { mutableStateOf<io.github.artcraftandroid.procraft.gallery.Pick?>(null) }
     var guide by remember { mutableStateOf(false) }
+    // the draft whose drawing is being replayed, and the one whose video is being set up
+    var replaying by remember { mutableStateOf<Artwork?>(null) }
+    var videoFor by remember { mutableStateOf<Artwork?>(null) }
+    replaying?.let { a ->
+        androidx.compose.ui.window.Dialog(
+            onDismissRequest = { replaying = null },
+            properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
+        ) {
+            ReplayScreen(a.dir, onBack = { replaying = null }, onExport = { videoFor = a })
+        }
+    }
+    videoFor?.let { a ->
+        StrokeVideoExportDialog(onDismiss = { videoFor = null }) {
+            videoFor = null
+            replaying = null
+            vm.viewModelScope.launch {
+                vm.exportStrokeVideoOf(a, 30)?.let { video -> offerToShare(vm, context, listOf(video), "video/mp4") }
+            }
+        }
+    }
     // the tip under the top bar (backup_tips_parent), closed for good once its X is tapped
     val tipPrefs = remember(context) { context.getSharedPreferences("gallery", android.content.Context.MODE_PRIVATE) }
     var tipClosed by remember { mutableStateOf(runCatching { tipPrefs.getBoolean("backup_tip_closed", false) }.getOrDefault(false)) }
@@ -367,6 +387,7 @@ internal fun DraftTab(
                                 version = vm.galleryVersion,
                                 chosen = e.dir.name in selected,
                                 onClick = { if (picking) toggle() else vm.openArtwork(e) },
+                                onReplay = { if (picking) toggle() else replaying = e },
                                 onLongClick = { if (!picking) { mode = PickMode.SELECT; selected.clear(); selected.add(e.dir.name) } },
                             )
                             is Stack -> FolderCell(
@@ -705,16 +726,16 @@ internal fun FolderCell(s: Stack, version: Int, chosen: Boolean, onClick: () -> 
 
 @Composable
 @OptIn(ExperimentalFoundationApi::class)
-internal fun DraftCell(a: Artwork, version: Int, chosen: Boolean, onClick: () -> Unit, onLongClick: () -> Unit, showReplay: Boolean = true) {
+internal fun DraftCell(a: Artwork, version: Int, chosen: Boolean, onClick: () -> Unit, onLongClick: () -> Unit, showReplay: Boolean = true, onReplay: () -> Unit = {}) {
     Column(Modifier.fillMaxWidth().combinedClickable(onClick = onClick, onLongClick = onLongClick), horizontalAlignment = Alignment.CenterHorizontally) {
         CoverBox(ratio = a.ratio, chosen = chosen, sidePad = 22.dp) {
             DraftThumbnail(a, version, Modifier.fillMaxSize(), ContentScale.FillBounds)
             if (showReplay) {
-                // item_draft_layout.xml's see_replay: bottom left of the cover (it plays the time-lapse; not wired yet)
+                // item_draft_layout.xml's see_replay: bottom left of the cover (it plays the time-lapse)
                 Image(
                     painter = painterResource(R.mipmap.see_replay),
                     contentDescription = "Replay",
-                    modifier = Modifier.align(Alignment.BottomStart).padding(start = 7.dp, bottom = 7.dp),
+                    modifier = Modifier.align(Alignment.BottomStart).clickable(onClick = onReplay).padding(7.dp),
                 )
             }
         }
