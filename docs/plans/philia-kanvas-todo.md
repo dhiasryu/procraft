@@ -161,6 +161,7 @@ Ditunda 2026-12-26 (keputusan Ias: utamakan yang berefek ke menggambar). Sisa la
 - [ ] Bagian 3.8 di plan (replay, ide gambar, kursus lokal, dsb.).
 
 ### Fase 9 (usulan): engine dan optimasi
+Urutan kerja: `docs/plans/philia-kanvas-fase9-plan.md`.
 - [ ] Belum dimulai. Perlu persetujuan Ias untuk mengubah engine. Isi dan syaratnya di bagian 3.10 plan (`philia-kanvas-ui-parity-plan.md`): kumpulkan semua item "butuh engine", tiru lewat perilaku (bukan salin kode apk-artwork), survei optimasi dari apk-artwork ke `docs/references/apk-artwork-optimasi.md`.
 
 ### Fase 8: polish
