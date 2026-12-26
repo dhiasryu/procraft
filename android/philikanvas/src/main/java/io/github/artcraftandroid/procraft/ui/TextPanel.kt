@@ -101,7 +101,7 @@ internal fun TextStylePanel(vm: CanvasViewModel, info: TextInfo, modifier: Modif
         val end = if (maxWidth - wide >= 34.dp) 26.dp else 8.dp
         Column(
             Modifier.padding(end = end, bottom = 12.dp).width(wide).then(modifier)
-                .clip(RoundedCornerShape(10.dp)).background(TpFill)
+                .clip(RoundedCornerShape(4.dp)).background(TpFill)
                 // a touch between the controls stays in the panel; with the colour wheel open, it closes that
                 .pointerInput(Unit) { awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
@@ -151,10 +151,10 @@ private fun Header(vm: CanvasViewModel, tab: Int, onTab: (Int) -> Unit) {
             Text("Keyboard", color = TpInk, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1)
         }
         Spacer(Modifier.weight(1f))
-        Row(Modifier.height(34.dp).clip(RoundedCornerShape(6.dp)).background(TpTab)) {
+        Row(Modifier.height(34.dp).clip(RoundedCornerShape(4.dp)).background(TpTab)) {
             for ((i, label) in listOf("Character", "Stroke").withIndex()) {
                 Box(
-                    Modifier.fillMaxHeight().clip(RoundedCornerShape(6.dp)).background(if (tab == i) TpFill else Color.Transparent)
+                    Modifier.fillMaxHeight().clip(RoundedCornerShape(4.dp)).background(if (tab == i) TpFill else Color.Transparent)
                         .clickable { onTab(i) }.padding(horizontal = 10.dp),
                     contentAlignment = Alignment.Center,
                 ) {
