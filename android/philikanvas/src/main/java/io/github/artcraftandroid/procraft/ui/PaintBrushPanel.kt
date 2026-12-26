@@ -394,7 +394,7 @@ private fun PaintBrushPanelBody(vm: CanvasViewModel, modifier: Modifier) {
         renaming?.let { r ->
             var text by remember(r) { mutableStateOf(r.text) }
             AlertDialog(
-                containerColor = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF262626), shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
+                containerColor = if (Pc.light) Color(0xFFF5F5F5) else Color(0xFF323232), shape = androidx.compose.foundation.shape.RoundedCornerShape(4.dp),
                 onDismissRequest = { renaming = null },
                 title = { Text("Rename") },
                 text = { OutlinedTextField(text, onValueChange = { text = it }, singleLine = true) },
@@ -411,7 +411,7 @@ private fun PaintBrushPanelBody(vm: CanvasViewModel, modifier: Modifier) {
         }
         deleting?.let { (ask, act) ->
             AlertDialog(
-                containerColor = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF262626), shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
+                containerColor = if (Pc.light) Color(0xFFF5F5F5) else Color(0xFF323232), shape = androidx.compose.foundation.shape.RoundedCornerShape(4.dp),
                 onDismissRequest = { deleting = null },
                 title = { Text(ask) },
                 confirmButton = { TextButton(onClick = { deleting = null; act() }) { Text("Delete", color = Color(0xFFFF3A46)) } },
