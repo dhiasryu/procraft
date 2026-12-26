@@ -545,6 +545,7 @@ private fun SizeForm(vm: CanvasViewModel, start: CanvasPreset, editIndex: Int?, 
     if (nameDialog) {
         AlertDialog(
             onDismissRequest = { nameDialog = false },
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(4.dp),
             containerColor = Ak.White,
             title = { Text("Save This Canvas", color = Ak.Name, fontWeight = FontWeight.Bold) },
             text = {
