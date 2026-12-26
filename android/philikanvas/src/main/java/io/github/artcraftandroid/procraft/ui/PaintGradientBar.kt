@@ -88,8 +88,7 @@ fun PaintGradientBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     var colours by remember { mutableStateOf(false) }
     // a setting changed (the paint colour too) lays the gradient being set again, once it rests
     LaunchedEffect(
-        vm.gradientRadial, vm.gradientScope, vm.gradientFillChoice, vm.colorRgb(), vm.gradientStartRgb, vm.gradientEndRgb,
-        vm.gradientStartAlpha, vm.gradientEndAlpha, vm.gradients, vm.gradientOpacity,
+        vm.gradientRadial, vm.gradientScope, vm.gradientFillChoice, vm.colorRgb(), vm.gradientPoints, vm.gradients, vm.gradientOpacity,
     ) {
         delay(150)
         vm.refillGradient()
@@ -225,17 +224,21 @@ private class GradientTouch {
     /** Where it came down, kept to give the canvas the touch if a second finger joins it. */
     var down: MotionEvent? = null
 
-    /** The end of the line it came down on: 0 the start, 1 the end, none for a new line. */
-    var end: Int? = null
+    /** The point of the line it came down on, none for elsewhere. */
+    var point: Int? = null
 
     /** Two fingers: the whole touch is the canvas's, to move and zoom. */
     var passed = false
 
+    /** It is sliding a middle point. */
+    var dragging = false
+
     fun forget() {
         down?.recycle()
         down = null
-        end = null
+        point = null
         passed = false
+        dragging = false
     }
 }
 
@@ -262,6 +265,22 @@ fun GradientDrag(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         return Offset(view[0] * p.x + view[2] * p.y + view[4], view[1] * p.x + view[3] * p.y + view[5]) - origin
     }
     fun kept() = vm.gradientLine?.let { onScreen(it.first) to onScreen(it.second) }
+    // where point [i] of the line shows: the first and last are its ends
+    fun spot(line: Pair<Offset, Offset>, i: Int): Offset {
+        val points = vm.gradientColours()
+        return when (i) {
+            0 -> line.first
+            points.lastIndex -> line.second
+            else -> line.first + (line.second - line.first) * (points.getOrNull(i)?.first ?: 0f)
+        }
+    }
+    // how far along the line (0..1) the nearest place to [p] is
+    fun along(line: Pair<Offset, Offset>, p: Offset): Float {
+        val d = line.second - line.first
+        val long = d.x * d.x + d.y * d.y
+        val q = p - line.first
+        return if (long > 0f) ((q.x * d.x + q.y * d.y) / long).coerceIn(0f, 1f) else 0f
+    }
     DisposableEffect(Unit) { onDispose { touch.forget() } }
     Box(
         modifier.fillMaxSize()
@@ -278,11 +297,11 @@ fun GradientDrag(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                         drawn = null
                         touch.down = MotionEvent.obtain(e)
                         val line = kept()
-                        touch.end = when {
-                            line == null -> null
-                            (line.second - at).getDistance() <= reach -> 1
-                            (line.first - at).getDistance() <= reach -> 0
-                            else -> null
+                        // the nearest point within reach of the finger
+                        touch.point = line?.let { l ->
+                            vm.gradientColours().indices
+                                .filter { (spot(l, it) - at).getDistance() <= reach }
+                                .minByOrNull { (spot(l, it) - at).getDistance() }
                         }
                     }
                     touch.passed -> pass?.invoke(e)
@@ -296,19 +315,37 @@ fun GradientDrag(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                         val down = touch.down
                         if (down != null) {
                             val start = Offset(down.x, down.y)
-                            if (drawn != null || (at - start).getDistance() > slop) {
+                            if (touch.dragging || drawn != null || (at - start).getDistance() > slop) {
                                 val line = kept()
-                                drawn = when {
-                                    touch.end == 0 && line != null -> at to line.second
-                                    touch.end == 1 && line != null -> line.first to at
-                                    else -> start to at
+                                val point = touch.point
+                                val last = vm.gradientColours().lastIndex
+                                if (line != null && point != null && point > 0 && point < last) {
+                                    // a middle point slides along the line
+                                    touch.dragging = true
+                                    vm.moveGradientPoint(point, along(line, at))
+                                } else {
+                                    drawn = when {
+                                        point == 0 && line != null -> at to line.second
+                                        point != null && line != null -> line.first to at
+                                        else -> start to at
+                                    }
                                 }
                             }
                         }
                     }
                     e.actionMasked == MotionEvent.ACTION_UP -> {
                         val line = drawn
-                        if (line != null) vm.fillGradient(line.first + origin, line.second + origin) else picking = touch.end
+                        val laidLine = kept()
+                        if (line != null) {
+                            vm.fillGradient(line.first + origin, line.second + origin)
+                        } else if (!touch.dragging) {
+                            // a tap picks a point's colour, or puts a new point on the line
+                            picking = touch.point ?: laidLine?.let { l ->
+                                val k = along(l, at)
+                                val on = l.first + (l.second - l.first) * k
+                                if ((on - at).getDistance() <= reach / 2f) vm.addGradientPoint(k) else null
+                            }
+                        }
                         drawn = null
                         touch.forget()
                     }
@@ -331,9 +368,8 @@ fun GradientDrag(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     val strokes = if (laid == null) {
         emptyList()
     } else {
-        listOf(laid.first.x, laid.first.y, laid.second.x, laid.second.y) + listOf(false, true).flatMap { end ->
-            val (rgb, alpha) = vm.gradientEndColour(end)
-            listOf(((rgb shr 16) and 0xFF) / 255f, ((rgb shr 8) and 0xFF) / 255f, (rgb and 0xFF) / 255f, alpha)
+        listOf(laid.first.x, laid.first.y, laid.second.x, laid.second.y) + vm.gradientColours().flatMap { (at, rgb, alpha) ->
+            listOf(at, ((rgb shr 16) and 0xFF) / 255f, ((rgb shr 8) and 0xFF) / 255f, (rgb and 0xFF) / 255f, alpha)
         }
     }
     DisposableEffect(strokes) {
@@ -366,14 +402,15 @@ fun GradientDrag(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     }
     picking?.let { i ->
         val line = kept()
-        if (line != null) EndColours(vm, i == 1, (if (i == 1) line.second else line.first) + origin) { picking = null }
+        if (line != null && i < vm.gradientColours().size) EndColours(vm, i, spot(line, i) + origin) { picking = null }
     }
 }
 
-/** The colour panel of one end of the line, over that end (under it, where there is no room above). */
+/** The colour panel of one point of the line, over that point (under it, where there is no room above). */
 @Composable
-private fun EndColours(vm: CanvasViewModel, end: Boolean, point: Offset, onDismiss: () -> Unit) {
-    val held = remember(end) { HeldColor(vm.gradientEndColour(end).first) { vm.pickGradientColour(end, it) } }
+private fun EndColours(vm: CanvasViewModel, i: Int, point: Offset, onDismiss: () -> Unit) {
+    fun shown() = vm.gradientColours().getOrNull(i)?.let { it.second to it.third } ?: (0 to 1f)
+    val held = remember(i) { HeldColor(shown().first) { vm.pickGradientColour(i, it) } }
     var mode by remember { mutableStateOf(ColorMode.DISC) }
     var above by remember { mutableStateOf(true) }
     var arrow by remember { mutableStateOf(CompactColorsWidth / 2) }
@@ -393,7 +430,16 @@ private fun EndColours(vm: CanvasViewModel, end: Boolean, point: Offset, onDismi
         Popover(CompactColorsWidth, arrow, fill = Color(0xF21E1E1E), corner = 8.dp, side = if (above) ArrowSide.BOTTOM else ArrowSide.TOP) {
             Text("Colors", color = Pc.PanelTitle, fontSize = 17.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 16.dp, top = 9.dp, bottom = 4.dp))
             CompactBody(vm, held, mode)
-            Opacity(vm.gradientEndColour(end), { vm.setGradientAlpha(end, it) })
+            Opacity(shown()) { vm.setGradientAlpha(i, it) }
+            if (i > 0 && i < vm.gradientColours().lastIndex) {
+                Text(
+                    "Delete point", color = Pc.MenuDanger, fontSize = 13.sp,
+                    modifier = Modifier.clickable {
+                        onDismiss()
+                        vm.removeGradientPoint(i)
+                    }.padding(horizontal = 16.dp, vertical = 8.dp),
+                )
+            }
             CompactTabs(mode) { mode = it }
         }
     }

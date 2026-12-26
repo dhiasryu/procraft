@@ -110,3 +110,8 @@
 - Color picker: bar "Current layer / All layers" (engine: `set_pick_current_layer`).
 - Ember cat: tombol kini membuka bar (cakupan 3 lapisan; Fill, Lasso fill, Brush fill, Erase, Lasso erase; Settings: Expand, Tolerance, Gap detection, Anti-aliasing, Adjust after fill). Baru `crates/core/src/bucket.rs`, `ui/PaintBucketBar.kt`.
 - Tes mesin celah dan goresan lulus (berdiri sendiri, `Flood` tiruan). Core dan Kotlin belum dikompilasi lokal.
+
+## 2026-12-26 — Titik warna tengah di garis gradient
+- Tiap warna gradient tampil sebagai titik di garis. Titik tengah bisa digeser sepanjang garis (tertahan di antara tetangganya), diketuk untuk ganti warna/opacity, dan dihapus ("Delete point").
+- Ketuk garis untuk menambah titik (pilihan sendiri; di APK asli belum dipastikan).
+- Belum dikompilasi lokal; perlu cek di HP.

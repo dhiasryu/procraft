@@ -28,15 +28,24 @@ impl crate::State {
     /// The gradient's line as the canvas draws it: a broad white line edged black, a round end in
     /// each colour.
     pub(crate) fn gradient_strokes(&self) -> Vec<procraft_gpu::GuideStroke> {
-        let Some([x0, y0, x1, y1, r0, g0, b0, a0, r1, g1, b1, a1]) = self.gradient_line else { return Vec::new() };
+        let Some((&[x0, y0, x1, y1], points)) = self.gradient_line.split_first_chunk::<4>() else { return Vec::new() };
+        let points = points.as_chunks::<5>().0;
         let density = self.interface_scale();
         let (from, to) = ([x0, y0], [x1, y1]);
         let (black, white) = ([0.0, 0.0, 0.0, 1.0], [1.0; 4]);
         let mut out = vec![([from, to], 9.0 * density, black), ([from, to], 8.25 * density, white)];
-        for (at, color) in [(from, [r0, g0, b0, a0]), (to, [r1, g1, b1, a1])] {
-            out.push(([at, at], 10.0 * density, black));
-            out.push(([at, at], 9.2 * density, white));
-            out.push(([at, at], 9.2 * density, color));
+        for (i, &[along, r, g, b, a]) in points.iter().enumerate() {
+            // the first and last points are the line's own ends; those between, smaller, lie on it
+            let (at, size) = if i == 0 {
+                (from, 10.0)
+            } else if i + 1 == points.len() {
+                (to, 10.0)
+            } else {
+                ([x0 + (x1 - x0) * along, y0 + (y1 - y0) * along], 8.5)
+            };
+            out.push(([at, at], size * density, black));
+            out.push(([at, at], (size - 0.8) * density, white));
+            out.push(([at, at], (size - 0.8) * density, [r, g, b, a]));
         }
         out
     }
@@ -44,10 +53,9 @@ impl crate::State {
 
 #[uniffi::export]
 impl CanvasSession {
-    /// The gradient's line to draw over the canvas: its two ends (canvas pixels), then red, green,
-    /// blue and alpha of each end. Anything but those twelve numbers draws none.
+    /// The gradient's line to draw over the canvas: its two ends (canvas pixels), then for each of
+    /// its points the place along it (0..1) and red, green, blue, alpha. Empty draws none.
     pub fn set_gradient_line(&self, line: Vec<f32>) {
-        let line = <[f32; 12]>::try_from(line).ok();
         let mut guard = self.shared.lock();
         let st = &mut *guard;
         if st.gradient_line != line {

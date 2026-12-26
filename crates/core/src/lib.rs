@@ -1175,7 +1175,7 @@ pub(crate) struct State {
     pub(crate) guide_point: u32,
     pub(crate) guide_fixed_points: bool,
     /// The gradient fill's line while it is set (see `gradient_fill.rs`).
-    pub(crate) gradient_line: Option<[f32; 12]>,
+    pub(crate) gradient_line: Vec<f32>,
     /// The eyedropper reads the current layer alone.
     pub(crate) pick_current: bool,
 }
@@ -3440,7 +3440,7 @@ impl CanvasSession {
             guide_before: None,
             guide_point: 0,
             guide_fixed_points: false,
-            gradient_line: None,
+            gradient_line: Vec::new(),
             pick_current: false,
             name,
             pending_pixels: project::opened(pixels),

@@ -1521,60 +1521,81 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     var gradientFillChoice by mutableStateOf(GRADIENT_TO_CLEAR)
 
     /** The colours picked at the line's two ends (0xRRGGBB), over the chosen ones; none until picked. */
-    var gradientStartRgb by mutableStateOf<Int?>(null)
-    var gradientEndRgb by mutableStateOf<Int?>(null)
+    /** The points of the line as the user set them (position, 0xRRGGBB, opacity); none while they are as chosen. */
+    var gradientPoints by mutableStateOf<List<Triple<Float, Int, Float>>?>(null)
+        private set
     /** How strong the whole fill is (0..1). */
     var gradientOpacity by mutableStateOf(1f)
-    var gradientStartAlpha by mutableStateOf<Float?>(null)
-    var gradientEndAlpha by mutableStateOf<Float?>(null)
 
-    /** Takes colours from the list: those picked at the ends go. */
+    /** Takes colours from the list: those set on the line go. */
     fun chooseGradientColours(choice: Int) {
         gradientFillChoice = choice
-        gradientStartRgb = null
-        gradientEndRgb = null
-        gradientStartAlpha = null
-        gradientEndAlpha = null
+        gradientPoints = null
     }
 
-    /** A colour picked at an end; an end that was wholly see-through is made to show it. */
-    fun pickGradientColour(end: Boolean, rgb: Int) {
-        val seeThrough = gradientEndColour(end).second == 0f
-        if (end) gradientEndRgb = rgb else gradientStartRgb = rgb
-        if (seeThrough) setGradientAlpha(end, 1f)
+    private fun changePoint(i: Int, change: (Triple<Float, Int, Float>) -> Triple<Float, Int, Float>) {
+        val points = gradientColours().toMutableList()
+        val point = points.getOrNull(i) ?: return
+        points[i] = change(point)
+        gradientPoints = points
     }
 
-    fun setGradientAlpha(end: Boolean, alpha: Float) {
-        if (end) gradientEndAlpha = alpha else gradientStartAlpha = alpha
+    /** A colour picked for point [i]; a point that was wholly see-through is made to show it. */
+    fun pickGradientColour(i: Int, rgb: Int) {
+        val last = gradientColours().lastIndex
+        // a fade to nothing keeps fading in the colour it starts with
+        val fading = i == 0 && gradientPoints == null && gradientFillChoice == GRADIENT_TO_CLEAR
+        changePoint(i) { Triple(it.first, rgb, if (it.third == 0f) 1f else it.third) }
+        if (fading) changePoint(last) { Triple(it.first, rgb, it.third) }
     }
 
-    /** The colours filled with, in order: position, 0xRRGGBB and opacity of each stop. */
-    private fun gradientFillColours(): List<Triple<Float, Int, Float>> {
+    fun setGradientAlpha(i: Int, alpha: Float) = changePoint(i) { Triple(it.first, it.second, alpha) }
+
+    /** A middle point slid along the line, held between its neighbours. */
+    fun moveGradientPoint(i: Int, at: Float) {
+        val points = gradientColours()
+        if (i <= 0 || i >= points.lastIndex) return
+        changePoint(i) { Triple(at.coerceIn(points[i - 1].first, points[i + 1].first), it.second, it.third) }
+    }
+
+    /** A new point at [at] (0..1) in the colour the line has there; its place in the list. */
+    fun addGradientPoint(at: Float): Int? {
+        val points = gradientColours()
+        val next = points.indexOfFirst { it.first > at }
+        if (next <= 0) return null
+        val a = points[next - 1]
+        val b = points[next]
+        val k = (at - a.first) / (b.first - a.first)
+        fun mix(shift: Int): Int {
+            val from = (a.second shr shift) and 0xFF
+            val to = (b.second shr shift) and 0xFF
+            return (from + (to - from) * k).toInt().coerceIn(0, 255) shl shift
+        }
+        val point = Triple(at, mix(16) or mix(8) or mix(0), a.third + (b.third - a.third) * k)
+        gradientPoints = points.toMutableList().apply { add(next, point) }
+        return next
+    }
+
+    fun removeGradientPoint(i: Int) {
+        val points = gradientColours()
+        if (i <= 0 || i >= points.lastIndex) return
+        gradientPoints = points.filterIndexed { at, _ -> at != i }
+    }
+
+    /** The colours filled with, in order: position, 0xRRGGBB and opacity of each point of the line. */
+    fun gradientColours(): List<Triple<Float, Int, Float>> {
+        gradientPoints?.let { return it }
         val kept = gradients.getOrNull(gradientFillChoice)
         val colour = colorRgb()
-        val chosen = when {
+        return when {
             kept != null -> kept.stops.sortedBy { it.first }.map { (at, argb) -> Triple(at, argb.toInt() and 0xFFFFFF, 1f) }
             gradientFillChoice == GRADIENT_TO_WHITE -> listOf(Triple(0f, colour, 1f), Triple(1f, 0xFFFFFF, 1f))
-            else -> listOf(Triple(0f, colour, 1f), Triple(1f, gradientStartRgb ?: colour, 0f))
+            else -> listOf(Triple(0f, colour, 1f), Triple(1f, colour, 0f))
         }
-        return chosen.mapIndexed { i, (at, rgb, alpha) ->
-            when (i) {
-                0 -> Triple(at, gradientStartRgb ?: rgb, gradientStartAlpha ?: alpha)
-                chosen.lastIndex -> Triple(at, gradientEndRgb ?: rgb, gradientEndAlpha ?: alpha)
-                else -> Triple(at, rgb, alpha)
-            }
-        }
-    }
-
-    /** The colour and opacity at an end of the line, as its square shows it. */
-    fun gradientEndColour(end: Boolean): Pair<Int, Float> {
-        val colours = gradientFillColours()
-        val stop = (if (end) colours.lastOrNull() else colours.firstOrNull()) ?: return 0 to 1f
-        return stop.second to stop.third
     }
 
     /** The gradient fill's colours as the core takes them: position, red, green, blue, alpha each. */
-    private fun gradientFillStops(): List<Float> = gradientFillColours().flatMap { (at, rgb, alpha) ->
+    private fun gradientFillStops(): List<Float> = gradientColours().flatMap { (at, rgb, alpha) ->
         listOf(at, ((rgb shr 16) and 0xFF) / 255f, ((rgb shr 8) and 0xFF) / 255f, (rgb and 0xFF) / 255f, alpha * gradientOpacity)
     }
 
@@ -10045,6 +10066,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         if (i !in gradients.indices) return
         f(i.toUInt())
         gradients = readGradients()
+        // the preset the fill takes its colours from changed: it wins over points set on the line
+        if (i == gradientFillChoice) gradientPoints = null
         applyGradient()
     }
 
