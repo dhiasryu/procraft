@@ -131,7 +131,9 @@ Bagan besar:
            hitung speed, resolusi, fps, bitrate
            encoder.OooOoOO(...)
            mulai replay dari awal (o000o0O0)
-      -> tiap aksi digambar ke Surface encoder oleh draw loop
+      -> tiap pass render ekspor menggambar ke layer PaintView;
+         frame dikirim ke Surface encoder tiap 2 pass render
+         (mulai: 1 frame; akhir: 6 frame; detail 5.5)
       -> MediaCodec H.264 -> MediaMuxer MP4
       -> listener progres/selesai memberi tahu activity.
 
@@ -352,11 +354,43 @@ di layout adalah dua tombol terpisah.
           REPLAY_MODE.smali
   [FAKTA-APK] PaintView punya pauseReplay, resumeReplay, setReplayMode,
           speedReplay (lambda :18319, :19046, :19394, :19537).
-  [BELUM-TERBUKTI] Efek visual persis mode strengthen belum dilacak
-          sampai selesai. Yang terlihat: mode dikirim ke PaintView;
-          jalur replay punya o0ooOO0(Any) untuk mengubah/menormalkan
-          aksi dan o000O0Oo(...) yang memakai ValueAnimator untuk
-          transformasi. Jangan mengklaim "strengthen = efek X" tanpa uji.
+[FAKTA-APK] Efek mode strengthen (sudah dilacak):
+  1. Setter mode o000o00O(REPLAY_MODE) menyimpan mode; bila mode NORMAL,
+     ia mereset transform kanvas lewat setCanvasState(1,1,0,0,0,0).
+  2. Penyaring aksi o0000OO0(Any) membuang ScaleAction kecuali mode ==
+     REPLAY_MODE_STRENGTHEN DAN encoder Ooooo00 != null (ekspor dalam
+     mode strengthen). Di mode normal, atau strengthen tanpa encoder,
+     ScaleAction dilewati.
+  3. Saat ScaleAction dijalankan (o000O0o), ReplayManager mengisi 10
+     field float: nilai awal dari PaintView.getMatrixValues() dan target
+     dari ScaleAction; lalu menghitung durasi 300..1200 ms dan
+     memposting o0OO00O -> o0000OOO(J) -> o000O0Oo(10 float, J).
+     o000O0Oo membuat ValueAnimator untuk 5 properti: scale, transX,
+     transY, skewX, skewY. Listener update o0000OoO: bila mode NORMAL,
+     animator dibatalkan dan kanvas direset ke (1,1,0,0,0,0); bila
+     bukan NORMAL, tiap update memanggil PaintView.setCanvasState(
+     scale, scale, transX, transY, skewX, skewY) yang mengantrekan
+     PaintView$o00000 ke thread GL (reset Matrix + tulis array
+     transform).
+  4. PaintView.renderCanvas(Z) hanya memasang throttle render replay
+     (mCurRenderCount/mRenderRate, cek 33 ms) saat mode NORMAL dan
+     p1=false; mode STRENGTHEN melewati blok throttle itu.
+  Ringkas: strengthen = mode replay yang (a) tidak membuang ScaleAction
+  saat ekspor, (b) menganimasikan transform kanvas (scale/trans/skew)
+  untuk ScaleAction 300..1200 ms, dan (c) melepas throttle render mode
+  normal. Bukan penambahan aksi baru; tanpa encoder ScaleAction tetap
+  dibuang.
+  [BUKTI] ReplayManager.smali:19994-20024 (o000o00O), :10649-10767
+          (o0000OO0), :14615-14915 (cabang ScaleAction + durasi),
+          :1175-1206 (o0000OOO), :11630-11752 (o000O0Oo; nama properti
+          di konstruktor :545-576), :1265-1371 (o0000OoO), :822-829
+          (akhir animasi -> o0000oOO)
+  [BUKTI] ReplayManager$OooOOO0.smali:83 (penyaring sebelum dispatch);
+          o0OO00O.smali:1-40 (runnable -> o0000OOO); PaintView.smali:
+          129902-130020 (renderCanvas), :132024-132055 (setCanvasState
+          antre PaintView$o00000); PaintView$o00000.smali:62-130
+          (run: reset Matrix + tulis array transform); PaintView.smali:
+          :62153-62210 (private setCanvasState -> o00ooo + render)
 
 4.3 Mesin pemutaran
 -------------------
@@ -390,6 +424,8 @@ liquify, seleksi, latar, dsb. (98 kelas, lihat 3.5). Untuk aksi tertentu
 ada transformasi animasi/opacity terpisah: kelas OooO0OO menjalankan tick
 yang memanggil PaintView.changeLayerOpacity(...) dan memakai
 ValueAnimator; jadi perubahan opacity layer tidak harus melompat kaku.
+Untuk ScaleAction di mode strengthen (khusus ekspor) ada ValueAnimator
+terpisah untuk transform kanvas (lihat 4.2).
   [BUKTI] ReplayManager.smali:11754-19419 (o000O0o)
   [BUKTI] ReplayManager$OooO0OO$OooO00o.smali:239 (changeLayerOpacity),
           :324 (postDelayed)
@@ -457,6 +493,21 @@ oooo00o(String, OooOO0O, ExportVideoSizeType, float, boolean,
   [BUKTI] ReplayManager$o000oOoO.smali:18-21
   [BUKTI] oo0oOO0.smali:7 (OooO00o(String, boolean) - hasil ekspor)
 
+[FAKTA-APK] Boolean pada callback (p4) adalah status switch
+water_mark_switch di ExportPictureView: label "视频水印" dengan
+keterangan "会员可选择关闭水印" (watermark video; member bisa
+mematikan). Nilai ini diteruskan ReplayActivity -> oooo00o ->
+konstruktor OooO (p4/OooO0oo) -> ReplayManager.OooooOO; lihat 5.4/5.5.
+  [BUKTI] res/layout/view_export_picture.xml:9-15;
+          res/layout/view_export_picture_mobile.xml:9-15;
+          res/values/strings.xml:1324, 2762;
+          ExportPictureView.smali:442-453, 737-746;
+          ExportPictureView$OooO00o.smali:115-151;
+          ReplayActivity$OooOOOO$OooO00o.smali:215-218;
+          ReplayManager$OooO.smali:49, 183-185;
+          ReplayManager.smali:1166-1173 (Ooooooo set OooooOO)
+          (ReplayActivity$OooOOOO.onClick:99-133 memakai ExportPictureView)
+
 5.2 Menghitung kecepatan dan kompresi
 -------------------------------------
 [FAKTA-APK] Di ReplayManager$OooO.run:
@@ -500,30 +551,71 @@ w, h) menyesuaikan lebar/tinggi ke dukungan codec:
           didukung :650-800; bitrate 3*w*h :805-807; clamp
           getBitrateRange :810-870)
 
-5.4 FPS dan bitrate
--------------------
+5.4 Flag OooO0oo, fps, watermark, dan bitrate
+---------------------------------------------
+[FAKTA-APK] Arti flag ReplayManager.OooO0oo: wiggly draw.
+  - Diisi lewat o000Oo(Z) dari PaintView.configReplayManager dengan
+    PaintView.isWigglyDraw(); isWigglyDraw() membaca mWigglyDraw, yang
+    berasal dari draf/ExportDraftInfo (getWigglyDraw/setWigglyDraw).
+  - Dipakai di:
+      (a) fps ekspor lewat o00O0O(manager) (lihat di bawah);
+      (b) cabang AddLayerAction (:12899) dan LayerToFrameActionV2
+          (:16500, :16517);
+      (c) penyelesaian replay o000Oo0: bila flag true, posting
+          o0ooOOo -> o0000Oo() -> PaintView.startPlayWigglyAnim();
+      (d) lambda$renderCanvas$16 ekspor menaikkan gifPreviewFrameIndex
+          bila wiggly.
+  [BUKTI] ReplayManager.smali:54 (field), :1845-1851 (o00O0O),
+          :19574-19581 (setter o000Oo), :12899, :16500, :16517,
+          :19719-19729 (o0ooOOo), :1219-1228 (startPlayWigglyAnim);
+          o0ooOOo.smali:24-33 -> ReplayManager.smali:635-641
+          (OooO0OO -> o0000Oo); PaintView.smali:95665-95860
+          (configReplayManager memanggil isWigglyDraw() pada :95834-95838),
+          :110716-110723 (isWigglyDraw baca mWigglyDraw), :15808,
+          :11754, :11763 (setWigglyDraw), :21029 (getWigglyDraw), :18950-18955
+          (gifPreviewFrameIndexIncrease)
+
 [FAKTA-APK] fps ekspor dihitung dari kapabilitas encoder, bukan konstanta:
   - ambil dua kandidat fps yang didukung untuk ukuran hasil;
-  - flag boolean OooO0oo (parameter p4 konstruktor OooO; sumber pemanggil
-    belum dinamai di smali):
-      * bila true: kandidat = 10 dan 10 -> hasil 10 fps;
-      * bila false: kandidat = 120 dan 24 (dijepit ke rentang fps codec).
+  - penentu percabangan adalah flag wiggly draw di atas:
+      * wiggly draw true : target tinggi = 10, rendah = 10 -> 10 fps;
+      * wiggly draw false: target tinggi = 120, rendah = 24
+        (dijepit ke rentang fps codec).
   - faktor f = (c + 1) * sqrt(jumlahAksi / 3000), dijepit 1..4;
   - t = (f - 1) / 3;
   - fps = round(fpsTinggi * t + fpsRendah * (1 - t));
   - frame interval = ceil(1e9 / fps) nanodetik.
-  [BUKTI] ReplayManager$OooO.smali:101-125 (flag OooO0oo),
-          :303-317 (kandidat fps), :349-361 (jumlah aksi),
-          :430-478 (blend fps + frame interval)
-  [BUKTI] o00o0o0o/o00O0O0.smali:365-488 (OooOo: pilih fps yang
-          didukung codec)
-  [FAKTA-APK] Bitrate MediaFormat diambil dari hasil OooOo0 (3*w*h yang
-  dijepit); frame-rate = fps; i-frame-interval = fps (GOP 1 detik).
-  [BUKTI] o00o0o0o/o00O0O0.smali:1205-1275 (bitrate :1256-1261,
-          frame-rate :1263-1268, i-frame-interval :1270-1275)
-  [BELUM-TERBUKTI] Apa arti bisnis flag OooO0oo (mungkin mode replay
-          tertentu). Jangan menyalin percabangan 10 vs 24..120 fps
-          tanpa memahami maksudnya.
+  [BUKTI] ReplayManager$OooO.smali:375-430 (dua panggilan OooOo dengan
+          10/120 dan 10/24 berdasarkan o00O0O(manager)), :430-478
+          (blend fps + frame interval); o00o0o0o/o00O0O0.smali:365-488
+          (OooOo: pilih fps yang didukung codec)
+
+[FAKTA-APK] Ada flag lain bernama sama di kelas dalam:
+ReplayManager$OooO.OooO0oo (parameter p4 konstruktor OooO). Ini BUKAN
+wiggly draw; nilainya status switch water_mark_switch ("视频水印";
+member boleh mematikan) dari ExportPictureView, diteruskan ReplayActivity
+-> oooo00o -> OooO(p4). OooO.run memakainya hanya lewat
+Ooooooo(manager, p4) untuk mengisi ReplayManager.OooooOO, yaitu boolean
+per frame yang diteruskan ke encoder/renderer (OooOo0O ->
+OooO0OO0.OooO0O0 p7); bila true renderer menggambar bitmap watermark.
+Flag ini tidak mengubah fps.
+  [BUKTI] ReplayManager$OooO.smali:49 (simpan p4), :183-185 (Ooooooo),
+          :489-522 (OooOoOO); ReplayManager.smali:1166-1173 (set
+          OooooOO), :11133-11190 (o0000oo0 mengirim OooooOO);
+          o00o0o0o/o00O0O0.smali:884-998 (OooOo0O);
+          o00o0o0o/o00O0OO0.smali:431-445, 755-830 (gambar watermark bila
+          p7 true), :1108, :1115 (presentation time + swap);
+          ExportPictureView.smali:442-453, 737-746;
+          view_export_picture.xml:9-15; strings.xml:1324, 2762;
+          ExportPictureView$OooO00o.smali:115-151;
+          ReplayActivity$OooOOOO$OooO00o.smali:215-218
+
+[FAKTA-APK] Bitrate MediaFormat diambil dari hasil OooOo0 (3*w*h yang
+dijepit); frame-rate = fps; i-frame-interval = fps (GOP 1 detik).
+Flag wiggly/watermark di atas tidak mengubah rumus bitrate 3*w*h.
+  [BUKTI] o00o0o0o/o00O0O0.smali:805-870 (bitrate), :1205-1275
+          (bitrate :1256-1261, frame-rate :1263-1268, i-frame-interval
+          :1270-1275)
 
 5.5 Encoder dan muxer
 ---------------------
@@ -544,20 +636,79 @@ w, h) menyesuaikan lebar/tinggi ke dukungan codec:
   [BUKTI] o00o0o0o/o00O0O0.smali:1042-1122 (addTrack/start/
           writeSampleData)
   [BUKTI] o00o0o0o/o00O0O0.smali:1084-1105 (PTS / OooO0Oo)
-  [BUKTI] ReplayManager$OooO.smali:105-118 (buat encoder dengan EGL
+  [BUKTI] ReplayManager$OooO.smali:99-128 (buat encoder dengan EGL
           context PaintView), :522 (OooOoOO dengan fps, path, W, H)
 
-[FAKTA-APK] Alur frame saat ekspor: PaintView yang sedang replay
-dirender ke Surface encoder (bukan bitmap per frame ke MediaCodec biasa);
-setiap aksi replay menggambar seperti biasa, lalu output encoder
-di-mux ke MP4. Karena memakai EGL context yang sama dengan PaintView,
-ekspor berjalan di jalur GL aplikasi dan tidak membuka ulang segel
-kanvas.
-  [BUKTI] ReplayManager$OooO.smali:105-118, 522, 536
-  [BUKTI] o00o0o0o/o00O0O0.smali:1287 (createInputSurface), 1134-1356
-  [BELUM-TERBUKTI] Detail kapan frame dikirim (setiap aksi atau tiap
-          interval waktu) ada di kelas OooO00o/OooO0O0 encoder; belum
-          dilacak baris per baris. Jangan mengklaim satu frame = satu aksi.
+[FAKTA-APK] Alur frame saat ekspor (sudah dilacak):
+  1. OooO.run memanggil PaintView.setExportPaintingVideo(true), membuat
+     encoder OooOoOO (MediaFormat/MediaCodec dikonfigurasi sinkron; start
+     MediaCodec + renderer EGL diposting ke HandlerThread "elgCodec"),
+     lalu memulai replay lewat o000o0O0(ZZ).
+  2. Saat mExportPaintingVideo=true, PaintView.renderCanvas(Z) tidak
+     memanggil requestRender GLSurfaceView biasa, melainkan
+     mengantrekan o00O (lambda$renderCanvas$16). Lambda itu:
+       - renderContentSync(layer);
+       - menambah mExportVideoFrameIntervalCounter;
+       - bila isWigglyDraw(), menaikkan gifPreviewFrameIndex;
+       - hanya bila counter > mExportVideoFrameInterval (field diisi 1
+         di kedua konstruktor dan tidak punya setter), counter direset 0
+         lalu ReplayManager.o0000oo0(layer) dipanggil.
+     Jadi bukan "satu aksi = satu frame" dan bukan timer waktu dinding:
+     pengiriman mengikuti pass render ekspor; dengan interval 1, kirim
+     terjadi tiap pass render kedua.
+  3. requestRenderForce(): saat ekspor, ia mengantrekan oo00o yang
+     memanggil lambda$requestRenderForce$17(Z): renderContentSync,
+     reset counter = 0, lalu kirim 1 frame bila Z=false atau 6 frame
+     (gambar sama diulang) bila Z=true. ReplayManager memanggil:
+       - requestRenderForce() di awal replay (o000o0O0 dan o0000oOo)
+         -> meminta 1 frame awal (bila encoder belum siap, OooOo0O
+         langsung return);
+       - requestRenderForce(true) di o000Oo0 saat replay selesai dan
+         encoder ada -> 6 frame akhir yang sama.
+  4. ReplayManager.o0000oo0(layer) (hanya bila encoder Ooooo00 != null):
+       - GLES20.glFinish() di thread GL;
+       - PTS akumulatif: Ooooo0o += OooooO0, dengan OooooO0 =
+         ceil(1e9 / fps) ns yang disetel OooO.run sebelum replay;
+       - ambil layer = PaintParams.OooOOOo.OooOooO(), tekstur/FBO
+         OoooOo0(), PTS, lebar/tinggi, bgColor DrawData, dan boolean
+         watermark OooooOO;
+       - panggil encoder OooOo0O(tekstur, PTS, w, h, bgColor, watermark).
+  5. OooOo0O (o00o0o0o/o00O0O0):
+       - langsung return bila encoder belum siap (OooO0oo false);
+       - post runnable ke Handler "elgCodec". Untuk jalur ekspor ini
+         provider OooOOO0 = null (OooO.run mengirim arg pertama 0 ke
+         OooOoOO), jadi thread GL menunggu lock (OooOOOO.wait()) sampai
+         frame selesai;
+       - runnable OooOoO memanggil renderer OooO0OO0.OooO0O0(layer, PTS,
+         w, h, bg, watermark). Renderer menggambar tekstur layer ke EGL
+         window surface milik input Surface MediaCodec, set
+         EGLExt.eglPresentationTimeANDROID(display, surface, PTS), lalu
+         eglSwapBuffers;
+       - setelah itu OooOo0o(false) menguras output MediaCodec dan menulis
+         sample ke MediaMuxer dengan PTS, lalu notifyAll.
+  [BUKTI] ReplayManager$OooO.smali:80 (setExportPaintingVideo(true)),
+          :489-522 (OooOoOO: arg provider 0, pixelCanvas DrawData,
+          daftar watermark), :536 (o000o0O0); ReplayManager.smali:
+          :1255, :1609 (setExportPaintingVideo false), :11097-11110
+          (requestRenderForce awal :11106), :20120-20140
+          (requestRenderForce awal :20129), :19583-19755 (o000Oo0;
+          requestRenderForce(true) :19707 -> 6 frame akhir),
+          :11133-11190 (o0000oo0), :1854-1861 (o00Oo0 set OooooO0)
+  [BUKTI] o00o0o0o/o00O0O0.smali:247-300 (OooOoO), :884-998
+          (OooOo0O, post ke elgCodec + wait/async), :998-1134
+          (OooOo0o drain -> MediaMuxer + PTS), :1134-1356 (OooOoOO);
+          o00o0o0o/o00O0O0$OooO00o.smali:54-175 (start MediaCodec +
+          renderer EGL + set OooO0oo=true);
+          o00o0o0o/o00O0OO0.smali:59-155 (konstruktor EGL + pixelCanvas),
+          :431-1131 (OooO0O0 render; :1108 presentation time,
+          :1115 eglSwapBuffers)
+  [BUKTI] PaintView.smali:129902-130020 (renderCanvas -> o00O),
+          :130477-130500 (requestRenderForce -> oo00o),
+          :132623-132653 (setExportPaintingVideo), :18929-18980
+          (lambda$renderCanvas$16), :18982-19020
+          (lambda$requestRenderForce$17), :1024, :1630
+          (mExportVideoFrameInterval = 1); o00O.smali, oo00o.smali
+          (pembungkus Runnable)
 
 [FAKTA-APK] Status UI saat ekspor memakai string generate_video_ing:
 "正在导出绘画过程视频，请不要退出当前界面" (sedang mengekspor video,
@@ -592,11 +743,11 @@ jangan keluar dari layar ini).
 | Buang field tak perlu dari aksi | PaintView.clearNoUseDataInAction:5571 | Patch dipotong ke kotak beda + PNG/LZ4 (sudah ada) |
 | Replay local/external, butuh GLES 3.0 | ReplayActivity:633,1508,1626,2301 | Replay log headless di GPU; UI replay dari galeri; cek dukungan GPU |
 | Layar replay: play/pause/seek/speed/mode | activity_replay.xml:4-27; ReplayManager:11216,20026 | Tambah kontrol ke UI replay Philia; mode normal/sorotan |
-| Mode normal/strengthen | REPLAY_MODE; ReplayActivity:2736,3310 | Mode normal = laju rata; mode sorotan = tahan/ease langkah besar (hipotesis) |
+| Mode normal/strengthen | REPLAY_MODE; ReplayActivity:2736,3310; ReplayManager:10649-10767, 11630-11752, 14615-14915 | Normal buang ScaleAction + throttle render; strengthen (khusus saat ekspor) jalankan ScaleAction sebagai animasi transform kanvas 300-1200 ms (scale/trans/skew) |
 | Ekspor: minimal 10 aksi | ReplayManager.o000000o:9473; ReplayActivity:3026,3049 | Minimal langkah replay (nilai disepakati, mis. 2 goresan/1 langkah) |
 | Dialog Standard/HD + kompresi durasi | export_painting_setting.xml:6-10; ReplayActivity:3180 | Pilihan Standar/HD + slider kompresi + durasi target |
 | Resolusi: 1080/1920, batas layar, lantai 720, rasio 0.5-2 | ReplayManager$OooO:245-317 | Terapkan batas sama pada sisi keluaran; alignment 16 |
-| fps dari kapabilitas encoder + faktor kompresi/aksi | ReplayManager$OooO:303-478 | 30 fps tetap (mudah diprediksi) atau ikut kapabilitas; jangan ikut flag 10 fps |
+| fps dari kapabilitas encoder + faktor kompresi/aksi | ReplayManager$OooO:375-478 | 30 fps tetap (mudah diprediksi) atau ikut kapabilitas; 10 fps apk-artwork khusus wiggly draw, jangan dipakai karya biasa |
 | Bitrate 3 bit/pixel dijepit codec | o00O0O0:488-884, 1256-1275 | Bitrate dari setelan bpp (2/4/8/16) dijepit range codec |
 | H.264 MP4 via Surface + MediaMuxer + HandlerThread | o00O0O0:1134-1356 | Pakai VideoWriter Philia; H.264 default, HEVC opsional + fallback |
 | Ekspor mulai replay dari awal | OooO:536 | Replay headless dari langkah 0; batal = buang berkas |
@@ -758,7 +909,7 @@ tombol pause/kecepatan/mode.
   | Aksi yang tak punya langkah undo (teks aktif, plugin) | belum ada | Patch setelah commit; bila tak memungkinkan -> Snapshot |
   | Base artwork lama | Base | sudah ada; ukur biaya Base dan beri tahu pengguna |
   | Urutan/aksi gabungan | step_groups(), ride | sudah ada |
-  | Mode strengthening / animasi opacity | belum ada | Timing/ease di player, bukan event baru |
+  | Mode strengthening / animasi transform | belum ada | Timing/ease di player, bukan event baru |
 
 [KEPUTUSAN] Meta kuas versi berikutnya (v3) sebaiknya menambah yang
 belum tercatat: kurva tekanan, simetri/penggaris, klip seleksi, kunci
@@ -844,8 +995,11 @@ target OPT-12, belum diukur).
   C. Mode sorotan (adaptasi strengthen): langkah besar (Patch/filter/
      layer merge, atau steps dengan perubahan area lebar) diberi jendela
      frame lebih panjang / ease halus; mode normal = laju rata.
-     [BELUM-TERBUKTI] Semantik strengthen apk-artwork belum dilacak;
-     usulan ini adalah hipotesis rancangan, bukan klaim kesamaan.
+     [FAKTA-APK] Semantik strengthen apk-artwork sudah dilacak (4.2):
+     hanya menjalankan ScaleAction saat ekspor, menganimasikan transform
+     kanvas (scale/trans/skew) 300-1200 ms, dan melepas throttle render;
+     bukan penambahan aksi. Usulan C di atas tetap hipotesis rancangan
+     Philia, bukan klaim setara dengan apk-artwork.
 
 [KEPUTUSAN] Penutup: pertahankan hold gambar akhir (min 1 detik atau
 frames/6 seperti StrokeVideo) dan intro Philia yang sudah ada (50 frame
@@ -1060,7 +1214,7 @@ Fase 6 — Ukur & kunci angka
 | Log lama tanpa Base/versi | Replay kosong | Deteksi langkah tak didukung; Base hanya untuk log baru; jangan ubah log lama |
 | Apakah Snapshot perlu event baru? | Kompatibilitas pembaca lama | [KEPUTUSAN] Ya, dengan cek batas aman; atau simpan sebagai Patch berlapis. Pilih sebelum Fase 1 |
 | Syarat minimum ekspor | Karya 1 goresan ditolak bila memakai aturan apk-artwork | Tetapkan aturan Philia (mis. 1 langkah nyata / 2 goresan) |
-| Arti strengthen apk-artwork belum pasti | Salah meniru | Anggap usulan Philia; uji visual, jangan klaim setara |
+| Animasi transform strengthen beda rasa | Visual tidak sama dengan apk-artwork | Tiru mekanisme ScaleAction 300-1200 ms + lepas throttle; uji visual, jangan klaim setara |
 
 [PERLU-KEPUTUSAN] Sebelum implementasi:
   D1. Event Snapshot vs Patch berlapis untuk operasi tak didukung.
@@ -1156,53 +1310,91 @@ apk-artwork (semua relatif ke folder apk-artwork/):
   A1. smali_classes4/net/huanci/paintlib/views/PaintView$oOO00O.smali
       :253, 405, 519  -- addAllActions, autoSaveDraft
   A2. smali_classes4/net/huanci/paintlib/views/PaintView.smali
-      :2747, 4147, 5571-5607, 6194, 6203, 18319, 19046, 19394, 19537,
-      20633, 30393-30418, 30933
+      :1024, :1630 (mExportVideoFrameInterval = 1), :2747, 4147,
+      5571-5607, 6194, 6203, 95665-95860 (configReplayManager ->
+      o000Oo(isWigglyDraw()) :95834-95838), :110716-110723 (isWigglyDraw),
+      :129902-130020 (renderCanvas + throttle), :130477-130500
+      (requestRenderForce), :132024-132055 (setCanvasState),
+      :132623-132653 (setExportPaintingVideo), :18319, 19046, 19394,
+      19537, :18929-18980 (lambda$renderCanvas$16), :18982-19020
+      (lambda$requestRenderForce$17), 20633, 30393-30418, 30933,
+      :62153-62210 (private setCanvasState -> o00ooo)
   A3. smali_classes4/net/huanci/paintlib/model/DrawInfo.smali
       :17-65, 124-130 -- nama berkas paint.dat/brush.dat/dll
   A4. smali_classes4/net/huanci/paintlib/utils/FileHelper.smali
       :1046-1257 -- tulis protobuf + sync; ZipType
   A5. smali_classes4/net/huanci/paintlib/manager/ReplayManager.smali
-      :1373-1571, 1638-1834 -- pemetaan brush
-      :1845-1851 -- o00O0O flag OooO0oo
-      :9473-9620 -- o000000o hitungan aksi
-      :10386 -- o0000O00 mulai replay
-      :11216 -- o000O0 pause/resume
-      :11630 -- o000O0Oo ValueAnimator
-      :11754-19419 -- o000O0o dispatch aksi (98 kelas)
-      :19792-19882 -- o000OoO pembersih/pindah data
-      :20026 -- o000o00o set kecepatan
-      :20120 -- o000o0O0
-      :20143-20744 -- o000o0OO urutan replay
-      :21831 -- oooo00o pintu ekspor
+      :54 field OooO0oo; :1373-1571, 1638-1834 pemetaan brush
+      :1166-1173 Ooooooo set OooooOO (watermark per frame)
+      :1175-1206 o0000OOO(J); :1265-1371 o0000OoO update animator
+      :1845-1851 o00O0O baca OooO0oo (wiggly)
+      :9473-9620 o000000o hitungan aksi; :10386 o0000O00 mulai replay
+      :10649-10767 o0000OO0 penyaring aksi/ScaleAction
+      :11097-11110 o0000oOo (requestRenderForce awal :11106)
+      :11133-11190 o0000oo0 kirim frame ke encoder
+      :11216 o000O0 pause/resume; :11630-11752 o000O0Oo ValueAnimator
+      :11754-19419 o000O0o dispatch aksi (98 kelas); :14615-14915
+      cabang ScaleAction + durasi 300-1200 ms
+      :1849, :19574-19581 o000Oo set OooO0oo; :19583-19755 o000Oo0
+      selesai (requestRenderForce(true) :19707, wiggly :19719-19729)
+      :19792-19882 o000OoO pembersih/pindah data
+      :19994-20024 o000o00O set mode; :20026 o000o00o set kecepatan
+      :20120-20140 o000o0O0 (requestRenderForce awal :20129)
+      :20143-20744 o000o0OO urutan replay; :21831 oooo00o pintu ekspor
   A6. smali_classes4/net/huanci/paintlib/manager/
       ReplayManager$OooO.smali
-      :80 setExportPaintingVideo; :89 stopPreviewGif; :105-118 encoder
-      dengan EGL; :125-179 kompresi->speed; :245-317 resolusi;
-      :303-478 fps/bitrate/frame interval; :522 OooOoOO; :536 mulai replay
+      :49 simpan p4 (watermark) ke OooO0oo; :80 setExportPaintingVideo;
+      :89 stopPreviewGif; :99-128 encoder + EGL context PaintView;
+      :183-185 Ooooooo(manager, p4) -> OooooOO; :245-317 resolusi;
+      :320-350 kompresi/speed; :375-430 fps (o00O0O -> wiggly: 10/10
+      atau 120/24); :430-478 blend fps + frame interval; :489-522
+      OooOoOO (provider 0, pixelCanvas DrawData, daftar watermark);
+      :536 o000o0O0 mulai replay
   A7. smali_classes4/o00o0o0o/o00O0O0.smali
-      :365-488 OooOo; :488-884 OooOo0; :998-1110 PTS/time scale;
-      :1134-1356 OooOoOO (format, input surface, muxer, HandlerThread)
+      :247-300 OooOoO runnable frame; :365-488 OooOo; :488-884 OooOo0;
+      :884-998 OooOo0O (post ke elgCodec + wait/async); :998-1134
+      OooOo0o (drain MediaCodec -> MediaMuxer + PTS); :1134-1356
+      OooOoOO (format, input surface, muxer, HandlerThread);
+      $OooO00o.smali:54-175 (start renderer + MediaCodec.start + ready)
+  A7b. smali_classes4/o00o0o0o/o00O0OO0.smali
+      :59-155 konstruktor EGL + pixelCanvas (OooOOo0); :431-1131
+      OooO0O0 render layer ke Surface encoder; :755-830 gambar
+      watermark bila p7 true; :1108 eglPresentationTimeANDROID;
+      :1115 eglSwapBuffers
   A8. smali_classes4/net/huanci/paintlib/manager/
       ReplayManager$ExportVideoSizeType.smali -- BIAOQING/GAOQING
   A9. smali_classes4/net/huanci/paintlib/enums/REPLAY_MODE.smali
   A10. smali_classes3/net/huanci/hsjpro/activities/ReplayActivity.smali
       :516, 633, 1508-1552, 1626-1658, 2301, 2736-2738, 3012-3060,
       3150-3210, 3310-3312
+      ReplayActivity$OooOOOO$OooO00o.smali:215-218 (p4 watermark ->
+      oooo00o)
   A11. smali_classes3/net/huanci/hsjpro/activityBundles/
        ReplayPaintBundle.smali :272, 430, 438
   A12. smali_classes4/net/huanci/paintlib/manager/
-       ReplayManager$OooOOO0.smali :38-352 (tick replay)
+       ReplayManager$OooOOO0.smali :38-352 (tick replay; :83 panggil
+       o0000OO0 lewat OoooooO)
        ReplayManager$OooOOO0$OooO00o.smali
        ReplayManager$OooOo.smali, $OooOo$OooO00o.smali
        ReplayManager$OooO0OO$OooO00o.smali :239, :324 (opacity animation)
        ReplayManager$OooO$OooO00o.smali :38-48 (listener hasil)
        ReplayManager$o000oOoO.smali :18-21 (listener progres)
+       o0OO00O.smali:1-40 (runnable ScaleAction -> o0000OOO(J))
+       o0ooOOo.smali:24-33 (wiggly selesai -> startPlayWigglyAnim)
+       PaintView$o00000.smali:62-130 (runnable setCanvasState)
+       smali_classes4/net/huanci/paintlib/views/o00O.smali, oo00o.smali
+       (runnable ekspor)
   A13. res/layout/activity_replay.xml :4-27
        res/layout/export_painting_setting.xml :1-10
-       res/values/strings.xml :619, 956, 1568
+       res/layout/view_export_picture.xml :9-15 (water_mark_switch)
+       res/layout/view_export_picture_mobile.xml :9-15
+       res/values/strings.xml :619, 956, 1324, 1568, 2762
   A14. res/layout/layout_gif_setting.xml, gif_make_view.xml,
        anim_make_view.xml, anim_onion_layout.xml (fitur terpisah)
+  A15. smali_classes4/net/huanci/hsjpro/views/ExportPictureView.smali
+       :393-458 (watermark switch init/check), :737-746 findViewById
+       water_mark_switch; ExportPictureView$OooO00o.smali:115-151
+       (p4 = isChecked water_mark_switch)
 
 Philia:
   P1. crates/core/src/timelapse.rs
@@ -1224,16 +1416,10 @@ Philia:
 
 16. PERTANYAAN TERBUKA
 ======================
-[?] Apakah flag OooO0oo di OooO.run berarti replay eksternal/berbagi
-    atau mode perangkat lemah? (Bukti hanya menunjukkan efek fps 10 vs
-    24..120; belum ada nama method yang menjelaskan.)
-[?] Bagaimana persisnya frame dikirim ke Surface encoder di
-    OooO0O0$OooO00o/OooO0O0$OooO00o (tiap aksi, tiap tick, atau tiap
-    perubahan)? Belum dilacak baris per baris.
-[?] Apakah mode strengthen hanya mengubah kecepatan/ease atau juga
-    menyisipkan aksi tambahan? Perlu uji atau pelacakan lanjut.
 [?] Apakah paint.dat selalu tanpa kompresi tambahan di semua jalur
     FileHelper? (ZipType ada untuk jalur lain.)
 [?] Berapa biaya Base di Philia untuk karya besar? Belum diukur.
 Catatan: jawaban [?] di atas tidak boleh diisi dengan tebakan; tandai
 tetap belum terbukti sampai ada bukti baru.
+Tiga pertanyaan sebelumnya (arti flag OooO0oo, efek mode strengthen,
+kapan frame dikirim ke encoder) sudah terjawab di 4.2, 5.4, dan 5.5.
