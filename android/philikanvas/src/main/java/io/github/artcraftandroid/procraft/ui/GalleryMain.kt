@@ -236,6 +236,7 @@ fun GalleryMain(vm: CanvasViewModel) {
     if (showLogout) {
         AlertDialog(
             onDismissRequest = { showLogout = false },
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(4.dp),
             containerColor = Ak.White,
             title = { Text("Log Out", color = Ak.Name) },
             text = { Text("Are you sure you want to log out?", color = Ak.Normal) },
