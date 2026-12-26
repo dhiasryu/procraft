@@ -108,7 +108,8 @@ Belum:
 - [ ] Panel riwayat (belum dicek apakah engine punya daftar riwayat). Fix macet panel layer 70+ ada di Polish.
 
 Butuh engine (baru tampilan):
-- [~] Disable/Enable mask dan Unify layer visibility (untuk folder): dibuat 2026-12-25 di Kotlin, tanpa ubah engine. Belum dites.
+- [~] Disable/Enable mask (Kotlin, tanpa ubah engine) dan menu setelan folder sesuai app asli: dibuat 2026-12-26. Belum dites.
+- [ ] Unify layer visibility (masih redup; perilaku asli belum diketahui).
 - [ ] Butuh engine: tag warna. Onion skin di panel layer menunggu 4i.
 
 ### Fase 4e: seleksi, transformasi, referensi, gradien
