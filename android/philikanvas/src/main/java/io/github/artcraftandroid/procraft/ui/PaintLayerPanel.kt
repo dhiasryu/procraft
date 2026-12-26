@@ -619,11 +619,7 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
             LayerOption.RENAME -> renaming = true
             LayerOption.UNGROUP -> vm.ungroup(l)
             LayerOption.FLATTEN -> vm.flattenGroup(l)
-            // the layer's contents chosen, the selection tool left shut
-            LayerOption.SELECT -> {
-                vm.selectLayerContents(l)
-                if (vm.selecting) vm.toggleSelecting()
-            }
+            LayerOption.SELECT -> vm.selectLayerContents(l)
             LayerOption.COPY -> vm.copyLayerContents(l)
             LayerOption.FILL -> vm.fillLayer(l)
             LayerOption.CLEAR -> vm.clear(l)
