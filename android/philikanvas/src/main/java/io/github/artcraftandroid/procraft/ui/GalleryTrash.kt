@@ -188,6 +188,7 @@ internal fun RecentDeletedPage(vm: CanvasViewModel, onBack: () -> Unit) {
     if (clearAsk) {
         AlertDialog(
             onDismissRequest = { clearAsk = false },
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(4.dp),
             containerColor = Ak.White,
             title = { Text("Delete all drafts", color = Ak.Name, fontWeight = FontWeight.Bold) },
             text = { Text("All drafts will be permanently deleted. This can't be undone.", color = Ak.Normal) },
