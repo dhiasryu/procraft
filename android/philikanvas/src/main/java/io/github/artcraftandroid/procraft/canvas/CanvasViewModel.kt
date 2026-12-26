@@ -11768,6 +11768,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     fun selectLayerContents(l: LayerInfo) {
         session?.selectLayerContents(l.id)
         refreshFlags()
+        // the tool stays shut: the selection's own look is shown at once
+        showSelectionLook()
     }
 
     fun copyLayerContents(l: LayerInfo) {
