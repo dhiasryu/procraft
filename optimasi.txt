@@ -2,8 +2,8 @@ RANCANGAN OPTIMASI PHILIA KANVAS (ENGINE RUST) BERDASARKAN apk-artwork
 ===============================================================================
 Tanggal      : 2026-12-24 (revisi cakupan 2026-12-25; revisi OPT-15 2026-12-26)
 Repo/branch  : dhiasryu/procraft — Philia-kanvas-New-UI
-Pangkal kerja: freebuff/486e8c6cf765481c590f3d2c (base = 7b1c2be55; revisi 2026-12-26
-               di atas kepala branch Philia-kanvas-New-UI 7b1c2be55)
+Pangkal kerja: freebuff/486e8c6cf765481c590f3d2c (base = 086fb2252; revisi 2026-12-26
+               di atas kepala branch Philia-kanvas-New-UI 086fb2252)
 Sifat berkas : RANCANGAN saja. Tidak ada kode aplikasi yang diubah.
 Cakupan revisi: semua bidang fitur apk-artwork (kanvas, alat, kuas, layer, seleksi,
                transformasi, filter/warna, timelapse/replay, animasi/GIF, impor/ekspor,
