@@ -540,8 +540,12 @@ private fun LayerHead(
                 }
             }
             HeadIcon(R.mipmap.ic_pin, "Pin", on = pinned, onClick = onPin)
-            // the onion skin belongs to the animation phase
-            if (!pinned) HeadIcon(R.mipmap.ic_yangcongpi, "Onion skin") { vm.showNotice("Onion skin needs the engine (Animation)") }
+            // the onion skin is the animation's: its bar opened with the settings that hold it
+            if (!pinned) HeadIcon(R.mipmap.ic_yangcongpi, "Onion skin") {
+                vm.closePanels()
+                if (vm.animation?.pages != false) vm.changeAnimationAssist(true)
+                vm.animationSettingsOpen = true
+            }
         }
     }
 }
@@ -681,13 +685,26 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
 
     Column(Modifier.heightIn(max = SettingsMax).verticalScroll(rememberScrollState()).padding(bottom = 8.dp)) {
         Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 12.dp)) {
-            // tag_color_bg_view: the engine has no colour tag
+            // tag_color_bg_view: the colour tools plugin's label, its panel of colours
             Row(
                 Modifier.size(50.dp, 30.dp).clip(RoundedCornerShape(4.dp)).background(FieldFill)
-                    .clickable { vm.showNotice("Colour tag needs the engine") },
+                    .clickable {
+                        val tag = vm.plugins.actionsIn(io.github.artcraftandroid.procraft.core.PluginPlace.LAYER)
+                            .firstOrNull { it.label == "Colour label" }
+                        if (tag == null) vm.showNotice("Turn on the Colour label plugin") else {
+                            // the plugin labels the current layer
+                            if (!l.current) vm.selectLayer(l.id)
+                            vm.runPluginAction(tag.key)
+                        }
+                    },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(Modifier.padding(start = 10.dp).size(14.dp).border(1.5.dp, PanelInk, RoundedCornerShape(4.dp)))
+                val label = l.label
+                Box(
+                    Modifier.padding(start = 10.dp).size(14.dp)
+                        .background(if (label != null) Color(0xFF000000L or label.toLong()) else Color.Transparent, RoundedCornerShape(4.dp))
+                        .border(1.5.dp, PanelInk, RoundedCornerShape(4.dp)),
+                )
                 Spacer(Modifier.weight(1f))
                 Image(painterResource(R.mipmap.ic_right), null, Modifier.padding(end = 3.dp).size(15.dp), colorFilter = ColorFilter.tint(PanelInk))
             }
