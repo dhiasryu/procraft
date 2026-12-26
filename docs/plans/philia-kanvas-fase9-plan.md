@@ -29,6 +29,9 @@ Belum ada kode Fase 9 yang diubah. Tiap langkah butuh izin Ias.
 
 Timelapse/replay/ekspor video (OPT-12 C-F): sebagian dikerjakan 2026-12-26; cek `timelapse.txt` dan commit terbaru sebelum menambah.
 
+## Langkah 0: dibuat 2026-12-26
+Baris `perf` di log (Help > Share log): ringkasan frame tiap 30 detik saat menggambar + memori; dan lama perubahan layer sampai tergambar bila >= 100 ms. Lag tiap goresan (`strokes`) dan waktu buka sudah dicatat sebelumnya. Kode: `crates/core/src/frame_tally.rs`.
+
 ## Aturan
 - Satu langkah, satu commit, satu build; bandingkan log sebelum dan sesudah di HP.
 - Angka target di `optimasi.txt` bagian 7 masih hipotesis.

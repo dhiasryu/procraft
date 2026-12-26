@@ -1650,6 +1650,7 @@ impl CanvasSession {
             }
         }
         st.revision += 1;
+        st.tally.asked(name, std::time::Instant::now());
         self.shared.frame(st);
         Some(out)
     }

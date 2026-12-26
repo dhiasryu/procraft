@@ -71,6 +71,7 @@ mod folders;
 mod frame;
 mod frame_costs;
 mod frame_loop;
+mod frame_tally;
 mod gallery;
 #[cfg(test)]
 mod gallery_kept_tests;
@@ -862,6 +863,8 @@ pub(crate) struct State {
     pub(crate) needs_frame: bool,
     /// A frame wanted at this time, not before: the selection's bands drift slowly, so a frame
     /// shows them moved only every so often (a pixel at a time).
+    /// Frames and slow layer changes counted for the log (see [`frame_tally`]).
+    pub(crate) tally: frame_tally::FrameTally,
     pub(crate) frame_due: Option<std::time::Instant>,
     /// When to look at the history being packed off the GPU next, while it is (see
     /// [`State::look_at_packing`]): no frame is drawn for it.
@@ -3315,6 +3318,7 @@ impl CanvasSession {
             scene: None,
             x_ray: false,
             needs_frame: false,
+            tally: Default::default(),
             frame_due: None,
             pack_look: None,
             frame_spacing: None,

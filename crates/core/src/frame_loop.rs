@@ -390,6 +390,23 @@ pub(crate) fn draw_loop<S: Screen>(shared: &Shared, screen: &mut S, mut presente
                 let note = shared.frame_notes.said(Instant::now());
                 log::warn!("{}{note}", slow_frame_line(took, waited));
             }
+            // the numbers optimisations are compared by (see `frame_tally.rs`)
+            if let Some(line) = st.tally.drawn(now) {
+                log::info!(target: "perf", "{line}");
+            }
+            if let Some(line) = st.tally.frame(now, took) {
+                let canvas = st.canvas.as_deref();
+                let mb = |bytes: u64| bytes >> 20;
+                log::info!(
+                    target: "perf",
+                    "{line}; {} MB resident, canvas textures {} MB, undo {} MB on the GPU and {} MB compressed, {} layers parked",
+                    crate::log_notes::resident_mb().unwrap_or(0),
+                    mb(canvas.map_or(0, |c| c.texture_bytes())),
+                    mb(canvas.map_or(0, |c| c.history_bytes())),
+                    mb(canvas.map_or(0, |c| c.history_packed_bytes())),
+                    canvas.map_or(0, procraft_gpu::Canvas::parked_layers),
+                );
+            }
             // among the run's worst moments, if it is one (see `worst.rs`)
             crate::worst::offer(took, "a canvas frame", || {
                 format!("; {}{}", slow_frame_line(took, waited), shared.frame_notes.about())

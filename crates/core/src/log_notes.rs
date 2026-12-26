@@ -38,7 +38,7 @@ pub(crate) fn resident_in(status: &str) -> Option<u64> {
 
 /// The memory the app holds resident now (MB), where the system says (Android's and Linux's
 /// `/proc`); none elsewhere.
-fn resident_mb() -> Option<u64> {
+pub(crate) fn resident_mb() -> Option<u64> {
     resident_in(&std::fs::read_to_string("/proc/self/status").ok()?)
 }
 
