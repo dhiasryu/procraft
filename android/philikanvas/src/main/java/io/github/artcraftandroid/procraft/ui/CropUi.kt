@@ -102,7 +102,7 @@ fun BoxScope.CropOverlay(vm: CanvasViewModel) {
     // (the canvas's touches work the frame: nothing here takes them)
     Canvas(Modifier.fillMaxSize()) {
         // the frame past the canvas in the background's colour, and outside the frame darkened
-        fun fill(parts: List<List<Float>>, colour: Int) {
+        fun fill(parts: List<List<Float>>, colour: Int, overlap: Float = 0f) {
             for (part in parts) {
                 if (part.size < 6) continue
                 val path = Path().apply {
@@ -111,9 +111,11 @@ fun BoxScope.CropOverlay(vm: CanvasViewModel) {
                     close()
                 }
                 drawPath(path, Color(colour))
+                // lapped over its neighbour, so no seam shows where the fill meets the canvas
+                if (overlap > 0f) drawPath(path, Color(colour), style = Stroke(overlap))
             }
         }
-        fill(vm.cropSurround, vm.cropSurroundColour)
+        fill(vm.cropSurround, vm.cropSurroundColour, 2.dp.toPx())
         fill(vm.cropVeil, vm.cropVeilColour)
         val cs = corners(rect)
         // quarters
@@ -319,8 +321,8 @@ private fun BoxScope.CropPanel(vm: CanvasViewModel) {
         Row(Modifier.fillMaxWidth().height(32.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(if (image) "Image size" else "Canvas crop", color = SettingsInk, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             Text("Reset", color = SettingsInk, fontSize = 13.sp, modifier = Modifier.clickable { if (image) vm.beginImageResize() else vm.resetCrop() }.padding(8.dp))
-            Text("✕", color = SettingsInk, fontSize = 18.sp, modifier = Modifier.clickable { vm.endCrop(false) }.padding(horizontal = 12.dp, vertical = 4.dp))
-            Text("✓", color = SettingsInk, fontSize = 20.sp, modifier = Modifier.clickable { vm.endCrop(true) }.padding(horizontal = 8.dp, vertical = 2.dp))
+            RoundButton("✕") { vm.endCrop(false) }
+            RoundButton("✓") { vm.endCrop(true) }
         }
         Row(Modifier.padding(top = 10.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             SizeField("Width", w, Modifier.weight(1f)) { vm.changeCropSize(it, null) }
@@ -335,10 +337,22 @@ private fun BoxScope.CropPanel(vm: CanvasViewModel) {
 }
 
 @Composable
+private fun RoundButton(mark: String, onClick: () -> Unit) {
+    Box(
+        Modifier.padding(start = 8.dp).size(30.dp).clip(CircleShape).clickable(onClick = onClick).border(1.5.dp, SettingsInk, CircleShape),
+        contentAlignment = Alignment.Center,
+    ) { Text(mark, color = SettingsInk, fontSize = 14.sp, lineHeight = 16.sp) }
+}
+
+@Composable
 private fun SizeField(name: String, value: Int, modifier: Modifier, onDone: (Int) -> Unit) {
     var text by remember(value) { mutableStateOf(value.toString()) }
     Row(
-        modifier.height(38.dp).clip(RoundedCornerShape(4.dp)).background(FieldFill).padding(horizontal = 8.dp),
+        // set apart from the panel: lighter than it, with an edge
+        modifier.height(38.dp).clip(RoundedCornerShape(6.dp))
+            .background(if (Pc.light) Color.White else Color(0xFF3A3A3A))
+            .border(1.dp, if (Pc.light) Color(0xFFC4C4C8) else Color(0xFF555555), RoundedCornerShape(6.dp))
+            .padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(name, color = SettingsInk, fontSize = 13.sp, modifier = Modifier.weight(1f))

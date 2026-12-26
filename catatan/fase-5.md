@@ -28,3 +28,10 @@
 - Ekspor dari menu gerigi: jendela "Export to" (Gallery, Files).
 - Preview layer: panel baru sekarang meminta thumbnail.
 - Teks: panel warna di atas editor; sudut garis luar dibulatkan.
+
+## Perbaikan crop, image size, teks (2026-12-27)
+- Crop/image size: bila memori bebas di bawah batas biasa (512 MB), tetap dicoba (terkompres) selama kanvas baru muat dengan sisa 128 MB. Pesan gagal di Android kini menyertakan sebab asli.
+- Crop: isian luar kanvas ditumpuk sedikit agar tidak ada celah.
+- Teks: gambar yang hanya tertinggal posisi tetap dipasang saat digeser; bingkai pilihan disembunyikan selama geser.
+- Panel crop: kolom angka beda warna + garis tepi; tombol ✕ ✓ bulat.
+- Belum diuji di HP.

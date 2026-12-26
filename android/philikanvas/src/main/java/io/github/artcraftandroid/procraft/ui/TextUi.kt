@@ -256,11 +256,13 @@ fun BoxScope.TextEditor(vm: CanvasViewModel) {
                 }
                 moving = moving || (c.position - down.position).getDistance() > viewConfiguration.touchSlop
                 if (moving && !zooming) {
+                    vm.textDragging = true
                     vm.moveText(last, c.position)
                     last = c.position
                 }
                 c.consume()
             }
+            vm.textDragging = false
         }
     })
     // in the frame the box is drawn under the bars and panels (AppRoot)
@@ -442,6 +444,8 @@ internal fun TextBox(vm: CanvasViewModel, info: TextInfo) {
             drawLine(BoxLine, top, bottom, 2.dp.toPx())
             return@Canvas
         }
+        // dragged, the letters follow a moment behind: no ring or handles ahead of them
+        if (vm.textDragging) return@Canvas
         chosen?.let { (bitmap, x, y) ->
             drawIntoCanvas { c ->
                 val canvas = c.nativeCanvas

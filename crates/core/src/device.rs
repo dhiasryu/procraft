@@ -45,7 +45,13 @@ const SMALL_ASK: u64 = 32 << 20;
 /// Whether `bytes` more of the GPU's memory would leave the system short. Only where the system
 /// says what it has free (Android, whose GPU memory is the same memory as everything else's).
 pub(crate) fn short_of_memory(bytes: u64) -> bool {
-    bytes >= SMALL_ASK && memory_free().is_some_and(|free| bytes.saturating_add(LEFT_FREE) > free)
+    short_of_memory_leaving(bytes, LEFT_FREE)
+}
+
+/// [`short_of_memory`] with `left` bytes kept for the system, for what the artist asked for
+/// outright and would sooner risk than be refused.
+pub(crate) fn short_of_memory_leaving(bytes: u64, left: u64) -> bool {
+    bytes >= SMALL_ASK && memory_free().is_some_and(|free| bytes.saturating_add(left) > free)
 }
 
 #[cfg(test)]

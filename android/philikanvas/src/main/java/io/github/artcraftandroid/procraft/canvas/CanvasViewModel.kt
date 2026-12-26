@@ -7554,6 +7554,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Whether the text is being dragged: its ring is hidden, as it would run ahead of the letters. */
+    var textDragging by mutableStateOf(false)
+
     /** Moves the text being edited by a drag from window point [from] to [to]. */
     fun moveText(from: Offset, to: Offset) {
         val a = windowToCanvas(from) ?: return

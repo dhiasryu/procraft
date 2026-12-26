@@ -19,6 +19,9 @@ const LOST_SAID: &str =
 /// What the apps tell when a smudge stroke couldn't be begun, or couldn't go on.
 const SMUDGE_SAID: &str = "There isn't enough graphics memory to smudge on this canvas.";
 
+/// Memory kept for the system by a crop tried although short of the usual margin.
+const CROP_LEFT_FREE: u64 = 128 << 20;
+
 /// What the apps tell when a crop couldn't be made.
 fn crop_failure_said(e: &procraft_gpu::GpuError) -> String {
     match e {
@@ -145,11 +148,16 @@ impl CanvasSession {
         let per = u64::from(c.width) * u64::from(c.height) * 4;
         let resident = ids.len().min(procraft_gpu::most_resident(budget, c.width, c.height)) as u64;
         let short = |layers: u64| crate::device::short_of_memory((layers + CANVAS_LAYERS) * per);
-        let ways: Vec<Across> = [(Across::Gpu, !short(resident)), (Across::Compressed, !short(0))]
+        let mut ways: Vec<Across> = [(Across::Gpu, !short(resident)), (Across::Compressed, !short(0))]
             .into_iter()
             .filter(|w| w.1)
             .map(|w| w.0)
             .collect();
+        // phones often have less free than the usual margin: the crop is still tried, compressed,
+        // while the new canvas itself fits with a smaller one
+        if ways.is_empty() && !crate::device::short_of_memory_leaving(CANVAS_LAYERS * per, CROP_LEFT_FREE) {
+            ways.push(Across::Compressed);
+        }
         if ways.is_empty() {
             log::error!("cropping: {} layers of {per} bytes won't fit in the memory free", resident);
             st.crop_edit.failure = Some(crop_failure_said(&procraft_gpu::GpuError::OutOfMemory(String::new())));
@@ -173,7 +181,12 @@ impl CanvasSession {
             Ok(canvas) => canvas,
             Err(e) => {
                 log::error!("cropping: {e}");
-                st.crop_edit.failure = Some(crop_failure_said(&e));
+                let mut said = crop_failure_said(&e);
+                // the phone shows why, so a report names the cause
+                if cfg!(all(target_os = "android", not(test))) {
+                    said = format!("{said} ({e})");
+                }
+                st.crop_edit.failure = Some(said);
                 gpu.let_go_of_kept_buffers();
                 return false;
             }

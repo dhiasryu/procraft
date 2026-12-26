@@ -755,13 +755,15 @@ impl CanvasSession {
     }
 
     /// Puts a drawing into its layer, unless the text changed since it began (a newer one follows)
-    /// or isn't edited any more.
+    /// or isn't edited any more. A text only moved since still takes it: during a drag every
+    /// drawing is behind, and dropping them all left the letters standing where the drag began.
     pub fn text_draw_put(&self, drawn: TextDrawn) -> bool {
         let TextDrawn { job, pixels, painted } = drawn;
         let mut guard = self.shared.lock();
         let st = &mut *guard;
         let now = st.doc.layer(job.layer).and_then(|l| l.text.as_ref()).map(TextInfo::from);
-        if st.text_edit.as_ref().map(|e| e.layer) != Some(job.layer) || now.as_ref() != Some(&job.info) {
+        let moved_only = now.is_some_and(|now| TextInfo { x: job.info.x, y: job.info.y, ..now } == job.info);
+        if st.text_edit.as_ref().map(|e| e.layer) != Some(job.layer) || !moved_only {
             return false;
         }
         let region = job.region;
