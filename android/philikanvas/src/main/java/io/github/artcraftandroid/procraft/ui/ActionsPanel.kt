@@ -327,6 +327,7 @@ fun ActionsPanel(vm: CanvasViewModel, arrowX: Dp, modifier: Modifier = Modifier)
             listOf(
                 Toggle("Stroke log recording", vm.strokeLogOn) { vm.changeStrokeLog(it) },
                 Act("Stroke log size", value = vm.strokeLogSizeText()),
+                Toggle("HD video (1920)", io.github.artcraftandroid.procraft.canvas.StrokeVideo.hd) { io.github.artcraftandroid.procraft.canvas.StrokeVideo.hd = it },
                 Act("Export stroke log video", onClick = { strokeVideoAsking = true }.takeIf { vm.strokeLogReady() }),
             ),
         )
