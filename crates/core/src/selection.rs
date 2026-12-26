@@ -36,6 +36,8 @@ pub enum SelectionDisplay {
     Tint,
     Fill,
     ColourFill,
+    /// The marching ants alone, nothing shaded: a selection kept while the tool is shut.
+    Ants,
 }
 
 /// Points around an ellipse drawn as a polygon.
