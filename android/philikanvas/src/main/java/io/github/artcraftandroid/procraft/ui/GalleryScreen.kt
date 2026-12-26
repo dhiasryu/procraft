@@ -509,6 +509,10 @@ fun GalleryScreen(vm: CanvasViewModel, openNewCanvas: Boolean = false, onNewCanv
                                                         when {
                                                             // a tap puts away the actions showing
                                                             swiped != null -> swiped = null
+                                                            // on the replay mark, whoever got the tap
+                                                            !selecting && kotlin.math.abs(it.position.x - size.width / 2f - (cell.width / 2 - 26.dp).toPx()) < 30.dp.toPx() &&
+                                                                kotlin.math.abs(it.position.y - (39.dp + cell.thumb - 24.dp).toPx()) < 30.dp.toPx() &&
+                                                                strokeLogOf(a.dir).length() > 0L -> replaying = a
                                                             !selecting && it.position.y > (39.dp + cell.thumb + 8.dp).toPx() -> renaming = a
                                                             !selecting -> vm.openArtwork(a)
                                                             chosen -> selected.remove(a.dir.name)
