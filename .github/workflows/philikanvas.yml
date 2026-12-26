@@ -130,6 +130,7 @@ jobs:
             -Pprocraft.sidebyside=${{ inputs.side_by_side }} 2>&1 | tee build.log || {
             sed 's/\x1b\[[0-9;]*m//g' build.log | grep -A25 'error\[E' | head -60 | sed 's/^/::error::/' || true
             grep '^e:' build.log | head -20 | sed 's/^/::error::/' || true
+            grep -A8 -E 'What went wrong|FAILED|^error|panicked|linking with' build.log | head -40 | sed 's/^/::error::error| /' || true
             exit 1
           }
 
