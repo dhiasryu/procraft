@@ -648,7 +648,8 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
         return
     }
 
-    val options = vm.layerOptions(l).associateBy { it.option }
+    // asked again only when the layers change: each asking waits for the canvas
+    val options = remember(l, vm.layers) { vm.layerOptions(l).associateBy { it.option } }
 
     fun run(option: LayerOption) {
         when (option) {

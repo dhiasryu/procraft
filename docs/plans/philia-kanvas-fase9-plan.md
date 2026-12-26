@@ -32,6 +32,17 @@ Timelapse/replay/ekspor video (OPT-12 C-F): sebagian dikerjakan 2026-12-26; cek 
 ## Langkah 0: dibuat 2026-12-26
 Baris `perf` di log (Help > Share log): ringkasan frame tiap 30 detik saat menggambar + memori; dan lama perubahan layer sampai tergambar bila >= 100 ms. Lag tiap goresan (`strokes`) dan waktu buka sudah dicatat sebelumnya. Kode: `crates/core/src/frame_tally.rs`.
 
+## Hasil log HP pertama (SM-A042F, build 64898fc4, 2026-12-26)
+- Goresan baik: pena ke cat median ~21 ms, p95 ~35 ms; antrean paling banyak 4 sampel. Batas antrean (langkah 1) belum mendesak: ditunda.
+- Layar menunggu kunci kanvas: `layerOptions` 1230 ms dan 789 ms; `setStrokeLog` 1206 ms saat buka (hanya bila log goresan nyala, belum diubah).
+- Layer: "new layer" 120-990 ms, "group layers" 625 ms; satu frame 577 ms (19 layer).
+- Memori: sistem memberi peringatan kritis; tekstur kanvas 284-457 MB (anggaran layer 613 MB, HP cuma 0,7 GB bebas).
+- Simpan 7,9 dtk (kanvas hanya ditahan 49 ms).
+
+Urutan baru: (1) layar tidak menunggu kunci kanvas (OPT-08), (2) anggaran memori HP RAM kecil (OPT-02), (3) layer berubin (OPT-03).
+
+Dikerjakan 2026-12-26 untuk (1): baris layer tidak lagi memanggil `layerOptions` (tanda reference dari `LayerInfo`); halaman setelan layer mengingat hasilnya.
+
 ## Aturan
 - Satu langkah, satu commit, satu build; bandingkan log sebelum dan sesudah di HP.
 - Angka target di `optimasi.txt` bagian 7 masih hipotesis.

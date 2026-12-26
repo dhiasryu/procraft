@@ -156,7 +156,9 @@ internal fun PaintLayerRow(
     val dragCancelled by rememberUpdatedState(onDragCancel)
     // tv_mutil_count: how many layers go with the one held
     var carried by remember(l.id) { mutableStateOf(0) }
-    val reference = vm.layerOptions(l).any { it.option == LayerOption.REFERENCE && it.switchOn == true }
+    // from the row's own info: asking the core for the menu's rows here took the canvas's lock twice
+    // for every row each time the list was composed, the screen waiting on a frame or a save
+    val reference = l.reference
 
     val buttons = SwipeWidth * 2
     val density = LocalDensity.current
