@@ -82,6 +82,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewModelScope
 import io.github.artcraftandroid.procraft.R
 import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
 import androidx.activity.compose.BackHandler
