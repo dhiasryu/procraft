@@ -693,7 +693,8 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
 
         if (l.kind == LayerType.MASK) {
             // layer_mask_layout
-            SettingRow("Disable mask", R.mipmap.apk_layer_mask_flag) { vm.showNotice("Disable mask needs the engine") }
+            // a mask that is hidden no longer masks: the engine's visibility does it
+            SettingRow(if (l.visible) "Disable mask" else "Enable mask", R.mipmap.apk_layer_mask_flag) { vm.toggleVisible(l) }
             SettingRow("Delete mask", trash) { delete() }
             Option(LayerOption.CLEAR, "Clear mask", R.mipmap.apk_ic_eraser_small)
             Option(LayerOption.INVERT, "Invert mask", R.mipmap.apk_reverse_layer_mask)
@@ -709,8 +710,14 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
             SettingRow("Flip vertical", R.mipmap.apk_ic_reverse_vertical_small, enabled = !l.locked) { onFlip(TransformAction.FLIP_VERTICAL) }
             Option(LayerOption.REFERENCE, "Reference", R.mipmap.apk_layer_refer)
             Option(LayerOption.MERGE_DOWN, "Merge down", R.mipmap.apk_ic_layer_down_merge_small)
-            // greyed in the original for a plain layer; the engine has nothing for it yet
-            SettingRow("Unify layer visibility", R.mipmap.apk_ic_layer_visible_small, enabled = false) {}
+            // greyed for a plain layer, as the original's; a folder's layers all take its visibility
+            SettingRow("Unify layer visibility", R.mipmap.apk_ic_layer_visible_small, enabled = l.kind == LayerType.GROUP) {
+                val all = vm.layers.toList()
+                all.drop(all.indexOfFirst { it.id == l.id } + 1)
+                    .takeWhile { it.depth > l.depth }
+                    .filter { it.visible != l.visible }
+                    .forEach { vm.toggleVisible(it) }
+            }
             Option(LayerOption.MASK, "Add layer mask", R.mipmap.apk_layer_mask_flag)
             Option(LayerOption.SELECT, "Create selection", R.mipmap.apk_ic_xuan_qu_small)
             Option(LayerOption.ALPHA_LOCK, "Lock transparency", R.mipmap.apk_ic_opacity_small)
