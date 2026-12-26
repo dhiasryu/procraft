@@ -295,7 +295,20 @@ private fun CharacterSliders(vm: CanvasViewModel, info: TextInfo) {
 private fun StrokeControls(vm: CanvasViewModel, info: TextInfo) {
     val look = shownLook(vm, info)
     Labelled("Stroke") {
-        Box(Modifier.height(40.dp).clickable { vm.restyleText(TextStyleChange.Outline(!look.outline)) }, contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.height(40.dp).clickable {
+                val on = !look.outline
+                vm.restyleText(TextStyleChange.Outline(on))
+                // with no colour of its own the outline takes the letters' and can't be seen:
+                // white round dark letters, black round light ones
+                if (on && look.outlineColor == null) {
+                    val c = if (look.r + look.g + look.b < 1.5f) 1f else 0f
+                    vm.restyleText(TextStyleChange.OutlineColour(c, c, c))
+                    vm.restyleText(TextStyleChange.OutlineWidth(0.08f))
+                }
+            },
+            contentAlignment = Alignment.Center,
+        ) {
             Switch(look.outline, enabled = true)
         }
     }
