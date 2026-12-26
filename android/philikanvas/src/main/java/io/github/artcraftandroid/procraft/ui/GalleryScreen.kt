@@ -161,6 +161,8 @@ fun GalleryScreen(vm: CanvasViewModel, openNewCanvas: Boolean = false, onNewCanv
     // artworks waiting for their PDF's quality (several go into one, named as the share says)
     var pdfFor by remember { mutableStateOf<GalleryShare?>(null) }
     var strokeVideoFor by remember { mutableStateOf<io.github.artcraftandroid.procraft.gallery.Artwork?>(null) }
+    // the artwork whose drawing is being replayed
+    var replaying by remember { mutableStateOf<Artwork?>(null) }
     // a stack swiped to, asked about deleting
     var deletingStack by remember { mutableStateOf<io.github.artcraftandroid.procraft.gallery.Stack?>(null) }
     // what Select's Delete is asking about
@@ -556,6 +558,12 @@ fun GalleryScreen(vm: CanvasViewModel, openNewCanvas: Boolean = false, onNewCanv
                                         Thumbnail(a, vm.galleryVersion, if (selecting) chosen else null, wash = dropOnto == a.dir.name) {
                                             if (vm.galleryZoom == null) vm.thumbAt[a.dir.name] = it
                                         }
+                                        val logged = remember(a.dir, vm.galleryVersion) { strokeLogOf(a.dir).length() > 0L }
+                                        if (logged && !selecting) Box(
+                                            Modifier.align(Alignment.BottomEnd).padding(6.dp).size(34.dp).clip(CircleShape)
+                                                .background(Color(0xB3000000)).clickable { replaying = a },
+                                            contentAlignment = Alignment.Center,
+                                        ) { Text("▶", color = Color.White, fontSize = 14.sp) }
                                     }
                                     Text(
                                         a.name,
@@ -709,12 +717,14 @@ fun GalleryScreen(vm: CanvasViewModel, openNewCanvas: Boolean = false, onNewCanv
                 }
             }
         }
-        // the length of the video made from one artwork's stroke log, asked; made with no canvas open
+        // over the gallery, and under the export's dialog
+        replaying?.let { a -> ReplayScreen(a.dir, onBack = { replaying = null }, onExport = { strokeVideoFor = a }) }
+        // how the video made from one artwork's stroke log is to be, asked; made with no canvas open
         strokeVideoFor?.let { artwork ->
-            StrokeVideoLength(onDismiss = { strokeVideoFor = null }) { seconds ->
+            StrokeVideoExportDialog(onDismiss = { strokeVideoFor = null }) {
                 strokeVideoFor = null
                 vm.viewModelScope.launch {
-                    vm.exportStrokeVideoOf(artwork, seconds)?.let { video -> offerToShare(vm, context, listOf(video), "video/mp4") }
+                    vm.exportStrokeVideoOf(artwork, 30)?.let { video -> offerToShare(vm, context, listOf(video), "video/mp4") }
                 }
             }
         }
