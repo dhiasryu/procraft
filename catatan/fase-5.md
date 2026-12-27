@@ -41,3 +41,8 @@
 - Konfirmasi crop jalan di belakang layar dengan putaran loading.
 - Dua jari di crop: hanya zoom dan geser, tidak memutar.
 - Belum dikompilasi lokal, belum diuji di HP.
+
+## Lag setelah crop (2026-12-27)
+- Sebab: kanvas lama disimpan utuh di GPU untuk undo, memori jadi dobel.
+- Perbaikan: layer kanvas lama dipindah ke memori biasa (terkompres), cache dilepas. Undo memuatnya lagi.
+- Belum dikompilasi lokal, belum diuji di HP.

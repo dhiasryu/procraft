@@ -198,6 +198,11 @@ impl CanvasSession {
             old_canvas.forget_redo();
             // (kept only for the next stroke, as big as a layer four times over)
             old_canvas.let_go_of_carried();
+            // and off the GPU: held whole, it doubled what the artwork took, so the app lagged
+            // and the next crop found no memory
+            old_canvas.put_aside(gpu, &ids);
+            // the textures dropped are freed once the GPU is waited on
+            let _ = gpu.wait();
             st.crop_undo = Some((old_canvas, old_doc));
         }
         st.crop_redo = None;

@@ -8031,6 +8031,34 @@ impl Canvas {
         (read, written)
     }
 
+    /// For a canvas put aside (kept for undoing a crop): the layers `ids` parked and what is kept
+    /// only to be quick let go, so it takes little GPU memory beside the canvas in use. All comes
+    /// back as it is next drawn. A layer that can't be read keeps its texture; nothing is done on a
+    /// device with no budget for textures, or while work waits.
+    pub fn put_aside(&mut self, gpu: &Gpu, ids: &[LayerId]) {
+        if self.resident_budget == 0 || self.active.is_some() || !self.ops.is_empty() {
+            return;
+        }
+        for &id in ids {
+            if !self.layers.contains_key(&id) {
+                continue;
+            }
+            if !self.parked.contains_key(&id) {
+                let Ok(pixels) = self.read_layer(gpu, id) else { continue };
+                let pictures = Pictures::of(&pixels, self.width, self.height);
+                self.parked.insert(id, Parked::of(&pixels, self.width, pictures.bounds));
+                self.transient.remove(&id);
+                self.pictures.insert(id, pictures);
+            }
+            self.layers.remove(&id);
+        }
+        self.pack_history_now(gpu);
+        self.let_go_caches(false);
+        self.remake = None;
+        self.dirty = self.full();
+        self.let_go_of_spares();
+    }
+
     /// Parks the layers needed least lately until the textures fit the budget, keeping those
     /// worked on (and what they are clipped to); none while the composite isn't made around
     /// pictures of the others.
