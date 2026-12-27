@@ -7829,7 +7829,10 @@ impl Canvas {
     /// with a texture of its own; empty if every one is parked and empty).
     fn painted(&self, layers: &[LayerId]) -> IRect {
         layers.iter().fold(IRect::EMPTY, |r, id| {
-            match self.pictures.get(id).filter(|_| !self.layers.contains_key(id)) {
+            // (a layer on the GPU with its compressed copy still kept is unchanged since that was
+            // made: a write lets both go, so the copy's bounds are its own)
+            let known = !self.layers.contains_key(id) || self.parked.contains_key(id);
+            match self.pictures.get(id).filter(|_| known) {
                 Some(p) => p.bounds.map_or(r, |b| r.union(b)),
                 None => self.full(),
             }
@@ -7856,7 +7859,15 @@ impl Canvas {
             }
             // a mask changes how its layer shows, wherever that paints
             let of = doc.layer(b.0).filter(|l| l.kind == LayerKind::Mask).and_then(|l| l.parent).unwrap_or(b.0);
-            area = area.union(self.painted(&item_layers(doc, of)).intersect(full));
+            let paints = self.painted(&item_layers(doc, of)).intersect(full);
+            log::info!(
+                "layer {:?} hidden or shown paints within {}% of the canvas (on the GPU {}, compressed copy {})",
+                b.0,
+                percent_of(paints, full),
+                self.layers.contains_key(&of),
+                self.parked.contains_key(&of)
+            );
+            area = area.union(paints);
         }
         area
     }
@@ -13324,6 +13335,15 @@ impl Canvas {
             caches.above_was = above_was.clone();
             caches.above_stale = IRect::EMPTY;
             remake_above = false;
+        }
+        if remake_below || remake_above {
+            log::info!(
+                "caches to remake: below {} (same items {}), above {} (same items {})",
+                remake_below,
+                caches.below_items == below_items,
+                remake_above,
+                caches.above_items == above_items
+            );
         }
         // moved up the stack: what the picture below was made of is still below, unchanged, and only
         // the items between are composited onto it (the result as the whole remade, bit for bit)
