@@ -3096,7 +3096,10 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                 }
             }
             opening = false
-            start(s, store.newFolder(galleryDir), brushesLoaded = true)
+            val folder = store.newFolder(galleryDir)
+            // the stroke log is on from the start, as for a canvas of the screen's size
+            runCatching { File(File(folder, "timelapse").apply { mkdirs() }, "strokes-on").createNewFile() }
+            start(s, folder, brushesLoaded = true)
             timeLapse?.settings = p.timeLapse
             startedNew()
         }
