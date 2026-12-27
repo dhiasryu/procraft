@@ -1,0 +1,1187 @@
+RENCANA SOLUSI SEMUA BUTIR BELUM SELESAI PHILIA KANVAS
+=======================================================
+Tanggal      : 2026-12-27
+Repo/branch  : dhiasryu/procraft - Philia-kanvas-New-UI
+Pangkal      : commit e94e62495 (setelah perbaikan crop/image size 2026-12-27)
+Sifat berkas : RENCANA SOLUSI, bukan perubahan kode aplikasi.
+Acuan utama  : docs/plans/philia-kanvas-todo.md bagian 3 (Daftar kerja per fase)
+Acuan lain   : docs/plans/philia-kanvas-ui-parity-plan.md, docs/plans/philia-kanvas-fase9-plan.md,
+               docs/plans/philia-kanvas-memory-plan.md, optimasi.txt, timelapse.txt,
+               rencana-timelapse-stroke.md, catatan/fase-*.md, AGENT.md, CLAUDE.md.
+Audiens      : AI lain atau Ias yang melanjutkan pekerjaan di branch ini.
+
+CATATAN KEJUJURAN
+-----------------
+1. Semua fakta kode di bawah dicek ke berkas repo saat dokumen ini ditulis. Nama berkas dan fungsi
+   disebut. Nomor baris tidak dijamin tetap; cari dengan nama fungsi.
+2. Tidak ada kode aplikasi yang diubah dalam tugas ini. Yang ditambah hanya solusi.txt.
+3. Solusi yang menyentuh engine Rust (crates/*) atau shader WAJIB meminta izin Ias lebih dulu.
+   Sesuai AGENT.md dan rencana fase 9: "Engine tidak diubah tanpa permintaan terpisah".
+   Butir yang butuh engine ditandai [BUTUH IZIN ENGINE].
+4. Jangan menyalin kode, smali, shader, tekstur, atau biner dari apk-artwork. Ambil gagasan dan
+   perilaku yang terlihat saja. Aset terenkripsi apk-artwork TIDAK boleh dibuka.
+5. Tidak ada kompilator lokal yang dijamin. Pemeriksaan sah = build CI .github/workflows/philikanvas.yml
+   hijau + uji HP oleh Ias. Job "Rust" di ci.yml sudah merah sejak lama (format + clippy + tes lama);
+   lihat SOL-8-4 untuk membereskannya agar tes Rust bisa dipakai sebagai bukti.
+6. Tanda [BELUM-TERBUKTI] berarti perlu dicek di HP atau perlu dibaca ulang dari apk-artwork.
+
+BAGIAN 0 - ATURAN KERJA DAN DEFINISI SELESAI
+---------------------------------------------
+0.1 Satu butir = satu perubahan kecil = satu commit = satu build. Jangan gabung banyak butir.
+0.2 Sebelum mengubah: baca ulang berkas yang disebut di butir itu, cek siapa pemakai fungsi.
+0.3 Sesudah mengubah:
+    a. Cek kurung/kurung kurawal seimbang pada file Kotlin yang diubah.
+    b. Push ke branch Philia-kanvas-New-UI memakai cloud_git (jangan plain git push; gagal auth).
+    c. Jangan push dua kali berdekatan (push baru membatalkan build yang sedang jalan).
+    d. Jangan poll/ tunggu build; lapor ke Ias.
+0.4 Setiap butir selesai: tambah entri DI BAWAH catatan/fase-X.md, centang butir di
+    docs/plans/philia-kanvas-todo.md (ganti [ ] jadi [x], atau [~] bila baru dicoba sebagian).
+0.5 Selesai per butir UI = CI hijau + sudah dicoba di HP + screenshot berdampingan di
+    docs/screenshots/philia (nama sama dengan docs/screenshots/asli) dan daftar di
+    docs/screenshots/README.md. Bila belum dicoba HP, tulis jujur "belum dites di HP".
+0.6 Engine Rust: tanpa unwrap/expect/panic/indexing di luar tes (clippy.toml). Fungsi bantu
+    di luar blok #[uniffi::export] supaya tidak ikut terekspor ke Kotlin.
+0.7 Bahasa UI: Inggris (bahasa Philia Kanvas). Jangan pakai teks Mandarin apk-artwork.
+0.8 Jangan adaptasi: iklan, VIP/member, pembayaran, akun online/server. Tombol VIP disembunyikan.
+0.9 Alur kerja yang disetujui: cek apk-artwork dulu (layout XML, values, smali) baru tanya Ias
+    atau minta screenshot bila kurang. Jangan menebak dari screenshot lebih dulu.
+
+PETA BUTIR BELUM SELESAI -> SOLUSI
+----------------------------------
+Fase 4a
+  [ ] Tool Willow Leaf, Animation, Import, 3D masih "not available yet" ......... SOL-4a-1
+  [~] Ikon Symmetry/Guides tebakan; ikon Shape kotak ............................. SOL-4a-2
+  [ ] Mode lain top bar (bg_left_view), varian terang belum dicek ............... SOL-4a-3
+  [ ] Bandingkan screenshot lengkap setelah build bersih ........................ SOL-4a-4
+
+Fase 4b
+  [ ] Baris redup: Ribbon, Count (Render), Apply per nib, Flow smoothing,
+      Brush engine, Hollow opacity independent, Shape assist color .............. SOL-4b-1
+  [ ] Hollow, Depth, Brightness belum untuk smudge dan cat basah ................ SOL-4b-2
+  [ ] Parameter apk-artwork belum dipetakan konverter ........................... SOL-4b-3
+  [ ] Bentuk/grain kuas masih stand-in ........................................... SOL-4b-4
+  [ ] Willow Leaf jenis kuas sendiri, butuh engine .............................. SOL-4b-5
+  [ ] Kecil: kartu preview, grafik Roundness, Get Brushes, ikon set ............. SOL-4b-6
+  [ ] Uji impor .brush/.brushset setelah semua perubahan ........................ SOL-4b-7
+  [ ] Saran repo privat ......................................................... SOL-4b-8
+
+Fase 4c
+  [ ] Bentuk/tata letak panel ala view_palette_quse, ColorSettingView,
+      gradien; sisa: picker 300dp, centang default, menu set, ikon tetes,
+      halaman setelan warna layout_quse_setting ................................. SOL-4c-1
+
+Fase 4d
+  [~] Mask di samping layer induk: perlu dicoba HP; ikon tautan layer_mask_link . SOL-4d-1
+  [~] Daftar ikut menggulung saat layer diseret (belum dikonfirmasi) ............ SOL-4d-2
+  [~] Tombol + untuk layer plugin dan filter layer (belum dites) ................ SOL-4d-3
+  [ ] Angkat layer ke luar panel; jepit dua baris untuk gabung .................. SOL-4d-4
+  [ ] Panel riwayat (cek apakah engine punya daftar riwayat) .................... SOL-4d-5
+  [ ] Unify layer visibility (masih redup) ...................................... SOL-4d-6
+  [~] Disable/Enable mask dan menu setelan folder (belum dites) ................. SOL-4d-7
+
+Fase 4e
+  [~] Gradient: titik warna tengah (dibuat 26-12, belum dites) .................. SOL-4e-1
+  [ ] Gradient: eyedropper di panel warna, dialog panduan ....................... SOL-4e-2
+  [ ] Seleksi: pilihan "Brush" seperti app asli (cek engine) .................... SOL-4e-3
+  [ ] Transformasi: tombol "Create canvas" (cek New layer) ...................... SOL-4e-4
+  [ ] Tes Rust lasso lama disesuaikan ........................................... SOL-4e-5
+  [ ] Transformasi terasa lambat (Fase 9) ....................................... SOL-4e-6
+
+Fase 4f
+  [ ] FilterActivity, layout_filter_setting, layout_filter_pattern ............. SOL-4f-4
+  Masalah terbuka dari catatan/fase-4f.md:
+  - Mode kuas filter tidak bekerja .............................................. SOL-4f-1
+  - Chromatic Displace belum ada Angle .......................................... SOL-4f-2
+  - 7 filter + HSB contrast + Color Balance luminance + impor/ekspor gradien .... SOL-4f-3
+
+Fase 4g
+  [~] Panel teks gaya apk-artwork (dibuat 25-12, belum dites) ................... SOL-4g-1
+
+Fase 4h
+  [~] layout_symmetry_setting (dibuat, belum dites) ............................. SOL-4h-1
+  [ ] layout_perspective_setting ................................................ SOL-4h-2
+  [ ] liquefy_setting_view ...................................................... SOL-4h-3
+  [ ] paint_pot_setting_layout .................................................. SOL-4h-4
+
+Fase 4i
+  [~] Bar animasi + tombol Animation selesai dan disetujui;
+      menu setelan animasi dikerjakan AI lain ................................... SOL-4i-5
+  [ ] layout_gif_setting, gif_make_view ......................................... SOL-4i-1
+  [ ] ReplayActivity + replay/timelapse sistem log goresan ...................... SOL-4i-2
+  [ ] layout_export_popwindow ................................................... SOL-4i-3
+  [ ] Tombol Import (cek ulang) ................................................. SOL-4i-4
+
+Fase 4j
+  [ ] 3D hanya bila engine mendukung; sumber layout_preview_3d,
+      top_3d_setting_view ....................................................... SOL-4j-1
+
+Fase 5
+  [ ] Semua layar di plan 3.6; tema manual terang/gelap di sini ................. SOL-5-1
+
+Fase 6 & 7
+  Dilewati/ditunda oleh Ias 26-12 ............................................... SOL-6-7
+
+Fase 8
+  [ ] Perbaikan dari ProCraft v0.0.9-beta ....................................... SOL-8-1
+  [ ] Sisa tebakan Fase 2 (Sort, Use Guide, folder, mode pilih, drawer, cari) .... SOL-8-2
+  [ ] Hapus bar kuno Chrome.kt (PAINT_FRAME), SliderPanel lama .................. SOL-8-3
+  [ ] Verifikasi akhir + tes Rust yang belum pernah dijalankan ................. SOL-8-4
+  [ ] Opsi persen -> piksel konsisten di semua panel nilai ...................... SOL-8-5
+
+Fase 9
+  [ ] Belum dimulai; butuh izin Ias untuk ubah engine ........................... SOL-9-1
+
+Lampiran
+  Analisis crop/resize/DPI terakhir (bukan butir todo, bahan Fase 9) ............ LAMPIRAN A
+
+URUTAN KERJA YANG DISARANKAN
+----------------------------
+Gelombang 0 (tanpa engine, kecil, membereskan yang rusak/belum pasti):
+  SOL-4f-1 (mode kuas), SOL-4e-5 (tes lasso), SOL-4i-4 (Import), SOL-4a-1 (wiring 3D + Update todo
+  Animation/Import), SOL-4e-4 (cek Create canvas), uji HP butir [~]: SOL-4d-1, SOL-4d-2, SOL-4d-3,
+  SOL-4d-7, SOL-4e-1, SOL-4g-1, SOL-4h-1.
+Gelombang 1 (UI tanpa engine, cepat terlihat):
+  SOL-4c-1, SOL-4d-1 ikon tautan, SOL-4d-4, SOL-4f-4, SOL-4h-2/3/4, SOL-4i-1/3, SOL-4a-2/3/4,
+  SOL-4b-6, SOL-5-1 bertahap.
+Gelombang 2 (butuh izin engine):
+  SOL-4d-5 (riwayat), SOL-4e-2/3, SOL-4f-2/3, SOL-4b-1/2/5, SOL-4i-2 (log goresan), SOL-4j-1
+  (cek API 3D), SOL-5-1 watermark/template.
+Gelombang 3 (Fase 8 Polish): SOL-8-1..8-5.
+Gelombang 4 (Fase 9): SOL-9-1 + LAMPIRAN A, satu langkah satu izin.
+
+===============================================================================
+BAGIAN 1 - SOLUSI RINCI PER FASE
+===============================================================================
+
+--- FASE 4a ---
+
+SOL-4a-1: Tool Willow Leaf, Animation, Import, 3D
+  Keadaan kode:
+  - ui/PaintChrome.kt enum BarTool. BarTool.run: IMPORT sudah memanggil importPicture (dipasang
+    di PaintChrome dari pemilih gambar), ANIMATION sudah memanggil vm.changeAnimationAssist(...)
+    dan bar animasi sudah disetujui Ias. Jadi Animation dan Import kemungkinan sudah selesai;
+    tinggal dicek dan centang todo. LEAF dan THREE_D masih vm.showNotice("... not available yet").
+  - Engine 3D sudah ada: crates/core/src/scene3d.rs, crates/gpu/src/scene.rs, CanvasViewModel
+    punya modelOpen, openModel, LightingStudio, ActionsPanel punya tab 3D (ModelTabs,
+    ActionsPanel.kt sekitar baris 139/534). Jadi THREE_D TIDAK butuh engine baru, hanya disambung.
+  - Willow Leaf: perlu dicek dulu perilaku aslinya di apk-artwork (ikon ic_liuyebi, string/kelas
+    daun willow di smali; lihat rencana 4b-5). Bila ternyata cuma kuas bentuk daun, bisa lewat
+    kuas bawaan; bila jenis goresan sendiri, catat butuh engine.
+
+  Langkah:
+  1. Import: uji tombol Import di HP: pilih PNG/JPG -> masuk ke kanvas atau karya baru. Cek juga
+     impor dari galeri. Bila jalan, centang butir "Import" di todo (4a dan 4i) dan tulis di catatan.
+  2. Animation: uji tombol Animation: ketuk -> bar animasi muncul/hilang, ikon menyala. Bila
+     jalan, centang butir 4a "Animation".
+  3. 3D: di BarTool.run ganti cabang THREE_D dari showNotice menjadi membuka halaman 3D milik
+     ActionsPanel/model. Cari di CanvasViewModel fungsi yang membuka panel Actions versi 3D
+     (vm.modelOpen sudah ada; ActionsPanel.kt punya ModelTabs/M 3D tab). Bila belum ada fungsi
+     publik, tambah di CanvasViewModel: `fun openModelPanel() { /* panel = Panel.ACTIONS + tab 3D */ }`
+     atau buka halaman 3D yang sama dengan Actions > 3D. Untuk karya 2D tanpa model, buka halaman
+     3D yang menjelaskan "Create 3D canvas from layers" / pilih model (pakai ui yang sudah ada di
+     ActionsPanel model page). Jangan bikin UI baru bila halaman Actions 3D sudah lengkap.
+     Bila ada bagian 3D yang belum ada mesinnya (keyframe, kamera), tampilkan redup + pesan
+     "needs engine", jangan showNotice global.
+  4. Willow Leaf: kerjakan bersama SOL-4b-5. Sementara tetap tampil pesan jelas
+     "Willow Leaf needs the brush engine" (bukan not available yet yang umum).
+  Uji/terima:
+  - Ketuk 3D membuka halaman 3D (bukan pesan). Ketuk Import membuka pemilih dan memuat gambar.
+    Ketuk Animation menyalakan bar animasi. Willow Leaf punya perilaku jelas (jalan atau ditandai
+    butuh engine di todo).
+  - Tambah catatan di catatan/fase-4a.md; centang butir yang sudah terbukti di todo.
+
+SOL-4a-2: Ikon Symmetry, Guides, Shape
+  Keadaan: ic_symmetry_lock dan ic_persp_grid hanya tebakan; Shape digambar kotak karena tidak
+  ada berkas ikon (catatan/fase-4a.md).
+  Langkah:
+  1. Bandingkan screenshot asli docs/screenshots/asli (f4a-*) untuk tombol Symmetry/Guides/Shape.
+     Cari di apk-artwork/res/mipmap-xxhdpi dan public.xml ikon yang cocok (mis. ic_hori sudah
+     dipakai untuk Symmetry; cari ikon shape/persp/symmetry lain).
+  2. Bila berkas ikon ada: salin ke android/philikanvas/src/main/res/mipmap-xxhdpi (cek daftar
+     salin di android/settings.gradle.kts; ikon apk yang disalin memakai awalan apk_ atau daftar
+     tertentu). Ganti referensi di PaintChrome.kt (BarTool icon) dan menu tool.
+  3. Bila tidak ada berkas: gambar vektor baru bergaya sama (24 grid) di ui/Icons.kt (PcIcons)
+     lalu pakai di PaintChrome, hapus kotak gambar tangan.
+  Uji/terima: screenshot berdampingan; ikon sama bentuk/ketebalan; tidak ada kotak kosong.
+  Risiko: rendah. Izin engine: tidak.
+
+SOL-4a-3: Mode lain top bar (bg_left_view) dan varian terang
+  Keadaan: bar atas baru (PaintChrome.kt) punya mode standar; layout asli activity_paint +
+  layout_paint_top_setting punya varian tampilan (bg_left_view). Varian terang sudah sebagian
+  (catatan 26-12: tepi bar, slider S/O).
+  Langkah:
+  1. Baca activity_paint.xml dan layout_paint_top_setting.xml: cari semua id berawalan bg_left_view
+     / mode top bar (mis. tampilan kiri/kanan, widget undo/redo, garis). Daftar varian.
+  2. Cari state yang mengatur mode itu di smali PaintActivity (toggle tombol / setting
+     "UI di kanan" / left-handed). Cocokkan dengan prefs/engine yang sudah ada (SettingsActivity
+     punya orientasi? cek CanvasViewModel prefs).
+  3. Pasang varian yang belum ada di PaintChrome (posisi bar kiri/kanan atau bentuk tombol).
+     Pastikan mode terang: cek setiap warna memakai getter Pc.light, bukan warna tetap.
+  4. Uji di HP mode gelap dan terang (pengaturan sistem), plus tombol kiri/kanan bila ada.
+  Uji/terima: screenshot 2 tema berdampingan dengan acuan; tidak ada teks/ikon hilang kontras.
+  Risiko: rendah-sedang.
+
+SOL-4a-4: Bandingkan screenshot lengkap setelah build bersih
+  Langkah:
+  1. Setelah gelombang 0-1 fase 4a, pasang build CI terbaru di HP.
+  2. Ambil screenshot: editor default gelap, terang, menu tool, panel Customize, panel preset
+     ukuran/opacity, bar dengan semua tool aktif.
+  3. Simpan docs/screenshots/philia dengan nama pasangan docs/screenshots/asli; perbarui
+     docs/screenshots/README.md bagian Fase 4a; catat selisih yang tersisa di todo/catatan.
+  Uji/terima: daftar screenshot README terisi; selisih dicatat jujur.
+
+--- FASE 4b ---
+
+SOL-4b-1: Tujuh baris redup di setelan kuas  [BUTUH IZIN ENGINE untuk sebagian]
+  Keadaan: ui/PaintBrushPages.kt memuat baris ARow.Missing: "Ribbon" (Line), missingSlider("Count")
+  (Render), "Apply per nib" (Color), "Flow smoothing" (Pressure), "Brush engine" (Attributes),
+  "Hollow opacity independent" (Tip), seksi "Shape assist color" (Color, switchMissing).
+  Engine: kunci kuas di crates/engine/src/studio.rs, brush.rs, stroke.rs, preview.rs; shader
+  stamp.wgsl/composite.wgsl (cari di crates/gpu/src/shaders atau crates/gpu/assets; cek glob).
+  Penanganan tiap baris (urut dari yang paling murah):
+  a. Flow smoothing:
+     - Arti: menghaluskan nilai flow/tekanan antar titik goresan (EMA).
+     - Engine: tambah Brush setting "flow_smoothing" (0..1) di brush.rs/studio.rs; di stroke.rs
+       StrokeBuilder saat menghitung opacity stamp, campur nilai baru dengan nilai sebelumnya:
+       f = f_prev + (f_raw - f_prev) * (1 - k) / atau sesuai arah; simpan state per stroke.
+     - UI: ganti missingToggle("Flow smoothing") jadi s("flow_smoothing", "Flow smoothing").
+     - Tes: goresan dengan tekanan berubah tiba-tiba -> derajat opacity tanpa lonjakan; bandingkan
+       nilai tanpa/ dengan (0 = sama persis).
+  b. Hollow opacity independent:
+     - Arti: opacity bagian tengah lubang tidak ikut opacity keseluruhan.
+     - Engine: sekarang hollow & hollow_opacity dikirim di byte atas tip_kind (catatan 4b).
+       Tambah bit baru di byte itu untuk "hollow_independent" (pastikan masih ada bit bebas; cek
+       stroke.rs/StrokeStyle dan stamp.wgsl). Di shader: bila bit on, alpha tengah = hollow_opacity
+       (tanpa dikali opacity), bukan opacity*hollow_opacity.
+     - UI: ganti missingToggle dengan t("hollow_opacity_independent", "Hollow opacity independent",
+       enabledBy = "hollow_opacity" to 1) atau sesuai perilaku asli.
+     - Tes: kuas hollow dengan opacity 50%, hollow opacity 50%: tengah harus 50% bukan 25%.
+  c. Count (Render):
+     - Cek dulu di apk-artwork/BRUSH_SETTINGS_KEY.md dan hasil dekode brushesDefaultJson: ada
+       beberapa "count"; cari key render (bukan scatter "count" yang sudah ada di Line). Pastikan
+       arti: jumlah lapis/stamp per titik saat render.
+     - Engine: bila arti = ulang stamp N kali di posisi sama dengan offset/seed berbeda, tambah
+       setting "render_count" (0..1 atau jumlah) dan loop di stroke.rs; bila arti lain, tulis
+       temuan dulu, jangan menebak.
+     - UI: ARow.Slider("render_count", "Count", Shown.COUNT).
+  d. Apply per nib:
+     - Engine: warna dinamis (hue/sat/lightness/secondary) sekarang dihitung per goresan; opsi
+       "per nib" menghitung ulang per titik/stamp (termasuk nib kedua kuas ganda). Tambah setting
+       "color_apply_per_nib"; di stroke.rs saat membuat stamp, panggil perhitungan warna per
+       stamp bila on. Hanya Paint/Erase; catat bila smudge/wet belum.
+     - UI: ganti missingToggle("Apply per nib") jadi t("apply_per_nib", "Apply per nib").
+     - Tes: hue random per nib: tiap titik warna beda; per goresan: sama.
+  e. Brush engine:
+     - Cek arti di apk-artwork: kemungkinan pilihan tipe engine kuas asli. Di Philia sudah ada
+       pintu plugin "brush_engine" (crates/core/src/plugin_brushes.rs, hooks.rs, ActionsPanel
+       plugin). Solusi: ubah baris jadi ARow.Pick("brush_engine", "Engine", ...) yang memuat
+       "Default" + nama engine plugin yang aktif; bila Engine plugin dipilih, kuas diproses lewat
+       plugin (sudah ada jalur plugin brush engine) — bila belum bisa menyatu dengan setelan
+       kuas, tampilkan nilai "Default" saja dan kunci redup dengan label jelas. Jangan biarkan
+       baris terlihat bisa diklik tapi tidak bekerja.
+  f. Shape assist color:
+     - Cek arti di apk-artwork (string/brush JSON). Dugaan: warna penuntun saat Shape/QuickShape.
+     - Bila arti = warna garis bantu QuickShape: tambah setting "assist_color" (warna) + toggle
+       seksi; engine quickshape/guide memakai warna itu saat menggambar penuntun (crates/core/src/
+       quickshape.rs, guide.rs, gpu guide). UI: ARow picker warna di seksi.
+     - Bila belum jelas: minta screenshot Ias; tetap redup dengan keterangan yang benar.
+  g. Ribbon (paling besar, kerjakan terakhir):
+     - Arti: goresan digambar sebagai pita bersambung antar titik (bukan tumpukan cap), lebar
+       mengikuti tekanan/ukuran.
+     - Engine: tambah mode ribbon di StrokeBuilder (stroke.rs): kumpulkan vertex kiri/kanan tiap
+       sampel, buat triangle strip; GPU: shader/pipeline baru di crates/gpu/src/canvas.rs +
+       shader (ikuti cara goresan cap digambar; cek stroke_* shader). Simpan sebagai opsi
+       "ribbon" yang default mati; Paint/Erase dulu, smudge/wet nanti.
+     - UI: ganti missingToggle("Ribbon") dengan t("ribbon", "Ribbon").
+     - Tes: garis lurus, lingkaran, tekanan naik-turun; bandingkan dengan mode cap; tidak bocor
+       di sambungan; undo satu langkah.
+  Uji/terima tiap baris: baris tidak redup; nilai tersimpan di kuas (simpan-impor ulang tidak
+  hilang); preview goresan mengikuti; ada tes Rust untuk engine; di HP dicoba Ias.
+  Risiko: Ribbon & Apply per nib sedang-tinggi; sisanya rendah.
+  Izin: a,b,c,d,f,g mengubah engine -> minta izin Ias sekali untuk paket 4b.
+
+SOL-4b-2: Hollow, Depth, Brightness untuk smudge dan cat basah  [BUTUH IZIN ENGINE]
+  Keadaan: catatan 4b: hollow/hollow_opacity di stamp.wgsl berlaku Paint/Erase; wet_depth dan
+  burnt_brightness di composite.wgsl juga belum untuk smudge/cat basah.
+  Langkah:
+  1. Cari jalur style smudge & wet di crates/engine/src/stroke.rs (StrokeStyle::for_brush dan
+     varian smudge/wet) dan shader yang dipakai (stamp.wgsl / composite.wgsl / wet).
+  2. Pastikan field hollow*, wet_depth, burnt_brightness disalin ke style smudge/wet.
+  3. Di shader, terapkan rumus yang sama pada jalur smudge/wet (smudge mengambil warna dari layer,
+     jadi "hollow" mengurangi kekuatan ambil di tengah; depth/brightness mengatur tepi cat).
+  4. Tes Rust: goresan smudge/wet dengan nilai 0 vs 1 menghasilkan piksel berbeda di tengah/tepi;
+     Paint/Erase tidak berubah (regresi).
+  5. Catat di todo bahwa butir selesai setelah diuji HP.
+
+SOL-4b-3: Parameter apk-artwork yang belum dipetakan konverter
+  Keadaan: tools/convert.py + tools/names.py membaca 18 paket apk-artwork dan menulis set Philia.
+  Yang belum dipetakan: kuas ganda, cat basah, tepi (border/strokeBru), warna acak, texOffset*,
+  rgbToAlpha, blendType, dan sejenisnya. Tekanan/jitter masih perkiraan.
+  Langkah:
+  1. Buka apk-artwork/BRUSH_SETTINGS_KEY.md dan hasil dekode JSON (brushesDefaultJson) untuk
+     daftar lengkap key. Bandingkan dengan kunci yang dikenal crates/engine/src/studio.rs dan
+     brush.rs (cari "setting(").
+  2. Buat laporan otomatis: tambah opsi di tools/convert.py (mis. `--report`) yang mencetak
+     daftar key yang tidak punya pemetaan + jumlah kuas terdampak. Simpan ringkasan di
+     docs/stock-brushes.md.
+  3. Untuk tiap key yang engine sudah punya (mis. dual brush/second, wet*, grain offset, blend
+     mode): tambah pemetaan di convert.py. Untuk yang belum punya: tulis di daftar "butuh engine"
+     di todo/catatan, jangan dikarang nilainya.
+  4. Ulangi konversi:
+     `python3 tools/convert.py android/philikanvas/src/main/assets/brushes`
+     lalu bandingkan jumlah kuas/set (tetap 18 set, 232 kuas) dan build.
+  5. Tes hasil goresan: pilih 5 kuas yang terdampak, gambar di HP berdampingan dengan apk asli
+     (hanya perilaku, bukan menyalin aset). Catat selisih.
+  Uji/terima: laporan key tak terpetakan kosong atau terdokumentasi; tidak ada kuas yang
+  error impor; potongan JSON tersimpan benar.
+
+SOL-4b-4: Bentuk/grain kuas masih stand-in
+  Aturan: tekstur asli terenkripsi dan TIDAK akan dibuka (aset berbayar, repo publik).
+  Pilihan yang boleh: buat sendiri, atau impor .brush/.brushset yang boleh dipakai.
+  Langkah:
+  1. Buat 6-10 grain/shape baru sendiri (prosedural, lisensi repo) dalam ukuran kecil
+     (64-256 px, grayscale) di android/philikanvas/src/main/assets/brush_assets/ atau format
+     gambar kuas yang sudah dipakai brushfile Philia (cek crates/core/src/brush_pictures.rs dan
+     tools/convert.py cara set Philia menyimpan gambar).
+  2. Petakan grain/shape pengganti ke set yang paling mirip (mis. grain noise utk charcoal, grain
+     paper utk pencil) lewat convert.py. Jangan memakai nama aset apk-artwork.
+  3. Uji impor dan goresan; catat di docs/stock-brushes.md asal aset.
+  Uji/terima: semua kuas punya gambar; tidak ada aset apk-artwork yang disalin; lisensi jelas.
+
+SOL-4b-5: Willow Leaf  [BUTUH IZIN ENGINE]
+  Langkah:
+  1. Selidik apk-artwork: cari kelas/string daun willow (ikon ic_liuyebi, layout/dialog liuyebi,
+     folder assets/brushpkgs yang terkait). Catat perilaku: bentuk goresan, mode (paint/erase),
+     popup pengaturan yang muncul.
+  2. Bila perilaku = kuas bentuk daun biasa: buat set kuas bawaan baru (produksi sendiri) memakai
+     engine yang ada (shape tip, rotation, scatter) dan hubungkan BarTool.LEAF ke kuas itu.
+  3. Bila perilaku = mode tersendiri (mis. menyapu daun lalu mengisi): tambah tool/mode di
+     stroke.rs+shader; UI mengikuti popup asli; tandai butuh izin engine.
+  4. Uji goresan dan undo; tambah ke todo bagian 4a/4b.
+
+SOL-4b-6: Butir kecil panel kuas
+  a. Kartu preview: cek StudioControl.PreviewCard di PaintBrushControls.kt; samakan gambar,
+     ukuran, latar kotak-kotak dengan screenshot asli (f4b-*). Uji preview mengikuti ukuran.
+  b. Grafik Roundness: sekarang masih StudioControlView lama. Buat komponen gambar kurva
+     roundness (seperti PressureCurve) di PaintBrushControls.kt; ikat ke kunci roundness yang
+     sudah ada (roundness, pressure_roundness, tilt_roundness). Uji ubah slider -> grafik berubah.
+  c. Get Brushes: di PaintBrushPanel.kt tombol memanggil showNotice("Get Brushes is not available
+     yet"). Karena repo tanpa toko online, ubah aksi menjadi membuka impor berkas kuas
+     (vm.pickBrushFile) dengan teks "Import brushes" atau pesan "Get Brushes needs an online
+     store; import a .brush file instead" dan aksi impor. Jangan bikin toko palsu.
+  d. Ikon set: panel kuas butuh ikon set kecil. Cek apk-artwork drawable/mipmap set; bila tidak
+     ada yang jelas, buat ikon vektor sederhana (folder/brush) di PcIcons dan pakai di kolom set.
+
+SOL-4b-7: Uji impor .brush/.brushset setelah semua perubahan
+  Langkah:
+  1. Kumpulkan berkas uji legal (buat sendiri / contoh terbuka): .brush, .brushset, .gbr/.kpp
+     bila didukung impor (cek daftar di ui/PaintBrushPanel picker mime dan core brush_files.rs).
+  2. Uji di HP: impor, nama set/kuas muncul, gambar goresan jalan, setelan kuas terbuka, hapus
+     set, restart app data tetap ada.
+  3. Bila ada tes Rust brushfile yang relevan, jalankan (lihat SOL-8-4 cara).
+  4. Tambah hasil di catatan/fase-4b.md dan centang butir.
+
+SOL-4b-8: Saran repo privat
+  Bukan pekerjaan kode. Catat saja di SIGNING.md/AGENT.md bila Ias setuju. Jangan ubah visibilitas
+  repo sendiri. (Selesai bila Ias memutuskan.)
+
+--- FASE 4c ---
+
+SOL-4c-1: Sisa tata letak panel warna
+  Keadaan: ui/ColorPanel.kt sudah: panel sisi bar kiri 310dp, 4 tab (Disc, Classic, Palettes,
+  Value, Harmony), menu bentuk, tombol +, Memory colours/Base colours. Belum: picker tinggi
+  300dp asli, centang "Basic colours (default)", menu "..." per set di tab Palettes, ikon tetes,
+  halaman setelan warna layout_quse_setting.
+  Langkah:
+  1. Baca apk-artwork/res/layout/view_palette_quse.xml, layout_quse_setting.xml,
+     layout_quse_type_switch_setting.xml, palette_type_layout.xml + string terkait.
+  2. Picker 300dp: di ColorPanel.kt sesuaikan tinggi area picker (sekarang 260dp kompak) dengan
+     batas 300dp seperti ColorPickerView; cek panel masih muat di tinggi layar HP (lihat
+     navigationBarsPadding/tinggi tersedia) dan tetap menggulir bila kurang.
+  3. Centang default & menu set: di tab Palettes (daftar set) tambah baris "Basic colours
+     (default)" dengan checkbox (mengatur apakah set bawaan ikut ditampilkan/diedit; cek arti di
+     smali/string), dan menu tahan/..." per set: Rename, Duplicate, Delete, Clear (pakai fungsi
+     palet yang sudah ada di CanvasViewModel; jangan bikin penyimpanan baru bila sudah ada
+     palette prefs).
+  4. Ikon tetes: tombol eyedropper di panel warna memanggil alur pipet yang sudah ada
+     (vm.toggleEyedropper / pickNext) supaya hasil ambil masuk ke warna utama; cek apakah perlu
+     menutup panel saat memilih.
+  5. Halaman setelan warna: buat sheet/panel `ColorSettingsPanel` memakai layout_quse_setting:
+     mode HSV/RGB (sudah ada di Value), long-press ambil warna, sensitivitas, reset opacity saat
+     ambil warna, tambah memori, warna global. Yang sudah ada di vm/prefs -> sambungkan; yang
+     butuh engine -> redup + "needs engine". Jangan mengarang pilihan yang tidak ada di layout.
+  6. Ikon menu masuk ke halaman ini: letakkan tombol gerigi di header panel warna (cek layout asli
+     apakah ada; bila tidak ada di layout, jangan tambah; buka lewat menu tahan tab).
+  Uji/terima: screenshot berdampingan tiap tab; semua pilihan tersimpan setelah app dibuka ulang;
+  tombol tetes mengambil warna kanvas dengan benar.
+
+--- FASE 4d ---
+
+SOL-4d-1: Folders: ikon tautan mask + uji HP
+  Langkah:
+  1. Salin ikon apk-artwork/res/mipmap-xxhdpi/layer_mask_link*.png (6 berkas: layer_mask_link,
+     layer_mask_link1, _gray, _gray1, _white, _white1) ke
+     android/philikanvas/src/main/res/mipmap-xxhdpi; cek android/settings.gradle.kts apakah ada
+     daftar salin otomatis dengan prefix (bila perlu tambah pola layer_mask_link*).
+  2. Di ui/PaintLayerRow.kt, gambar ikon tautan di antara thumbnail layer induk dan thumbnail mask
+     (seperti item_layer.xml: layer_mask_link 5dp margin, lalu cv_mask_image 49dp). Pilih selector
+     gray/white mengikuti tema; bisa diketuk untuk link/unlink mask bila engine punya (cek
+     LayerOption/MASK di core; bila belum ada unlink, tampilkan saja dan catat butuh engine).
+  3. Uji di HP skenario catatan 4d: mask tampil di samping induk, ketuk mask = melukis di mask,
+     tahan = mati/nyala, seret layer bermask ke folder.
+  4. Perbarui catatan/fase-4d.md; centang [~] mask bila lolos.
+
+SOL-4d-2: Daftar ikut menggulung saat layer diseret
+  Keadaan: catatan 26-12 sudah dibuat (PositionInWindow / jarak gulung), belum dikonfirmasi.
+  Langkah: uji di HP dengan 30+ layer: tahan baris, seret ke tepi atas/bawah dalam panel, tahan
+  di tepi -> daftar menggulung terus, baris yang dipegang tidak hilang. Bila macet: cek
+  ui/PaintLayerPanel.kt cara pin baris dan ukur posisi jari vs scrollState; tambah jarak gulung
+  ke posisi jari (seperti saran catatan 4d). Bila lolos -> centang todo.
+
+SOL-4d-3: Tombol + layer plugin/filter
+  Langkah: uji di HP: ketuk + = layer biasa; tahan + = daftar layer plugin dan Filter Layer
+  (muncul hanya bila plugin ada). Pastikan tidak bentrok dengan menu + lama. Perbaiki bila menu
+  tertutup terlalu cepat atau ikon salah. Bila lolos -> centang.
+
+SOL-4d-4: Angkat layer ke luar panel + jepit dua baris untuk gabung
+  a. Angkat ke luar panel:
+     - Tentukan perilaku asli: baca smali layer manager apk-artwork untuk aksi saat baris
+       dilepas di luar panel (kemungkinan batal/pindah/duplikat) atau minta screenshot Ias.
+     - Bila hanya visual (baris terlihat terangkat melewati batas panel): gambar baris yang
+       dipegang di overlay di luar batas panel (Compose Popup/Box level akar, offset mengikuti
+       jari) sampai dilepas; lepas di luar panel = batal (kembali) kecuali smali mengatakan lain.
+     - Jangan ubah logika urutan yang sudah ada; pakai state drag yang sudah ada di
+       PaintLayerPanel.kt.
+  b. Jepit dua baris untuk gabung:
+     - Sudah ada di ui/LayersPanel.kt (panel lama): Modifier.pinchRows dan vm.mergeBetween(a, b)
+       (cari "pinchRows", "PINCH_MERGE", "mergeBetween").
+     - Pindahkan logika itu ke PaintLayerPanel.kt: pasang pada daftar baris, dengan pengukuran
+       posisi baris di window; panggil vm.mergeBetween saat dua baris dijepit rapat.
+     - Pastikan bendera pin state tidak dipakai bersamaan (LazyColumn/Column).
+  Uji: jepit 2 baris -> digabung dengan semua layer di antaranya, undo mengembalikan; lepas di luar
+  panel -> batal; tidak ada crash saat baris di tepi gulungan.
+
+SOL-4d-5: Panel riwayat (daftar undo)  [BUTUH IZIN ENGINE]
+  Keadaan: engine belum punya daftar riwayat. Yang ada: CanvasSession.undo()/redo() (kembalikan
+  nama langkah Option<String>), CanvasInfo.canUndo/canRedo. Tidak ada "undo_to".
+  Langkah:
+  1. Core (crates/core): tambah API riwayat ringan:
+     - `history_steps() -> Vec<String>`: nama langkah undo dari yang terbaru/terlama (pakai nama
+       yang sudah ada dari Canvas::redo_name_ahead / name_next_step; langkah tanpa nama = "Step N").
+     - `history_jump(index: u32) -> Option<String>`: ulang undo()/redo() sampai posisi index.
+       Hentikan dan kembalikan pesan bila sedang transform/adjust/liquify/selection freehand
+       terbuka (jangan merusak state itu). Batas aman: maksimum 256 langkah per panggilan.
+     - Implementasi di CanvasSession (lib.rs, di luar blok export untuk helper). Bila engine
+       hanya menyimpan nama di Canvas (crates/gpu/src/canvas.rs), tambah metode yang membaca
+       tumpukan step.
+     - Tes Rust: 5 goresan -> history_steps berisi 5 nama; jump ke index 2 -> piksel = setelah
+       2 goresan; jump ke 5 -> kembali penuh; langkah baru setelah undo memotong redo.
+  2. Kotlin: CanvasViewModel tambah `historySteps: List<String>`, `refreshHistory()`,
+     `historyJump(i)`, panggil refresh setelah undo/redo/aksi baru; tampilkan di panel baru
+     `ui/PaintHistoryPanel.kt` mengikuti layout/panel asli bila ada di apk-artwork (cari layout
+     history/undo list; bila tidak ada, desain panel daftar sederhana di atas panel layer:
+     tiap baris nama langkah, baris aktif ditandai, ketuk = lompat).
+  3. Bukanya: tombol/tab di PaintLayerPanel (atau tombol riwayat di top bar bila layout asli
+     punya). Jangan mengganti undo/redo tombol atas.
+  4. Jangka panjang: saat OPT-04 (undo ke disk) dikerjakan, API ini dipakai untuk daftar yang
+     bertahan setelah tutup; jangan simpan nama saja di Kotlin.
+  Uji: 20 langkah, lompat tengah/awal/akhir benar dan nama sesuai; app tidak nge-lag di 100
+  langkah; HP dicoba Ias. Risiko: sedang (state khusus), izin engine.
+
+SOL-4d-6: Unify layer visibility (masih redup)
+  Langkah:
+  1. Cari di apk-artwork layout/string/smali untuk aksi "unify visibility" (kemungkinan tombol di
+     kepala panel layer, ikon mata; arti: tampilkan semua layer dalam grup / gabungkan pengaturan
+     tampil). Catat perilaku pasti; minta screenshot bila ragu.
+  2. Engine: saat ini mungkin hanya ada toggleVisible per layer / solo (catatan 4d). Bila perlu
+     aksi "tampilkan semua layer di grup yang sama" atau "sembunyikan yang lain": tambah fungsi
+     core `unify_visibility(group)` memakai doc layer visibility + satu langkah undo.
+  3. Kotlin: tombol di PaintLayerPanel (head) memanggil fungsi itu; ikon dan status menyala
+     mengikuti state (bila relevan). Bila belum jelas, biarkan redup dengan label "needs engine".
+  Izin: engine.
+
+SOL-4d-7: Disable/Enable mask dan menu setelan folder (uji)
+  Keadaan: catatan 26-12: toggle dan menu folder dibuat, belum dites.
+  Langkah: uji di HP: (a) buka setelan mask layer -> Disable mask/Enable mask mengganti
+  visibilitas mask dan bisa di-undo; (b) tahan folder atau buka setelan folder -> menu sesuai
+  asli (nama, opacity? cek layout_folder_setting). Bila ada yang belum tersambung ke engine,
+  tambah pemanggilan yang cocok di CanvasViewModel (mask = layer mask; cek LayerOption.MASK).
+  Bila lolos -> centang.
+
+--- FASE 4e ---
+
+SOL-4e-1: Titik warna tengah gradient (uji)
+  Keadaan: dibuat 26-12 (PaintGradientBar.kt: titik warna di garis, bisa digeser/diketuk/hapus,
+  ketuk garis menambah titik). Belum dites HP.
+  Langkah: uji: buat gradient 2 warna, tambah titik, geser (tertahan di antara tetangga), ketuk
+  ganti warna/opacity, hapus, undo/redo, simpan gradien ke pustaka, buka lagi. Perbaiki bila ada
+  yang meleset. Bila lolos -> centang todo 4e gradient center point.
+
+SOL-4e-2: Gradient eyedropper dan dialog panduan
+  a. Eyedropper:
+     - Di PaintGradientBar.kt panel EndColours (warna titik ujung) belum ada pipet. Tambah tombol
+       tetes di panel itu mengikuti layout/screenshot asli.
+     - Alur: tambah state di CanvasViewModel, mis. `pickForGradientPoint: Int?`; saat tombol
+       diketuk set `pickNext = true` + target itu; ketika TouchCommand.Pick masuk lewat `pickAt`,
+       arahkan hasil warna ke titik gradient (panggil fungsi pengubah warna titik yang sudah
+       dipakai panel EndColours) bukan ke warna utama; selesai pick, isi ulang gradient
+       (`refillGradient`). Cek `pickAt`/`finishPick` di CanvasViewModel untuk titik masuk.
+     - Bila panel warna sedang terbuka di atas kanvas, tutup dulu atau teruskan sentuhan ke kanvas.
+  b. Dialog panduan `dialog_gradient_fill_guide`:
+     - Baca apk-artwork/res/layout/dialog_gradient_fill_guide.xml + string. Buat dialog Compose
+       sederhana (judul, isi langkah, tombol OK/tutup) yang muncul saat pertama kali membuka
+       Gradient Fill; simpan penanda prefs `gradient_guide_seen_v1`. Teks Inggris, bukan Mandarin.
+  Uji: ambil warna dari kanvas -> titik gradient berubah; dialog muncul sekali lalu tidak lagi.
+
+SOL-4e-3: Seleksi mode "Brush" seperti app asli  [BUTUH IZIN ENGINE]
+  Langkah:
+  1. Cek dulu di apk-artwork (layout_xuanqu_select, string) apa itu seleksi Brush: kemungkinan
+     melukis area seleksi dengan kuas (menambah/mengurangi mask seleksi), bukan lasso.
+  2. Cek engine: crates/core/src/selection.rs punya mask/buffer seleksi; crates/core/src/touch.rs
+     mode Select; apakah ada jalur stamp kuas ke mask? Cari "selection" + "brush"/"pencil" di core.
+  3. Bila belum ada, implementasi hemat: pakai stamper kuas yang sudah ada untuk menulis ke mask
+     seleksi (satu tekstur mask seleksi, format 8-bit). Tambah SelectionKind::Brush di core dan
+     Kotlin (CanvasViewModel.SelectionKind + PaintSelectionBar menu); saat mode Brush, sentuhan
+     memakai stamp kuas ke mask (add/remove mengikuti mode Add/Remove), pratinjau langsung,
+     satu langkah undo. Jangan mengalahkan lasso yang sudah ada.
+  4. Tes: sapuan kuas membentuk seleksi sesuai bentuk kuas; Add/Remove; invert; undo; hapus
+     seleksi; copy/cut memakai mask itu.
+  Izin engine. Risiko: sedang.
+
+SOL-4e-4: Transformasi "Create canvas"
+  Keadaan: catatan 4e-23: tombol pertama "New layer" (tv_create_canvas, teks asli 新建图层)
+  membuat salinan dan bekerja pada salinan. Kode: CanvasViewModel.toggleTransformNewLayer.
+  Kemungkinan todo hanya belum diperbarui.
+  Langkah: cek smali tv_create_canvas di apk-artwork (LayoutXuanqu/menu transform) untuk
+  memastikan teks asli = "New layer". Bila sama, uji di HP: transform membuka New layer -> cancel
+  mengembalikan, ok menyimpan; centang butir todo. Bila asli ternyata membuat kanvas baru dari
+  hasil transformasi, tambah aksi baru di CanvasViewModel yang memanggil engine (crop/move
+  bounds) dan tombol baru; catat butuh engine.
+
+SOL-4e-5: Tes Rust lasso lama disesuaikan
+  Keadaan: perilaku baru: lasso menutup saat jari diangkat (touch.rs select_step -> close_freehand);
+  close_freehand tidak lagi membuka jalur saat undo (catatan 22-12). Tes lama di
+  crates/core/src/tests.rs:
+    - freehand_shapes_show_their_paths_until_add_or_remove_settles_them (sekitar 7058)
+    - a_held_lasso_stays_as_drawn (sekitar 13496)
+    - undo_takes_back_an_open_lasso_a_stretch_or_point_at_a_time (sekitar 13536)
+    - a_hovering_pen_pulls_a_lasso_s_next_side_and_shows_the_selection_mark (sekitar 13634)
+    - undo_opens_a_closed_lasso_again_and_takes_its_points_back_one_at_a_time (sekitar 13692)
+  Langkah:
+  1. Baca tiap tes; tentukan perilaku baru yang benar:
+     - lasso yang digambar lalu jari diangkat -> seleksi tertutup, bukan jalur terbuka;
+     - undo setelah tertutup -> membatalkan seleksi (bukan membuka jalur lagi);
+     - lasso yang diketuk titik demi titik (belum ditutup) -> undo tetap mengambil titik.
+  2. Ubah ekspektasi tes sesuai perilaku baru (jangan melemahkan: assert seleksi = None / != None
+     dan titik sesuai). Tambah tes baru: "a_finger_lift_closes_a_drawn_lasso_into_a_selection".
+  3. Jalankan: `cargo test -p procraft-core <nama_tes>` (butuh dependensi; lihat SOL-8-4 bila
+     jaringan lokal tidak bisa mengunduh). Bila tidak bisa lokal, pastikan job CI Rust memuat tes
+     ini setelah SOL-8-4.
+  Uji: semua tes lasso lulus; di HP lasso tetap nyaman.
+
+SOL-4e-6: Transformasi terasa lambat
+  Sudah dicatat: engine menggambar ulang layer penuh dan menandai seluruh kanvas kotor tiap frame
+  (Op::TransformSet). Masuk Fase 9 (OPT-11 kotak kotor). Solusi rinci = SOL-9-1 butir OPT-11;
+  jangan ubah transformasi di sini kecuali izin engine dan ukur log dulu (catatan langkah 0).
+
+--- FASE 4f ---
+
+SOL-4f-1: Mode kuas filter tidak bekerja  [BUTUH IZIN ENGINE kecil]
+  Keadaan & dugaan akar masalah:
+  - Kotak mode: ui/PaintAdjustPanel.kt memanggil vm.chooseAdjustMode(pencil). VM memanggil
+    session.adjustmentPencil(true); core adjusting.rs menyetel pencil + nilai awal. Sisi core
+    sudah ada.
+  - Sentuhan: CanvasSurfaceView mengirim touchDown/touchMoves ke core; crates/core/src/touch.rs
+    sekitar baris 2791-2810:
+        let adjusting = self.shared.lock().adjust.open();
+        let draws = is_pen(kind) || (kind == PointerKind::Mouse && !t.settings.pointer_follows_touch);
+        if let Some((open, pencil)) = adjusting
+            && (open == Adjustment::Clone || (pencil && draws))
+        { ... stroke_begin ... }
+    Jadi untuk jari (PointerKind::Finger) draws = false, walaupun pencil = true. Sentuhan jari
+    jatuh ke cabang berikutnya: Mode::Adjust (menggeser amount), bukan melukis. Di HP uji
+    (sentuh dengan jari), ini persis "tidak memberi efek apa pun" pada mode kuas.
+  Langkah:
+  1. Konfirmasi: cek dengan stylus (bila ada) pada mode kuas: bila pena melukis, dugaan benar
+     (jari yang dikecualikan). Cek juga apk-artwork: apakah mode kuas asli melukis dengan jari
+     atau khusus pena (lihat string/smali PaintActivity/Layer or Brush mode). Jangan menebak.
+  2. Bila asli melukis dengan jari: di touch.rs ubah `draws` supaya jari ikut melukis saat
+     pencil = true, memakai aturan yang sama dengan menggambar jari biasa (cari `as_finger` dan
+     setelan FINGER_PAINT di gestures/core; jangan menggambar bila jari disetel untuk gestur).
+     Contoh logika: `let finger_draws = !t.settings.gestures_only && (aturan jari menggambar);`
+     `let draws = is_pen(kind) || (kind == Mouse && ...) || (pencil && finger_draws);`
+     Saat pencil = false, jari tetap Mode::Adjust (geser amount).
+  3. Bila asli hanya pena: jangan ubah touch.rs; ubah UI: saat `vm.adjustPencil` dan perangkat
+     hanya jari, tampilkan petunjuk "Brush mode needs a stylus" atau sediakan cara lain
+     (mis. tombol tekan-tahan melukis). Tulis keputusan di catatan/fase-4f.md.
+  4. Tes Rust di crates/core/src/tests.rs atau touch tests: buka GaussianBlur, pencil true,
+     touchDown/Move/Up jari (atau pen) -> perubahan amount/mask; pencil false -> drag mengubah
+     amount dan bukan mask.
+  5. Uji HP semua filter (minimal HSB, Curves, Gaussian Blur, Noise) dengan mode kuas.
+
+SOL-4f-2: Chromatic Displace belum ada Angle
+  Keadaan: Adjustment.CHROMATIC_ABERRATION punya ChromaticKind; catatan: "Chromatic Displace:
+  slider hanya menggeser ke samping (belum ada Angle)". UI PaintAdjustPanel.kt menampilkan
+  slider chroma.
+  Langkah:
+  1. Baca crates/core/src/adjusting.rs (chroma_kind, chroma [[f32;2];2], chroma_offset,
+     chroma_from) dan crates/core/src/adjust.rs (Filter::Chromatic) untuk tahu bagaimana
+     perpindahan dihitung.
+  2. Tambah nilai sudut (0..360 derajat / radian) hanya untuk kind displace:
+     - state di Adjusting; tampil di AdjustShown (tambah field atau perluas vektor chroma).
+     - perhitungan offset: vektor dasar diputar oleh sudut.
+     - nilai awal masuk akal (sejajar sumbu x seperti sekarang = sudut 0).
+  3. UI: di PaintAdjustPanel.kt tambah slider Angle (derajat) muncul hanya untuk displace; baca
+     nilai dari VM; kirim ke core; slider ikut menggambar ulang.
+  4. Tes Rust: sudut 0 vs 90 menghasilkan offset arah berbeda; undo/redo.
+  Izin engine.
+
+SOL-4f-3: Filter yang butuh mesin + kontras HSB + luminance + impor/ekspor gradien
+  a. Tujuh filter belum ada: Grid / Line Art, Grain, Find Edges, Brightness to Opacity, Mosaic,
+     Oil Paint, Emboss. Filter ada di crates/gpu/src/canvas.rs (enum Filter sekitar baris 3312)
+     dan shader filter (cari shader filter di crates/gpu; ikuti pola Noise/Halftone/Glitch yang
+     sudah ada). Core: crates/core/src/adjust_menu.rs (Adjustment enum + ADJUSTMENTS + groups),
+     crates/core/src/adjust.rs (SwipeAdjustment, penerapan Filter), crates/core/src/adjusting.rs
+     (state slider). Kotlin: PaintFilterMenu.kt (baris null -> adjust(...)), PaintAdjustPanel.kt
+     (slider baru), CanvasViewModel readAdjust.
+     Langkah per filter (mulai yang paling gampang):
+     1) Brightness to Opacity: alpha = luminance RGB; satu shader pass; tes gambar hitam/putih.
+     2) Mosaic: ukuran blok (amount -> 2..64 px); ambil sampel tengah blok atau rata-rata blok;
+        tes blok sama warna.
+     3) Find Edges: Sobel/Laplacian pada luminance; hasil tepi putih di hitam (atau sesuai
+        acuan), slider kekuatan; tes kotak -> garis tepi.
+     4) Emboss: emboss konvolusi 3x3 arah + slider angle/strength; tes.
+     5) Grain: tambah noise berbutir dengan skala/kekuatan (bisa memakai tekstur noise yang
+        sudah ada di engine/textures.rs, jangan menyalin aset apk); tes deterministik seed.
+     6) Grid / Line Art: deteksi tepi + pola grid/garis; ikuti topview asli grid_filter_topview
+        untuk parameter; mulai versi sederhana (tepi -> garis), catat selisih.
+     7) Oil Paint: versi ringan Kuwahara 5x5 atau kuantisasi + blur tepi; parameter Radius;
+        catat sebagai pendekatan, bukan sama piksel.
+     Untuk tiap filter: tambah entri ADJUSTMENTS, label, group (efek), slider di AdjustShown,
+     UI PaintAdjustPanel (nama slider Inggris), tes Rust (pixel reference kecil/tekstur uji),
+     dan aktifkan baris di PaintFilterMenu (ganti FilterRow(name, null) jadi adjust(...)).
+  b. HSB Contrast: tambah slider Contrast di Filter::Hsb + shader (rumus (v-0.5)*c+0.5 atau
+     sekitar); state di Adjusting hsb jadi 4 nilai (cek semua pemakai hsb[3] di Rust/Kotlin,
+     readAdjust, PaintAdjustPanel slider). Tes: kontras 0 = tidak berubah.
+  c. Color Balance jaga kecerahan: tambah opsi "Preserve luminosity" (toggle) di AdjustShown,
+     core, UI; saat on, setelah geser warna, kembalikan luminance asli (koreksi per piksel).
+  d. Impor/ekspor gradien: sudah ada pustaka gradien di core (crates/core/src/gradients.rs).
+     Tambah fungsi serialisasi ke berkas .gradient.json (format sendiri, bukan format proprietary
+     apk) + picker di panel GradientSettings (Impor/Ekspor); tes round-trip.
+  Izin engine untuk a,b,c. d sebagian Kotlin+core ringan.
+
+SOL-4f-4: FilterActivity, layout_filter_setting, layout_filter_pattern
+  Keadaan: PaintFilterMenu.kt (daftar 21 filter), PaintAdjustPanel.kt (panel setelan), layout asli:
+  layout_filter_setting.xml (panel kanan bawah: head nama filter + penanda + fast_view + pattern
+  (layer/pen) + close + sure; setting_layout; checkbox_view; bottom_view), layout_filter_pattern.xml
+  (popup pilih Layer atau Pen), activity_filter.xml (layar filter dari galeri? cek).
+  Langkah:
+  1. Bandingkan PaintAdjustPanel.kt dengan layout_filter_setting.xml: tambah yang belum ada:
+     - tombol fast_view (mata/pembanding: tahan untuk melihat hasil sebelum/sesudah) -> pakai
+       fitur Preview yang sudah ada (Adjusting preview) di vm;
+     - tombol pattern (ikon layer/kuas) yang membuka popup layout_filter_pattern (Layer / Pen)
+       untuk memilih apakah filter diatur untuk layer atau kuas; pilih mana yang aktif
+       (chooseAdjustMode sudah ada untuk Layer/Pen — samakan);
+     - checkbox_view: cek layout/smali apa isinya (mis. "terapkan ke semua layer"? baca string);
+       bila fitur engine belum ada, redup dengan label needs engine;
+     - title dengan nama filter asli dan panah ganti filter (sudah ada? cek).
+  2. activity_filter.xml: cek apakah ini layar filter untuk gambar di galeri/berkas terpisah.
+     Bila ya, buat layar `ui/FilterImageScreen.kt`: pilih gambar -> tampilkan daftar filter ->
+     terapkan -> simpan; atau gunakan CanvasSession impor gambar + filter yang sama. Bila layout
+     ternyata cuma panel dalam editor, catat dan tutup butir dengan bukti smali.
+  3. layout_filter_pattern: buat popup pilih Layer/Pen persis Layout (dua baris 35dp, ikon, centang
+     aksen).
+  4. Uji semua tombol dan screenshot berdampingan f4f-*.
+
+--- FASE 4g ---
+
+SOL-4g-1: Panel teks gaya apk-artwork (uji + sisa)
+  Keadaan: ui/TextPanel.kt (panel kecil kanan bawah: keyboard, tab Character/Stroke, batal,
+  selesai; halaman Font: Font, Style, Import; tombol B/I), ui/TextUi.kt sudah dirombak. Belum
+  dicek build/HP.
+  Langkah:
+  1. Pasang build CI, uji di HP: ketuk Text -> ketik teks; ganti font (daftar font), Style B/I,
+     ukuran, kerning/tracking, outline/stroke, warna (panel di atas), opacity, alignment,
+     spasi; geser teks (bingkai hilang saat geser, sesuai catatan 5), ubah lebar kotak, selesai =
+     rasterisasi layer teks, batal, undo/redo.
+  2. Bandingkan dengan layout_font_setting_view.xml + screenshot asli f4g-*: ukur tinggi baris,
+     posisi panel, urutan tab, ikon; perbaiki selisih kecil.
+  3. Uji impor font TTF (tombol Import) dan teks di layer raster biasa (pesan rasterize).
+  4. Catat hasil + selisih di catatan/fase-4g.md; centang todo bila lolos.
+
+--- FASE 4h ---
+
+SOL-4h-1: Symmetry (uji sisa)
+  Langkah: uji di HP: Horizontal, Vertical, Radial 2..8, Mandala 3..8, Reset, Close, Sure;
+  pusat bisa digeser; garis putus-putus hitam-putih ikut zoom/geser tanpa goyang; slider Sections
+  jalan (bug guide_info sudah diperbaiki). Bandingkan tampilan bar dengan screenshot asli; bila
+  gaya belum sama penuh, sesuaikan lebar/jarak/warna. Lolos -> centang.
+
+SOL-4h-2: layout_perspective_setting  [BUTUH IZIN ENGINE sebagian kecil]
+  Keadaan: PaintPerspectiveBar.kt sudah: bar jenis (1/2/3 Point, Grid, Isometric), Assist,
+  Setting, Color, Close, Sure; grid lines digambar GPU lewat set_guide_lines; warna per titik
+  lewat point_hues; opacity per titik. Belum: tampilan/sheet setelan persis layout_perspective_setting,
+  layout_perspective_point_setting, layout_perspective_opacity_setting, layout_perspective_grid_unit;
+  Fish eye belum ada.
+  Langkah:
+  1. Petakan tiap sheet:
+     - layout_perspective_point_setting: pilih jumlah titik (1/2/3) + opsi jenis (cek id/string);
+       hubungkan ke guide kind yang ada di core (guide.rs).
+     - layout_perspective_opacity_setting: slider opacity per titik (sudah ada engine
+       point_hues/opacity? cek set_guide_opacity di core) -> tambah UI.
+     - layout_perspective_grid_unit: jarak/unit grid + opacity grid -> cek apakah guide.rs punya
+       spacing; bila belum, tambah field spacing di Guide (core) dan pakai di guide_strokes GPU.
+     - tampilan bar: sesuaikan ikon/teks/urutan dengan layout_perspective_setting (Point, Assist,
+       Setting, Color, Close, Sure) dan warna aksen.
+  2. Fish eye: cek perilaku asli (guide melengkung + assist lengkung). Bila engine belum punya:
+     UI tetap redup dengan label "Fish eye needs the engine"; jangan bikin garis palsu.
+  3. Tes: tiap titik warna/opacity sendiri; garis horizon biru keluar kanvas; assist mengunci
+     sampel prediksi (bug pernah diperbaiki di lib.rs, cek regresi).
+  Risiko: sedang; spacing grid butuh engine kecil.
+
+SOL-4h-3: liquefy_setting_view
+  Keadaan: PaintLiquifyBar.kt untuk HP (semua mode, Rebuild, Sharpen, Reset, Cancel, Sure, slider
+  Size/Strength). Layar >= 1000dp masih memakai panel lama. layout asli liquefy_setting_view =
+  include liquid_setting_pad (tablet) + liquid_setting_phone (HP).
+  Langkah:
+  1. Baca liquid_setting_pad.xml dan liquid_setting_phone.xml; bandingkan dengan PaintLiquifyBar.
+  2. Tambah komponen pad (tablet): panel kiri/kanan dengan mode popup 6 mode, slider, tombol
+     seperti pad; pakai vm yang sama (liquifyKind, liquifySize, liquifyPressure, liquifyDistortion,
+     liquifyMomentum, liquifySharpen, liquifyReset, adjustmentEnd). Pilih berdasarkan
+     maxWidth >= 1000dp seperti saat ini.
+  3. Samakan ukuran/ikon/warna phone dengan screenshot asli.
+  4. Uji HP + tablet/emulator lebar: semua mode liquify, sharpen, rebuild, cancel/ok.
+
+SOL-4h-4: paint_pot_setting_layout (setelan ember cat)
+  Keadaan: isi layout = bubble panel: judul "Paint Bucket Settings", slider pot_expand_seekb
+  (Expand), tolerance_seekb (Tolerance), baris pot_antiAlias (Anti-aliasing), ukuran slider 53dp,
+  baris switch min 40dp. Engine bucket sudah ada: crates/core/src/bucket.rs (Expand, Tolerance,
+  Gap detection, Anti-aliasing, Adjust after fill) dan UI PaintBucketBar.kt punya tombol Settings
+  dengan panel sendiri.
+  Langkah:
+  1. Baca PaintBucketBar.kt bagian settings; sesuaikan isinya dengan layout: Expand, Tolerance,
+     Anti-aliasing (switch), plus fitur Philia yang sudah ada (Gap detection, Adjust after fill)
+     tetap ada di bagian More atau sesuai urutan asli.
+  2. Samakan gaya: gelembung dengan panah, padding 15dp/10dp, judul 15sp tebal, slider baris
+     53dp (pakai SliderRow/ThinSlider yang sudah ada di OriginalControls.kt), switch baris min 40dp.
+  3. Uji di HP: buka ember cat -> Settings -> ubah Expand/Tolerance/Anti-alias -> isi area berubah
+     sesuai; nilai tersimpan; screenshot berdampingan.
+
+--- FASE 4i ---
+
+SOL-4i-1: layout_gif_setting dan gif_make_view
+  Keadaan: engine punya animasi & GIF (crates/core/src/animation.rs, crates/engine/src/gif.rs),
+  UI punya AnimationUi.kt (bar animasi/frame, sudah disetujui) dan AnimatedExportUi.kt (ekspor
+  GIF/PNG/MP4 + dialog). Belum ada layar "GIF make" dan panel GifRateSettingView.
+  Langkah:
+  1. Sidebar: layout_gif_setting.xml = panel setelan kecepatan GIF: teks "Layers to frames",
+     slider second_per_frame_seekbar, opacity_seekbar, radio preview count (Once / Second /
+     Forever). Buat `GifRatePanel(vm)` di ui/PaintGifUi.kt (baru) memakai kontrol asli
+     (ThinSlider/Radio); nilai disimpan di state VM ekspor GIF (cek vm.animatedExportState /
+     AnimatedExportUi parameter). Hubungkan ke mesin gif: delay per frame (second per frame),
+     opacity? (cek apakah mesin punya opacity frame; bila tidak, slider bisa memang opacity
+     keseluruhan/awal dan catat needs engine), loop count 0=forever/1=once/2.
+  2. gif_make_view.xml = bar bawah/timeline GIF: tombol play, add frame, switch audio, setting,
+     close; strip frame (RecyclerView gif_rv) dengan garis waktu dan audio track. Buat versi
+     minimal dulu: `GifMakeBar(vm)` menampilkan strip frame (pakai data animasi yang sudah ada:
+     AnimationBar di AnimationUi.kt), tombol add frame (fungsi tambah frame yang ada), play/pause
+     preview, tombol settings membuka GifRatePanel, tombol close. Audio (rekam/impor/mix) Fase
+     lanjut: tandai "needs engine" bila core audio belum mendukung mix (sudah ada SoundDecode/
+     StrokeSound untuk video stroke; cek dulu).
+  3. Pasang: tombol GIF di PaintSettingsMenu Export tab sudah ada; pastikan alur: pilih GIF ->
+     GifMakeBar + panel setting -> Ekspor menghasilkan GIF dengan frame/delay/loop benar.
+  4. Tes: 3 frame beda warna, delay 0.2/0.5/1 dtk, loop once/forever; buka hasil di galeri/file.
+     Screenshot berdampingan.
+
+SOL-4i-2: ReplayActivity + replay sistem log goresan  [BUTUH IZIN ENGINE untuk tahap log]
+  Keadaan: ui/ReplayScreen.kt ada dan dipakai dari GalleryScreen dan GalleryDraft (tombol replay
+  di DraftCell sudah ada): memutar StrokeReplay, slider, play/pause, speed, export. Belum sesuai
+  activity_replay.xml: belum ada tombol Back/Pause-Play/ Normal-Strengthen/ Speed/ Export/ More
+  di bar bawah, watermark, klik untuk sembunyikan bar; dan log goresan belum lengkap (lihat
+  rencana-timelapse-stroke.md: keadaan kuas, operasi layer/non-goresan, layer plugin).
+  Langkah:
+  1. UI ReplayScreen.kt -> susun ulang sesuai activity_replay.xml:
+     - kanvas penuh (`replay_paintview`), lapisan klik (`clickview`) untuk toggle bar bawah;
+     - bar bawah (replay_bottom_view): progress slider (seekbar_custom_horizontal), lalu 6 tombol:
+       Back, Pause/Play (tukar ikon), Normal/Strengthen mode, Speed (ketuk ganti x1/x2/x4 dst),
+       Export, More (menu). Gaya ikon latar retangle_mask_selector.
+     - WaterMarkView: tampilkan nama/watermark karya (120dp) di tengah saat jeda? Ikuti perilaku
+       asli (cek smali ReplayActivity; bila hanya watermark ekspor, catat); authorInfo kanan atas.
+     - Normal vs Strengthen: cek arti di smali apk (kemungkinan mode cepat yang melewati jeda
+       diam); implementasi di loop replay: Strengthen = langkah lompat lebih besar saat jeda.
+     - Back: kembali. Export: panggil alur video stroke yang sudah ada (StrokeVideo.kt /
+       StrokeVideoExport.kt) -> simpan/menu ekspor.
+  2. Replay engine: sekarang `StrokeReplay.picture(1600u)` membuat bitmap tiap langkah di thread
+     Default; cukup untuk dulu. Pastikan tidak memblok UI; batasi ukuran bitmap sesuai kanvas.
+  3. Lengkapi log goresan sesuai rencana-timelapse-stroke.md (branch timelapse-stroke; cek apakah
+     sudah tergabung ke branch ini sebelum mulai):
+     - Langkah 2: simpan keadaan kuas (pilih B: simpan definisi kuas yang dipakai dengan hash,
+       atau A: id pustaka + slider + warna + tampilan + seleksi/alpha lock); catat simetri,
+       penuntun, klip seleksi (meta).
+     - Langkah 3: catat operasi layer/non-goresan (tambah/hapus/urutan/opacity/blend/visible,
+       fill, transform, QuickShape).
+     - Langkah 4: replay memakai data ini + operasi.
+     - Perbaikan kecil: layer plugin jangan catat penanda undo/redo saat layer aktif plugin.
+     - Keputusan yang belum diambil (tanyakan Ias bila perlu): fallback operasi tak bisa replay
+       (berhenti + gambar jadi vs lewati), nasib timelapse lama, titik simpan awal artwork lama.
+  4. Tes: 3 goresan + undo + redo + goresan baru; replay = hasil akhir; ekspor video bukan nol
+     byte; buka karya lama tanpa log -> pesan "This drawing can't be replayed".
+  Catatan: jangan merusak log yang sudah ada; format stroke_log.rs tahan crash (varint delta,
+  checksum); perubahan format butuh versi/migrasi.
+
+SOL-4i-3: layout_export_popwindow
+  Keadaan: PaintSettingsMenu.kt Export tab punya baris ekspor (GIF, dll) memanggil
+  vm.export(kind, 100)/animated; PaintDialogs.kt punya dialog ekspor; layout asli
+  layout_export_popwindow = popup daftar: PNG, JPG, PDF (VIP), PSD, TIFF, HSJ draft, GIF, MP4,
+  image sequence.
+  Langkah:
+  1. Buat `ExportPopup(vm)` di ui/PaintExportPopup.kt mengikuti layout: panel dengan judul
+     "Export" + panah kembali; baris tinggi 35dp teks 12sp tebal, urutan: PNG, JPG, PDF, PSD, TIFF,
+     HSJ draft (ganti dengan format proyek Philia; JANGAN pakai HSJ), GIF, MP4, image sequence.
+     Baris VIP (iklan) dihapus. Kelompok dengan garis pemisah seperti layout.
+  2. Cek dukungan engine tiap format (crates/engine/src/formats.rs, psd.rs, jpeg, gif; core
+     export_run.rs): PNG/JPG/PSD/GIF/MP4 (video stroke) sudah ada; PDF/TIFF/image sequence/format
+     proyek cek dulu. Yang sudah ada -> panggil vm.export/exportToFile; yang belum -> redup dengan
+     pesan "needs engine" atau implementasi kecil (TIFF bisa lewat encoder yang ada? cek).
+     "Save" tetap menyimpan proyek Philia biasa.
+  3. Pasang popup ini untuk tombol ekspor (top bar/gear Export) sesuai alur asli; pertahankan
+     dialog Save to Gallery/Files yang sudah ada.
+  4. Uji tiap baris yang aktif menghasilkan berkas benar; nama berkas; batal.
+
+SOL-4i-4: Tombol Import (cek ulang)
+  Keadaan: PaintChrome BarTool.IMPORT -> importPicture?.invoke(); picker di PaintChrome.kt
+  (PickVisualMedia). Jadi sudah tersambung.
+  Langkah: uji di HP: impor PNG/JPG sebagai layer atau gambar baru (cek vm.importPicture/
+  newFromPicture); impor PSD bila engine mendukung. Perbaiki bila file tidak masuk. Bila jalan,
+  centang butir todo 4i "tombol Import" dan tulis bukti di catatan.
+
+SOL-4i-5: Menu setelan animasi (hasil AI lain)
+  Langkah: cek git log & catatan untuk pekerjaan "menu setelan animasi" dari AI lain; jangan
+  menimpa. Bila sudah ada, uji di HP (frame rate, hold, onion, background frame) dan centang;
+  bila belum ada sama sekali, kerjakan dari layout anim_setting_layout/anim_play_setting_layout/
+  anim_onion_layout dengan kontrol asli; onion skin sudah aktif (catatan 4d). Koordinasi dicatat
+  di catatan/fase-4i.md.
+
+--- FASE 4j ---
+
+SOL-4j-1: 3D  [BUTUH IZIN ENGINE hanya bila ada bagian kurang]
+  Keadaan: engine sudah punya 3D: crates/core/src/scene3d.rs, crates/engine/src/{gltf,mesh,usd}.rs,
+  crates/gpu/src/{scene,mesh,lighting}.rs. UI: CanvasViewModel.modelOpen, openModel,
+  LightingStudio (ui/LightingStudioUi.kt), ModelPictureUi, ActionsPanel tab 3D, LayersPanel channel
+  tray. Jadi "belum ada" di todo sebagian besar soal menyambung UI 3D ke tombol bar kiri.
+  Langkah:
+  1. Inventaris API 3D di core/lib.rs (cari pub fn *model*, *scene*, *lighting*, *texture_set*)
+     dan CanvasViewModel (modelOpen, openLightingStudio, refreshSubmesh, channel). Tulis daftar
+     fitur yang sudah didukung engine vs belum (keyframe kamera, top 3D setting, create from
+     layers).
+  2. Layout yang dirujuk: layout_preview_3d.xml (layar pratinjau model), top_3d_setting_view.xml
+     (bar atas mode 3D: edit/draw, kamera, lighting), top_3d_edit_setting_view.xml,
+     layout_3d_camera_setting_view.xml, view_create_3d.xml, fragment_paint3d.xml. Buat layar
+     pratinjau 3D (`ui/Model3DPreview.kt`) memakai tombol aksi yang sudah ada: Impor model
+     (gltf/glb/obj/usd bila engine bisa), pilih tekstur set, mode Draw/Edit, Lighting Studio,
+     kamera (bila engine punya set kamera), AR bila ada. Yang belum didukung engine -> redup +
+     "needs engine" dan catat.
+  3. Sambungkan BarTool.THREE_D: bila karya punya model -> buka tab 3D Actions / pratinjau;
+     bila karya 2D -> buka layar "Create 3D canvas" (bila engine sudah punya pembuatan scene dari
+     layer; cek scene3d.rs fungsi create; bila belum, tampilkan redup needs engine).
+  4. Uji: buka model gltf dari aset uji (crates/engine/tests/models/README.md menyebut model uji),
+     putar kamera, gambar di tekstur, lighting studio, simpan/buka ulang; tidak crash di PowerVR
+     (cek fallback bila tidak didukung).
+  5. Catatan risiko: 3D berat untuk HP RAM kecil; ikuti batas memori Fase 9 (OPT-11).
+
+--- FASE 5 ---
+
+SOL-5-1: Pengaturan lengkap + tema manual
+  Keadaan:
+  - Menu drawer (GalleryDrawerScreens.kt) sudah punya halaman Profile, Security, Feedback,
+    Drawing Settings, General Settings, Backup, About; sebagian besar baris memanggil `soon`
+    ("Not available yet").
+  - SettingsActivity.kt = halaman pengaturan gaya lama (bukan layout asli) berisi beberapa toggle
+    engine (orientation memory, fit, time-lapse, stroke log, simplified undos, drag format, plugin).
+  - Di editor: menu gear (PaintSettingsMenu.kt) tab Canvas/Export/Settings + halaman View display,
+    Gestures, Stylus settings, Tool settings, More settings (PaintSettingsPages.kt); beberapa
+    baris redup "needs engine".
+  - Tema: Pc.light dipakai di seluruh UI; belum ada pilihan manual sistem/terang/gelap.
+
+  Langkah:
+  1. Buat `ui/SettingsScreens.kt` (baru) dengan kerangka seragam mengikuti layout asli
+     (activity_*_setting.xml + *_content.xml): PageFrame (sudah ada di GalleryDrawerScreens.kt),
+     baris judul seksi, SwitchRow/ChoiceRow/SliderRow memakai kontrol gaya asli
+     (OriginalControls.kt/SlimSwitch), ikon panah kanan. Jangan pakai Material default bila bisa.
+  2. Daftar layar dari plan 3.6 dan status target:
+     - activity_general_setting (+content): bahasa (kunci app Inggris), tema manual, ukuran
+       font, restore draft terhapus (GalleryTrash sudah ada -> tombol buka trash), check network
+       (offline: tampilkan "No network needed" atau status lokal), draft storage, file
+       compatibility.
+     - activity_ui_setting, activity_ui_brush_setting, activity_app_setting: tampilan UI
+       (ukuran antarmuka / interface_size.rs sudah ada; pasang slider), brush setting (gestur
+       kuas, dll).
+     - activity_gesture_setting, activity_keyboard, activity_tool_key_setting: gestur sudah ada di
+       engine (gestures, GestureOptions) dan halaman PaintSettingsPages; pindahkan/samakan
+       barisnya; keyboard/tool key (shortcut) ada daftar baca di PaintSettingsPages (Shortcuts
+       dialog) — buat bisa diubah bila engine mendukung (keys.rs).
+     - activity_font_size_setting, activity_draft_storage_setting,
+       activity_file_compatibility_setting: pilihan sederhana disimpan ke prefs; draft storage
+       (internal/eksternal) bila pindah folder butuh SAF -> implementasi bertahap atau redup.
+     - activity_quse_setting: setelan warna (mode HSB/RGB, hidrasi/ambil warna, sensitivitas,
+       reset opacity saat ambil, tambah memori, warna global) -> sambungkan yang sudah ada di
+       ColorPanel/VM; sisanya redup.
+     - activity_water_mark_setting, activity_water_mark_pos_setting: watermark ekspor. Belum ada
+       mesin watermark (GalleryDrawerScreens masih soon). Rancang: simpan teks/gambar+posisi+opasitas
+       di prefs; terapkan saat ekspor di ExportRunner/canvas render sebelum encode (satu pass
+       teks/gambar di engine atau overlay Compose -> bitmap; pilih yang paling aman). Bila belum
+       siap, tampilan saja + "needs engine".
+     - activity_laboratory: flag percobaan (mis. backend Vulkan/GL, log); hanya masukkan flag
+       yang benar-benar ada di engine/app (cari AppValues/app_values.rs); sisanya jangan dikarang.
+     - activity_check_net: tanpa server -> tampilkan status koneksi lokal (ping/berkas?) atau
+       sembunyikan; jangan panggil server apk.
+     - activity_backup, activity_about: sudah ada di GalleryDrawerScreens; samakan layout dan
+       isi (lisensi dari assets/licenses.txt, versi app).
+  3. Tema manual:
+     - Tambah pref (mis. "theme_mode": "system"|"light"|"dark", default "system") di prefs
+       interface; cari cara Pc.light ditentukan (Theme.kt / Pc object / ak.dark) dan ubah supaya
+       membaca pref itu + mode sistem. Terapkan di galeri (Ak) dan editor (Pc).
+     - Tampilkan pilihan di activity_general_setting / ui_setting (3 pilihan: Follow system,
+       Light, Dark); sistem gelap = default gelap, tetap bisa diganti.
+     - Uji semua layar utama (galeri, drawer, editor, panel, dialog) pada 3 mode.
+  4. Ganti semua `soon` di GalleryDrawerScreens.kt satu per satu dengan layar baru; baris tanpa
+     dukungan engine tetap tampil redup + pesan jelas, bukan diam.
+  5. Uji tiap layar di HP; screenshot berdampingan dengan acuan; catatan/fase-5.md; centang todo.
+  Urutan aman: General+theme -> UI/gesture/stylus/keyboard -> font/draft/storage -> quse ->
+  backup/about -> watermark/laboratory/checknet.
+  Risiko: sedang; engine kecil untuk watermark/font/interface.
+
+--- FASE 6 & 7 ---
+
+SOL-6-7: Profil, akun, keamanan; layar lain (ditunda/dilewati Ias 26-12)
+  Sesuai todo: Fase 6 dilewati, Fase 7 ditunda (keputusan Ias: utamakan yang berefek ke menggambar).
+  Jangan kerjakan kecuali Ias membuka kembali. Bila dibuka: ikuti urutan plan 3.7/3.8, tampilan
+  saja dulu tanpa server, data lokal; pakai PageFrame dan layout masing-masing. Catat keputusan
+  di catatan bila ada perubahan.
+
+--- FASE 8 ---
+
+SOL-8-1: Perbaikan dari ProCraft v0.0.9-beta
+  Aturan: jangan menebak; reproduksi dulu dengan log Fase 9 (docs/logging.md, Share log), satu
+  fix satu commit. Bandingkan dengan kode ProCraft upstream lewat riwayat commit bila tersedia.
+  Daftar dan petunjuk lokasi:
+  1. Goresan macet / app beku di Mali (Mali-G57 ±10 layer):
+     - Cek pemilihan backend GL/Vulkan (crates/gpu/src/lib.rs, old_gpu_limits), frame pacing
+       (pacing.rs), dan operasi sinkron (gpu.wait / readback) saat stroke. Cari panggilan
+       wait di jalur frame/stroke; ukur log perf. Perbaiki yang menahan render thread.
+  2. Panel layer membeku di 70+ layer:
+     - Thumbnail tiap baris dibuat sinkron di main thread. Pindahkan pembuatan thumbnail ke
+       thread latar (viewModelScope + cache), pakai LazyColumn/daftar virtual, batasi jumlah
+       thumbnail live. Uji dengan 85 layer (K3).
+  3. Kuas basah/tekstur memori naik atau crash:
+     - Satukan batas cache aset (OPT-02: cache_budget.rs, OPT-03 ubin) atau minimal batasi gambar
+       kuas besar / lepas setelah goresan; cek grain_store.rs, brush_pictures.rs, big_pictures.rs.
+  4. Drag opacity kehabisan memori:
+     - Riwayat undo besar di RAM (OPT-04 undo ke disk); sementara cek setiap langkah mengcopy
+       seluruh layer. Kurangi salinan/kompres lebih awal.
+  5. Riwayat undo besar memanaskan perangkat:
+     - Kurangi alokasi per langkah; undo ke disk; ukur suhu/waktu (log).
+  6. Rekaman time-lapse memenuhi penyimpanan:
+     - Tambah cek sisa ruang disk sebelum menulis log (stroke_log.rs) + batas ukuran; berhenti
+       merekam dengan pesan, jangan crash (rencana memori "Time-lapse").
+  7. Pena tidak menggambar setelah hover:
+     - Cek PenHeight.kt / CanvasSurfaceView hover state (hoverPen, penHovering) + touch core;
+       reset state saat hover keluar; uji S Pen.
+  8. Goresan jari hilang setelah pena:
+     - Pointer tracking (strokePointer, penStrokes); reset saat pena diangkat; uji bergantian.
+  9. Panel Android terus menggulir:
+     - Nested scroll/gesture di panel (kinetic scroll) & parent; pastikan sentuhan di panel
+       dikonsumsi.
+  10. Geser navigasi meninggalkan goresan:
+      - MainActivity/CanvasSurfaceView: pasang systemGestureExclusionRects atau abaikan sentuhan
+        dekat tepi sistem; uji gestur back/samping Android.
+  11. Vulkan gagal di OpenGL ES; kanvas kosong di sebagian HP (Vulkan/PowerVR):
+      - Pastikan fallback GL saat inisialisasi Vulkan gagal (crates/gpu/src/lib.rs) dan blank
+        frame terdeteksi (log); paksa GL di daftar GPU bermasalah yang sudah ada.
+  12. Liquify dan lukis 3D kosong di HP tertentu; Xclipse kehilangan tepi lembut:
+      - Uji jalur shader/filter di backend GL; cek batas tekstur/format di old_gpu_limits;
+        shader fallback; catat GPU di log.
+  13. Pustaka kuas membeku di perangkat lama:
+      - Preview/thumbnail dimuat malas; batas PreviewMemory; jangan decode semua goresan sekaligus.
+  14. Bar bawah tertutup lubang kamera:
+      - Insets: pakai WindowInsets.displayCutout + navigationBarsPadding di bar (cek GalleryDraft/
+        GalleryTrash/PaintChrome).
+  15. Curves Alpha memilih Blue:
+      - Cek Pemetaan channel kurva di PaintAdjustPanel/Kotlin ke core (curve_channels 5:
+        all, red, green, blue, alpha) — tombol Alpha harus mengirim index 4; periksa enum/label
+        di Kotlin.
+  16. Gambar potong/salin masuk clipboard keyboard:
+      - Clipboard.kt: MIME yang dikirim harus image/png (atau text?); cek format ClipData dan
+        pastikan hanya satu; uji tempel ke aplikasi lain.
+  17. Buka karya besar lebih cepat:
+      - Sudah ada read_layers_ahead; lanjut OPT-05/09 (format ubin, muat malas) setelah izin.
+  Uji tiap butir: reproduksi log sebelum/sesudah, tes kecil bila ada, HP. Catat di catatan/fase-8.md.
+
+SOL-8-2: Sisa tebakan Fase 2
+  Butir: dialog Sort dan "Use Guide", folder berisi 3 item, tampilan di dalam folder, mode pilih,
+  drawer, pencarian. Ikon awan dibiarkan. Fungsi replay di draft (ReplayScreen sudah ada dan
+  DraftCell sudah punya tombol replay -> cek fungsi, bukan tebakan).
+  Langkah:
+  1. Baca ulang acuan: activity_draft.xml, activity_main.xml, layout_main_drawer.xml,
+     activity_search.xml, smali DraftActivity/MainActivity; minta screenshot Ias untuk tiap
+     tampilan yang belum ada acuannya (taruh docs/screenshots/asli/f2-*).
+  2. Kerjakan satu per satu di ui/GalleryDraft.kt, ui/GalleryMain.kt, ui/GalleryScreen.kt:
+     - Sort: menu/dialog pilihan urutan (nama, tanggal diubah, tanggal dibuat, ukuran?) -> terapkan
+       urutan daftar; simpan pilihan bila asli menyimpan.
+     - Use Guide: cek perilaku asli (kemungkinan memilih karya sebagai panduan?); bila butuh
+       engine panduan, tampilkan redup/tandai.
+     - Folder berisi 3 item: tampilkan ringkasan 3 thumbnail pertama di kartu folder + jumlah;
+       sesuai layout.
+     - Tampilan di dalam folder: navigasi masuk folder, judul folder, tombol kembali; samakan
+       grid/jarak.
+     - Mode pilih: bar aksi, pilih semua, hapus, batal (sudah sebagian di GalleryDraft; cek
+       sesuai screenshot).
+     - Drawer: item lengkap, header avatar 68dp, nick/id, ikon panah kanan, tinggi baris 40dp,
+       mode item sesuai nav; item yang sudah punya layar dibuka layar; yang belum lihat SOL-5.
+     - Pencarian: kolom cari + hasil (draf), kosongkan teks, tombol batal; pakai state pencarian
+       yang sudah ada di gallery.
+  3. Uji dan screenshot berdampingan; centang todo Fase 2 sisa.
+
+SOL-8-3: Hapus bar kuno Chrome.kt (PAINT_FRAME) dan SliderPanel lama
+  Keadaan: ui/PaintChrome.kt `internal const val PAINT_FRAME = true`; banyak cabang `!PAINT_FRAME`
+  di AppRoot.kt, Chrome.kt, TextUi.kt, BrushStudio.kt, PaintChrome.kt; Chrome.kt punya bar lama
+  + SliderPanel lama.
+  Langkah:
+  1. Pastikan semua fitur baru sudah lewat PAINT_FRAME (setelah gelombang 0-2).
+  2. Cari semua `PAINT_FRAME` dan `!PAINT_FRAME` di android/philikanvas. Untuk tiap cabang
+     false: hapus blok mati (mis. di AppRoot.kt cabang bar lama, reference window lama, color
+     panel lama; Chrome.kt fungsi bar lama; TextUi.kt TextBox lama; BrushStudio.kt cabang lama).
+     Hati-hati: beberapa fungsi di Chrome.kt masih dipakai kerangka baru (BrushSlider, TopHeight,
+     LeftWidth, tracker, mekanisme pose). Pertahankan yang dipakai.
+  3. Hapus `SliderPanel` lama dan `SliderPanelHooks` yang tidak lagi dipakai; pastikan
+     SliderPresets.kt tetap jalan.
+  4. Hapus konstanta PAINT_FRAME atau biarkan true tetap (lebih bersih: hapus setelah tidak ada
+     pemakai; kalau banyak, langkah terakhir).
+  5. Build CI + uji cepat semua panel/bar (kuas, warna, layer, filter, teks, crop, animasi).
+  Risiko: sedang (bisa menghapus hal yang masih dipakai); cari referensi dengan rg sebelum hapus.
+
+SOL-8-4: Verifikasi akhir + tes Rust yang belum dijalankan
+  Butir belum: CI hijau, screenshot berdampingan; Rust tes belum pernah dijalankan untuk folder
+  kosong (crates/core/src/folders.rs), preset baru (crates/core/src/presets.rs tes
+  sizes_come_out...), slider_size_pixels (crates/core/src/brushes.rs). Plus tes lasso (4e-5) dan
+  tes engine lain.
+  Langkah:
+  1. Perbaiki job Rust ci.yml yang merah agar tes bisa dipercaya:
+     - `cargo fmt --all` (selisih format),
+     - perbaiki satu error clippy di crates/engine (jalankan `cargo clippy -p procraft-engine
+       --all-targets -- -D warnings` di mesin dengan dependensi),
+     - bereskan tes lama yang gagal (mulai dari lasso 4e-5 dan tes yang disebut todo).
+  2. Jalankan tes spesifik: `cargo test -p procraft-core <nama_tes>` untuk:
+     - folder kosong (folders.rs),
+     - preset `sizes_come_out...` (presets.rs),
+     - `slider_size_pixels` (brushes.rs).
+     Catat nama tes persis dari grep `#[test]` di berkas itu.
+  3. Verifikasi akhir UI: CI philikanvas.yml hijau; screenshot lengkap docs/screenshots/asli vs
+     philia untuk semua fase; daftar di README; selisih dicatat jujur di todo/catatan.
+  4. Jangan tandai selesai sebelum Ias menyetujui hasil.
+
+SOL-8-5: Opsi pindah satuan persen -> piksel konsisten
+  Keadaan: ukuran kuas sudah menampilkan piksel di bar kiri (vm.sizePixels, slider_size_pixels)
+  dan panel preset; tetapi banyak kontrol lain masih persen (PaintBrushPages Shown.PERCENT,
+  PaintBrushControls, PaintBrushSettings slider ukuran, panel lain). Opacity tetap persen (wajar).
+  Langkah:
+  1. Inventaris semua tampilan nilai ukuran:
+     - ui/PaintBrushPages.kt (s, Shown), ui/PaintBrushControls.kt (shownValue), ui/SliderPresets.kt,
+       ui/PaintBrushSettings.kt (baris Brush size), PaintBucketBar, PaintLiquifyBar (Size?),
+       PaintSymmetryBar, CropUi, dsb. Cari yang labelnya ukuran kuas/alat.
+  2. Tambah helper konversi di VM (mis. `vm.sizePixels(v)` sudah ada; pastikan untuk tiap tool/
+     kuas dan live slider). Untuk slider yang mewakili ukuran kuas di studio (max_size/min_size),
+     arti aslinya bisa beda (piksel maksimum vs persen); baca apk-artwork values/strings dan
+     fitur asli sebelum mengubah satuan agar tidak salah makna.
+  3. Ubah label yang memang ukuran menjadi "px" dengan nilai bulat; opacity/biaya lain tetap %.
+     Keypad angka (PillKeypad) harus menerima piksel lalu dikonversi ke nilai 0..1 yang dikirim
+     engine.
+  4. Buat daftar di catatan/fase-8.md satuan tiap panel; uji 3 ukuran berbeda (kecil, sedang,
+     besar) cocok antara slider, preview, dan goresan.
+  5. Ini "opsi" menurut todo: konfirmasi Ias dulu sebelum mengganti semua label.
+
+--- FASE 9 ---
+
+SOL-9-1: Fase 9 (usulan) - engine dan optimasi
+  Keadaan: belum dimulai. Rencana rinci sudah ada di optimasi.txt (OPT-01..OPT-15) dan
+  docs/plans/philia-kanvas-fase9-plan.md (langkah 0-9, urutan prioritas, hasil log HP pertama
+  dan kedua, perubahan yang sudah masuk: baris log perf, layerOptions keluar dari main thread,
+  resident 15% untuk RAM <= 3 GB, cache visibilitas disimpan, susun ulang cache hanya area
+  berubah). Semua perubahan engine butuh izin Ias.
+
+  Langkah kerja (ikuti fase9-plan, bukan mengulang dari nol):
+  1. Minta izin Ias untuk paket engine. Mulai dari langkah yang disepakati urutan barunya:
+     (1) layar tidak menunggu kunci kanvas (OPT-08 - sudah sebagian, lanjutkan sisa),
+     (2) anggaran memori HP RAM kecil OPT-02 bagian 2: cache_budget.rs (kelas RAM Rendah <= 3 GB,
+         Sedang, Tinggi; satu cache aset berbatas byte 24/48/96 MiB; pin gambar kuas aktif;
+         trimMemory dan memory_ceiling menurunkan kuota sementara; GPU OOM mengosongkan cache GPU),
+     (3) layer berubin OPT-03 (ukur dulu kepadatan ubin 64/128/256 di K1-K6; tahap B struktur
+         LayerTiles; tahap C komposit kotak kotor; tahap D parkir per ubin; fallback tekstur
+         penuh bila array texture tidak didukung).
+  2. Langkah berikut sesuai tabel fase9-plan: OPT-02 (lanjutan), OPT-04 undo ke berkas (bertahan
+     setelah tutup; sambungkan dengan SOL-4d-5 riwayat), OPT-03/05/09 format ubin + muat malas
+     (izin terpisah), OPT-15 cek ruang disk sebelum buat/simpan/ekspor + saran ukuran kanvas,
+     OPT-11/13 kotak kotor untuk alat/filter (ini juga menyelesaikan SOL-4e-6 transformasi lambat
+     dan filter berat), OPT-12 C-F timelapse (cek timelapse.txt dan commit terbaru sebelum
+     menambah), OPT-06/07/08/10 hanya bila angka langkah 0 mendukung.
+  3. Untuk butir todo yang butuh engine (daftar "butuh engine" dari 4b-4j): kumpulkan di catatan
+     fase 9 sebagai daftar kerja; tiru perilaku dari apk-artwork (bukan salin kode/binary);
+     tulis survei optimasi ke docs/references/apk-artwork-optimasi.md.
+  4. Aturan ukur: satu langkah satu commit satu build; bandingkan log sebelum/sesudah di HP
+     (SM-A042F), bukan CI/lavapipe; angka target di optimasi.txt bagian 7 masih hipotesis,
+     jangan disebut terbukti tanpa log.
+  5. Pemeriksaan regresi: piksel karya uji K1-K6 sebelum/sesudah harus sama untuk operasi yang
+     tidak boleh berubah; tes Rust unit/regresi; memori turun; tidak ada crash/OOM baru.
+  Izin: WAJIB izin Ias sebelum menyentuh crates/*.
+
+LAMPIRAN A - ANALISIS CROP/RESIZE & DPI (bahan Fase 9, bukan butir todo)
+--------------------------------------------------------------------------
+Dari analisis terakhir (chat sebelumnya):
+- APK: preview crop/resize = bitmap kecil + ucrop Matrix (tidak render GPU tiap geser); cek memori
+  sebelum konfirmasi; per layer copy GPU glBlitFramebuffer; undo lama ditulis ke file cache;
+  PPI hanya di buat kanvas (pic_adjust = image resize, bukan edit DPI di editor).
+- Philia berat: crop_shown memanggil frame() tiap baca; touch drag -> readCrop -> cropShown ->
+  frame tiap gerak; followView juga.
+- Philia menolak: short_of_memory pakai MemAvailable global dengan margin 512 MB dan hitung
+  (resident + 7) * newW * newH * 4; jalur terkompres masih butuh 7*per + 128 MB; kanvas lama tetap
+  resident penuh saat kanvas baru dibuat; put_aside membaca+kompres semua layer lama sinkron
+  setelah sukses + gpu.wait(); undo crop menyimpan kanvas lama terkompres di RAM.
+- DPI saja: core sudah lewati crop bila same=true lalu set_dpi; berat hanya bila digabung resize/
+  resample.
+Usulan konkret (kerjakan setelah izin engine/Fase 9):
+1. crop_shown: hentikan panggilan frame() paksa; panggil frame hanya saat selesai gestur atau
+   throttle ~30 Hz; readCrop cukup baca state.
+2. Bebaskan cache/filter/history/dibawa sebelum membuat kanvas baru; jangan tahan kanvas lama
+   resident penuh.
+3. put_aside per layer segera setelah layer disalin ke kanvas baru (puncak memori turun), bukan
+   menunggu semua selesai.
+4. Preflight UI: perkiraan memori + jumlah layer seperti APK; pesan jelas bila kurang; batasi
+   target resize gambar sesuai free memory/layer.
+5. Undo crop berbasis disk (pakai previous::DUE_CROP / OPT-04) atau put_aside bertahap; jangan
+   simpan salinan terkompres di RAM.
+6. Jalur cepat DPI-only: tanpa spinner crop, tanpa fit_view/crop preview; cukup set_dpi + refresh.
+7. Reuse buffer CPU di engine crop/resample (crates/engine/src/crop.rs) dan kurangi alokasi
+   vec![0u8; w*h*4].
+8. Uji: kanvas 2048x2048 20 layer di HP RAM kecil: crop & resize berhasil tanpa ditolak, puncak
+   memori turun (log), hasil piksel sama; DPI-only instan.
+
+LAMPIRAN B - FORMAT LAPORAN PER BUTIR
+-------------------------------------
+Setiap entri di catatan/fase-X.md sebaiknya memuat:
+- Butir todo yang dikerjakan (SOL-...).
+- Apa yang diubah (berkas + fungsi).
+- Bukti: build CI (nomor/hijau), tes (nama tes + hasil), uji HP (perangkat + hasil), screenshot.
+- Yang belum / risiko / butuh izin.
+- Perbarui todo: [ ] -> [x] hanya bila bukti lengkap; [~] bila sudah ada kode tapi belum dites.
+Commit message singkat bahasa Indonesia, mis.:
+  "Fase 4d: panel riwayat (daftar undo + lompat langkah)"
+  "Fase 4f: perbaiki mode kuas filter untuk jari"
+Push hanya lewat cloud_git ke Philia-kanvas-New-UI; jangan push berulang cepat.
+
+CATATAN PENUTUP
+---------------
+- Kerjakan berurutan sesuai gelombang; gelombang 0 paling cepat memberi hasil.
+- Jangan sentuh android/app, engine, signing, workflow tanpa izin.
+- Bila ragu terhadap perilaku apk-artwork: cek layout/smali dulu; bila masih kurang, tanya Ias
+  atau minta screenshot; catat ketidakpastian di todo.
+- Dokumen ini hanya rencana. Tidak ada kode aplikasi yang diubah.
