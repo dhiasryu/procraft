@@ -40,6 +40,22 @@ import java.io.File
 import java.nio.ByteBuffer
 import kotlin.math.roundToInt
 
+/**
+ * As the reference does: every drawing keeps its log of strokes, with no switch for it, and the old
+ * time-lapse of pictures is not recorded.
+ */
+@Composable
+internal fun AlwaysRecord(vm: io.github.artcraftandroid.procraft.canvas.CanvasViewModel) {
+    LaunchedEffect(vm) {
+        while (true) {
+            // a while after the canvas shows, and again, as another artwork may have been opened
+            delay(1500)
+            if (vm.timeLapseRecording) vm.changeTimeLapseRecording(false)
+            if (!vm.strokeLogOn) vm.changeStrokeLog(true)
+        }
+    }
+}
+
 /** Where an artwork's folder keeps its stroke log. */
 internal fun strokeLogOf(dir: File) = File(dir, "timelapse/strokes.log")
 
