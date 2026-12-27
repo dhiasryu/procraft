@@ -8125,6 +8125,12 @@ impl Canvas {
         })
     }
 
+    /// Carries on the count of steps made from a canvas kept in a file (see
+    /// [`Canvas::steps_made`]).
+    pub fn resume_steps(&mut self, made: u64) {
+        self.steps_made = made;
+    }
+
     /// Puts back what [`Canvas::export_history`] gave, on a canvas with no history of its own.
     pub fn import_history(&mut self, undo: Vec<SavedStep>, redo: Vec<SavedStep>) {
         if !self.undo.is_empty() || !self.redo.is_empty() {

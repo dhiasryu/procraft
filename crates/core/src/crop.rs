@@ -6,6 +6,7 @@ use procraft_engine::crop::{crop, resample};
 use procraft_engine::view::View;
 use procraft_gpu::{Canvas, Gpu};
 
+use crate::history_file::Kept;
 use crate::layers::CANVAS_LAYERS;
 use crate::{CanvasSession, State};
 
@@ -244,7 +245,7 @@ impl CanvasSession {
             // the textures dropped are freed once the GPU is waited on
             let _ = gpu.wait();
             spill(&mut old_canvas);
-            st.crop_undo.push((old_canvas, old_doc));
+            st.crop_undo.push((Kept::Canvas(old_canvas), old_doc));
             if st.crop_undo.len() > CROPS_KEPT {
                 st.crop_undo.remove(0);
             }
@@ -395,12 +396,14 @@ impl CanvasSession {
                 return false;
             }
             // read back first: on failure nothing changes
-            if let Some(Err(e)) = st.crop_undo.last_mut().map(|(c, _)| c.unspill()) {
+            let Some(gpu) = st.gpu.clone() else { return false };
+            let budget = st.canvas.as_deref().map_or(0, Canvas::resident_budget);
+            if let Some(Err(e)) = st.crop_undo.last_mut().map(|(c, doc)| c.wake(&gpu, doc, budget)) {
                 log::error!("crop history unreadable: {e}");
                 st.crop_edit.failure = Some("The canvas from before the crop couldn't be read.".to_owned());
                 return false;
             }
-            let Some((canvas, doc)) = st.crop_undo.pop() else { return false };
+            let Some((Kept::Canvas(canvas), doc)) = st.crop_undo.pop() else { return false };
             let cropped = st.canvas.replace(canvas);
             let cropped_doc = std::mem::replace(&mut st.doc, doc);
             let steps = st.canvas.as_deref().map_or(0, Canvas::steps_made);
@@ -411,18 +414,20 @@ impl CanvasSession {
                     c.put_aside(gpu, &ids);
                 }
                 spill(&mut c);
-                st.crop_redo.push((c, cropped_doc, steps));
+                st.crop_redo.push((Kept::Canvas(c), cropped_doc, steps));
             }
         } else {
             if !st.crop_redo_ready() {
                 return false;
             }
-            if let Some(Err(e)) = st.crop_redo.last_mut().map(|(c, ..)| c.unspill()) {
+            let Some(gpu) = st.gpu.clone() else { return false };
+            let budget = st.canvas.as_deref().map_or(0, Canvas::resident_budget);
+            if let Some(Err(e)) = st.crop_redo.last_mut().map(|(c, doc, _)| c.wake(&gpu, doc, budget)) {
                 log::error!("crop history unreadable: {e}");
                 st.crop_edit.failure = Some("The cropped canvas couldn't be read.".to_owned());
                 return false;
             }
-            let Some((canvas, doc, _)) = st.crop_redo.pop() else { return false };
+            let Some((Kept::Canvas(canvas), doc, _)) = st.crop_redo.pop() else { return false };
             let before = st.canvas.replace(canvas);
             let before_doc = std::mem::replace(&mut st.doc, doc);
             if let Some(mut c) = before {
@@ -431,7 +436,7 @@ impl CanvasSession {
                     c.put_aside(gpu, &ids);
                 }
                 spill(&mut c);
-                st.crop_undo.push((c, before_doc));
+                st.crop_undo.push((Kept::Canvas(c), before_doc));
             }
         }
         st.selection = None;

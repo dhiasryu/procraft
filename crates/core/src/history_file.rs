@@ -1,15 +1,17 @@
 //! Undo and redo kept in the artwork's folder, so they are there when it is opened again: written
 //! by a save, read back by an open of the very same save (its count of changes and size). The file
 //! is a length, a JSON header of the steps, then their compressed bytes in the header's order.
-//! Not kept: steps that hold a layer's store (and those before them), the canvases from before a
-//! crop, artworks with plugins' layers, and models.
+//! The canvas from before each crop goes into a file of its own beside it (`crop-*.kept`), written
+//! once, and read back only when the crop is undone or redone.
+//! Not kept: steps that hold a layer's store (and those before them), artworks with plugins'
+//! layers, and models.
 
 use std::io::{Read as _, Write as _};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use procraft_engine::document::{Document, LayerId};
 use procraft_engine::geom::IRect;
-use procraft_gpu::SavedStep;
+use procraft_gpu::{Canvas, Gpu, GpuError, SavedStep};
 
 use crate::CanvasSession;
 
@@ -18,6 +20,55 @@ const VERSION: u32 = 1;
 /// The most the steps' bytes kept in a file come to: the oldest past it are left out.
 const MOST_BYTES: u64 = 192 << 20;
 const MOST_HEADER: u64 = 64 << 20;
+/// The most the files of the canvases from before crops come to: the oldest past it are left out.
+const MOST_CROP_BYTES: u64 = 1 << 30;
+const CROP_PREFIX: &str = "crop-";
+
+/// The canvas from before a crop (or after one undone): in memory, or in its file.
+pub(crate) enum Kept {
+    Canvas(Box<Canvas>),
+    File(PathBuf),
+}
+
+impl Kept {
+    pub(crate) fn canvas(&self) -> Option<&Canvas> {
+        match self {
+            Kept::Canvas(c) => Some(c),
+            Kept::File(_) => None,
+        }
+    }
+
+    /// Makes it a canvas ready to be used; `doc` is its document, `budget` its textures' budget.
+    /// On an error it stays as it was.
+    pub(crate) fn wake(&mut self, gpu: &Gpu, doc: &Document, budget: u64) -> Result<(), String> {
+        match self {
+            Kept::Canvas(c) => c.unspill().map_err(|e| e.to_string()),
+            Kept::File(path) => {
+                let canvas =
+                    gpu.checked(|| load_crop(gpu, path, doc, budget)).and_then(|c| c).map_err(|e| e.to_string())?;
+                *self = Kept::Canvas(canvas);
+                Ok(())
+            }
+        }
+    }
+}
+
+#[derive(serde::Serialize, serde::Deserialize)]
+struct CropRef {
+    file: String,
+    doc: Document,
+    /// Redo only: the steps the canvas it replaces had made.
+    #[serde(default)]
+    steps: u64,
+}
+
+#[derive(serde::Serialize, serde::Deserialize)]
+struct CropHeader {
+    made: u64,
+    layers: Vec<(LayerId, usize)>,
+    undo: Vec<Meta>,
+    redo: Vec<Meta>,
+}
 
 #[derive(serde::Serialize, serde::Deserialize)]
 struct Header {
@@ -27,6 +78,12 @@ struct Header {
     height: u32,
     undo: Vec<Meta>,
     redo: Vec<Meta>,
+    #[serde(default)]
+    made: u64,
+    #[serde(default)]
+    crops: Vec<CropRef>,
+    #[serde(default)]
+    crops_redo: Vec<CropRef>,
 }
 
 #[derive(serde::Serialize, serde::Deserialize)]
@@ -45,6 +102,10 @@ pub(crate) struct History {
     pub(crate) height: u32,
     pub(crate) undo: Vec<SavedStep>,
     pub(crate) redo: Vec<SavedStep>,
+    /// The steps the canvas had made.
+    pub(crate) made: u64,
+    pub(crate) crops: Vec<(Kept, Document)>,
+    pub(crate) crops_redo: Vec<(Kept, Document, u64)>,
 }
 
 fn meta(step: &SavedStep) -> Meta {
@@ -64,6 +125,113 @@ fn write(dir: &Path, header: &Header, steps: &[&SavedStep]) -> std::io::Result<(
     let mut file = std::io::BufWriter::new(std::fs::File::create(&temp)?);
     file.write_all(&(json.len() as u64).to_le_bytes())?;
     file.write_all(&json)?;
+    write_steps(&mut file, steps.iter().copied())?;
+    file.flush()?;
+    drop(file);
+    std::fs::rename(temp, dir.join(FILE))
+}
+
+fn load_crop(gpu: &Gpu, path: &Path, doc: &Document, budget: u64) -> Result<Box<Canvas>, GpuError> {
+    let bad = || GpuError::Readback("the canvas kept from before the crop is damaged".to_owned());
+    let mut file = std::io::BufReader::new(std::fs::File::open(path).map_err(|_| bad())?);
+    let mut len = [0; 8];
+    file.read_exact(&mut len).map_err(|_| bad())?;
+    let len = u64::from_le_bytes(len);
+    if len > MOST_HEADER {
+        return Err(bad());
+    }
+    let json = bytes(&mut file, usize::try_from(len).map_err(|_| bad())?).ok_or_else(bad)?;
+    let header: CropHeader = serde_json::from_slice(&json).map_err(|_| bad())?;
+    let size = (doc.width() as usize) * (doc.height() as usize) * 4;
+    let mut canvas = Box::new(Canvas::unfilled(gpu, doc)?);
+    canvas.set_resident_budget(budget);
+    for (id, len) in header.layers {
+        let packed = bytes(&mut file, len).ok_or_else(bad)?;
+        let pixels = procraft_engine::applz4::decode(&packed, size).ok_or_else(bad)?;
+        canvas.park_pixels(id, &pixels)?;
+    }
+    canvas.fill_rest(gpu, doc);
+    let undo = steps(&mut file, header.undo).ok_or_else(bad)?;
+    let redo = steps(&mut file, header.redo).ok_or_else(bad)?;
+    canvas.import_history(undo, redo);
+    canvas.resume_steps(header.made);
+    Ok(canvas)
+}
+
+/// Writes a canvas from before a crop to a file of its own in `dir`.
+fn write_crop(dir: &Path, gpu: &Gpu, canvas: &mut Canvas, doc: &Document) -> Result<PathBuf, String> {
+    static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    canvas.unspill().map_err(|e| e.to_string())?;
+    let mut layers = Vec::new();
+    for id in doc.pixel_layer_ids() {
+        let pixels = canvas.read_layer(gpu, id).map_err(|e| e.to_string())?;
+        layers.push((id, procraft_engine::applz4::encode(&pixels)));
+    }
+    let (undo, redo) = canvas.export_history(gpu, MOST_BYTES);
+    let header = CropHeader {
+        made: canvas.steps_made(),
+        layers: layers.iter().map(|(id, b)| (*id, b.len())).collect(),
+        undo: undo.iter().map(meta).collect(),
+        redo: redo.iter().map(meta).collect(),
+    };
+    let time = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |t| t.as_nanos());
+    let n = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let path = dir.join(format!("{CROP_PREFIX}{time}-{n}.kept"));
+    let temp = dir.join("crop.tmp");
+    let write = || -> std::io::Result<()> {
+        let json = serde_json::to_vec(&header)?;
+        let mut file = std::io::BufWriter::new(std::fs::File::create(&temp)?);
+        file.write_all(&(json.len() as u64).to_le_bytes())?;
+        file.write_all(&json)?;
+        for (_, bytes) in &layers {
+            file.write_all(bytes)?;
+        }
+        write_steps(&mut file, undo.iter().chain(&redo))?;
+        file.flush()?;
+        drop(file);
+        std::fs::rename(&temp, &path)
+    };
+    write().map_err(|e| e.to_string())?;
+    Ok(path)
+}
+
+/// Sees `kept` is in a file in `dir`: its name and size.
+fn keep_crop(dir: &Path, gpu: &Gpu, kept: &mut Kept, doc: &Document) -> Result<(String, u64), String> {
+    if doc.layers().iter().any(|l| l.plugin.is_some()) {
+        return Err("a plugin's layer".to_owned());
+    }
+    match kept {
+        Kept::Canvas(canvas) => {
+            let path = write_crop(dir, gpu, canvas, doc)?;
+            // the canvas goes: its file has it all
+            *kept = Kept::File(path);
+        }
+        Kept::File(path) if path.parent() != Some(dir) => {
+            let to = dir.join(path.file_name().ok_or("no name")?);
+            std::fs::copy(&*path, &to).map_err(|e| e.to_string())?;
+            *path = to;
+        }
+        Kept::File(_) => {}
+    }
+    let Kept::File(path) = kept else { return Err("not written".to_owned()) };
+    let size = std::fs::metadata(&*path).map_err(|e| e.to_string())?.len();
+    let name = path.file_name().and_then(|n| n.to_str()).ok_or("no name")?;
+    Ok((name.to_owned(), size))
+}
+
+/// Removes the crops' files in `dir` that are not among `keep`.
+fn remove_unused(dir: &Path, keep: &[&str]) {
+    let Ok(entries) = std::fs::read_dir(dir) else { return };
+    for entry in entries.flatten() {
+        let name = entry.file_name();
+        let Some(name) = name.to_str() else { continue };
+        if name.starts_with(CROP_PREFIX) && name.ends_with(".kept") && !keep.contains(&name) {
+            let _ = std::fs::remove_file(entry.path());
+        }
+    }
+}
+
+fn write_steps<'a>(file: &mut impl std::io::Write, steps: impl Iterator<Item = &'a SavedStep>) -> std::io::Result<()> {
     for step in steps {
         for (.., bytes) in &step.pixels {
             file.write_all(bytes)?;
@@ -72,9 +240,7 @@ fn write(dir: &Path, header: &Header, steps: &[&SavedStep]) -> std::io::Result<(
             file.write_all(selection)?;
         }
     }
-    file.flush()?;
-    drop(file);
-    std::fs::rename(temp, dir.join(FILE))
+    Ok(())
 }
 
 fn bytes(file: &mut impl std::io::Read, len: usize) -> Option<Vec<u8>> {
@@ -120,7 +286,17 @@ pub(crate) fn read(dir: &Path, changes: u64) -> Option<History> {
     }
     let undo = steps(&mut file, header.undo)?;
     let redo = steps(&mut file, header.redo)?;
-    Some(History { width: header.width, height: header.height, undo, redo })
+    // the newest crops whose files are there: a missing one takes those before it
+    let there = |r: &CropRef| r.file.starts_with(CROP_PREFIX) && !r.file.contains('/') && dir.join(&r.file).is_file();
+    let newest = |mut refs: Vec<CropRef>| {
+        let cut = refs.iter().rposition(|r| !there(r)).map_or(0, |i| i + 1);
+        refs.drain(..cut);
+        refs
+    };
+    let crops = newest(header.crops).into_iter().map(|r| (Kept::File(dir.join(r.file)), r.doc)).collect();
+    let crops_redo =
+        newest(header.crops_redo).into_iter().map(|r| (Kept::File(dir.join(r.file)), r.doc, r.steps)).collect();
+    Some(History { width: header.width, height: header.height, undo, redo, made: header.made, crops, crops_redo })
 }
 
 impl CanvasSession {
@@ -143,29 +319,80 @@ impl CanvasSession {
         st.settle();
         st.flush();
         let (width, height) = (st.doc.width(), st.doc.height());
-        let taken = match (st.canvas.as_mut(), st.gpu.as_ref()) {
-            (Some(canvas), Some(gpu)) if plain => Some(canvas.export_history(gpu, MOST_BYTES)),
-            _ => None,
+        let (Some(canvas), Some(gpu), true) = (st.canvas.as_mut(), st.gpu.as_ref(), plain) else {
+            drop(guard);
+            forget(std::fs::remove_file(dir.join(FILE)));
+            return;
         };
-        drop(guard);
-        let written = match taken {
-            Some((undo, redo)) => {
-                let header = Header {
-                    version: VERSION,
-                    changes,
-                    width,
-                    height,
-                    undo: undo.iter().map(meta).collect(),
-                    redo: redo.iter().map(meta).collect(),
-                };
-                write(dir, &header, &undo.iter().chain(&redo).collect::<Vec<_>>())
-            }
-            None => std::fs::remove_file(dir.join(FILE)),
-        };
-        if let Err(e) = written
-            && e.kind() != std::io::ErrorKind::NotFound
-        {
-            log::warn!("keeping the undo history: {e}");
+        let (undo, redo) = canvas.export_history(gpu, MOST_BYTES);
+        let made = canvas.steps_made();
+        // a crop's redo no longer to be had goes (new work was done after undoing it)
+        if st.crop_redo.last().is_some_and(|(.., steps)| *steps != made) {
+            st.crop_redo.clear();
         }
+        // the canvases from before crops, newest first, into their files
+        let mut total = 0;
+        let mut crops = Vec::new();
+        for (kept, doc) in st.crop_undo.iter_mut().rev() {
+            match keep_crop(dir, gpu, kept, doc) {
+                Ok((file, size)) if total + size <= MOST_CROP_BYTES => {
+                    total += size;
+                    crops.push(CropRef { file, doc: doc.clone(), steps: 0 });
+                }
+                Ok(_) => break,
+                Err(e) => {
+                    log::warn!("keeping the canvas from before a crop: {e}");
+                    break;
+                }
+            }
+        }
+        crops.reverse();
+        // those left out are older than any kept: undo ends before them
+        let cut = st.crop_undo.len() - crops.len();
+        st.crop_undo.drain(..cut);
+        let mut crops_redo = Vec::new();
+        for (kept, doc, steps) in st.crop_redo.iter_mut().rev() {
+            match keep_crop(dir, gpu, kept, doc) {
+                Ok((file, size)) if total + size <= MOST_CROP_BYTES => {
+                    total += size;
+                    crops_redo.push(CropRef { file, doc: doc.clone(), steps: *steps });
+                }
+                Ok(_) => break,
+                Err(e) => {
+                    log::warn!("keeping the cropped canvas: {e}");
+                    break;
+                }
+            }
+        }
+        crops_redo.reverse();
+        let cut = st.crop_redo.len() - crops_redo.len();
+        st.crop_redo.drain(..cut);
+        drop(guard);
+        let header = Header {
+            version: VERSION,
+            changes,
+            width,
+            height,
+            undo: undo.iter().map(meta).collect(),
+            redo: redo.iter().map(meta).collect(),
+            made,
+            crops,
+            crops_redo,
+        };
+        let written = write(dir, &header, &undo.iter().chain(&redo).collect::<Vec<_>>());
+        if written.is_ok() {
+            let keep: Vec<_> = header.crops.iter().chain(&header.crops_redo).map(|r| r.file.as_str()).collect();
+            remove_unused(dir, &keep);
+        }
+        forget(written);
+    }
+}
+
+/// Logs a failure that lost the history.
+fn forget(result: std::io::Result<()>) {
+    if let Err(e) = result
+        && e.kind() != std::io::ErrorKind::NotFound
+    {
+        log::warn!("keeping the undo history: {e}");
     }
 }

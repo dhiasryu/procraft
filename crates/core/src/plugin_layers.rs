@@ -1850,9 +1850,9 @@ impl State {
         let canvases = [
             self.canvas.as_ref(),
         ];
-        let cropped = self.crop_undo.iter().map(|(canvas, _)| canvas);
-        let cropped = cropped.chain(self.crop_redo.iter().map(|(canvas, ..)| canvas));
-        let kept: Vec<_> = canvases.into_iter().flatten().chain(cropped).collect();
+        let cropped = self.crop_undo.iter().filter_map(|(kept, _)| kept.canvas());
+        let cropped = cropped.chain(self.crop_redo.iter().filter_map(|(kept, ..)| kept.canvas()));
+        let kept: Vec<_> = canvases.into_iter().flatten().map(|c| &**c).chain(cropped).collect();
         self.layer_steps.retain(|s| kept.iter().any(|canvas| canvas.keeps_step(s.made)));
         let over = self.layer_steps.len().saturating_sub(STEPS_KEPT);
         self.layer_steps.drain(..over);

@@ -774,8 +774,8 @@ pub(crate) struct State {
     pub(crate) sound_hover: Option<(procraft_engine::geom::Vec2, std::time::Instant)>,
     /// Crops kept for undo: the canvas and document from before; and one undone, for redo, with
     /// the steps the canvas then put back had made (redo only while that hasn't changed).
-    crop_undo: Vec<(Box<Canvas>, Document)>,
-    crop_redo: Vec<(Box<Canvas>, Document, u64)>,
+    crop_undo: Vec<(history_file::Kept, Document)>,
+    crop_redo: Vec<(history_file::Kept, Document, u64)>,
     /// Undo and redo read from the folder as the artwork opened, until its canvas is made.
     pending_history: Option<history_file::History>,
     /// The text layer being edited, the document as the edit began, and the width changes made
@@ -2991,6 +2991,9 @@ impl Shared {
                     && let Some(canvas) = st.canvas.as_mut()
                 {
                     canvas.import_history(h.undo, h.redo);
+                    canvas.resume_steps(h.made);
+                    st.crop_undo = h.crops;
+                    st.crop_redo = h.crops_redo;
                 }
             }
             Ok((stale, _, unread)) => {
@@ -5073,7 +5076,7 @@ impl CanvasSession {
                 || st.canvas_can_step(true)
                 || !st.crop_undo.is_empty()
                 // history read at opening, not yet in the canvas (the app asks before it is made)
-                || st.pending_history.as_ref().is_some_and(|h| !h.undo.is_empty())
+                || st.pending_history.as_ref().is_some_and(|h| !h.undo.is_empty() || !h.crops.is_empty())
                 || st.shape.is_some()
                 || st.adjust.touched()
                 || st.text_edit.as_ref().is_some_and(|e| e.has_step(true)),
@@ -5092,7 +5095,7 @@ impl CanvasSession {
                             || st.crop_redo_ready()
                             || st.shape_to_redo()
                             || st.liquify_redo_ready()
-                            || st.pending_history.as_ref().is_some_and(|h| !h.redo.is_empty())
+                            || st.pending_history.as_ref().is_some_and(|h| !h.redo.is_empty() || !h.crops_redo.is_empty())
                     },
                     quickshape::ShapeEdit::can_redo,
                 ) || st.text_edit.as_ref().is_some_and(|e| e.has_step(false))
