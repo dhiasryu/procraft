@@ -6,3 +6,8 @@
 - Belum: mata pada layer di bawah/atas layer aktif masih membuat ulang gambar cache itu (butuh ubin, OPT-03).
 - Log `perf`: waktu dihitung sejak sebelum kunci kanvas, dan baru dicatat setelah cache selesai dibuat (sebelumnya delay ini tidak tercatat).
 - Susulan (log HP, commit 12ace848): peringatan `layer shown but not on the GPU` — layer aktif yang ditampilkan saat cache sedang dibuat ulang tidak dibawa balik, jadi sesaat hilang dari gambar. Sekarang layer itu dibawa balik (`ensure_caches`).
+
+## Susun ulang cache hanya di area yang berubah (log HP, commit 36d635ff)
+- Sebab: mata pada layer di bawah/atas layer aktif menyusun ulang gambar cache seluruh kanvas (26 layer, ±1,4 dtk di OpenGL).
+- Perbaikan: bila yang beda hanya layer tampil/sembunyi, cache dibuat ulang hanya di kotak yang dicat layer itu; layer di luar kotak tidak dibawa balik dari parkir (`changed_area`, `items_within`). Susun ulang yang terputus oleh ketukan berikutnya dilanjutkan dari areanya. Ada layer filter → tetap seluruh kanvas.
+- Log `caches remade` sekarang menyebut persen kanvas yang dibuat ulang.

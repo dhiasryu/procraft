@@ -7836,6 +7836,51 @@ impl Canvas {
         })
     }
 
+    /// Where a cache picture of `items`, holding what `was` says but for `stale`, is to be made
+    /// again to hold what `now` says: the whole canvas unless only layers hidden or shown differ.
+    fn changed_area(&self, doc: &Document, items: &[LayerId], was: &Pictured, now: &Pictured, stale: IRect) -> IRect {
+        let full = self.full();
+        // (a filter layer changes what is below it wherever that is)
+        let filtered =
+            items.iter().flat_map(|t| item_layers(doc, *t)).any(|id| doc.layer(id).is_some_and(|l| l.filter.is_some()));
+        if filtered || was.bare != now.bare || was.shown.len() != now.shown.len() {
+            return full;
+        }
+        let mut area = stale;
+        for (a, b) in was.shown.iter().zip(&now.shown) {
+            if a.0 != b.0 {
+                return full;
+            }
+            if a.1 == b.1 {
+                continue;
+            }
+            // a mask changes how its layer shows, wherever that paints
+            let of = doc.layer(b.0).filter(|l| l.kind == LayerKind::Mask).and_then(|l| l.parent).unwrap_or(b.0);
+            area = area.union(self.painted(&item_layers(doc, of)).intersect(full));
+        }
+        area
+    }
+
+    /// Those of `items` that paint within `area`, each clipping group whole.
+    fn items_within(&self, doc: &Document, items: &[LayerId], area: IRect) -> Vec<LayerId> {
+        if area == self.full() {
+            return items.to_vec();
+        }
+        let mut within = Vec::new();
+        let mut at = 0;
+        while let Some(&item) = items.get(at) {
+            let n = 1 + clipped_run(doc, items.get(at + 1..).unwrap_or_default(), item).len();
+            let unit = items.get(at..at + n).unwrap_or_default();
+            at += n;
+            let mut layers: Vec<LayerId> = unit.iter().flat_map(|t| shown_item_layers(doc, *t)).collect();
+            layers.extend(clip_base_and_mask(doc, item));
+            if !self.painted(&layers).intersect(area).is_empty() {
+                within.extend_from_slice(unit);
+            }
+        }
+        within
+    }
+
     /// What a layer is composited from: its view and, as [`LayerUniform::layer_rect`] (zero for a
     /// texture of the canvas's size), where on the canvas the view's pixels are.
     fn shown(&self, id: LayerId) -> Option<(&wgpu::TextureView, [i32; 4])> {
@@ -13179,12 +13224,57 @@ impl Canvas {
         }
         // or made in the textures of those let go or of a remake left off: what they hold is
         // made again
-        let stale = self.remake.take().map(|r| r.caches).or_else(|| self.spare_caches.take()).map(|mut c| {
-            c.below_items.clear();
-            c.below_key = !below_key;
-            c.above_items.clear();
-            c.above_key = !above_key;
-            c
+        // (a remake left off made its pictures again only within its areas: what is outside them
+        // holds what it was making them from, and they are taken up from there)
+        let left_off = self.remake.take().map(|r| {
+            let Remake {
+                mut caches,
+                below,
+                above,
+                below_items,
+                below_key,
+                below_was,
+                below_area,
+                above_items,
+                above_key,
+                above_was,
+                above_area,
+                ..
+            } = r;
+            // the one not finished: its items, and where it is still to be made
+            if below.is_some() {
+                caches.below_items = below_items;
+                caches.below_key = !below_key;
+                caches.below_was = below_was;
+                caches.below_stale = below_area;
+            } else {
+                caches.below_items = below_items;
+                caches.below_key = below_key;
+                caches.below_was = below_was;
+                caches.below_stale = IRect::EMPTY;
+            }
+            if above.is_some() {
+                caches.above_items = above_items;
+                caches.above_key = !above_key;
+                caches.above_was = above_was;
+                caches.above_stale = above_area;
+            } else {
+                caches.above_items = above_items;
+                caches.above_key = above_key;
+                caches.above_was = above_was;
+                caches.above_stale = IRect::EMPTY;
+            }
+            caches
+        });
+        // those let go hold nothing to take up: what they held may no longer be the pixels
+        let stale = left_off.or_else(|| {
+            self.spare_caches.take().map(|mut c| {
+                c.below_items.clear();
+                c.below_key = !below_key;
+                c.above_items.clear();
+                c.above_key = !above_key;
+                c
+            })
         });
         let mut caches = self.caches.take().or(stale).unwrap_or_else(|| {
             // (on a device of little memory, with no second textures of their own)
@@ -13200,14 +13290,45 @@ impl Canvas {
                 above: CachePicture::new(gpu, "above", width, height, paired),
                 above_items: Vec::new(),
                 above_key: !above_key,
+                below_was: Pictured::default(),
+                below_stale: IRect::EMPTY,
+                above_was: Pictured::default(),
+                above_stale: IRect::EMPTY,
             }
         });
         let full = self.full();
-        let remake_below = caches.below_items != below_items || caches.below_key != below_key;
-        let remake_above = caches.above_items != above_items || caches.above_key != above_key;
+        let mut remake_below = caches.below_items != below_items || caches.below_key != below_key;
+        let mut remake_above = caches.above_items != above_items || caches.above_key != above_key;
+        // the same items with only layers hidden or shown: made again only where those paint
+        let below_was = Pictured::of(doc, &below_items, true);
+        let above_was = Pictured::of(doc, &above_items, false);
+        let below_area = if caches.below_items == below_items {
+            self.changed_area(doc, &below_items, &caches.below_was, &below_was, caches.below_stale)
+        } else {
+            full
+        };
+        let above_area = if caches.above_items == above_items {
+            self.changed_area(doc, &above_items, &caches.above_was, &above_was, caches.above_stale)
+        } else {
+            full
+        };
+        // (a layer with no paint hidden or shown changes nothing)
+        if remake_below && below_area.is_empty() {
+            caches.below_key = below_key;
+            caches.below_was = below_was.clone();
+            caches.below_stale = IRect::EMPTY;
+            remake_below = false;
+        }
+        if remake_above && above_area.is_empty() {
+            caches.above_key = above_key;
+            caches.above_was = above_was.clone();
+            caches.above_stale = IRect::EMPTY;
+            remake_above = false;
+        }
         // moved up the stack: what the picture below was made of is still below, unchanged, and only
         // the items between are composited onto it (the result as the whole remade, bit for bit)
         let below_from = (remake_below
+            && caches.below_stale.is_empty()
             && !caches.below_items.is_empty()
             && below_items.starts_with(&caches.below_items)
             && items_key(doc, &caches.below_items, true) == caches.below_key)
@@ -13226,11 +13347,15 @@ impl Canvas {
             .filter(shows)
             .collect();
         needed.extend(tops.get(live.start).into_iter().flat_map(|first| clip_base_and_mask(doc, *first)));
+        // (composited onto the picture as it is, moved up: the whole of it may change)
+        let below_area = if below_from.is_some() { full } else { below_area };
+        let below_drawn = self.items_within(doc, &below_new, below_area);
+        let above_drawn = self.items_within(doc, &above_items, above_area);
         if remake_below {
-            needed.extend(below_new.iter().flat_map(|t| shown_item_layers(doc, *t)));
+            needed.extend(below_drawn.iter().flat_map(|t| shown_item_layers(doc, *t)));
         }
         if remake_above {
-            needed.extend(above_items.iter().flat_map(|t| shown_item_layers(doc, *t)));
+            needed.extend(above_drawn.iter().flat_map(|t| shown_item_layers(doc, *t)));
         }
         let most = self.most_resident();
         // (a group has no texture of its own to bring back: only its layers do)
@@ -13261,21 +13386,12 @@ impl Canvas {
             let mut start = device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("remake") });
             let mut start_uniforms = UniformData::default();
             if remake_below && below_from.is_none() {
-                let offset = start_uniforms.push(&self.background_uniform(doc));
-                let mut pass =
-                    render_pass(&mut start, "below", &caches.below.view, wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT));
-                pass.set_pipeline(&self.pipelines.solid);
-                pass.set_bind_group(0, &self.stroke_bind, &[]);
-                pass.set_bind_group(1, &self.uniform_bind, &[offset]);
-                pass.draw(0..3, 0..1);
+                let paper = self.background_uniform(doc);
+                self.begin_picture(&mut start, &mut start_uniforms, &caches.below, &paper, below_area);
             }
             if remake_above {
-                drop(render_pass(
-                    &mut start,
-                    "above",
-                    &caches.above.view,
-                    wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT),
-                ));
+                let clear = LayerUniform::default();
+                self.begin_picture(&mut start, &mut start_uniforms, &caches.above, &clear, above_area);
             }
             self.write_uniforms(gpu, &start_uniforms);
             gpu.queue.submit([start.finish()]);
@@ -13289,6 +13405,10 @@ impl Canvas {
                 below_key,
                 above_items,
                 above_key,
+                below_was,
+                below_area: if remake_below { below_area } else { IRect::EMPTY },
+                above_was,
+                above_area: if remake_above { above_area } else { IRect::EMPTY },
                 keep,
                 started: std::time::Instant::now(),
                 slices: 0,
@@ -13303,33 +13423,55 @@ impl Canvas {
         self.restore_all(gpu, needed, false);
         if remake_below {
             if below_from.is_none() {
-                let offset = uniforms.push(&self.background_uniform(doc));
-                let mut pass =
-                    render_pass(encoder, "below", &caches.below.view, wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT));
-                pass.set_pipeline(&self.pipelines.solid);
-                pass.set_bind_group(0, &self.stroke_bind, &[]);
-                pass.set_bind_group(1, &self.uniform_bind, &[offset]);
-                pass.draw(0..3, 0..1);
+                let paper = self.background_uniform(doc);
+                self.begin_picture(encoder, uniforms, &caches.below, &paper, below_area);
             }
             let stack = caches.below.stack(&self.composite_second, gpu);
             let mut current = 0;
-            self.composite_items(gpu, doc, encoder, uniforms, full, &below_new, true, &stack, &mut current);
-            stack.settle(gpu, encoder, full, current);
+            self.composite_items(gpu, doc, encoder, uniforms, below_area, &below_drawn, true, &stack, &mut current);
+            stack.settle(gpu, encoder, below_area, current);
             caches.below_items = below_items;
             caches.below_key = below_key;
+            caches.below_was = below_was;
+            caches.below_stale = IRect::EMPTY;
         }
         if remake_above {
-            drop(render_pass(encoder, "above", &caches.above.view, wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT)));
+            self.begin_picture(encoder, uniforms, &caches.above, &LayerUniform::default(), above_area);
             let stack = caches.above.stack(&self.composite_second, gpu);
             let mut current = 0;
-            self.composite_items(gpu, doc, encoder, uniforms, full, &above_items, true, &stack, &mut current);
-            stack.settle(gpu, encoder, full, current);
+            self.composite_items(gpu, doc, encoder, uniforms, above_area, &above_drawn, true, &stack, &mut current);
+            stack.settle(gpu, encoder, above_area, current);
             caches.above_items = above_items;
             caches.above_key = above_key;
+            caches.above_was = above_was;
+            caches.above_stale = IRect::EMPTY;
         }
         caches.live = tops.get(live).unwrap_or_default().to_vec();
         caches.live_layers = caches.live.iter().flat_map(|t| item_layers(doc, *t)).collect();
         self.caches = Some(caches);
+    }
+
+    /// Starts a cache picture again within `area`: `paint` (the background, or nothing) over
+    /// what it held there.
+    fn begin_picture(
+        &self,
+        encoder: &mut wgpu::CommandEncoder,
+        uniforms: &mut UniformData,
+        picture: &CachePicture,
+        paint: &LayerUniform,
+        area: IRect,
+    ) {
+        let offset = uniforms.push(paint);
+        let whole = area == self.full();
+        let load = if whole { wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT) } else { wgpu::LoadOp::Load };
+        let mut pass = render_pass(encoder, "cache start", &picture.view, load);
+        if !whole {
+            scissor(&mut pass, area);
+        }
+        pass.set_pipeline(&self.pipelines.solid);
+        pass.set_bind_group(0, &self.stroke_bind, &[]);
+        pass.set_bind_group(1, &self.uniform_bind, &[offset]);
+        pass.draw(0..3, 0..1);
     }
 
     /// With Animation Assist on (and nothing else under way), the layers of the frames shown: the
@@ -13946,6 +14088,7 @@ impl Canvas {
                 (None, None) => break,
             };
             let (mut at, mut current) = progress;
+            let area = if below { r.below_area } else { r.above_area };
             // as many whole items as fit and the slice's time allows (at least one), a layer with
             // those clipped to it (their clipping group) as one, each with what it is clipped to; an
             // item painted nowhere is passed over, a normal one composites only where it is painted
@@ -13979,6 +14122,11 @@ impl Canvas {
                 // is, though it has no paint; its texture, and its masks', have to be whole
                 let item_filters =
                     item_layers(doc, item).iter().any(|id| doc.layer(*id).is_some_and(|l| l.filter.is_some()));
+                // outside where the picture is made again: passed over, nothing brought back
+                if !item_filters && self.painted(&more).intersect(area).is_empty() {
+                    at += n;
+                    continue;
+                }
                 if part.is_empty() && more.len() > 1 {
                     let missing: Vec<LayerId> = more
                         .iter()
@@ -14018,14 +14166,14 @@ impl Canvas {
                 // a filter layer (or a group holding one) changes what is below it wherever that
                 // is, though it has no paint
                 let filters = item_filters;
-                let painted = if filters { full } else { self.painted(&more).intersect(full) };
+                let painted = if filters { full } else { self.painted(&more).intersect(area) };
                 if painted.is_empty() {
                     continue;
                 }
                 // a normal item draws in place; another mode, or a filter layer, writes the stack's
                 // other texture, which has to be whole
                 let normal = !filters && doc.layer(item).is_some_and(|l| l.blend == BlendMode::Normal);
-                let rect = if normal { painted } else { full };
+                let rect = if normal { painted } else { area };
                 // brought back now (the slow part, so the time taken counts), the staged pixels sent
                 // on now and then so they don't pile up
                 staged += more.len();
@@ -14066,7 +14214,7 @@ impl Canvas {
             let done = at >= items.len();
             // a second texture borrowed from the composite is given back between parts
             if done || picture.borrows() {
-                stack.settle(gpu, &mut encoder, full, current);
+                stack.settle(gpu, &mut encoder, area, current);
                 current = 0;
             }
             self.write_uniforms(gpu, &uniforms);
@@ -14094,17 +14242,24 @@ impl Canvas {
             return;
         }
         log::info!(
-            "caches remade in {} ms over {} renders: {} items (at most {} a part), {} layers brought back in {} ms",
+            "caches remade in {} ms over {} renders: {} items (at most {} a part), {} layers brought back in {} ms, \
+             within {}% and {}% of the canvas below and above",
             r.started.elapsed().as_millis(),
             r.slices,
             r.below_items.len() + r.above_items.len(),
             r.largest_part,
             r.restored,
-            r.restoring.as_millis()
+            r.restoring.as_millis(),
+            percent_of(r.below_area, full),
+            percent_of(r.above_area, full)
         );
         self.last_remake = Some(RemakeStats { renders: r.slices, largest_part: r.largest_part });
         // made: they are the caches, and the whole picture is composited again around them
-        let Remake { mut caches, below_items, below_key, above_items, above_key, .. } = r;
+        let Remake { mut caches, below_items, below_key, above_items, above_key, below_was, above_was, .. } = r;
+        caches.below_was = below_was;
+        caches.below_stale = IRect::EMPTY;
+        caches.above_was = above_was;
+        caches.above_stale = IRect::EMPTY;
         caches.below_items = below_items;
         caches.below_key = below_key;
         caches.above_items = above_items;
@@ -18370,6 +18525,44 @@ struct Caches {
     above: CachePicture,
     above_items: Vec<LayerId>,
     above_key: u64,
+    /// What each picture holds, to tell where a layer hidden or shown changes it, and where it
+    /// doesn't hold that (a remake left off midway).
+    below_was: Pictured,
+    below_stale: IRect,
+    above_was: Pictured,
+    above_stale: IRect,
+}
+
+/// What a cache picture was made from, visibility apart: the rest of the settings as one
+/// fingerprint, and whether each layer showed. Where only the latter differ, the picture changes
+/// only where those layers paint, and is made again only there.
+#[derive(Clone, Default)]
+struct Pictured {
+    bare: u64,
+    shown: Vec<(LayerId, bool)>,
+}
+
+impl Pictured {
+    fn of(doc: &Document, items: &[LayerId], background: bool) -> Pictured {
+        use std::hash::{Hash, Hasher};
+        let mut h = std::collections::hash_map::DefaultHasher::new();
+        if background {
+            format!("{:?} {}", doc.background, doc.background_visible).hash(&mut h);
+        }
+        format!("{:?}", doc.solo).hash(&mut h);
+        let mut shown = Vec::new();
+        for &item in items {
+            for id in item_layers(doc, item) {
+                let layer = doc.layer(id).cloned().map(|mut l| {
+                    shown.push((id, l.visible));
+                    l.visible = true;
+                    l
+                });
+                format!("{layer:?}").hash(&mut h);
+            }
+        }
+        Pictured { bare: h.finish(), shown }
+    }
 }
 
 /// One of the composite's caches (see [`Caches`]): a picture the canvas's size and the other half
@@ -18449,6 +18642,11 @@ struct Remake {
     above_items: Vec<LayerId>,
     above_key: u64,
     keep: HashSet<LayerId>,
+    /// What each picture is being made from, and where it is made again.
+    below_was: Pictured,
+    below_area: IRect,
+    above_was: Pictured,
+    above_area: IRect,
     /// For the log: when it started, over how many renders, and the layers brought back for it
     /// and the time that took.
     started: std::time::Instant,
@@ -19286,6 +19484,12 @@ fn scissor(pass: &mut wgpu::RenderPass<'_>, r: IRect) {
     let x = u32::try_from(r.x0).unwrap_or(0);
     let y = u32::try_from(r.y0).unwrap_or(0);
     pass.set_scissor_rect(x, y, r.width(), r.height());
+}
+
+/// How much of `whole` the rectangle `part` covers, percent.
+fn percent_of(part: IRect, whole: IRect) -> u64 {
+    let area = |r: IRect| u64::from(r.width()) * u64::from(r.height());
+    (area(part) * 100).checked_div(area(whole)).unwrap_or(0)
 }
 
 fn extent(width: u32, height: u32) -> wgpu::Extent3d {
