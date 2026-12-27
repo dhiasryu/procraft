@@ -62,3 +62,8 @@
 - Kanvas lama dari crop menulis layer dan riwayatnya ke `files/crop-undo/`, memori dilepas. Batas 30 crop.
 - Gagal tulis: tetap di memori. Gagal baca: undo dibatalkan dengan pesan.
 - Masih hilang saat app ditutup (langkah 3). Belum dikompilasi lokal, belum diuji di HP.
+
+## Undo tetap ada setelah keluar (2026-12-27)
+- Setiap simpan menulis `history.bin` di folder karya (undo dan redo, maksimum 192 MB); dibaca saat buka bila cocok dengan simpanan itu.
+- Belum disimpan: kanvas sebelum crop, langkah cat basah (dan yang lebih lama), karya dengan layer plugin atau model.
+- Belum dikompilasi lokal, belum diuji di HP.

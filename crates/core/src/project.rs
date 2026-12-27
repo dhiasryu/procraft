@@ -393,6 +393,11 @@ pub(crate) struct Saved {
 }
 
 impl Saved {
+    /// The count of changes and the session's edits of the last save, if it was into `dir`.
+    pub(crate) fn changed_in(&self, dir: &Path) -> Option<(u64, u64)> {
+        self.changed.as_ref().filter(|c| c.0 == dir).map(|c| (c.1, c.2))
+    }
+
     /// The count of saves that changed it ([`ArtworkFile::changes`]) for a save into `dir` with the
     /// session's edits at `edits`: as it was if nothing changed since it was opened from there or
     /// last saved there, one more if anything did. A session saving into a folder it didn't open
@@ -1597,8 +1602,10 @@ impl CanvasSession {
                 more_references.iter().map(|m| m.picture.as_deref().map(|png| pixels_hash(png))).collect();
             saving.layer_data.extend(data_hashes);
         }
+        let history = crate::history_file::read(&dir, changes);
         {
             let mut st = session.shared.lock();
+            st.pending_history = history;
             st.open_mark = open_mark;
             st.pending_pixels = pngs;
             st.pending_stores = stores;
@@ -1627,6 +1634,9 @@ impl CanvasSession {
     /// once it ends. A save that fails says why in the log.
     pub fn save(&self, dir: String) -> Result<(), MobileError> {
         let saved = self.save_into(Path::new(&dir));
+        if saved.is_ok() {
+            self.write_history(Path::new(&dir));
+        }
         if let Err(e) = &saved {
             log::error!("saving the artwork: {e}");
         }

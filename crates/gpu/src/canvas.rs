@@ -3589,6 +3589,16 @@ struct Snapshot {
     pixels: Held,
 }
 
+/// An undo or redo step as kept outside the canvas (see [`Canvas::export_history`]): its pixels
+/// compressed as the history packs them.
+pub struct SavedStep {
+    pub name: Option<String>,
+    pub doc: Option<Document>,
+    pub pixels: Vec<(LayerId, IRect, Vec<u8>)>,
+    pub selection: Option<Option<Vec<u8>>>,
+    pub flip: Option<(Vec<LayerId>, bool)>,
+}
+
 /// Where a canvas put aside keeps its pixels (see [`Canvas::spill`]): the file, and the lengths
 /// of what is in it, in order.
 struct Spill {
@@ -8065,6 +8075,81 @@ impl Canvas {
         self.remake = None;
         self.dirty = self.full();
         self.let_go_of_spares();
+    }
+
+    /// The undo and redo steps, each stack oldest first, to keep outside the canvas, which stays
+    /// as it is. A stack is cut before a step that holds a store or can't be read, and where its
+    /// bytes would pass `most`: the newest are kept.
+    pub fn export_history(&self, gpu: &Gpu, most: u64) -> (Vec<SavedStep>, Vec<SavedStep>) {
+        let mut total = 0u64;
+        let mut take = |stack: &[Step]| {
+            let mut out = Vec::new();
+            for step in stack.iter().rev() {
+                let Some(saved) = self.saved_step(gpu, step) else { break };
+                let selection = saved.selection.as_ref().and_then(Option::as_ref).map_or(0, Vec::len);
+                total += saved.pixels.iter().map(|p| p.2.len() as u64).sum::<u64>() + selection as u64;
+                if total > most {
+                    break;
+                }
+                out.push(saved);
+            }
+            out.reverse();
+            out
+        };
+        let undo = take(&self.undo);
+        let redo = take(&self.redo);
+        (undo, redo)
+    }
+
+    fn saved_step(&self, gpu: &Gpu, step: &Step) -> Option<SavedStep> {
+        if !step.stores.is_empty() {
+            return None;
+        }
+        let mut pixels = Vec::new();
+        for s in &step.pixels {
+            let bytes = match &s.pixels {
+                Held::Packed(bytes) => bytes.clone(),
+                Held::Texture(t) => {
+                    let rows = read_texture(gpu, t, s.rect.width(), s.rect.height()).ok()?;
+                    procraft_engine::applz4::encode(&rows)
+                }
+            };
+            pixels.push((s.layer, s.rect, bytes));
+        }
+        Some(SavedStep {
+            name: step.name.clone(),
+            doc: step.doc.as_deref().cloned(),
+            pixels,
+            selection: step.selection.clone(),
+            flip: step.flip.clone(),
+        })
+    }
+
+    /// Puts back what [`Canvas::export_history`] gave, on a canvas with no history of its own.
+    pub fn import_history(&mut self, undo: Vec<SavedStep>, redo: Vec<SavedStep>) {
+        if !self.undo.is_empty() || !self.redo.is_empty() {
+            return;
+        }
+        // numbered from the far end, clear of the steps made from now on
+        let mut made = u64::MAX;
+        let mut step = |s: SavedStep| {
+            made -= 1;
+            Step {
+                made,
+                name: s.name,
+                doc: s.doc.map(Box::new),
+                pixels: s
+                    .pixels
+                    .into_iter()
+                    .map(|(layer, rect, bytes)| Snapshot { layer, rect, pixels: Held::Packed(bytes) })
+                    .collect(),
+                selection: s.selection,
+                flip: s.flip,
+                stores: Vec::new(),
+            }
+        };
+        self.undo = undo.into_iter().map(&mut step).collect();
+        self.redo = redo.into_iter().map(&mut step).collect();
     }
 
     /// For a canvas put aside: writes what it keeps compressed in memory (its parked layers and

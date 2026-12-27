@@ -24,6 +24,7 @@ mod adjusting;
 mod animation;
 mod app_log;
 mod app_values;
+mod history_file;
 #[cfg(test)]
 mod artwork_size_tests;
 mod auto_bars;
@@ -775,6 +776,8 @@ pub(crate) struct State {
     /// the steps the canvas then put back had made (redo only while that hasn't changed).
     crop_undo: Vec<(Box<Canvas>, Document)>,
     crop_redo: Vec<(Box<Canvas>, Document, u64)>,
+    /// Undo and redo read from the folder as the artwork opened, until its canvas is made.
+    pending_history: Option<history_file::History>,
     /// The text layer being edited, the document as the edit began, and the width changes made
     /// inside it.
     text_edit: Option<text::TextEdit>,
@@ -2983,6 +2986,12 @@ impl Shared {
                 st.canvas = Some(c);
                 st.note_canvas_steps();
                 st.put_opened_stores(&hashes);
+                if let Some(h) = st.pending_history.take()
+                    && (h.width, h.height) == (st.doc.width(), st.doc.height())
+                    && let Some(canvas) = st.canvas.as_mut()
+                {
+                    canvas.import_history(h.undo, h.redo);
+                }
             }
             Ok((stale, _, unread)) => {
                 // let go of before the next is made: two canvases at once took a 4 GB phone's GPU
@@ -3291,6 +3300,7 @@ impl CanvasSession {
             sound_hover: None,
             input: procraft_engine::stroke::InputSettings::default(),
             crop_redo: Vec::new(),
+            pending_history: None,
             library: shelf,
             libraries: brush_libraries::Libraries::default(),
             shipped,
