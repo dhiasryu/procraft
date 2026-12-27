@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.boundsInWindow
@@ -77,7 +78,9 @@ private fun Screens(vm: CanvasViewModel, keptClear: Clearance) {
 @Composable
 private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
     if (vm.screen == Screen.GALLERY) {
-        GalleryMain(vm)
+        // the window's size, for an artwork opened from here to be placed in it (its thumbnail
+        // shown while it loads)
+        Box(Modifier.fillMaxSize().onSizeChanged { vm.windowPx = it }) { GalleryMain(vm) }
         return
     }
     // back closes an open panel first, then leaves the artwork for the gallery

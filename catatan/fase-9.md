@@ -16,3 +16,4 @@
 ## Buka kanvas: tanda loading
 - Kanvas besar gelap beberapa detik sampai gambar tampil. Sekarang ada putaran "Opening canvas…" (muncul bila lebih dari ±0,3 dtk) sampai frame utuh pertama tampil (`CanvasSession::picture_shown`, dibaca tanpa kunci kanvas).
 - Susulan: layar masih hitam lama saat membuka. Sekarang thumbnail tersimpan ditampilkan di posisi kanvas (ukuran, putaran, cermin sama) di bawah putaran loading, sampai kanvas asli tampil.
+- Susulan (screenshot HP): thumbnail cuma titik kecil di pojok kiri atas. Sebab: ukuran jendela (`windowPx`) hanya diisi galeri lama, jadi tetap 1×1 di galeri baru. Sekarang diisi juga saat galeri baru tampil.
