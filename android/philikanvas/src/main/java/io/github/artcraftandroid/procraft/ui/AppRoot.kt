@@ -1,5 +1,7 @@
 package io.github.artcraftandroid.procraft.ui
 
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.foundation.draganddrop.dragAndDropTarget
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -897,13 +899,17 @@ private fun OpeningCanvas(vm: io.github.artcraftandroid.procraft.canvas.CanvasVi
         repeat(300) { tick ->
             if (runCatching { session.pictureShown() }.getOrDefault(true)) {
                 value = false
+                vm.openingPicture = null
                 return@produceState
             }
             value = tick >= 3
             kotlinx.coroutines.delay(100)
         }
         value = false
+        vm.openingPicture = null
     }
+    // the artwork as last saved, where its canvas will be: no bare screen meanwhile
+    vm.openingPicture?.takeIf { it.session === session }?.let { OpeningThumbnail(it) }
     if (!waiting.value) return
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         androidx.compose.foundation.layout.Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -913,6 +919,27 @@ private fun OpeningCanvas(vm: io.github.artcraftandroid.procraft.canvas.CanvasVi
                 color = Pc.Text,
                 modifier = Modifier.offset(y = 12.dp),
             )
+        }
+    }
+}
+
+/** The saved thumbnail, drawn as the canvas will be: its place, size, turn and mirroring. */
+@androidx.compose.runtime.Composable
+private fun OpeningThumbnail(o: io.github.artcraftandroid.procraft.canvas.CanvasViewModel.OpeningPicture) {
+    androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+        val place = o.place
+        val turns = Math.floorMod(o.turns, 4)
+        // (the thumbnail is saved turned as the gallery shows it: its sides swapped on its side)
+        val (w, h) = if (turns % 2 == 1) place.size.height to place.size.width else place.size.width to place.size.height
+        val degrees = Math.toDegrees(place.angle.toDouble()).toFloat() - turns * 90f
+        rotate(degrees, pivot = place.centre) {
+            scale(if (place.mirrored) -1f else 1f, 1f, pivot = place.centre) {
+                drawImage(
+                    o.picture,
+                    dstOffset = androidx.compose.ui.unit.IntOffset((place.centre.x - w / 2f).toInt(), (place.centre.y - h / 2f).toInt()),
+                    dstSize = androidx.compose.ui.unit.IntSize(w.toInt().coerceAtLeast(1), h.toInt().coerceAtLeast(1)),
+                )
+            }
         }
     }
 }

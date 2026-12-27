@@ -4150,6 +4150,16 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
 
     var galleryZoom by mutableStateOf<GalleryZoom?>(null)
 
+    /** The saved thumbnail of the artwork being opened, shown where its canvas will be until that is drawn. */
+    class OpeningPicture(
+        val session: CanvasSession,
+        val picture: androidx.compose.ui.graphics.ImageBitmap,
+        val place: CanvasPlace,
+        val turns: Int,
+    )
+
+    var openingPicture by mutableStateOf<OpeningPicture?>(null)
+
     /** Where each artwork's thumbnail was last shown in the gallery (window pixels), by its folder's name. */
     val thumbAt = mutableMapOf<String, androidx.compose.ui.geometry.Rect>()
 
@@ -4230,7 +4240,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                 openingEndedApp = OpeningEndedApp(a, then, end)
                 return@launch
             }
+            var thumbnail: androidx.compose.ui.graphics.ImageBitmap? = null
             val s = withContext(Dispatchers.IO) {
+                thumbnail = runCatching { android.graphics.BitmapFactory.decodeFile(a.thumbnail.path)?.asImageBitmap() }.getOrNull()
                 runCatching {
                     CanvasSession.open(a.dir.path).also {
                         loadBrushes(it)
@@ -4243,6 +4255,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             s.onSuccess {
                 val m = it.openingViewMatrix(windowPx.width.toUInt(), windowPx.height.toUInt())
                 galleryZoom = cell?.let { c -> GalleryZoom(c, canvasPlace(it, m), opening = true, turns = a.turns) }
+                thumbnail?.let { t -> openingPicture = OpeningPicture(it, t, canvasPlace(it, m), a.turns) }
                 start(it, a.dir, brushesLoaded = true)
                 then?.invoke()
             }.onFailure { message = "This artwork can't be opened." }
