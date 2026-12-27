@@ -8040,22 +8040,43 @@ impl Canvas {
             return;
         }
         for &id in ids {
-            if !self.layers.contains_key(&id) {
-                continue;
-            }
-            if !self.parked.contains_key(&id) {
-                let Ok(pixels) = self.read_layer(gpu, id) else { continue };
-                let pictures = Pictures::of(&pixels, self.width, self.height);
-                self.parked.insert(id, Parked::of(&pixels, self.width, pictures.bounds));
-                self.transient.remove(&id);
-                self.pictures.insert(id, pictures);
-            }
-            self.layers.remove(&id);
+            self.park_now(gpu, id);
         }
         self.pack_history_now(gpu);
         self.let_go_caches(false);
         self.remake = None;
         self.dirty = self.full();
+        self.let_go_of_spares();
+    }
+
+    /// Parks layer `id` now, losing nothing: it comes back as it is next drawn. As
+    /// [`Canvas::put_aside`], nothing is done without a budget for textures, or while work waits.
+    pub fn park_now(&mut self, gpu: &Gpu, id: LayerId) {
+        if self.resident_budget == 0 || self.active.is_some() || !self.ops.is_empty() {
+            return;
+        }
+        if !self.layers.contains_key(&id) {
+            return;
+        }
+        if !self.parked.contains_key(&id) {
+            let Ok(pixels) = self.read_layer(gpu, id) else { return };
+            let pictures = Pictures::of(&pixels, self.width, self.height);
+            self.parked.insert(id, Parked::of(&pixels, self.width, pictures.bounds));
+            self.transient.remove(&id);
+            self.pictures.insert(id, pictures);
+        }
+        self.layers.remove(&id);
+        self.dirty = self.full();
+    }
+
+    /// Lets go of what is made again when wanted (the caches, the spares): before something that
+    /// needs the memory.
+    pub fn lighten(&mut self) {
+        self.let_go_caches(false);
+        self.spare_caches = None;
+        self.remake = None;
+        self.dirty = self.full();
+        self.let_go_of_carried();
         self.let_go_of_spares();
     }
 

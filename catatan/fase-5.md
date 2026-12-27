@@ -46,3 +46,9 @@
 - Sebab: kanvas lama disimpan utuh di GPU untuk undo, memori jadi dobel.
 - Perbaikan: layer kanvas lama dipindah ke memori biasa (terkompres), cache dilepas. Undo memuatnya lagi.
 - Belum dikompilasi lokal, belum diuji di HP.
+
+## Optimasi crop (2026-12-27, dari catatan Ias)
+- Cache dan buffer kanvas lama dilepas sebelum kanvas baru dibuat.
+- Tiap layer lama dipindah dari GPU segera setelah disalin, puncak memori turun.
+- Saat geser bingkai, render hanya diminta bila bingkai berubah.
+- Belum: undo crop ke file (seperti APK), cek memori di UI sebelum ✓.

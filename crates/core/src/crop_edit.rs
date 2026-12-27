@@ -211,6 +211,8 @@ pub struct CropReadout {
 pub(crate) struct CropEdit {
     /// Left, top, right, bottom; none outside Crop and Resize.
     rect: Option<[f32; 4]>,
+    /// The frame and turn last asked to be drawn.
+    drawn: Option<([f32; 4], f32)>,
     angle: f32,
     resample: bool,
     size: (u32, u32),
@@ -530,8 +532,11 @@ impl CanvasSession {
     /// The crop as it stands; none outside Crop and Resize.
     pub fn crop_shown(&self) -> Option<CropShown> {
         let mut st = self.shared.lock();
-        // the frame is drawn with the canvas: asked for again after whatever changed it
-        if cfg!(target_os = "android") {
+        // the frame is drawn with the canvas: asked for again only once it has changed (a view's
+        // move asks for its own)
+        let now = st.crop_edit.rect.map(|r| (r, st.crop_edit.angle));
+        if cfg!(target_os = "android") && st.crop_edit.drawn != now {
+            st.crop_edit.drawn = now;
             self.shared.frame(&mut st);
         }
         let e = &st.crop_edit;
@@ -743,6 +748,7 @@ impl CanvasSession {
             let e = &mut st.crop_edit;
             let Some(rect) = e.rect.take() else { return false };
             e.drag = None;
+            e.drawn = None;
             (rect, e.angle, e.resample, e.size, e.dpi)
         };
         if !keep {
