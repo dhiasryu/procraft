@@ -232,6 +232,11 @@ pub(crate) struct CropEdit {
     pub(crate) lost_told: bool,
 }
 
+    /// Whether Crop and Resize is open.
+    pub(crate) fn open(&self) -> bool {
+        self.rect.is_some()
+    }
+
 impl CropEdit {
     /// The frame's corners in canvas pixels, turned with the crop.
     fn corners(&self, [l, t, r, b]: [f32; 4]) -> [Vec2; 4] {
