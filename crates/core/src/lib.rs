@@ -2222,6 +2222,8 @@ pub(crate) struct Shared {
     pub(crate) edits_saved: std::sync::atomic::AtomicU64,
     /// How far the export under way has come (0..1, an f32's bits), read without waiting on it.
     pub(crate) export_progress: std::sync::atomic::AtomicU32,
+    /// A frame has shown the whole picture (its caches made), read without waiting on a frame.
+    pub(crate) picture_shown: std::sync::atomic::AtomicBool,
     /// The exports' ids for Cancel, and the stage the one under way is at (see `export_run.rs`).
     pub(crate) exports: export_run::Exports,
     /// Why the autosave failed, not yet asked for, and whether it is failing (told once until a
@@ -3487,6 +3489,7 @@ impl CanvasSession {
                 saving: Mutex::new(project::Saved::default()),
                 edits_saved: std::sync::atomic::AtomicU64::new(project::NOT_SAVED),
                 export_progress: std::sync::atomic::AtomicU32::new(0),
+                picture_shown: std::sync::atomic::AtomicBool::new(false),
                 exports: export_run::Exports::default(),
                 save_failure: Mutex::new((None, false)),
                 found_full: std::sync::atomic::AtomicBool::new(false),

@@ -177,6 +177,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             // fitting the canvas inside the interface keeps clear of the bars where they now are
             androidx.compose.runtime.LaunchedEffect(clearOfCutouts) { vm.applyFitInsets() }
             AndroidView(factory = { CanvasSurfaceView(it, vm) }, modifier = Modifier.fillMaxSize())
+            OpeningCanvas(vm)
             // the drawing guide is the canvas's: under every bar and panel
             GuideOverlay(vm)
             if (vm.transforming) TransformOverlay(vm)
@@ -886,3 +887,32 @@ private fun NoticeBand(vm: CanvasViewModel) {
 
 private val NoticeFill = Color(0xC2424242)
 private val NoticeInk = Color(0xFFD7D7D7)
+
+/** The canvas still bare as an artwork opens (a big one takes seconds): a spinner says it is opening. */
+@androidx.compose.runtime.Composable
+private fun OpeningCanvas(vm: io.github.artcraftandroid.procraft.canvas.CanvasViewModel) {
+    val session = vm.session ?: return
+    val waiting = androidx.compose.runtime.produceState(false, session) {
+        // nothing for a quick one; given up after half a minute, should no frame ever come
+        repeat(300) { tick ->
+            if (runCatching { session.pictureShown() }.getOrDefault(true)) {
+                value = false
+                return@produceState
+            }
+            value = tick >= 3
+            kotlinx.coroutines.delay(100)
+        }
+        value = false
+    }
+    if (!waiting.value) return
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        androidx.compose.foundation.layout.Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            androidx.compose.material3.CircularProgressIndicator(color = Pc.Accent)
+            androidx.compose.material3.Text(
+                "Opening canvas…",
+                color = Pc.Text,
+                modifier = Modifier.offset(y = 12.dp),
+            )
+        }
+    }
+}

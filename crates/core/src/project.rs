@@ -1794,6 +1794,12 @@ impl CanvasSession {
         self.shared.exports.stage()
     }
 
+    /// Whether a frame has shown the whole picture since the session was opened (read without
+    /// waiting on a frame): until then the screen is bare, and the app says it is opening.
+    pub fn picture_shown(&self) -> bool {
+        self.shared.picture_shown.load(std::sync::atomic::Ordering::Acquire)
+    }
+
     /// How far the export under way has come, 0 to 1 (read while it runs, without waiting on it):
     /// the layers read back take it to 0.7, the file made to 0.95, written to 1.
     pub fn export_progress(&self) -> f32 {

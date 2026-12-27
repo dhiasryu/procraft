@@ -12,3 +12,6 @@
 - Perbaikan: bila yang beda hanya layer tampil/sembunyi, cache dibuat ulang hanya di kotak yang dicat layer itu; layer di luar kotak tidak dibawa balik dari parkir (`changed_area`, `items_within`). Susun ulang yang terputus oleh ketukan berikutnya dilanjutkan dari areanya. Ada layer filter → tetap seluruh kanvas.
 - Log `caches remade` sekarang menyebut persen kanvas yang dibuat ulang.
 - Susulan (log HP, commit 4f2bdaf3): susun ulang sering masih 100%. Layer yang ada di GPU tetapi salinan terkompresinya masih berlaku sekarang dipakai batas catnya (dulu dianggap penuh kanvas). Log tambahan: persen kanvas yang dicat layer yang disembunyikan, dan alasan cache disusun ulang.
+
+## Buka kanvas: tanda loading
+- Kanvas besar gelap beberapa detik sampai gambar tampil. Sekarang ada putaran "Opening canvas…" (muncul bila lebih dari ±0,3 dtk) sampai frame utuh pertama tampil (`CanvasSession::picture_shown`, dibaca tanpa kunci kanvas).

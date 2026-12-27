@@ -315,6 +315,8 @@ pub(crate) fn draw_loop<S: Screen>(shared: &Shared, screen: &mut S, mut presente
         let inked;
         // how long the frame waited for the GPU, for the stroke's lag (see `stroke_lag.rs`)
         let gpu_waited;
+        // whether this frame shows the whole picture (its caches not still being made)
+        let complete;
         {
             let mut guard = shared.lock();
             // frames held since the image was asked for (the brush studio's pad being drawn again
@@ -370,6 +372,7 @@ pub(crate) fn draw_loop<S: Screen>(shared: &Shared, screen: &mut S, mut presente
             holds::shown(st.stroke.is_some().then_some(st.drawn_at));
             let waited = procraft_gpu::gpu_waited_here().saturating_sub(waited);
             gpu_waited = waited;
+            complete = st.canvas.as_ref().is_some_and(|c| !c.busy());
             shared.lands_on.note(st);
             shared.frame_notes.note(st);
             let now = Instant::now();
@@ -421,6 +424,9 @@ pub(crate) fn draw_loop<S: Screen>(shared: &Shared, screen: &mut S, mut presente
             parking_lot::MutexGuard::unlock_fair(guard);
         }
         screen.present(image);
+        if complete {
+            shared.picture_shown.store(true, std::sync::atomic::Ordering::Release);
+        }
         crate::log_notes::frame_shown(inked);
         shared.stroke_lag.lock().shown(Instant::now(), gpu_waited);
         // timed from when it was to begin (a wait for the canvas or a late wake counts in it); its
