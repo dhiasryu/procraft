@@ -773,8 +773,8 @@ pub(crate) struct State {
     pub(crate) sound_hover: Option<(procraft_engine::geom::Vec2, std::time::Instant)>,
     /// Crops kept for undo: the canvas and document from before; and one undone, for redo, with
     /// the steps the canvas then put back had made (redo only while that hasn't changed).
-    crop_undo: Option<(Box<Canvas>, Document)>,
-    crop_redo: Option<(Box<Canvas>, Document, u64)>,
+    crop_undo: Vec<(Box<Canvas>, Document)>,
+    crop_redo: Vec<(Box<Canvas>, Document, u64)>,
     /// The text layer being edited, the document as the edit began, and the width changes made
     /// inside it.
     text_edit: Option<text::TextEdit>,
@@ -3280,7 +3280,7 @@ impl CanvasSession {
             reveal: None,
             reduce_motion: false,
             recolor: None,
-            crop_undo: None,
+            crop_undo: Vec::new(),
             selection_visibility: 0.25,
             brush_on_screen: false,
             hooks: None,
@@ -3290,7 +3290,7 @@ impl CanvasSession {
             sound_heard: None,
             sound_hover: None,
             input: procraft_engine::stroke::InputSettings::default(),
-            crop_redo: None,
+            crop_redo: Vec::new(),
             library: shelf,
             libraries: brush_libraries::Libraries::default(),
             shipped,
@@ -5061,7 +5061,7 @@ impl CanvasSession {
                 || st.plugin_steps().is_some_and(|(undo, _)| undo)
                 || st.liquify_open()
                 || st.canvas_can_step(true)
-                || st.crop_undo.is_some()
+                || !st.crop_undo.is_empty()
                 || st.shape.is_some()
                 || st.adjust.touched()
                 || st.text_edit.as_ref().is_some_and(|e| e.has_step(true)),

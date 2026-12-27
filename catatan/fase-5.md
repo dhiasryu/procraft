@@ -52,3 +52,8 @@
 - Tiap layer lama dipindah dari GPU segera setelah disalin, puncak memori turun.
 - Saat geser bingkai, render hanya diminta bila bingkai berubah.
 - Belum: undo crop ke file (seperti APK), cek memori di UI sebelum ✓.
+
+## Undo tidak hilang setelah crop kedua (2026-12-27)
+- Sebab: hanya satu kanvas lama disimpan.
+- Kini sampai 5 crop bertumpuk, masing-masing dengan riwayatnya; kanvas yang disimpan tidak memegang layer di GPU.
+- Belum dikompilasi lokal, belum diuji di HP.

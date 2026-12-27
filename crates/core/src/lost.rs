@@ -54,7 +54,7 @@ impl Shared {
             st.display_lut = None;
             st.picker_program = None;
             let sharp = std::mem::take(&mut st.sharp);
-            (st.canvas.take(), st.crop_undo.take(), st.crop_redo.take(), st.preview.take(), sharp, st.gpu.take())
+            (st.canvas.take(), std::mem::take(&mut st.crop_undo), std::mem::take(&mut st.crop_redo), st.preview.take(), sharp, st.gpu.take())
         };
         // (let go outside the hold: a canvas has many textures)
         drop(held);

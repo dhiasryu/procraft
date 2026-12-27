@@ -19,6 +19,10 @@ const LOST_SAID: &str =
 /// What the apps tell when a smudge stroke couldn't be begun, or couldn't go on.
 const SMUDGE_SAID: &str = "There isn't enough graphics memory to smudge on this canvas.";
 
+/// Crops kept for undo, each with the canvas from before it and that canvas's history: the oldest
+/// goes past this many.
+const CROPS_KEPT: usize = 5;
+
 /// Memory kept for the system by a crop tried although short of the usual margin.
 const CROP_LEFT_FREE: u64 = 128 << 20;
 
@@ -88,7 +92,7 @@ fn cropped(
 impl State {
     /// Whether redoing would put an undone crop back: only while nothing new was done since.
     pub(crate) fn crop_redo_ready(&self) -> bool {
-        match (&self.crop_redo, &self.canvas) {
+        match (self.crop_redo.last(), &self.canvas) {
             (Some((_, _, steps)), Some(c)) => !c.can_redo() && c.steps_made() == *steps,
             _ => false,
         }
@@ -212,9 +216,12 @@ impl CanvasSession {
             old_canvas.put_aside(gpu, &ids);
             // the textures dropped are freed once the GPU is waited on
             let _ = gpu.wait();
-            st.crop_undo = Some((old_canvas, old_doc));
+            st.crop_undo.push((old_canvas, old_doc));
+            if st.crop_undo.len() > CROPS_KEPT {
+                st.crop_undo.remove(0);
+            }
         }
-        st.crop_redo = None;
+        st.crop_redo.clear();
         st.selection = None;
         // the version last saved kept by the next save: the crop's undo lasts only the run
         self.shared.previous_due.store(crate::previous::DUE_CROP, std::sync::atomic::Ordering::Relaxed);
@@ -344,7 +351,7 @@ impl CanvasSession {
         {
             // nothing to swap (or an adjustment open, whose undo is its own): leave it all be
             let st = self.shared.lock();
-            if st.adjusting || (st.crop_undo.is_none() && st.crop_redo.is_none()) {
+            if st.adjusting || (st.crop_undo.is_empty() && st.crop_redo.is_empty()) {
                 return false;
             }
         }
@@ -359,19 +366,32 @@ impl CanvasSession {
             if st.canvas.as_deref().is_none_or(Canvas::can_undo) {
                 return false;
             }
-            let Some((canvas, doc)) = st.crop_undo.take() else { return false };
+            let Some((canvas, doc)) = st.crop_undo.pop() else { return false };
             let cropped = st.canvas.replace(canvas);
             let cropped_doc = std::mem::replace(&mut st.doc, doc);
             let steps = st.canvas.as_deref().map_or(0, Canvas::steps_made);
-            st.crop_redo = cropped.map(|c| (c, cropped_doc, steps));
+            if let Some(mut c) = cropped {
+                // off the GPU while aside, as after a crop
+                if let Some(gpu) = st.gpu.as_ref() {
+                    let ids: Vec<_> = cropped_doc.pixel_layer_ids().collect();
+                    c.put_aside(gpu, &ids);
+                }
+                st.crop_redo.push((c, cropped_doc, steps));
+            }
         } else {
             if !st.crop_redo_ready() {
                 return false;
             }
-            let Some((canvas, doc, _)) = st.crop_redo.take() else { return false };
+            let Some((canvas, doc, _)) = st.crop_redo.pop() else { return false };
             let before = st.canvas.replace(canvas);
             let before_doc = std::mem::replace(&mut st.doc, doc);
-            st.crop_undo = before.map(|c| (c, before_doc));
+            if let Some(mut c) = before {
+                if let Some(gpu) = st.gpu.as_ref() {
+                    let ids: Vec<_> = before_doc.pixel_layer_ids().collect();
+                    c.put_aside(gpu, &ids);
+                }
+                st.crop_undo.push((c, before_doc));
+            }
         }
         st.selection = None;
         st.view = Some(st.fitted_view());

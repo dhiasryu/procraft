@@ -1849,10 +1849,11 @@ impl State {
         // those of steps no canvas can undo or redo any more go, and the data they held with them
         let canvases = [
             self.canvas.as_ref(),
-            self.crop_undo.as_ref().map(|(canvas, _)| canvas),
-            self.crop_redo.as_ref().map(|(canvas, ..)| canvas),
         ];
-        self.layer_steps.retain(|s| canvases.iter().flatten().any(|canvas| canvas.keeps_step(s.made)));
+        let cropped = self.crop_undo.iter().map(|(canvas, _)| canvas);
+        let cropped = cropped.chain(self.crop_redo.iter().map(|(canvas, ..)| canvas));
+        let kept: Vec<_> = canvases.into_iter().flatten().chain(cropped).collect();
+        self.layer_steps.retain(|s| kept.iter().any(|canvas| canvas.keeps_step(s.made)));
         let over = self.layer_steps.len().saturating_sub(STEPS_KEPT);
         self.layer_steps.drain(..over);
     }

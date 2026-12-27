@@ -1,7 +1,7 @@
 # Rencana Undo/Redo Philia Kanvas
 
 Dasar: analisis sistem undo/redo `apk-artwork` (berkas `undo_reundo.txt` dari Ias, tidak diverifikasi ulang ke smali)
-dan pembacaan kode Philia Kanvas pada 2026-12-27. Status: **rencana, belum dikerjakan**.
+dan pembacaan kode Philia Kanvas pada 2026-12-27. Status: **tahap 1 sudah dikerjakan** (butir 4 dan tes Rust belum); tahap 2-4 belum.
 Semua tahap mengubah engine (`crates/gpu`, `crates/core`): minta izin Ias sebelum mulai.
 
 Tujuan utama: **riwayat undo tidak boleh hilang** (termasuk setelah Crop & Resize / Image size),
