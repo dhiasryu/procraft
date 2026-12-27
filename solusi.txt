@@ -2,7 +2,8 @@ RENCANA SOLUSI SEMUA BUTIR BELUM SELESAI PHILIA KANVAS
 =======================================================
 Tanggal      : 2026-12-27
 Repo/branch  : dhiasryu/procraft - Philia-kanvas-New-UI
-Pangkal      : commit e94e62495 (setelah perbaikan crop/image size 2026-12-27)
+Pangkal      : commit 8b2935019 di branch Philia-kanvas-New-UI (remote saat dokumen disusun;
+sudah termasuk perbaikan crop/image size 2026-12-27 dan optimasi crop 8b2935019)
 Sifat berkas : RENCANA SOLUSI, bukan perubahan kode aplikasi.
 Acuan utama  : docs/plans/philia-kanvas-todo.md bagian 3 (Daftar kerja per fase)
 Acuan lain   : docs/plans/philia-kanvas-ui-parity-plan.md, docs/plans/philia-kanvas-fase9-plan.md,
@@ -1149,21 +1150,24 @@ Dari analisis terakhir (chat sebelumnya):
 - DPI saja: core sudah lewati crop bila same=true lalu set_dpi; berat hanya bila digabung resize/
   resample.
 Usulan konkret (kerjakan setelah izin engine/Fase 9):
-1. crop_shown: hentikan panggilan frame() paksa; panggil frame hanya saat selesai gestur atau
-   throttle ~30 Hz; readCrop cukup baca state.
-2. Bebaskan cache/filter/history/dibawa sebelum membuat kanvas baru; jangan tahan kanvas lama
-   resident penuh.
-3. put_aside per layer segera setelah layer disalin ke kanvas baru (puncak memori turun), bukan
-   menunggu semua selesai.
-4. Preflight UI: perkiraan memori + jumlah layer seperti APK; pesan jelas bila kurang; batasi
-   target resize gambar sesuai free memory/layer.
-5. Undo crop berbasis disk (pakai previous::DUE_CROP / OPT-04) atau put_aside bertahap; jangan
-   simpan salinan terkompres di RAM.
-6. Jalur cepat DPI-only: tanpa spinner crop, tanpa fit_view/crop preview; cukup set_dpi + refresh.
-7. Reuse buffer CPU di engine crop/resample (crates/engine/src/crop.rs) dan kurangi alokasi
-   vec![0u8; w*h*4].
-8. Uji: kanvas 2048x2048 20 layer di HP RAM kecil: crop & resize berhasil tanpa ditolak, puncak
-   memori turun (log), hasil piksel sama; DPI-only instan.
+[SUDAH di commit 8b2935019, lihat catatan/fase-5.md "Optimasi crop"]
+  1. crop_shown: frame() hanya diminta bila bingkai/putaran crop berubah (drawn state di
+     crop_edit.rs). Sisa: pastikan move view tetap minta frame sendiri; uji HP.
+  2. Cache dan buffer kanvas lama dilepas sebelum kanvas baru dibuat (old.lighten(),
+     gpu.let_go_of_kept_buffers() di crop.rs).
+  3. Tiap layer lama diparkir dari GPU segera setelah disalin (old.park_now + gpu.wait di
+     cropped()), puncak memori turun.
+SISA yang belum dikerjakan:
+  4. Preflight UI: perkiraan memori + jumlah layer seperti APK; pesan jelas bila kurang; batasi
+     target resize gambar sesuai free memory/layer (catatan fase-5: "cek memori di UI sebelum OK"
+     belum).
+  5. Undo crop berbasis disk (pakai previous::DUE_CROP / OPT-04) atau put_aside bertahap; jangan
+     simpan salinan terkompres di RAM (catatan fase-5: "undo crop ke file (seperti APK)" belum).
+  6. Jalur cepat DPI-only: tanpa spinner crop, tanpa fit_view/crop preview; cukup set_dpi + refresh.
+  7. Reuse buffer CPU di engine crop/resample (crates/engine/src/crop.rs) dan kurangi alokasi
+     vec![0u8; w*h*4].
+  8. Uji: kanvas 2048x2048 20 layer di HP RAM kecil: crop & resize berhasil tanpa ditolak, puncak
+     memori turun (log), hasil piksel sama; DPI-only instan.
 
 LAMPIRAN B - FORMAT LAPORAN PER BUTIR
 -------------------------------------
