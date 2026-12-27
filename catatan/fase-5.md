@@ -71,3 +71,5 @@
 - Undo/redo: tombol aktif langsung saat kanvas dibuka lagi. Sebelumnya app baca status sebelum riwayat masuk kanvas; sekarang `info()` ikut hitung `pending_history`.
 
 - Undo/redo sebelum crop ikut tersimpan saat kanvas/app ditutup: tiap kanvas lama ditulis sekali ke berkas `crop-*.kept` di folder karya (maks 30, total 1 GiB), dibaca lagi hanya saat di-undo/redo.
+
+- Riwayat cat basah (penyimpan layer: bidang cat + tinggi) ikut tersimpan di riwayat undo/redo dan berkas kanvas sebelum crop.

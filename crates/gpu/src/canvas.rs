@@ -3597,6 +3597,19 @@ pub struct SavedStep {
     pub pixels: Vec<(LayerId, IRect, Vec<u8>)>,
     pub selection: Option<Option<Vec<u8>>>,
     pub flip: Option<(Vec<LayerId>, bool)>,
+    /// The stores it puts back (see [`LayerStore`]): each layer's kind and planes, or none.
+    pub stores: Vec<(LayerId, Option<(u32, Vec<LayerId>)>)>,
+}
+
+/// The layers' stores as kept outside the canvas (see [`Canvas::export_stores`]).
+#[derive(Default)]
+pub struct SavedStores {
+    /// The planes numbered so far.
+    pub next: u64,
+    /// The stores the layers keep now: layer, kind, planes.
+    pub stores: Vec<(LayerId, u32, Vec<LayerId>)>,
+    /// Every plane they and the steps refer to, its pixels compressed.
+    pub planes: Vec<(LayerId, Vec<u8>)>,
 }
 
 /// Where a canvas put aside keeps its pixels (see [`Canvas::spill`]): the file, and the lengths
@@ -8078,7 +8091,7 @@ impl Canvas {
     }
 
     /// The undo and redo steps, each stack oldest first, to keep outside the canvas, which stays
-    /// as it is. A stack is cut before a step that holds a store or can't be read, and where its
+    /// as it is. A stack is cut before a step that can't be read, and where its
     /// bytes would pass `most`: the newest are kept.
     pub fn export_history(&self, gpu: &Gpu, most: u64) -> (Vec<SavedStep>, Vec<SavedStep>) {
         let mut total = 0u64;
@@ -8102,9 +8115,6 @@ impl Canvas {
     }
 
     fn saved_step(&self, gpu: &Gpu, step: &Step) -> Option<SavedStep> {
-        if !step.stores.is_empty() {
-            return None;
-        }
         let mut pixels = Vec::new();
         for s in &step.pixels {
             let bytes = match &s.pixels {
@@ -8122,7 +8132,60 @@ impl Canvas {
             pixels,
             selection: step.selection.clone(),
             flip: step.flip.clone(),
+            stores: step
+                .stores
+                .iter()
+                .map(|(layer, s)| (*layer, s.as_ref().map(|s| (s.kind, s.planes.clone()))))
+                .collect(),
         })
+    }
+
+    /// The layers' stores now, and the pixels of every plane they or the `steps` refer to.
+    pub fn export_stores<'a>(&self, gpu: &Gpu, steps: impl Iterator<Item = &'a SavedStep>) -> SavedStores {
+        let stores: Vec<_> = self.stores().into_iter().map(|(layer, s)| (layer, s.kind, s.planes)).collect();
+        let mut ids: Vec<LayerId> = stores.iter().flat_map(|(.., planes)| planes.iter().copied()).collect();
+        ids.extend(
+            steps.flat_map(|s| s.stores.iter()).filter_map(|(_, s)| s.as_ref()).flat_map(|(_, p)| p.iter().copied()),
+        );
+        ids.sort_by_key(|id| id.0);
+        ids.dedup();
+        let planes = ids
+            .into_iter()
+            .filter_map(|id| Some((id, procraft_engine::applz4::encode(&self.read_layer(gpu, id).ok()?))))
+            .collect();
+        SavedStores { next: self.next_plane, stores, planes }
+    }
+
+    /// Puts back what [`Canvas::export_stores`] gave, under the planes' own ids (which the steps
+    /// name), in place of the stores the canvas was opened with. A store whose planes don't all
+    /// come back is left out: its paint is dry.
+    pub fn import_stores(&mut self, gpu: &Gpu, saved: SavedStores) {
+        let size = self.width as usize * self.height as usize * 4;
+        for (_, old) in std::mem::take(&mut self.stores) {
+            for id in old.planes {
+                self.layers.remove(&id);
+                self.parked.remove(&id);
+            }
+        }
+        let now: HashSet<LayerId> = saved.stores.iter().flat_map(|(.., p)| p.iter().copied()).collect();
+        for (id, packed) in saved.planes {
+            let Some(pixels) = procraft_engine::applz4::decode(&packed, size) else { continue };
+            // those painted into next need their textures; the history's are kept compressed
+            let put = if now.contains(&id) {
+                self.upload_layer(gpu, id, &pixels)
+            } else {
+                self.park_pixels(id, &pixels)
+            };
+            if let Err(e) = put {
+                log::warn!("a layer's store: {e}");
+            }
+        }
+        for (layer, kind, planes) in saved.stores {
+            if planes.iter().all(|id| self.layers.contains_key(id)) {
+                self.stores.insert(layer, LayerStore { kind, planes });
+            }
+        }
+        self.next_plane = self.next_plane.max(saved.next);
     }
 
     /// Carries on the count of steps made from a canvas kept in a file (see
@@ -8151,7 +8214,11 @@ impl Canvas {
                     .collect(),
                 selection: s.selection,
                 flip: s.flip,
-                stores: Vec::new(),
+                stores: s
+                    .stores
+                    .into_iter()
+                    .map(|(layer, s)| (layer, s.map(|(kind, planes)| LayerStore { kind, planes })))
+                    .collect(),
             }
         };
         self.undo = undo.into_iter().map(&mut step).collect();

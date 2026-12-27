@@ -3,15 +3,15 @@
 //! is a length, a JSON header of the steps, then their compressed bytes in the header's order.
 //! The canvas from before each crop goes into a file of its own beside it (`crop-*.kept`), written
 //! once, and read back only when the crop is undone or redone.
-//! Not kept: steps that hold a layer's store (and those before them), artworks with plugins'
-//! layers, and models.
+//! The planes of layers' stores (wet paint) go with them.
+//! Not kept: artworks with plugins' layers, and models.
 
 use std::io::{Read as _, Write as _};
 use std::path::{Path, PathBuf};
 
 use procraft_engine::document::{Document, LayerId};
 use procraft_engine::geom::IRect;
-use procraft_gpu::{Canvas, Gpu, GpuError, SavedStep};
+use procraft_gpu::{Canvas, Gpu, GpuError, SavedStep, SavedStores};
 
 use crate::CanvasSession;
 
@@ -68,6 +68,8 @@ struct CropHeader {
     layers: Vec<(LayerId, usize)>,
     undo: Vec<Meta>,
     redo: Vec<Meta>,
+    #[serde(default)]
+    stores: StoresMeta,
 }
 
 #[derive(serde::Serialize, serde::Deserialize)]
@@ -84,6 +86,8 @@ struct Header {
     crops: Vec<CropRef>,
     #[serde(default)]
     crops_redo: Vec<CropRef>,
+    #[serde(default)]
+    stores: StoresMeta,
 }
 
 #[derive(serde::Serialize, serde::Deserialize)]
@@ -94,6 +98,31 @@ struct Meta {
     selects: bool,
     selection: Option<usize>,
     flip: Option<(Vec<LayerId>, bool)>,
+    #[serde(default)]
+    stores: Vec<(LayerId, Option<(u32, Vec<LayerId>)>)>,
+}
+
+#[derive(Default, serde::Serialize, serde::Deserialize)]
+struct StoresMeta {
+    next: u64,
+    stores: Vec<(LayerId, u32, Vec<LayerId>)>,
+    planes: Vec<(LayerId, usize)>,
+}
+
+fn stores_meta(s: &SavedStores) -> StoresMeta {
+    StoresMeta {
+        next: s.next,
+        stores: s.stores.clone(),
+        planes: s.planes.iter().map(|(id, b)| (*id, b.len())).collect(),
+    }
+}
+
+fn read_stores(file: &mut impl std::io::Read, meta: StoresMeta) -> Option<SavedStores> {
+    let mut planes = Vec::new();
+    for (id, len) in meta.planes {
+        planes.push((id, bytes(file, len)?));
+    }
+    Some(SavedStores { next: meta.next, stores: meta.stores, planes })
 }
 
 /// A file's steps, waiting for their canvas.
@@ -106,6 +135,7 @@ pub(crate) struct History {
     pub(crate) made: u64,
     pub(crate) crops: Vec<(Kept, Document)>,
     pub(crate) crops_redo: Vec<(Kept, Document, u64)>,
+    pub(crate) stores: SavedStores,
 }
 
 fn meta(step: &SavedStep) -> Meta {
@@ -116,16 +146,20 @@ fn meta(step: &SavedStep) -> Meta {
         selects: step.selection.is_some(),
         selection: step.selection.as_ref().and_then(Option::as_ref).map(Vec::len),
         flip: step.flip.clone(),
+        stores: step.stores.clone(),
     }
 }
 
-fn write(dir: &Path, header: &Header, steps: &[&SavedStep]) -> std::io::Result<()> {
+fn write(dir: &Path, header: &Header, steps: &[&SavedStep], stores: &SavedStores) -> std::io::Result<()> {
     let temp = dir.join("history.tmp");
     let json = serde_json::to_vec(header)?;
     let mut file = std::io::BufWriter::new(std::fs::File::create(&temp)?);
     file.write_all(&(json.len() as u64).to_le_bytes())?;
     file.write_all(&json)?;
     write_steps(&mut file, steps.iter().copied())?;
+    for (_, bytes) in &stores.planes {
+        file.write_all(bytes)?;
+    }
     file.flush()?;
     drop(file);
     std::fs::rename(temp, dir.join(FILE))
@@ -153,7 +187,9 @@ fn load_crop(gpu: &Gpu, path: &Path, doc: &Document, budget: u64) -> Result<Box<
     canvas.fill_rest(gpu, doc);
     let undo = steps(&mut file, header.undo).ok_or_else(bad)?;
     let redo = steps(&mut file, header.redo).ok_or_else(bad)?;
+    let stores = read_stores(&mut file, header.stores).ok_or_else(bad)?;
     canvas.import_history(undo, redo);
+    canvas.import_stores(gpu, stores);
     canvas.resume_steps(header.made);
     Ok(canvas)
 }
@@ -168,7 +204,9 @@ fn write_crop(dir: &Path, gpu: &Gpu, canvas: &mut Canvas, doc: &Document) -> Res
         layers.push((id, procraft_engine::applz4::encode(&pixels)));
     }
     let (undo, redo) = canvas.export_history(gpu, MOST_BYTES);
+    let stores = canvas.export_stores(gpu, undo.iter().chain(&redo));
     let header = CropHeader {
+        stores: stores_meta(&stores),
         made: canvas.steps_made(),
         layers: layers.iter().map(|(id, b)| (*id, b.len())).collect(),
         undo: undo.iter().map(meta).collect(),
@@ -187,6 +225,9 @@ fn write_crop(dir: &Path, gpu: &Gpu, canvas: &mut Canvas, doc: &Document) -> Res
             file.write_all(bytes)?;
         }
         write_steps(&mut file, undo.iter().chain(&redo))?;
+        for (_, bytes) in &stores.planes {
+            file.write_all(bytes)?;
+        }
         file.flush()?;
         drop(file);
         std::fs::rename(&temp, &path)
@@ -264,7 +305,7 @@ fn steps(file: &mut impl std::io::Read, metas: Vec<Meta>) -> Option<Vec<SavedSte
             (true, None) => Some(None),
             (true, Some(len)) => Some(Some(bytes(file, len)?)),
         };
-        out.push(SavedStep { name: m.name, doc: m.doc, pixels, selection, flip: m.flip });
+        out.push(SavedStep { name: m.name, doc: m.doc, pixels, selection, flip: m.flip, stores: m.stores });
     }
     Some(out)
 }
@@ -286,6 +327,7 @@ pub(crate) fn read(dir: &Path, changes: u64) -> Option<History> {
     }
     let undo = steps(&mut file, header.undo)?;
     let redo = steps(&mut file, header.redo)?;
+    let stores = read_stores(&mut file, header.stores)?;
     // the newest crops whose files are there: a missing one takes those before it
     let there = |r: &CropRef| r.file.starts_with(CROP_PREFIX) && !r.file.contains('/') && dir.join(&r.file).is_file();
     let newest = |mut refs: Vec<CropRef>| {
@@ -296,7 +338,16 @@ pub(crate) fn read(dir: &Path, changes: u64) -> Option<History> {
     let crops = newest(header.crops).into_iter().map(|r| (Kept::File(dir.join(r.file)), r.doc)).collect();
     let crops_redo =
         newest(header.crops_redo).into_iter().map(|r| (Kept::File(dir.join(r.file)), r.doc, r.steps)).collect();
-    Some(History { width: header.width, height: header.height, undo, redo, made: header.made, crops, crops_redo })
+    Some(History {
+        width: header.width,
+        height: header.height,
+        undo,
+        redo,
+        made: header.made,
+        crops,
+        crops_redo,
+        stores,
+    })
 }
 
 impl CanvasSession {
@@ -326,6 +377,7 @@ impl CanvasSession {
         };
         let (undo, redo) = canvas.export_history(gpu, MOST_BYTES);
         let made = canvas.steps_made();
+        let stores = canvas.export_stores(gpu, undo.iter().chain(&redo));
         // a crop's redo no longer to be had goes (new work was done after undoing it)
         if st.crop_redo.last().is_some_and(|(.., steps)| *steps != made) {
             st.crop_redo.clear();
@@ -378,8 +430,9 @@ impl CanvasSession {
             made,
             crops,
             crops_redo,
+            stores: stores_meta(&stores),
         };
-        let written = write(dir, &header, &undo.iter().chain(&redo).collect::<Vec<_>>());
+        let written = write(dir, &header, &undo.iter().chain(&redo).collect::<Vec<_>>(), &stores);
         if written.is_ok() {
             let keep: Vec<_> = header.crops.iter().chain(&header.crops_redo).map(|r| r.file.as_str()).collect();
             remove_unused(dir, &keep);
