@@ -117,6 +117,7 @@ internal var animationBarCovered by mutableStateOf(false)
 /** The editor's frame, over the canvas: the top bar at the right and the left bar. */
 @Composable
 fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
+    AlwaysRecord(vm)
     val context = LocalContext.current
     val prefs = remember(context) { context.getSharedPreferences("paint_bar", android.content.Context.MODE_PRIVATE) }
     // every tool in the order the person put them, and which of them are on the bar; the original starts
