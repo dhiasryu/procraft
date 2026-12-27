@@ -67,3 +67,5 @@
 - Setiap simpan menulis `history.bin` di folder karya (undo dan redo, maksimum 192 MB); dibaca saat buka bila cocok dengan simpanan itu.
 - Belum disimpan: kanvas sebelum crop, langkah cat basah (dan yang lebih lama), karya dengan layer plugin atau model.
 - Belum dikompilasi lokal, belum diuji di HP.
+
+- Undo/redo: tombol aktif langsung saat kanvas dibuka lagi. Sebelumnya app baca status sebelum riwayat masuk kanvas; sekarang `info()` ikut hitung `pending_history`.

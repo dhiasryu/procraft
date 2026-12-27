@@ -5072,6 +5072,8 @@ impl CanvasSession {
                 || st.liquify_open()
                 || st.canvas_can_step(true)
                 || !st.crop_undo.is_empty()
+                // history read at opening, not yet in the canvas (the app asks before it is made)
+                || st.pending_history.as_ref().is_some_and(|h| !h.undo.is_empty())
                 || st.shape.is_some()
                 || st.adjust.touched()
                 || st.text_edit.as_ref().is_some_and(|e| e.has_step(true)),
@@ -5090,6 +5092,7 @@ impl CanvasSession {
                             || st.crop_redo_ready()
                             || st.shape_to_redo()
                             || st.liquify_redo_ready()
+                            || st.pending_history.as_ref().is_some_and(|h| !h.redo.is_empty())
                     },
                     quickshape::ShapeEdit::can_redo,
                 ) || st.text_edit.as_ref().is_some_and(|e| e.has_step(false))
