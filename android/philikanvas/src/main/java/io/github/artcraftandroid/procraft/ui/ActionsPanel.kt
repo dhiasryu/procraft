@@ -309,23 +309,8 @@ fun ActionsPanel(vm: CanvasViewModel, arrowX: Dp, modifier: Modifier = Modifier)
             ),
         )
         3 -> listOf(
-            // the time-lapse of frames kept while drawing (off, nothing is recorded: no frames, no extra file size)
+            // the stroke log: always recording, and the video made from it when asked for
             listOf(
-                Toggle("Time-lapse Recording", vm.timeLapseRecording) { vm.changeTimeLapseRecording(it) },
-                // Replay and Export wait for something recorded
-                Act(
-                    "Time-lapse Replay",
-                    onClick = {
-                        // the panel fades away as the replay takes the screen
-                        vm.fadePanels()
-                        vm.timeLapseReplaying = true
-                    }.takeIf { vm.timeLapseRecorded },
-                ),
-                Act("Export time-lapse video", onClick = { exportingVideo = true }.takeIf { vm.timeLapseRecorded }),
-            ),
-            // the stroke log: the strokes kept (a few KB each), and the video made from them when asked for
-            listOf(
-                Toggle("Stroke log recording", vm.strokeLogOn) { vm.changeStrokeLog(it) },
                 Act("Stroke log size", value = vm.strokeLogSizeText()),
                 Act("Export stroke log video", onClick = { strokeVideoAsking = true }.takeIf { vm.strokeLogReady() }),
             ),
