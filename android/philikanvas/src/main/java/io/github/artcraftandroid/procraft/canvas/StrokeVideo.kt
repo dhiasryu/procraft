@@ -27,6 +27,9 @@ object StrokeVideo {
     /** HD (longest side 1920) or Standard (1080); kept while the app runs. */
     var hd by mutableStateOf(true)
 
+    /** Rounds the video's sides to sixteens, which some devices' encoders need. */
+    var compatible by mutableStateOf(true)
+
     /** How much the drawing's own time is compressed, 0..1. */
     var compression by mutableStateOf(0.2f)
 
@@ -45,7 +48,7 @@ object StrokeVideo {
         if (steps == 0) return false.also { AppLog.w("Philia Kanvas", "the stroke log has no steps to replay") }
         val mime = MediaFormat.MIMETYPE_VIDEO_AVC
         val side = if (hd) 1920 else 1080
-        val (w, h) = VideoWriter.fit(replay.width().toInt(), replay.height().toInt(), side, mime, 16) ?: return false
+        val (w, h) = VideoWriter.fit(replay.width().toInt(), replay.height().toInt(), side, mime, if (compatible) 16 else 2) ?: return false
         val fps = TimeLapse.FPS
         // (a replayed step is about a thirtieth of a second of drawing)
         val length = (steps / 30 / speed()).coerceIn(3, 300)
