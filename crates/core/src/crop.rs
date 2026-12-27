@@ -20,8 +20,35 @@ const LOST_SAID: &str =
 const SMUDGE_SAID: &str = "There isn't enough graphics memory to smudge on this canvas.";
 
 /// Crops kept for undo, each with the canvas from before it and that canvas's history: the oldest
-/// goes past this many.
-const CROPS_KEPT: usize = 5;
+/// goes past this many. Their pixels are kept in files (see [`set_crop_history_dir`]).
+const CROPS_KEPT: usize = 30;
+
+static HISTORY_DIR: std::sync::OnceLock<std::path::PathBuf> = std::sync::OnceLock::new();
+
+/// Where the canvases kept for undoing crops write their pixels, set once as the app starts; what a
+/// run before left there goes (its undo ended with it).
+#[uniffi::export]
+pub fn set_crop_history_dir(dir: String) {
+    let dir = std::path::PathBuf::from(dir);
+    if HISTORY_DIR.get().is_some() {
+        return;
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+    match std::fs::create_dir_all(&dir) {
+        Ok(()) => drop(HISTORY_DIR.set(dir)),
+        Err(e) => log::warn!("no folder for crop history: {e}"),
+    }
+}
+
+/// Moves a canvas just put aside to its file; kept in memory if that can't be done.
+fn spill(canvas: &mut Canvas) {
+    static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    let Some(dir) = HISTORY_DIR.get() else { return };
+    let n = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    if let Err(e) = canvas.spill(dir.join(format!("{n}.crop"))) {
+        log::warn!("crop history kept in memory: {e}");
+    }
+}
 
 /// Memory kept for the system by a crop tried although short of the usual margin.
 const CROP_LEFT_FREE: u64 = 128 << 20;
@@ -216,6 +243,7 @@ impl CanvasSession {
             old_canvas.put_aside(gpu, &ids);
             // the textures dropped are freed once the GPU is waited on
             let _ = gpu.wait();
+            spill(&mut old_canvas);
             st.crop_undo.push((old_canvas, old_doc));
             if st.crop_undo.len() > CROPS_KEPT {
                 st.crop_undo.remove(0);
@@ -366,6 +394,12 @@ impl CanvasSession {
             if st.canvas.as_deref().is_none_or(Canvas::can_undo) {
                 return false;
             }
+            // read back first: on failure nothing changes
+            if let Some(Err(e)) = st.crop_undo.last_mut().map(|(c, _)| c.unspill()) {
+                log::error!("crop history unreadable: {e}");
+                st.crop_edit.failure = Some("The canvas from before the crop couldn't be read.".to_owned());
+                return false;
+            }
             let Some((canvas, doc)) = st.crop_undo.pop() else { return false };
             let cropped = st.canvas.replace(canvas);
             let cropped_doc = std::mem::replace(&mut st.doc, doc);
@@ -376,10 +410,16 @@ impl CanvasSession {
                     let ids: Vec<_> = cropped_doc.pixel_layer_ids().collect();
                     c.put_aside(gpu, &ids);
                 }
+                spill(&mut c);
                 st.crop_redo.push((c, cropped_doc, steps));
             }
         } else {
             if !st.crop_redo_ready() {
+                return false;
+            }
+            if let Some(Err(e)) = st.crop_redo.last_mut().map(|(c, ..)| c.unspill()) {
+                log::error!("crop history unreadable: {e}");
+                st.crop_edit.failure = Some("The cropped canvas couldn't be read.".to_owned());
                 return false;
             }
             let Some((canvas, doc, _)) = st.crop_redo.pop() else { return false };
@@ -390,6 +430,7 @@ impl CanvasSession {
                     let ids: Vec<_> = before_doc.pixel_layer_ids().collect();
                     c.put_aside(gpu, &ids);
                 }
+                spill(&mut c);
                 st.crop_undo.push((c, before_doc));
             }
         }

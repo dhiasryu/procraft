@@ -57,3 +57,8 @@
 - Sebab: hanya satu kanvas lama disimpan.
 - Kini sampai 5 crop bertumpuk, masing-masing dengan riwayatnya; kanvas yang disimpan tidak memegang layer di GPU.
 - Belum dikompilasi lokal, belum diuji di HP.
+
+## Undo crop ke file (2026-12-27, langkah 1)
+- Kanvas lama dari crop menulis layer dan riwayatnya ke `files/crop-undo/`, memori dilepas. Batas 30 crop.
+- Gagal tulis: tetap di memori. Gagal baca: undo dibatalkan dengan pesan.
+- Masih hilang saat app ditutup (langkah 3). Belum dikompilasi lokal, belum diuji di HP.

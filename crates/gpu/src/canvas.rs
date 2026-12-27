@@ -5,6 +5,7 @@
 //! changed and, given a target, draws the canvas to it.
 
 use std::collections::{HashMap, HashSet, VecDeque};
+use std::io::{Read as _, Write as _};
 use std::num::NonZeroU64;
 use std::sync::atomic::{AtomicBool, AtomicU8, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, OnceLock, PoisonError, mpsc};
@@ -3588,6 +3589,20 @@ struct Snapshot {
     pixels: Held,
 }
 
+/// Where a canvas put aside keeps its pixels (see [`Canvas::spill`]): the file, and the lengths
+/// of what is in it, in order.
+struct Spill {
+    path: std::path::PathBuf,
+    parked: Vec<(LayerId, usize)>,
+    steps: Vec<usize>,
+}
+
+impl Drop for Spill {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_file(&self.path);
+    }
+}
+
 /// A layer's texture that is only as large as what the layer paints, `rect` of the canvas (see
 /// [`LayerUniform::layer_rect`]).
 struct Cropped {
@@ -4429,6 +4444,8 @@ pub struct Canvas {
     /// Layers' pixels kept compressed off the GPU: those parked (no texture), and copies of
     /// resident ones unchanged since, so that letting them go again costs nothing.
     parked: HashMap<LayerId, Parked>,
+    /// Its pixels written to a file, while it is put aside (see [`Canvas::spill`]).
+    spilled: Option<Spill>,
     /// Textures only as large as what a parked layer paints, made for the caches being remade to
     /// composite from (so the layer needn't have a texture of the canvas's size); let go as
     /// each part is composited, or the remake ends.
@@ -4913,6 +4930,7 @@ impl Canvas {
             remake: None,
             spare_caches: None,
             parked: HashMap::new(),
+            spilled: None,
             transient: HashMap::new(),
             pictures: HashMap::new(),
             changed: HashSet::new(),
@@ -8047,6 +8065,77 @@ impl Canvas {
         self.remake = None;
         self.dirty = self.full();
         self.let_go_of_spares();
+    }
+
+    /// For a canvas put aside: writes what it keeps compressed in memory (its parked layers and
+    /// its packed history) to the file `path`, and lets it go from memory. On an error all stays
+    /// in memory as it was. [`Canvas::unspill`] must bring it back before the canvas is used; the
+    /// file goes when the canvas does.
+    pub fn spill(&mut self, path: std::path::PathBuf) -> std::io::Result<()> {
+        if self.spilled.is_some() || self.active.is_some() || !self.ops.is_empty() {
+            return Ok(());
+        }
+        // made first, so a file half written goes as this does
+        let mut spill = Spill { path, parked: Vec::new(), steps: Vec::new() };
+        let mut file = std::io::BufWriter::new(std::fs::File::create(&spill.path)?);
+        for (&id, parked) in &self.parked {
+            file.write_all(&parked.lz4)?;
+            spill.parked.push((id, parked.lz4.len()));
+        }
+        for step in self.undo.iter().chain(&self.redo) {
+            for s in &step.pixels {
+                if let Held::Packed(bytes) = &s.pixels {
+                    file.write_all(bytes)?;
+                    spill.steps.push(bytes.len());
+                }
+            }
+        }
+        file.flush()?;
+        // all written: the copies in memory go
+        for parked in self.parked.values_mut() {
+            parked.lz4 = Vec::new().into();
+        }
+        for step in self.undo.iter_mut().chain(&mut self.redo) {
+            for s in &mut step.pixels {
+                if let Held::Packed(bytes) = &mut s.pixels {
+                    *bytes = Vec::new();
+                }
+            }
+        }
+        self.spilled = Some(spill);
+        Ok(())
+    }
+
+    /// Reads back what [`Canvas::spill`] wrote. On an error (the file gone or cut short) the
+    /// canvas stays as it was, spilled, and mustn't be used.
+    pub fn unspill(&mut self) -> std::io::Result<()> {
+        let Some(spill) = &self.spilled else { return Ok(()) };
+        let mut file = std::io::BufReader::new(std::fs::File::open(&spill.path)?);
+        let mut next = |len: usize| -> std::io::Result<Vec<u8>> {
+            let mut bytes = vec![0; len];
+            file.read_exact(&mut bytes)?;
+            Ok(bytes)
+        };
+        // all read before any is put back
+        let parked = spill.parked.iter().map(|&(id, len)| Ok((id, next(len)?))).collect::<std::io::Result<Vec<_>>>()?;
+        let steps = spill.steps.iter().map(|&len| next(len)).collect::<std::io::Result<Vec<_>>>()?;
+        for (id, bytes) in parked {
+            if let Some(p) = self.parked.get_mut(&id) {
+                p.lz4 = bytes.into();
+            }
+        }
+        let mut steps = steps.into_iter();
+        for step in self.undo.iter_mut().chain(&mut self.redo) {
+            for s in &mut step.pixels {
+                if let Held::Packed(bytes) = &mut s.pixels
+                    && let Some(read) = steps.next()
+                {
+                    *bytes = read;
+                }
+            }
+        }
+        self.spilled = None;
+        Ok(())
     }
 
     /// Parks layer `id` now, losing nothing: it comes back as it is next drawn. As

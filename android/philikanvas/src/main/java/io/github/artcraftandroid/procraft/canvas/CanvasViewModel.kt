@@ -1866,6 +1866,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         // artworks being opened, noted until they show: one the app ended while opening is asked
         // about when next picked, not opened at once into the same end
         io.github.artcraftandroid.procraft.core.setOpenMarksFile(File(app.filesDir, "opening.txt").path)
+        io.github.artcraftandroid.procraft.core.setCropHistoryDir(File(app.filesDir, "crop-undo").path)
         // layers may take half the device's memory, their textures a quarter: past that, those not
         // worked on are kept compressed off the GPU until needed (set before Custom Canvas asks)
         val memory = android.app.ActivityManager.MemoryInfo()
