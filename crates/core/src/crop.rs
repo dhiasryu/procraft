@@ -47,7 +47,7 @@ enum Across {
 #[allow(clippy::too_many_arguments)]
 fn cropped(
     gpu: &Gpu,
-    old: &Canvas,
+    old: &mut Canvas,
     doc: &procraft_engine::document::Document,
     ids: &[procraft_engine::document::LayerId],
     c: &procraft_engine::crop::Crop,
@@ -74,6 +74,10 @@ fn cropped(
                 canvas.park_pixels(id, &pixels)?;
             }
         }
+        // across: the old one leaves the GPU at once (kept compressed, for undo or a crop that
+        // fails further on), so the two canvases are never both held whole
+        old.park_now(gpu, id);
+        let _ = gpu.wait();
     }
     canvas.fill_rest(gpu, doc);
     #[cfg(test)]
@@ -166,6 +170,9 @@ impl CanvasSession {
         // the new canvas made beside the old, which stays as it is unless every layer went across
         // as it should: a texture the GPU had no memory for would otherwise come over empty
         let mut made = Err(procraft_gpu::GpuError::Failed("not tried".to_owned()));
+        // room made first: all of this is made again when wanted
+        old.lighten();
+        gpu.let_go_of_kept_buffers();
         for way in ways {
             made = gpu.checked(|| cropped(gpu, old, &doc, &ids, &c, (sw, sh), budget, way)).and_then(|made| made);
             match &made {
@@ -181,6 +188,8 @@ impl CanvasSession {
             Ok(canvas) => canvas,
             Err(e) => {
                 log::error!("cropping: {e}");
+                // any layer already taken off the GPU is drawn back
+                old.invalidate();
                 let mut said = crop_failure_said(&e);
                 // the phone shows why, so a report names the cause
                 if cfg!(all(target_os = "android", not(test))) {
