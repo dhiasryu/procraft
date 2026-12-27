@@ -6726,19 +6726,33 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun endCrop(keep: Boolean) {
-        if (cropRect == null) return
+        if (cropRect == null || cropWorking) return
         cropRect = null
         cropSettingsOpen = false
         val s = session ?: return
-        // either way the canvas is fitted to the screen again: cancelled, growing back into place
-        val changed = s.cropEnd(keep)
-        // a crop the GPU couldn't make: the canvas is as it was, and says so
-        s.takeFailure()?.let { showNotice(it, warning = true) }
         if (!keep) {
+            // cancelled: the canvas grows back into place
+            s.cropEnd(false)
             refreshView()
             followView()
             return
         }
+        // a crop takes seconds on a phone: made off the screen's thread, under a spinner
+        cropWorking = true
+        viewModelScope.launch {
+            val changed = withContext(Dispatchers.Default) { s.cropEnd(true) }
+            cropWorking = false
+            cropMade(s, changed)
+        }
+    }
+
+    /** Whether a crop is being made: nothing else is touched meanwhile. */
+    var cropWorking by mutableStateOf(false)
+        private set
+
+    private fun cropMade(s: io.github.artcraftandroid.procraft.core.CanvasSession, changed: Boolean) {
+        // a crop the GPU couldn't make: the canvas is as it was, and says so
+        s.takeFailure()?.let { showNotice(it, warning = true) }
         if (changed) {
             thumbnails.clear()
             thumbnailVersions.clear()

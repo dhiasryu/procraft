@@ -101,48 +101,7 @@ fun BoxScope.CropOverlay(vm: CanvasViewModel) {
     }
     // (the canvas's touches work the frame: nothing here takes them)
     Canvas(Modifier.fillMaxSize()) {
-        // the frame past the canvas in the background's colour, and outside the frame darkened
-        fun fill(parts: List<List<Float>>, colour: Int, overlap: Float = 0f) {
-            for (part in parts) {
-                if (part.size < 6) continue
-                val path = Path().apply {
-                    moveTo(part[0], part[1])
-                    for (i in 1 until part.size / 2) lineTo(part[2 * i], part[2 * i + 1])
-                    close()
-                }
-                drawPath(path, Color(colour))
-                // lapped over its neighbour, so no seam shows where the fill meets the canvas
-                if (overlap > 0f) drawPath(path, Color(colour), style = Stroke(overlap))
-            }
-        }
-        fill(vm.cropSurround, vm.cropSurroundColour, 2.dp.toPx())
-        fill(vm.cropVeil, vm.cropVeilColour)
-        val cs = corners(rect)
-        // quarters
-        for (i in 1..3) {
-            val f = i / 4f
-            drawLine(GridLine, cs[0] + (cs[1] - cs[0]) * f, cs[3] + (cs[2] - cs[3]) * f, 1.dp.toPx())
-            drawLine(GridLine, cs[0] + (cs[3] - cs[0]) * f, cs[1] + (cs[2] - cs[1]) * f, 1.dp.toPx())
-        }
-        val frame = Path().apply {
-            moveTo(cs[0].x, cs[0].y)
-            cs.drop(1).forEach { lineTo(it.x, it.y) }
-            close()
-        }
-        drawPath(frame, FrameLine, style = Stroke(1.dp.toPx()))
-        // small marks at the corners and the sides' middles
-        val arm = 10.dp.toPx()
-        val w = 3.dp.toPx()
-        for (i in 0..3) {
-            val p = cs[i]
-            val next = cs[(i + 1) % 4]
-            val toNext = (next - p).let { it / it.getDistance().coerceAtLeast(1f) }
-            val toPrev = (cs[(i + 3) % 4] - p).let { it / it.getDistance().coerceAtLeast(1f) }
-            drawLine(Mark, p, p + toNext * arm, w, StrokeCap.Butt)
-            drawLine(Mark, p, p + toPrev * arm, w, StrokeCap.Butt)
-            val m = (p + next) / 2f
-            drawLine(Mark, m - toNext * arm, m + toNext * arm, w, StrokeCap.Butt)
-        }
+        // (the frame, its grid and marks and what darkens round it are drawn with the canvas)
         // while dragged with snapping on: the lines it lies on, across the canvas, fading out past it
         val snaps = vm.cropSnapLines
         for (i in 0 until snaps.size / 4) {
@@ -381,4 +340,17 @@ private fun Check(label: String, on: Boolean, onChange: (Boolean) -> Unit) {
         ) { if (on) Text("✓", color = Color.White, fontSize = 10.sp, lineHeight = 12.sp) }
         Text(label, color = SettingsInk, fontSize = 13.sp, modifier = Modifier.padding(start = 8.dp))
     }
+}
+
+/** While a crop is being made: a spinner, every touch kept from what lies under it. */
+@Composable
+fun BoxScope.CropWorking(vm: CanvasViewModel) {
+    if (!vm.cropWorking) return
+    androidx.activity.compose.BackHandler {}
+    Box(
+        Modifier.fillMaxSize().pointerInput(Unit) {
+            awaitPointerEventScope { while (true) awaitPointerEvent().changes.forEach { it.consume() } }
+        },
+        contentAlignment = Alignment.Center,
+    ) { androidx.compose.material3.CircularProgressIndicator(color = Pc.Accent) }
 }

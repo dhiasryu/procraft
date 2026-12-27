@@ -564,6 +564,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             }
             TouchCompanion(vm)
             CropOverlay(vm)
+            CropWorking(vm)
             RasterizePrompt(vm)
             vm.animatedExport?.let { AnimatedExport(vm, it) }
             vm.modelAnimatedExport?.let { ModelAnimatedExport(vm, it) }

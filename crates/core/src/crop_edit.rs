@@ -524,7 +524,11 @@ impl CanvasSession {
 
     /// The crop as it stands; none outside Crop and Resize.
     pub fn crop_shown(&self) -> Option<CropShown> {
-        let st = self.shared.lock();
+        let mut st = self.shared.lock();
+        // the frame is drawn with the canvas: asked for again after whatever changed it
+        if cfg!(target_os = "android") {
+            self.shared.frame(&mut st);
+        }
         let e = &st.crop_edit;
         let [l, t, r, b] = e.rect?;
         let corners = st.view.map_or_else(Vec::new, |v| {
@@ -764,6 +768,65 @@ impl CanvasSession {
             self.set_dpi(dpi);
         }
         cropped
+    }
+}
+
+impl crate::State {
+    /// Crop's frame as drawn with the canvas, so it never lags a zoom or a pan: the fills (past the
+    /// canvas in the background's colour, outside the frame darkened) and the lines, all in canvas
+    /// pixels. On Android only: the app draws none of it there.
+    #[allow(clippy::type_complexity)]
+    pub(crate) fn crop_strokes(&self) -> (Vec<procraft_gpu::GuideFill>, Vec<procraft_gpu::GuideStroke>) {
+        let (mut fills, mut lines) = (Vec::new(), Vec::new());
+        let e = &self.crop_edit;
+        let Some(rect) = e.rect.filter(|_| cfg!(target_os = "android")) else { return (fills, lines) };
+        let frame = e.corners(rect);
+        let [c0, c1, c2, c3] = frame;
+        let (cw, ch) = (self.doc.width() as f32, self.doc.height() as f32);
+        let mut fill = |parts: Vec<Vec<Vec2>>, color: [f32; 4]| {
+            for part in parts {
+                let Some((&first, rest)) = part.split_first() else { continue };
+                for pair in rest.windows(2) {
+                    let &[a, b] = pair else { continue };
+                    fills.push(([[first.x, first.y], [a.x, a.y], [b.x, b.y]], color));
+                }
+            }
+        };
+        if self.doc.background_visible {
+            let edge = [Vec2::ZERO, Vec2::new(cw, 0.0), Vec2::new(cw, ch), Vec2::new(0.0, ch)];
+            let [r, g, b] = self.doc.background;
+            fill(outside_of(&frame, &edge), [r, g, b, 1.0]);
+        }
+        // far past anything a window shows
+        let far = 16.0 * (cw + ch + (rect[2] - rect[0]).abs() + (rect[3] - rect[1]).abs());
+        let around = [Vec2::new(-far, -far), Vec2::new(far, -far), Vec2::new(far, far), Vec2::new(-far, far)];
+        fill(outside_of(&around, &frame), [0.0, 0.0, 0.0, (VEIL >> 24) as f32 / 255.0]);
+
+        let density = self.interface_scale();
+        let mut line = |a: Vec2, b: Vec2, width: f32, color: [f32; 4]| {
+            lines.push(([[a.x, a.y], [b.x, b.y]], width * density * 0.5, color));
+        };
+        let between = |a: Vec2, b: Vec2, f: f32| a * (1.0 - f) + b * f;
+        for i in 1..4 {
+            let f = i as f32 / 4.0;
+            line(between(c0, c1, f), between(c3, c2, f), 1.0, [0.78, 0.78, 0.78, 0.4]);
+            line(between(c0, c3, f), between(c1, c2, f), 1.0, [0.78, 0.78, 0.78, 0.4]);
+        }
+        let mark = [0.82, 0.82, 0.82, 1.0];
+        // canvas pixels to a point, so the marks keep their length on the screen
+        let arm = self.view.map_or(10.0, |v| 10.0 * density / v.zoom().max(1e-4));
+        for (p, next, prev) in [(c0, c1, c3), (c1, c2, c0), (c2, c3, c1), (c3, c0, c2)] {
+            // a dark edge under the light line, to show on a white canvas too
+            line(p, next, 2.0, [0.0, 0.0, 0.0, 0.35]);
+            line(p, next, 1.0, [1.0, 1.0, 1.0, 0.85]);
+            let unit = |d: Vec2| d * (1.0 / d.x.hypot(d.y).max(1e-3));
+            let (to_next, to_prev) = (unit(next - p), unit(prev - p));
+            line(p, p + to_next * arm, 3.0, mark);
+            line(p, p + to_prev * arm, 3.0, mark);
+            let m = between(p, next, 0.5);
+            line(m - to_next * arm, m + to_next * arm, 3.0, mark);
+        }
+        (fills, lines)
     }
 }
 

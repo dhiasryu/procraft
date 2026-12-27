@@ -1030,6 +1030,9 @@ pub struct Stripes {
 /// dashed, black and white by turns (the colour unused).
 pub type GuideStroke = ([[f32; 2]; 2], f32, [f32; 4]);
 
+/// A filled triangle drawn with the guide: canvas pixels, and straight sRGB with alpha.
+pub type GuideFill = ([[f32; 2]; 3], [f32; 4]);
+
 /// A corner of a guide line's quad.
 #[repr(C)]
 #[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
@@ -4333,6 +4336,8 @@ pub struct Canvas {
     transform_box: Option<([[f32; 2]; 6], f32)>,
     /// The drawing guide's lines and dots (see [`Canvas::set_guide_lines`]).
     guide_lines: Vec<GuideStroke>,
+    /// Filled triangles under the guide's lines (see [`Canvas::set_guide_fills`]).
+    guide_fills: Vec<GuideFill>,
     /// Counts the undo steps ever made, so that a change since some moment shows.
     steps_made: u64,
     /// Whether the pixels each step changes (other than a stroke's) are kept to be taken (see
@@ -4866,6 +4871,7 @@ impl Canvas {
             selection_edge: false,
             transform_box: None,
             guide_lines: Vec::new(),
+            guide_fills: Vec::new(),
             steps_made: 0,
             noting_steps: false,
             note_stroke: false,
@@ -8490,6 +8496,10 @@ impl Canvas {
 
     /// The drawing guide to draw from now on, over the canvas in the same frame, so it never lags
     /// behind a view being moved or zoomed.
+    pub fn set_guide_fills(&mut self, fills: Vec<GuideFill>) {
+        self.guide_fills = fills;
+    }
+
     pub fn set_guide_lines(&mut self, lines: Vec<GuideStroke>) {
         self.guide_lines = lines;
     }
@@ -15127,8 +15137,24 @@ impl Canvas {
         }
 
         // the drawing guide, placed by this frame's own view
-        if !self.guide_lines.is_empty() {
-            let mut vertices = Vec::with_capacity(self.guide_lines.len() * 6);
+        if !self.guide_lines.is_empty() || !self.guide_fills.is_empty() {
+            let mut vertices = Vec::with_capacity(self.guide_lines.len() * 6 + self.guide_fills.len() * 3);
+            // a fill: each corner its own line's ends, so every pixel is wholly inside
+            for &(corners, color) in &self.guide_fills {
+                for p in corners {
+                    let w = target.to_screen.apply(procraft_engine::geom::Vec2::new(p[0], p[1]));
+                    let clip = to_clip.apply(w);
+                    let [r, g, bl] = convert_colour([color[0], color[1], color[2]], target.convert);
+                    vertices.push(GuideVertex {
+                        clip: [clip.x, clip.y],
+                        at: [w.x, w.y],
+                        a: [w.x, w.y],
+                        b: [w.x, w.y],
+                        half: 1.0,
+                        color: [r, g, bl, color[3]],
+                    });
+                }
+            }
             for &([from, to], half, color) in &self.guide_lines {
                 let at = |p: [f32; 2]| target.to_screen.apply(procraft_engine::geom::Vec2::new(p[0], p[1]));
                 let (a, b) = (at(from), at(to));

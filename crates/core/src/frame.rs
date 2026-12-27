@@ -193,7 +193,10 @@ impl State {
         if flat {
             guide_lines.extend(self.gradient_strokes());
         }
+        let (crop_fills, crop_lines) = if flat { self.crop_strokes() } else { Default::default() };
+        guide_lines.extend(crop_lines);
         if let Some(canvas) = self.canvas.as_mut() {
+            canvas.set_guide_fills(crop_fills);
             canvas.set_guide_lines(guide_lines);
             canvas.set_transform_box(handles);
             canvas.set_fill_preview(fill_preview.filter(|_| flat));

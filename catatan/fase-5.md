@@ -35,3 +35,9 @@
 - Teks: gambar yang hanya tertinggal posisi tetap dipasang saat digeser; bingkai pilihan disembunyikan selama geser.
 - Panel crop: kolom angka beda warna + garis tepi; tombol ✕ ✓ bulat.
 - Belum diuji di HP.
+
+## Crop ikut kanvas (2026-12-27)
+- Bingkai, grid, tanda, dan gelap luar crop kini digambar GPU bersama kanvas (Android), jadi tidak tertinggal saat zoom/geser.
+- Konfirmasi crop jalan di belakang layar dengan putaran loading.
+- Dua jari di crop: hanya zoom dan geser, tidak memutar.
+- Belum dikompilasi lokal, belum diuji di HP.

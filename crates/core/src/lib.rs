@@ -4296,6 +4296,8 @@ impl CanvasSession {
     /// A step of a two-finger gesture (see `View::gesture`).
     pub fn view_gesture(&self, pivot_x: f32, pivot_y: f32, pan_x: f32, pan_y: f32, scale: f32, rotation: f32) {
         let mut st = self.shared.lock();
+        // two fingers zoom and pan in Crop and Resize, they don't turn
+        let rotation = if st.crop_edit.rect.is_some() { 0.0 } else { rotation };
         // the fingers take the canvas from wherever it was settling to
         st.view_motion = None;
         if st.scene_picture_under((pivot_x, pivot_y)) == Some(true) {
