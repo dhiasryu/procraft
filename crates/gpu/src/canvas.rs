@@ -13157,6 +13157,22 @@ impl Canvas {
                 && r.above_key == above_key
         };
         if self.remake.as_ref().is_some_and(same) {
+            // a layer composited live may have been shown since the remake began (the pictures'
+            // keys don't hold those): brought back and kept with the others worked on, else it
+            // is left out of the composite once the remake is done
+            let frames_shown = self.shown_frames(doc);
+            let shown: Vec<LayerId> = tops
+                .get(live.clone())
+                .unwrap_or_default()
+                .iter()
+                .flat_map(|t| shown_item_layers(doc, *t))
+                .chain(tops.get(live.start).into_iter().flat_map(|first| clip_base_and_mask(doc, *first)))
+                .filter(|id| frames_shown.as_ref().is_none_or(|f| f.contains(id)))
+                .collect();
+            self.restore_all(gpu, shown.iter().copied().collect::<Vec<_>>(), false);
+            if let Some(r) = self.remake.as_mut() {
+                r.keep.extend(shown);
+            }
             self.send_now(gpu, encoder, uniforms);
             self.go_on_remaking(gpu, doc);
             return;
