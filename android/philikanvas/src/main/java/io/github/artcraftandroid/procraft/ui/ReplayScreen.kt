@@ -48,10 +48,10 @@ import kotlin.math.roundToInt
 internal fun AlwaysRecord(vm: io.github.artcraftandroid.procraft.canvas.CanvasViewModel) {
     LaunchedEffect(vm) {
         while (true) {
-            // a while after the canvas shows, and again, as another artwork may have been opened
-            delay(1500)
+            // at once as the canvas shows, then again, as another artwork may have been opened
             if (vm.timeLapseRecording) vm.changeTimeLapseRecording(false)
             if (!vm.strokeLogOn) vm.changeStrokeLog(true)
+            delay(100)
         }
     }
 }
