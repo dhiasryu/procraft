@@ -3053,6 +3053,7 @@ fn canvas_of_opened(
         Upload(Vec<u8>, Option<procraft_engine::geom::IRect>, Option<procraft_gpu::ReadyToPark>),
         Park(procraft_gpu::ReadyToPark),
     }
+    use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
     let started = std::time::Instant::now();
     let made = gpu.checked(|| {
         let (w, h) = (doc.width(), doc.height());
@@ -3069,10 +3070,17 @@ fn canvas_of_opened(
         // none is likely to be let go (one that is is read back then)
         let layers_bytes = ids.len() as u64 * u64::from(w) * u64::from(h) * 4;
         let copying = budget > 0 && layers_bytes.saturating_mul(2) >= budget;
+        // (measured for the log: what layers kept in tiles would hold)
+        let tiles = [(256u32, AtomicU64::new(0), AtomicU64::new(0)), (128, AtomicU64::new(0), AtomicU64::new(0))];
         let decode = |i: usize| {
             opened(i).map(|layer| {
                 layer.pixels(w, h).map(|px| {
                     let hash = project::pixels_hash(&px);
+                    for (side, painted, all) in &tiles {
+                        let (p, a) = frame_tally::tiles_painted(&px, w, *side);
+                        painted.fetch_add(p, Relaxed);
+                        all.fetch_add(a, Relaxed);
+                    }
                     if i >= first_resident {
                         // (kept only if it packs to a quarter or less: let go of here if not)
                         let copy = copying
@@ -3139,6 +3147,16 @@ fn canvas_of_opened(
         });
         if let Some(e) = failed {
             return Err(e);
+        }
+        for (side, painted, all) in &tiles {
+            let (painted, all) = (painted.load(Relaxed), all.load(Relaxed));
+            if all > 0 {
+                log::info!(
+                    "perf tiles: {} layers of {w}×{h}, {painted} of {all} tiles of {side} px hold paint ({}%)",
+                    ids.len(),
+                    painted * 100 / all
+                );
+            }
         }
         let mut c = match canvas {
             Some(c) => c,
