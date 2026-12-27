@@ -73,9 +73,9 @@ internal fun strokeLogOf(dir: File) = File(dir, "timelapse/strokes.log")
 
 private val Ink = Color(0xFFBBBBBB)
 
-private enum class Mark { BACK, PLAY, PAUSE, MODE, SPEED, EXPORT }
+private enum class ReplayMark { BACK, PLAY, PAUSE, MODE, SPEED, EXPORT }
 
-private fun DrawScope.mark(m: Mark, ink: Color) {
+private fun DrawScope.mark(m: ReplayMark, ink: Color) {
     val u = size.width / 24f
     val line = Stroke(width = 1.6f * u)
     fun seg(x1: Float, y1: Float, x2: Float, y2: Float) =
@@ -92,29 +92,29 @@ private fun DrawScope.mark(m: Mark, ink: Color) {
     )
     fun frame() = drawRect(ink, Offset(3f * u, 3f * u), Size(18f * u, 18f * u), style = line)
     when (m) {
-        Mark.BACK -> {
+        ReplayMark.BACK -> {
             seg(15f, 3f, 6f, 12f)
             seg(6f, 12f, 15f, 21f)
         }
-        Mark.PLAY -> {
+        ReplayMark.PLAY -> {
             frame()
             triangle(9f, 7f, 8f, 10f)
         }
-        Mark.PAUSE -> {
+        ReplayMark.PAUSE -> {
             frame()
             seg(9.5f, 8f, 9.5f, 16f)
             seg(14.5f, 8f, 14.5f, 16f)
         }
-        Mark.MODE -> {
+        ReplayMark.MODE -> {
             drawCircle(ink, 10f * u, style = line)
             drawCircle(ink, 3f * u, style = line)
         }
-        Mark.SPEED -> {
+        ReplayMark.SPEED -> {
             frame()
             triangle(6.5f, 8f, 5f, 8f)
             triangle(12.5f, 8f, 5f, 8f)
         }
-        Mark.EXPORT -> {
+        ReplayMark.EXPORT -> {
             seg(8f, 7f, 3f, 7f)
             seg(3f, 7f, 3f, 21f)
             seg(3f, 21f, 21f, 21f)
@@ -129,7 +129,7 @@ private fun DrawScope.mark(m: Mark, ink: Color) {
 }
 
 @Composable
-private fun BarButton(m: Mark, label: String, ink: Color = Ink, onClick: () -> Unit) {
+private fun BarButton(m: ReplayMark, label: String, ink: Color = Ink, onClick: () -> Unit) {
     Column(
         Modifier.clickable(onClick = onClick).padding(horizontal = 8.dp, vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -247,16 +247,16 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                     modifier = Modifier.padding(horizontal = 20.dp),
                 )
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                    BarButton(Mark.BACK, "Back", onClick = onBack)
-                    BarButton(if (playing) Mark.PAUSE else Mark.PLAY, if (playing) "Pause" else "Play") {
+                    BarButton(ReplayMark.BACK, "Back", onClick = onBack)
+                    BarButton(if (playing) ReplayMark.PAUSE else ReplayMark.PLAY, if (playing) "Pause" else "Play") {
                         // at the end, Play starts over
                         if (!playing && shown >= total) seek = 0
                         playing = !playing
                     }
                     // the highlight mode isn't made yet
-                    BarButton(Mark.MODE, "Normal", ink = Color(0xFF777777)) {}
-                    BarButton(Mark.SPEED, "x$speed") { speed = if (speed >= 32) 1 else speed * 2 }
-                    BarButton(Mark.EXPORT, "Export") {
+                    BarButton(ReplayMark.MODE, "Normal", ink = Color(0xFF777777)) {}
+                    BarButton(ReplayMark.SPEED, "x$speed") { speed = if (speed >= 32) 1 else speed * 2 }
+                    BarButton(ReplayMark.EXPORT, "Export") {
                         playing = false
                         onExport()
                     }
