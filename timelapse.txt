@@ -357,9 +357,17 @@ di layout adalah dua tombol terpisah.
 [FAKTA-APK] Efek mode strengthen (sudah dilacak):
   1. Setter mode o000o00O(REPLAY_MODE) menyimpan mode; bila mode NORMAL,
      ia mereset transform kanvas lewat setCanvasState(1,1,0,0,0,0).
-  2. Penyaring aksi o0000OO0(Any) membuang ScaleAction kecuali mode ==
-     REPLAY_MODE_STRENGTHEN DAN encoder Ooooo00 != null (ekspor dalam
-     mode strengthen). Di mode normal, atau strengthen tanpa encoder,
+  2. Penyaring aksi o0000OO0(Any) membuang ScaleAction (return true)
+     bila flag o0OoOo0 == true; atau bila bukan (mode ==
+     REPLAY_MODE_STRENGTHEN DAN encoder Ooooo00 != null). Urutan cek:
+     o0OoOo0 dicek dulu (:10723-10735), lalu mode+encoder (:10736-10743),
+     lalu ScaleAction (:10744-10767). Jadi ScaleAction hanya lolos bila
+     mode == REPLAY_MODE_STRENGTHEN, encoder Ooooo00 != null, DAN
+     o0OoOo0 == false. Flag o0OoOo0 diset di o0000O00(ZZ) dari p1
+     (:10448); bila true, o0000O00 memanggil o000o00o(0x20). Jalur
+     PaintView.recoverDraft() memanggil o0000oOo(true,false) dan
+     o000o0O0(true,true), jadi o0OoOo0 = true saat pemulihan draft.
+     Di mode normal, atau strengthen tanpa encoder, atau o0OoOo0 true,
      ScaleAction dilewati.
   3. Saat ScaleAction dijalankan (o000O0o), ReplayManager mengisi 10
      field float: nilai awal dari PaintView.getMatrixValues() dan target
@@ -378,10 +386,11 @@ di layout adalah dua tombol terpisah.
   Ringkas: strengthen = mode replay yang (a) tidak membuang ScaleAction
   saat ekspor, (b) menganimasikan transform kanvas (scale/trans/skew)
   untuk ScaleAction 300..1200 ms, dan (c) melepas throttle render mode
-  normal. Bukan penambahan aksi baru; tanpa encoder ScaleAction tetap
-  dibuang.
+  normal. Bukan penambahan aksi baru; tanpa encoder atau saat o0OoOo0
+  true ScaleAction tetap dibuang.
   [BUKTI] ReplayManager.smali:19994-20024 (o000o00O), :10649-10767
-          (o0000OO0), :14615-14915 (cabang ScaleAction + durasi),
+          (o0000OO0; :10723-10735 cek o0OoOo0), :10448 (set o0OoOo0
+          di o0000O00(ZZ)), :14615-14915 (cabang ScaleAction + durasi),
           :1175-1206 (o0000OOO), :11630-11752 (o000O0Oo; nama properti
           di konstruktor :545-576), :1265-1371 (o0000OoO), :822-829
           (akhir animasi -> o0000oOO)
@@ -390,7 +399,9 @@ di layout adalah dua tombol terpisah.
           129902-130020 (renderCanvas), :132024-132055 (setCanvasState
           antre PaintView$o00000); PaintView$o00000.smali:62-130
           (run: reset Matrix + tulis array transform); PaintView.smali:
-          :62153-62210 (private setCanvasState -> o00ooo + render)
+          :62153-62210 (private setCanvasState -> o00ooo + render),
+          :52721-53664 (recoverDraft; :52766 p1 true; :53622
+          o0000oOo(true,false); :53664 o000o0O0(true,true))
 
 4.3 Mesin pemutaran
 -------------------
@@ -743,7 +754,7 @@ jangan keluar dari layar ini).
 | Buang field tak perlu dari aksi | PaintView.clearNoUseDataInAction:5571 | Patch dipotong ke kotak beda + PNG/LZ4 (sudah ada) |
 | Replay local/external, butuh GLES 3.0 | ReplayActivity:633,1508,1626,2301 | Replay log headless di GPU; UI replay dari galeri; cek dukungan GPU |
 | Layar replay: play/pause/seek/speed/mode | activity_replay.xml:4-27; ReplayManager:11216,20026 | Tambah kontrol ke UI replay Philia; mode normal/sorotan |
-| Mode normal/strengthen | REPLAY_MODE; ReplayActivity:2736,3310; ReplayManager:10649-10767, 11630-11752, 14615-14915 | Normal buang ScaleAction + throttle render; strengthen (khusus saat ekspor) jalankan ScaleAction sebagai animasi transform kanvas 300-1200 ms (scale/trans/skew) |
+| Mode normal/strengthen | REPLAY_MODE; ReplayActivity:2736,3310; ReplayManager:10649-10767, 11630-11752, 14615-14915 | Normal buang ScaleAction + throttle render; strengthen (khusus saat ekspor) atau o0OoOo0 true buang ScaleAction; strengthen saat ekspor jalankan ScaleAction sebagai animasi transform kanvas 300-1200 ms (scale/trans/skew) |
 | Ekspor: minimal 10 aksi | ReplayManager.o000000o:9473; ReplayActivity:3026,3049 | Minimal langkah replay (nilai disepakati, mis. 2 goresan/1 langkah) |
 | Dialog Standard/HD + kompresi durasi | export_painting_setting.xml:6-10; ReplayActivity:3180 | Pilihan Standar/HD + slider kompresi + durasi target |
 | Resolusi: 1080/1920, batas layar, lantai 720, rasio 0.5-2 | ReplayManager$OooO:245-317 | Terapkan batas sama pada sisi keluaran; alignment 16 |
@@ -996,10 +1007,11 @@ target OPT-12, belum diukur).
      layer merge, atau steps dengan perubahan area lebar) diberi jendela
      frame lebih panjang / ease halus; mode normal = laju rata.
      [FAKTA-APK] Semantik strengthen apk-artwork sudah dilacak (4.2):
-     hanya menjalankan ScaleAction saat ekspor, menganimasikan transform
-     kanvas (scale/trans/skew) 300-1200 ms, dan melepas throttle render;
-     bukan penambahan aksi. Usulan C di atas tetap hipotesis rancangan
-     Philia, bukan klaim setara dengan apk-artwork.
+     hanya menjalankan ScaleAction saat ekspor (dan o0OoOo0 == false),
+     menganimasikan transform kanvas (scale/trans/skew) 300-1200 ms, dan
+     melepas throttle render; bukan penambahan aksi. Usulan C di atas
+     tetap hipotesis rancangan Philia, bukan klaim setara dengan
+     apk-artwork.
 
 [KEPUTUSAN] Penutup: pertahankan hold gambar akhir (min 1 detik atau
 frames/6 seperti StrokeVideo) dan intro Philia yang sudah ada (50 frame
@@ -1329,7 +1341,9 @@ apk-artwork (semua relatif ke folder apk-artwork/):
       :1175-1206 o0000OOO(J); :1265-1371 o0000OoO update animator
       :1845-1851 o00O0O baca OooO0oo (wiggly)
       :9473-9620 o000000o hitungan aksi; :10386 o0000O00 mulai replay
-      :10649-10767 o0000OO0 penyaring aksi/ScaleAction
+      (:10448 set o0OoOo0 dari p1; true -> o000o00o(0x20))
+      :10649-10767 o0000OO0 penyaring aksi/ScaleAction (:10723 cek
+      o0OoOo0 lebih dulu)
       :11097-11110 o0000oOo (requestRenderForce awal :11106)
       :11133-11190 o0000oo0 kirim frame ke encoder
       :11216 o000O0 pause/resume; :11630-11752 o000O0Oo ValueAnimator
