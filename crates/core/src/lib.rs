@@ -2993,9 +2993,7 @@ impl Shared {
                     && let Some(canvas) = st.canvas.as_mut()
                 {
                     canvas.import_history(h.undo, h.redo);
-                    if let Some(gpu) = st.gpu.as_ref() {
-                        canvas.import_stores(gpu, h.stores);
-                    }
+                    canvas.import_stores(&gpu, h.stores);
                     canvas.resume_steps(h.made);
                     st.crop_undo = h.crops;
                     st.crop_redo = h.crops_redo;
