@@ -41,3 +41,8 @@
 - Tidak tertulis di `optimasi.txt`; langkah kecil sebelum ubin. Koreksi: undo/redo sudah disimpan ke folder karya (`history_file.rs`, sebagian OPT-04).
 - Tes: `a_big_folder_s_layers_go_into_the_caches_and_composite_the_same`, workflow `gpu-layers-test.yml` (Vulkan software).
 - Hasil (log HP, commit 5ac4b98ce, karya 82–85 layer): tes GPU 42/42 hijau; resident aplikasi 91–148 MB; tekstur kanvas 125–362 MB; 66–83 layer terparkir; tidak ada force close. Sisa: ubah mata folder ±1 dtk; "new layer" 1,1–3,8 dtk; satu frame 2430 ms (±98 dtk, sebab belum diketahui).
+
+## Ambil dari ProCraft terbaru: A1 (`a572c8551`)
+- Layer yang tidak bisa naik ke GPU karena memori habis tetap tersimpan terkompres (dulu bisa jadi kosong), dicoba lagi nanti.
+- Tekstur yang sedang dipadatkan tidak dipakai ulang (undo cepat bisa kembali ke piksel lama).
+- Tes memori GPU ditambah ke `gpu-layers-test.yml`.

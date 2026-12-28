@@ -33,3 +33,7 @@ jobs:
         env:
           WGPU_BACKEND: vulkan
         run: cargo test -p procraft-gpu --test layers -- --nocapture
+      - name: Low GPU memory and undo tests
+        env:
+          WGPU_BACKEND: vulkan
+        run: cargo test -p procraft-gpu --lib -- a_parked_layer_the_gpu a_step_let_go_while a_layer_left_out_for_want a_texture_the_gpu_couldnt
