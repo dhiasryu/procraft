@@ -446,7 +446,9 @@ impl GuideEditor {
                         self.symmetry_open = !self.symmetry_open;
                     }
                 }
-                GuideType::Perspective => {}
+                // the ruler has no option of its own here
+                GuideType::Perspective | GuideType::Ruler => {}
+
             }
             // assisted drawing, at the row's end (upright, beside the third)
             let switch_y = third_top + 27.0;
