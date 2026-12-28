@@ -1,4 +1,4 @@
-run 2  commit 2a3d09736ea643991d27b55a73bd4deaa1fd3229  branch Philia-kanvas-New-UI
+run 3  commit a2495b0e7ef6f020580279242c24a08e80dc6ab3  branch Philia-kanvas-New-UI
 ===== fmt
 Diff in /home/runner/work/procraft/procraft/crates/core/src/drawn_previews.rs:81:
  /// to the canvas, the brushes' grains and the undo history (read when a session is made).
@@ -151,46 +151,186 @@ Diff in /home/runner/work/procraft/procraft/crates/core/src/touch.rs:3679:
 --
 Diff in /home/runner/work/procraft/procraft/crates/engine/src/document.rs:256:
 ===== clippy
-error: indexing may panic
-   --> crates/engine/src/guide.rs:286:14
-    |
-286 |         &mut self.looks[i]
-    |              ^^^^^^^^^^^^^
-    |
-    = help: consider using `.get(n)` or `.get_mut(n)` instead
-    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#indexing_slicing
-    = note: requested on the command line with `-D clippy::indexing-slicing`
+error: very complex type used. Consider factoring parts into `type` definitions
+    --> crates/gpu/src/canvas.rs:3601:17
+     |
+3601 |     pub stores: Vec<(LayerId, Option<(u32, Vec<LayerId>)>)>,
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#type_complexity
+     = note: `-D clippy::type-complexity` implied by `-D warnings`
+     = help: to override `-D warnings` add `#[allow(clippy::type_complexity)]`
 --
-error: could not compile `procraft-engine` (lib) due to 1 previous error
+error: this `if` statement can be collapsed
+     --> crates/gpu/src/canvas.rs:13424:9
+      |
+13424 | /         if worked.is_empty() && self.dragged.is_none() {
+13425 | |             if let Some(kept) = self.kept_live(doc, &tops) {
+13426 | |                 return Some((tops, kept));
+13427 | |             }
+13428 | |         }
+      | |_________^
+--
+error: called `.iter().copied().collect()` on a slice to create a `Vec`
+     --> crates/gpu/src/canvas.rs:13534:40
+      |
+13534 |             self.restore_all(gpu, shown.iter().copied().collect::<Vec<_>>(), false);
+      |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+      = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#iter_cloned_collect
+      = note: `-D clippy::iter-cloned-collect` implied by `-D warnings`
+      = help: to override `-D warnings` add `#[allow(clippy::iter_cloned_collect)]`
+--
+error: could not compile `procraft-gpu` (lib) due to 3 previous errors
 warning: build failed, waiting for other jobs to finish...
 ===== test
-error[E0063]: missing fields `outline_color` and `outline_width` in initializer of `TextInfo`
-   --> desktop/src/text.rs:286:20
-    |
-286 |         let info = TextInfo {
-    |                    ^^^^^^^^ missing `outline_color` and `outline_width`
-
-error[E0063]: missing fields `outline_color` and `outline_width` in initializer of `TextRunInfo`
-   --> desktop/src/text.rs:377:71
-    |
-377 |         session.text_look(start as u32, end as u32).unwrap_or_else(|| TextRunInfo {
-    |                                                                       ^^^^^^^^^^^ missing `outline_color` and `outline_width`
-
-error[E0063]: missing fields `outline_color` and `outline_width` in initializer of `TextInfo`
-    --> desktop/src/text.rs:1049:24
-     |
-1049 |             let info = TextInfo {
-     |                        ^^^^^^^^ missing `outline_color` and `outline_width`
-
-error[E0004]: non-exhaustive patterns: `GuideType::Ruler` not covered
-   --> desktop/src/guide_editor.rs:414:19
-    |
-414 |             match g.kind {
-    |                   ^^^^^^ pattern `GuideType::Ruler` not covered
-    |
-note: `GuideType` defined here
-   --> crates/core/src/guide.rs:27:1
-    |
+test brush_quality_tests::stock_grains_use_the_dimensions_of_the_recreated_artwork ... FAILED
+test brush_quality_tests::the_earlier_ink_brushes_edge_their_lines_as_the_reference_s_hard_round ... ok
+test brush_quality_tests::the_round_pens_rims_fade_as_their_stock_tips_do ... ok
+test brush_library::recent::combine_refuses_a_brush_the_app_comes_with_until_it_is_duplicated ... ok
+test brushes::tests::a_supplied_quick_look_is_kept_until_a_studio_edit_is_saved ... ok
+test brushes::tests::a_transparent_quick_look_is_used_as_supplied ... ok
+test brushes::tests::a_set_file_s_stand_in_preview_shows_the_stroke_drawn ... ok
+test brush_library::keeping::brushes_moved_deleted_and_combined_at_random_leave_every_place_sound ... ok
+test brushes::tests::the_cursor_look_never_waits_on_a_frame_holding_the_canvas ... ok
 --
-error: could not compile `procraft-desktop` (bin "procraft" test) due to 4 previous errors
-warning: build failed, waiting for other jobs to finish...
+test gallery::tests::a_folder_made_on_purpose_stays_empty_and_keeps_staying ... FAILED
+test gallery::tests::a_move_takes_the_entry_out_and_puts_it_back_at_its_new_place ... ok
+test gallery::tests::a_narrow_window_keeps_the_title_on_one_line_beside_fewer_buttons ... ok
+test gallery::tests::a_tablet_gallery_keeps_its_columns_and_a_narrow_window_gets_bigger_cells ... ok
+test gallery::tests::a_tablet_title_row_is_laid_out_as_it_always_was ... ok
+test gallery::tests::a_zip_file_is_told_by_its_names ... ok
+test gallery::tests::an_artwork_file_unzips_only_an_artworks_files ... ok
+test gallery::tests::an_artwork_taken_out_of_its_stack_goes_where_it_is_let_go ... ok
+test gallery::tests::artworks_are_listed_stacked_moved_duplicated_and_renamed ... ok
+--
+test stock_images::tests::reopening_named_stock_images_replaces_stale_files_and_keeps_inversion ... FAILED
+test stock_images::tests::stock_brush_slots_resolve_as_the_catalog_names_them ... ok
+test stock_images::tests::studio_picker_uses_the_bundled_masks_and_keeps_them_by_name ... ok
+test stock_images::tests::the_bundled_artwork_decodes_and_resolves_by_stock_name ... FAILED
+test stock_images::tests::the_library_names_each_picture_its_own_way_once_per_tab ... ok
+test stock_library::tests::a_variant_moves_values_by_one_to_three_hundredths_and_keeps_ends_switches_and_none ... ok
+test stock_library::tests::brushes_standing_in_for_the_same_image_share_its_pixels ... ok
+test stock_library::tests::ours_from_before_ship_first_at_their_places_and_the_stock_sets_after ... ok
+test stock_library::tests::stock_brushes_carry_no_preview_maker_or_names_of_images ... ok
+test stock_library::tests::stock_brushes_on_the_blank_grain_or_none_draw_with_a_white_one ... ok
+test stock_library::tests::the_legacy_brushes_folder_holds_each_set_as_the_legacy_set_has_it ... ok
+test stock_library::tests::write_legacy_brushes ... ignored
+--
+failures:
+
+---- brush_quality_tests::stock_grains_use_the_dimensions_of_the_recreated_artwork stdout ----
+
+thread 'brush_quality_tests::stock_grains_use_the_dimensions_of_the_recreated_artwork' (17860) panicked at crates/core/src/brush_quality_tests.rs:301:5:
+assertion `left == right` failed
+  left: 1024
+ right: 2048
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- gallery::tests::a_folder_made_on_purpose_stays_empty_and_keeps_staying stdout ----
+
+thread 'gallery::tests::a_folder_made_on_purpose_stays_empty_and_keeps_staying' (22866) panicked at crates/core/src/gallery.rs:1710:9:
+assertion `left == right` failed
+  left: ["Other[A]"]
+ right: ["A", "Other[]"]
+
+---- stock_images::tests::reopening_named_stock_images_replaces_stale_files_and_keeps_inversion stdout ----
+
+thread 'stock_images::tests::reopening_named_stock_images_replaces_stale_files_and_keeps_inversion' (93346) panicked at crates/core/src/stock_images_tests.rs:189:5:
+assertion `left == right` failed
+  left: 1024
+ right: 2048
+
+---- stock_images::tests::the_bundled_artwork_decodes_and_resolves_by_stock_name stdout ----
+
+thread 'stock_images::tests::the_bundled_artwork_decodes_and_resolves_by_stock_name' (93420) panicked at crates/core/src/stock_images_tests.rs:6:5:
+assertion `left == right` failed
+  left: 258
+ right: 288
+
+
+failures:
+    brush_quality_tests::stock_grains_use_the_dimensions_of_the_recreated_artwork
+    gallery::tests::a_folder_made_on_purpose_stays_empty_and_keeps_staying
+    stock_images::tests::reopening_named_stock_images_replaces_stale_files_and_keeps_inversion
+    stock_images::tests::the_bundled_artwork_decodes_and_resolves_by_stock_name
+
+test result: FAILED. 2037 passed; 4 failed; 104 ignored; 0 measured; 0 filtered out; finished in 150.26s
+
+error: test failed, to rerun pass `-p procraft-core --lib`
+     Running tests/big_artwork_memory.rs (target/debug/deps/big_artwork_memory-7919b3ef50b097b9)
+
+running 2 tests
+test an_a3_artwork_opens_and_shares_within_a_6_gb_tablet ... ok
+test a_big_artwork_opens_and_exports_within_its_budget ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+--
+test a_library_is_written_a_brush_at_a_time ... FAILED
+test a_stopped_export_leaves_nothing ... ok
+test writing_a_set_takes_little_more_than_making_its_pictures has been running for over 60 seconds
+test writing_a_set_takes_little_more_than_making_its_pictures ... ok
+
+failures:
+
+---- a_library_is_written_a_brush_at_a_time stdout ----
+library of 622 brushes: heap at its fullest 16630 KB, 2629986 allocations, 24655 ms; file 88871 KB
+the biggest stock picture read: heap at its fullest 3387 KB
+
+thread 'a_library_is_written_a_brush_at_a_time' (115262) panicked at crates/core/tests/brush_export_memory.rs:248:5:
+held 16630 KB writing a file of 88871 KB, reading pictures of 3387 KB at the most
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_library_is_written_a_brush_at_a_time
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 70.46s
+
+error: test failed, to rerun pass `-p procraft-core --test brush_export_memory`
+     Running tests/brush_file_memory.rs (target/debug/deps/brush_file_memory-0129f0cf033ce401)
+
+running 3 tests
+test a_given_big_set_reads ... ok
+test a_reading_stopped_reads_as_nothing ... ok
+test a_big_set_is_read_a_few_brushes_at_a_time ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.68s
+--
+test par::tests::work_held_to_a_few_threads_is_spread_over_no_more ... FAILED
+test preview::tests::a_followed_slider_sets_the_stroke_size_and_none_leaves_it ... ok
+test palette::tests::a_picture_of_few_colours_gives_exactly_its_own_by_hue ... ok
+test preview::tests::small_brushes_show_bigger_and_big_ones_smaller ... ok
+test preview::tests::a_brush_turned_as_the_pen_is_held_keeps_the_sample_pen_s_turn_along_its_preview ... ok
+test preview::tests::the_drawing_pad_draws_at_its_preview_size_of_the_brush_s_range_however_big_its_most ... ok
+test preview::tests::the_preview_s_pen_is_held_a_quarter_turn_round_then_turned_by_its_offset ... ok
+test preview::tests::the_preview_s_pressure_is_its_minimum_plus_the_swell_scaled_by_its_control ... ok
+test preview::tests::the_wave_crosses_the_canvas ... ok
+--
+failures:
+
+---- par::tests::work_held_to_a_few_threads_is_spread_over_no_more stdout ----
+
+thread 'par::tests::work_held_to_a_few_threads_is_spread_over_no_more' (140396) panicked at crates/engine/src/par.rs:198:9:
+assertion `left == right` failed
+  left: 2
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    par::tests::work_held_to_a_few_threads_is_spread_over_no_more
+
+test result: FAILED. 583 passed; 1 failed; 13 ignored; 0 measured; 0 filtered out; finished in 16.89s
+
+error: test failed, to rerun pass `-p procraft-engine --lib`
+     Running tests/stamp_cost.rs (target/debug/deps/stamp_cost-bbea75dce642dcb1)
+
+running 1 test
+test stamp_cost ... ignored
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/usd.rs (target/debug/deps/usd-fc255f3fc7de653e)
+--
