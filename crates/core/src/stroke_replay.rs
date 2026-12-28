@@ -728,18 +728,11 @@ impl StrokeReplay {
         self.redraw();
     }
 
-    /// Asks the window, if there is one, for a new frame, the whole canvas fitted in it (put back each
-    /// time: nothing else is to move the view of a replay).
+    /// Asks the window, if there is one, for a new frame. The view is left as it is, one screen pixel
+    /// to one canvas pixel: the log's strokes are laid through it. (The window is the canvas's size,
+    /// and the system scales it to the screen.)
     fn redraw(&self) {
-        let window = *self.window.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-        {
-            let mut st = self.session.shared.lock();
-            if let Some(window) = window {
-                st.window_size = window;
-                st.view = Some(procraft_engine::view::View::fit(self.size, window));
-            }
-            st.needs_frame = true;
-        }
+        self.session.shared.lock().needs_frame = true;
         self.session.shared.wake.notify_all();
     }
 
