@@ -1,0 +1,196 @@
+run 2  commit 2a3d09736ea643991d27b55a73bd4deaa1fd3229  branch Philia-kanvas-New-UI
+===== fmt
+Diff in /home/runner/work/procraft/procraft/crates/core/src/drawn_previews.rs:81:
+ /// to the canvas, the brushes' grains and the undo history (read when a session is made).
+ pub(crate) fn adaptive_kept_bytes() -> usize {
+     #[cfg(target_os = "android")]
+-    if let Some(free) = std::fs::read_to_string("/proc/meminfo")
+-        .ok()
+-        .and_then(|info| crate::device::available_in(&info))
++    if let Some(free) =
++        std::fs::read_to_string("/proc/meminfo").ok().and_then(|info| crate::device::available_in(&info))
+--
+Diff in /home/runner/work/procraft/procraft/crates/core/src/frame.rs:93:
+     fn selection_shown(&self, started: Instant, screen: Profile) -> SelectionLook {
+         match self.selection_display {
+             // a selection kept: the dim look with no dark, only the ants drift (a model or sphere keeps its bands)
+-            SelectionDisplay::Stripes if !self.scene_shown() && self.sphere.is_none() => match self.dim_shown(started) {
+-                SelectionLook::Stripes(s) => SelectionLook::Stripes(Stripes { coverage: 0.0, ..s }),
+-                look => look,
+-            },
++            SelectionDisplay::Stripes if !self.scene_shown() && self.sphere.is_none() => {
+--
+Diff in /home/runner/work/procraft/procraft/crates/core/src/frame.rs:203:
+             // the line where the selection fades out, while its feathering is dragged
+             canvas.set_selection_edge(
+                 (self.feather_edge
+-                    || (matches!(self.selection_display, SelectionDisplay::Dim | SelectionDisplay::Stripes) && self.selection_before.is_none()))
++                    || (matches!(self.selection_display, SelectionDisplay::Dim | SelectionDisplay::Stripes)
++                        && self.selection_before.is_none()))
+                     && self.selection.is_some()
+                     && self.transform.is_none(),
+--
+Diff in /home/runner/work/procraft/procraft/crates/core/src/lib.rs:24:
+ mod animation;
+ mod app_log;
+ mod app_values;
+-mod history_file;
+ #[cfg(test)]
+ mod artwork_size_tests;
+ mod auto_bars;
+Diff in /home/runner/work/procraft/procraft/crates/core/src/lib.rs:45:
+ #[cfg(test)]
+ mod brush_quality_tests;
+ mod brushes;
++mod bucket;
+ mod bundled;
+ mod button_repeat;
+ mod clipboard;
+Diff in /home/runner/work/procraft/procraft/crates/core/src/lib.rs:78:
+ mod gallery_kept_tests;
+ mod gestures;
+ mod gradient_fill;
+-mod bucket;
+ mod gradients;
+ mod grain_store;
+ mod guide;
+Diff in /home/runner/work/procraft/procraft/crates/core/src/lib.rs:85:
+ mod held;
+ mod history;
++mod history_file;
+ mod hooks;
+ mod host;
+ mod hues;
+Diff in /home/runner/work/procraft/procraft/crates/core/src/lib.rs:5135:
+                             || st.crop_redo_ready()
+                             || st.shape_to_redo()
+                             || st.liquify_redo_ready()
+-                            || st.pending_history.as_ref().is_some_and(|h| !h.redo.is_empty() || !h.crops_redo.is_empty())
++                            || st
++                                .pending_history
++                                .as_ref()
++                                .is_some_and(|h| !h.redo.is_empty() || !h.crops_redo.is_empty())
+--
+Diff in /home/runner/work/procraft/procraft/crates/core/src/liquify_steps.rs:204:
+     /// Whether a redo would open Liquify again (undone past its first step, nothing since).
+     pub(crate) fn liquify_redo_ready(&self) -> bool {
+         let Some(canvas) = self.canvas.as_ref() else { return false };
+-        self.liquify_kept
+-            .as_ref()
+-            .is_some_and(|k| canvas.steps_made() == k.made && canvas.undo_step() == k.top)
++        self.liquify_kept.as_ref().is_some_and(|k| canvas.steps_made() == k.made && canvas.undo_step() == k.top)
+     }
+--
+Diff in /home/runner/work/procraft/procraft/crates/core/src/lost.rs:54:
+             st.display_lut = None;
+             st.picker_program = None;
+             let sharp = std::mem::take(&mut st.sharp);
+-            (st.canvas.take(), std::mem::take(&mut st.crop_undo), std::mem::take(&mut st.crop_redo), st.preview.take(), sharp, st.gpu.take())
++            (
++                st.canvas.take(),
++                std::mem::take(&mut st.crop_undo),
++                std::mem::take(&mut st.crop_redo),
+--
+Diff in /home/runner/work/procraft/procraft/crates/core/src/plugin_layers.rs:1847:
+         let after = after.map(|data| self.pieces_of(layer, &data));
+         self.layer_steps.push(LayerStep { made, layer, before, after, laid });
+         // those of steps no canvas can undo or redo any more go, and the data they held with them
+-        let canvases = [
+-            self.canvas.as_ref(),
+-        ];
++        let canvases = [self.canvas.as_ref()];
+         let cropped = self.crop_undo.iter().filter_map(|(kept, _)| kept.canvas());
+--
+Diff in /home/runner/work/procraft/procraft/crates/core/src/selection.rs:296:
+     pub(crate) fn sync_selection(&mut self) {
+         self.let_go_of_colour_drag();
+         let (w, h) = (self.doc.width(), self.doc.height());
+-        self.selection =
+-            self.canvas.as_ref().and_then(|c| c.selection()).map(|c| Mask { width: w, height: h, data: c.to_vec() }).filter(|m| !m.is_empty());
++        self.selection = self
++            .canvas
++            .as_ref()
+--
+Diff in /home/runner/work/procraft/procraft/crates/core/src/text.rs:817:
+             baseline: 0.0,
+             opacity: 1.0,
+             align: TextAlignment::Left,
+-                        underline: false,
++            underline: false,
+             outline: false,
+             outline_color: None,
+             outline_width: 0.04,
+Diff in /home/runner/work/procraft/procraft/crates/core/src/text_fuzz_tests.rs:497:
+         leading: 0.0,
+         baseline: 0.0,
+         opacity: 1.0,
+-                align: TextAlignment::Center,
++        align: TextAlignment::Center,
+ 
+         underline: false,
+         outline: false,
+Diff in /home/runner/work/procraft/procraft/crates/core/src/text_runs.rs:12:
+ /// -1..1), the opacity, underline, outline, or the colour (sRGB 0..1).
+ #[derive(Clone, Debug, PartialEq, uniffi::Enum)]
+ pub enum TextStyleChange {
+-    Font { family: String },
+-    Style { name: String },
+-    Size { size: f32 },
+-    Kerning { value: f32 },
+-    Tracking { value: f32 },
+--
+Diff in /home/runner/work/procraft/procraft/crates/core/src/touch.rs:3679:
+                 return;
+             }
+             t.freehand_preview_ms = ms;
+-            let raw = if t.freehand_steps.iter().any(|&(_, tapped)| tapped) { t.freehand.clone() } else { smooth_freehand(&t.freehand) };
++            let raw = if t.freehand_steps.iter().any(|&(_, tapped)| tapped) {
++                t.freehand.clone()
++            } else {
++                smooth_freehand(&t.freehand)
+--
+Diff in /home/runner/work/procraft/procraft/crates/engine/src/document.rs:256:
+===== clippy
+error: indexing may panic
+   --> crates/engine/src/guide.rs:286:14
+    |
+286 |         &mut self.looks[i]
+    |              ^^^^^^^^^^^^^
+    |
+    = help: consider using `.get(n)` or `.get_mut(n)` instead
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#indexing_slicing
+    = note: requested on the command line with `-D clippy::indexing-slicing`
+--
+error: could not compile `procraft-engine` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+===== test
+error[E0063]: missing fields `outline_color` and `outline_width` in initializer of `TextInfo`
+   --> desktop/src/text.rs:286:20
+    |
+286 |         let info = TextInfo {
+    |                    ^^^^^^^^ missing `outline_color` and `outline_width`
+
+error[E0063]: missing fields `outline_color` and `outline_width` in initializer of `TextRunInfo`
+   --> desktop/src/text.rs:377:71
+    |
+377 |         session.text_look(start as u32, end as u32).unwrap_or_else(|| TextRunInfo {
+    |                                                                       ^^^^^^^^^^^ missing `outline_color` and `outline_width`
+
+error[E0063]: missing fields `outline_color` and `outline_width` in initializer of `TextInfo`
+    --> desktop/src/text.rs:1049:24
+     |
+1049 |             let info = TextInfo {
+     |                        ^^^^^^^^ missing `outline_color` and `outline_width`
+
+error[E0004]: non-exhaustive patterns: `GuideType::Ruler` not covered
+   --> desktop/src/guide_editor.rs:414:19
+    |
+414 |             match g.kind {
+    |                   ^^^^^^ pattern `GuideType::Ruler` not covered
+    |
+note: `GuideType` defined here
+   --> crates/core/src/guide.rs:27:1
+    |
+--
+error: could not compile `procraft-desktop` (bin "procraft" test) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
