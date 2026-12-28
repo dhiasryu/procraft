@@ -4461,6 +4461,8 @@ pub struct Canvas {
     filter_run: Option<plugin_filter::FilterRun>,
     /// How many times the composite has been redrawn.
     composites: u64,
+    /// The pixels those redraws made again, all told (see [`Canvas::composited_pixels`]).
+    composited: u64,
     /// How many times a layer shown was left out of the composite, having no texture (see
     /// [`Canvas::layers_left_out`]), and how many of those the log has been told of.
     left_out: AtomicU64,
@@ -5030,6 +5032,7 @@ impl Canvas {
             left_out: AtomicU64::new(0),
             left_out_told: AtomicU64::new(0),
             last_composited: IRect::EMPTY,
+            composited: 0,
             active: None,
             smudge: None,
             smudge_refused: false,
@@ -5729,6 +5732,13 @@ impl Canvas {
     /// The part of the composite redrawn last time it was (see [`Canvas::composites`]).
     pub fn last_composited(&self) -> IRect {
         self.last_composited
+    }
+
+    /// The pixels of the composite made again, all told (each redraw's rectangle): for tests of how
+    /// much of the picture a change makes again.
+    #[doc(hidden)]
+    pub fn composited_pixels(&self) -> u64 {
+        self.composited
     }
 
     /// How many times the glass's scene has been drawn and blurred (see [`Canvas::frost_ready`]).
@@ -11335,6 +11345,7 @@ impl Canvas {
                 self.composite(gpu, doc, &mut encoder, &mut uniforms, dirty);
                 self.composites = self.composites.wrapping_add(1);
                 self.last_composited = dirty;
+                self.composited += u64::from(dirty.width()) * u64::from(dirty.height());
                 self.frost_stale = self.frost_stale.union(dirty);
             }
             self.dirty = IRect::EMPTY;
