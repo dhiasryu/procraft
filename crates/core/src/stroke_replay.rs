@@ -216,7 +216,7 @@ pub(crate) struct Replayer {
 }
 
 /// How many samples of a stroke one part of it has.
-const PART_SAMPLES: usize = 4;
+const PART_SAMPLES: usize = 2;
 
 /// How many parts `step` is laid in: a stroke by its samples (the first starts it), all else in one.
 fn parts_of(step: &Event) -> usize {
@@ -648,7 +648,7 @@ impl CanvasSession {
         log::info!("stroke replay: a canvas of {}x{} made", size.0, size.1);
         let replayer = std::sync::Mutex::new(Replayer::new(&session, &events));
         log::info!("stroke replay: ready, {} steps", replayer.lock().map_or(0, |r| r.total()));
-        Some(std::sync::Arc::new(StrokeReplay { session, replayer, size }))
+        Some(std::sync::Arc::new(StrokeReplay { session, replayer, size, window: std::sync::Mutex::new(None) }))
     }
 }
 
@@ -670,6 +670,7 @@ impl StrokeReplay {
     }
 
     pub fn detach_window(&self) {
+        *self.window.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = None;
         let _ = self.session.detach_window();
     }
 
@@ -721,13 +722,22 @@ impl StrokeReplay {
 
 impl StrokeReplay {
     fn fit(&self, width: u32, height: u32) {
-        self.session.shared.lock().view = Some(procraft_engine::view::View::fit(self.size, (width, height)));
+        *self.window.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Some((width, height));
         self.redraw();
     }
 
-    /// Asks the window, if there is one, for a new frame.
+    /// Asks the window, if there is one, for a new frame, the whole canvas fitted in it (put back each
+    /// time: nothing else is to move the view of a replay).
     fn redraw(&self) {
-        self.session.shared.lock().needs_frame = true;
+        let window = *self.window.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        {
+            let mut st = self.session.shared.lock();
+            if let Some(window) = window {
+                st.window_size = window;
+                st.view = Some(procraft_engine::view::View::fit(self.size, window));
+            }
+            st.needs_frame = true;
+        }
         self.session.shared.wake.notify_all();
     }
 
