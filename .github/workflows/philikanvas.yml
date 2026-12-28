@@ -40,6 +40,9 @@ jobs:
     name: Release APK (arm64-v8a)
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+    # to write the error lines to the ci-logs branch
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -133,6 +136,26 @@ jobs:
             grep -A8 -E 'What went wrong|FAILED|^error|panicked|linking with' build.log | head -40 | sed 's/^/::error::error| /' || true
             exit 1
           }
+
+      - name: Error lines to the ci-logs branch
+        if: failure() && github.event_name != 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          out="$RUNNER_TEMP/apk.txt"
+          {
+            echo "run $GITHUB_RUN_NUMBER  commit $GITHUB_SHA  branch $GITHUB_REF_NAME"
+            sed 's/\x1b\[[0-9;]*m//g' android/build.log 2>/dev/null | grep -A8 -E '^e:|^error|What went wrong|FAILED|panicked|linking with' | head -200
+          } > "$out"
+          dir=$(mktemp -d)
+          cd "$dir"
+          url="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          git clone -q --depth 1 --branch ci-logs "$url" . || { git init -q; git checkout -q -b ci-logs; git remote add origin "$url"; }
+          cp "$out" apk.txt
+          git add apk.txt
+          git -c user.name=ci-logs -c user.email=ci-logs@users.noreply.github.com commit -q -m "apk errors, run $GITHUB_RUN_NUMBER"
+          git push -q origin ci-logs
 
       - name: Collect APK
         run: |
