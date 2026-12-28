@@ -105,7 +105,7 @@ internal fun StrokeVideoExportDialog(onDismiss: () -> Unit, onExport: () -> Unit
                     Switch(
                         checked = StrokeVideo.compatible,
                         onCheckedChange = { StrokeVideo.compatible = it },
-                        colors = SwitchDefaults.colors(checkedThumbColor = Color(0xFF3296FA), checkedTrackColor = Color(0xFF34536F)),
+                        colors = SwitchDefaults.colors(checkedThumbColor = Pc.Accent, checkedTrackColor = Pc.Accent.copy(alpha = 0.4f)),
                     )
                 }
             }
