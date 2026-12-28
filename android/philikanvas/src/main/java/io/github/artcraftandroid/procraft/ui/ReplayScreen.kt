@@ -198,8 +198,8 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                         }
                         at = wanted.toFloat()
                     } else if (playing) {
-                        // 30 parts of a stroke are about a second of drawing
-                        at = (at + passed * 30f * speed).coerceAtMost(total.toFloat())
+                        // 60 parts of a stroke are about a second of drawing
+                        at = (at + passed * 60f * speed).coerceAtMost(total.toFloat())
                     }
                     val current = replay ?: break
                     synchronized(lock) {
