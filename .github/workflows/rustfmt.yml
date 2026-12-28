@@ -1,0 +1,40 @@
+name: rustfmt
+
+# Formats the Rust code and commits the result. Runs only when asked: by hand, or by a change to
+# .github/rustfmt-run (or to this file) on Philia-kanvas-New-UI.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - Philia-kanvas-New-UI
+    paths:
+      - .github/rustfmt-run
+      - .github/workflows/rustfmt.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rustfmt-${{ github.ref }}
+
+jobs:
+  fmt:
+    name: cargo fmt
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          # the same as ci.yml checks with
+          toolchain: "1.99.0"
+          components: rustfmt
+      - run: cargo fmt --all
+      - name: Commit
+        run: |
+          if git diff --quiet; then
+            echo "Nothing to format."
+            exit 0
+          fi
+          git -c user.name=rustfmt -c user.email=rustfmt@users.noreply.github.com commit -qam "Rapikan format Rust (cargo fmt)"
+          git pull -q --rebase origin "$GITHUB_REF_NAME"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"
