@@ -5,6 +5,12 @@ import android.view.SurfaceView
 import androidx.compose.ui.viewinterop.AndroidView
 import io.github.artcraftandroid.procraft.canvas.NativeWindows
 import androidx.compose.foundation.layout.aspectRatio
+import android.graphics.SurfaceTexture
+import android.view.Surface
+import android.view.TextureView
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.sin
 import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
@@ -150,7 +156,7 @@ private fun BarButton(m: ReplayMark, label: String, ink: Color = Ink, onClick: (
     }
 }
 
-private class ReplaySurface(val holder: SurfaceHolder, val width: Int, val height: Int)
+private class ReplaySurface(val surface: Surface)
 
 /** The drawing of the artwork in [dir] played again from its stroke log. */
 @Composable
@@ -170,7 +176,7 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
     var failed by remember { mutableStateOf(false) }
     // the highlight mode: the picture is brought up close and follows the pen
     var highlight by remember { mutableStateOf(false) }
-    var screen by remember { mutableStateOf<SurfaceView?>(null) }
+    var screen by remember { mutableStateOf<TextureView?>(null) }
     // the canvas's size, once the log has been opened
     var canvas by remember { mutableStateOf<Pair<Int, Int>?>(null) }
     BackHandler { onBack() }
@@ -194,6 +200,7 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                 var close = 1f
                 var acrossBy = 0f
                 var downBy = 0f
+                var turn = 0f
                 var before = System.nanoTime()
                 while (true) {
                     val now = System.nanoTime()
@@ -220,9 +227,9 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                     val current = replay ?: break
                     synchronized(lock) {
                         val to = surface
-                        if (to != null && to.holder.surface.isValid) {
+                        if (to != null && to.surface.isValid) {
                             if (attached !== current) {
-                                val id = NativeWindows.acquire(to.holder.surface)
+                                val id = NativeWindows.acquire(to.surface)
                                 if (id != 0L) {
                                     if (current.attachWindow(id.toULong(), current.width(), current.height())) {
                                         attached = current
@@ -245,27 +252,34 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                         var wantClose = 1f
                         var wantAcross = 0f
                         var wantDown = 0f
-                        if (highlight && focus.size == 3 && shown < total) {
+                        var wantTurn = 0f
+                        if (highlight && focus.size == 4 && shown < total) {
                             // as close as the stroke was drawn, and never too little to be seen
                             val fit = view.width / size.first.toFloat()
                             wantClose = (focus[2] / fit).coerceIn(1.8f, 4f)
-                            val mostAcross = view.width * (wantClose - 1f) / 2f
-                            val mostDown = view.height * (wantClose - 1f) / 2f
-                            wantAcross = (-(focus[0] / size.first - 0.5f) * view.width * wantClose).coerceIn(-mostAcross, mostAcross)
-                            wantDown = (-(focus[1] / size.second - 0.5f) * view.height * wantClose).coerceIn(-mostDown, mostDown)
+                            wantTurn = focus[3]
+                            // where the pen is from the middle, as it shows: brought in and turned
+                            val dx = (focus[0] / size.first - 0.5f) * view.width * wantClose
+                            val dy = (focus[1] / size.second - 0.5f) * view.height * wantClose
+                            val most = maxOf(view.width, view.height) * (wantClose - 1f) / 2f
+                            wantAcross = (-(dx * cos(wantTurn) - dy * sin(wantTurn))).coerceIn(-most, most)
+                            wantDown = (-(dx * sin(wantTurn) + dy * cos(wantTurn))).coerceIn(-most, most)
                         }
-                        // eased, so it glides from stroke to stroke
+                        // eased, so it glides from stroke to stroke; turned the short way round
                         close += (wantClose - close) * 0.08f
                         acrossBy += (wantAcross - acrossBy) * 0.08f
                         downBy += (wantDown - downBy) * 0.08f
+                        turn += atan2(sin(wantTurn - turn), cos(wantTurn - turn)) * 0.08f
                         val k = close
                         val x = acrossBy
                         val y = downBy
+                        val degrees = turn * 180f / Math.PI.toFloat()
                         view.post {
                             view.scaleX = k
                             view.scaleY = k
                             view.translationX = x
                             view.translationY = y
+                            view.rotation = degrees
                         }
                     }
                     if (playing && at >= total) playing = false
@@ -303,24 +317,37 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
             AndroidView(
                 modifier = Modifier.align(Alignment.Center).aspectRatio(across / down.toFloat()),
                 factory = { context ->
-                    SurfaceView(context).apply {
+                    // (a TextureView, as it can be turned and a SurfaceView can't)
+                    TextureView(context).apply {
                         screen = this
-                        holder.setFixedSize(across, down)
-                        holder.addCallback(object : SurfaceHolder.Callback {
-                            override fun surfaceCreated(holder: SurfaceHolder) = Unit
-                            override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
-                                synchronized(lock) { surface = ReplaySurface(holder, width, height) }
+                        surfaceTextureListener = object : TextureView.SurfaceTextureListener {
+                            private var made: Surface? = null
+
+                            override fun onSurfaceTextureAvailable(texture: SurfaceTexture, width: Int, height: Int) {
+                                texture.setDefaultBufferSize(across, down)
+                                val to = Surface(texture)
+                                made = to
+                                synchronized(lock) { surface = ReplaySurface(to) }
                             }
 
-                            override fun surfaceDestroyed(holder: SurfaceHolder) {
+                            override fun onSurfaceTextureSizeChanged(texture: SurfaceTexture, width: Int, height: Int) {
+                                // (the view's size was just put on it: the canvas's again)
+                                texture.setDefaultBufferSize(across, down)
+                            }
+
+                            override fun onSurfaceTextureDestroyed(texture: SurfaceTexture): Boolean {
                                 // let go before this returns: the surface dies with it
                                 synchronized(lock) {
                                     attached?.detachWindow()
                                     attached = null
                                     surface = null
                                 }
+                                made?.release()
+                                return true
                             }
-                        })
+
+                            override fun onSurfaceTextureUpdated(texture: SurfaceTexture) = Unit
+                        }
                     }
                 },
             )
