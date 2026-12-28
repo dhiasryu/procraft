@@ -1925,3 +1925,79 @@ fn the_gpu_memory_set_aside_stays_near_what_is_used() {
     assert!(between >= before);
     assert_eq!(gpu.errors(), 0);
 }
+
+/// A folder of more layers than the caches keep whole is taken apart: its layers not worked on go
+/// into the pictures below and above and are parked, and the picture stays the full composite's,
+/// through hiding the folder, giving it an opacity and drawing on another of its layers.
+#[test]
+fn a_big_folder_s_layers_go_into_the_caches_and_composite_the_same() {
+    let Some((gpu, _, _)) = setup() else { return };
+    let docs = [Document::new(W, W), Document::new(W, W)];
+    let canvases = [Canvas::new(&gpu, &docs[0]).unwrap(), Canvas::new(&gpu, &docs[1]).unwrap()];
+    let mut t = Twins { docs, canvases };
+    t.canvases[0].set_resident_budget(5 * u64::from(W * W * 4));
+    t.each(|doc, canvas| {
+        let base = doc.current();
+        fill(canvas, doc, base, [180, 180, 180]);
+        let mut ids = Vec::new();
+        for i in 0..7u8 {
+            let id = doc.add_layer();
+            let at = Vec2::new(f32::from(i) * 2.0 + 2.0, f32::from(i % 3) * 4.0 + 4.0);
+            paint(canvas, doc, id, [i * 30, 220 - i * 30, 90], at, 3.0, StrokeTool::Paint);
+            ids.push(id);
+        }
+        doc.set_blend(ids[0], BlendMode::Multiply);
+        doc.set_clipped(ids[2], true);
+        let mask = doc.add_mask(ids[3]).unwrap();
+        paint(canvas, doc, mask, [0, 0, 0], Vec2::new(8.0, 4.0), 2.0, StrokeTool::Paint);
+        doc.set_visible(ids[6], false);
+        doc.set_current(ids[0]);
+        for &id in &ids[1..] {
+            doc.toggle_pick(id);
+        }
+        let group = doc.group_chosen().unwrap();
+        doc.set_current(group);
+        let top = doc.add_layer();
+        paint(canvas, doc, top, [20, 20, 20], Vec2::new(13.0, 13.0), 2.0, StrokeTool::Paint);
+        doc.clear_picks();
+        doc.set_current(ids[4]);
+        canvas.invalidate();
+    });
+    let current = t.docs[0].current();
+    let group = t.docs[0].group_of(current).unwrap();
+    let others: Vec<LayerId> =
+        t.docs[0].pixel_layer_ids().filter(|&id| id != current && t.docs[0].is_inside(id, group)).collect();
+    t.same(&gpu, 2, "made");
+    t.same(&gpu, 2, "made, parked");
+    assert!(t.canvases[0].composites_cached(), "made around caches");
+    let resident = others.iter().filter(|id| t.canvases[0].layer_on_gpu(**id)).count();
+    assert!(resident <= 4, "{resident} of the folder's other layers on the GPU");
+    t.each(|doc, canvas| paint(canvas, doc, current, [0, 200, 200], Vec2::new(9.0, 9.0), 3.0, StrokeTool::Paint));
+    t.same(&gpu, 2, "painted");
+    for visible in [false, true] {
+        t.each(|doc, canvas| {
+            let before = doc.clone();
+            doc.set_visible(group, visible);
+            canvas.record_visibility(before);
+        });
+        t.same(&gpu, 2, if visible { "the folder shown" } else { "the folder hidden" });
+    }
+    for opacity in [0.5, 1.0] {
+        t.each(|doc, canvas| {
+            let before = doc.clone();
+            doc.set_opacity(group, opacity);
+            canvas.record_document(before);
+        });
+        t.same(&gpu, 2, &format!("the folder at {opacity}"));
+    }
+    for id in others {
+        if !t.docs[0].shows(id) || t.docs[0].layer(id).is_some_and(|l| l.blend != BlendMode::Normal) {
+            continue;
+        }
+        t.each(|doc, canvas| {
+            doc.set_current(id);
+            paint(canvas, doc, id, [255, 0, 255], Vec2::new(6.0, 9.0), 2.0, StrokeTool::Paint);
+        });
+        t.same(&gpu, 2, "another of the folder's layers drawn on");
+    }
+}

@@ -33,3 +33,10 @@
 - Sebab: seluruh isi folder tempat layer aktif berada dianggap "hidup", jadi semua layernya (termasuk yang disembunyikan) tidak pernah diparkir walau memori lewat anggaran.
 - Perbaikan: `park_extra` hanya menahan layer folder yang tampil, layer aktif, dan yang sedang dikerjakan. Layer tersembunyi boleh diparkir bila lewat anggaran (yang paling lama tidak dipakai dulu).
 - Belum: layer yang tampil di folder itu tetap di GPU (butuh cache di dalam folder atau ubin, OPT-03).
+
+## Cache dipecah sampai ke dalam folder (pendukung OPT-03 tahap C)
+- Sebab: folder layer aktif dianggap satu item, jadi semua layer tampilnya ditahan di GPU. Pemilik menaruh hampir semua layer dalam folder.
+- Perbaikan: folder setelan biasa (Normal, 100%) berisi lebih dari ambang (`most_resident / 4`, paling kecil 4) dipecah jadi anggotanya (`cache_items`). Layer yang tidak dikerjakan masuk gambar bawah/atas dan boleh diparkir. Folder kecil tetap utuh.
+- Harga: menggores layer lain di folder besar, di luar rentang hidup, menyusun ulang gambar cache (dulu tidak).
+- Tidak tertulis di `optimasi.txt`; langkah kecil sebelum ubin. OPT-04 (undo ke disk) belum dikerjakan.
+- Tes: `a_big_folder_s_layers_go_into_the_caches_and_composite_the_same`, workflow `gpu-layers-test.yml` (Vulkan software).

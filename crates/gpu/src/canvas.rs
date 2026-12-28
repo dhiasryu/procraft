@@ -13376,7 +13376,7 @@ impl Canvas {
         main.settle(gpu, encoder, rect, current);
     }
 
-    /// The top level's items composited live while caches are used (from the one holding the
+    /// The items (see [`cache_items`]) composited live while caches are used (from the one holding the
     /// current layer, or while one's settings are dragged that layer, up to a run of plain items at
     /// the top: normal, the first not clipped to what is below the run), with every layer in them;
     /// none while something else is under way (Animation Assist's frames, but those played between
@@ -13386,27 +13386,42 @@ impl Canvas {
         if let Some(a) = doc.animation.as_ref() {
             return self.played_items(doc, a);
         }
-        let tops = doc.members(None);
+        let mut tops = Vec::new();
+        let big = (most_resident(self.resident_budget, self.width, self.height) / 4).max(SMALL_FOLDER);
+        cache_items(doc, None, big, self.dragged, &mut tops);
         // (a layer whose settings are being dragged in place of the current one: so the caches are
         // made around it once, and kept while it changes, see `Canvas::settings_dragged`)
         let mut top = self.dragged.filter(|id| doc.layer(*id).is_some()).unwrap_or_else(|| doc.current());
         if doc.layer(top).is_some_and(|l| l.kind == LayerKind::Mask) {
             top = doc.layer(top)?.parent?;
         }
-        for _ in 0..doc.layers().len() {
-            match doc.group_of(top) {
-                Some(g) => top = g,
-                None => break,
+        // the item holding it, or, for a folder split up, the items of what it holds
+        let mut at = Some(top);
+        let mut found = None;
+        for _ in 0..=doc.layers().len() {
+            let Some(id) = at else { break };
+            found = tops.iter().position(|t| *t == id);
+            if found.is_some() {
+                break;
             }
+            at = doc.group_of(id);
         }
-        let mut start = tops.iter().position(|t| *t == top)?;
+        let (mut start, last) = match found {
+            Some(i) => (i, i),
+            None => {
+                (tops.iter().position(|t| doc.is_inside(*t, top))?, tops.iter().rposition(|t| doc.is_inside(*t, top))?)
+            }
+        };
         // a layer clipped to another composites with it, in their clipping group
-        if let Some(base) = doc.clip_base(top).filter(|_| doc.layer(top).is_some_and(|l| l.kind == LayerKind::Paint)) {
+        let first = *tops.get(start)?;
+        if let Some(base) =
+            doc.clip_base(first).filter(|_| doc.layer(first).is_some_and(|l| l.kind == LayerKind::Paint))
+        {
             start = tops.iter().position(|t| *t == base).unwrap_or(start);
         }
         let layer = |i: usize| tops.get(i).and_then(|t| doc.layer(*t));
         let mut end = tops.len();
-        while end > start + 1 && tops.get(end - 1).is_some_and(|t| plain(doc, *t)) {
+        while end > last + 1 && tops.get(end - 1).is_some_and(|t| plain(doc, *t)) {
             end -= 1;
         }
         while end < tops.len() && layer(end).is_some_and(|l| l.clipped) {
@@ -14824,6 +14839,12 @@ impl Canvas {
                 continue;
             }
             let Some(look) = look_of(id) else { continue };
+            // a layer of a split-up folder that is hidden (see `cache_items`), and what is
+            // clipped to it
+            if top && layer.visible && layer.kind != LayerKind::Mask && !doc.shows(id) {
+                at += clipped_run(doc, items.get(at..).unwrap_or_default(), id).len();
+                continue;
+            }
             match layer.kind {
                 LayerKind::Mask => {}
                 // what is below it through its filter (it is no base: it has no paint)
@@ -18918,7 +18939,7 @@ impl Pictured {
         for &item in items {
             for id in item_layers(doc, item) {
                 let layer = doc.layer(id).cloned().map(|mut l| {
-                    shown.push((id, l.visible));
+                    shown.push((id, doc.shows(id)));
                     l.visible = true;
                     l
                 });
@@ -19074,7 +19095,28 @@ fn layers_shown(doc: &Document) -> Vec<LayerId> {
     doc.members(None).iter().flat_map(|item| shown_item_layers(doc, *item)).collect()
 }
 
-/// What a top-level item composites from: itself and its mask, or a group and all it holds.
+/// A folder of no more layers than this stays one item: choosing another layer in it remakes
+/// nothing.
+const SMALL_FOLDER: usize = 4;
+
+/// The items the caches are split between, bottom up: the top level's, a folder that passes through
+/// (its members composite straight onto what is below it) and holds more than `big` layers taken
+/// apart into its members, so those not worked on go into the pictures and can be parked. `whole`
+/// (a folder whose settings are dragged) stays one item.
+fn cache_items(doc: &Document, group: Option<LayerId>, big: usize, whole: Option<LayerId>, out: &mut Vec<LayerId>) {
+    for id in doc.members(group) {
+        let split =
+            Some(id) != whole && doc.layer(id).is_some_and(Layer::passes_through) && doc.contents(id).len() > big;
+        if split {
+            cache_items(doc, Some(id), big, whole, out);
+        } else {
+            out.push(id);
+        }
+    }
+}
+
+/// What an item (see [`cache_items`]) composites from: itself and its mask, or a group and all it
+/// holds.
 fn item_layers(doc: &Document, item: LayerId) -> Vec<LayerId> {
     let mut layers = vec![item];
     match doc.layer(item).map(|l| l.kind) {
@@ -19098,6 +19140,7 @@ fn items_key(doc: &Document, items: &[LayerId], background: bool) -> u64 {
     for &item in items {
         for id in item_layers(doc, item) {
             format!("{:?}", doc.layer(id)).hash(&mut h);
+            doc.shows(id).hash(&mut h);
         }
     }
     h.finish()
