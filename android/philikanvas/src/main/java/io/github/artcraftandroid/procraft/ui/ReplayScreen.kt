@@ -288,6 +288,7 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                         val k = close
                         val x = (-(dx * cos(turn) - dy * sin(turn))).coerceIn(-most, most)
                         val y = (-(dx * sin(turn) + dy * cos(turn))).coerceIn(-most, most)
+                        val degrees = turn * 180f / Math.PI.toFloat()
                         view.post {
                             view.scaleX = k
                             view.scaleY = k
