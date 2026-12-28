@@ -24,3 +24,7 @@
 ## Goresan pertama macet ±10 detik (log HP, 82 layer)
 - Sebab: saat log goresan baru mulai, semua layer dibaca, dipadatkan, dan ditulis sambil kanvas dikunci.
 - Perbaikan: di dalam kunci hanya diambil salinannya (salinan terkompresi yang sudah ada; sisanya salinan GPU, paling banyak 4 sekaligus). Padat dan tulis di thread lain. Replay menunggu sampai selesai. Bila aplikasi dimatikan di tengah itu, sebagian isi awal layer tidak masuk log.
+
+## Replay time-lapse menutup aplikasi (log HP, 82 layer)
+- Dugaan sebab: isi awal tiap layer diunggah ke GPU satu per satu saat replay dibuka, di samping kanvas karya, sampai memori habis. Log berhenti di tahap itu.
+- Perbaikan: isi awal langsung disimpan terkompresi (`replay_base`), naik ke GPU hanya saat digambar.

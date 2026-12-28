@@ -169,6 +169,23 @@ fn pointer_of(code: u8) -> Option<PointerKind> {
     })
 }
 
+/// A clear canvas `across` × `down` (RGBA8) with `part`, the pixels of the rectangle `rect` (x, y,
+/// width, height), laid on it; none if the rectangle isn't on the canvas or `part` isn't its size.
+fn laid_on_blank(part: &[u8], [x, y, width, height]: [u32; 4], across: u32, down: u32) -> Option<Vec<u8>> {
+    let inside = x.checked_add(width)? <= across && y.checked_add(height)? <= down;
+    let row = (width as usize).checked_mul(4)?;
+    if !inside || row == 0 || part.len() != row.checked_mul(height as usize)? {
+        return None;
+    }
+    let line = (across as usize).checked_mul(4)?;
+    let mut pixels = vec![0u8; line.checked_mul(down as usize)?];
+    let left = x as usize * 4;
+    for (to, from) in pixels.chunks_exact_mut(line).skip(y as usize).zip(part.chunks_exact(row)) {
+        to.get_mut(left..left + row)?.copy_from_slice(from);
+    }
+    Some(pixels)
+}
+
 /// The size of the canvas the log was kept from, if it has the document.
 pub(crate) fn canvas_size(events: &[Event]) -> Option<(u32, u32)> {
     events.iter().find_map(|event| match event {
@@ -237,13 +254,12 @@ impl Replayer {
         }
         log::info!("stroke replay: the document laid, {} layers", session.shared.lock().doc.layers().len());
         // what the layers held when the log began is there before the first step
-        // (each drawn at once, not queued with the rest: seventy layers' pixels queued together take gigabytes)
+        // (each kept compressed, off the GPU: eighty layers drawn there one by one ran a phone out of memory,
+        // and the system closed the app)
         for event in events {
-            if matches!(event, Event::Base { .. }) {
-                session.replay_patch(event);
-                session.shared.lock().flush();
-            }
+            session.replay_base(event);
         }
+        session.shared.lock().flush();
         session.replay_slot();
         let steps = crate::stroke_log::step_groups(events)
             .into_iter()
@@ -425,6 +441,18 @@ impl CanvasSession {
         }
         self.shared.lock().replay = None;
         replayer.made()
+    }
+
+    /// What a layer held as the log began (`event` an [`Event::Base`]; any other is left alone), put
+    /// straight among the layers kept compressed: it takes the GPU's memory only once it is drawn.
+    fn replay_base(&self, event: &Event) {
+        let Event::Base { layer, rect: [x, y, width, height], packed } = event else { return };
+        let Some(part) = patch_pixels(packed, *width, *height) else { return };
+        let mut st = self.shared.lock();
+        let (across, down) = (st.doc.width(), st.doc.height());
+        let Some(pixels) = laid_on_blank(&part, [*x, *y, *width, *height], across, down) else { return };
+        let Some(canvas) = st.canvas.as_mut() else { return };
+        canvas.park_ready(LayerId(*layer), procraft_gpu::ReadyToPark::of(&pixels, across, down));
     }
 
     /// What a step left in a rectangle of a layer, put there as it was (`event` a [`Event::Patch`]).
