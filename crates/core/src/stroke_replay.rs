@@ -213,6 +213,8 @@ pub(crate) struct Replayer {
     open: Option<(Vec<PenSample>, usize)>,
     /// How many parts have been gone through.
     parts_done: usize,
+    /// Where the pen last was (canvas pixels) and the zoom its stroke was drawn at.
+    focus: Option<[f32; 3]>,
 }
 
 /// How many samples of a stroke one part of it has.
@@ -265,7 +267,7 @@ impl Replayer {
             .into_iter()
             .map(|(step, riders)| (step.clone(), riders.into_iter().cloned().collect()))
             .collect();
-        Replayer { bank, doc, steps, next: 0, shown: None, made: Replayed::default(), open: None, parts_done: 0 }
+        Replayer { bank, doc, steps, next: 0, shown: None, made: Replayed::default(), open: None, parts_done: 0, focus: None }
     }
 
     /// How many steps there are to lay.
@@ -313,6 +315,12 @@ impl Replayer {
         }
         let Some((rest, given)) = self.open.as_mut() else { return false };
         let end = (*given + PART_SAMPLES).min(rest.len());
+        if let Some((Event::Stroke(record), _)) = self.steps.get(self.next) {
+            // (the record's samples are the first, then `rest`: sample `end` is the last given now)
+            if let (Some(sample), Some(made)) = (record.samples.get(end), made_of(&record.meta)) {
+                self.focus = Some([sample.x, sample.y, made.look.zoom]);
+            }
+        }
         if let Some(part) = rest.get(*given..end).filter(|part| !part.is_empty()) {
             session.stroke_add(part.to_vec());
         }
@@ -674,6 +682,12 @@ impl StrokeReplay {
     pub fn detach_window(&self) {
         *self.window.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = None;
         let _ = self.session.detach_window();
+    }
+
+    /// Where the pen last was (x, y in canvas pixels) and the zoom its stroke was drawn at; empty
+    /// before the first stroke.
+    pub fn focus(&self) -> Vec<f32> {
+        self.replayer().focus.map_or_else(Vec::new, |f| f.to_vec())
     }
 
     /// How many steps (strokes and changes to the layers) the replay has.
