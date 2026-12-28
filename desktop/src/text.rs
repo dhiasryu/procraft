@@ -296,6 +296,9 @@ impl TextEditor {
             align: TextAlignment::Center,
             underline: false,
             outline: false,
+            outline_color: None,
+            outline_width: 0.04,
+
             vertical: false,
             all_caps: false,
             r,
@@ -385,6 +388,9 @@ impl TextEditor {
             opacity: info.opacity,
             underline: info.underline,
             outline: info.outline,
+            outline_color: info.outline_color.clone(),
+            outline_width: info.outline_width,
+
             r: info.r,
             g: info.g,
             b: info.b,
@@ -1059,6 +1065,9 @@ impl TextEditor {
                 align: TextAlignment::Left,
                 underline: false,
                 outline: false,
+                outline_color: None,
+                outline_width: 0.04,
+
                 vertical: false,
                 all_caps: false,
                 r: 1.0,
