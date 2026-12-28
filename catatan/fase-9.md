@@ -38,6 +38,6 @@
 - Sebab: folder layer aktif dianggap satu item, jadi semua layer tampilnya ditahan di GPU. Pemilik menaruh hampir semua layer dalam folder.
 - Perbaikan: folder setelan biasa (Normal, 100%) berisi lebih dari ambang (`most_resident / 4`, paling kecil 4) dipecah jadi anggotanya (`cache_items`). Layer yang tidak dikerjakan masuk gambar bawah/atas dan boleh diparkir. Folder kecil tetap utuh.
 - Harga: menggores layer lain di folder besar, di luar rentang hidup, menyusun ulang gambar cache (dulu tidak).
-- Tidak tertulis di `optimasi.txt`; langkah kecil sebelum ubin. OPT-04 (undo ke disk) belum dikerjakan.
+- Tidak tertulis di `optimasi.txt`; langkah kecil sebelum ubin. Koreksi: undo/redo sudah disimpan ke folder karya (`history_file.rs`, sebagian OPT-04).
 - Tes: `a_big_folder_s_layers_go_into_the_caches_and_composite_the_same`, workflow `gpu-layers-test.yml` (Vulkan software).
 - Hasil (log HP, commit 5ac4b98ce, karya 82–85 layer): tes GPU 42/42 hijau; resident aplikasi 91–148 MB; tekstur kanvas 125–362 MB; 66–83 layer terparkir; tidak ada force close. Sisa: ubah mata folder ±1 dtk; "new layer" 1,1–3,8 dtk; satu frame 2430 ms (±98 dtk, sebab belum diketahui).
