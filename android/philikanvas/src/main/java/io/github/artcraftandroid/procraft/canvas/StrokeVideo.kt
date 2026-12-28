@@ -33,6 +33,9 @@ object StrokeVideo {
     /** How much the drawing's own time is compressed, 0..1. */
     var compression by mutableStateOf(0.2f)
 
+    /** How far the video being made has come, 0..1. */
+    var progress by mutableStateOf(0f)
+
     fun speed(): Int = (30 * compression + 2).toInt()
     /**
      * The video of [log] at [out], [seconds] long, as [settings] says its size and quality; [going]
@@ -64,6 +67,7 @@ object StrokeVideo {
         AppLog.i("Philia Kanvas", "making a ${length}s video (asked $seconds) of $steps replayed steps, ${w}x$h, $frames frames")
         try {
             val made = VideoWriter.make(out, w, h, fps.toFloat(), frames, mime, settings.bitsPerPixel, check = false) { n, pixels ->
+                progress = n / frames.toFloat()
                 if (!going(n / frames.toFloat())) return@make false
                 // (the first frame is the blank canvas, before any step)
                 val target = if (n >= moving) steps.toLong() else (n.toLong() * steps + moving - 1) / moving
