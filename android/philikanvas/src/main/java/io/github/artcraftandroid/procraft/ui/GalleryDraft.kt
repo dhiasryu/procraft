@@ -157,6 +157,8 @@ internal fun DraftTab(
     // the draft whose drawing is being replayed, and the one whose video is being set up
     var replaying by remember { mutableStateOf<Artwork?>(null) }
     var videoFor by remember { mutableStateOf<Artwork?>(null) }
+    var exporting by remember { mutableStateOf(false) }
+    if (exporting) StrokeVideoExporting()
     replaying?.let { a ->
         androidx.compose.ui.window.Dialog(
             onDismissRequest = { replaying = null },
@@ -168,9 +170,14 @@ internal fun DraftTab(
     videoFor?.let { a ->
         StrokeVideoExportDialog(onDismiss = { videoFor = null }) {
             videoFor = null
-            replaying = null
+            io.github.artcraftandroid.procraft.canvas.StrokeVideo.progress = 0f
+            exporting = true
             vm.viewModelScope.launch {
-                vm.exportStrokeVideoOf(a, 30)?.let { video -> offerToShare(vm, context, listOf(video), "video/mp4") }
+                try {
+                    vm.exportStrokeVideoOf(a, 30)?.let { video -> offerToShare(vm, context, listOf(video), "video/mp4") }
+                } finally {
+                    exporting = false
+                }
             }
         }
     }
