@@ -264,80 +264,41 @@ private fun ProgressCard(shown: CardShown?, title: String, glyph: ImageVector, o
                 .pointerInput(Unit) { awaitEachGesture { awaitFirstDown().consume() } },
             contentAlignment = Alignment.Center,
         ) {
-            Column(
-                Modifier.width(ExportCardWidth).graphicsLayer {
+            LoadingCard(
+                text = title + (kept.detail?.let { " $it" } ?: "") +
+                    if (kept.done) ": done" else " (${(kept.progress.coerceIn(0f, 1f) * 100).toInt()}%)",
+                done = kept.done,
+                onCancel = onCancel?.let { cancel -> { if (shown != null && !kept.done) cancel() } },
+                modifier = Modifier.width(320.dp).graphicsLayer {
                     alpha = appear
-                    val k = ALERT_START_SCALE + (1f - ALERT_START_SCALE) * appear
-                    scaleX = k
-                    scaleY = k
-                }.clip(RoundedCornerShape(4.dp)).background(AlertFill)
-                    .padding(start = 17.dp, end = 17.dp, top = 21.dp + if (kept.detail != null) ImportTitleDrop else 0.dp, bottom = 15.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Row(Modifier.height(31.dp), verticalAlignment = Alignment.CenterVertically) {
-                    // the glyph 22 tall (it fills 18.6 of its 50 frame), 13 before the title
-                    val importing = kept.detail != null
-                    Box(
-                        Modifier.size(if (importing) ImportGlyphWidth else 22.dp, 31.dp).offset(y = if (importing) ImportGlyphDrop else 0.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(glyph, contentDescription = null, tint = Pc.Accent, modifier = Modifier.requiredSize(59.dp))
-                    }
-                    Spacer(Modifier.width(if (importing) ImportGlyphGap else 13.dp))
-                    Text(title, color = AlertInk, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-                }
-                val detail = kept.detail
-                if (detail == null) {
-                    Spacer(Modifier.height(40.dp))
-                } else {
-                    Box(Modifier.fillMaxWidth().height(ImportNameBlock), contentAlignment = Alignment.TopCenter) {
-                        Text(
-                            detail,
-                            color = AlertInk,
-                            fontSize = 18.sp,
-                            maxLines = 1,
-                            overflow = androidx.compose.ui.text.style.TextOverflow.MiddleEllipsis,
-                            modifier = Modifier.paddingFromBaseline(top = ImportNameBaseline),
-                        )
-                    }
-                }
-                val accent = Pc.Accent
-                androidx.compose.foundation.Canvas(Modifier.size(ExportPie)) {
-                    val r = size.minDimension / 2f
-                    val ring = ExportRing.toPx()
-                    if (kept.done) {
-                        drawCircle(accent, r)
-                        // the check drawn along its length as it shows
-                        val path = androidx.compose.ui.graphics.Path().apply {
-                            ExportCheck.forEachIndexed { i, (x, y) ->
-                                val at = center + androidx.compose.ui.geometry.Offset(x.dp.toPx(), y.dp.toPx())
-                                if (i == 0) moveTo(at.x, at.y) else lineTo(at.x, at.y)
-                            }
-                        }
-                        val measure = androidx.compose.ui.graphics.PathMeasure().apply { setPath(path, false) }
-                        val part = androidx.compose.ui.graphics.Path()
-                        if (check > 0f && measure.getSegment(0f, measure.length * check, part, true)) {
-                            drawPath(
-                                part,
-                                Color.White,
-                                style = androidx.compose.ui.graphics.drawscope.Stroke(
-                                    ExportCheckWidth.toPx(),
-                                    cap = androidx.compose.ui.graphics.StrokeCap.Round,
-                                    join = androidx.compose.ui.graphics.StrokeJoin.Round,
-                                ),
-                            )
-                        }
-                    } else {
-                        drawCircle(accent, r - ring / 2f, style = androidx.compose.ui.graphics.drawscope.Stroke(ring))
-                        drawArc(accent, -90f, 360f * kept.progress.coerceIn(0f, 1f), useCenter = true)
-                    }
-                }
-                Spacer(Modifier.height(if (onCancel != null) 22.dp else 7.dp))
-                if (onCancel != null) {
-                    AlertButton("Cancel", AlertCancelFill, AlertCancelInk, Modifier.fillMaxWidth()) { if (shown != null && !kept.done) onCancel() }
-                }
-            }
+                },
+            )
         }
+    }
+}
+
+/**
+ * The reference's loading card: a turning ring and what is being done beside it, in the accent; a
+ * cancel under them where there is one. [done] fills the ring.
+ */
+@Composable
+internal fun LoadingCard(text: String, modifier: Modifier = Modifier, done: Boolean = false, onCancel: (() -> Unit)? = null) {
+    Column(modifier.clip(RoundedCornerShape(2.dp)).background(AlertFill).padding(horizontal = 18.dp, vertical = 22.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (done) {
+                androidx.compose.material3.CircularProgressIndicator(progress = { 1f }, modifier = Modifier.size(24.dp), color = Pc.Accent, strokeWidth = 3.dp)
+            } else {
+                androidx.compose.material3.CircularProgressIndicator(modifier = Modifier.size(24.dp), color = Pc.Accent, strokeWidth = 3.dp)
+            }
+            Spacer(Modifier.width(16.dp))
+            Text(text, color = Pc.Accent, fontSize = 13.sp)
+        }
+        if (onCancel != null) {
+            Spacer(Modifier.height(18.dp))
+            AlertButton("Cancel", AlertCancelFill, AlertCancelInk, Modifier.fillMaxWidth(), onCancel)
+        }
+    }
+}
     }
 }
 
