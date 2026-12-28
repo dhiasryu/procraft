@@ -28,3 +28,8 @@
 ## Replay time-lapse menutup aplikasi (log HP, 82 layer)
 - Dugaan sebab: isi awal tiap layer diunggah ke GPU satu per satu saat replay dibuka, di samping kanvas karya, sampai memori habis. Log berhenti di tahap itu.
 - Perbaikan: isi awal langsung disimpan terkompresi (`replay_base`), naik ke GPU hanya saat digambar.
+
+## Memori folder layer aktif
+- Sebab: seluruh isi folder tempat layer aktif berada dianggap "hidup", jadi semua layernya (termasuk yang disembunyikan) tidak pernah diparkir walau memori lewat anggaran.
+- Perbaikan: `park_extra` hanya menahan layer folder yang tampil, layer aktif, dan yang sedang dikerjakan. Layer tersembunyi boleh diparkir bila lewat anggaran (yang paling lama tidak dipakai dulu).
+- Belum: layer yang tampil di folder itu tetap di GPU (butuh cache di dalam folder atau ubin, OPT-03).

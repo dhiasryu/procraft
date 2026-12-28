@@ -8342,8 +8342,21 @@ impl Canvas {
                 keep
             }
             (Some(c), None) => {
-                let mut keep = c.live_layers.clone();
+                // of the live items, what the composite draws: a folder's hidden layers can be
+                // parked too (the whole folder of the current layer stayed on the GPU)
+                let mut keep: HashSet<LayerId> = c.live.iter().flat_map(|t| shown_item_layers(doc, *t)).collect();
                 keep.extend(c.live.first().into_iter().flat_map(|first| clip_base_and_mask(doc, *first)));
+                // the current layer and those worked on stay, shown or not
+                let current = doc.current();
+                let worked = std::iter::once(current)
+                    .chain(doc.layer(current).and_then(|l| l.parent))
+                    .chain(self.smudge.as_ref().map(|s| s.layer))
+                    .chain(self.transforming.iter().chain(&self.transform_more).map(|t| t.layer))
+                    .chain(self.fill_preview.map(|f| f.layer));
+                for id in worked {
+                    keep.insert(id);
+                    keep.extend(clip_base_and_mask(doc, id));
+                }
                 keep
             }
             // the frames shown, while Animation Assist is on
