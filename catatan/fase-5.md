@@ -73,3 +73,5 @@
 - Undo/redo sebelum crop ikut tersimpan saat kanvas/app ditutup: tiap kanvas lama ditulis sekali ke berkas `crop-*.kept` di folder karya (maks 30, total 1 GiB), dibaca lagi hanya saat di-undo/redo.
 
 - Riwayat cat basah (penyimpan layer: bidang cat + tinggi) ikut tersimpan di riwayat undo/redo dan berkas kanvas sebelum crop.
+
+- Dari ProCraft v0.0.9-beta: Curves bisa pilih Alpha; noise sama di tiap GPU; undo saat filter terbuka; gambar kuas bertekstur dibaca sesuai memori; render ringan tak lagi menahan goresan.

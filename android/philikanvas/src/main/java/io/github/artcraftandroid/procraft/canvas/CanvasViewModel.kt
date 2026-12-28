@@ -10097,7 +10097,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun chooseCurveChannel(channel: Int) {
-        session?.adjustmentCurveChannel(channel.coerceIn(0, 3).toUInt())
+        session?.adjustmentCurveChannel(channel.coerceIn(0, (curveChannels - 1).coerceAtLeast(0)).toUInt())
         readAdjust()
     }
 
