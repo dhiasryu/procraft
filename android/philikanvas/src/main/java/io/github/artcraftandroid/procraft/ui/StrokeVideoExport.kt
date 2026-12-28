@@ -40,6 +40,29 @@ private val Words = Color(0xFFDDDDDD)
 private val Faint = Color(0xFF999999)
 private val Divide = Color(0xFF454545)
 
+/** Shown while the video is made: a ring and how far it has come, over the replay; it can't be dismissed. */
+@Composable
+internal fun StrokeVideoExporting() {
+    Dialog(
+        onDismissRequest = {},
+        properties = androidx.compose.ui.window.DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(2.dp)).background(Card).padding(horizontal = 18.dp, vertical = 24.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            androidx.compose.material3.CircularProgressIndicator(
+                modifier = Modifier.width(24.dp).height(24.dp), color = Color(0xFF007AFF), strokeWidth = 3.dp,
+            )
+            Spacer(Modifier.width(16.dp))
+            Text(
+                "Exporting painting video, please don't leave this screen (${(StrokeVideo.progress * 100).roundToInt()}%)",
+                color = Color(0xFF3296FA), fontSize = 13.sp,
+            )
+        }
+    }
+}
+
 /** The settings asked before a stroke log video is made, laid out as the reference's. */
 @Composable
 internal fun StrokeVideoExportDialog(onDismiss: () -> Unit, onExport: () -> Unit) {
