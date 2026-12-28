@@ -47,19 +47,10 @@ internal fun StrokeVideoExporting() {
         onDismissRequest = {},
         properties = androidx.compose.ui.window.DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
     ) {
-        Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(2.dp)).background(Card).padding(horizontal = 18.dp, vertical = 24.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            androidx.compose.material3.CircularProgressIndicator(
-                modifier = Modifier.width(24.dp).height(24.dp), color = Color(0xFF007AFF), strokeWidth = 3.dp,
-            )
-            Spacer(Modifier.width(16.dp))
-            Text(
-                "Exporting painting video, please don't leave this screen (${(StrokeVideo.progress * 100).roundToInt()}%)",
-                color = Color(0xFF3296FA), fontSize = 13.sp,
-            )
-        }
+        LoadingCard(
+            "Exporting painting video, please don't leave this screen (${(StrokeVideo.progress * 100).roundToInt()}%)",
+            Modifier.fillMaxWidth(),
+        )
     }
 }
 
