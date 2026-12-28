@@ -511,6 +511,9 @@ pub(crate) fn visible(events: &[Event]) -> Vec<&Record> {
         .collect()
 }
 
+/// The most a log grows to (it is read whole into memory to be replayed).
+const MOST_LOG: u64 = 128 * 1024 * 1024;
+
 /// Held while a record is added, so two threads' records never cross.
 static ADDING: parking_lot::Mutex<()> = parking_lot::Mutex::new(());
 /// How many [`BaseWriter`]s are still at work, and the wake as one ends.
@@ -615,6 +618,13 @@ impl Log {
             return Ok(());
         }
         let _adding = ADDING.lock();
+        // past the limit nothing more is added: what the file holds stays whole, and replays
+        let size = std::fs::metadata(&self.path).map_or(0, |m| m.len());
+        if size.saturating_add(bytes.len() as u64) > MOST_LOG {
+            self.stopped.store(true, Relaxed);
+            log::warn!("the stroke log is full at {size} bytes: nothing more is recorded");
+            return Ok(());
+        }
         let wrote =
             OpenOptions::new().create(create).append(true).open(&self.path).and_then(|mut file| file.write_all(bytes));
         if let Err(e) = &wrote {
