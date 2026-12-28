@@ -497,7 +497,7 @@ fn plain() -> TextInfo {
         leading: 0.0,
         baseline: 0.0,
         opacity: 1.0,
-                align: TextAlignment::Center,
+        align: TextAlignment::Center,
 
         underline: false,
         outline: false,

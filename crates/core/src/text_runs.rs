@@ -12,19 +12,47 @@ use procraft_engine::document::{LayerText, TextRun};
 /// -1..1), the opacity, underline, outline, or the colour (sRGB 0..1).
 #[derive(Clone, Debug, PartialEq, uniffi::Enum)]
 pub enum TextStyleChange {
-    Font { family: String },
-    Style { name: String },
-    Size { size: f32 },
-    Kerning { value: f32 },
-    Tracking { value: f32 },
-    Baseline { value: f32 },
-    Opacity { value: f32 },
-    Underline { on: bool },
-    Outline { on: bool },
-    OutlineColour { r: f32, g: f32, b: f32 },
+    Font {
+        family: String,
+    },
+    Style {
+        name: String,
+    },
+    Size {
+        size: f32,
+    },
+    Kerning {
+        value: f32,
+    },
+    Tracking {
+        value: f32,
+    },
+    Baseline {
+        value: f32,
+    },
+    Opacity {
+        value: f32,
+    },
+    Underline {
+        on: bool,
+    },
+    Outline {
+        on: bool,
+    },
+    OutlineColour {
+        r: f32,
+        g: f32,
+        b: f32,
+    },
     /// How wide the outline is, as a fraction of the size (0..0.5).
-    OutlineWidth { value: f32 },
-    Colour { r: f32, g: f32, b: f32 },
+    OutlineWidth {
+        value: f32,
+    },
+    Colour {
+        r: f32,
+        g: f32,
+        b: f32,
+    },
 }
 
 impl TextStyleChange {

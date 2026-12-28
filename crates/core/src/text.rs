@@ -817,7 +817,7 @@ mod tests {
             baseline: 0.0,
             opacity: 1.0,
             align: TextAlignment::Left,
-                        underline: false,
+            underline: false,
             outline: false,
             outline_color: None,
             outline_width: 0.04,

@@ -296,8 +296,12 @@ impl State {
     pub(crate) fn sync_selection(&mut self) {
         self.let_go_of_colour_drag();
         let (w, h) = (self.doc.width(), self.doc.height());
-        self.selection =
-            self.canvas.as_ref().and_then(|c| c.selection()).map(|c| Mask { width: w, height: h, data: c.to_vec() }).filter(|m| !m.is_empty());
+        self.selection = self
+            .canvas
+            .as_ref()
+            .and_then(|c| c.selection())
+            .map(|c| Mask { width: w, height: h, data: c.to_vec() })
+            .filter(|m| !m.is_empty());
         self.feather_base = None;
         // the shapes' paths no longer go with what is selected
         self.settle_shapes();

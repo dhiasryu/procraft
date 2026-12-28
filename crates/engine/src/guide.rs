@@ -121,7 +121,8 @@ pub const STARTS: [GuideLook; 4] = [
 ];
 
 /// The ruler's look as a new guide starts: a thin line over the picture, red on the colour bar.
-pub const RULER_START: GuideLook = GuideLook { opacity: 0.55, thickness: 0.28, size: 71.0, color: 0.62, unit: LengthUnit::Pixels };
+pub const RULER_START: GuideLook =
+    GuideLook { opacity: 0.55, thickness: 0.28, size: 71.0, color: 0.62, unit: LengthUnit::Pixels };
 
 /// The guide colour bar: dark through blue, green, orange, red and pink to white, as stops.
 const BAR: [[u8; 3]; 21] = [

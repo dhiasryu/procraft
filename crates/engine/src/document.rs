@@ -256,7 +256,8 @@ impl TextRun {
         self.tracking = unit(self.tracking);
         self.baseline = unit(self.baseline);
         self.opacity = if self.opacity.is_finite() { self.opacity.clamp(0.0, 1.0) } else { 1.0 };
-        self.outline_width = if self.outline_width.is_finite() { self.outline_width.clamp(0.0, 0.5) } else { OUTLINE_WIDTH };
+        self.outline_width =
+            if self.outline_width.is_finite() { self.outline_width.clamp(0.0, 0.5) } else { OUTLINE_WIDTH };
         self.color = self.color.map(|c| if c.is_finite() { c.clamp(0.0, 1.0) } else { 0.0 });
         if let Some(c) = self.outline_color.as_mut() {
             *c = c.map(|v| if v.is_finite() { v.clamp(0.0, 1.0) } else { 0.0 });
@@ -380,7 +381,8 @@ impl LayerText {
         self.leading = unit(self.leading);
         self.baseline = unit(self.baseline);
         self.opacity = if self.opacity.is_finite() { self.opacity.clamp(0.0, 1.0) } else { 1.0 };
-        self.outline_width = if self.outline_width.is_finite() { self.outline_width.clamp(0.0, 0.5) } else { OUTLINE_WIDTH };
+        self.outline_width =
+            if self.outline_width.is_finite() { self.outline_width.clamp(0.0, 0.5) } else { OUTLINE_WIDTH };
         self.color = self.color.map(|c| if c.is_finite() { c.clamp(0.0, 1.0) } else { 0.0 });
         if let Some(c) = self.outline_color.as_mut() {
             *c = c.map(|v| if v.is_finite() { v.clamp(0.0, 1.0) } else { 0.0 });

@@ -3679,7 +3679,11 @@ impl CanvasSession {
                 return;
             }
             t.freehand_preview_ms = ms;
-            let raw = if t.freehand_steps.iter().any(|&(_, tapped)| tapped) { t.freehand.clone() } else { smooth_freehand(&t.freehand) };
+            let raw = if t.freehand_steps.iter().any(|&(_, tapped)| tapped) {
+                t.freehand.clone()
+            } else {
+                smooth_freehand(&t.freehand)
+            };
             let path: Vec<procraft_engine::geom::Vec2> =
                 raw.iter().map(|&(x, y)| procraft_engine::geom::Vec2::new(x, y)).collect();
             (path, t.selecting.map_or(crate::SelectionJoin::Add, |s| s.join))

@@ -39,14 +39,14 @@ pub use canvas::plugin_filter::{
 pub use canvas::plugin_picture::{PictureCode, PictureProgram, PictureStop, read_picture, read_picture_given};
 pub use canvas::{
     Backdrop, Canvas, CanvasBorder, DisplayLut, FillPreview, Filter, FineThumbnail, LayerStore, LayerThumbnailStep,
-    LiquifyMode, LiquifyStamp, MOST_TIPS, PendingAlphas, PendingThumbnail, Readback, ReadyToPark, RemakeStats, RenderNote,
-    SavedStep, SavedStores, Resample, STORE_LIT, SecondStroke, SelectionLook, SharedStroke, SmallScene, StepPatch, Stripes,
-    StrokeStyle, StrokeTool, SurroundGrid, Target, Thumbnail, TipKind, VEIL_GRID, VeilCell, VeilCells, grey_levels,
-    most_resident, read_texture, start_reading, textures_bytes,
+    LiquifyMode, LiquifyStamp, MOST_TIPS, PendingAlphas, PendingThumbnail, Readback, ReadyToPark, RemakeStats,
+    RenderNote, Resample, STORE_LIT, SavedStep, SavedStores, SecondStroke, SelectionLook, SharedStroke, SmallScene,
+    StepPatch, Stripes, StrokeStyle, StrokeTool, SurroundGrid, Target, Thumbnail, TipKind, VEIL_GRID, VeilCell,
+    VeilCells, grey_levels, most_resident, read_texture, start_reading, textures_bytes,
 };
 pub use canvas::{
-    CanvasPaper, CarryFault, GREY_LOOK, GuideFill, GuideStroke, PYRAMID_LEVELS, SPARSE_TILE_SIDE, STROKES_AT_ONCE, ViewLook,
-    parked_tile_counts, pyramid_levels,
+    CanvasPaper, CarryFault, GREY_LOOK, GuideFill, GuideStroke, PYRAMID_LEVELS, SPARSE_TILE_SIDE, STROKES_AT_ONCE,
+    ViewLook, parked_tile_counts, pyramid_levels,
 };
 pub use choice::{
     GpuMemory, best_gpu, choose_gpu, gpu_memory, gpus_to_choose, know_gpu_memory, passed_over, prefer_gpu,

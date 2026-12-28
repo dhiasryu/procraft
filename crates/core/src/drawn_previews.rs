@@ -81,9 +81,8 @@ pub(crate) const KEPT_BYTES: usize = 16 << 20;
 /// to the canvas, the brushes' grains and the undo history (read when a session is made).
 pub(crate) fn adaptive_kept_bytes() -> usize {
     #[cfg(target_os = "android")]
-    if let Some(free) = std::fs::read_to_string("/proc/meminfo")
-        .ok()
-        .and_then(|info| crate::device::available_in(&info))
+    if let Some(free) =
+        std::fs::read_to_string("/proc/meminfo").ok().and_then(|info| crate::device::available_in(&info))
     {
         const MB: usize = 1 << 20;
         return if free < 512 << 20 {

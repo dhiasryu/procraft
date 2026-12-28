@@ -93,10 +93,12 @@ impl State {
     fn selection_shown(&self, started: Instant, screen: Profile) -> SelectionLook {
         match self.selection_display {
             // a selection kept: the dim look with no dark, only the ants drift (a model or sphere keeps its bands)
-            SelectionDisplay::Stripes if !self.scene_shown() && self.sphere.is_none() => match self.dim_shown(started) {
-                SelectionLook::Stripes(s) => SelectionLook::Stripes(Stripes { coverage: 0.0, ..s }),
-                look => look,
-            },
+            SelectionDisplay::Stripes if !self.scene_shown() && self.sphere.is_none() => {
+                match self.dim_shown(started) {
+                    SelectionLook::Stripes(s) => SelectionLook::Stripes(Stripes { coverage: 0.0, ..s }),
+                    look => look,
+                }
+            }
             SelectionDisplay::Stripes => self.stripes_shown(started),
             SelectionDisplay::Dim => self.dim_shown(started),
             SelectionDisplay::Tint => SelectionLook::Tint(Profile::Srgb.convert(SELECTION_TINT, screen)),
@@ -203,7 +205,8 @@ impl State {
             // the line where the selection fades out, while its feathering is dragged
             canvas.set_selection_edge(
                 (self.feather_edge
-                    || (matches!(self.selection_display, SelectionDisplay::Dim | SelectionDisplay::Stripes) && self.selection_before.is_none()))
+                    || (matches!(self.selection_display, SelectionDisplay::Dim | SelectionDisplay::Stripes)
+                        && self.selection_before.is_none()))
                     && self.selection.is_some()
                     && self.transform.is_none(),
             );

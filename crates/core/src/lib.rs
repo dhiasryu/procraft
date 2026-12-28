@@ -24,7 +24,6 @@ mod adjusting;
 mod animation;
 mod app_log;
 mod app_values;
-mod history_file;
 #[cfg(test)]
 mod artwork_size_tests;
 mod auto_bars;
@@ -45,6 +44,7 @@ mod brush_pictures;
 #[cfg(test)]
 mod brush_quality_tests;
 mod brushes;
+mod bucket;
 mod bundled;
 mod button_repeat;
 mod clipboard;
@@ -78,12 +78,12 @@ mod gallery;
 mod gallery_kept_tests;
 mod gestures;
 mod gradient_fill;
-mod bucket;
 mod gradients;
 mod grain_store;
 mod guide;
 mod held;
 mod history;
+mod history_file;
 mod hooks;
 mod host;
 mod hues;
@@ -5135,7 +5135,10 @@ impl CanvasSession {
                             || st.crop_redo_ready()
                             || st.shape_to_redo()
                             || st.liquify_redo_ready()
-                            || st.pending_history.as_ref().is_some_and(|h| !h.redo.is_empty() || !h.crops_redo.is_empty())
+                            || st
+                                .pending_history
+                                .as_ref()
+                                .is_some_and(|h| !h.redo.is_empty() || !h.crops_redo.is_empty())
                     },
                     quickshape::ShapeEdit::can_redo,
                 ) || st.text_edit.as_ref().is_some_and(|e| e.has_step(false))

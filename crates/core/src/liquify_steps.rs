@@ -204,9 +204,7 @@ impl State {
     /// Whether a redo would open Liquify again (undone past its first step, nothing since).
     pub(crate) fn liquify_redo_ready(&self) -> bool {
         let Some(canvas) = self.canvas.as_ref() else { return false };
-        self.liquify_kept
-            .as_ref()
-            .is_some_and(|k| canvas.steps_made() == k.made && canvas.undo_step() == k.top)
+        self.liquify_kept.as_ref().is_some_and(|k| canvas.steps_made() == k.made && canvas.undo_step() == k.top)
     }
 
     /// Open, whether there is a step to redo.

@@ -8171,11 +8171,8 @@ impl Canvas {
         for (id, packed) in saved.planes {
             let Some(pixels) = procraft_engine::applz4::decode(&packed, size) else { continue };
             // those painted into next need their textures; the history's are kept compressed
-            let put = if now.contains(&id) {
-                self.upload_layer(gpu, id, &pixels)
-            } else {
-                self.park_pixels(id, &pixels)
-            };
+            let put =
+                if now.contains(&id) { self.upload_layer(gpu, id, &pixels) } else { self.park_pixels(id, &pixels) };
             if let Err(e) = put {
                 log::warn!("a layer's store: {e}");
             }

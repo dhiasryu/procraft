@@ -1847,9 +1847,7 @@ impl State {
         let after = after.map(|data| self.pieces_of(layer, &data));
         self.layer_steps.push(LayerStep { made, layer, before, after, laid });
         // those of steps no canvas can undo or redo any more go, and the data they held with them
-        let canvases = [
-            self.canvas.as_ref(),
-        ];
+        let canvases = [self.canvas.as_ref()];
         let cropped = self.crop_undo.iter().filter_map(|(kept, _)| kept.canvas());
         let cropped = cropped.chain(self.crop_redo.iter().filter_map(|(kept, ..)| kept.canvas()));
         let kept: Vec<_> = canvases.into_iter().flatten().map(|c| &**c).chain(cropped).collect();

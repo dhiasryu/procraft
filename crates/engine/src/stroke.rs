@@ -3601,8 +3601,7 @@ impl StrokeBuilder {
             // (in the canvas's own frame: its fixed turn turned with it, all but the share that
             // follows the stroke's way or the pen's, which are told as they go on the canvas)
             let by_pen = if shape.follow_azimuth && !self.no_azimuth { 1.0 } else { 0.0 };
-            let turned =
-                self.stroke_turn - self.screen_turn + follow * way + (1.0 - follow - by_pen) * made_turn;
+            let turned = self.stroke_turn - self.screen_turn + follow * way + (1.0 - follow - by_pen) * made_turn;
             let mut own = shape.rotation + by_pressure;
             if shape.follow_azimuth && !self.no_azimuth {
                 own += p.azimuth;
