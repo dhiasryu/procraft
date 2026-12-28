@@ -213,8 +213,8 @@ pub(crate) struct Replayer {
     open: Option<(Vec<PenSample>, usize)>,
     /// How many parts have been gone through.
     parts_done: usize,
-    /// Where the pen last was (canvas pixels) and the zoom its stroke was drawn at.
-    focus: Option<[f32; 3]>,
+    /// Where the pen last was (canvas pixels), and the zoom and turn (radians) its stroke was drawn at.
+    focus: Option<[f32; 4]>,
 }
 
 /// How many samples of a stroke one part of it has.
@@ -318,7 +318,7 @@ impl Replayer {
         if let Some((Event::Stroke(record), _)) = self.steps.get(self.next) {
             // (the record's samples are the first, then `rest`: sample `end` is the last given now)
             if let (Some(sample), Some(made)) = (record.samples.get(end), made_of(&record.meta)) {
-                self.focus = Some([sample.x, sample.y, made.look.zoom]);
+                self.focus = Some([sample.x, sample.y, made.look.zoom, made.look.rotation]);
             }
         }
         if let Some(part) = rest.get(*given..end).filter(|part| !part.is_empty()) {
