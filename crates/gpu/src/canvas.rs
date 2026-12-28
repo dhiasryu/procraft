@@ -671,6 +671,9 @@ impl StrokeStyle {
         preserve_alpha: bool,
     ) -> StrokeStyle {
         let wet = brush.mixes_wet();
+        // a smudge lays down what it picked up, so its blur goes by its own setting, water or not;
+        // painting, only wet paint has anything to blur
+        let blurs = wet || tool == StrokeTool::Smudge;
         StrokeStyle {
             tool,
             color,
@@ -708,10 +711,10 @@ impl StrokeStyle {
             wetness: 1.0,
             // the grade goes both ways (below 0 the stamps lay down less than their mixture)
             grade: if wet { brush.setting("wet_grade").clamp(-1.0, 1.0) } else { 0.0 },
-            blur: if wet { brush.setting("wet_blur").clamp(0.0, 1.0) } else { 0.0 },
+            blur: if blurs { brush.setting("wet_blur").clamp(0.0, 1.0) } else { 0.0 },
             wet_jitter: if wet { brush.setting("wet_jitter").clamp(0.0, 1.0) } else { 0.0 },
             blend: brush.setting("blend_mode").round().clamp(0.0, BRUSH_BEHIND as f32) as u32,
-            blur_jitter: if wet { brush.setting("wet_blur_jitter").clamp(0.0, 1.0) } else { 0.0 },
+            blur_jitter: if blurs { brush.setting("wet_blur_jitter").clamp(0.0, 1.0) } else { 0.0 },
             grain_blend: brush.setting("grain_blend").round().clamp(0.0, GRAIN_LINEAR_HEIGHT as f32) as u32,
             burnt_blend: brush.setting("burnt_blend").round().clamp(0.0, BRUSH_BEHIND as f32) as u32,
             // a brush's rotation turns its grain the other way to the shaders' angle
@@ -2428,6 +2431,52 @@ fn stamp_paint(s: &StampInstance, style: &StrokeStyle) -> [f32; 3] {
     [towards(r, other_r), towards(g, other_g), towards(b, other_b)]
 }
 
+/// Where smudge stamp `s` can lay anything, within `bbox` (the square its quad fits in turned any
+/// way): the box round its quad as it is turned, as far as `deposit` in smudge.wgsl tells its pixels,
+/// and for the round tip drawn by its formula no further than its disc's edge reaches softened (see
+/// `round_cover` in blend.wgsl: 1.5 texels of the coarser level, 2 pixels wide at most, wider past
+/// the picture's side). Every pixel past it was worked out to lay nothing: upright, half of those the
+/// square holds. The round tip's quad, the square its picture would fill, came to over half as many
+/// pixels again as its disc's own since its edge was softened so, and smudging got that much slower,
+/// the pen a second ahead of it on a tablet (#596).
+fn smudge_box(s: &StampInstance, style: &StrokeStyle, bbox: IRect) -> IRect {
+    // (`ROUND_SIDE`, `ROUND_SHARE` and `ROUND_QUAD_REACH` in blend.wgsl)
+    const SIDE: f32 = 1024.0;
+    const SHARE: f32 = 0.797;
+    let r = s.radius.max(0.5);
+    let across = [r, (r * s.roundness).max(1e-3)];
+    let round = style.shape.is_none();
+    let half = across.map(|half| match (round, style.shape_sharp) {
+        (true, false) => half + (half * (1.0 / SHARE - 1.0) + QUAD_REACH).max(1.0),
+        _ => half + QUAD_REACH,
+    });
+    let half = if round {
+        let rim = if style.shape_sharp {
+            0.5
+        } else {
+            let quad = 2.0 * (r / SHARE + QUAD_REACH);
+            1.5 * (quad / SIDE).max(2.0)
+        };
+        // (the disc squashed, its edge with it)
+        let disc = [r + rim, (r + rim) * across[1] / r];
+        [half[0].min(disc[0]), half[1].min(disc[1])]
+    } else {
+        half
+    };
+    let (sin, cos) = s.angle.sin_cos();
+    let (sin, cos) = (sin.abs(), cos.abs());
+    // (room for the GPU's own sine and cosine, a 2048th off at worst)
+    let spare = 0.1 + half[0].max(half[1]) / 1024.0;
+    let (x, y) = (half[0] * cos + half[1] * sin + spare, half[0] * sin + half[1] * cos + spare);
+    let [cx, cy] = s.center;
+    if ![x, y, cx, cy].iter().all(|v| v.is_finite()) {
+        return bbox;
+    }
+    let tight =
+        IRect::new((cx - x).floor() as i32, (cy - y).floor() as i32, (cx + x).ceil() as i32, (cy + y).ceil() as i32);
+    tight.intersect(bbox)
+}
+
 /// A smudge stamp's uniform: what every pass reads of the stamp `s` and the stroke's `style`
 /// (the rest as the pass sets it).
 fn smudge_uniform(s: &StampInstance, style: &StrokeStyle, bbox: IRect, (width, height): (u32, u32)) -> SmudgeUniform {
@@ -3296,7 +3345,8 @@ enum Op {
     LiquifyResume,
     LiquifyForget,
     /// The transform ends: kept as one undo step (keeping only the part `within`, when its layers
-    /// changed only there), or put back.
+    /// changed only there, and back to the document `before` when it changed that too), or put
+    /// back.
     TransformEnd {
         commit: bool,
         within: Option<IRect>,
@@ -3506,6 +3556,10 @@ struct LiquifyField {
     undo: Vec<FieldStep>,
     redo: Vec<FieldStep>,
     bits: Option<fragments::LiquifyBitsScratch>,
+    /// Where the field has changed since the layer was last drawn through it (field pixels), and
+    /// the amount it was drawn at: a stroke's step draws the layer again only where it reached.
+    unshown: IRect,
+    shown_amount: Option<f32>,
 }
 
 /// A closed step of the liquify field: the part of the field it changed (field pixels), as that
@@ -4277,6 +4331,10 @@ pub struct Canvas {
     marks_made: u64,
     /// How many windows strokes painting in place have been laid in (see `smudge.rs`): for tests.
     windows_laid: u64,
+    /// The pixels smudge stamps have been worked out over, and whether each is over the whole square
+    /// its quad fits in turned any way (see [`smudge_box`]).
+    smudged_pixels: u64,
+    smudges_loose: bool,
     rewound: u64,
     /// Whether the open stroke's end may lay again what it has laid (see [`Canvas::may_lay_again`]).
     may_lay_again: bool,
@@ -4879,6 +4937,8 @@ impl Canvas {
             rewind_most: None,
             marks_made: 0,
             windows_laid: 0,
+            smudged_pixels: 0,
+            smudges_loose: false,
             rewound: 0,
             may_lay_again: true,
             second_marks: None,
@@ -7012,6 +7072,20 @@ impl Canvas {
     #[doc(hidden)]
     pub fn set_wet_settle(&mut self, on: bool) {
         self.wet_settle = on;
+    }
+
+    /// Works each smudge stamp out over the whole square its quad fits in turned any way, as before
+    /// [`smudge_box`], or (`false`) only where it can lay: for tests, which compare the two.
+    #[doc(hidden)]
+    pub fn smudge_loosely(&mut self, on: bool) {
+        self.smudges_loose = on;
+    }
+
+    /// The pixels smudge stamps have been worked out over (see [`Canvas::smudge_loosely`]): for
+    /// tests.
+    #[doc(hidden)]
+    pub fn smudged_pixels(&self) -> u64 {
+        self.smudged_pixels
     }
 
     /// How many windows smudges and paint laid in place have been laid in (see `smudge.rs`): for
@@ -10756,6 +10830,8 @@ impl Canvas {
                         undo: Vec::new(),
                         redo: Vec::new(),
                         bits: None,
+                        unshown: IRect::from_size(width, height),
+                        shown_amount: None,
                     });
                 }
                 Op::PencilBegin => {
@@ -10806,6 +10882,7 @@ impl Canvas {
                             wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT),
                         ));
                         field.changed = IRect::from_size(field.texture.width(), field.texture.height());
+                        field.unshown = field.changed;
                     }
                 }
                 Op::LiquifyMark => self.mark_field(gpu, &mut encoder),
@@ -10817,8 +10894,9 @@ impl Canvas {
                     if self.keeps_liquify()
                         && let Some(mut field) = self.kept_liquify.take()
                     {
-                        // read with the copy of the edit just begun
+                        // read with the copy of the edit just begun, the whole layer drawn through it
                         field.bind = self.liquify_bind(device, &field.view);
+                        field.unshown = IRect::from_size(field.texture.width(), field.texture.height());
                         self.liquify = Some(field);
                     }
                 }
@@ -11542,6 +11620,7 @@ impl Canvas {
                 let bbox =
                     IRect::around(center, (s.radius + QUAD_REACH) * s.roundness.max(1.0) * std::f32::consts::SQRT_2)
                         .intersect(full);
+                let bbox = if self.smudges_loose { bbox } else { smudge_box(s, style, bbox) };
                 if bbox.is_empty() || s.radius <= 0.0 {
                     continue;
                 }
@@ -11575,6 +11654,7 @@ impl Canvas {
                 };
                 carry.started = true;
                 carry.kept = half;
+                self.smudged_pixels += u64::from(bbox.width()) * u64::from(bbox.height());
                 laid.push((uniform, bbox, blur > 0.0, paced.copy));
             }
             let mut pieces = self.smudged_pieces(laid);
@@ -12719,6 +12799,24 @@ impl Canvas {
             }
             _ => smaller,
         };
+        // liquify draws again only where its field changed since it last drew (a stroke's step where
+        // its stamps reached), not the whole layer: a phone's GPU drew all of a big canvas, and
+        // composited all of it again, at every step (slow: discord)
+        let everywhere = self.full();
+        let within = match (filter, self.liquify.as_mut()) {
+            (Filter::Liquify { amount }, Some(field)) => {
+                let whole_field = IRect::from_size(field.texture.width(), field.texture.height());
+                let unshown = std::mem::replace(&mut field.unshown, IRect::EMPTY).intersect(whole_field);
+                let same = field.shown_amount == Some(amount);
+                field.shown_amount = Some(amount);
+                (same && unshown != whole_field).then(|| liquify_shows(unshown, field.scale, everywhere))
+            }
+            _ => None,
+        };
+        if within.is_some_and(|r| r.is_empty()) {
+            return;
+        }
+        let load = if within.is_some() { wgpu::LoadOp::Load } else { wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT) };
         // liquify in integers shows the layer through its field's bits
         let bits = self.pipelines.liquify_bits.as_ref().map(|l| &l.shown);
         let pipeline = match (filter, bits) {
@@ -12729,7 +12827,10 @@ impl Canvas {
         let offset = uniforms.push(&uniform);
         // the last pass reads the copy, or the blurred copy, and takes the selection from the edit
         let source = blurred.as_ref().map(|view| self.adjustment_bind(&gpu.device, view, t.masked));
-        let mut out = render_pass(encoder, "adjustment", &layer.view, wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT));
+        let mut out = render_pass(encoder, "adjustment", &layer.view, load);
+        if let Some(r) = within {
+            scissor(&mut out, r);
+        }
         out.set_pipeline(pipeline);
         out.set_bind_group(0, source.as_ref().unwrap_or(&t.bind), &[]);
         out.set_bind_group(1, &self.uniform_bind, &[offset]);
@@ -12745,8 +12846,10 @@ impl Canvas {
         if let (Filter::Liquify { .. }, Some(field)) = (filter, &self.liquify) {
             for more in &self.transform_more {
                 let Some(target) = self.layers.get(&more.layer) else { continue };
-                let clear = wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT);
-                let mut along = render_pass(encoder, "liquify along", &target.view, clear);
+                let mut along = render_pass(encoder, "liquify along", &target.view, load);
+                if let Some(r) = within {
+                    scissor(&mut along, r);
+                }
                 along.set_pipeline(pipeline);
                 along.set_bind_group(0, &more.bind, &[]);
                 along.set_bind_group(1, &self.uniform_bind, &[offset]);
@@ -12754,7 +12857,10 @@ impl Canvas {
                 along.draw(0..3, 0..1);
             }
         }
-        self.dirty = self.full();
+        self.dirty = match within {
+            Some(r) => self.dirty.union(r),
+            None => self.full(),
+        };
     }
 
     /// Before the open stroke painting an adjustment on lays stamps reaching `reach`, the mask there
@@ -12890,6 +12996,7 @@ impl Canvas {
                 extent(area.width(), area.height()),
             );
         }
+        field.unshown = field.unshown.union(area);
         self.dirty = self.full();
     }
 
@@ -12913,6 +13020,7 @@ impl Canvas {
             gpu.copy_texture_to_texture(encoder, other.as_image_copy(), copy_at(&field.marked, area.x0, area.y0), size);
             now
         });
+        field.unshown = field.unshown.union(area);
         let swapped = FieldStep { area, pixels };
         if undo {
             field.redo.push(swapped);
@@ -12938,7 +13046,9 @@ impl Canvas {
             let size = (field.texture.width(), field.texture.height());
             let [x0, y0, x1, y1] = liquify_reach(stamps, size, field.scale);
             if x1 > x0 && y1 > y0 {
-                field.changed = field.changed.union(IRect::new(to_i32(x0), to_i32(y0), to_i32(x1), to_i32(y1)));
+                let reached = IRect::new(to_i32(x0), to_i32(y0), to_i32(x1), to_i32(y1));
+                field.changed = field.changed.union(reached);
+                field.unshown = field.unshown.union(reached);
             }
         }
         // where the GPU can't draw into floats, in integers holding their bits
@@ -19985,6 +20095,23 @@ fn render_pass<'e>(
     })
 }
 
+/// The canvas pixels a change to `area` of the liquify field shows in (`scale` field pixels a canvas
+/// pixel), within `full`: each canvas pixel reads the field between its four nearest pixels.
+fn liquify_shows(area: IRect, scale: [f32; 2], full: IRect) -> IRect {
+    if area.is_empty() {
+        return IRect::EMPTY;
+    }
+    let [sx, sy] = scale.map(|s| if s.is_finite() && s > 0.0 { s } else { 1.0 });
+    let n = |v: f32| if v.is_finite() { v.clamp(-1e9, 1e9) as i32 } else { 0 };
+    IRect::new(
+        n(((area.x0 as f32 - 1.0) / sx).floor()) - 1,
+        n(((area.y0 as f32 - 1.0) / sy).floor()) - 1,
+        n(((area.x1 as f32 + 1.0) / sx).ceil()) + 1,
+        n(((area.y1 as f32 + 1.0) / sy).ceil()) + 1,
+    )
+    .intersect(full)
+}
+
 fn scissor(pass: &mut wgpu::RenderPass<'_>, r: IRect) {
     let x = u32::try_from(r.x0).unwrap_or(0);
     let y = u32::try_from(r.y0).unwrap_or(0);
@@ -21540,6 +21667,60 @@ mod tests {
         assert_ne!(plain.read_composite(&old).unwrap(), on_old);
     }
 
+    /// Liquify draws the layer again only where its field changed since it last drew: a stroke's
+    /// steps on a big canvas composite a little of it each, not all of it at every step (slow on a
+    /// phone: discord), and the layer comes out as it does drawn whole through the same field.
+    #[test]
+    fn liquify_draws_again_only_where_its_stamps_reached() {
+        let Ok(gpu) = Gpu::headless() else { return };
+        let (w, h) = (1024u32, 768u32);
+        let mut doc = procraft_engine::document::Document::new(w, h);
+        let mut canvas = Canvas::new(&gpu, &doc).unwrap();
+        let id = doc.current();
+        canvas.upload_layer(&gpu, id, &patches(w, h)).unwrap();
+        canvas.begin_transform(id);
+        canvas.begin_liquify();
+        canvas.set_filter(Filter::Liquify { amount: 1.0 });
+        canvas.render(&gpu, &mut doc, None);
+        let first = canvas.read_layer(&gpu, id).unwrap();
+        let mut most = 0;
+        for i in 0..8 {
+            let before = canvas.composited_pixels();
+            // across the patches' discs, at the canvas's top left
+            let centre = [30.0 + 10.0 * i as f32, 40.0];
+            canvas.liquify_stamps(&[LiquifyStamp {
+                centre,
+                way: [6.0, 1.0],
+                radius: 30.0,
+                amount: 0.8,
+                mode: LiquifyMode::Push,
+            }]);
+            canvas.set_filter(Filter::Liquify { amount: 1.0 });
+            canvas.render(&gpu, &mut doc, None);
+            most = most.max(canvas.composited_pixels() - before);
+        }
+        let stepped = canvas.read_layer(&gpu, id).unwrap();
+        assert!(stepped != first, "the steps moved paint");
+        let whole = u64::from(w) * u64::from(h);
+        println!("each step composited {most} pixels at most, of {whole}");
+        assert!(most > 0 && most * 40 < whole, "{most} of {whole}");
+        // drawn whole through the same field (another amount, then this one again): the same
+        canvas.set_filter(Filter::Liquify { amount: 0.5 });
+        canvas.render(&gpu, &mut doc, None);
+        assert!(canvas.read_layer(&gpu, id).unwrap() != stepped, "another amount shows otherwise");
+        let before = canvas.composited_pixels();
+        canvas.set_filter(Filter::Liquify { amount: 1.0 });
+        canvas.render(&gpu, &mut doc, None);
+        assert_eq!(canvas.composited_pixels() - before, whole, "drawn whole");
+        assert!(canvas.read_layer(&gpu, id).unwrap() == stepped, "the steps drew what the whole field shows");
+        // and nothing more where nothing changed
+        let before = canvas.composited_pixels();
+        canvas.set_filter(Filter::Liquify { amount: 1.0 });
+        canvas.render(&gpu, &mut doc, None);
+        assert_eq!(canvas.composited_pixels(), before);
+        assert_eq!(gpu.errors(), 0);
+    }
+
     /// What a PowerVR Rogue GE8320 gives wgpu on OpenGL ES, as a Galaxy A04e's log told it (#444):
     /// textures of 8192 pixels, buffers of 2047 MB and storage bindings of 128 MB, 8 storage buffers a
     /// stage, workgroups of 512 with 16 KB shared; the rest at wgpu's downlevel least.
@@ -22169,6 +22350,22 @@ mod tests {
         assert_eq!(StrokeStyle::new(StrokeTool::Smudge, [0.0; 3], 1.0).pull, 0.75);
         brush.set_setting("smudge_pull", 0.3);
         assert_eq!(style(&brush), 0.3);
+    }
+
+    #[test]
+    fn a_smudge_takes_its_brush_s_blur_without_dilution_and_painting_only_with_it() {
+        let mut brush = Brush::round_pen();
+        brush.set_setting("wet_blur", 0.5);
+        brush.set_setting("wet_blur_jitter", 0.25);
+        let blur = |brush: &Brush, tool: StrokeTool| {
+            let style = StrokeStyle::for_brush(brush, tool, [0.0; 3], 1.0, false);
+            (style.blur, style.blur_jitter)
+        };
+        assert_eq!(blur(&brush, StrokeTool::Smudge), (0.5, 0.25));
+        assert_eq!(blur(&brush, StrokeTool::Paint), (0.0, 0.0));
+        brush.set_setting("wet_dilution", 0.5);
+        assert_eq!(blur(&brush, StrokeTool::Smudge), (0.5, 0.25));
+        assert_eq!(blur(&brush, StrokeTool::Paint), (0.5, 0.25));
     }
 
     #[test]

@@ -75,3 +75,5 @@
 - Riwayat cat basah (penyimpan layer: bidang cat + tinggi) ikut tersimpan di riwayat undo/redo dan berkas kanvas sebelum crop.
 
 - Dari ProCraft v0.0.9-beta: Curves bisa pilih Alpha; noise sama di tiap GPU; undo saat filter terbuka; gambar kuas bertekstur dibaca sesuai memori; render ringan tak lagi menahan goresan.
+
+- Dari ProCraft terbaru (24 Des): Liquify Push kecil tak mematikan app dan lebih ringan; smudge lebih cepat dan blur tanpa tarikan; kotak transform sempit bisa digeser; jendela Referensi mengikuti goresan (jeda 150 ms). Foto tegak: baru bagian engine, bagian app belum.
