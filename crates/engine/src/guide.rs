@@ -278,6 +278,7 @@ impl Guide {
     }
 
     /// The look of the kind shown, to change.
+    #[allow(clippy::indexing_slicing, reason = "the index is held within the array just above")]
     pub fn look_mut(&mut self) -> &mut GuideLook {
         if self.kind == GuideKind::Ruler {
             return &mut self.ruler;
