@@ -299,8 +299,7 @@ internal fun LoadingCard(text: String, modifier: Modifier = Modifier, done: Bool
         }
     }
 }
-    }
-}
+
 
 @Composable
 private fun AlertButton(label: String, fill: Color, ink: Color, modifier: Modifier, onClick: () -> Unit) {
