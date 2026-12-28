@@ -78,7 +78,7 @@ internal fun strokeLogOf(dir: File) = File(dir, "timelapse/strokes.log")
 
 private val Ink = Color(0xFFBBBBBB)
 
-private enum class ReplayMark { BACK, PLAY, PAUSE, MODE, SPEED, EXPORT }
+private enum class ReplayMark { BACK, PLAY, PAUSE, MODE, SPEED, EXPORT, FISHEYE }
 
 private fun DrawScope.mark(m: ReplayMark, ink: Color) {
     val u = size.width / 24f
@@ -97,6 +97,11 @@ private fun DrawScope.mark(m: ReplayMark, ink: Color) {
     )
     fun frame() = drawRect(ink, Offset(3f * u, 3f * u), Size(18f * u, 18f * u), style = line)
     when (m) {
+        ReplayMark.FISHEYE -> {
+            drawCircle(ink, 10f * u, style = line)
+            drawOval(ink, Offset(7f * u, 2f * u), Size(10f * u, 20f * u), style = line)
+            drawOval(ink, Offset(2f * u, 7f * u), Size(20f * u, 10f * u), style = line)
+        }
         ReplayMark.BACK -> {
             seg(15f, 3f, 6f, 12f)
             seg(6f, 12f, 15f, 21f)
@@ -163,6 +168,9 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
     var seek by remember { mutableIntStateOf(-1) }
     var held by remember { mutableFloatStateOf(-1f) }
     var failed by remember { mutableStateOf(false) }
+    // the highlight mode: the picture is brought up close and follows the pen
+    var highlight by remember { mutableStateOf(false) }
+    var screen by remember { mutableStateOf<SurfaceView?>(null) }
     // the canvas's size, once the log has been opened
     var canvas by remember { mutableStateOf<Pair<Int, Int>?>(null) }
     BackHandler { onBack() }
@@ -182,6 +190,10 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                 total = replay.steps().toInt()
                 canvas = replay.width().toInt() to replay.height().toInt()
                 var at = 0f
+                // the camera: how far it is in, and how far the picture is moved (screen pixels)
+                var close = 1f
+                var acrossBy = 0f
+                var downBy = 0f
                 var before = System.nanoTime()
                 while (true) {
                     val now = System.nanoTime()
@@ -226,6 +238,36 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                         }
                     }
                     shown = current.advance(at.toInt().toUInt()).toInt()
+                    val view = screen
+                    val size = canvas
+                    if (view != null && size != null && view.width > 0) {
+                        val focus = current.focus()
+                        var wantClose = 1f
+                        var wantAcross = 0f
+                        var wantDown = 0f
+                        if (highlight && focus.size == 3 && shown < total) {
+                            // as close as the stroke was drawn, and never too little to be seen
+                            val fit = view.width / size.first.toFloat()
+                            wantClose = (focus[2] / fit).coerceIn(1.8f, 4f)
+                            val mostAcross = view.width * (wantClose - 1f) / 2f
+                            val mostDown = view.height * (wantClose - 1f) / 2f
+                            wantAcross = (-(focus[0] / size.first - 0.5f) * view.width * wantClose).coerceIn(-mostAcross, mostAcross)
+                            wantDown = (-(focus[1] / size.second - 0.5f) * view.height * wantClose).coerceIn(-mostDown, mostDown)
+                        }
+                        // eased, so it glides from stroke to stroke
+                        close += (wantClose - close) * 0.08f
+                        acrossBy += (wantAcross - acrossBy) * 0.08f
+                        downBy += (wantDown - downBy) * 0.08f
+                        val k = close
+                        val x = acrossBy
+                        val y = downBy
+                        view.post {
+                            view.scaleX = k
+                            view.scaleY = k
+                            view.translationX = x
+                            view.translationY = y
+                        }
+                    }
                     if (playing && at >= total) playing = false
                     delay((16L - (System.nanoTime() - now) / 1_000_000L).coerceAtLeast(1L))
                 }
@@ -262,6 +304,7 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                 modifier = Modifier.align(Alignment.Center).aspectRatio(across / down.toFloat()),
                 factory = { context ->
                     SurfaceView(context).apply {
+                        screen = this
                         holder.setFixedSize(across, down)
                         holder.addCallback(object : SurfaceHolder.Callback {
                             override fun surfaceCreated(holder: SurfaceHolder) = Unit
@@ -311,7 +354,7 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                         playing = !playing
                     }
                     // the highlight mode isn't made yet
-                    BarButton(ReplayMark.MODE, "Normal", ink = Color(0xFF777777)) {}
+                    BarButton(ReplayMark.FISHEYE, if (highlight) "Highlight" else "Normal", ink = if (highlight) Pc.Accent else Ink) { highlight = !highlight }
                     BarButton(ReplayMark.SPEED, "x$speed") { speed = if (speed >= 32) 1 else speed * 2 }
                     BarButton(ReplayMark.EXPORT, "Export") {
                         playing = false
