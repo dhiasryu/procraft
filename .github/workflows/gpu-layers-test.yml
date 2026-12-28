@@ -1,0 +1,35 @@
+name: GPU layer test
+
+# Runs the GPU layer and cache tests on a software Vulkan GPU (the plain runner has no GPU and the
+# tests skip themselves), when the compositing code changes on the Philia Kanvas branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: [Philia-kanvas-New-UI]
+    paths:
+      - ".github/workflows/gpu-layers-test.yml"
+      - "crates/gpu/**"
+      - "crates/engine/src/document.rs"
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_VERSION: "1.99.0"
+
+jobs:
+  layers:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+      - uses: Swatinem/rust-cache@v2
+      - name: Software Vulkan
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends mesa-vulkan-drivers libvulkan1
+      - name: GPU layer and cache tests
+        env:
+          WGPU_BACKEND: vulkan
+        run: cargo test -p procraft-gpu --test layers -- --nocapture
