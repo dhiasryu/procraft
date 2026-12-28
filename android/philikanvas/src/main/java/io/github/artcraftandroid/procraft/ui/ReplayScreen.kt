@@ -4,6 +4,7 @@ import android.view.SurfaceHolder
 import android.view.SurfaceView
 import androidx.compose.ui.viewinterop.AndroidView
 import io.github.artcraftandroid.procraft.canvas.NativeWindows
+import androidx.compose.foundation.layout.aspectRatio
 import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
@@ -162,6 +163,8 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
     var seek by remember { mutableIntStateOf(-1) }
     var held by remember { mutableFloatStateOf(-1f) }
     var failed by remember { mutableStateOf(false) }
+    // the canvas's size, once the log has been opened
+    var canvas by remember { mutableStateOf<Pair<Int, Int>?>(null) }
     BackHandler { onBack() }
     LaunchedEffect(dir) {
         withContext(Dispatchers.Default) {
@@ -177,6 +180,7 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                     return@withContext
                 }
                 total = replay.steps().toInt()
+                canvas = replay.width().toInt() to replay.height().toInt()
                 var at = 0f
                 var before = System.nanoTime()
                 while (true) {
@@ -208,7 +212,7 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                             if (attached !== current) {
                                 val id = NativeWindows.acquire(to.holder.surface)
                                 if (id != 0L) {
-                                    if (current.attachWindow(id.toULong(), to.width.toUInt(), to.height.toUInt())) {
+                                    if (current.attachWindow(id.toULong(), current.width(), current.height())) {
                                         attached = current
                                         given = to
                                     } else {
@@ -216,7 +220,7 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                                     }
                                 }
                             } else if (given !== to) {
-                                current.resizeWindow(to.width.toUInt(), to.height.toUInt())
+                                current.resizeWindow(current.width(), current.height())
                                 given = to
                             }
                         }
@@ -235,30 +239,49 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
             }
         }
     }
-    Box(Modifier.fillMaxSize()) {
-        // the engine draws the replay straight into this surface
-        AndroidView(
-            modifier = Modifier.fillMaxSize(),
-            factory = { context ->
-                SurfaceView(context).apply {
-                    holder.addCallback(object : SurfaceHolder.Callback {
-                        override fun surfaceCreated(holder: SurfaceHolder) = Unit
-                        override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
-                            synchronized(lock) { surface = ReplaySurface(holder, width, height) }
-                        }
-
-                        override fun surfaceDestroyed(holder: SurfaceHolder) {
-                            // let go before this returns: the surface dies with it
-                            synchronized(lock) {
-                                attached?.detachWindow()
-                                attached = null
-                                surface = null
+    Box(
+        Modifier.fillMaxSize().background(Color(0xFF303030)).drawBehind {
+            val cell = 18.dp.toPx()
+            val grid = Color(0xFF393939)
+            var x = 0f
+            while (x < size.width) {
+                drawLine(grid, Offset(x, 0f), Offset(x, size.height))
+                x += cell
+            }
+            var y = 0f
+            while (y < size.height) {
+                drawLine(grid, Offset(0f, y), Offset(size.width, y))
+                y += cell
+            }
+        },
+    ) {
+        // the engine draws the replay straight into this surface, which has the canvas's own pixels and
+        // its shape: the system scales it to fit the screen
+        canvas?.let { (across, down) ->
+            AndroidView(
+                modifier = Modifier.align(Alignment.Center).aspectRatio(across / down.toFloat()),
+                factory = { context ->
+                    SurfaceView(context).apply {
+                        holder.setFixedSize(across, down)
+                        holder.addCallback(object : SurfaceHolder.Callback {
+                            override fun surfaceCreated(holder: SurfaceHolder) = Unit
+                            override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
+                                synchronized(lock) { surface = ReplaySurface(holder, width, height) }
                             }
-                        }
-                    })
-                }
-            },
-        )
+
+                            override fun surfaceDestroyed(holder: SurfaceHolder) {
+                                // let go before this returns: the surface dies with it
+                                synchronized(lock) {
+                                    attached?.detachWindow()
+                                    attached = null
+                                    surface = null
+                                }
+                            }
+                        })
+                    }
+                },
+            )
+        }
         // over the surface, so a tap anywhere reaches the bar's switch
         Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { bar = !bar } })
         if (total == 0) {
