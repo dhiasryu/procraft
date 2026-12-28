@@ -9,6 +9,7 @@ on:
     paths:
       - ".github/workflows/gpu-layers-test.yml"
       - "crates/gpu/**"
+      - "crates/core/src/**"
       - "crates/engine/src/document.rs"
 
 permissions:
@@ -37,3 +38,8 @@ jobs:
         env:
           WGPU_BACKEND: vulkan
         run: cargo test -p procraft-gpu --lib -- a_parked_layer_the_gpu a_step_let_go_while a_layer_left_out_for_want a_texture_the_gpu_couldnt
+      - name: Opening and memory line tests
+        if: success() || failure()
+        env:
+          WGPU_BACKEND: vulkan
+        run: cargo test -p procraft-core --lib -- open_memory_tests the_gpu_s_memory_is_told

@@ -46,3 +46,8 @@
 - Layer yang tidak bisa naik ke GPU karena memori habis tetap tersimpan terkompres (dulu bisa jadi kosong), dicoba lagi nanti.
 - Tekstur yang sedang dipadatkan tidak dipakai ulang (undo cepat bisa kembali ke piksel lama).
 - Tes memori GPU ditambah ke `gpu-layers-test.yml`.
+
+## Ambil dari ProCraft terbaru: A2 (`e83d30757`)
+- Buka karya: layer di GPU dibatasi sesuai RAM bebas saat itu (`opening_budget`); sisanya terparkir.
+- Simpan saat kanvas masih dibuat tidak membuat kanvas kedua (`canvas_making`).
+- Log goresan (`write_bases`) dan pemulihan riwayat undo dipertahankan.
