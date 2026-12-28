@@ -654,6 +654,25 @@ impl CanvasSession {
 
 #[uniffi::export]
 impl StrokeReplay {
+    /// Draws the replay's canvas straight into the window registered as `window`, the whole canvas
+    /// fitted in it; false if it couldn't be.
+    pub fn attach_window(&self, window: u64, width: u32, height: u32) -> bool {
+        if self.session.attach_window(window, width, height).is_err() {
+            return false;
+        }
+        self.fit(width, height);
+        true
+    }
+
+    pub fn resize_window(&self, width: u32, height: u32) {
+        let _ = self.session.resize_window(width, height);
+        self.fit(width, height);
+    }
+
+    pub fn detach_window(&self) {
+        let _ = self.session.detach_window();
+    }
+
     /// How many steps (strokes and changes to the layers) the replay has.
     pub fn steps(&self) -> u32 {
         u32::try_from(self.replayer().total_parts()).unwrap_or(u32::MAX)
@@ -679,6 +698,7 @@ impl StrokeReplay {
         let mut replayer = self.replayer();
         let upto = usize::try_from(upto).unwrap_or(usize::MAX);
         while replayer.parts_gone_through() < upto && replayer.lay_part(&self.session) {}
+        self.redraw();
         u32::try_from(replayer.parts_gone_through()).unwrap_or(u32::MAX)
     }
 
@@ -700,6 +720,17 @@ impl StrokeReplay {
 }
 
 impl StrokeReplay {
+    fn fit(&self, width: u32, height: u32) {
+        self.session.shared.lock().view = Some(procraft_engine::view::View::fit(self.size, (width, height)));
+        self.redraw();
+    }
+
+    /// Asks the window, if there is one, for a new frame.
+    fn redraw(&self) {
+        self.session.shared.lock().needs_frame = true;
+        self.session.shared.wake.notify_all();
+    }
+
     fn replayer(&self) -> std::sync::MutexGuard<'_, Replayer> {
         self.replayer.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
     }
