@@ -191,7 +191,7 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                     val current = replay ?: break
                     val gone = current.advance(at.toInt().toUInt()).toInt()
                     if (gone != drawn) {
-                        current.picture(1080u)?.let {
+                        current.picture(800u)?.let {
                             val bitmap = Bitmap.createBitmap(it.width.toInt(), it.height.toInt(), Bitmap.Config.ARGB_8888)
                             bitmap.copyPixelsFromBuffer(ByteBuffer.wrap(it.rgba))
                             picture = bitmap.asImageBitmap()
