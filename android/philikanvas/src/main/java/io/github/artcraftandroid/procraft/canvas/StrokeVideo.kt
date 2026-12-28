@@ -51,7 +51,7 @@ object StrokeVideo {
         val (w, h) = VideoWriter.fit(replay.width().toInt(), replay.height().toInt(), side, mime, if (compatible) 16 else 2) ?: return false
         val fps = TimeLapse.FPS
         // (a replayed step is about a thirtieth of a second of drawing)
-        val length = (steps / 30 / speed()).coerceIn(3, 300)
+        val length = (steps / 60 / speed()).coerceIn(3, 300)
         val frames = length * fps
         // the last frames hold the finished picture
         val hold = minOf(fps, frames / 6)
