@@ -51,3 +51,5 @@
 - Buka karya: layer di GPU dibatasi sesuai RAM bebas saat itu (`opening_budget`); sisanya terparkir.
 - Simpan saat kanvas masih dibuat tidak membuat kanvas kedua (`canvas_making`).
 - Log goresan (`write_bases`) dan pemulihan riwayat undo dipertahankan.
+- **Dicabut sebagian (log HP, commit 24e0cc0bf):** `opening_budget` menurunkan jatah layer jadi 11 MB (RAM bebas di bawah 512 MB yang disisakan), 81 dari 82 layer diparkir, jadi sangat lambat. Pembatas itu dihapus; yang dipertahankan hanya `canvas_making`.
+- Temuan lain dari log itu: replay menahan kunci kanvas lama (`stroke_replay.rs:341`), layar macet sampai 11 dtk saat keluar replay (`detach_window`). Belum diperbaiki.

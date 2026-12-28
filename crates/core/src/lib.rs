@@ -3122,8 +3122,7 @@ fn canvas_of_opened(
     let started = std::time::Instant::now();
     let made = gpu.checked(|| {
         let (w, h) = (doc.width(), doc.height());
-        // (no more than the memory free holds now)
-        let budget = crate::layers::opening_budget(w, h, ids.len());
+        let budget = crate::layers::canvas_budget(w, h);
         // each file decoded and its compressed copy made on the readers' threads: those below the
         // top layers that fit are parked, those that fit keep it, so letting them go later needs
         // no reading back

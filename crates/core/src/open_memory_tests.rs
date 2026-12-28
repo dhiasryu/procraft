@@ -12,7 +12,6 @@ use procraft_engine::view::View;
 use procraft_gpu::Gpu;
 
 use crate::CanvasSession;
-use crate::layers::{CANVAS_LAYERS, TEST_RESIDENT_BUDGET};
 
 const MB: f64 = (1u64 << 20) as f64;
 
@@ -160,79 +159,4 @@ fn a_save_as_an_artwork_opens_makes_no_second_canvas() {
     assert!(holds(&again, &layers), "opened again, every layer as painted");
     drop(again);
     let _ = std::fs::remove_dir_all(&dir);
-}
-
-/// #551: an artwork opened with little memory free keeps the canvas within what is free (past
-/// what is left to the system): the layers that don't fit are kept compressed, every one still
-/// as painted. With the memory free unknown (a computer), every layer the budget holds goes up as
-/// before.
-#[test]
-fn an_artwork_opened_short_of_memory_keeps_its_canvas_within_what_is_free() {
-    let Ok(gpu) = Gpu::headless() else { return };
-    let (w, h, n) = (256, 256, 12);
-    let per = u64::from(w) * u64::from(h) * 4;
-    let (dir, layers) = saved_artwork("opening-short", w, h, n);
-    // the device's budget holds every layer many times over
-    TEST_RESIDENT_BUDGET.with(|b| b.set(Some(100 * per)));
-    let open = |free: Option<u64>| {
-        crate::device::MEMORY_FREE.with(|f| f.set(free));
-        let s = opened(&dir, &gpu);
-        s.shared.make_canvas();
-        crate::device::MEMORY_FREE.with(|f| f.set(None));
-        let st = s.shared.lock();
-        let c = st.canvas.as_ref().unwrap();
-        let (on_gpu, parked, bytes) = (c.layer_texture_count(), c.parked_layers(), c.texture_bytes());
-        drop(st);
-        (s, on_gpu, parked, bytes)
-    };
-    let (s, on_gpu, parked, all) = open(None);
-    eprintln!("memory free unknown: {on_gpu} layers on the GPU, {parked} kept compressed, {:.1} MB", all as f64 / MB);
-    assert_eq!((on_gpu, parked), (n, 0));
-    drop(s);
-    // room for the canvas's own textures and three layers past what is left to the system
-    let spare = (CANVAS_LAYERS + 3) * per;
-    let (s, on_gpu, parked, bytes) = open(Some(crate::device::LEFT_FREE + spare));
-    eprintln!(
-        "{:.1} MB to spare: {on_gpu} layers on the GPU, {parked} kept compressed, {:.1} MB (was {:.1} MB)",
-        spare as f64 / MB,
-        bytes as f64 / MB,
-        all as f64 / MB
-    );
-    assert_eq!((on_gpu, parked), (3, n - 3));
-    // the canvas's own textures, besides its layers', as counted for it
-    let others = all - n as u64 * per;
-    eprintln!("its own textures {:.1} MB, counted as {:.1} MB", others as f64 / MB, (CANVAS_LAYERS * per) as f64 / MB);
-    assert!(bytes <= others + 3 * per, "{bytes} bytes on the GPU, more than three layers and the canvas's own");
-    assert!(holds(&s, &layers), "every layer as painted, those kept compressed too");
-    drop(s);
-    TEST_RESIDENT_BUDGET.with(|b| b.set(None));
-    let _ = std::fs::remove_dir_all(&dir);
-}
-
-/// #551's tablet: 20 layers of 4000 px square, the budget of a device of 5.9 GB under the ceiling
-/// it had then (75%): 10 layers went up with the memory free unknown to the opening (804 MB on the
-/// GPU); with 1.2 GB free (as the system said), those that fit in what is free past what is left
-/// to the system, the canvas's own textures counted.
-#[test]
-fn the_reporter_s_artwork_opens_with_the_layers_the_memory_free_holds() {
-    let (w, h, n) = (4000u32, 4000u32, 20usize);
-    let per = u64::from(w) * u64::from(h) * 4;
-    let fit = |budget: u64| n.min(procraft_gpu::most_resident(budget, w, h));
-    TEST_RESIDENT_BUDGET.with(|b| b.set(Some(5_900_000_000 / 4 / 4 * 3)));
-    let before = fit(crate::layers::opening_budget(w, h, n));
-    let mut lines = Vec::new();
-    for free_mb in [1195u64, 1500, 2000, 4000] {
-        crate::device::MEMORY_FREE.with(|f| f.set(Some(free_mb << 20)));
-        let after = fit(crate::layers::opening_budget(w, h, n));
-        crate::device::MEMORY_FREE.with(|f| f.set(None));
-        // the canvas as a whole: its layers on the GPU and its own textures
-        let whole = (after as u64 + CANVAS_LAYERS) * per;
-        lines.push(format!("{free_mb} MB free: {after} layers on the GPU, at most {:.0} MB in all", whole as f64 / MB));
-        let spare = (free_mb << 20).saturating_sub(crate::device::LEFT_FREE);
-        assert!(after == 1 || whole <= spare, "{free_mb} MB free: {after} layers up, {whole} bytes past {spare}");
-        assert!(after <= before);
-    }
-    TEST_RESIDENT_BUDGET.with(|b| b.set(None));
-    eprintln!("the memory free unknown: {before} layers on the GPU\n{}", lines.join("\n"));
-    assert_eq!(before, 10, "the reporter's log: 10 of 20 kept compressed");
 }

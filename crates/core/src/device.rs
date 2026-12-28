@@ -37,7 +37,7 @@ static BACKEND: AtomicUsize = AtomicUsize::new(usize::MAX);
 
 /// What is left to the system whatever the app asks for, bytes: GPU memory is charged to no
 /// process, so the system can't tell who to stop when it runs out, and stops everything else first.
-pub(crate) const LEFT_FREE: u64 = 512 << 20;
+const LEFT_FREE: u64 = 512 << 20;
 
 /// Less than this, bytes, is never what leaves the system short.
 const SMALL_ASK: u64 = 32 << 20;
@@ -52,12 +52,6 @@ pub(crate) fn short_of_memory(bytes: u64) -> bool {
 /// outright and would sooner risk than be refused.
 pub(crate) fn short_of_memory_leaving(bytes: u64, left: u64) -> bool {
     bytes >= SMALL_ASK && memory_free().is_some_and(|free| bytes.saturating_add(left) > free)
-}
-
-/// What the app may take of the memory free now, bytes: what the system has free less what is
-/// left to it ([`LEFT_FREE`]). None where the system doesn't say (only Android does).
-pub(crate) fn memory_to_spare() -> Option<u64> {
-    memory_free().map(|free| free.saturating_sub(LEFT_FREE))
 }
 
 #[cfg(test)]
