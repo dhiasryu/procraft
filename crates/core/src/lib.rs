@@ -1452,28 +1452,32 @@ impl State {
         else {
             return;
         };
-        let (mut kept, mut empty, mut failed) = (0u32, 0u32, 0u32);
+        // what each layer holds is taken now, before the first step changes it; unpacking, packing
+        // and writing it come after, the canvas let go (seconds, on a canvas of many layers)
+        let size = [width, height];
+        let mut writer = stroke_log::BaseWriter::new(log.clone());
+        let (mut later, mut copying) = (Vec::new(), 0);
         for id in ids {
-            let Ok(pixels) = canvas.read_layer(gpu, id) else {
-                failed += 1;
-                continue;
-            };
-            let blank = vec![0u8; pixels.len()];
-            // (a layer with nothing on it adds nothing)
-            let Some((rect, part)) = stroke_replay::changed_part([0, 0, width, height], Some(&blank), pixels) else {
-                empty += 1;
-                continue;
-            };
-            let packed = stroke_replay::patch_kept(part, rect[2], rect[3]);
-            match log.add_base(id.0, rect, &packed) {
-                Ok(()) => kept += 1,
-                Err(e) => {
-                    failed += 1;
-                    log::warn!("logging what a layer held: {e}");
+            match canvas.snapshot_layer(gpu, id) {
+                // a copy on the GPU takes a layer's memory until read: only a few at once
+                Ok(read @ procraft_gpu::Readback::Copying { .. }) if copying >= BASE_COPIES_MOST => {
+                    writer.add(id.0, size, read);
                 }
+                Ok(read) => {
+                    copying += usize::from(matches!(read, procraft_gpu::Readback::Copying { .. }));
+                    later.push((id.0, read));
+                }
+                Err(e) => writer.failed(&e),
             }
         }
-        log::info!("stroke log: what the layers held when it began: {kept} kept, {empty} blank, {failed} not read");
+        // (done here if no thread can be had)
+        let job: BaseJob = std::sync::Arc::new(parking_lot::Mutex::new(Some((writer, later))));
+        let theirs = std::sync::Arc::clone(&job);
+        let started =
+            std::thread::Builder::new().name("stroke-log-base".into()).spawn(move || write_bases(&theirs, size));
+        if started.is_err() {
+            write_bases(&job, size);
+        }
     }
 
     /// Logs what steps that no stroke made (a fill, a transform, a filter, liquify, text) left in the
@@ -3027,6 +3031,20 @@ impl Shared {
     }
 }
 
+/// The most layers' copies on the GPU held at once for a stroke log to write after.
+const BASE_COPIES_MOST: usize = 4;
+
+/// What a stroke log beginning has still to write: the layers' pixels as taken.
+type BaseJob = std::sync::Arc<parking_lot::Mutex<Option<(stroke_log::BaseWriter, Vec<(u64, procraft_gpu::Readback)>)>>>;
+
+fn write_bases(job: &BaseJob, size: [u32; 2]) {
+    let Some((mut writer, later)) = job.lock().take() else { return };
+    for (id, read) in later {
+        writer.add(id, size, read);
+    }
+    writer.done();
+}
+
 /// What [`canvas_of_opened`] makes: the canvas, each layer's hash as read, and the layers that
 /// couldn't be read (they show empty).
 type MadeCanvas =
@@ -4408,7 +4426,7 @@ impl CanvasSession {
         let mut guard = self.shared.lock();
         guard.log_patches();
         guard.stroke_log.as_ref().map_or(0, |log| {
-            let events = log.read();
+            let events = log.read_now();
             u32::try_from(crate::stroke_log::steps(&events).len()).unwrap_or(u32::MAX)
         })
     }

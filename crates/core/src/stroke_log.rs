@@ -511,17 +511,24 @@ pub(crate) fn visible(events: &[Event]) -> Vec<&Record> {
         .collect()
 }
 
+/// Held while a record is added, so two threads' records never cross.
+static ADDING: parking_lot::Mutex<()> = parking_lot::Mutex::new(());
+/// How many [`BaseWriter`]s are still at work, and the wake as one ends.
+static BASES: (parking_lot::Mutex<u32>, parking_lot::Condvar) =
+    (parking_lot::Mutex::new(0), parking_lot::Condvar::new());
+
 /// A log in a file, only ever added to.
+#[derive(Clone)]
 pub(crate) struct Log {
     path: PathBuf,
     /// A write failed (the disk full, say): nothing more is added, so what the file holds stays
     /// whole up to there (a record cut short is the last), and the failure is told once.
-    stopped: std::sync::atomic::AtomicBool,
+    stopped: std::sync::Arc<std::sync::atomic::AtomicBool>,
 }
 
 impl Log {
     pub(crate) fn new(path: &Path) -> Log {
-        Log { path: path.to_path_buf(), stopped: std::sync::atomic::AtomicBool::new(false) }
+        Log { path: path.to_path_buf(), stopped: Default::default() }
     }
 
     /// Adds `record` to the end of the log.
@@ -573,7 +580,7 @@ impl Log {
     pub(crate) fn brushes(&self) -> (Vec<(u32, u64)>, u32) {
         let mut known = Vec::new();
         let mut next = 0u32;
-        for event in self.read() {
+        for event in self.read_now() {
             match event {
                 Event::Brush { id, file } => {
                     known.push((id, fingerprint(&file)));
@@ -589,7 +596,7 @@ impl Log {
     /// The number the next brush added takes: after the highest the file has.
     pub(crate) fn next_brush(&self) -> u32 {
         let highest =
-            self.read().iter().filter_map(|e| if let Event::Brush { id, .. } = e { Some(*id) } else { None }).max();
+            self.read_now().iter().filter_map(|e| if let Event::Brush { id, .. } = e { Some(*id) } else { None }).max();
         highest.map_or(0, |id| id.saturating_add(1))
     }
 
@@ -599,12 +606,17 @@ impl Log {
     }
 
     fn write(&self, bytes: &[u8]) -> std::io::Result<()> {
+        self.add_bytes(bytes, true)
+    }
+
+    fn add_bytes(&self, bytes: &[u8], create: bool) -> std::io::Result<()> {
         use std::sync::atomic::Ordering::Relaxed;
         if self.stopped.load(Relaxed) {
             return Ok(());
         }
+        let _adding = ADDING.lock();
         let wrote =
-            OpenOptions::new().create(true).append(true).open(&self.path).and_then(|mut file| file.write_all(bytes));
+            OpenOptions::new().create(create).append(true).open(&self.path).and_then(|mut file| file.write_all(bytes));
         if let Err(e) = &wrote {
             self.stopped.store(true, Relaxed);
             log::warn!("the stroke log stopped, what it holds so far stays: {e}");
@@ -612,14 +624,80 @@ impl Log {
         wrote
     }
 
-    /// The events the file holds (none if it can't be read).
+    /// The events the file holds (none if it can't be read), once what the layers held as it
+    /// began is all in it.
     pub(crate) fn read(&self) -> Vec<Event> {
+        let mut at_work = BASES.0.lock();
+        while *at_work > 0 {
+            BASES.1.wait(&mut at_work);
+        }
+        drop(at_work);
+        self.read_now()
+    }
+
+    /// The events the file holds now: for what the layers' first pixels (no steps, no brushes)
+    /// don't change, which needn't wait for them.
+    pub(crate) fn read_now(&self) -> Vec<Event> {
         std::fs::read(&self.path).map(|bytes| read_all(&bytes).0).unwrap_or_default()
     }
 
     /// The file's size, bytes.
     pub(crate) fn bytes(&self) -> u64 {
         std::fs::metadata(&self.path).map(|m| m.len()).unwrap_or(0)
+    }
+}
+
+/// Writes what layers held as a log began (see [`Event::Base`]), on any thread: [`Log::read`]
+/// waits while one is at work. A base's place in the file doesn't matter, the replay lays them all
+/// first. A log file deleted meanwhile is not made again.
+pub(crate) struct BaseWriter {
+    log: Log,
+    kept: u32,
+    empty: u32,
+    failed: u32,
+}
+
+impl BaseWriter {
+    pub(crate) fn new(log: Log) -> BaseWriter {
+        *BASES.0.lock() += 1;
+        BaseWriter { log, kept: 0, empty: 0, failed: 0 }
+    }
+
+    /// Layer `layer` of a canvas `width` × `height` held what `read` brings.
+    pub(crate) fn add(&mut self, layer: u64, [width, height]: [u32; 2], read: procraft_gpu::Readback) {
+        let pixels = match read.pixels() {
+            Ok(pixels) => pixels,
+            Err(e) => return self.failed(&e),
+        };
+        let blank = vec![0u8; pixels.len()];
+        // (a layer with nothing on it adds nothing)
+        let Some((rect, part)) = crate::stroke_replay::changed_part([0, 0, width, height], Some(&blank), pixels) else {
+            self.empty += 1;
+            return;
+        };
+        let packed = crate::stroke_replay::patch_kept(part, rect[2], rect[3]);
+        let event = frame_event(&Event::Base { layer, rect, packed });
+        match self.log.add_bytes(&event, false) {
+            Ok(()) => self.kept += 1,
+            Err(e) => self.failed(&e),
+        }
+    }
+
+    pub(crate) fn failed(&mut self, why: &dyn std::fmt::Display) {
+        self.failed += 1;
+        log::warn!("logging what a layer held: {why}");
+    }
+
+    pub(crate) fn done(self) {
+        let BaseWriter { kept, empty, failed, .. } = &self;
+        log::info!("stroke log: what the layers held when it began: {kept} kept, {empty} blank, {failed} not read");
+    }
+}
+
+impl Drop for BaseWriter {
+    fn drop(&mut self) {
+        *BASES.0.lock() -= 1;
+        BASES.1.notify_all();
     }
 }
 

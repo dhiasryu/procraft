@@ -16646,6 +16646,18 @@ impl Canvas {
         Ok(start_reading(gpu, &layer.texture, self.width, self.height))
     }
 
+    /// Layer `id`'s pixels as they are now, for reading once the canvas is let go: its compressed
+    /// copy where it has one (current while it is there, up on the GPU or not; nothing is copied),
+    /// else a copy started on the GPU.
+    pub fn snapshot_layer(&self, gpu: &Gpu, id: LayerId) -> Result<Readback, GpuError> {
+        match self.parked.get(&id) {
+            Some(parked) => {
+                Ok(Readback::Packed(Packed { parked: parked.clone(), width: self.width, height: self.height }))
+            }
+            None => self.start_reading_layer(gpu, id),
+        }
+    }
+
     /// Starts reading the composite back as it would be without the layers `left_out`, as
     /// [`Canvas::read_composite_without`] does: see [`Readback`].
     pub fn start_reading_composite_without(&mut self, gpu: &Gpu, doc: &mut Document, left_out: &[LayerId]) -> Readback {

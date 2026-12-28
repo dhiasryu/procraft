@@ -20,3 +20,7 @@
 
 ## Ukur ubin (OPT-03 tahap A)
 - Saat kanvas dibuat, log `perf tiles` mencatat berapa persen ubin 256 px dan 128 px semua layer yang berisi cat. Belum mengubah apa pun. Layer mask putih terhitung penuh.
+
+## Goresan pertama macet ±10 detik (log HP, 82 layer)
+- Sebab: saat log goresan baru mulai, semua layer dibaca, dipadatkan, dan ditulis sambil kanvas dikunci.
+- Perbaikan: di dalam kunci hanya diambil salinannya (salinan terkompresi yang sudah ada; sisanya salinan GPU, paling banyak 4 sekaligus). Padat dan tulis di thread lain. Replay menunggu sampai selesai. Bila aplikasi dimatikan di tengah itu, sebagian isi awal layer tidak masuk log.
