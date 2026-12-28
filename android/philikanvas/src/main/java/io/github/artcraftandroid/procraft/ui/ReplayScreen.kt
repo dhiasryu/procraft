@@ -1,5 +1,9 @@
 package io.github.artcraftandroid.procraft.ui
 
+import android.view.SurfaceHolder
+import android.view.SurfaceView
+import androidx.compose.ui.viewinterop.AndroidView
+import io.github.artcraftandroid.procraft.canvas.NativeWindows
 import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
@@ -140,10 +144,15 @@ private fun BarButton(m: ReplayMark, label: String, ink: Color = Ink, onClick: (
     }
 }
 
+private class ReplaySurface(val holder: SurfaceHolder, val width: Int, val height: Int)
+
 /** The drawing of the artwork in [dir] played again from its stroke log. */
 @Composable
 internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
-    var picture by remember { mutableStateOf<ImageBitmap?>(null) }
+    val lock = remember { Any() }
+    var surface by remember { mutableStateOf<ReplaySurface?>(null) }
+    // the replay drawing into the surface now, if any (guarded by [lock])
+    var attached by remember { mutableStateOf<StrokeReplay?>(null) }
     var playing by remember { mutableStateOf(true) }
     var bar by remember { mutableStateOf(false) }
     var speed by remember { mutableIntStateOf(1) }
@@ -158,6 +167,8 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
         withContext(Dispatchers.Default) {
             val session = CanvasSession(1u, 1u)
             var replay: StrokeReplay? = null
+            // the surface the replay was last given, and its size
+            var given: ReplaySurface? = null
             try {
                 val path = strokeLogOf(dir).path
                 replay = session.openStrokeReplay(path)
@@ -167,11 +178,10 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                 }
                 total = replay.steps().toInt()
                 var at = 0f
-                var drawn = -1
                 var before = System.nanoTime()
                 while (true) {
                     val now = System.nanoTime()
-                    // by the clock, so a slow picture doesn't slow the drawing down
+                    // by the clock, so a slow tick doesn't slow the drawing down
                     val passed = ((now - before) / 1e9f).coerceAtMost(0.25f)
                     before = now
                     val wanted = seek
@@ -179,9 +189,12 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                         seek = -1
                         // a replay only goes forward: going back starts it again
                         if (wanted < at.toInt()) {
+                            synchronized(lock) {
+                                attached?.detachWindow()
+                                attached = null
+                            }
                             replay?.close()
                             replay = session.openStrokeReplay(path) ?: break
-                            drawn = -1
                         }
                         at = wanted.toFloat()
                     } else if (playing) {
@@ -189,45 +202,66 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                         at = (at + passed * 30f * speed).coerceAtMost(total.toFloat())
                     }
                     val current = replay ?: break
-                    val gone = current.advance(at.toInt().toUInt()).toInt()
-                    if (gone != drawn) {
-                        current.picture(800u)?.let {
-                            val bitmap = Bitmap.createBitmap(it.width.toInt(), it.height.toInt(), Bitmap.Config.ARGB_8888)
-                            bitmap.copyPixelsFromBuffer(ByteBuffer.wrap(it.rgba))
-                            picture = bitmap.asImageBitmap()
+                    synchronized(lock) {
+                        val to = surface
+                        if (to != null && to.holder.surface.isValid) {
+                            if (attached !== current) {
+                                val id = NativeWindows.acquire(to.holder.surface)
+                                if (id != 0L) {
+                                    if (current.attachWindow(id.toULong(), to.width.toUInt(), to.height.toUInt())) {
+                                        attached = current
+                                        given = to
+                                    } else {
+                                        NativeWindows.release(id)
+                                    }
+                                }
+                            } else if (given !== to) {
+                                current.resizeWindow(to.width.toUInt(), to.height.toUInt())
+                                given = to
+                            }
                         }
-                        drawn = gone
-                        shown = gone
                     }
+                    shown = current.advance(at.toInt().toUInt()).toInt()
                     if (playing && at >= total) playing = false
                     delay((16L - (System.nanoTime() - now) / 1_000_000L).coerceAtLeast(1L))
                 }
             } finally {
+                synchronized(lock) {
+                    attached?.detachWindow()
+                    attached = null
+                }
                 replay?.close()
                 session.close()
             }
         }
     }
-    Box(
-        Modifier.fillMaxSize().background(Color(0xFF303030)).drawBehind {
-            val cell = 18.dp.toPx()
-            val grid = Color(0xFF393939)
-            var x = 0f
-            while (x < size.width) {
-                drawLine(grid, Offset(x, 0f), Offset(x, size.height))
-                x += cell
-            }
-            var y = 0f
-            while (y < size.height) {
-                drawLine(grid, Offset(0f, y), Offset(size.width, y))
-                y += cell
-            }
-        }.pointerInput(Unit) { detectTapGestures { bar = !bar } },
-    ) {
-        val image = picture
-        if (image != null) {
-            Image(image, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.align(Alignment.Center).fillMaxWidth().background(Color.White))
-        } else {
+    Box(Modifier.fillMaxSize()) {
+        // the engine draws the replay straight into this surface
+        AndroidView(
+            modifier = Modifier.fillMaxSize(),
+            factory = { context ->
+                SurfaceView(context).apply {
+                    holder.addCallback(object : SurfaceHolder.Callback {
+                        override fun surfaceCreated(holder: SurfaceHolder) = Unit
+                        override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
+                            synchronized(lock) { surface = ReplaySurface(holder, width, height) }
+                        }
+
+                        override fun surfaceDestroyed(holder: SurfaceHolder) {
+                            // let go before this returns: the surface dies with it
+                            synchronized(lock) {
+                                attached?.detachWindow()
+                                attached = null
+                                surface = null
+                            }
+                        }
+                    })
+                }
+            },
+        )
+        // over the surface, so a tap anywhere reaches the bar's switch
+        Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { bar = !bar } })
+        if (total == 0) {
             Text(if (failed) "This drawing can't be replayed." else "Loading…", color = Color.White, modifier = Modifier.align(Alignment.Center))
         }
         if (bar) {
