@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.aspectRatio
 import android.graphics.SurfaceTexture
 import android.view.Surface
 import android.view.TextureView
+import kotlin.math.exp
+import kotlin.math.hypot
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
@@ -198,8 +200,10 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                 var at = 0f
                 // the camera: how far it is in, and how far the picture is moved (screen pixels)
                 var close = 1f
-                var acrossBy = 0f
-                var downBy = 0f
+                var aimX = replay.width().toInt() / 2f
+                var aimY = replay.height().toInt() / 2f
+                var lookX = aimX
+                var lookY = aimY
                 var turn = 0f
                 var before = System.nanoTime()
                 while (true) {
@@ -249,31 +253,41 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                     val size = canvas
                     if (view != null && size != null && view.width > 0) {
                         val focus = current.focus()
+                        // canvas pixels to the view's
+                        val fit = view.width / size.first.toFloat()
                         var wantClose = 1f
-                        var wantAcross = 0f
-                        var wantDown = 0f
                         var wantTurn = 0f
                         if (highlight && focus.size == 4 && shown < total) {
                             // as close as the stroke was drawn, and never too little to be seen
-                            val fit = view.width / size.first.toFloat()
                             wantClose = (focus[2] / fit).coerceIn(1.8f, 4f)
                             wantTurn = focus[3]
-                            // where the pen is from the middle, as it shows: brought in and turned
-                            val dx = (focus[0] / size.first - 0.5f) * view.width * wantClose
-                            val dy = (focus[1] / size.second - 0.5f) * view.height * wantClose
-                            val most = maxOf(view.width, view.height) * (wantClose - 1f) / 2f
-                            wantAcross = (-(dx * cos(wantTurn) - dy * sin(wantTurn))).coerceIn(-most, most)
-                            wantDown = (-(dx * sin(wantTurn) + dy * cos(wantTurn))).coerceIn(-most, most)
+                            // the aim stays put while the pen is near it, so small marks don't shake the
+                            // picture; further off, it is pulled along
+                            val still = view.width * 0.18f / (fit * wantClose)
+                            val offX = focus[0] - aimX
+                            val offY = focus[1] - aimY
+                            val off = hypot(offX, offY)
+                            if (off > still) {
+                                aimX += offX * (off - still) / off
+                                aimY += offY * (off - still) / off
+                            }
+                        } else {
+                            aimX = size.first / 2f
+                            aimY = size.second / 2f
                         }
-                        // eased, so it glides from stroke to stroke; turned the short way round
-                        close += (wantClose - close) * 0.08f
-                        acrossBy += (wantAcross - acrossBy) * 0.08f
-                        downBy += (wantDown - downBy) * 0.08f
-                        turn += atan2(sin(wantTurn - turn), cos(wantTurn - turn)) * 0.08f
+                        // eased by the clock; turned the short way round
+                        val glide = 1f - exp(-passed * 2.5f)
+                        lookX += (aimX - lookX) * glide
+                        lookY += (aimY - lookY) * glide
+                        close += (wantClose - close) * glide * 0.7f
+                        turn += atan2(sin(wantTurn - turn), cos(wantTurn - turn)) * glide * 0.7f
+                        // the move that brings the point looked at to the middle, as zoomed and turned
+                        val dx = (lookX - size.first / 2f) * fit * close
+                        val dy = (lookY - size.second / 2f) * fit * close
+                        val most = maxOf(view.width, view.height) * (close - 1f).coerceAtLeast(0f) / 2f
                         val k = close
-                        val x = acrossBy
-                        val y = downBy
-                        val degrees = turn * 180f / Math.PI.toFloat()
+                        val x = (-(dx * cos(turn) - dy * sin(turn))).coerceIn(-most, most)
+                        val y = (-(dx * sin(turn) + dy * cos(turn))).coerceIn(-most, most)
                         view.post {
                             view.scaleX = k
                             view.scaleY = k
