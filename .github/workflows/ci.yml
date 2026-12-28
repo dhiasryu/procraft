@@ -24,6 +24,11 @@ jobs:
     name: Rust (format, clippy, tests)
     if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-24.04
+    # to write the error lines to the ci-logs branch
+    permissions:
+      contents: write
+    env:
+      CARGO_TERM_COLOR: never
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@master
@@ -31,12 +36,19 @@ jobs:
           toolchain: ${{ env.RUST_VERSION }}
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
-      - run: cargo fmt --all --check
+      # each check runs even after one before it failed, so one run shows every error
+      - run: cargo fmt --all --check 2>&1 | tee "$RUNNER_TEMP/fmt.log"
+        shell: bash
       # the release workflow's tag check and a nightly's notes
       - run: bash packaging/release-test.sh
-      - run: cargo clippy --workspace --all-targets -- -D warnings
+        if: success() || failure()
+      - run: cargo clippy --workspace --all-targets -- -D warnings 2>&1 | tee "$RUNNER_TEMP/clippy.log"
+        shell: bash
+        if: success() || failure()
       # the GPU tests skip themselves: the runner has no GPU
-      - run: cargo test --workspace
+      - run: cargo test --workspace --no-fail-fast 2>&1 | tee "$RUNNER_TEMP/test.log"
+        shell: bash
+        if: success() || failure()
       - name: Plugin undo with software Vulkan
         env:
           WGPU_BACKEND: vulkan
@@ -45,6 +57,28 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends mesa-vulkan-drivers libvulkan1
           cargo test -p procraft-core --lib plugins::v2_tests::the_example_plugin_runs_a_command_edits_pixels_shows_a_panel_and_is_told_events -- --exact
+      - name: Error lines to the ci-logs branch
+        if: failure() && github.event_name != 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          out="$RUNNER_TEMP/rust.txt"
+          {
+            echo "run $GITHUB_RUN_NUMBER  commit $GITHUB_SHA  branch $GITHUB_REF_NAME"
+            for f in fmt clippy test; do
+              echo "===== $f"
+              grep -A8 -E '^Diff in|^error|FAILED|panicked|^failures' "$RUNNER_TEMP/$f.log" 2>/dev/null | head -150
+            done
+          } > "$out"
+          dir=$(mktemp -d)
+          cd "$dir"
+          url="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          git clone -q --depth 1 --branch ci-logs "$url" . || { git init -q; git checkout -q -b ci-logs; git remote add origin "$url"; }
+          cp "$out" rust.txt
+          git add rust.txt
+          git -c user.name=ci-logs -c user.email=ci-logs@users.noreply.github.com commit -q -m "rust errors, run $GITHUB_RUN_NUMBER"
+          git push -q origin ci-logs
 
   # The code only Apple's systems build (the Mac's pen, Finder, video, PDF and fonts; the iPad app's
   # layer and render thread), checked as the Mac and iPad builds are made: on a Mac, with Apple's
