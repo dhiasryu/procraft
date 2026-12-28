@@ -591,6 +591,8 @@ pub struct StrokeReplay {
     session: std::sync::Arc<CanvasSession>,
     replayer: std::sync::Mutex<Replayer>,
     size: (u32, u32),
+    /// The window drawn into, its size; none while there is none.
+    window: std::sync::Mutex<Option<(u32, u32)>>,
 }
 
 #[uniffi::export]
