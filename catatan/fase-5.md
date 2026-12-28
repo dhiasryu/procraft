@@ -77,3 +77,5 @@
 - Dari ProCraft v0.0.9-beta: Curves bisa pilih Alpha; noise sama di tiap GPU; undo saat filter terbuka; gambar kuas bertekstur dibaca sesuai memori; render ringan tak lagi menahan goresan.
 
 - Dari ProCraft terbaru (24 Des): Liquify Push kecil tak mematikan app dan lebih ringan; smudge lebih cepat dan blur tanpa tarikan; kotak transform sempit bisa digeser; jendela Referensi mengikuti goresan (jeda 150 ms). Foto tegak: baru bagian engine, bagian app belum.
+
+- Dari ProCraft terbaru: kuas berat dikirim ke GPU dalam potongan kecil (`be984d366`) dan goresan berat tidak hilang saat pena diangkat (`3e4ddaf2d`). Bentrok hanya di berkas tes `desktop_trail_tests.rs` dan `gpu/tests/canvas.rs`; bagian desktop_trail_tests dibuang. Belum diambil: lihat `docs/plans/philia-kanvas-optimasi-serahan.md`.
