@@ -71,3 +71,8 @@
 ## Catatan waktu goresan pertama, dan reset batas memori
 - Log baru `perf touch:` dan `perf stroke:` bila sentuhan atau awal goresan lebih dari 200 ms (percobaan HP: sentuhan pertama 1,3 dtk, sebab belum diketahui). Perilaku tidak berubah.
 - `EPOCH` 2 → 3: batas memori 56% di HP direset ke 100% sekali, karena pemakaian memori sudah jauh turun. Bila masih kehabisan memori, batas turun lagi sendiri.
+
+## Buka karya: hanya layer yang tampil naik ke GPU
+- Dulu layer teratas sebanyak yang muat naik, tampil atau tidak (karya Ias: 3 dari 82 tampil, sekitar 29 naik; buka 9,5 dtk setelah batas memori direset).
+- Sekarang layer aktif lalu layer yang tampil; yang tersembunyi diparkir dan dibuka saat ditampilkan (jeda pertama kali).
+- Belum diukur di HP.

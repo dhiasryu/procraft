@@ -3123,10 +3123,9 @@ fn canvas_of_opened(
     let made = gpu.checked(|| {
         let (w, h) = (doc.width(), doc.height());
         let budget = crate::layers::canvas_budget(w, h);
-        // each file decoded and its compressed copy made on the readers' threads: those below the
-        // top layers that fit are parked, those that fit keep it, so letting them go later needs
-        // no reading back
-        let first_resident = ids.len().saturating_sub(procraft_gpu::most_resident(budget, w, h));
+        // each file decoded and its compressed copy made on the readers' threads: those that don't
+        // go up are parked, those that do keep it, so letting them go later needs no reading back
+        let goes_up = layers_going_up(doc, ids, procraft_gpu::most_resident(budget, w, h));
         // the copies of layers that go up take an eighth of the textures' budget at most, and
         // only those that pack to a quarter or less are kept
         let copy_room = budget / 8;
@@ -3148,7 +3147,7 @@ fn canvas_of_opened(
                 read.map(|px| {
                     let from = std::time::Instant::now();
                     let hash = project::pixels_hash(&px);
-                    let ready = if i >= first_resident {
+                    let ready = if goes_up.get(i) == Some(&true) {
                         // (kept only if it packs to a quarter or less: let go of here if not)
                         let copy = copying
                             .then(|| procraft_gpu::ReadyToPark::of(&px, w, h))
@@ -3274,6 +3273,22 @@ fn canvas_of_opened(
         Ok((c, hashes, unread))
     });
     made.and_then(|made| made)
+}
+
+/// Which of an opening artwork's layers `ids` (bottom first) go on the GPU, `most` at most: the
+/// current one, then those that show, from the top. A hidden one is kept compressed until it is
+/// shown (the top layers that fit went up, shown or not: 29 of them where 3 of 82 showed).
+fn layers_going_up(doc: &Document, ids: &[procraft_engine::document::LayerId], most: usize) -> Vec<bool> {
+    let current = doc.current();
+    let mut left = most.saturating_sub(usize::from(ids.contains(&current)));
+    let mut up: Vec<bool> = ids.iter().map(|id| *id == current).collect();
+    for (up, &id) in up.iter_mut().zip(ids).rev() {
+        if !*up && left > 0 && doc.shows(id) {
+            *up = true;
+            left -= 1;
+        }
+    }
+    up
 }
 
 /// A stroke slower than this to begin is told in the log, stage by stage.

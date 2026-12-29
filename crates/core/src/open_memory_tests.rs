@@ -167,3 +167,18 @@ fn a_small_budget_still_reads_a_few_layers_at_once() {
     assert_eq!(crate::layers_at_once(1 << 30, 2072, 1440), 6);
     assert_eq!(crate::layers_at_once(154 << 20, 4096, 4096), 1);
 }
+
+#[test]
+fn only_layers_that_show_go_up_as_an_artwork_opens() {
+    let mut doc = Document::new(64, 64);
+    let mut ids = vec![doc.current()];
+    for _ in 1..6 {
+        ids.push(doc.add_layer());
+    }
+    // the second and the sixth (the current one) hidden
+    doc.set_visible(ids[1], false);
+    doc.set_visible(ids[5], false);
+    assert_eq!(crate::layers_going_up(&doc, &ids, 10), [true, false, true, true, true, true]);
+    // room for three: the current one, then the top two that show
+    assert_eq!(crate::layers_going_up(&doc, &ids, 3), [false, false, false, true, true, true]);
+}
