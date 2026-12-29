@@ -1,0 +1,1290 @@
+ANALISIS TIMELAPSE PHILIA KANVAS vs APK-ARTWORK:
+KELICINAN PUTAR/VIDEO DAN PERTUMBUHAN UKURAN STROKE LOG
+========================================================
+Tanggal        : 2026-12-29
+Dokumen        : timelapse2.txt (siap unduh; tidak ada kode yang diubah)
+Repo kerja     : /workspace/chats/486e8c6cf765481c590f3d2c
+Branch kerja   : freebuff/486e8c6cf765481c590f3d2c
+HEAD lokal     : a185d52e6 (memuat merge origin/Philia-kanvas-New-UI
+                 lewat 6e746500f dan perbaikan setelahnya)
+origin/Philia-kanvas-New-UI lokal: df3d2b1c3 (2026-12-18 14:17:51 +0700)
+Catatan branch : ref origin lokal lebih tua dari HEAD workspace. Semua nomor
+                 baris Philia di dokumen ini dari HEAD a185d52e6. Tidak ada
+                 fetch/push/commit yang dilakukan untuk dokumen ini.
+Objek apk     : folder apk-artwork (smali + res hasil decompile
+                 artpro_3.4.3.apk). Hanya dibaca.
+Dokumen lama  : timelapse.txt (rancangan adaptasi 2026-12-26), masih relevan
+                 untuk peta besar apk-artwork; dokumen ini fokus pada dua
+                 keluhan: (1) putar/ekspor terasa kurang halus, (2) ukuran
+                 stroke log cepat membesar.
+
+PETUNJUK BACA UNTUK AI / MANUSIA LAIN
+=====================================
+1. Penanda klaim:
+   [FAKTA-PHILIA]  = ada di kode/dokumen Philia pada HEAD di atas.
+   [FAKTA-APK]     = ada di smali/res apk-artwork di workspace ini.
+   [ANALISIS]      = kesimpulan dari kode, belum diukur di perangkat.
+   [HIPOTESIS]     = perkiraan/angka awal, belum diukur.
+   [KURANG-YAKIN]  = bukti belum lengkap / ada ambiguitas.
+   [USULAN]        = rekomendasi perbaikan, belum dikerjakan.
+   [BUKTI]         = path:baris di workspace ini.
+2. Tidak ada aplikasi yang dijalankan. Semua pengukuran "terasa" tidak
+   dilakukan di sini. Klaim tentang kecepatan/kelicinan bersifat analisis
+   kode, bukan benchmark.
+3. Path singkat:
+   core/      = crates/core/src/
+   engine/    = crates/engine/src/
+   gpu/       = crates/gpu/src/
+   android/   = android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/
+4. Jangan menyalin kode/biner apk-artwork. Ambil ide alur saja.
+5. Nomor baris smali bisa bergeser kalau apk-artwork diganti versi.
+
+1. RINGKASAN EKSEKUTIF
+======================
+Ada DUA sistem timelapse di Philia saat ini. Keluhan pengguna bisa berasal
+dari salah satu, atau keduanya:
+
+A. Timelapse LAMA berbasis foto JPEG:
+   - Rekaman: android/canvas/CanvasViewModel.kt:6439-6483 (recordFrame)
+     dengan jeda minimum frameGapMs = 1_200 ms (CanvasViewModel.kt:6428).
+   - Frame JPEG (sisi 1280, kualitas 72) disimpan ke folder artwork
+     (core/timelapse.rs:30-43); diputar 30 fps (TimeLapseUi.kt:66-135)
+     dan diekspor lewat VideoWriter (android/canvas/TimeLapse.kt:293-465).
+
+B. Timelapse BARU berbasis stroke log + replay GPU:
+   - Rekaman: core/stroke_log.rs, core/stroke_log_doc.rs, hook di
+     core/lib.rs dan core/quickshape.rs; file timelapse/strokes.log.
+   - Putar di layar: android/ui/ReplayScreen.kt:48-166.
+   - Ekspor video: android/canvas/StrokeVideo.kt:39-91.
+
+[FAKTA-PHILIA] Penyebab utama timelapse LAMA terasa tidak halus:
+  L1. Frame hanya diambil paling cepat tiap 1,2 detik saat menggambar
+      (frameGapMs = 1_200). Pada putar 30 fps, satu frame bertahan sekitar
+      36 frame video -> gerakan tampak melompat/slideshow, bukan goresan
+      mengalir. [BUKTI] CanvasViewModel.kt:6428-6483; TimeLapseUi.kt:78-83
+      (delay 1000/FPS per frame indeks).
+  L2. Replay/ekspor membaca JPEG 1280, menempel ke Bitmap, scaling di CPU,
+      getPixels, lalu VideoWriter mengonversi RGBA->YUV di CPU. Berat dan
+      tidak memakai jalur GPU->Surface encoder seperti apk-artwork.
+      [BUKTI] TimeLapse.kt:429-444; VideoWriter.kt:193-241.
+  L3. Ekspor lama memakai easing/repeat frame (time_lapse_picks) dengan fps
+      tetap 30; apk-artwork memutar aksi di GL dan mengekspor lewat EGL
+      Surface dengan fps adaptif hingga 120 (lihat bagian 5).
+
+[FAKTA-PHILIA] Penyebab utama timelapse BARU (stroke log) tidak halus:
+  S1. ReplayScreen memakai loop `delay(33)` tetap SETELAH pekerjaan
+      (bukan timer dinding). Satu iterasi = advance beberapa "part" (4
+      sampel per part) + flush render + picture(1600) (komposit GPU +
+      readback + Bitmap baru) di thread yang sama. Bila pekerjaan > 33 ms,
+      periode nyata > 33 ms -> patah-patah; tidak ada frame drop/catch-up.
+      [BUKTI] ReplayScreen.kt:73-100; stroke_replay.rs:201-210,281-318,659-672.
+  S2. Setiap part (4 sampel) memanggil `session.shared.lock().flush()` ->
+      render penuh per 4 sampel. Satu goresan 400 sampel = ~100 render.
+      [BUKTI] stroke_replay.rs:281-318.
+  S3. Setiap update layar membuat Bitmap ARGB_8888 baru + copyPixelsFromBuffer
+      untuk `picture(1600)`; tidak ada buffer ganda. Readback GPU sinkron.
+      [BUKTI] ReplayScreen.kt:89-94; stroke_replay.rs:659-672.
+  S4. Mundur pada seekbar membuka ulang seluruh log (baca file, parse,
+      bangun ulang replay) dan semua langkah maju dilompati sekaligus.
+      [BUKTI] ReplayScreen.kt:74-88.
+  S5. Ekspor StrokeVideo: parameter `seconds` yang diminta DIABAIKAN; durasi
+      dihitung dari jumlah part / 30 / speed() (baris 51); speed() default
+      dari compression 0.2 = (30*0.2+2).toInt() = 8x. `steps()` sebenarnya
+      mengembalikan total PART (4 sampel), bukan jumlah goresan/aksi.
+      [BUKTI] StrokeVideo.kt:39-61; stroke_replay.rs:271-273,629-632.
+  S6. Ekspor tiap frame: komposit GPU->readback RGBA -> Bitmap baru ->
+      Canvas software scaling di Bitmap -> getPixels -> VideoWriter YUV
+      CPU -> MediaCodec ByteBuffer (bukan input Surface). Encoder sinkron
+      tiap frame. Jauh lebih berat dari apk-artwork yang menggambar tekstur
+      GL langsung ke Surface MediaCodec lalu swap buffer dengan PTS.
+      [BUKTI] StrokeVideo.kt:63-84; VideoWriter.kt:193-241;
+      apk-artwork/smali_classes4/o00o0o0o/o00O0O0.smali:1134-1356;
+      o00o0O0.smali:884-998; o00O0OO0.smali:1108-1115.
+  S7. Video tetap 30 fps; apk-artwork memilih fps dari kapabilitas encoder
+      (24..120, atau 10 untuk wiggly) berdasarkan jumlah aksi.
+      [BUKTI] StrokeVideo.kt:49-52; ReplayManager$OooO.smali:375-478.
+
+[FAKTA-PHILIA] Penyebab utama UKURAN STROKE LOG cepat membesar:
+  G1. Setiap langkah NON-goresan (fill, transform, filter, liquify, teks,
+      merge, clear layer, gradient, flip, snap QuickShape, dll.) dicatat
+      sebagai Event::Patch berisi PIXEL mentah area berubah (RGBA8), lalu
+      dikompresi PNG "Fast" atau LZ4. Ini bisa ratusan KB sampai beberapa MB
+      per langkah untuk kanvas besar/bertekstur. apk-artwork menyimpan
+      PARAMETER aksi (tipe filter, nilai transform, dst.) lalu memutar ulang
+      di GL, bukan piksel hasilnya.
+      [BUKTI] gpu/canvas.rs:3746-3763,9056-9064,9096-9132,12906-12932;
+      core/lib.rs:1478-1513; core/stroke_replay.rs:359-402;
+      core/project.rs:2956-2978; engine/applz4.rs:344-389.
+  G2. `changed_part` hanya memotong ke bounding box piksel berubah bila
+      `before` tersedia. Bila `before` tidak ada (riwayat undo tidak cocok
+      rect/layer, atau sudah terbuang), seluruh rect yang dinotifikasi
+      disimpan apa adanya, termasuk piksel yang tidak berubah.
+      [BUKTI] stroke_replay.rs:370-402; gpu/canvas.rs:9096-9156.
+  G3. Setiap goresan menyimpan meta ~123 byte + SEMUA sampel input (7
+      varint per sampel: dx,dy,tekanan,tilt,azimut,roll,waktu). Tidak ada
+      penipisan/desimasi sampel; `remember_input` menyimpan semua sampel
+      yang datang dari Android (termasuk batch event berkecepatan tinggi).
+      [BUKTI] quickshape.rs:465-497,562-575; lib.rs:1527-1580;
+      stroke_log.rs:26-29,163-197.
+  G4. Log awal untuk artwork yang sudah berisi (atau saat toggle dinyalakan
+      di tengah karya) menulis Event::Doc (JSON dokumen penuh) + Event::Base
+      untuk tiap layer piksel yang tidak kosong: baca seluruh layer dari GPU,
+      simpan area non-kosong terkompresi. Untuk karya lama ini bisa langsung
+      besar (ratusan KB sampai MB per layer).
+      [BUKTI] lib.rs:1437-1476,4344-4369; stroke_log.rs:543-563.
+  G5. Setiap kuas baru yang dipakai menulis FILE KUAS UTUH ke log: parameter
+      + gambar shape PNG + gambar grain PNG + preview PNG. Dedup hanya
+      berdasarkan fingerprint file; tetap saja 1 kuas ber-grain besar bisa
+      menambah ratusan KB. (Dedup sudah benar untuk pemakaian ulang.)
+      [BUKTI] lib.rs:4199-4220; brush_files.rs:38-56,78-118,892-898.
+  G6. Log hanya append (tambah di ujung). Undo/redo hanya menambah tanda
+      9 byte; goresan yang di-undo, cabang redo yang dibuang, dan patch yang
+      sudah tidak relevan TIDAK dihapus/dikompatkan. Tidak ada batas ukuran
+      atau rotasi log.
+      [BUKTI] stroke_log.rs:515-614; stroke_log.rs:450-505 (step_groups).
+  G7. Perubahan dokumen (Event::Change) menyimpan JSON layer yang berubah
+      SELURUHNYA, bukan hanya field yang berubah. Untuk layer dengan banyak
+      properti ini lebih besar dari delta murni.
+      [BUKTI] core/stroke_log_doc.rs:60-85.
+  G8. (Performa, bukan ukuran) `Log::read` membaca/mengurai SELURUH file
+      setiap kali `log.brushes()`, `log.next_brush()`, `stroke_log_strokes()`,
+      dan `stroke_log_bytes()` dipanggil. Log besar -> membuka artwork dan
+      membuka menu ukuran log menjadi lambat.
+      [BUKTI] stroke_log.rs:573-623; lib.rs:4353,4372-4385.
+
+Kesimpulan singkat:
+- Untuk keluhan "kurang smooth": perbaiki terutama jalur frame lama
+  (frameGapMs 1,2 dtk) DAN jalur baru (pacing/readback/CPU YUV/fps tetap).
+- Untuk keluhan "stroke log cepat membesar": biang utamanya Event::Patch
+  piksel untuk langkah non-goresan, disusul Base, ukuran kuas, sampel yang
+  tidak ditipiskan, dan log yang tidak pernah dipadatkan.
+- Perbandingan dengan apk-artwork: apk menyimpan aksi berparameter di
+  protobuf, kuas didedup di map BrushData, replay di GL, ekspor GPU->Surface
+  encoder. Philia menyimpan piksel patch untuk operasi berat dan memutar
+  ulang lewat readback CPU.
+
+2. ARSITEKTUR TIMELAPSE PHILIA SEKARANG (HEAD a185d52e6)
+======================================================
+2.1 Dua jalur yang hidup berdampingan
+--------------------------------------
+[FAKTA-PHILIA] Menu Time-lapse di ActionsPanel berisi dua kelompok:
+  - Time-lapse Recording / Time-lapse Replay / Export time-lapse video
+    (jalur JPEG lama).
+  - Stroke log recording / Stroke log size / Export stroke log video
+    (jalur log goresan).
+  [BUKTI] android/ui/ActionsPanel.kt:310-330,477.
+[FAKTA-PHILIA] Galeri memilih ReplayScreen (jalur stroke log) bila
+  timelapse/strokes.log ada isinya; kalau tidak, jalur frame lama.
+  [BUKTI] android/ui/GalleryScreen.kt:515,578,727-733;
+  android/ui/GalleryDraft.kt:165-173; ReplayScreen.kt:44.
+
+2.2 Jalur lama (frame JPEG)
+---------------------------
+[FAKTA-PHILIA]
+  - core/timelapse.rs menyimpan frame JPEG `timelapse/frame-000000.jpg`
+    dst.; TIME_LAPSE_FPS=30; FRAME_SIDE=1280; JPEG_QUALITY=72;
+    TIME_LAPSE_INTRO_FRAMES=50; setelan resolusi 1080/2K/4K, kualitas
+    2/4/8/16 bit per piksel, HEVC.
+    [BUKTI] core/timelapse.rs:30-53,194-216,224-286.
+  - CanvasViewModel merekam frame lewat `recordFrame()`; ada throttle
+    `frameGapMs = 1_200` ms; bila perubahan datang di dalam jeda, frame
+    diambil setelah jeda berakhir; frameJob hanya satu, frameStale menandai
+    perubahan baru; recordFrame(now=true) dipaksa saat meninggalkan artwork.
+    [BUKTI] CanvasViewModel.kt:6428-6483,4542.
+  - Rekaman memakai `t.recordFrom(session)` -> core `recordTimeLapse`
+    (membaca balik komposit canvas privat, bukan layer privat), dedup hash
+    frame terakhir di core (TimeLapse::record/keep; bandingkan hash
+    `st.last`), JPEG ditulis atomik.
+    [BUKTI] TimeLapse.kt:92-100; core/timelapse.rs:440-476.
+  - Replay lama (TimeLapseReplay) membaca frame JPEG per indeks, `delay(
+    1000/FPS)` tiap frame, conflate snapshotFlow; tiap frame didekode di
+    Dispatchers.IO. Tidak ada pause/speed di jalur ini (drag untuk scrub).
+    [BUKTI] android/ui/TimeLapseUi.kt:68-135.
+  - Ekspor lama: TimeLapse.export -> timeLapsePicks(total, seconds) memilih
+    frame dengan easing (awal lambat, akhir cepat) atau spread merata;
+    menambah intro 50 frame (hasil akhir 31 frame lalu transisi 10);
+    encode per frame: `frame(i)` -> Bitmap -> fitOnWhite -> getPixels ->
+    VideoWriter -> MediaCodec ByteBuffer + YUV CPU; fps tetap 30; fps
+    video dikunci 30; readback check opsional.
+    [BUKTI] TimeLapse.kt:293-465; core/timelapse.rs:224-286;
+    VideoWriter.kt:193-241.
+
+2.3 Jalur baru (stroke log)
+---------------------------
+[FAKTA-PHILIA] Siklus hidup:
+  - Artwork baru: `strokes-on` dibuat otomatis (kecuali pref NO_STROKE_LOG
+    true) di folder artwork/timelapse; tetapi `set_stroke_log` baru dipanggil
+    saat artwork dibuka (open). Baris 3154-3158 membuat flag; baris 4989-
+    4992 membaca flag dan memanggil `s.setStrokeLog(path)`.
+    [BUKTI] CanvasViewModel.kt:3152-3158,4989-4992.
+  - Membuka artwork dengan flag aktif memanggil set_stroke_log; bila file
+    log masih 0 byte: tulis Event::Doc (snapshot JSON dokumen) dan Base
+    (piksel tiap layer non-kosong). Jika log sudah ada: baca daftar kuas
+    dari log (`log.brushes()`), lanjut append.
+    [BUKTI] core/lib.rs:4344-4369.
+  - Toggle di menu: changeStrokeLog(on) membuat/menghapus flag dan
+    memanggil setStrokeLog(path/null); mematikan log memutus logging, file
+    lama tetap.
+    [BUKTI] CanvasViewModel.kt:6266-6278.
+  - `setStrokeLog` memanggil `log_patches()` dulu, menyetel `stroke_log`,
+    menyetel `note_canvas_steps()` (canvas mulai mencatat StepNote untuk
+    langkah non-goresan), lalu `log_base()`.
+    [BUKTI] core/lib.rs:4344-4369; gpu/canvas.rs:9056-9064.
+
+[FAKTA-PHILIA] Format event stroke_log.rs:
+  - File = deretan event: `[panjang u32 LE][payload][checksum u32 LE]`.
+    Bit atas panjang (TYPED = 1<<31) menandai event bertipe (Brush,
+    BrushSame, Change, Doc, Patch, Copy, Base); payload 1 byte = Undo/Redo;
+    selain itu payload = Record goresan.
+    [BUKTI] stroke_log.rs:21-25,116-137,236-330,420-457.
+  - Record: number(varint), layer(varint), pointer(varint), meta_len +
+    meta, jumlah sampel, waktu awal (zigzag), lalu tiap sampel 7 delta
+    zigzag varint: x,y (skala 64/px), pressure (1024), tilt, azimuth, roll
+    (256), time_ms.
+    [BUKTI] stroke_log.rs:163-197.
+  - meta = seed(4) + diameter, opacity, r,g,b (5 x f32 = 20) + context
+    (log_context): VERSION(1)+tool(1)+brush id/set/index (12)+18 float
+    (72)+5 byte flag (alpha_lock, made_turns, tip_attached, tilt_known,
+    round)+max_size,min_size (8) = 99 byte. Total meta = 24+99 = 123 byte
+    per goresan (versi 2). [ANALISIS] [BUKTI] quickshape.rs:465-497;
+    lib.rs:1527-1580; stroke_replay.rs:96-140.
+  - Brush: file kuas utuh + id. BrushSame: id menunjuk id lama. Change:
+    nama + patch JSON dokumen. Doc: JSON dokumen. Patch: layer u64, rect
+    4x u32, ride bool, packed bytes. Base: seperti Patch, bukan step.
+    Copy: from,to,ride. Undo/Redo: tanda 1 byte (frame total 9 byte).
+    [BUKTI] stroke_log.rs:116-137,236-330.
+
+[FAKTA-PHILIA] Kapan event ditulis:
+  - Goresan: setelah stroke selesai, `remember_last_stroke` memanggil
+    `self.log_patches()` lalu `log.append(&last.logged())`; goresan di luar
+    kanvas dilewati; QuickShape yang snap: goresannya tidak dicatat, tetapi
+    langkahnya dinotifikasi sebagai StepNote untuk patch.
+    [BUKTI] quickshape.rs:1009-1030; lib.rs:1380-1388.
+  - Patch: `State::frame` memanggil `st.log_patches()` tiap frame; jadi
+    StepNote dibaca dan ditulis segera setelah render. Patch yang
+    "ride" digabung ke step sebelumnya (step yang juga mengubah dokumen,
+    atau perubahan structural yang namanya ada di log_steps); sisanya step
+    sendiri. [BUKTI] lib.rs:1478-1513,2916-2918; gpu/canvas.rs:9073-9088.
+  - Change dokumen: log_change dipanggil saat settle perubahan (slider,
+    transform), layers, filter_layers, guide. [BUKTI] lib.rs:1404,1422;
+    layers.rs:1643; layer_ops.rs:226; filter_layers.rs:360; guide.rs:591.
+  - Undo/redo: log_stroke_step memanggil log_patches lalu log.mark(undo)
+    hanya bila step bernama "Paint stroke"/"Erase stroke" atau nama step
+    ada di log_steps (perubahan dokumen yang tercatat), atau step memakai
+    patch yang tercatat (log_made). [BUKTI] lib.rs:4223-4241.
+  - Kuas: log_brushes_due menulis file kuas (Brush/BrushSame) saat
+    stroke_begin, setelah lock dilepas. [BUKTI] lib.rs:3626-3631,
+    4199-4220; quickshape.rs:526-531.
+
+[FAKTA-PHILIA] Replay:
+  - `StrokeReplay` dibuka lewat `openStrokeReplay(path)`: baca seluruh log,
+    parse, ambil Doc (ukuran kanvas + layer), bangun sesi CanvasSession baru
+    di GPU yang sama, atur view fit, budget layer dibagi 3 bila session
+    artwork masih ada (kecuali session gallery tanpa canvas), base diletakkan
+    per event Base (flush per Base), lalu Replayer dibuat.
+    [BUKTI] stroke_replay.rs:562-624.
+  - Replayer menyimpan steps = hasil step_groups(events) (satu step + patch
+    yang ride). Stroke dipecah menjadi part berisi 4 sampel: parts_of =
+    ceil((samples-1)/4), minimal 1; Non-stroke = 1 part. `lay_part` memutar
+    part; saat part stroke selesai, panggil stroke_end lalu replay patch
+    rider; setelah setiap part `flush()`; langkah Change menerapkan patch
+    JSON ke dokumen lalu replay_document; Patch/Copy memanggil replay_patch
+    (put_layer/put_layer_region); stroke memanggil begin_replay_stroke +
+    stroke_add.
+    [BUKTI] stroke_replay.rs:201-210,281-350.
+  - `StrokeReplay.steps()` = total_parts; `advance(upto)` memutar part
+    sampai parts_done >= upto; `picture(max_side)` mengomposit thumbnail
+    tanpa layer privat lalu menunggu readback menghasilkan ThumbnailImage
+    RGBA.
+    [BUKTI] stroke_replay.rs:629-672.
+
+3. ANALISIS UKURAN STROKE LOG (KENAPA CEPAT MEMBESAR)
+=====================================================
+3.1 Perkiraan biaya per event
+-----------------------------
+[ANALISIS] Rumus kasar ukuran file (byte):
+  total = 8 per event (framing+checksum)
+        + Doc (JSON dokumen, sekali di log kosong)
+        + sum(Base)  (piksel layer non-kosong, sekali di log kosong)
+        + sum(Brush/BrushSame) (file kuas + 5..13 byte overhead)
+        + sum(Change) (nama + JSON patch dokumen)
+        + sum(Patch/Copy) (header 25/17 byte + packed piksel)
+        + sum(Undo/Redo) (9 byte)
+        + sum(Stroke) (header + meta 123 byte + sampel)
+
+[ANALISIS] Perkiraan per goresan:
+  - meta versi 2: 123 byte (angka pasti dari panjang field).
+  - tiap sampel: 7 varint zigzag. Delta kecil biasanya 1 byte; delta
+    sedang 2 byte; lompatan besar 3+ byte. Perkiraan 9..21 byte/sampel
+    (rinci: x,y,tekanan,tilt,azimut,roll,waktu). Tidak ada kompresi
+    tambahan pada payload goresan.
+  - 1 goresan 120 sampel (1 detik pena 120 Hz): ~123 + (120 x ~13) + 8
+    header ~= 1,7 KB. Goresan 400 sampel: ~5,3 KB. Angka ini perkiraan;
+    yang pasti tiap sampel disimpan semua.
+  [BUKTI] stroke_log.rs:163-197; quickshape.rs:465-497; lib.rs:1527-1580.
+
+3.2 Event::Patch: biang utama
+-----------------------------
+[FAKTA-PHILIA] Canvas mencatat StepNote untuk setiap step yang bukan
+"Paint stroke"/"Erase stroke" (dan step QuickShape yang di-note lewat
+note_next_stroke_step):
+  - push_step: `is_stroke = name in {"Paint stroke","Erase stroke"}`;
+    bila `noting_steps` dan bukan stroke (atau note_stroke aktif), semua
+    `step.pixels` (layer, rect) dimasukkan ke StepNote, termasuk flip
+    seluruh layer.
+  - read_step_notes: untuk tiap StepNote yang belum pernah dibaca pada
+    render, baca `read_layer_part(gpu, layer, on)` (rect diiris full
+    canvas); `step_before` mengambil piksel SEBELUM dari snapshot undo
+    HANYA bila snapshot step punya layer sama DAN rect sama persis.
+  [BUKTI] gpu/canvas.rs:3746-3763,9073-9088,9096-9156,12906-12932.
+
+[FAKTA-PHILIA] log_patches memproses StepPatch:
+  - Untuk Copy: log.add_copy (kecil).
+  - Selain Copy: `changed_part(rect, before, pixels)`:
+      * bila `before` ada dan ukuran sama: cari kotak terkecil yang
+        memuat semua piksel berbeda; potong `pixels` ke kotak itu;
+      * bila `before` None / ukuran beda / rect kosong: pakai SELURUH
+        rect tanpa memotong;
+      * bila tidak ada piksel berubah: tidak ditulis.
+  - Lalu `patch_kept(pixels, w, h)`:
+      * `applz4::encode` (LZ4 blok 64 KiB, greedy hash 4 byte, framing
+        bv41/bv4-); dan
+      * `project::png_of` (PNG RGBA8, `Compression::Fast`, tanpa filter
+        adaptif khusus);
+      * pilih yang lebih kecil.
+  [BUKTI] lib.rs:1478-1513; stroke_replay.rs:355-414;
+  engine/applz4.rs:1-17,344-389; core/project.rs:2956-2978.
+
+[ANALISIS] Kenapa Patch bisa sangat besar:
+  1) Operasi berat seperti filter, liquify, transform, merge, fill besar
+     mengenai area luas. Rect yang dibaca bisa seluruh kanvas atau seluruh
+     layer. Contoh: kanvas 2048x2048 (4,2 juta piksel) x 4 byte = 16,8 MB
+     RGBA; bila 30% area berubah dan terkompresi 50%, satu langkah bisa
+     ~2,5 MB. Ini perkiraan kasar, belum diukur.
+  2) LZ4 greedy cepat tetapi kompresinya lemah untuk gambar cat bertekstur/
+     grain/noise. PNG Fast juga kompromi kecepatan, bukan rasio. Untuk
+     gambar grain, rasio bisa buruk (mendekati 50-100%).
+  3) Bila `step_before` gagal dapat snapshot (rect snapshot tidak persis
+     sama dengan rect StepNote, atau snapshot sudah dibuang karena budget
+     undo), `changed_part` menyimpan seluruh rect. Contoh: rect kanvas
+     penuh, padahal perubahan hanya sebagian -> seluruh kanvas masuk log.
+  4) Operasi kecil pun menyimpan piksel, bukan parameter: fill satu region,
+     text commit, shape snap, clear layer. Merapikan 5 langkah semacam itu
+     bisa menambah beberapa MB, sementara apk-artwork hanya menyimpan
+     parameter aksi.
+  5) Patch tidak pernah dihapus saat undo/redo; cabang redo yang dibuang
+     tetap ada di file.
+  6) Resolusi patch mengikuti kanvas penuh, bukan resolusi video. Kanvas
+     4K/8K membuat patch 4-8x lebih besar dari kebutuhan timelapse 1080p/
+     1920.
+  [HIPOTESIS] Patch adalah kontributor terbesar pada karya yang banyak
+  fill/filter/liquify/transform. Pada karya yang hanya goresan kuas, yang
+  dominan adalah Brush + Stroke + Base (bila artwork lama).
+  [KURANG-YAKIN] Proporsi pasti belum diukur per jenis karya. Perlu
+  instrumen hitung byte per event.
+
+3.3 Base: biaya sekali di awal yang bisa mengejutkan
+----------------------------------------------------
+[FAKTA-PHILIA] `set_stroke_log`:
+  - `fresh = log.bytes() == 0`; hanya bila fresh:
+      * `stroke_log_doc::snapshot(doc)` -> Event::Doc;
+      * `log_base_due = fresh`; `log_base()`.
+  - `log_base` menunggu tidak ada stroke terbuka dan tidak ada piksel
+    tertunda; memanggil `flush()`; untuk SEMUA layer piksel dalam dokumen:
+      * `canvas.read_layer(gpu, id)` membaca SELURUH layer (RGBA8 penuh);
+      * `changed_part([0,0,w,h], Some(blank), pixels)` memotong ke
+        non-transparan;
+      * `patch_kept(part, w, h)` PNG/LZ4;
+      * `log.add_base(id, rect, packed)`.
+  [BUKTI] lib.rs:1437-1476,4344-4369.
+
+[ANALISIS] Untuk artwork BARU, semua layer kosong -> Base dilewati
+(kosong). Untuk artwork LAMA yang log-nya belum ada lalu log dinyalakan,
+atau artwork dibuat dengan template berisi, Base langsung menyimpan seluruh
+isi layer. Contoh: 3 layer berisi pada kanvas 2048x2048; tiap layer bisa
+ratusan KB sampai MB setelah kompresi -> log langsung MB di pembukaan
+pertama. Ini bukan pertumbuhan per goresan, tapi menjelaskan "tiba-tiba
+besar". Catatan: log yang dimulai dari artwork kosong tidak membayar Base.
+
+3.4 Brush file
+--------------
+[FAKTA-PHILIA] `brush_file_bytes` memanggil `brushfile::write_to` dengan
+gambar shape PNG, grain PNG bila ada, preview PNG, parameter kuas.
+`log_brushes_due` memanggilnya saat kuas baru muncul di sesi; fingerprint
+FNV-1a 64-bit membandingkan file dengan yang sudah ada di log:
+  - belum ada fingerprint sama -> Event::Brush berisi file penuh;
+  - sudah ada -> Event::BrushSame (8 byte field + overhead), kecil.
+`log_brushes` di memori menyimpan maksimal 32 kuas; bila lebih, yang lama
+dibuang dari cache memori; pemakaian lagi akan memunculkan BrushSame
+(fingerprint tetap dicek terhadap `log_brush_files`).
+  [BUKTI] lib.rs:1530-1545,4199-4220; brush_files.rs:38-56,78-118,881-898;
+  stroke_log.rs:538-541,568-588.
+[ANALISIS] Kuas dengan grain/full image besar (misal 1024x1024 PNG) bisa
+ratusan KB per kuas. Karena dedup benar, biaya ini muncul sekali per kuas
+per artwork; pindah-pindah 10 kuas ber-grain tetap menambah beberapa MB.
+Preview PNG ikut tersimpan padahal tidak dipakai replay (hanya untuk
+tampilan); ini kandidat penghematan. [KURANG-YAKIN] Ukuran nyata tiap kuas
+belum diukur.
+
+3.5 Sampel goresan
+------------------
+[FAKTA-PHILIA] Semua sampel yang lolos ke `remember_input` disimpan:
+  - `add_samples` mengambil semua `PenSample` dari Android (satu panggilan
+    bisa berisi batch), mengubah ke kanvas, lalu `remember_input`;
+  - `remember_input` menambahkan SEMUA sampel finite ke `drawn_samples`;
+  - `remember_last_stroke` memindahkan `drawn_samples` ke Record;
+  - encoder menulis 7 varint delta per sampel tanpa kompresi.
+  [BUKTI] core/lib.rs:4104-4176; quickshape.rs:465-497,562-575,1009-1030;
+  stroke_log.rs:163-197.
+[ANALISIS] Laju sampel menentukan pertumbuhan: pena/touch 120-240 Hz
+menghasilkan 120-240 sampel/detik; 10 menit menggambar terus (misal 600
+detik x 120 Hz = 72.000 sampel) kira-kira 0,9-1,5 MB hanya dari sampel,
+belum meta dan patch. Goresan yang sangat lambat tapi banyak titik juga
+mahal. Tidak ada penipisan titik yang berdekatan, tidak ada batas jumlah
+sampel per goresan (MOST_SAMPLES=1<<20 hanya batas keamanan baca).
+[HIPOTESIS] Untuk sebagian pengguna, keluhan "cepat membesar" bisa berasal
+dari kebiasaan brush yang menghasilkan banyak sampel + beberapa patch besar.
+
+3.6 Change dokumen
+------------------
+[FAKTA-PHILIA] `stroke_log_doc::diff`:
+  - field top-level yang berbeda disalin;
+  - field yang hilang dicatat;
+  - urutan layer bila berubah dicatat;
+  - tiap layer yang baru/berbeda dimasukkan SELURUH objek JSON-nya ke
+    `set`.
+  [BUKTI] core/stroke_log_doc.rs:60-105.
+[ANALISIS] Perubahan kecil (opacity, visibility, nama layer) menyimpan
+seluruh JSON layer itu (nama, blend, mask, dll.). Biasanya puluhan-ratusan
+byte, tapi bila layer JSON membawa data besar (misal mask/teks panjang)
+bisa membengkak. [KURANG-YAKIN] Besar JSON layer nyata untuk semua jenis
+layer belum diukur; perlu cek struct Document/Layer.
+
+3.7 Log tidak pernah dipadatkan
+-------------------------------
+[FAKTA-PHILIA] `Log::write` hanya `OpenOptions::create(true).append(true)`
+lalu `write_all`; tidak ada kompaksi, rotasi, atau batas ukuran. Undo/redo
+hanya menambah 9 byte tanda. `step_groups` menghitung ulang langkah aktif
+saat dibaca, tetapi byte langkah mati tetap di file. `set_stroke_log` tidak
+membaca ulang langkah untuk membuang yang mati; hanya menambah.
+  [BUKTI] stroke_log.rs:515-614,450-505; lib.rs:4344-4369.
+[ANALISIS] Karya yang sering undo/redo atau bereksperimen dengan fill/
+filter akan menyimpan semua percobaan yang sudah dibatalkan. Ini beda
+dengan apk-artwork yang punya operasi pembersihan data aksi (lihat 3.9).
+
+3.8 Efek samping log besar ke performa
+--------------------------------------
+[FAKTA-PHILIA] `Log::read()` melakukan `std::fs::read` seluruh file dan
+`read_all` parse semua event + checksum:
+  - dipanggil `Log::brushes()` saat set_stroke_log (membuka artwork);
+  - `Log::next_brush()` memanggil `self.read()` lagi;
+  - `stroke_log_strokes()` memanggil `log.read()` setiap kali;
+  - `strokeLogSizeText()` memanggil `strokeLogStrokes()` (lewat UI menu)
+    dan membaca file; `stroke_log_bytes()` juga memanggil `log_patches()`
+    lalu metadata file.
+  [BUKTI] stroke_log.rs:573-623; lib.rs:4353,4372-4385;
+  CanvasViewModel.kt:6372-6383.
+[ANALISIS] Log beberapa MB tidak masalah untuk ukuran, tetapi parse ulang
+setiap kali menu/status dibuka bisa membuat UI tersendat, dan membuka
+artwork melambat. Replay juga membaca seluruh log + decode semua patch
+sekaligus di awal (`open_stroke_replay` -> Log::read -> Replayer::new),
+jadi waktu buka Replay bertambah dengan ukuran log dan jumlah Base/patch.
+[FAKTA-PHILIA] open_stroke_replay mem-parse semua event dan Base langsung
+diterapkan; bila base layer banyak dan berat, bisa ditolak (refused) atau
+mengambil waktu lama. [BUKTI] stroke_replay.rs:562-623.
+
+3.9 Pembanding: cara apk-artwork menyimpan data timelapse
+---------------------------------------------------------
+[FAKTA-APK] apk-artwork tidak menyimpan piksel patch untuk tiap operasi.
+Setiap langkah adalah ActionFragment (protobuf) yang membawa objek aksi:
+  - DrawLine/DrawPoint untuk goresan: titik, tekanan, sudut, brushType,
+    layerId, lineType, seed, dll. (data titik, bukan gambar).
+  - Aksi layer/filter/transform/liquify/fill/teks membawa parameter
+    operasinya (tipe filter, nilai transform, dll.) sehingga diputar ulang
+    dengan menghitung ulang di GL.
+  - Kuas disimpan terpisah di BrushData map brushInfos dan dirujuk lewat
+    id/penId, bukan disalin tiap goresan.
+  - Aksi foto (PlacePhotoAction) adalah pengecualian yang memang membawa
+    data gambar; jadi bukan berarti nol byte gambar sama sekali.
+  - Sebelum disimpan, PaintView.clearNoUseDataInAction membuang field
+    protobuf yang tidak perlu (misal data parent/clip mask pada
+    MoveItemsAction/ReleaseGroupAction/GroupHideShowActionV2).
+  - ReplayManager.o000OoO() membersihkan redoUndoActions/allActions/
+    otherReplayActions pada builder data & autosave, menyalin brushInfos,
+    lalu menghapus pdata.dat pada kondisi tertentu.
+  [BUKTI] timelapse.txt bagian 3.1-3.5; apk-artwork/smali_classes4/
+  net/huanci/paintlib/views/PaintView.smali:5571-5607;
+  net/huanci/paintlib/manager/ReplayManager.smali:19792-19882;
+  net/huanci/paintlib/model/ActionFragmentModel.smali:43 (skema proto);
+  net/huanci/paintlib/manager/OooO0O0.smali:1010-1065;
+  net/huanci/paintlib/manager/ReplayManager$OooOOO0.smali:38-352.
+[ANALISIS] Perbedaan kunci:
+  - Philia: operasi berat = simpan piksel hasil (Patch). Pesan/data aksi
+    kecil tidak disimpan, jadi replay tidak perlu menghitung ulang, tetapi
+    log membengkak dan replay hanya menempel gambar.
+  - apk: operasi berat = simpan parameter aksi; replay menghitung ulang di
+    GL. Log lebih ringan untuk operasi berat (kecuali foto), tetapi replay
+    harus mendukung banyak jenis aksi (98 kelas) dan bisa salah jika
+    parameter/keadaan tidak lengkap.
+  - Kuas: keduanya dedup (Philia fingerprint file kuas; apk map brushInfos).
+    Philia menulis file kuas utuh termasuk gambar PNG; apk menyimpan data
+    kuas di map terpisah.
+[KURANG-YAKIN]
+  - Ukuran byte nyata per goresan di apk-artwork belum diukur (tidak ada
+    APK berjalan). Yang pasti: DrawLine berisi data titik, bukan gambar,
+    dan operasi non-goresan berparameter.
+  - Apakah paint.dat apk-artwork diberi kompresi tambahan di luar protobuf
+    belum terbukti dari potongan smali yang dibaca (lihat timelapse.txt
+    3.3).
+  - Seberapa agresif apk memangkas riwayat saat undo/redo di memori belum
+    dilacak penuh. [KURANG-YAKIN].
+
+4. ANALISIS KELICINAN PUTAR DAN VIDEO
+=====================================
+4.1 Jalur frame lama: choppy karena sampling 1,2 detik
+------------------------------------------------------
+[FAKTA-PHILIA] `frameGapMs = 1_200L`. `recordFrame()` dipanggil setelah
+perubahan (misal selesai goresan); bila belum 1,2 detik sejak frame
+terakhir, ia menjadwalkan coroutine delay sisa waktu; bila perubahan baru
+datang sebelum itu, `frameLater` yang sudah ada tidak diganti; frame terakhir
+diambil saat `recordFrame(now=true)` (misal meninggalkan artwork).
+  [BUKTI] CanvasViewModel.kt:6428-6483,4542.
+[ANALISIS] Efek pada putar 30 fps:
+  - Frame berubah paling cepat tiap 1,2 detik. Bila pengguna menggambar
+    cepat (banyak goresan dalam 1,2 detik), semua perubahan digabung jadi
+    satu frame. Video memutar tiap frame selama 1/30 detik -> 36 frame
+    video identik berturut-turut sebelum gambar berubah.
+  - Terlihat seperti slideshow, bukan goresan yang tumbuh. Ini konsisten
+    dengan keluhan "kurang smooth" dibanding apk-artwork.
+  - Core juga membuang frame yang identik (hash sama) -> tidak menambah
+    kehalusan, hanya menghemat file.
+  [BUKTI] TimeLapseUi.kt:78-83 (delay per indeks frame); core/timelapse.rs:
+  440-476.
+[FAKTA-PHILIA] Ekspor lama:
+  - `timeLapsePicks` untuk video berdurasi tertentu: easing (awal lebih
+    lambat, akhir mendekati real-time), frame terakhir 21 dipertahankan;
+    tanpa durasi: semua frame dipakai.
+  - fps tetap 30; resolusi 1080/2K/4K; bitrate = w*h*bitsPerPixel;
+    encode CPU Bitmap + YUV; intro 50 frame animasi hasil akhir.
+  [BUKTI] core/timelapse.rs:224-286; TimeLapse.kt:293-465;
+  VideoWriter.kt:193-241.
+[ANALISIS] Bahkan dengan easing, sumbernya tetap frame tiap 1,2 detik.
+Kehalusan tidak bisa melebihi kepadatan rekaman. Perbaikan utama jalur lama:
+kecilkan frameGapMs (misal 100-200 ms) atau ganti ke jalur stroke log, dan
+naikkan fps/streamline encoding. Mengganti ke stroke log adalah arah yang
+lebih setara dengan apk-artwork karena apk merekam aksi, bukan gambar.
+
+4.2 Jalur stroke log: loop replay layar (ReplayScreen.kt)
+---------------------------------------------------------
+[FAKTA-PHILIA] Loop di ReplayScreen.kt:59-100:
+  - satu coroutine di Dispatchers.Default;
+  - tiap iterasi:
+      1) cek `seek`; bila mundur, tutup replay dan `openStrokeReplay(path)`
+         ulang (baca+parse seluruh log, bangun ulang Base);
+      2) bila playing: `at = min(at + speed, total)`; speed = 1,2,4,8;
+      3) `advance(at)` memutar part sampai target;
+      4) bila `gone != drawn`: `picture(1600)` -> komposit GPU + readback,
+         lalu `Bitmap.createBitmap` + copyPixelsFromBuffer + set state;
+      5) `delay(33)`.
+  [BUKTI] ReplayScreen.kt:59-100; stroke_replay.rs:281-318,650-672.
+[ANALISIS] Sumber stutter:
+  1) Periode nyata = waktu kerja + 33 ms. Bila advance + picture > 33 ms
+     (sangat mungkin di kanvas besar / banyak layer / 1600 px readback),
+     fps turun dan jeda antar frame tidak rata. Tidak ada penghitung waktu
+     dinding atau pengejaran target.
+  2) `flush()` per part (tiap 4 sampel). Untuk goresan panjang, itu puluhan
+     sampai ratusan render penuh; setiap render bisa memakan beberapa ms
+     sampai puluhan ms di GPU/mobile.
+  3) `picture(1600)` memanggil komposit ulang seluruh layer lalu membaca
+     balik RGBA ke CPU dan membuat Bitmap baru. Alokasi Bitmap per update
+     memicu GC; GC di tengah loop menambah jeda.
+  4) `speed` kelipatan 2 melompati 1,2,4,8 part per iterasi; di x8 satu
+     iterasi memutar 8 part = 32 sampel sekaligus, lalu satu picture.
+     Gerakan jadi melompat per 32 sampel, bukan halus per frame.
+  5) Saat seek maju, `advance(at)` memproses semua part yang tertunda
+     sekaligus; saat seek mundur, replay dibuka ulang dari nol dan memutar
+     ulang sampai titik target (kecuali target 0). Ini berat dan bisa
+     membuat UI terasa macet.
+  6) Session replay berbagi GPU dengan session artwork (bila dibuka dari
+     dalam kanvas): budget layer dipotong /3, layer bisa diparkir
+     terkompresi lalu diunggah ulang -> tambah lambat.
+     [BUKTI] stroke_replay.rs:593-598.
+  7) `picture(1600u)` memakai batas sisi 1600 untuk thumbnail; di layar
+     ponsel resolusi ini sudah lebih dari cukup, tetapi biaya komposit +
+     readback tetap penuh.
+[KURANG-YAKIN] Berapa ms nyata per frame di perangkat belum diukur. Semua
+poin di atas adalah analisis kode; perlu profiling log waktu di
+`advance`, `flush`, `picture`, dan interval antar frame.
+
+4.3 Jalur stroke log: ekspor video (StrokeVideo.kt + VideoWriter.kt)
+---------------------------------------------------------------------
+[FAKTA-PHILIA] Alur per frame di StrokeVideo.make:
+  - `steps = replay.steps()` = total PART (bukan jumlah goresan);
+  - `length = (steps / 30 / speed()).coerceIn(3,300)`; parameter `seconds`
+    yang dikirim UI tidak dipakai (hanya muncul di log "asked $seconds");
+  - `fps = TimeLapse.FPS` = 30; frames = length*30; hold = min(30, frames/6);
+  - target per frame = ceil(n * steps / moving), jadi makin banyak part
+    per frame bila video dipersingkat;
+  - `advance(target)`; bila ada part yang diputar sejak frame lalu:
+      * `picture(max(w,h))` -> komposit GPU + readback RGBA;
+      * Bitmap sumber baru + copyPixelsFromBuffer;
+      * canvas.drawColor(WHITE) + drawBitmap scaling FILTER_BITMAP (CPU);
+      * frame.getPixels ke IntArray;
+  - VideoWriter menulis frame lewat input ByteBuffer MediaCodec:
+      * `Yuv.write` konversi RGBA->YUV di CPU per frame;
+      * `codec.queueInputBuffer` + `drain` sinkron tiap frame.
+  [BUKTI] StrokeVideo.kt:39-91; VideoWriter.kt:121-260 (terutama 193-241);
+  core/stroke_replay.rs:629-672.
+[ANALISIS] Dampak ke halus/cepat:
+  1) Satu frame video memuat readback GPU + alokasi Bitmap + scaling CPU +
+     getPixels + konversi YUV CPU. Semua terjadi SEBELUM encoder menerima
+     frame; tidak ada pipelining. Untuk HD 1920, data RGBA ~14,7 MB per
+     frame (untuk kanvas 1920x1920; 4 byte x 3,7 juta piksel) dan
+     konversi YUV menyentuh semua piksel. Ini jauh lebih berat daripada
+     apk-artwork yang menggambar tekstur GL ke Surface encoder.
+  2) fps tetap 30, sedangkan apk-artwork bisa sampai 120 fps untuk rekaman
+     panjang. Banyak langkah per frame pada durasi pendek membuat perubahan
+     besar melompat antar frame.
+  3) Pemetaan waktu tidak memakai waktu asli (`time_ms`). Rumus memakai
+     asumsi 1 part = 4 sampel = 1/30 detik drawing, sehingga:
+       - pena 240 Hz menghasilkan 2x lebih banyak part per detik daripada
+         pena 120 Hz; durasi video berubah mengikuti kepadatan sampel,
+         bukan lama menggambar;
+       - jeda/berhenti saat menggambar tidak tercermin;
+       - easing seperti time_lapse_picks tidak ada; hanya hold akhir.
+  4) Parameter `seconds` diabaikan; UI memanggil dengan 30 tetapi panjang
+     final ditentukan steps/speed. Ini membingungkan dan bisa membuat
+     video pendek/panjang tak sesuai pilihan.
+  5) `check = false` pada ekspor stroke log (tidak ada verifikasi frame);
+     bukan masalah kehalusan, tapi kualitas tidak diperiksa.
+  6) Kuota memori: picture() mengomposit semua layer dan readback; pada
+     kanvas besar, memori puncak tinggi (RGBA penuh + bitmap + YUV).
+[KURANG-YAKIN] Apakah `seconds` sengaja diabaikan atau bug belum jelas dari
+komentar; kode hanya mencatat "asked $seconds" lalu memakai length dari
+steps/speed. [FAKTA-PHILIA] Perilaku kode jelas; niat desainnya kurang yakin.
+[FAKTA-PHILIA] `StrokeVideoExportDialog` hanya mengatur HD/Standard dan
+slider compression (speed()); kualitas/bitrate memakai TimeLapseSettings
+artwork (default resolusi 0, kualitas 1, HEVC false), tetapi MIME dipaksa
+AVC. [BUKTI] android/ui/StrokeVideoExport.kt:16-35;
+StrokeVideo.kt:46-47,63; TimeLapse.kt:25-33.
+
+4.4 Pembanding: mesin replay/ekspor apk-artwork
+-----------------------------------------------
+[FAKTA-APK] Kecepatan replay layar:
+  - `ReplayManager.o000o00o(speed)` menyimpan speed, menghitung `OooOo00`
+    = (speed*4-3)*3, dan `OooOOo` (jeda per tick) =
+    max(1, floor(16.0 / speed)) ms. Jadi speed 1 -> 16 ms, speed 2 -> 8 ms,
+    speed 4 -> 4 ms, speed 8 -> 2 ms, speed 16 -> 1 ms.
+  - Penjadwal `o0000oOO()` memilih runnable sesuai jenis aksi (Move/
+    Deform, Liquify, Filter, atau aksi biasa), lalu mem-post dengan
+    `postDelayed(runnable, OooOOo)` pada Handler utama, ATAU
+    `PaintView.queueEvent(runnable)` bila replay lewat GL thread. Saat
+    ekspor aktif (encoder tidak null), jeda dipaksa 1 ms dan memakai
+    queueEvent.
+  - Runnable tick `ReplayManager$OooOOO0.run()` mengambil satu aksi
+    berikutnya, memanggil `o000O0o(any,false)`, dan menjadwalkan tick
+    berikutnya; bila GL context tidak valid, tunggu 300 ms lalu coba lagi.
+  - Ada animasi khusus untuk opacity layer (`ChangeLayerOpacity` memakai
+    ValueAnimator + postDelayed) dan langkah gerak/deformasi/liquify/
+    filter yang diproses bertahap, bukan satu lompatan.
+  [BUKTI] ReplayManager.smali:10905-11095,20026-20075;
+  ReplayManager$OooOOO0.smali:38-352;
+  ReplayManager$OooO0OO$OooO00o.smali:239-324;
+  ReplayManager.smali:11630 (ValueAnimator).
+[ANALISIS] Kehalusan apk berasal dari:
+  - tick tetap berbasis waktu (16/speed ms) di thread utama/GL, tidak
+    tergantung berat render karena render dilakukan GLSurfaceView;
+  - kecepatan putar bisa sangat tinggi (jeda minimum 1 ms) tanpa memanggil
+    readback CPU;
+  - animasi antar-state untuk properti tertentu.
+
+[FAKTA-APK] Ekspor video:
+  - Kompresi 0..1 -> speed = round(30*c + 2) = 2..32x.
+  - Resolusi: GAOQING target 1920, BIAOQING target 1080; bila target >1080
+    dibatasi min(target, sisi pendek layar * 4/3), lantai 720; rasio kanvas
+    dinormalkan 0.5..2.0; ukuran akhir disesuaikan alignment codec (min 16)
+    dan ukuran yang didukung.
+  - Bitrate = clamp(3 * w * h, min..max codec); frame-rate = fps; GOP 1
+    detik (i-frame-interval = fps).
+  - fps dipilih dari kapabilitas codec untuk ukuran tsb:
+      * wiggly draw true -> 10 fps;
+      * false -> dua kandidat 120 (tinggi) dan 24 (rendah), dijepit
+        kapabilitas codec;
+      * faktor f = clamp((c+1) * sqrt(jumlahAksi / 3000), 1, 4);
+        t = (f-1)/3; fps = round(fpsTinggi*t + fpsRendah*(1-t));
+    jadi rekaman pendek/sedikit aksi ~24 fps, rekaman panjang ~120 fps
+    (bila codec mendukung).
+  - Encoder: MediaCodec.createEncoderByType("video/avc") H.264;
+    COLOR_FormatSurface (0x7f000789); MediaMuxer MP4; HandlerThread
+    "elgCodec"; PTS memakai eglPresentationTimeANDROID.
+  - Alur frame: PaintView.renderCanvas saat mode ekspor mengantrekan
+    lambda; tiap pass render (interval 1) mengirim 1 frame lewat
+    ReplayManager.o0000oo0(layer): glFinish, PTS += ceil(1e9/fps);
+    encoder OooOo0O memposting ke Handler elgCodec; renderer EGL
+    (o00O0OO0.OooO0O0) menggambar tekstur layer ke EGL window surface
+    milik input Surface MediaCodec, set PTS, eglSwapBuffers; setelah itu
+    MediaCodec output dikuras ke MediaMuxer.
+  - Saat mulai: requestRenderForce() mengirim 1 frame; saat selesai:
+    requestRenderForce(true) mengirim 6 frame akhir identik.
+  - Preview GIF dihentikan sebelum ekspor; setExportPaintingVideo(true)
+    menyalakan mode ekspor.
+  [BUKTI] ReplayManager$OooO.smali:80-536 (80,89,125-179,245-317,
+  375-478,489-536); ReplayManager.smali:11097-11110,11133-11190,
+  19583-19755,20120-20140; o00o0o0o/o00O0O0.smali:488-884 (alignment,
+  ukuran, bitrate), 884-998 (OooOo0O), 998-1134 (drain/muxer),
+  1134-1356 (encoder/format);
+  o00o0o0o/o00O0OO0.smali:431-1131 (render; 1108 PTS, 1115 swap);
+  o00o0o0o/o00O0O0$OooO00o.smali:54-175.
+[ANALISIS] Perbedaan paling penting untuk video halus dan cepat:
+  - apk: GPU menggambar langsung ke Surface MediaCodec; CPU hanya mengatur
+    encoder/muxer. Tidak ada readback piksel, tidak ada Bitmap, tidak ada
+    YUV CPU.
+  - Philia StrokeVideo: GPU->CPU readback -> Bitmap baru -> Canvas CPU ->
+    getPixels -> YUV CPU -> ByteBuffer encoder. Setiap frame beberapa
+    salinan penuh gambar.
+  - apk: fps adaptif 24..120; Philia: tetap 30.
+  - apk: bitrate 3 bit/piksel; Philia: TimeLapseSettings bitsPerPixel
+    (default kualitas 1 = 4 bit/piksel; lihat core/timelapse.rs:205-215).
+  - apk: durasi/kecepatan dari kompresi + jumlah aksi; Philia dari jumlah
+    part /30 /speed, seconds diabaikan.
+[KURANG-YAKIN] Apakah di dalam satu aksi DrawLine apk menggambar titik
+demi titik dalam beberapa tick, atau seluruh goresan sekaligus dalam satu
+tick, belum dilacak tuntas dari smali `o000O0o` (cabang DrawLine sangat
+panjang). Yang jelas: tick antaraksi ~16/speed ms, sehingga satu goresan
+muncul dalam satu langkah waktu kecil; untuk video, frame diambil per pass
+render ekspor. Jangan mengklaim apk menganimasikan tiap titik tanpa bukti.
+
+4.5 Tabel perbandingan ringkas
+------------------------------
+Aspek                  | Philia sekarang            | apk-artwork
+-----------------------+-----------------------------+-----------------------------
+Sumber timelapse       | frame JPEG tiap 1,2 dtk DAN | ActionFragment protobuf:
+                       | stroke log (dua dunia)      | titik goresan + parameter
+Operasi non-goresan    | Patch piksel RGBA terkompresi| parameter aksi, dihitung
+                       | (bisa besar)                | ulang di GL (kecuali foto)
+Ukuran per goresan     | meta 123 B + semua sampel   | data titik DrawLine
+                       | (7 varint/sampel)           | + rujukan brush
+Kuas                   | file kuas utuh (PNG shape/  | map brushInfos, dirujuk id
+                       | grain/preview), dedup hash  |
+Undo/redo              | 9 B mark; data tetap       | RedoUndoMsg; ada reset/
+                       | (append-only)               | pembersihan daftar replay
+Log compaction         | tidak ada                   | o000OoO reset list,
+                       |                             | clearNoUseDataInAction
+Replay layar           | loop delay(33) + 4 sampel  | tick 16/speed ms, GL
+                       | per flush + picture(1600)   | thread, ValueAnimator utk
+                       | readback ke Bitmap          | opacity; sub-tick utk Move/
+                       |                             | Liquify/Filter
+Export video           | GPU readback -> Bitmap CPU | GPU EGL langsung ke input
+                       | -> YUV CPU -> ByteBuffer    | Surface MediaCodec
+FPS video              | 30 tetap                    | 24..120 (atau 10 wiggly),
+                       |                             | dijepit codec
+Durasi/kecepatan       | parts/30/speed; seconds     | speed 2..32x dari slider
+                       | diabaikan                   | kompresi + jumlah aksi
+Resolusi               | HD 1920 / Std 1080, fit 16  | 1920/1080, clamp layar,
+                       |                             | min 720, alignment codec
+Bitrate                | w*h*bitsPerPixel (default   | clamp(3*w*h, codec range)
+                       | 4 bpp = kualitas 1)         |
+Frame awal/akhir       | frame 0 kosong, hold akhir  | 1 frame awal, 6 frame
+                       | min(30, frames/6)           | akhir identik
+Pemeriksaan video      | check=false untuk stroke    | tidak ada readback check
+                       | log                         | frame; listener hasil
+
+5. USULAN PERBAIKAN (BELUM DIKERJAKAN)
+======================================
+Urutan prioritas berdasarkan dampak ke dua keluhan.
+
+5.1 Perbaikan ukuran stroke log
+-------------------------------
+P0-1. Ganti Patch piksel untuk operasi yang bisa dideskripsikan parameter.
+  [USULAN] Untuk tiap operasi non-goresan, catat event parameter (tipe,
+  nilai, seed, layer, dst.) yang bisa dieksekusi ulang di replay, seperti
+  apk-artwork. Patch piksel hanya jadi cadangan untuk operasi yang tidak
+  punya deskripsi murah (misal teks dari font sistem yang tidak stabil,
+  plugin layer, merge kompleks). Dampak: fill/filter/transform/liquify
+  berhenti menulis MB piksel.
+  Implementasi minimum tanpa mengubah format terlalu banyak:
+    - tambah Event::Op { name, params_bytes } (varian baru di stroke_log);
+    - replay: jalankan operasi yang sama lewat API core (filter, fill,
+      transform) menggunakan snapshot dokumen yang sudah ada; atau
+    - tahap awal: untuk operasi yang belum bisa, tetap Patch tetapi
+      perkecil (lihat P0-2..P0-4).
+
+P0-2. Perbaiki Patch agar tidak menyimpan seluruh rect bila sebelum tidak
+  diketahui, dan kompres lebih kuat.
+  [USULAN]
+    - Pastikan `step_before` selalu mendapat snapshot untuk rect yang
+      dinotifikasi (samakan rect StepNote dengan Snapshot rect undo; bila
+      beda, potong snapshot ke rect StepNote alih-alih mengembalikan None).
+    - Bila before tetap tidak ada, jangan simpan seluruh rect mentah:
+      simpan mask/diff packed (xor dengan before bukan pilihan bila before
+      tidak ada; minimal simpan tile 64x64 yang benar-benar berubah, atau
+      pakai dirty rect dari operasi, bukan rect undo penuh).
+    - Untuk kompresi, PNG `Compression::Fast` diganti `Balanced` atau
+      adaptif (coba Fast vs Balanced, pilih lebih kecil; CPU saat menulis
+      patch lebih murah daripada ukuran file). Evaluasi codec yang sudah
+      ada di proyek; jangan tambah dependensi baru tanpa izin.
+    - Simpan patch pada resolusi kanvas? Tetap resolusi kanvas untuk
+      replay benar, tetapi karena patch sudah dipotong ke area berubah,
+      biaya area kecil.
+  [HIPOTESIS] Kombinasi P0-2 bisa memangkas patch 30-70% untuk operasi
+  area kecil; untuk filter seluruh kanvas bertekstur tetap besar sampai
+  P0-1 dikerjakan.
+
+P0-3. Pemadatan log (compaction) dan kebijakan batas.
+  [USULAN]
+    - Saat artwork disimpan/ditutup atau saat log melewati ambang (misal
+      8 MB / 16 MB), tulis ulang log ke file sementara berisi:
+        * Event::Doc dokumen saat ini (atau dokumen pada titik checkpoint);
+        * Base opsional untuk layer yang belum tercakup;
+        * hanya step yang masih AKTIF (hasil step_groups) beserta patch
+          rider-nya, dalam urutan asli; buang step yang di-undo, cabang
+          redo yang dibuang, dan semua Undo/Redo mark;
+        * kuas yang masih dirujuk (Brush ids yang dipakai step aktif) +
+          BrushSame pemetaan ulang id bila perlu; buang kuas tak terpakai.
+    - Ganti file secara atomik; update log_read agar aman terhadap file
+      yang sedang ditulis (tulis .tmp lalu rename).
+    - Tambah batas ukuran + pemberitahuan UI; bila penuh, jangan crash:
+      hentikan logging atau kompak dulu.
+  [ANALISIS] Ini menyelesaikan akumulasi undo/redo dan eksperimen mati.
+  Perlu hati-hati: step aktif bisa bergantung pada Base/Doc; compaction
+  harus mempertahankan Base yang dipakai step aktif (terutama Copy dari
+  layer yang dibuat sebelum log mulai). Karena log Philia selalu mulai
+  dengan Doc + Base layer saat itu, mempertahankan Base untuk layer yang
+  masih ada sudah cukup untuk replay dari awal; jika Doc sudah berkembang,
+  Base awal tetap diperlukan untuk layer lama yang tidak pernah di-Base
+  ulang. Uji dengan replay piksel setelah kompaksi.
+
+P0-4. Kurangi biaya goresan per sampel.
+  [USULAN]
+    - Penipisan sampel saat menyimpan (bukan saat menggambar): simpan
+      sampel bila jarak dari sampel terakhir yang disimpan >= d (misal
+      0,2-0,5 px kanvas) ATAU perubahan tekanan/sudut >= ambang ATAU
+      selang waktu >= T (misal 8-16 ms), plus selalu sampel terakhir.
+      Karena replay menjalankan StrokeBuilder dengan seed sama, kualitas
+      visual perlu diuji; ambang kecil aman untuk kuas presisi.
+      Alternatif: simpan semua tetapi kompres kelompok sampel dengan
+      delta-of-delta; varint sekarang sudah delta, tetapi waktu dan
+      koordinat masih 2-3 byte.
+    - Kurangi meta: banyak float (zoom, rotation, display_scale, input
+      settings) sering sama antar goresan. Buat tabel keadaan (context)
+      yang didedup seperti kuas: Event::Context id + data, goresan merujuk
+      id. Meta per goresan turun dari ~123 B ke ~10-20 B. Ini juga
+      mempercepat replay (tidak set ulang semua pengaturan tiap goresan).
+    - Field yang tidak berubah antar goresan dalam sesi yang sama bisa
+      memakai "same as previous" (flag) di meta.
+  [FAKTA-PHILIA] Saat ini `log_context` selalu menulis 99 byte + 24 byte
+  tetap per goresan tanpa dedup. [BUKTI] lib.rs:1527-1580.
+
+P0-5. Kuas: jangan simpan preview, dan pertimbangkan cache global.
+  [USULAN]
+    - `brush_file_bytes` saat logging memakai penulisan kuas yang sama
+      dengan ekspor file pengguna, termasuk preview PNG yang tidak dipakai
+      replay. Tambah opsi penulisan tanpa preview (atau tanpa gambar yang
+      tidak diperlukan replay) untuk log.
+    - Dedup fingerprint sudah ada; pertahankan. Untuk gambar grain/shape
+      besar, pertimbangkan simpan sekali di log dan rujuk (sudah), serta
+      jangan menulis ulang Brush file bila fingerprint sama (sudah
+      BrushSame).
+    - Evaluasi apakah cukup menyimpan id brush + hash dan mengandalkan
+      pustaka kuas pengguna; risiko: pengguna mengubah/menghapus kuas
+      setelahnya sehingga replay salah. File utuh lebih aman; kompresi
+      gambar PNG di brushfile bisa dipertimbangkan.
+
+P0-6. Change dokumen: delta per field.
+  [USULAN] Di `stroke_log_doc::diff`, untuk layer yang berubah simpan
+  hanya field yang berbeda (path/nilai) alih-alih seluruh objek layer.
+  Format patch saat ini `{top, gone, order, set}`; tambah `layer_delta`
+  berisi daftar {id, fields:{...}, removed:[...]} dan pertahankan `set`
+  untuk layer baru. `apply` menerapkan delta ke layer lama. Ini mengecilkan
+  langkah opacity/visibility/name.
+
+P0-7. Hindari baca ulang seluruh log untuk operasi kecil.
+  [USULAN] Simpan indeks event (offset + tipe + ukuran) di memori atau
+  header cache; `stroke_log_strokes()` dan `brushes()` tidak perlu parse
+  semua payload saat dipanggil berulang. Minimal cache hasil di
+  CanvasSession dan invalidasi saat append. Ini bukan ukuran file, tetapi
+  mencegah UI lambat pada log besar.
+
+5.2 Perbaikan kelicinan
+-----------------------
+P1-1. Jalur frame lama: naikkan kepadatan rekaman atau alihkan.
+  [USULAN]
+    - Turunkan `frameGapMs` dari 1.200 ms ke sekitar 100-250 ms (atau
+      rekam per selesai goresan tanpa throttle), dan/atau jadikan stroke
+      log satu-satunya sumber untuk Replay/Export. Bila frame tetap dipakai,
+      naikkan fps replay/ekspor (30 -> 60) dan lakukan interpolasi halus
+      atau tampilkan pada waktu nyata.
+    - Catatan: memperkecil frameGapMs menambah jumlah JPEG dan ukuran
+      folder (trade-off); jalur stroke log lebih hemat untuk gerakan.
+  [BUKTI] CanvasViewModel.kt:6428; TimeLapseUi.kt:78-83.
+
+P1-2. Replay layar: render di permukaan GL, hindari readback per frame.
+  [USULAN] Idealnya seperti apk-artwork: session replay punya permukaan
+  (GLSurfaceView/TextureView/EGL) yang menampilkan komposit GPU langsung;
+  tiap tick memutar part lalu requestRender, tanpa `picture()` readback.
+  Bila arsitektur sekarang memaksa readback untuk Compose:
+    - pakai buffer ganda (dua Bitmap/ByteBuffer) dan thread pembaca
+      terpisah; jangan alokasi Bitmap baru tiap frame;
+    - hanya readback pada fps tampilan (misal 30/60), bukan tiap part;
+    - gabungkan beberapa part per tick sesuai waktu;
+    - jangan `flush()` per 4 sampel: kumpulkan sampel sampai batas frame
+      (misal 8-16 ms kerja) lalu flush sekali; atau buat `advance_time`
+      yang memutar sesuai cap waktu.
+  [ANALISIS] `flush()` per part + picture readback adalah dua biaya
+  terbesar yang bisa dipisahkan dari loop UI.
+
+P1-3. Pacing berbasis waktu dinding dan timeline.
+  [USULAN] Bangun timeline part dengan cap waktu:
+    - Untuk tiap step/part, kumpulkan `time_ms` dari sampel (sudah ada di
+      log), total durasi tiap goresan; untuk non-goresan tetapkan durasi
+      tetap kecil (misal 1 frame) atau 0.
+    - Kompresi durasi: petakan total durasi asli ke durasi video target
+      (misal 2..32x atau `seconds` yang dipilih). Buat daftar (waktu_mulai,
+      part_akhir) dan di setiap frame cari target part pada waktu frame.
+    - Loop layar memakai `nextFrameAt += 33ms` tetap; setelah kerja,
+      tidur sampai waktu target (bukan delay(33) setelah kerja), dan bila
+      tertinggal lebih dari 1 frame, lompati frame tampilan (jangan
+      memperlambat pemutaran).
+    - Seekbar: simpan checkpoint/snapshot tiap N part (misal tiap 5-10
+      detik) atau izinkan replay mundur dengan membuka ulang hanya bila
+      perlu; tampilkan loading; jangan blokir UI.
+  [FAKTA-PHILIA] `time_ms` sudah tersimpan per sampel
+  (stroke_log.rs:163-197) tetapi saat ini tidak dipakai untuk timing
+  replay/ekspor. Ini bahan yang sudah tersedia.
+
+P1-4. Ekspor StrokeVideo: GPU ke Surface encoder dan fps adaptif.
+  [USULAN]
+    - Tiru pola apk-artwork: render komposit di EGL/GL ke input Surface
+      MediaCodec (COLOR_FormatSurface), atur PTS per frame, swap buffer;
+      CPU hanya mengatur encoder/muxer. Bila platform Android Philia sudah
+      punya jalur ini di VideoWriter/TimeLapse, pakai jalur yang sama;
+      jangan menulis konversi YUV CPU baru bila bisa dihindari.
+    - Bila belum bisa pakai Surface: minimal hilangkan Bitmap per frame,
+      pakai Surface/ImageReader + GPU scaling, atau pindahkan konversi YUV
+      ke GPU; hindari `frame.getPixels` dan alokasi Bitmap sumber tiap
+      frame.
+    - fps: pilih fps yang didukung encoder (24..60/120) mengikuti durasi/
+      jumlah part, seperti apk; jangan kunci 30.
+    - bitrate: pertimbangkan rumus apk `clamp(3*w*h, min..max codec)`;
+      saat ini memakai bitsPerPixel dari pengaturan kualitas (default 4 bpp
+      untuk kualitas 1) dan MIME selalu AVC.
+    - Durasi: hormati parameter `seconds` yang dipilih pengguna; jangan
+      hitung dari `steps/30/speed` dengan `steps` = total part. Bila
+      memakai part, kalikan dengan durasi per part berdasarkan `time_ms`.
+    - Tambahkan hold/akhir dan easing bila perlu, atau spread linear yang
+      benar terhadap timeline; jangan mengandalkan asumsi 120 Hz.
+    - Hindari memutar ulang total bila frame tidak berubah: picture hanya
+      diambil bila ada part yang diputar (sudah ada), tetapi part yang
+      diputar per frame harus dibatasi agar tidak melompat puluhan part
+      pada durasi 3 detik; bila terlalu banyak part, naikkan durasi/fps
+      atau lompati part secara merata dengan kesadaran visual.
+  [BUKTI acuan] apk o00o0o0o/o00O0O0.smali:1134-1356,884-998;
+  o00O0OO0.smali:1108-1115; ReplayManager$OooO.smali:375-478.
+
+P1-5. Jangan berbagi GPU dengan kanvas yang terbuka saat replay/ekspor
+  berat, bila memungkinkan.
+  [FAKTA-PHILIA] open_stroke_replay membagi budget layer /3 bila
+  session asli punya canvas; dari galeri session `alone` sehingga tidak
+  dibagi. [BUKTI] stroke_replay.rs:593-598.
+  [USULAN] Ekspor dari dalam kanvas: tawarkan tutup kanvas dulu atau
+  gunakan budget lebih longgar; dokumentasikan bahwa ekspor dari galeri
+  lebih ringan. Jangan mengorbankan memori sampai OOM.
+
+P1-6. Hapus/rapikan asumsi "4 sampel = 1 part = 1/30 detik".
+  [USULAN] Pisahkan konsep:
+    - `steps()` mengembalikan jumlah STEP (goresan + perubahan) untuk
+      progress/UI;
+    - `parts()` mengembalikan jumlah PART untuk eksekusi;
+    - `advance_to_step` / `advance_time` untuk replay.
+  Saat ini `StrokeReplay.steps()` mengembalikan total part
+  (stroke_replay.rs:629-632) dan dipakai sebagai jumlah "steps" di UI dan
+  log ekspor; ini membingungkan dan membuat rumus durasi bergantung pada
+  kepadatan sampel.
+
+6. RENCANA VERIFIKASI / PENGUKURAN (USULAN)
+===========================================
+Belum ada pengukuran di dokumen ini. Untuk membuktikan perbaikan, ukur:
+
+6.1 Ukuran log (sebelum/sesudah)
+  - Tambah log debug (sementara) saat menulis event: tipe, ukuran payload,
+    ukuran packed, rect, layer, before_available. Kumpulkan pada 3 skenario:
+    (a) 100 goresan kuas sederhana,
+    (b) 20 langkah fill/filter/transform,
+    (c) artwork lama dengan 3 layer berisi lalu log dinyalakan.
+  - Output yang diharapkan: byte per Stroke, per Brush, per Patch, per Base,
+    per Change; persentase dari total.
+  - Pastikan patch setelah kompaksi/pemotongan turun dan replay piksel
+    tetap sama (uji yang sudah ada di stroke_replay.rs tests).
+
+6.2 Kelicinan layar
+  - Log waktu di ReplayScreen: durasi advance, flush, picture, alokasi
+    Bitmap, jeda antar frame. Hitung fps efektif dan jumlah frame >33ms.
+  - Uji di kanvas besar (misal 3000x3000, 10 layer) vs kecil; speed 1x dan
+    8x; buka dari galeri vs dari kanvas.
+  - Target: periode frame stabil ~33ms (atau 16ms bila 60fps) tanpa
+    membaca balik penuh tiap part.
+
+6.3 Kelicinan/kecepatan video
+  - Ukur wall-clock ekspor, jumlah frame, fps sumber, readback/YUV waktu.
+  - Bukti visual: bandingkan video Philia vs apk-artwork untuk rekaman
+    yang sama; cek frame-to-frame perubahan (motion continuity), bukan
+    hanya bitrate.
+  - Uji durasi pilihan 30 detik: pastikan durasi output benar (bug
+    `seconds` diabaikan).
+
+7. DAFTAR KETIDAKPASTIAN (KURANG YAKIN) YANG HARUS DIINGAT AI LAIN
+================================================================
+1. Keluhan "kurang smooth" tidak menyebut jalur mana: ReplayScreen
+   (stroke log), video StrokeVideo, Time-lapse Replay/Export lama, atau
+   preview di layar menggambar. Dokumen ini mencakup semuanya; jangan
+   menganggap satu penyebab pasti tanpa profiling pengguna.
+2. Apk-artwork hanya dibaca statis (smali/XML); tidak dijalankan. Klaim
+   tentang perilaku apk (kehalusan, fps, animasi per aksi) berasal dari
+   kode, bukan dari uji perangkat.
+3. Cabang DrawLine di ReplayManager.o000O0o sangat panjang; granularitas
+   animasi titik per tick belum dilacak penuh. [KURANG-YAKIN].
+4. Ukuran byte nyata per goresan/aksi di apk-artwork tidak diukur.
+5. Apakah paint.dat apk memiliki kompresi tambahan di luar protobuf belum
+   terbukti. [KURANG-YAKIN].
+6. Kebijakan apk memangkas riwayat undo/redo di memori saat runtime belum
+   dilacak penuh; yang terlihat hanya clearNoUseDataInAction dan o000OoO
+   reset list. [KURANG-YAKIN].
+7. Perkiraan ukuran Patch (MB) dan persentase kompresi PNG Fast vs Balanced
+   serta LZ4 belum diukur untuk gambar cat nyata. [HIPOTESIS].
+8. Persentase kontribusi Patch vs Base vs Brush vs Stroke pada
+   pertumbuhan log pengguna nyata belum diukur. [HIPOTESIS].
+9. Niat desain `seconds` diabaikan di StrokeVideo.make belum jelas; kode
+   jelas mengabaikannya (hanya dicatat di log), tetapi apakah itu bug atau
+   keputusan sementara tidak tercatat. [KURANG-YAKIN].
+10. `seconds` di UI: ActionsPanel/Gallery memanggil exportStrokeVideo(30)
+    (ActionsPanel.kt:166-174,477; GalleryScreen.kt:730-733; GalleryDraft.kt:
+    169-173); dialog StrokeVideoLength/LENGTHS ada tetapi alur yang terlihat
+    memakai 30. Karena make mengabaikan seconds, nilai 30 tidak berpengaruh.
+11. Alasan freeze/lag UI saat log besar: `Log::read` parse semua event;
+    belum diukur berapa ms untuk log 10 MB di perangkat. [ANALISIS].
+12. Apakah `set_stroke_log` dipanggil ulang saat artwork ditutup? Di
+    CanvasViewModel hanya terlihat dipanggil saat buka (4992) dan toggle
+    (6273/6276), bukan saat close; jadi logging tetap aktif selama sesi.
+    [FAKTA-PHILIA] [KURANG-YAKIN] apakah core memanggil log_patches saat
+    close/save; setidaknya frame() memanggilnya tiap frame.
+
+8. INDEKS BUKTI UTAMA
+=====================
+PHILIA (HEAD a185d52e6)
+  android/canvas/CanvasViewModel.kt
+    3152-3158  auto buat flag strokes-on artwork baru
+    4542       recordFrame(now=true) saat meninggalkan artwork
+    4984-4992  buka TimeLapse + baca flag + setStrokeLog saat buka
+    6258-6282  state timeLapse/strokeLogOn/changeStrokeLog/strokeLogReady
+    6285-6367  exportStrokeVideo/makeStrokeVideo + ExportRunner + stuck 15 mnt
+    6372-6383  strokeLogSizeText (baca file + strokeLogStrokes)
+    6428-6483  frameGapMs=1200 + recordFrame
+    6518-6593  exportTimeLapse (jalur lama)
+  android/ui/ReplayScreen.kt:44-166 (loop replay layar, delay 33, picture 1600)
+  android/canvas/StrokeVideo.kt:25-95 (LENGTHS, hd, compression, speed, make)
+  android/canvas/VideoWriter.kt:121-260 (writeWith, YUV CPU, drain sinkron)
+  android/canvas/TimeLapse.kt:25-33 (settings), 92-100 (recordFrom),
+    293-465 (export lama, picks, encode, Bitmap/YUV)
+  android/ui/TimeLapseUi.kt:68-135 (replay frame lama 30fps)
+  android/ui/StrokeVideoExport.kt:16-35 (dialog HD/Standard + compression)
+  android/ui/ActionsPanel.kt:310-330,166-174,477 (menu dua jalur)
+  core/lib.rs
+    1437-1476  log_base (baca semua layer, PNG/LZ4, Base)
+    1478-1513  log_patches (changed_part, patch_kept, add_patch/copy)
+    1527-1580  log_context (99 byte per goresan)
+    2916-2918  frame() memanggil log_patches
+    3626-3631  panggil log_brushes_due setelah stroke_begin
+    4199-4220  log_brushes_due (file kuas, fingerprint, BrushSame)
+    4223-4241  log_stroke_step (Undo/Redo mark)
+    4344-4369  set_stroke_log (Doc, Base, brushes)
+    4372-4385  stroke_log_strokes/bytes (Log::read)
+  core/quickshape.rs
+    465-497    logged() Record, meta seed+5 float+context
+    562-575    remember_input menyimpan semua sampel
+    1009-1030  remember_last_stroke -> log_patches + log.append
+  core/stroke_log.rs
+    21-29      format, step posisi/tekanan/sudut
+    116-137    jenis event/bit TYPED
+    163-197    encode Record (7 varint/sampel)
+    236-330    frame_event (framing semua event)
+    445-505    read_all/step_groups/steps/visible
+    515-614    Log (append-only, write, read, bytes, brushes)
+  core/stroke_log_doc.rs:60-105 (diff layer utuh + apply)
+  core/stroke_replay.rs
+    183-210    Replayer, PART_SAMPLES=4, parts_of
+    214-253    new: Bank brush, Doc, Base, steps
+    281-319    lay_part: stroke 4 sampel, flush per part
+    322-350    lay_next: Change/Patch/Copy/Stroke
+    355-414    patch_kept, changed_part, patch_pixels
+    562-624    open_stroke_replay (baca log, sesi, budget/3, Base)
+    629-672    steps=total_parts, advance, picture (readback)
+  gpu/canvas.rs
+    3746-3763  StepPatch
+    9056-9064  note_steps
+    9073-9088  note_copies
+    9096-9156  read_step_notes + step_before
+    12906-12932 push_step: note step non-stroke
+    16593-16630 read_layer_part/read_layer
+  core/project.rs:2956-2978 (png_of Compression::Fast)
+  engine/applz4.rs:344-389 (encode LZ4 greedy)
+  core/brush_files.rs:38-56,78-118,881-898 (brush file + gambar)
+  core/timelapse.rs:30-53,224-286 (frame lama, intro, picks)
+  android/canvas/TimeLapseUi.kt:78-83 (delay 1000/FPS per frame)
+
+APK-ARTWORK
+  smali_classes4/net/huanci/paintlib/manager/ReplayManager.smali
+    10905-11095  o0000oOO penjadwal aksi (postDelayed/queueEvent)
+    11097-11110  o0000oOo (requestRenderForce + o0000O00)
+    11133-11190  o0000oo0 (frame ekspor ke encoder)
+    11754 dst    o000O0o dispatch aksi
+    19583-19755  o000O0o0 selesai replay + 6 frame akhir
+    19792-19882  o000OoO pembersih data replay
+    20026-20075  o000o00o speed -> OooOOo = floor(16/speed)
+    20120-20744  o000o0O0/o000o0OO siapkan urutan replay
+  smali_classes4/net/huanci/paintlib/manager/ReplayManager$OooOOO0.smali:38-352
+    tick replay: 1 aksi per run, retry 300 ms, selesai
+  ReplayManager$OooO.smali:80-536
+    80,89 setExportPaintingVideo/stopPreviewGif
+    125-179 speed = round(30*c+2)
+    245-317 resolusi 1080/1920 clamp layar min 720
+    375-478 fps 24..120 / wiggly 10 + frame interval
+    489-536 encoder EGL + mulai replay
+  ReplayManager$OooO0OO$OooO00o.smali:239,324
+    animasi layer opacity (ValueAnimator + postDelayed)
+  ReplayManager$OooOOO0.smali:38-352
+  smali_classes4/o00o0o0o/o00O0O0.smali
+    488-884   alignment ukuran + bitrate 3*w*h clamp codec
+    884-998   OooOo0O kirim frame ke Handler elgCodec + wait
+    998-1134  drain output MediaCodec -> MediaMuxer
+    1134-1356 encoder Surface + MediaFormat + HandlerThread
+  smali_classes4/o00o0o0o/o00O0OO0.smali:431-1131
+    render EGL ke Surface encoder; 1108 eglPresentationTimeANDROID;
+    1115 eglSwapBuffers
+  smali_classes4/net/huanci/paintlib/views/PaintView.smali:5571-5607
+    clearNoUseDataInAction
+  smali_classes4/net/huanci/paintlib/model/ActionFragmentModel.smali:43
+    skema proto ActionFragment (action, subActionFragments,
+    isDelayAction, rect, pre/afterBoundRect, number, cacheSize,
+    redoUndoType, dll.)
+  smali_classes4/net/huanci/paintlib/manager/OooO0O0.smali:1010-1065
+    ActionManager menambah ActionFragment, setDelayAction,
+    menangani redoUndo/otherReplay actions
+  smali_classes2/... (tidak dipakai sebagai bukti utama)
+
+9. LAMPIRAN: PSEUDOKODE PERBAIKAN YANG BISA DIIMPLEMENTASIKAN AI LAIN
+====================================================================
+9.1 Format event usulan (minimal, kompatibel baca log lama)
+  - Pertahankan semua event lama (Stroke, Undo, Redo, Brush, BrushSame,
+    Change, Doc, Patch, Copy, Base) agar log lama tetap terbaca.
+  - Tambah varian baru dengan kind byte di payload TYPED:
+      CONTEXT_KIND = 8: { id:u32, bytes: Vec<u8> }  // log_context didedup
+      OP_KIND      = 9: { name: String, params: Vec<u8> } // operasi berparameter
+      CHECKPOINT?  // tidak perlu di file; cukup saat kompaksi
+  - Ubah Record.meta versi 3: seed(4) + diameter/opacity/color(20) +
+    context_id(u32) + flag(s) -> ~30 byte, bukan 123 byte.
+  - Encoder/decoder harus tetap membaca meta versi 1/2 lama (made_of
+    sekarang menolak versi selain 2; tambahkan cabang untuk versi 3).
+
+9.2 Dedup context di sesi
+  - Di State: log_contexts: Vec<(u32, hash, Vec<u8>)>, log_context_due.
+  - Saat log_context dipanggil: susun bytes konteks; cari hash yang sama;
+    bila ada pakai id; bila tidak, id baru, antrekan penulisan Context
+    sebelum goresan pertama yang memakainya (tulis sinkron saat stroke
+    end bersama Brush, atau sebelum Stroke).
+  - Saat replay: bank context id -> bytes; begin_replay_stroke membaca
+    context dari bank, bukan dari meta.
+
+9.3 Kompaksi log (rewrite)
+  Algoritma:
+    events = read_all(file)
+    aktif = step_groups(events) // urutan step aktif + rider
+    // 1. Dokumen: pakai Doc terakhir yang berlaku sampai step pertama
+    //    yang masih aktif. Bila step aktif pertama terjadi setelah
+    //    perubahan dokumen yang tidak aktif, dokumen awal tetap Doc awal
+    //    + Change aktif yang diperlukan; cara aman: simpan Doc awal dan
+    //    semua Change yang berada di antara Doc dan step aktif pertama.
+    // 2. Kumpulkan semua step aktif (step + rider) sesuai urutan asli.
+    // 3. Kumpulkan layer Base yang dipakai step aktif:
+    //    - Base awal untuk layer yang ada sebelum step aktif pertama dan
+    //      tidak dibuat oleh step aktif;
+    //    - Copy from layer yang dibuat step aktif tidak butuh Base.
+    // 4. Kumpulkan id kuas yang dirujuk step aktif; tulis Brush untuk
+    //    id yang belum punya definisi (dari event asli) atau BrushSame
+    //    dengan id baru yang dipetakan ulang.
+    // 5. Tulis ke file .tmp dengan urutan: Doc, Base, Brush/Context,
+    //    lalu step aktif (tanpa Undo/Redo mark).
+    // 6. Rename atomik ke strokes.log; pertahankan cadangan .bak sampai
+    //    verifikasi replay berhasil.
+  - Pemicu: ukuran > AMBANG (misal 4 MB) atau jumlah event mati > X,
+    atau saat artwork disimpan/ditutup.
+  - Jangan mengompaksi saat stroke terbuka.
+
+9.4 Timeline replay usulan
+  Data:
+    PartInfo { step_index, part_index, sample_start, sample_count,
+               start_ms, end_ms, is_stroke, kind }
+  Bangun:
+    t = 0
+    untuk tiap step aktif:
+      jika Stroke:
+        durasi asli = max(sample_terakhir.time_ms - sample_pertama.time_ms, 1)
+        // atau pakai time_ms langsung
+        untuk tiap part: start/end proporsional jumlah sampel (atau
+          berdasarkan time_ms sampel di part)
+      selain Stroke:
+        durasi = 1 frame (33ms) atau 0 (diputar pada frame yang sama)
+      t += durasi
+  Pemetaan ke video:
+    total_asli = t; total_video = seconds * fps (dari pilihan pengguna)
+    faktor = total_asli / total_video
+    untuk frame n: waktu_target = n * faktor
+      target_part = indeks part terakhir dengan start_ms <= waktu_target
+    (atau kompresi speed: total_video = total_asli / speed)
+  - Hold akhir: frame terakhir menahan hasil akhir beberapa frame.
+  - Easing opsional seperti time_lapse_picks bila perlu.
+
+9.5 Loop layar usulan
+  next = now
+  selama playing:
+    next += frame_ms (33 atau 16)
+    target = part_at_time(elapsed_play_time * speed)
+    advance(target) // hanya flush sekali di akhir kumpulan part
+    bila frame berubah: gambar ke permukaan (TextureView/GL) atau
+      readback buffer ganda; jangan alokasi Bitmap baru
+    tidur = next - now; bila tidur > 0 delay(tidur); selain itu
+      lompati frame (frame drop) agar tidak melambat
+  - Bila work berat, frame drop, bukan menambah delay.
+  - Saat seek mundur: buka ulang sekali, lalu fast-forward tanpa render
+    (advance tanpa picture) sampai target.
+
+9.6 Ekspor video usulan
+  - Bila memungkinkan, buat encoder dengan COLOR_FormatSurface dan
+    render EGL langsung ke input Surface (pola apk). EGL setup: tampilan
+    dari Surface encoder, renderer menggambar komposit layer ke sana,
+    eglPresentationTimeANDROID(display, surface, PTS), eglSwapBuffers.
+    PTS = frame_index * 1e9 / fps.
+  - Bila tetap ByteBuffer: minimal hapus Bitmap per frame; render
+    komposit langsung ke buffer RGBA, scaling di GPU, konversi YUV
+    di GPU atau minimal buffer reuse; jangan getPixels.
+  - Pilih fps yang didukung codec (misal cari kandidat 60/30, fallback
+    30; atau range 24..120 seperti apk) dan set KEY_FRAME_RATE.
+  - Bitrate: clamp(3*w*h, min..max codec) atau pertahankan opsi kualitas
+    tetapi clamp.
+
+10. DAFTAR CEK CEPAT UNTUK AI BERIKUTNYA
+========================================
+1. Baca ulang bagian 1, 3.2, 3.9, 4.2, 4.3, 4.4 sebelum menyentuh kode.
+2. Jangan mengubah apk-artwork; hanya referensi.
+3. Sebelum menyimpulkan "Patch penyebab utama", ukur dulu byte per event
+   pada log nyata (bagian 6.1).
+4. Untuk perbaikan kelicinan, bedakan jalur frame lama dan stroke log;
+   jangan campur perbaikannya.
+5. Untuk log, mulai dari P0-2 (patch) + P0-3 (kompaksi) + P0-4 (meta/sampel)
+   karena dampaknya paling langsung; P0-1 (op berparameter) paling mirip
+   apk tetapi paling besar pekerjaannya.
+6. Pertahankan kompatibilitas baca log lama; tambah versi event/format
+   jangan hapus varian lama.
+7. Uji replay piksel setelah setiap perubahan format/kompaksi (tes yang ada
+   di core/stroke_replay.rs dan core/stroke_log.rs).
+8. Catat semua angka ukuran/ms yang diukur ke catatan (misal
+   catatan/timelapse-log.md) agar tidak menebak lagi.
