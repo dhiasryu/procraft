@@ -215,6 +215,8 @@ pub(crate) struct Replayer {
     parts_done: usize,
     /// Where the pen last was (canvas pixels), and the zoom and turn (radians) its stroke was drawn at.
     focus: Option<[f32; 4]>,
+    /// When the pen's last sample was drawn (the platform's clock, ms); 0 before the first.
+    pen_time: f64,
 }
 
 /// How many samples of a stroke one part of it has.
@@ -267,7 +269,7 @@ impl Replayer {
             .into_iter()
             .map(|(step, riders)| (step.clone(), riders.into_iter().cloned().collect()))
             .collect();
-        Replayer { bank, doc, steps, next: 0, shown: None, made: Replayed::default(), open: None, parts_done: 0, focus: None }
+        Replayer { bank, doc, steps, next: 0, shown: None, made: Replayed::default(), open: None, parts_done: 0, focus: None, pen_time: 0.0 }
     }
 
     /// How many steps there are to lay.
@@ -317,6 +319,9 @@ impl Replayer {
         let end = (*given + PART_SAMPLES).min(rest.len());
         if let Some((Event::Stroke(record), _)) = self.steps.get(self.next) {
             // (the record's samples are the first, then `rest`: sample `end` is the last given now)
+            if let Some(sample) = record.samples.get(end) {
+                self.pen_time = sample.time_ms;
+            }
             if let (Some(sample), Some(made)) = (record.samples.get(end), made_of(&record.meta)) {
                 self.focus = Some([sample.x, sample.y, made.look.zoom, made.look.rotation]);
             }
@@ -605,6 +610,17 @@ pub struct StrokeReplay {
 
 #[uniffi::export]
 impl CanvasSession {
+    /// The screen's view of the canvas now: the canvas point at the window's middle (x, y), the
+    /// zoom, the turn (radians), and the window's size; empty with no view.
+    pub fn view_now(&self) -> Vec<f32> {
+        let st = self.shared.lock();
+        let (across, down) = st.window_size;
+        let Some(view) = st.view else { return Vec::new() };
+        let middle = procraft_engine::geom::Vec2::new(across as f32 / 2.0, down as f32 / 2.0);
+        let Some(at) = view.screen_to_canvas(middle) else { return Vec::new() };
+        vec![at.x, at.y, view.zoom(), view.rotation(), across as f32, down as f32]
+    }
+
     /// Opens the stroke log kept at `path` to be replayed on a canvas of its own, which shares this
     /// one's GPU; none if the log has no document, its canvas can't be made, or there is no GPU.
     pub fn open_stroke_replay(&self, path: String) -> Option<std::sync::Arc<StrokeReplay>> {
@@ -688,6 +704,11 @@ impl StrokeReplay {
     /// before the first stroke.
     pub fn focus(&self) -> Vec<f32> {
         self.replayer().focus.map_or_else(Vec::new, |f| f.to_vec())
+    }
+
+    /// When the stroke being replayed was drawn, at its last sample laid (see `pen_time`).
+    pub fn pen_time(&self) -> f64 {
+        self.replayer().pen_time
     }
 
     /// How many steps (strokes and changes to the layers) the replay has.
