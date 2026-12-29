@@ -67,3 +67,7 @@
 - Log HP (82 layer 2072×1440): 10,4 dtk = baca 3,4 + padatkan 5,7 + naik GPU 1,1, semuanya berurutan karena `layers_at_once` menghasilkan 1.
 - Sekarang minimal 3 bila tiga layer muat dalam 48 MB; kanvas besar tetap 1. Tambahan RAM hanya selama loading.
 - Perlu diukur ulang di HP (`perf open:` dan `canvas made in`).
+
+## Catatan waktu goresan pertama, dan reset batas memori
+- Log baru `perf touch:` dan `perf stroke:` bila sentuhan atau awal goresan lebih dari 200 ms (percobaan HP: sentuhan pertama 1,3 dtk, sebab belum diketahui). Perilaku tidak berubah.
+- `EPOCH` 2 → 3: batas memori 56% di HP direset ke 100% sekali, karena pemakaian memori sudah jauh turun. Bila masih kehabisan memori, batas turun lagi sendiri.

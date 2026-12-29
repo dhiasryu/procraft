@@ -185,8 +185,10 @@ fn percent(share: u32) -> u32 {
 /// The version of what lowers the ceiling: a fix of what made runs end for their memory makes what
 /// was learnt before it a wrong lesson, so the record is let go once when this is above what
 /// `dir` last held. (2: a composite of the whole picture no longer brings back the layers that
-/// are hidden, which ended runs at 1 GB on a phone of 3 GB and took the ceiling down to a quarter.)
-const EPOCH: u32 = 2;
+/// are hidden, which ended runs at 1 GB on a phone of 3 GB and took the ceiling down to a quarter.
+/// 3: layers in folders and pictures of whole artworks take far less since, which had taken it down
+/// to 56% on that phone.)
+const EPOCH: u32 = 3;
 
 /// The marker in the GPU record's folder of the version the record was made under.
 const EPOCH_MARK: &str = "memory-ceiling-epoch.txt";

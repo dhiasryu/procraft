@@ -3276,6 +3276,9 @@ fn canvas_of_opened(
     made.and_then(|made| made)
 }
 
+/// A stroke slower than this to begin is told in the log, stage by stage.
+const SLOW_STROKE_START: std::time::Duration = std::time::Duration::from_millis(200);
+
 /// How many layers `width` × `height` an artwork being opened holds decoded at once (being
 /// decoded, or waiting to go up): an eighth of the textures' `budget` at most, and no more than a
 /// few readers keep busy. At least [`AT_LEAST`] of layers small enough for them all to take under
@@ -3741,9 +3744,21 @@ impl CanvasSession {
         log_notes::ink_arrived();
         let arrived = std::time::Instant::now();
         self.brush_pictures_ahead(pointer);
+        let pictured = arrived.elapsed();
         let mut guard = self.shared.lock();
+        let held = arrived.elapsed();
         let n = samples.len();
         self.stroke_begin_held(&mut guard, pointer, samples);
+        let all = arrived.elapsed();
+        if all >= SLOW_STROKE_START {
+            log::info!(
+                "perf stroke: {} ms to begin: the brush's pictures {} ms, waiting for the canvas {} ms, beginning {} ms",
+                all.as_millis(),
+                pictured.as_millis(),
+                held.saturating_sub(pictured).as_millis(),
+                all.saturating_sub(held).as_millis()
+            );
+        }
         self.shared.watch_lag(&guard, n, arrived);
         let brushes_due = !guard.log_brushes_due.is_empty();
         drop(guard);
@@ -3881,8 +3896,10 @@ impl CanvasSession {
             return;
         }
         let current = st.doc.current();
+        let from = std::time::Instant::now();
         st.finish_stroke();
         st.settle();
+        let settled = from.elapsed();
         // locked layers, those that don't show (hidden themselves or by a group, or left out
         // while another is shown alone), groups, text layers and plugins' layers their plugins
         // can't take strokes on take no paint
@@ -4037,6 +4054,7 @@ impl CanvasSession {
             Some(shown) => st.begin_fill(shown, &builder, &canvas_samples, style.opacity),
             None => st.filling = None,
         }
+        let made = from.elapsed();
         let Some(canvas) = st.canvas.as_mut() else { return };
         let (style, second) = match laid {
             Some(laid) => laid,
@@ -4070,6 +4088,16 @@ impl CanvasSession {
         // (a fill shown as it grows lays no stamps: the next frame shows its region)
         if fill != Some(lasso_fill::FillShown::Growing) {
             draw_samples(canvas, &mut builder, second_builder.as_mut(), &canvas_samples, &st.doc.stroke_guide(), false);
+        }
+        let all = from.elapsed();
+        if all >= SLOW_STROKE_START {
+            log::info!(
+                "perf stroke: beginning took {} ms: settling the last {} ms, making it {} ms, the canvas's part {} ms",
+                all.as_millis(),
+                settled.as_millis(),
+                made.saturating_sub(settled).as_millis(),
+                all.saturating_sub(made).as_millis()
+            );
         }
         st.stroke = Some(Box::new(builder));
         st.second = second_builder.map(Box::new);

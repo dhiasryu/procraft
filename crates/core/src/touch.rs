@@ -1813,7 +1813,14 @@ impl CanvasSession {
     /// give a pressure does so for [`PEN_PRESSURE_WAIT_MS`]; none coming, it paints from where it
     /// touched, at full pressure.
     pub fn touch_down(&self, id: u64, kind: PointerKind, samples: Vec<PenSample>) -> Vec<TouchCommand> {
-        self.take_input(mail::Input::Down(id, kind, samples))
+        let from = std::time::Instant::now();
+        let commands = self.take_input(mail::Input::Down(id, kind, samples));
+        // (with `perf stroke:`, says whether a slow touch was the stroke's beginning or what came before)
+        let took = from.elapsed();
+        if took >= crate::SLOW_STROKE_START {
+            log::info!("perf touch: a touch going down took {} ms", took.as_millis());
+        }
+        commands
     }
 
     /// A pointer goes down on the canvas, taken as a touch.
