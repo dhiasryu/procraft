@@ -166,7 +166,7 @@ internal fun WatermarkPage(onBack: () -> Unit) {
             }
         }
         Text(
-            "With a watermark, a full-length time-lapse takes longer to export. The recording itself stays clean.",
+            "Time-lapse includes the video made from Replay. With a watermark, a full-length time-lapse takes longer to export. The recording itself stays clean.",
             color = Ak.Normal,
             fontSize = 12.sp,
             modifier = Modifier.padding(horizontal = 6.dp, vertical = 10.dp),

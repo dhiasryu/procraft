@@ -6409,7 +6409,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                     val out = File(folder, "$base.mp4")
                     out.delete()
                     val ok = runCatching {
-                        StrokeVideo.make(s, File(dir, "timelapse/strokes.log"), out, seconds, settings) { now ->
+                        val mark = Watermark.forUse(getApplication(), Watermark.TIMELAPSE)
+                        StrokeVideo.make(s, File(dir, "timelapse/strokes.log"), out, seconds, settings, mark) { now ->
                             done = (now * 100).toInt() / 100f
                             exportStage = "replaying the strokes (${(now * 100).toInt()}%)"
                             !exportCancelled

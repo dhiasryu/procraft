@@ -43,7 +43,7 @@ object StrokeVideo {
      * wasn't made.
      */
     fun make(
-        session: CanvasSession, log: File, out: File, seconds: Int, settings: TimeLapseSettings, going: (Float) -> Boolean,
+        session: CanvasSession, log: File, out: File, seconds: Int, settings: TimeLapseSettings, mark: WatermarkMark? = null, going: (Float) -> Boolean,
     ): Boolean {
         val replay = session.openStrokeReplay(log.path)
             ?: return false.also { AppLog.w("Philia Kanvas", "the stroke log couldn't be opened to be replayed") }
@@ -63,6 +63,9 @@ object StrokeVideo {
         val canvas = Canvas(frame)
         val paint = Paint(Paint.FILTER_BITMAP_FLAG)
         var shown = -1
+        // the frame with the watermark on it, made again only as the picture changes
+        val marked = mark?.let { Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888) }
+        var stale = true
         val started = android.os.SystemClock.elapsedRealtime()
         AppLog.i("Philia Kanvas", "making a ${length}s video (asked $seconds) of $steps replayed steps, ${w}x$h, $frames frames")
         try {
@@ -84,9 +87,17 @@ object StrokeVideo {
                         val (dw, dh) = source.width * scale to source.height * scale
                         canvas.drawBitmap(source, null, RectF((w - dw) / 2, (h - dh) / 2, (w + dw) / 2, (h + dh) / 2), paint)
                         source.recycle()
+                        stale = true
                     }
                 }
-                frame.getPixels(pixels, 0, w, 0, 0, w, h)
+                if (mark != null && marked != null && stale) {
+                    Canvas(marked).apply {
+                        drawBitmap(frame, 0f, 0f, null)
+                        mark.draw(this, w, h)
+                    }
+                    stale = false
+                }
+                (marked ?: frame).getPixels(pixels, 0, w, 0, 0, w, h)
                 true
             }
             val left = replay.leftOut().toInt()
@@ -97,6 +108,7 @@ object StrokeVideo {
             return made != VideoWriter.Made.NONE
         } finally {
             frame.recycle()
+            marked?.recycle()
         }
     }
 }
