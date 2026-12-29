@@ -360,6 +360,19 @@ impl State {
                 _ => Some("adjustment"),
             };
             let filter = self.filters.close();
+            // Color Balance and Curves with nothing selected: the log keeps their settings, not pixels
+            let settings = crate::stroke_log::ADJUSTING.lock().take();
+            let logged = match (name, settings) {
+                (Some("change Color Balance"), Some((kind @ crate::stroke_log::ADJUST_BALANCE, data)))
+                | (Some("adjust Curves"), Some((kind @ crate::stroke_log::ADJUST_CURVES, data))) => Some((kind, data)),
+                _ => None,
+            };
+            *crate::stroke_log::ADJUSTED.lock() = match (name, logged) {
+                (Some(name), Some((kind, data))) if commit && !canvas.has_selection() => {
+                    Some(crate::stroke_log::Adjusted { name, layer: self.doc.current().0, kind, data })
+                }
+                _ => None,
+            };
             if let (true, Some(name)) = (commit, filter.as_deref().or(name)) {
                 canvas.name_next_step(name);
             }
@@ -407,6 +420,41 @@ impl State {
 }
 
 impl CanvasSession {
+    /// Runs a filter the stroke log kept as its settings over `layer` again (see
+    /// [`crate::stroke_log::Event::Adjust`]).
+    pub(crate) fn replay_adjust(&self, layer: procraft_engine::document::LayerId, kind: u8, data: &[u8]) -> bool {
+        let mut guard = self.shared.lock();
+        let st = &mut *guard;
+        let alpha_locked = st.doc.layer(layer).is_some_and(|l| l.alpha_lock);
+        let (Some(canvas), Some(gpu)) = (st.canvas.as_mut(), st.gpu.as_ref()) else { return false };
+        let filter = match kind {
+            crate::stroke_log::ADJUST_BALANCE => {
+                let (values, _) = data.as_chunks::<4>();
+                if values.len() != 9 {
+                    return false;
+                }
+                let three = |from: usize| -> [f32; 3] {
+                    std::array::from_fn(|i| values.get(from + i).map_or(0.0, |&b| f32::from_le_bytes(b)))
+                };
+                Filter::ColorBalance { shadows: three(0), midtones: three(3), highlights: three(6) }
+            }
+            crate::stroke_log::ADJUST_CURVES => {
+                if data.len() != 1024 {
+                    return false;
+                }
+                canvas.set_table(gpu, data);
+                Filter::Curves
+            }
+            _ => return false,
+        };
+        canvas.set_filter_keeps_alpha(alpha_locked);
+        canvas.begin_transform(layer);
+        canvas.set_filter(filter);
+        canvas.end_transform(true);
+        st.flush();
+        true
+    }
+
     /// A touch dragging the adjustment ended: see [`State::adjust_drag_ended`].
     pub(crate) fn adjust_drag_ended(&self) {
         let mut guard = self.shared.lock();
@@ -530,6 +578,7 @@ impl CanvasSession {
         if let (Some(canvas), Some(gpu)) = (st.canvas.as_mut(), st.gpu.as_ref()) {
             canvas.set_table(gpu, &entries);
         }
+        *crate::stroke_log::ADJUSTING.lock() = Some((crate::stroke_log::ADJUST_CURVES, entries.clone()));
         st.adjust(Filter::Curves);
         self.shared.frame(st);
     }
@@ -622,6 +671,12 @@ impl CanvasSession {
         };
         let mut guard = self.shared.lock();
         let st = &mut *guard;
+        let kept: Vec<u8> = [three(&shadows), three(&midtones), three(&highlights)]
+            .iter()
+            .flatten()
+            .flat_map(|v| v.to_le_bytes())
+            .collect();
+        *crate::stroke_log::ADJUSTING.lock() = Some((crate::stroke_log::ADJUST_BALANCE, kept));
         st.adjust(Filter::ColorBalance {
             shadows: three(&shadows),
             midtones: three(&midtones),
