@@ -42,4 +42,4 @@ jobs:
         if: success() || failure()
         env:
           WGPU_BACKEND: vulkan
-        run: cargo test -p procraft-core --lib -- open_memory_tests the_gpu_s_memory_is_told
+        run: cargo test -p procraft-core --lib -- open_memory_tests the_gpu_s_memory_is_told stroke_log::tests

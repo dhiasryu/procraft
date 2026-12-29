@@ -53,3 +53,8 @@
 - Log goresan (`write_bases`) dan pemulihan riwayat undo dipertahankan.
 - **Dicabut sebagian (log HP, commit 24e0cc0bf):** `opening_budget` menurunkan jatah layer jadi 11 MB (RAM bebas di bawah 512 MB yang disisakan), 81 dari 82 layer diparkir, jadi sangat lambat. Pembatas itu dihapus; yang dipertahankan hanya `canvas_making`.
 - Temuan lain dari log itu: replay menahan kunci kanvas lama (`stroke_replay.rs:341`), layar macet sampai 11 dtk saat keluar replay (`detach_window`). Belum diperbaiki.
+
+## Replay hanya menampilkan goresan bila aplikasi ditutup paksa saat loading
+- Sebab: isi awal log goresan ditulis di latar (`a5b2e9d3`). Ditutup sebelum selesai, log tanpa isi awal tetap dipakai.
+- Perbaikan: berkas penanda `<log>.pending` selama isi awal belum lengkap. Bila masih ada saat karya dibuka, log dimulai ulang (riwayat replay sebelum itu hilang, gambarnya tidak).
+- Log yang sudah terlanjur rusak sebelum perbaikan ini tidak punya penanda, jadi tetap seperti itu.

@@ -603,6 +603,38 @@ impl Log {
         highest.map_or(0, |id| id.saturating_add(1))
     }
 
+    /// The file beside the log that says what the layers held as it began isn't all in it yet.
+    fn pending(&self) -> PathBuf {
+        let mut name = self.path.clone().into_os_string();
+        name.push(".pending");
+        PathBuf::from(name)
+    }
+
+    /// Notes that the log has just begun and still wants what the layers hold.
+    pub(crate) fn begin_base(&self) {
+        if let Err(e) = std::fs::write(self.pending(), []) {
+            log::warn!("noting the stroke log's beginning: {e}");
+        }
+    }
+
+    /// Deletes a log whose beginning was cut off (the app closed before what the layers held was
+    /// all written: its replay showed the strokes on nothing), for it to begin again. Not while a
+    /// [`BaseWriter`] is at work, which may be writing it.
+    pub(crate) fn forget_if_cut_off(&self) {
+        let at_work = BASES.0.lock();
+        if *at_work > 0 || !self.pending().exists() {
+            return;
+        }
+        if self.path.exists() {
+            log::warn!("the stroke log's beginning was cut off: it begins again");
+            if let Err(e) = std::fs::remove_file(&self.path) {
+                log::warn!("removing the cut off stroke log: {e}");
+                return;
+            }
+        }
+        let _ = std::fs::remove_file(self.pending());
+    }
+
     /// The file the log is in.
     pub(crate) fn path(&self) -> &Path {
         &self.path
@@ -701,6 +733,7 @@ impl BaseWriter {
     pub(crate) fn done(self) {
         let BaseWriter { kept, empty, failed, .. } = &self;
         log::info!("stroke log: what the layers held when it began: {kept} kept, {empty} blank, {failed} not read");
+        let _ = std::fs::remove_file(self.log.pending());
     }
 }
 
@@ -755,6 +788,24 @@ mod tests {
             assert!((p.azimuth - q.azimuth).abs() <= 1.0 / 256.0);
             assert!((p.time_ms - q.time_ms).abs() <= 0.5);
         }
+    }
+
+    #[test]
+    fn a_log_whose_beginning_was_cut_off_begins_again() {
+        let path = std::env::temp_dir().join(format!("procraft-cut-off-{}.log", std::process::id()));
+        let log = Log::new(&path);
+        log.begin_base();
+        log.mark(true).unwrap();
+        // closed before the beginning was all written
+        Log::new(&path).forget_if_cut_off();
+        assert!(!path.exists() && !log.pending().exists());
+        // written whole: it stays
+        log.begin_base();
+        log.mark(true).unwrap();
+        BaseWriter::new(log.clone()).done();
+        Log::new(&path).forget_if_cut_off();
+        assert!(path.exists() && !log.pending().exists());
+        let _ = std::fs::remove_file(&path);
     }
 
     #[test]

@@ -4454,6 +4454,9 @@ impl CanvasSession {
         let mut st = self.shared.lock();
         st.log_patches();
         st.stroke_log = path.map(|p| crate::stroke_log::Log::new(std::path::Path::new(&p)));
+        if let Some(log) = &st.stroke_log {
+            log.forget_if_cut_off();
+        }
         st.note_canvas_steps();
         // brushes already in the file are known by their numbers there, not by what this session has seen
         st.log_brushes.clear();
@@ -4473,6 +4476,9 @@ impl CanvasSession {
         }
         // and what the layers hold, before its first step
         st.log_base_due = fresh;
+        if fresh && let Some(log) = &st.stroke_log {
+            log.begin_base();
+        }
         st.log_base();
     }
 
