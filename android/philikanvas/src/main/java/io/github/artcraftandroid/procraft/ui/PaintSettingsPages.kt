@@ -3,6 +3,11 @@ package io.github.artcraftandroid.procraft.ui
 import io.github.artcraftandroid.procraft.canvas.title
 import io.github.artcraftandroid.procraft.canvas.GestureOptions
 import androidx.activity.compose.BackHandler
+import kotlinx.coroutines.launch
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.LaunchedEffect
+import android.text.format.Formatter
 import io.github.artcraftandroid.procraft.R
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalContext
@@ -67,6 +72,7 @@ internal enum class SettingsPage(val title: String) {
     STYLUS("Stylus settings"),
     TOOLS("Tool settings"),
     MORE("More settings"),
+    DRAFTS("Draft storage"),
 }
 
 @Composable
@@ -77,6 +83,7 @@ internal fun SettingsPageBody(vm: CanvasViewModel, page: SettingsPage) {
         SettingsPage.STYLUS -> StylusPage(vm)
         SettingsPage.TOOLS -> ToolsPage(vm)
         SettingsPage.MORE -> MorePage(vm)
+        SettingsPage.DRAFTS -> DraftStoragePage(vm)
     }
 }
 
@@ -119,6 +126,54 @@ private fun SliderRow(label: String, value: String, at: Float, range: ClosedFloa
 @Composable
 private fun Separator() {
     Box(Modifier.fillMaxWidth().padding(vertical = 4.dp).height(1.dp).background(Line))
+}
+
+/** The original's draft storage screen: what undo kept with the drafts takes, and a way to free it. */
+@Composable
+private fun DraftStoragePage(vm: CanvasViewModel) {
+    val context = LocalContext.current
+    var size by remember { mutableStateOf<Long?>(null) }
+    var asking by remember { mutableStateOf(false) }
+    var clearing by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(Unit) { size = vm.undoCacheBytes() }
+    Column(Modifier.fillMaxWidth().padding(vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(size?.let { Formatter.formatShortFileSize(context, it) } ?: "Calculating\u2026", color = Ink, fontSize = 25.sp)
+        Text("Undo cache of other drafts", color = Dim, fontSize = 12.sp, modifier = Modifier.padding(top = 3.dp))
+        val ready = !clearing && (size ?: 0L) > 0L
+        Box(
+            Modifier.padding(top = 14.dp).size(width = 180.dp, height = 40.dp).clip(RoundedCornerShape(20.dp))
+                .background(Pc.Accent.copy(alpha = if (ready) 1f else 0.35f))
+                .clickable(enabled = ready) {
+                    // two touches: what is cleared can't be brought back
+                    if (!asking) {
+                        asking = true
+                    } else {
+                        asking = false
+                        clearing = true
+                        scope.launch {
+                            vm.clearUndoCache()
+                            size = vm.undoCacheBytes()
+                            clearing = false
+                        }
+                    }
+                },
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(if (clearing) "Clearing\u2026" else if (asking) "Tap again to clear" else "Clear cache", color = Color.White, fontSize = 14.sp)
+        }
+        Text(
+            "Drawings are kept. Other drafts lose their undo history. The open canvas is not touched.",
+            color = Dim,
+            fontSize = 11.sp,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 10.dp),
+        )
+    }
+    Separator()
+    SwitchRow("Keep undo data when leaving draft", true, enabled = false, vm = vm)
+    SwitchRow("Limit drafts with undo data", false, enabled = false, vm = vm)
+    SwitchRow("Discard unsaved draft on leaving", false, enabled = false, vm = vm)
 }
 
 private fun seconds(s: Float): String {

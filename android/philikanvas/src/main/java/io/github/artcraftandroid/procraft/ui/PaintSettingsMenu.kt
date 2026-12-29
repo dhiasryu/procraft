@@ -253,6 +253,7 @@ private fun SettingsTab(vm: CanvasViewModel, onPage: (SettingsPage) -> Unit, onS
     MenuRow(null, "Stylus settings") { onPage(SettingsPage.STYLUS) }
     MenuRow(null, "Shortcuts", onClick = onShortcuts)
     MenuRow(null, "Tool settings") { onPage(SettingsPage.TOOLS) }
+    MenuRow(null, "Draft storage") { onPage(SettingsPage.DRAFTS) }
     // everything else the menu held before: time-lapse, plugins, about, advanced settings
     MenuRow(null, "More settings") { onPage(SettingsPage.MORE) }
     Row(Modifier.fillMaxWidth().padding(top = 6.dp)) {

@@ -79,3 +79,5 @@
 - Dari ProCraft terbaru (24 Des): Liquify Push kecil tak mematikan app dan lebih ringan; smudge lebih cepat dan blur tanpa tarikan; kotak transform sempit bisa digeser; jendela Referensi mengikuti goresan (jeda 150 ms). Foto tegak: baru bagian engine, bagian app belum.
 
 - Dari ProCraft terbaru: kuas berat dikirim ke GPU dalam potongan kecil (`be984d366`) dan goresan berat tidak hilang saat pena diangkat (`3e4ddaf2d`). Bentrok hanya di berkas tes `desktop_trail_tests.rs` dan `gpu/tests/canvas.rs`; bagian desktop_trail_tests dibuang. Belum diambil: lihat `docs/plans/philia-kanvas-optimasi-serahan.md`.
+
+- Pengaturan > Draft storage (baru, dari `activity_draft_storage_setting.xml`): tampil ukuran riwayat undo (`history.bin`, `crop-*.kept`) draft lain, tombol Clear cache (tekan dua kali). Gambar tidak dihapus; kanvas yang sedang dibuka tidak disentuh. Tiga saklar asli tampil redup (belum ada fungsinya). Belum dikompilasi lokal, belum diuji di HP.

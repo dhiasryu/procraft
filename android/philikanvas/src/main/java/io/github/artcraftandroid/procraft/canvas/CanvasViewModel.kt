@@ -283,6 +283,26 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             if (text != null) messagesGiven++
             messageText = text
         }
+
+    /** Bytes of the undo history kept with the drafts other than the open one. */
+    suspend fun undoCacheBytes(): Long = withContext(Dispatchers.IO) { undoCacheFiles().sumOf { it.length() } }
+
+    /** Removes that history. The drawings stay; the open one keeps its own, which its canvas reads from. */
+    suspend fun clearUndoCache() = withContext(Dispatchers.IO) { undoCacheFiles().forEach { it.delete() } }
+
+    /** The files of kept undo history (see the core's history_file.rs), in the gallery, its stacks and Recent Deleted. */
+    private fun undoCacheFiles(): List<File> {
+        val open = artworkDir?.canonicalFile
+        return listOf(store.root, store.trashRoot).flatMap { root ->
+            root.walk().filter { f ->
+                f.isFile &&
+                    (f.name == "history.bin" || f.name == "history.tmp" || f.name == "crop.tmp" ||
+                        (f.name.startsWith("crop-") && f.name.endsWith(".kept"))) &&
+                    f.parentFile?.canonicalFile != open
+            }.toList()
+        }
+    }
+
     private var artworkDir: File? = null
 
     /** A save failed and was told of: the next failure isn't, until one succeeds again. */
