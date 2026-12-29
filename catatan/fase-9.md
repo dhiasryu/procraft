@@ -62,3 +62,8 @@
 ## Ukur waktu buka karya
 - Log baru `perf open:` (buat kanvas, baca layer, padatkan, naikkan ke GPU, isi sisanya). Baca dan padatkan dijumlah dari semua utas pembaca.
 - Ukuran tile (`perf tiles:`) dihapus: datanya sudah didapat, dan hitungannya ikut memperlambat tiap kali buka.
+
+## Buka karya: minimal 3 layer diproses bersamaan
+- Log HP (82 layer 2072×1440): 10,4 dtk = baca 3,4 + padatkan 5,7 + naik GPU 1,1, semuanya berurutan karena `layers_at_once` menghasilkan 1.
+- Sekarang minimal 3 bila tiga layer muat dalam 48 MB; kanvas besar tetap 1. Tambahan RAM hanya selama loading.
+- Perlu diukur ulang di HP (`perf open:` dan `canvas made in`).
