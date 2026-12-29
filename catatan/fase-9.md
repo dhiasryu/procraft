@@ -58,3 +58,7 @@
 - Sebab: isi awal log goresan ditulis di latar (`a5b2e9d3`). Ditutup sebelum selesai, log tanpa isi awal tetap dipakai.
 - Perbaikan: berkas penanda `<log>.pending` selama isi awal belum lengkap. Bila masih ada saat karya dibuka, log dimulai ulang (riwayat replay sebelum itu hilang, gambarnya tidak).
 - Log yang sudah terlanjur rusak sebelum perbaikan ini tidak punya penanda, jadi tetap seperti itu.
+
+## Ukur waktu buka karya
+- Log baru `perf open:` (buat kanvas, baca layer, padatkan, naikkan ke GPU, isi sisanya). Baca dan padatkan dijumlah dari semua utas pembaca.
+- Ukuran tile (`perf tiles:`) dihapus: datanya sudah didapat, dan hitungannya ikut memperlambat tiap kali buka.

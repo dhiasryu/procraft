@@ -13,37 +13,6 @@ const ACTION_SLOW: Duration = Duration::from_millis(100);
 const HITCH: Duration = Duration::from_millis(50);
 const STALL: Duration = Duration::from_millis(200);
 
-/// How many of the `side` × `side` tiles of a canvas `width` wide hold anything in `px` (RGBA8),
-/// and how many tiles there are: what layers kept in tiles would hold (OPT-03's measure).
-pub(crate) fn tiles_painted(px: &[u8], width: u32, side: u32) -> (u64, u64) {
-    let row = (width as usize).saturating_mul(4);
-    let tile = (side as usize).saturating_mul(4);
-    if row == 0 || tile == 0 {
-        return (0, 0);
-    }
-    let across = row.div_ceil(tile);
-    let (mut painted, mut all) = (0, 0);
-    for band in px.chunks(row.saturating_mul(side as usize)) {
-        let mut held = vec![false; across];
-        for line in band.chunks(row) {
-            for (part, held) in line.chunks(tile).zip(held.iter_mut()) {
-                if !*held {
-                    *held = holds_any(part);
-                }
-            }
-        }
-        painted += held.iter().filter(|&&h| h).count() as u64;
-        all += across as u64;
-    }
-    (painted, all)
-}
-
-/// Whether any byte is set (taken 64 at a time, most of a clear layer being looked through).
-fn holds_any(bytes: &[u8]) -> bool {
-    let (blocks, rest) = bytes.as_chunks::<64>();
-    blocks.iter().any(|b| b.iter().fold(0, |a, &v| a | v) != 0) || rest.iter().any(|&v| v != 0)
-}
-
 #[derive(Default)]
 pub(crate) struct FrameTally {
     since: Option<Instant>,
@@ -117,21 +86,5 @@ mod tests {
         assert_eq!(tally.drawn(t0 + ms(400)), Some("\"select layer\" was drawn 400 ms after it was made".to_owned()));
         tally.asked("quick", t0);
         assert_eq!(tally.drawn(t0 + ms(20)), None);
-    }
-}
-
-#[cfg(test)]
-mod tile_tests {
-    use super::tiles_painted;
-
-    #[test]
-    fn only_tiles_with_something_in_them_are_counted() {
-        // 5 × 3 pixels in tiles of 2: 3 across, 2 down
-        let mut px = vec![0u8; 5 * 3 * 4];
-        assert_eq!(tiles_painted(&px, 5, 2), (0, 6));
-        if let Some(last) = px.last_mut() {
-            *last = 1;
-        }
-        assert_eq!(tiles_painted(&px, 5, 2), (1, 6));
     }
 }

@@ -3135,18 +3135,20 @@ fn canvas_of_opened(
         // none is likely to be let go (one that is is read back then)
         let layers_bytes = ids.len() as u64 * u64::from(w) * u64::from(h) * 4;
         let copying = budget > 0 && layers_bytes.saturating_mul(2) >= budget;
-        // (measured for the log: what layers kept in tiles would hold)
-        let tiles = [(256u32, AtomicU64::new(0), AtomicU64::new(0)), (128, AtomicU64::new(0), AtomicU64::new(0))];
+        // (timed for the log, µs: where an opening's seconds go; the first two are summed over
+        // the readers' threads)
+        let (reading, packing) = (AtomicU64::new(0), AtomicU64::new(0));
+        let (mut making, mut putting) = (0u128, 0u128);
+        let micros = |since: std::time::Instant| u64::try_from(since.elapsed().as_micros()).unwrap_or(u64::MAX);
         let decode = |i: usize| {
             opened(i).map(|layer| {
-                layer.pixels(w, h).map(|px| {
+                let from = std::time::Instant::now();
+                let read = layer.pixels(w, h);
+                reading.fetch_add(micros(from), Relaxed);
+                read.map(|px| {
+                    let from = std::time::Instant::now();
                     let hash = project::pixels_hash(&px);
-                    for (side, painted, all) in &tiles {
-                        let (p, a) = frame_tally::tiles_painted(&px, w, *side);
-                        painted.fetch_add(p, Relaxed);
-                        all.fetch_add(a, Relaxed);
-                    }
-                    if i >= first_resident {
+                    let ready = if i >= first_resident {
                         // (kept only if it packs to a quarter or less: let go of here if not)
                         let copy = copying
                             .then(|| procraft_gpu::ReadyToPark::of(&px, w, h))
@@ -3155,7 +3157,9 @@ fn canvas_of_opened(
                         (Read::Upload(px, painted, copy), hash)
                     } else {
                         (Read::Park(procraft_gpu::ReadyToPark::of(&px, w, h)), hash)
-                    }
+                    };
+                    packing.fetch_add(micros(from), Relaxed);
+                    ready
                 })
             })
         };
@@ -3168,7 +3172,10 @@ fn canvas_of_opened(
         project::read_in_order(ids.len(), layers_at_once(budget, w, h), decode, |i, layer| {
             let Some(id) = ids.get(i) else { return true };
             if canvas.is_none() {
-                match Canvas::unfilled(gpu, doc) {
+                let from = std::time::Instant::now();
+                let new = Canvas::unfilled(gpu, doc);
+                making = from.elapsed().as_millis();
+                match new {
                     Ok(c) => {
                         let mut c = Box::new(c);
                         c.set_resident_budget(budget);
@@ -3181,6 +3188,7 @@ fn canvas_of_opened(
                 }
             }
             let Some(c) = canvas.as_mut() else { return false };
+            let from = std::time::Instant::now();
             let put = match layer {
                 None => Ok(()),
                 Some(Ok((layer, hash))) => {
@@ -3204,6 +3212,7 @@ fn canvas_of_opened(
                     Ok(())
                 }
             };
+            putting += from.elapsed().as_micros();
             if let Err(e) = put {
                 failed = Some(e);
                 return false;
@@ -3221,16 +3230,6 @@ fn canvas_of_opened(
         if let Some(e) = failed {
             return Err(e);
         }
-        for (side, painted, all) in &tiles {
-            let (painted, all) = (painted.load(Relaxed), all.load(Relaxed));
-            if all > 0 {
-                log::info!(
-                    "perf tiles: {} layers of {w}×{h}, {painted} of {all} tiles of {side} px hold paint ({}%)",
-                    ids.len(),
-                    painted * 100 / all
-                );
-            }
-        }
         let mut c = match canvas {
             Some(c) => c,
             None => {
@@ -3239,7 +3238,16 @@ fn canvas_of_opened(
                 c
             }
         };
+        let from = std::time::Instant::now();
         c.fill_rest(gpu, doc);
+        log::info!(
+            "perf open: canvas made in {making} ms, layers read {} ms and packed {} ms (all threads), put up {} ms, \
+             the rest filled {} ms",
+            reading.load(Relaxed) / 1000,
+            packing.load(Relaxed) / 1000,
+            putting / 1000,
+            from.elapsed().as_millis()
+        );
         // as read: not changed
         c.take_changed();
         // the buffers the layers went up through let go (two layers' worth, kept to be quicker)
