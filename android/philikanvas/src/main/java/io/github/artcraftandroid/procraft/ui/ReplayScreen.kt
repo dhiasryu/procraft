@@ -71,6 +71,15 @@ import kotlin.math.roundToInt
  */
 @Composable
 internal fun AlwaysRecord(vm: io.github.artcraftandroid.procraft.canvas.CanvasViewModel) {
+    // the screen's moves too, for the replay's highlight mode
+    LaunchedEffect(vm) {
+        withContext(Dispatchers.Default) {
+            while (true) {
+                vm.recordCamera()
+                delay(33)
+            }
+        }
+    }
     LaunchedEffect(vm) {
         while (true) {
             // at once as the canvas shows, then again, as another artwork may have been opened
