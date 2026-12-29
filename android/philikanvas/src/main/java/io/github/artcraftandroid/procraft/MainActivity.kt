@@ -1,5 +1,6 @@
 package io.github.artcraftandroid.procraft
 
+import android.content.Context
 import android.graphics.Color
 import android.hardware.display.DisplayManager
 import android.os.Build
@@ -63,6 +64,10 @@ class MainActivity : ComponentActivity() {
         override fun onDisplayAdded(displayId: Int) = showProjection()
         override fun onDisplayRemoved(displayId: Int) = showProjection()
         override fun onDisplayChanged(displayId: Int) = Unit
+    }
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(io.github.artcraftandroid.procraft.ui.FontSize.scaled(newBase))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -1,5 +1,8 @@
 package io.github.artcraftandroid.procraft.ui
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -194,6 +197,8 @@ internal fun FeedbackPage(onBack: () -> Unit) {
 @Composable
 internal fun DrawingSettingsPage(onBack: () -> Unit) {
     val context = LocalContext.current
+    var sizing by remember { mutableStateOf(false) }
+    if (sizing) FontSizeDialog(context) { sizing = false }
     val soon = {
         Toast.makeText(context, "Not available yet", Toast.LENGTH_SHORT).show()
     }
@@ -209,7 +214,7 @@ internal fun DrawingSettingsPage(onBack: () -> Unit) {
             DividerLine()
             MenuRow("Watermark", onClick = soon)
             DividerLine()
-            MenuRow("Font Size", value = "Default", onClick = soon)
+            MenuRow("Font Size", value = FontSize.label(context)) { sizing = true }
         }
     }
 }
@@ -217,6 +222,8 @@ internal fun DrawingSettingsPage(onBack: () -> Unit) {
 @Composable
 internal fun GeneralSettingsPage(onBack: () -> Unit) {
     val context = LocalContext.current
+    var sizing by remember { mutableStateOf(false) }
+    if (sizing) FontSizeDialog(context) { sizing = false }
     val soon = {
         Toast.makeText(context, "Not available yet", Toast.LENGTH_SHORT).show()
     }
@@ -224,7 +231,7 @@ internal fun GeneralSettingsPage(onBack: () -> Unit) {
         Card {
             MenuRow("Restore Pre-deleted Drafts", onClick = soon)
             DividerLine()
-            MenuRow("Font Size", value = "Default", onClick = soon)
+            MenuRow("Font Size", value = FontSize.label(context)) { sizing = true }
             DividerLine()
             MenuRow("Check Network", onClick = soon)
             DividerLine()

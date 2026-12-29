@@ -81,3 +81,5 @@
 - Dari ProCraft terbaru: kuas berat dikirim ke GPU dalam potongan kecil (`be984d366`) dan goresan berat tidak hilang saat pena diangkat (`3e4ddaf2d`). Bentrok hanya di berkas tes `desktop_trail_tests.rs` dan `gpu/tests/canvas.rs`; bagian desktop_trail_tests dibuang. Belum diambil: lihat `docs/plans/philia-kanvas-optimasi-serahan.md`.
 
 - Pengaturan > Draft storage (baru, dari `activity_draft_storage_setting.xml`): tampil ukuran riwayat undo (`history.bin`, `crop-*.kept`) draft lain, tombol Clear cache (tekan dua kali). Gambar tidak dihapus; kanvas yang sedang dibuka tidak disentuh. Tiga saklar asli tampil redup (belum ada fungsinya). Belum dikompilasi lokal, belum diuji di HP.
+
+- Font Size (Drawing Settings dan General Settings di laci galeri, dari `activity_font_size_setting`): slider 85%-120% dengan contoh teks; OK memuat ulang layar. Diterapkan lewat `attachBaseContext` (`ui/FontSize.kt`), jadi dialog dan popup ikut. Belum dikompilasi lokal, belum diuji di HP.

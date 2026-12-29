@@ -63,6 +63,10 @@ import io.github.artcraftandroid.procraft.ui.rememberScrollFling
  * settings, and Help's Advanced settings opens. The canvas reads them again when it comes back.
  */
 class SettingsActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(io.github.artcraftandroid.procraft.ui.FontSize.scaled(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val prefs = getSharedPreferences("interface", Context.MODE_PRIVATE)
