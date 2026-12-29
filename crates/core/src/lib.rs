@@ -1514,6 +1514,14 @@ impl State {
                         continue;
                     };
                     let packed = stroke_replay::patch_kept(pixels, rect[2], rect[3]);
+                    // (measured: which steps make a log big)
+                    log::info!(
+                        "stroke log: {} keeps {} bytes of pixels, {} x {}",
+                        patch.name.as_deref().unwrap_or("a step"),
+                        packed.len(),
+                        rect[2],
+                        rect[3]
+                    );
                     log.add_patch(patch.layer.0, rect, ride, &packed)
                 }
             };
