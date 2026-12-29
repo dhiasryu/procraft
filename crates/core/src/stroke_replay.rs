@@ -389,6 +389,7 @@ impl Replayer {
             Event::Stroke(record) => session.replay_stroke(record, &self.bank, &mut self.shown),
             Event::Patch { .. } => session.replay_patch(step),
             Event::Copy { .. } => session.replay_patch(step),
+            Event::Adjust { .. } => session.replay_patch(step),
             _ => false,
         };
         let laid = riders.iter().fold(laid, |laid, rider| session.replay_patch(rider) || laid);
@@ -491,6 +492,9 @@ impl CanvasSession {
 
     /// What a step left in a rectangle of a layer, put there as it was (`event` a [`Event::Patch`]).
     fn replay_patch(&self, event: &Event) -> bool {
+        if let Event::Adjust { layer, kind, data, .. } = event {
+            return self.replay_adjust(LayerId(*layer), *kind, data);
+        }
         if let Event::Copy { from, to, .. } = event {
             let mut st = self.shared.lock();
             let Some(pixels) = st.layer_pixels(LayerId(*from)) else { return false };
