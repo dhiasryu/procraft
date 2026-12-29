@@ -160,3 +160,10 @@ fn a_save_as_an_artwork_opens_makes_no_second_canvas() {
     drop(again);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn a_small_budget_still_reads_a_few_layers_at_once() {
+    assert_eq!(crate::layers_at_once(154 << 20, 2072, 1440), 3);
+    assert_eq!(crate::layers_at_once(1 << 30, 2072, 1440), 6);
+    assert_eq!(crate::layers_at_once(154 << 20, 4096, 4096), 1);
+}

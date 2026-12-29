@@ -3277,12 +3277,17 @@ fn canvas_of_opened(
 }
 
 /// How many layers `width` × `height` an artwork being opened holds decoded at once (being
-/// decoded, or waiting to go up): an eighth of the textures' `budget` at most, one at least, and
-/// no more than a few readers keep busy.
+/// decoded, or waiting to go up): an eighth of the textures' `budget` at most, and no more than a
+/// few readers keep busy. At least [`AT_LEAST`] of layers small enough for them all to take under
+/// [`SPARE`], whatever the budget (one at a time, a phone read and packed 82 layers of 2072×1440
+/// one after another, 9 of the opening's 10 seconds), one of bigger ones.
 fn layers_at_once(budget: u64, width: u32, height: u32) -> usize {
     const MOST: usize = 6;
+    const AT_LEAST: usize = 3;
+    const SPARE: u64 = 48 << 20;
     let per = (u64::from(width) * u64::from(height) * 4).max(1);
-    if budget == 0 { MOST } else { usize::try_from(budget / 8 / per).unwrap_or(MOST).clamp(1, MOST) }
+    let least = if per.saturating_mul(AT_LEAST as u64) <= SPARE { AT_LEAST } else { 1 };
+    if budget == 0 { MOST } else { usize::try_from(budget / 8 / per).unwrap_or(MOST).clamp(least, MOST) }
 }
 
 /// A canvas being painted: the document, the brush, the input and the renderer.
