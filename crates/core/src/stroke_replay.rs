@@ -343,7 +343,6 @@ impl Replayer {
             self.next += 1;
             self.made.laid += 1;
         }
-        session.shared.lock().flush();
         true
     }
 
@@ -736,6 +735,8 @@ impl StrokeReplay {
         let mut replayer = self.replayer();
         let upto = usize::try_from(upto).unwrap_or(usize::MAX);
         while replayer.parts_gone_through() < upto && replayer.lay_part(&self.session) {}
+        // once for all the parts laid, not once a part
+        self.session.shared.lock().flush();
         self.redraw();
         u32::try_from(replayer.parts_gone_through()).unwrap_or(u32::MAX)
     }
