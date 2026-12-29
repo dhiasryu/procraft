@@ -200,11 +200,15 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                 var at = 0f
                 // the camera: how far it is in, and how far the picture is moved (screen pixels)
                 var close = 1f
-                var aimX = replay.width().toInt() / 2f
-                var aimY = replay.height().toInt() / 2f
-                var lookX = aimX
-                var lookY = aimY
+                var lookX = replay.width().toInt() / 2f
+                var lookY = replay.height().toInt() / 2f
                 var turn = 0f
+                // the screen's moves as they were recorded while drawing (none for older artworks)
+                val camera = runCatching {
+                    File(dir, "timelapse/camera.log").readLines().mapNotNull { line ->
+                        line.split(' ').mapNotNull { it.toDoubleOrNull() }.takeIf { it.size == 7 }
+                    }
+                }.getOrDefault(emptyList())
                 var before = System.nanoTime()
                 while (true) {
                     val now = System.nanoTime()
@@ -252,42 +256,36 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                     val view = screen
                     val size = canvas
                     if (view != null && size != null && view.width > 0) {
-                        val focus = current.focus()
                         // canvas pixels to the view's
                         val fit = view.width / size.first.toFloat()
+                        // the screen's view as it was when the stroke now replayed was drawn: the time,
+                        // the canvas point at the screen's middle, zoom, turn, the screen's size
+                        val drawn = current.penTime()
+                        val seen = if (highlight && shown < total) camera.lastOrNull { it[0] <= drawn } else null
+                        var wantX = size.first / 2f
+                        var wantY = size.second / 2f
                         var wantClose = 1f
                         var wantTurn = 0f
-                        if (highlight && focus.size == 4 && shown < total) {
-                            // as close as the stroke was drawn, and never too little to be seen
-                            wantClose = (focus[2] / fit).coerceIn(1.8f, 4f)
-                            wantTurn = focus[3]
-                            // the aim stays put while the pen is near it, so small marks don't shake the
-                            // picture; further off, it is pulled along
-                            val still = view.width * 0.18f / (fit * wantClose)
-                            val offX = focus[0] - aimX
-                            val offY = focus[1] - aimY
-                            val off = hypot(offX, offY)
-                            if (off > still) {
-                                aimX += offX * (off - still) / off
-                                aimY += offY * (off - still) / off
-                            }
-                        } else {
-                            aimX = size.first / 2f
-                            aimY = size.second / 2f
+                        if (seen != null) {
+                            wantX = seen[1].toFloat()
+                            wantY = seen[2].toFloat()
+                            // how much closer than the whole canvas fitted in that screen
+                            val whole = minOf(seen[5] / size.first, seen[6] / size.second)
+                            wantClose = (seen[3] / whole).toFloat().coerceIn(0.5f, 12f)
+                            wantTurn = seen[4].toFloat()
                         }
-                        // eased by the clock; turned the short way round
-                        val glide = 1f - exp(-passed * 2.5f)
-                        lookX += (aimX - lookX) * glide
-                        lookY += (aimY - lookY) * glide
-                        close += (wantClose - close) * glide * 0.7f
-                        turn += atan2(sin(wantTurn - turn), cos(wantTurn - turn)) * glide * 0.7f
+                        // a little eased, by the clock; turned the short way round
+                        val glide = 1f - exp(-passed * 8f)
+                        lookX += (wantX - lookX) * glide
+                        lookY += (wantY - lookY) * glide
+                        close += (wantClose - close) * glide
+                        turn += atan2(sin(wantTurn - turn), cos(wantTurn - turn)) * glide
                         // the move that brings the point looked at to the middle, as zoomed and turned
                         val dx = (lookX - size.first / 2f) * fit * close
                         val dy = (lookY - size.second / 2f) * fit * close
-                        val most = maxOf(view.width, view.height) * (close - 1f).coerceAtLeast(0f) / 2f
                         val k = close
-                        val x = (-(dx * cos(turn) - dy * sin(turn))).coerceIn(-most, most)
-                        val y = (-(dx * sin(turn) + dy * cos(turn))).coerceIn(-most, most)
+                        val x = -(dx * cos(turn) - dy * sin(turn))
+                        val y = -(dx * sin(turn) + dy * cos(turn))
                         val degrees = turn * 180f / Math.PI.toFloat()
                         view.post {
                             view.scaleX = k
