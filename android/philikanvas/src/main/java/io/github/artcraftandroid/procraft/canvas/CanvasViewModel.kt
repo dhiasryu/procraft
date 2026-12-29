@@ -4982,6 +4982,29 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         if (s.saveBrushLibraryFile(brushLibraryFile.path)) brushPrefs.edit().putBoolean(OLD_SETS_REMOVED, true).apply()
     }
 
+    /** The open artwork's folder, and the view last added to its camera log. */
+    @Volatile
+    private var cameraDir: File? = null
+    private var cameraKept = emptyList<Float>()
+
+    /**
+     * Adds the screen's view to the artwork's camera log if it has moved since last added (the replay's
+     * highlight mode shows the canvas as it was seen): the time, then what the core says of the view.
+     * Off the main thread, as the core may be busy.
+     */
+    fun recordCamera() {
+        val s = session ?: return
+        val dir = cameraDir ?: return
+        if (!strokeLogOn) return
+        runCatching {
+            val view = s.viewNow()
+            if (view.size != 6 || view == cameraKept) return
+            File(dir, "timelapse").mkdirs()
+            File(dir, "timelapse/camera.log").appendText("${android.os.SystemClock.uptimeMillis()} ${view.joinToString(" ")}\n")
+            cameraKept = view
+        }
+    }
+
     private fun start(s: CanvasSession, dir: File, brushesLoaded: Boolean = false) {
         // Gradient Map maps by the library
         s.useGradients(gradientLibrary)
@@ -5004,6 +5027,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         }
         // the stroke log (a test): kept again when it was on for this artwork
         strokeLogOn = File(dir, "timelapse/strokes-on").exists()
+        cameraDir = dir
+        cameraKept = emptyList()
         // (a session just made has none: with it off the core isn't asked, which takes the canvas that the
         // artwork's opening holds, the app's thread waiting 848 ms for it in one log)
         if (strokeLogOn) s.setStrokeLog(File(dir, "timelapse/strokes.log").path)
