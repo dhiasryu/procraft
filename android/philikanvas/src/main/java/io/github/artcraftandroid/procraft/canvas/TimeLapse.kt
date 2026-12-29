@@ -286,7 +286,7 @@ class TimeLapse(artwork: File) {
      * how far it has come (0..1) before each frame, and stops it by saying false. False if there
      * are none or the encoder fails.
      */
-    fun export(out: File, seconds: Int?, going: (Float) -> Boolean = { true }): Boolean {
+    fun export(out: File, seconds: Int?, mark: WatermarkMark? = null, going: (Float) -> Boolean = { true }): Boolean {
         val started = android.os.SystemClock.elapsedRealtime()
         val total = count
         val picks = timeLapsePicks(total.toUInt(), seconds?.toUInt()).map { it.toInt() }
@@ -299,7 +299,7 @@ class TimeLapse(artwork: File) {
         )
         failure = null
         var stopped = false
-        val made = export(out, picks, total) { done -> going(done).also { if (!it) stopped = true } }
+        val made = export(out, picks, total, mark) { done -> going(done).also { if (!it) stopped = true } }
         val ms = android.os.SystemClock.elapsedRealtime() - started
         when {
             stopped -> AppLog.i("Philia Kanvas", "the time-lapse export stopped after $ms ms")
@@ -309,12 +309,13 @@ class TimeLapse(artwork: File) {
         return made
     }
 
-    private fun export(out: File, picks: List<Int>, total: Int, going: (Float) -> Boolean): Boolean {
+    private fun export(out: File, picks: List<Int>, total: Int, mark: WatermarkMark?, going: (Float) -> Boolean): Boolean {
         // all of it, as asked or too short to cut: the intro, then the videos kept for packages,
         // made where they don't reach yet, put end to end, nothing read back from them
-        if (picks.size == total) joined(out, going)?.let { return it }
+        // (the kept videos have no watermark: with one, every frame is made again)
+        if (mark == null && picks.size == total) joined(out, going)?.let { return it }
         // (a device with no HEVC encoder makes it H.264, rather than nothing)
-        return encode(out, picks, null, going = going, orH264 = true, intro = true) != null
+        return encode(out, picks, null, going = going, orH264 = true, intro = true, mark = mark) != null
     }
 
     /** Why the last video wasn't made, for the log: the step it got to, the codec and size. */
@@ -389,6 +390,7 @@ class TimeLapse(artwork: File) {
         orH264: Boolean = false,
         intro: Boolean = false,
         lean: Boolean = false,
+        mark: WatermarkMark? = null,
         going: (Float) -> Boolean = { true },
     ): Pair<Int, Int>? {
         unread = 0
@@ -429,6 +431,8 @@ class TimeLapse(artwork: File) {
             }
         }
         var missed = 0
+        // drawn apart: a frame that can't be read shows the one before, which mustn't take the mark twice
+        val marked = mark?.let { Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888) }
         try {
             // a video kept in the artwork takes half the bits a pixel (never under one; Lossless
             // stays as it is): a time-lapse barely moves from frame to frame, so it reads as well
@@ -447,7 +451,16 @@ class TimeLapse(artwork: File) {
                         source.recycle()
                     }
                 }
-                frameBitmap.getPixels(pixels, 0, w, 0, 0, w, h)
+                val shown = if (mark != null && marked != null) {
+                    Canvas(marked).apply {
+                        drawBitmap(frameBitmap, 0f, 0f, null)
+                        mark.draw(this, w, h)
+                    }
+                    marked
+                } else {
+                    frameBitmap
+                }
+                shown.getPixels(pixels, 0, w, 0, 0, w, h)
                 true
             }
             if (missed > 0) AppLog.w("Philia Kanvas", "$missed of $frames time-lapse frames couldn't be read: the one before each shows in its place")
@@ -458,6 +471,7 @@ class TimeLapse(artwork: File) {
             return if (made != VideoWriter.Made.NONE) w to h else null
         } finally {
             frameBitmap.recycle()
+            marked?.recycle()
             fittedEnds.forEach { it.recycle() }
         }
     }

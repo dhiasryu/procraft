@@ -4330,7 +4330,13 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
      * pie filling as each artwork is written; its Cancel stops the one being written. Null if
      * cancelled or none could be written (that is told); some left out are told too.
      */
-    suspend fun shareFromGallery(list: List<Artwork>, format: String, pdfQuality: Int = 100, group: String = GROUP_NAME): Pair<List<File>, String>? {
+    suspend fun shareFromGallery(
+        list: List<Artwork>,
+        format: String,
+        pdfQuality: Int = 100,
+        group: String = GROUP_NAME,
+        watermark: Boolean = true,
+    ): Pair<List<File>, String>? {
         galleryShared = 0
         val missed = java.util.Collections.synchronizedList(mutableListOf<String>())
         val made = withCard(
@@ -4340,7 +4346,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             stage = ::galleryStage,
             discard = { (files, _) -> files.forEach { it.delete() } },
         ) {
-            shareableFiles(list, format, pdfQuality, group, missed) { written -> galleryShared = written }
+            shareableFiles(list, format, pdfQuality, group, missed, watermark) { written -> galleryShared = written }
                 .takeIf { it.first.isNotEmpty() }
         }
         // some written, some not: those left out said, not shared as if all were
@@ -4361,6 +4367,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         pdfQuality: Int = 100,
         group: String = GROUP_NAME,
         missed: MutableList<String>? = null,
+        watermark: Boolean = false,
         written: (Int) -> Unit = {},
     ): Pair<List<File>, String> = withContext(Dispatchers.IO) {
         val (extension, mime) = when (format) {
@@ -4376,6 +4383,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         if (format == "PDF" && list.size >= 2) return@withContext groupPdf(list, File(dir, "${io.github.artcraftandroid.procraft.core.exportFileName(group, false)}.$extension"), pdfQuality, missed, written) to mime
         val used = mutableSetOf<String>()
         val files = mutableListOf<File>()
+        val mark = if (watermark && (format == "PNG" || format == "JPEG")) Watermark.forUse(getApplication(), Watermark.PICTURE) else null
+        var unmarked = false
         for ((i, a) in list.withIndex()) {
             if (exportCancelled) break
             exportStage = "artwork ${i + 1} of ${list.size}"
@@ -4392,6 +4401,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                 videos = galleryVideos,
             )
             if (why == null) {
+                if (mark != null && !mark.stamp(file, format == "JPEG")) unmarked = true
                 files.add(file)
             } else if (!exportCancelled) {
                 missed?.add(a.name)
@@ -4399,6 +4409,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             }
             written(i + 1)
         }
+        if (unmarked) withContext(Dispatchers.Main) { showNotice("The watermark couldn't be added", warning = true) }
         files to mime
     }
 
@@ -6611,7 +6622,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                     val out = File(dir, "$base.mp4")
                     out.delete()
                     val ok = runCatching {
-                        t.export(out, seconds) { now ->
+                        t.export(out, seconds, Watermark.forUse(getApplication(), Watermark.TIMELAPSE)) { now ->
                             done = (now * 100).toInt() / 100f
                             exportStage = "making the video (${(now * 100).toInt()}%)"
                             !exportCancelled
@@ -9570,6 +9581,10 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: MobileException) {
                 if (!exportCancelled) AppLog.e(TAG, "exporting", e)
                 return@withContext null
+            }
+            val mark = Watermark.forUse(getApplication(), Watermark.PICTURE)
+            if (mark != null && !mark.stamp(file, jpeg)) {
+                withContext(Dispatchers.Main) { showNotice("The watermark couldn't be added", warning = true) }
             }
             file
         }

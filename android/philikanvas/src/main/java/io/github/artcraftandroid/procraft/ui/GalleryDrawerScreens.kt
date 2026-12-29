@@ -42,7 +42,7 @@ import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
 import kotlinx.coroutines.launch
 
 @Composable
-private fun PageFrame(
+internal fun PageFrame(
     title: String,
     onBack: () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
@@ -98,7 +98,7 @@ private fun MenuRow(title: String, value: String? = null, onClick: (() -> Unit)?
 }
 
 @Composable
-private fun Card(content: @Composable ColumnScope.() -> Unit) {
+internal fun Card(content: @Composable ColumnScope.() -> Unit) {
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(Ak.White),
         content = content,
@@ -106,7 +106,7 @@ private fun Card(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-private fun DividerLine() {
+internal fun DividerLine() {
     Box(Modifier.fillMaxWidth().padding(horizontal = 12.dp).height(1.dp).background(Ak.Line))
 }
 
@@ -195,7 +195,7 @@ internal fun FeedbackPage(onBack: () -> Unit) {
 }
 
 @Composable
-internal fun DrawingSettingsPage(onBack: () -> Unit) {
+internal fun DrawingSettingsPage(onWatermark: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     var sizing by remember { mutableStateOf(false) }
     if (sizing) FontSizeDialog(context) { sizing = false }
@@ -212,7 +212,7 @@ internal fun DrawingSettingsPage(onBack: () -> Unit) {
             DividerLine()
             MenuRow("Fast Keys", onClick = soon)
             DividerLine()
-            MenuRow("Watermark", onClick = soon)
+            MenuRow("Watermark", onClick = onWatermark)
             DividerLine()
             MenuRow("Font Size", value = FontSize.label(context)) { sizing = true }
         }
@@ -264,7 +264,7 @@ internal fun BackupPage(vm: CanvasViewModel, onBack: () -> Unit) {
                                 Toast.makeText(context, "No artworks to back up", Toast.LENGTH_SHORT).show()
                             } else {
                                 scope.launch {
-                                    vm.shareFromGallery(vm.artworks, "PNG")?.let { (files, mime) ->
+                                    vm.shareFromGallery(vm.artworks, "PNG", watermark = false)?.let { (files, mime) ->
                                         offerToShare(vm, context, files, mime)
                                     }
                                 }

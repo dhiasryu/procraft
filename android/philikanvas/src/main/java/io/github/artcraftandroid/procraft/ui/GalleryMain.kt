@@ -105,7 +105,7 @@ internal object Ak {
 }
 
 /** The full-screen pages a drawer menu item opens. */
-internal enum class GalleryPage { PROFILE, SECURITY, FEEDBACK, DRAW_SETTINGS, GENERAL_SETTINGS, BACKUP, NOTIFICATIONS, ABOUT, CREATE, RECENT_DELETED }
+internal enum class GalleryPage { PROFILE, SECURITY, FEEDBACK, DRAW_SETTINGS, GENERAL_SETTINGS, BACKUP, NOTIFICATIONS, ABOUT, CREATE, RECENT_DELETED, WATERMARK }
 
 /**
  * The main gallery from the apk-artwork MainActivity: the drawer, the bottom bar with the Create
@@ -191,7 +191,8 @@ fun GalleryMain(vm: CanvasViewModel) {
                     GalleryPage.PROFILE -> ProfilePage(profileName) { page = null }
                     GalleryPage.SECURITY -> SecurityPage { page = null }
                     GalleryPage.FEEDBACK -> FeedbackPage { page = null }
-                    GalleryPage.DRAW_SETTINGS -> DrawingSettingsPage { page = null }
+                    GalleryPage.DRAW_SETTINGS -> DrawingSettingsPage(onWatermark = { page = GalleryPage.WATERMARK }) { page = null }
+                    GalleryPage.WATERMARK -> WatermarkPage { page = GalleryPage.DRAW_SETTINGS }
                     GalleryPage.GENERAL_SETTINGS -> GeneralSettingsPage { page = null }
                     GalleryPage.BACKUP -> BackupPage(vm) { page = null }
                     GalleryPage.NOTIFICATIONS -> NotificationsPage { page = null }
