@@ -63,6 +63,11 @@ import io.github.artcraftandroid.procraft.ui.rememberScrollFling
  * settings, and Help's Advanced settings opens. The canvas reads them again when it comes back.
  */
 class SettingsActivity : ComponentActivity() {
+    companion object {
+        /** Opens on the licences, and Back from them leaves. */
+        const val LICENCES = "licences"
+    }
+
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(io.github.artcraftandroid.procraft.ui.FontSize.scaled(newBase))
     }
@@ -80,7 +85,7 @@ class SettingsActivity : ComponentActivity() {
                 LocalDensity provides Density(density.density * size, density.fontScale),
                 androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr,
             ) {
-                SettingsScreen(prefs) { finish() }
+                SettingsScreen(prefs, intent.getBooleanExtra(LICENCES, false)) { finish() }
             }
         }
     }
@@ -142,9 +147,9 @@ private val Groups: List<Pair<String, List<Setting>>> = listOf(
 )
 
 @Composable
-private fun SettingsScreen(prefs: android.content.SharedPreferences, onDone: () -> Unit) {
-    var licences by remember { mutableStateOf(false) }
-    if (licences) return Licences { licences = false }
+private fun SettingsScreen(prefs: android.content.SharedPreferences, onlyLicences: Boolean, onDone: () -> Unit) {
+    var licences by remember { mutableStateOf(onlyLicences) }
+    if (licences) return Licences { if (onlyLicences) onDone() else licences = false }
     Box(Modifier.fillMaxSize().background(Back).safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().kineticVerticalScroll(rememberScrollState()).padding(24.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {

@@ -134,12 +134,12 @@ internal fun WatermarkPage(onBack: () -> Unit) {
         }
         Box(Modifier.height(10.dp))
         Card {
-            SwitchLine("On time-lapse video", timeLapse) {
+            AkSwitchLine("On time-lapse video", timeLapse) {
                 timeLapse = it
                 prefs.edit().putBoolean(Watermark.TIMELAPSE, it).apply()
             }
             DividerLine()
-            SwitchLine("On exported PNG and JPEG", pictures) {
+            AkSwitchLine("On exported PNG and JPEG", pictures) {
                 pictures = it
                 prefs.edit().putBoolean(Watermark.PICTURE, it).apply()
             }
@@ -155,11 +155,11 @@ internal fun WatermarkPage(onBack: () -> Unit) {
                         }
                     }
                 }
-                SliderLine("Size", size, 0.05f..0.8f) {
+                AkSliderLine("Size", size, 0.05f..0.8f) {
                     size = it
                     keep(Watermark.SIZE, it)
                 }
-                SliderLine("Opacity", opacity, 0.1f..1f) {
+                AkSliderLine("Opacity", opacity, 0.1f..1f) {
                     opacity = it
                     keep(Watermark.OPACITY, it)
                 }
@@ -187,7 +187,7 @@ private fun Pill(text: String, filled: Boolean, modifier: Modifier = Modifier, o
 }
 
 @Composable
-private fun SwitchLine(title: String, on: Boolean, onChange: (Boolean) -> Unit) {
+internal fun AkSwitchLine(title: String, on: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         Modifier.fillMaxWidth().height(48.dp).clickable { onChange(!on) }.padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -205,13 +205,13 @@ private fun SwitchLine(title: String, on: Boolean, onChange: (Boolean) -> Unit) 
 }
 
 @Composable
-private fun SliderLine(title: String, value: Float, range: ClosedFloatingPointRange<Float>, onChange: (Float) -> Unit) {
+internal fun AkSliderLine(title: String, value: Float, range: ClosedFloatingPointRange<Float>, said: String = "${(value * 100).roundToInt()}%", onChange: (Float) -> Unit) {
     val change by rememberUpdatedState(onChange)
     val span = range.endInclusive - range.start
     val fraction = ((value - range.start) / span).coerceIn(0f, 1f)
     Row(Modifier.fillMaxWidth().padding(top = 14.dp)) {
         Text(title, color = Ak.Normal, fontSize = 15.sp, modifier = Modifier.weight(1f))
-        Text("${(value * 100).roundToInt()}%", color = Ak.Normal, fontSize = 13.sp)
+        Text(said, color = Ak.Normal, fontSize = 13.sp)
     }
     val line = Ak.Line
     val accent = Ak.Accent

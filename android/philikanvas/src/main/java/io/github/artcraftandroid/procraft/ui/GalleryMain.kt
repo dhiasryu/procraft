@@ -105,7 +105,7 @@ internal object Ak {
 }
 
 /** The full-screen pages a drawer menu item opens. */
-internal enum class GalleryPage { PROFILE, SECURITY, FEEDBACK, DRAW_SETTINGS, GENERAL_SETTINGS, BACKUP, NOTIFICATIONS, ABOUT, CREATE, RECENT_DELETED, WATERMARK }
+internal enum class GalleryPage { PROFILE, FEEDBACK, DRAW_SETTINGS, GENERAL_SETTINGS, BACKUP, NOTIFICATIONS, ABOUT, CREATE, RECENT_DELETED, WATERMARK, GESTURES, DRAFT_STORAGE }
 
 /**
  * The main gallery from the apk-artwork MainActivity: the drawer, the bottom bar with the Create
@@ -189,11 +189,19 @@ fun GalleryMain(vm: CanvasViewModel) {
             if (current != null) {
                 when (current) {
                     GalleryPage.PROFILE -> ProfilePage(profileName) { page = null }
-                    GalleryPage.SECURITY -> SecurityPage { page = null }
                     GalleryPage.FEEDBACK -> FeedbackPage { page = null }
-                    GalleryPage.DRAW_SETTINGS -> DrawingSettingsPage(onWatermark = { page = GalleryPage.WATERMARK }) { page = null }
+                    GalleryPage.DRAW_SETTINGS -> DrawingSettingsPage(
+                        vm,
+                        onGestures = { page = GalleryPage.GESTURES },
+                        onWatermark = { page = GalleryPage.WATERMARK },
+                    ) { page = null }
+                    GalleryPage.GESTURES -> GalleryGesturesPage(vm) { page = GalleryPage.DRAW_SETTINGS }
+                    GalleryPage.DRAFT_STORAGE -> GalleryDraftStoragePage(vm) { page = GalleryPage.GENERAL_SETTINGS }
                     GalleryPage.WATERMARK -> WatermarkPage { page = GalleryPage.DRAW_SETTINGS }
-                    GalleryPage.GENERAL_SETTINGS -> GeneralSettingsPage { page = null }
+                    GalleryPage.GENERAL_SETTINGS -> GeneralSettingsPage(
+                        onRestore = { page = GalleryPage.RECENT_DELETED },
+                        onStorage = { page = GalleryPage.DRAFT_STORAGE },
+                    ) { page = null }
                     GalleryPage.BACKUP -> BackupPage(vm) { page = null }
                     GalleryPage.NOTIFICATIONS -> NotificationsPage { page = null }
                     GalleryPage.ABOUT -> AboutPage { page = null }

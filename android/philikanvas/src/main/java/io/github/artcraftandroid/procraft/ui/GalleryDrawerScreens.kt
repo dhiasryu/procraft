@@ -150,27 +150,6 @@ internal fun ProfilePage(profileName: String, onBack: () -> Unit) {
 }
 
 @Composable
-internal fun SecurityPage(onBack: () -> Unit) {
-    val context = LocalContext.current
-    val soon = {
-        Toast.makeText(context, "Not available yet", Toast.LENGTH_SHORT).show()
-    }
-    PageFrame("Account & Security", onBack) {
-        Card {
-            MenuRow("Change Password", onClick = soon)
-            DividerLine()
-            MenuRow("Bind Phone", onClick = soon)
-            DividerLine()
-            MenuRow("Bind WeChat", onClick = soon)
-            DividerLine()
-            MenuRow("Device Manager", onClick = soon)
-            DividerLine()
-            MenuRow("Delete Account", onClick = soon)
-        }
-    }
-}
-
-@Composable
 internal fun FeedbackPage(onBack: () -> Unit) {
     val context = LocalContext.current
     val soon = {
@@ -195,22 +174,24 @@ internal fun FeedbackPage(onBack: () -> Unit) {
 }
 
 @Composable
-internal fun DrawingSettingsPage(onWatermark: () -> Unit, onBack: () -> Unit) {
+internal fun DrawingSettingsPage(vm: CanvasViewModel, onGestures: () -> Unit, onWatermark: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     var sizing by remember { mutableStateOf(false) }
     if (sizing) FontSizeDialog(context) { sizing = false }
-    val soon = {
-        Toast.makeText(context, "Not available yet", Toast.LENGTH_SHORT).show()
+    val onCanvas = {
+        Toast.makeText(context, "Open this from the canvas", Toast.LENGTH_SHORT).show()
     }
+    var shortcuts by remember { mutableStateOf(false) }
+    if (shortcuts) ShortcutsDialog(vm) { shortcuts = false }
     PageFrame("Drawing Settings", onBack) {
         Card {
-            MenuRow("Brush Settings", onClick = soon)
+            MenuRow("Brush Settings", onClick = onCanvas)
             DividerLine()
-            MenuRow("Quick Menu", onClick = soon)
+            MenuRow("Quick Menu", onClick = onCanvas)
             DividerLine()
-            MenuRow("Gesture Settings", onClick = soon)
+            MenuRow("Gesture Settings", onClick = onGestures)
             DividerLine()
-            MenuRow("Fast Keys", onClick = soon)
+            MenuRow("Fast Keys") { shortcuts = true }
             DividerLine()
             MenuRow("Watermark", onClick = onWatermark)
             DividerLine()
@@ -220,7 +201,7 @@ internal fun DrawingSettingsPage(onWatermark: () -> Unit, onBack: () -> Unit) {
 }
 
 @Composable
-internal fun GeneralSettingsPage(onBack: () -> Unit) {
+internal fun GeneralSettingsPage(onRestore: () -> Unit, onStorage: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     var sizing by remember { mutableStateOf(false) }
     if (sizing) FontSizeDialog(context) { sizing = false }
@@ -229,13 +210,11 @@ internal fun GeneralSettingsPage(onBack: () -> Unit) {
     }
     PageFrame("General Settings", onBack) {
         Card {
-            MenuRow("Restore Pre-deleted Drafts", onClick = soon)
+            MenuRow("Restore Pre-deleted Drafts", onClick = onRestore)
             DividerLine()
             MenuRow("Font Size", value = FontSize.label(context)) { sizing = true }
             DividerLine()
-            MenuRow("Check Network", onClick = soon)
-            DividerLine()
-            MenuRow("Draft Storage", value = "Internal", onClick = soon)
+            MenuRow("Draft Storage", onClick = onStorage)
             DividerLine()
             MenuRow("File Compatibility", value = "GIF", onClick = soon)
         }
@@ -320,9 +299,6 @@ internal fun AboutPage(onBack: () -> Unit) {
             "Version " + context.packageManager.getPackageInfo(context.packageName, 0).versionName
         }.getOrDefault("")
     }
-    val soon = {
-        Toast.makeText(context, "Not available yet", Toast.LENGTH_SHORT).show()
-    }
     PageFrame("About", onBack) {
         Column(
             Modifier.fillMaxWidth().padding(top = 24.dp, bottom = 20.dp),
@@ -343,15 +319,12 @@ internal fun AboutPage(onBack: () -> Unit) {
             Text(version, color = Ak.Normal, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
         }
         Card {
-            MenuRow("Check for Updates", onClick = soon)
-            DividerLine()
-            MenuRow("Open Source Licenses", onClick = soon)
-            DividerLine()
-            MenuRow("User Agreement", onClick = soon)
-            DividerLine()
-            MenuRow("Privacy Policy", onClick = soon)
-            DividerLine()
-            MenuRow("Third-party Information", onClick = soon)
+            MenuRow("Open Source Licenses") {
+                context.startActivity(
+                    android.content.Intent(context, io.github.artcraftandroid.procraft.SettingsActivity::class.java)
+                        .putExtra(io.github.artcraftandroid.procraft.SettingsActivity.LICENCES, true),
+                )
+            }
         }
     }
 }
