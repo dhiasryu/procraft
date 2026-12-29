@@ -209,8 +209,9 @@ pub(crate) struct Replayer {
     next: usize,
     shown: Option<u32>,
     made: Replayed,
-    /// The stroke being laid a part at a time: its samples not yet given, and how many of them have been.
-    open: Option<(Vec<PenSample>, usize)>,
+    /// The stroke being laid a part at a time: its samples after the first, where each part ends (see
+    /// [`cuts_of`]) and the next part.
+    open: Option<(Vec<PenSample>, Vec<usize>, usize)>,
     /// How many parts have been gone through.
     parts_done: usize,
     /// Where the pen last was (canvas pixels), and the zoom and turn (radians) its stroke was drawn at.
@@ -219,15 +220,34 @@ pub(crate) struct Replayer {
     pen_time: f64,
 }
 
-/// How many samples of a stroke one part of it has.
-const PART_SAMPLES: usize = 2;
+/// How long of a stroke's drawing one part of it is (ms): 60 parts a second of drawing.
+const PART_MS: f64 = 1000.0 / 60.0;
 
-/// How many parts `step` is laid in: a stroke by its samples (the first starts it), all else in one.
-fn parts_of(step: &Event) -> usize {
-    match step {
-        Event::Stroke(record) => record.samples.len().saturating_sub(1).div_ceil(PART_SAMPLES).max(1),
-        _ => 1,
+/// The longest a pause between two samples counts for (ms): a pen held still is not waited for.
+const PAUSE_MOST_MS: f64 = 50.0;
+
+/// Where each part of a stroke ends: how many of its samples after the first have been given by then,
+/// by the times they were drawn at.
+fn cuts_of(step: &Event) -> Vec<usize> {
+    let Event::Stroke(record) = step else { return Vec::new() };
+    let mut cuts = Vec::new();
+    let mut time = 0.0;
+    for (before, pair) in record.samples.windows(2).enumerate() {
+        let [last, next] = pair else { continue };
+        let passed = next.time_ms - last.time_ms;
+        time += if passed.is_finite() { passed.clamp(0.0, PAUSE_MOST_MS) } else { 0.0 };
+        // the parts that ended before this sample came
+        while ((cuts.len() + 1) as f64) * PART_MS < time {
+            cuts.push(before);
+        }
     }
+    cuts.push(record.samples.len().saturating_sub(1));
+    cuts
+}
+
+/// How many parts `step` is laid in: a stroke by how long it took, all else in one.
+fn parts_of(step: &Event) -> usize {
+    cuts_of(step).len().max(1)
 }
 
 impl Replayer {
@@ -306,7 +326,7 @@ impl Replayer {
                 return self.lay_next(session).is_some();
             };
             match session.begin_replay_stroke(record, &self.bank, &mut self.shown) {
-                Some(rest) => self.open = Some((rest, 0)),
+                Some(rest) => self.open = Some((rest, cuts_of(step), 0)),
                 None => {
                     self.parts_done += parts_of(step);
                     self.next += 1;
@@ -315,8 +335,10 @@ impl Replayer {
                 }
             }
         }
-        let Some((rest, given)) = self.open.as_mut() else { return false };
-        let end = (*given + PART_SAMPLES).min(rest.len());
+        let Some((rest, cuts, part)) = self.open.as_mut() else { return false };
+        // (`end` of `rest` given once this part is; a part may give none, while the pen rested)
+        let given = part.checked_sub(1).and_then(|before| cuts.get(before)).copied().unwrap_or(0);
+        let end = cuts.get(*part).copied().unwrap_or(rest.len()).min(rest.len());
         if let Some((Event::Stroke(record), _)) = self.steps.get(self.next) {
             // (the record's samples are the first, then `rest`: sample `end` is the last given now)
             if let Some(sample) = record.samples.get(end) {
@@ -326,11 +348,11 @@ impl Replayer {
                 self.focus = Some([sample.x, sample.y, made.look.zoom, made.look.rotation]);
             }
         }
-        if let Some(part) = rest.get(*given..end).filter(|part| !part.is_empty()) {
-            session.stroke_add(part.to_vec());
+        if let Some(samples) = rest.get(given..end).filter(|samples| !samples.is_empty()) {
+            session.stroke_add(samples.to_vec());
         }
-        *given = end;
-        let finished = end == rest.len();
+        *part += 1;
+        let finished = *part >= cuts.len();
         self.parts_done += 1;
         if finished {
             self.open = None;
