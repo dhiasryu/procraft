@@ -107,7 +107,33 @@ pub(crate) enum Event {
         to: u64,
         ride: bool,
     },
+    /// A filter run over `layer`, kept as its settings rather than the pixels it left: `kind` is one
+    /// of the `ADJUST_` numbers, `data` its settings. With `ride` as a patch's.
+    Adjust {
+        layer: u64,
+        kind: u8,
+        ride: bool,
+        data: Vec<u8>,
+    },
 }
+
+/// Color Balance: nine little-endian `f32`s (shadows, midtones, highlights).
+pub(crate) const ADJUST_BALANCE: u8 = 1;
+/// Curves: the table of 256 entries, four bytes each.
+pub(crate) const ADJUST_CURVES: u8 = 2;
+
+/// A filter's settings, held from when they are set until the step they made is logged.
+#[derive(Clone)]
+pub(crate) struct Adjusted {
+    pub(crate) name: &'static str,
+    pub(crate) layer: u64,
+    pub(crate) kind: u8,
+    pub(crate) data: Vec<u8>,
+}
+
+/// The settings of the filter open now, and of the one just kept.
+pub(crate) static ADJUSTING: parking_lot::Mutex<Option<(u8, Vec<u8>)>> = parking_lot::Mutex::new(None);
+pub(crate) static ADJUSTED: parking_lot::Mutex<Option<Adjusted>> = parking_lot::Mutex::new(None);
 
 /// A length with this bit set says the payload begins with its kind, and isn't a stroke or a mark.
 const TYPED: u32 = 1 << 31;
@@ -118,6 +144,7 @@ const DOC_KIND: u8 = 4;
 const PATCH_KIND: u8 = 5;
 const COPY_KIND: u8 = 6;
 const BASE_KIND: u8 = 7;
+const ADJUST_KIND: u8 = 8;
 
 /// The payloads of the marks.
 const UNDO_MARK: u8 = 1;
@@ -303,6 +330,14 @@ pub(crate) fn frame_event(event: &Event) -> Vec<u8> {
             payload.extend_from_slice(packed);
             typed(framed(&payload))
         }
+        Event::Adjust { layer, kind, ride, data } => {
+            let mut payload = vec![ADJUST_KIND];
+            payload.extend_from_slice(&layer.to_le_bytes());
+            payload.push(*kind);
+            payload.push(u8::from(*ride));
+            payload.extend_from_slice(data);
+            typed(framed(&payload))
+        }
         Event::Copy { from, to, ride } => {
             let mut payload = vec![COPY_KIND];
             payload.extend_from_slice(&from.to_le_bytes());
@@ -382,6 +417,11 @@ fn decode_typed(payload: &[u8]) -> Option<Event> {
             let from = u64::from_le_bytes(<[u8; 8]>::try_from(rest.get(..8)?).ok()?);
             let to = u64::from_le_bytes(<[u8; 8]>::try_from(rest.get(8..16)?).ok()?);
             Some(Event::Copy { from, to, ride: *rest.get(16)? != 0 })
+        }
+        ADJUST_KIND => {
+            let layer = u64::from_le_bytes(<[u8; 8]>::try_from(rest.get(..8)?).ok()?);
+            let (kind, ride) = (*rest.get(8)?, *rest.get(9)? != 0);
+            Some(Event::Adjust { layer, kind, ride, data: rest.get(10..)?.to_vec() })
         }
         PATCH_KIND => {
             let layer = u64::from_le_bytes(<[u8; 8]>::try_from(rest.get(..8)?).ok()?);
@@ -471,12 +511,13 @@ pub(crate) fn step_groups(events: &[Event]) -> Vec<(&Event, Vec<&Event>)> {
             Event::Stroke(_)
             | Event::Change { .. }
             | Event::Patch { ride: false, .. }
+            | Event::Adjust { ride: false, .. }
             | Event::Copy { ride: false, .. } => {
                 made.push((event, Vec::new()));
                 done.push(made.len() - 1);
                 undone.clear();
             }
-            Event::Patch { ride: true, .. } | Event::Copy { ride: true, .. } => {
+            Event::Patch { ride: true, .. } | Event::Adjust { ride: true, .. } | Event::Copy { ride: true, .. } => {
                 // (one with no step before it, the log having begun after it, is a step of its own)
                 match made.last_mut() {
                     Some((_, riders)) => riders.push(event),
@@ -552,6 +593,11 @@ impl Log {
     /// A change to the document called `name`, as `patch`.
     pub(crate) fn add_change(&self, name: &str, patch: &[u8]) -> std::io::Result<()> {
         self.write(&frame_event(&Event::Change { name: name.to_owned(), patch: patch.to_vec() }))
+    }
+
+    /// A filter's settings (see [`Event::Adjust`]).
+    pub(crate) fn add_adjust(&self, layer: u64, kind: u8, ride: bool, data: &[u8]) -> std::io::Result<()> {
+        self.write(&frame_event(&Event::Adjust { layer, kind, ride, data: data.to_vec() }))
     }
 
     /// What a layer held when the log began (see [`Event::Base`]).
