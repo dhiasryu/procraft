@@ -23,11 +23,31 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 60
+      # the latest commits and the files each changed, to the ci-logs branch
+      - name: Recent changes to the ci-logs branch
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git log -40 --date=iso --stat=140 --pretty='=== %h %ad %an: %s' > "$RUNNER_TEMP/changes.txt"
+          dir=$(mktemp -d)
+          cd "$dir"
+          url="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          git clone -q --depth 1 --branch ci-logs "$url" . || { git init -q; git checkout -q -b ci-logs; git remote add origin "$url"; }
+          cp "$RUNNER_TEMP/changes.txt" changes.txt
+          git add changes.txt
+          git -c user.name=ci-logs -c user.email=ci-logs@users.noreply.github.com commit -q -m "recent changes"
+          git push -q origin ci-logs
       - uses: dtolnay/rust-toolchain@master
         with:
           # the same as ci.yml checks with
           toolchain: "1.99.0"
-          components: rustfmt
+          components: rustfmt, clippy
+      # only the two findings the compiler can mend by itself
+      - run: cargo clippy --fix -p procraft-gpu --all-targets -- -A clippy::all -W clippy::collapsible_if -W clippy::iter_cloned_collect
+        continue-on-error: true
       - run: cargo fmt --all
       - name: Commit
         run: |
@@ -35,6 +55,6 @@ jobs:
             echo "Nothing to format."
             exit 0
           fi
-          git -c user.name=rustfmt -c user.email=rustfmt@users.noreply.github.com commit -qam "Rapikan format Rust (cargo fmt)"
+          git -c user.name=rustfmt -c user.email=rustfmt@users.noreply.github.com commit -qam "Rapikan Rust (cargo fmt, clippy --fix)"
           git pull -q --rebase origin "$GITHUB_REF_NAME"
           git push -q origin "HEAD:$GITHUB_REF_NAME"
