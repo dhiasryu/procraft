@@ -295,15 +295,46 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         val open = artworkDir?.canonicalFile
         return listOf(store.root, store.trashRoot).flatMap { root ->
             root.walk().filter { f ->
-                f.isFile &&
-                    (f.name == "history.bin" || f.name == "history.tmp" || f.name == "crop.tmp" ||
-                        (f.name.startsWith("crop-") && f.name.endsWith(".kept"))) &&
+                isUndoFile(f) &&
                     f.parentFile?.canonicalFile != open
             }.toList()
         }
     }
 
     private var artworkDir: File? = null
+
+    /** Draft settings: whether a draft left keeps its undo history, and whether only the newest few do. */
+    var keepUndo by mutableStateOf(interfacePrefs.getBoolean("keep_undo", true))
+        private set
+    var limitUndoDrafts by mutableStateOf(interfacePrefs.getBoolean("limit_undo_drafts", false))
+        private set
+
+    fun changeKeepUndo(on: Boolean) {
+        keepUndo = on
+        interfacePrefs.edit().putBoolean("keep_undo", on).apply()
+    }
+
+    fun changeLimitUndoDrafts(on: Boolean) {
+        limitUndoDrafts = on
+        interfacePrefs.edit().putBoolean("limit_undo_drafts", on).apply()
+    }
+
+    /** After leaving the draft in [dir]: the undo history the settings don't keep, removed (never the drawings). */
+    private fun trimUndo(dir: File, keep: Boolean, limit: Boolean) {
+        fun drop(d: File) = d.listFiles()?.forEach { if (isUndoFile(it)) it.delete() }
+        if (!keep) {
+            drop(dir)
+        } else if (limit) {
+            store.root.walk().filter { it.name == "history.bin" }.toList()
+                .sortedByDescending { it.lastModified() }
+                .drop(UNDO_DRAFTS)
+                .forEach { f -> f.parentFile?.let(::drop) }
+        }
+    }
+
+    private fun isUndoFile(f: File): Boolean = f.isFile &&
+        (f.name == "history.bin" || f.name == "history.tmp" || f.name == "crop.tmp" ||
+            (f.name.startsWith("crop-") && f.name.endsWith(".kept")))
 
     /** A save failed and was told of: the next failure isn't, until one succeeds again. */
     private var saveFailing = false
@@ -4708,6 +4739,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                     s.stopAutosave()
                     // its memory free at once, not when the object is collected
                     s.releaseCanvas()
+                    if (saved && dir != null) trimUndo(dir, keepUndo, limitUndoDrafts)
                     // the frames it recorded made into one more video, their pictures then gone, as
                     // the artwork file keeps a time-lapse
                     lapse?.let {
@@ -4987,6 +5019,22 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             told(runCatching { s.save(dir.path) }.map { true })
             // its new picture on the home screen's widget
             io.github.artcraftandroid.procraft.gallery.RecentArtworkWidget.refresh(getApplication<Application>())
+        }
+    }
+
+    /** Stamp: what the canvas shows, on a new layer above all the others. */
+    fun stampVisible() {
+        val s = session ?: return
+        closePanels()
+        viewModelScope.launch {
+            val picture = withContext(Dispatchers.IO) { runCatching { s.copyCanvas() }.getOrNull() }
+            if (session !== s) return@launch
+            val top = s.layers().firstOrNull()
+            if (picture == null || top == null) return@launch showNotice("Couldn't stamp the canvas")
+            s.pickLayer(top.id)
+            if (s.paste(picture) == null) message = noRoom() else showDone("Stamped to a new layer")
+            refresh()
+            if (layersShown) refreshThumbnails()
         }
     }
 
@@ -12274,6 +12322,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     companion object {
+        /** How many drafts keep undo history when that is limited. */
+        private const val UNDO_DRAFTS = 10
+
         /** A finished export's check is drawn and shown this long before its card goes (ms, as measured). */
         const val EXPORT_DONE_MS = 450L
 

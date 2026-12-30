@@ -106,3 +106,10 @@
 - Profile photo: pilih gambar dari HP, disalin kecil (512 px) ke berkas app (`ui/ProfilePhoto.kt`).
 - Quick slider Flow/Opacity belum: app belum punya pengatur flow langsung.
 - Belum dikompilasi lokal; cek lewat CI.
+
+## Menu redup, paket sedang 1 (30 Des 2026)
+
+- Keep undo data when leaving draft: mati = `history.bin` dan `crop-*.kept` draft itu dihapus setelah keluar (gambar tetap).
+- "Keep undo data for 10 newest drafts only" (dulu "Limit drafts with undo data"): draft lain dibersihkan riwayatnya saat keluar.
+- Stamp: hasil kanvas yang terlihat ditempel ke layer baru paling atas (`stampVisible`).
+- Belum dikompilasi lokal; cek lewat CI.

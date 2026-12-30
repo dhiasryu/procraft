@@ -180,8 +180,8 @@ private fun DraftStoragePage(vm: CanvasViewModel) {
         )
     }
     Separator()
-    SwitchRow("Keep undo data when leaving draft", true, enabled = false, vm = vm)
-    SwitchRow("Limit drafts with undo data", false, enabled = false, vm = vm)
+    SwitchRow("Keep undo data when leaving draft", vm.keepUndo) { vm.changeKeepUndo(it) }
+    SwitchRow("Keep undo data for 10 newest drafts only", vm.limitUndoDrafts, enabled = vm.keepUndo, vm = vm) { vm.changeLimitUndoDrafts(it) }
     SwitchRow("Discard unsaved draft on leaving", false, enabled = false, vm = vm)
 }
 

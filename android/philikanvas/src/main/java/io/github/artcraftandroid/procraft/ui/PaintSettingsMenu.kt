@@ -184,7 +184,7 @@ private fun CanvasTab(vm: CanvasViewModel) {
             },
             Cell(R.mipmap.ic_reverse_hori, "Flip H") { vm.flipCanvas(horizontal = true) },
             Cell(R.mipmap.ic_reverse_vertical, "Flip V") { vm.flipCanvas(horizontal = false) },
-            Cell(R.mipmap.ic_canvas_gaiyin, "Stamp", null),
+            Cell(R.mipmap.ic_canvas_gaiyin, "Stamp") { vm.stampVisible() },
             Cell(R.mipmap.ic_canvas_color_icc, "Color profile") { profile = true },
         ),
     )
