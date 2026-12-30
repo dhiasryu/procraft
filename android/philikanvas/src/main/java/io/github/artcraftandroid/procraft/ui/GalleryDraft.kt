@@ -1,5 +1,8 @@
 package io.github.artcraftandroid.procraft.ui
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.heightIn
 import android.graphics.BitmapFactory
 import android.widget.Toast
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -158,6 +161,31 @@ internal fun DraftTab(
     var replaying by remember { mutableStateOf<Artwork?>(null) }
     var videoFor by remember { mutableStateOf<Artwork?>(null) }
     var exporting by remember { mutableStateOf(false) }
+    // the drafts being exported: their format asked, then (a PDF) its quality
+    var formatsFor by remember { mutableStateOf<List<Artwork>?>(null) }
+    var pdfFor by remember { mutableStateOf<List<Artwork>?>(null) }
+    fun exportDrafts(list: List<Artwork>, format: String, quality: Int = 100) {
+        vm.viewModelScope.launch {
+            vm.shareFromGallery(list, format, quality)?.let { (files, mime) -> offerToShare(vm, context, files, mime) }
+        }
+    }
+    formatsFor?.let { list ->
+        DraftFormats(single = list.size == 1, onDismiss = { formatsFor = null }) { format ->
+            formatsFor = null
+            val animated = CanvasViewModel.Animated.entries.firstOrNull { it.title == format }
+            when {
+                animated != null -> list.firstOrNull()?.let { vm.openForAnimatedExport(it, animated) }
+                format == CanvasViewModel.STROKE_VIDEO_LABEL -> videoFor = list.firstOrNull()
+                format == "PDF" -> pdfFor = list
+                else -> exportDrafts(list, format)
+            }
+        }
+    }
+    PdfQualityAlert(pdfFor != null, onCancel = { pdfFor = null }) { quality ->
+        val list = pdfFor ?: return@PdfQualityAlert
+        pdfFor = null
+        exportDrafts(list, "PDF", quality.jpeg)
+    }
     if (exporting) StrokeVideoExporting()
     replaying?.let { a ->
         androidx.compose.ui.window.Dialog(
@@ -421,12 +449,7 @@ internal fun DraftTab(
             Box(Modifier.fillMaxWidth().height(1.dp).background(Ak.Line))
             Row(Modifier.fillMaxWidth().background(Ak.Bg).navigationBarsPadding().height(52.dp)) {
                 DraftAction(R.mipmap.ic_main_export, "Export", enabled = pick.artworks.isNotEmpty()) {
-                    scope.launch {
-                        vm.shareFromGallery(pick.artworks, "PNG")?.let { (files, mime) ->
-                            offerToShare(vm, context, files, mime)
-                        }
-                        endSelect()
-                    }
+                    formatsFor = pick.artworks
                 }
                 DraftAction(R.mipmap.ic_main_move, "Move to", enabled = pick.entries.any { it is Artwork }) { moving = true }
                 DraftAction(R.mipmap.ic_main_copy, "Copy", enabled = pick.entries.isNotEmpty()) {
@@ -802,6 +825,24 @@ internal fun FoundTab(vm: CanvasViewModel, onOpenDrawer: () -> Unit) {
     Column(Modifier.fillMaxSize().background(Ak.Bg)) {
         Box(Modifier.fillMaxWidth().height(48.dp).background(Ak.TopBar), contentAlignment = Alignment.Center) {
             Text("Discover", color = Ak.Item, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+/** The formats drafts can be exported as; the animated ones and the video for a single draft. */
+@Composable
+private fun DraftFormats(single: Boolean, onDismiss: () -> Unit, onPick: (String) -> Unit) {
+    val moving = CanvasViewModel.Animated.entries.map { it.title } + CanvasViewModel.STROKE_VIDEO_LABEL
+    val formats = CanvasViewModel.SHARE_FORMATS.filter { single || it !in moving }
+    androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
+        Column(
+            Modifier.fillMaxWidth().heightIn(max = 520.dp).clip(RoundedCornerShape(8.dp)).background(Ak.White)
+                .verticalScroll(rememberScrollState()).padding(vertical = 8.dp),
+        ) {
+            Text("Export as", color = Ak.Name, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 18.dp, vertical = 10.dp))
+            formats.forEach { format ->
+                Text(format, color = Ak.Normal, fontSize = 15.sp, modifier = Modifier.fillMaxWidth().clickable { onPick(format) }.padding(horizontal = 18.dp, vertical = 12.dp))
+            }
         }
     }
 }

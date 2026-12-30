@@ -191,7 +191,7 @@ private fun PaintBrushPanelBody(vm: CanvasViewModel, modifier: Modifier) {
     }
     var deleting by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
     val shareBrushes: (BrushInfo?) -> Unit = { b ->
-        scope.launch { vm.brushFileToShare(b)?.let { shareFile(context, it, "application/octet-stream") } }
+        scope.launch { vm.brushFileToShare(b)?.let { offerToShare(vm, context, listOf(it), "application/octet-stream") } }
     }
 
     Column(

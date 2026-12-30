@@ -407,7 +407,7 @@ fun BrushLibrary(vm: CanvasViewModel, arrowX: Dp, modifier: Modifier = Modifier,
         setBounds.entries.firstOrNull { it.value.contains(dragAt) }?.key?.let { vm.moveBrushSet(from, it) }
     }
     fun share(b: BrushInfo?) {
-        scope.launch { vm.brushFileToShare(b)?.let { shareFile(context, it, "application/octet-stream") } }
+        scope.launch { vm.brushFileToShare(b)?.let { offerToShare(vm, context, listOf(it), "application/octet-stream") } }
     }
     // how far the search field (and the lists under it) has scrolled up out of sight: all of it
     // when the library opens
@@ -1372,7 +1372,7 @@ private fun LibraryTitleMenu(vm: CanvasViewModel, open: Boolean, onDismiss: () -
         }
         MenuItem(PcIcons.MenuShare, "Share") {
             onDismiss()
-            scope.launch { vm.libraryFileToShare()?.let { shareFile(context, it, "application/octet-stream") } }
+            scope.launch { vm.libraryFileToShare()?.let { offerToShare(vm, context, listOf(it), "application/octet-stream") } }
         }
         MenuDivider(11.dp)
         MenuItem(PcIcons.MenuLibraries, "Back to libraries") {

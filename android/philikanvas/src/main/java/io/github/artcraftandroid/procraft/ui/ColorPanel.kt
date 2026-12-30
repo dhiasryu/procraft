@@ -1660,7 +1660,7 @@ private fun PaletteMenu(vm: CanvasViewModel, i: Int) {
             }
             MenuItem(PcIcons.MenuShare, "Share") {
                 open = false
-                scope.launch { vm.paletteFile(i)?.let { shareFile(context, it, "application/octet-stream") } }
+                scope.launch { vm.paletteFile(i)?.let { offerToShare(vm, context, listOf(it), "application/octet-stream") } }
             }
             if (vm.palettes.size > 1) {
                 MenuDivider()

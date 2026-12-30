@@ -65,6 +65,8 @@ fun AppRoot(vm: CanvasViewModel) {
     PhiliaKanvasTheme(interfaceSize, keptClear) {
         // layers lifted out of the panel stay held across the gallery and into another artwork
         HoldingLayers(vm) { Screens(vm, keptClear) }
+        // where an export goes, asked over whatever screen made it
+        ExportToDialog(vm)
     }
 }
 

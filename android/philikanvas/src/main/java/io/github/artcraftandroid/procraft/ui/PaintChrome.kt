@@ -253,7 +253,6 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         if (vm.bucketOpen && !vm.selecting && !vm.transforming && !vm.pickNext && !vm.barsHidden) PaintBucketBar(vm)
         // the eyedropper's choice of what it reads
         if (vm.pickNext && !vm.barsHidden) PaintPickerBar(vm)
-        ExportToDialog(vm)
         if (layersOpen && !vm.barsHidden) {
             PaintLayerPanel(vm, Modifier.align(Alignment.TopEnd).navigationBarsPadding().padding(top = Pc.barDrop + TopHeight + 4.dp, end = 4.dp, bottom = 14.dp))
         }

@@ -1598,16 +1598,9 @@ private fun licences(context: Context): String {
         "The app keeps Lucide icons (lucide.dev), by Lucide Icons and Contributors.\n\n${asset("icons/LICENSE-lucide.txt")}"
 }
 
-/**
- * [shareFiles] for an export just made: a share sheet that can't be shown (the system refusing so
- * many files, say) is said in the log and told, never dropped without a word (the export seemed to
- * end in nothing).
- */
+/** An export just made: asked where it goes (the gallery, a file, or the share sheet; see [ExportToDialog]). */
 internal fun offerToShare(vm: CanvasViewModel, context: Context, files: List<File>, mime: String) {
-    runCatching { shareFiles(context, files, mime) }.onFailure {
-        io.github.artcraftandroid.procraft.AppLog.e("Philia Kanvas", "offering ${files.size} exported files ($mime, ${files.sumOf { f -> f.length() }} bytes) to share", it)
-        vm.showNotice(SHARE_NOT_OFFERED, warning = true)
-    }
+    vm.exported = files to mime
 }
 
 /** What is said when an export was made but the share sheet couldn't be shown. */
