@@ -303,12 +303,6 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
 
     private var artworkDir: File? = null
 
-    /** Draft settings: whether a draft left keeps its undo history, and whether only the newest few do. */
-    var keepUndo by mutableStateOf(interfacePrefs.getBoolean("keep_undo", true))
-        private set
-    var limitUndoDrafts by mutableStateOf(interfacePrefs.getBoolean("limit_undo_drafts", false))
-        private set
-
     fun changeKeepUndo(on: Boolean) {
         keepUndo = on
         interfacePrefs.edit().putBoolean("keep_undo", on).apply()
@@ -405,6 +399,12 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     var showSideBar by mutableStateOf(true)
 
     private val interfacePrefs = app.getSharedPreferences("interface", android.content.Context.MODE_PRIVATE)
+
+    /** Draft settings: whether a draft left keeps its undo history, and whether only the newest few do. */
+    var keepUndo by mutableStateOf(interfacePrefs.getBoolean("keep_undo", true))
+        private set
+    var limitUndoDrafts by mutableStateOf(interfacePrefs.getBoolean("limit_undo_drafts", false))
+        private set
 
     /** Whether a mask is current, the colour then the one masks paint with. */
     private var onMask = false
