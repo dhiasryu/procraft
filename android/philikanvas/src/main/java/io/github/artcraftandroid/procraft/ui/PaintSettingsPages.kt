@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -100,16 +101,24 @@ private fun SwitchRow(label: String, on: Boolean, enabled: Boolean = true, vm: C
     }
 }
 
-/** Two radios after a name. */
+/** Two radios after a name; with no [onChoose] the row is dim. */
 @Composable
-private fun RadioRow(vm: CanvasViewModel, label: String, options: List<String>, chosen: Int) {
-    Row(Modifier.fillMaxWidth().height(40.dp).clickable { vm.later(label) }, verticalAlignment = Alignment.CenterVertically) {
-        Text(label, color = Ink.copy(alpha = 0.35f), fontSize = 13.sp, modifier = Modifier.weight(1f))
+private fun RadioRow(vm: CanvasViewModel, label: String, options: List<String>, chosen: Int, onChoose: ((Int) -> Unit)? = null) {
+    val enabled = onChoose != null
+    Row(Modifier.fillMaxWidth().height(40.dp).clickable(enabled = !enabled) { vm.later(label) }, verticalAlignment = Alignment.CenterVertically) {
+        Text(label, color = if (enabled) Ink else Ink.copy(alpha = 0.35f), fontSize = 13.sp, modifier = Modifier.weight(1f))
         options.forEachIndexed { i, name ->
-            Box(Modifier.padding(start = 10.dp).size(14.dp).border(1.5.dp, Dim, CircleShape), contentAlignment = Alignment.Center) {
-                if (i == chosen) Box(Modifier.size(8.dp).background(Dim, CircleShape))
+            val mark = when {
+                !enabled -> Dim
+                i == chosen -> Pc.Accent
+                else -> Ink
             }
-            Text(name, color = Dim, fontSize = 12.sp, modifier = Modifier.padding(start = 4.dp))
+            Row(Modifier.fillMaxHeight().clickable(enabled = enabled) { onChoose?.invoke(i) }.padding(start = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(14.dp).border(1.5.dp, mark, CircleShape), contentAlignment = Alignment.Center) {
+                    if (i == chosen) Box(Modifier.size(8.dp).background(mark, CircleShape))
+                }
+                Text(name, color = if (enabled) Ink else Dim, fontSize = 12.sp, modifier = Modifier.padding(start = 4.dp))
+            }
         }
     }
 }
@@ -184,13 +193,13 @@ private fun seconds(s: Float): String {
 @Composable
 private fun ViewPage(vm: CanvasViewModel) {
     RadioRow(vm, "Quick slider", listOf("Flow", "Opacity"), 1)
-    RadioRow(vm, "Color panel mode", listOf("HSV", "RGB"), 0)
+    RadioRow(vm, "Color panel mode", listOf("HSV", "RGB"), if (vm.rgbSliders) 1 else 0) { vm.changeRgbSliders(it == 1) }
     SwitchRow("Canvas rotatable", vm.gestures.isOn(GesturePurpose.GENERAL, "ROTATE")) { vm.gestures.set(GesturePurpose.GENERAL, "ROTATE", it) }
     SwitchRow("Zoom interpolation", vm.zoomSmooth) { vm.changeZoomSmooth(it) }
     SwitchRow("Show grid when zoomed", vm.pixelGrid) { vm.changePixelGrid(it) }
     SwitchRow("Undo notification", vm.undoNotice) { vm.changeUndoNotice(it) }
     SwitchRow("Canvas background", false, enabled = false, vm = vm)
-    SwitchRow("Layer preview background", true, enabled = false, vm = vm)
+    SwitchRow("Layer preview background", vm.layerChecker) { vm.changeLayerChecker(it) }
 }
 
 @Composable

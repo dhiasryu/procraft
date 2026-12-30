@@ -166,7 +166,7 @@ private fun CanvasTab(vm: CanvasViewModel) {
                 vm.saveNow()
                 vm.showNotice("Saved")
             },
-            Cell(R.mipmap.ic_save_to_2, "Save as", null),
+            Cell(R.mipmap.ic_save_to_2, "Save as") { vm.saveCopy() },
             Cell(R.mipmap.ic_fix_2, "Repair", null),
         ),
     )

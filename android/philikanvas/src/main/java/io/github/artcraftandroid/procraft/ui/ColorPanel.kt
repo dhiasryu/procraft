@@ -347,7 +347,7 @@ fun ColorPanel(vm: CanvasViewModel, arrowX: Dp, screenHeight: Dp, modifier: Modi
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
                     Column(Modifier.width(CompactWidth)) {
                         when (vm.colorMode) {
-                            ColorMode.VALUE -> Value(c, compact = true, inks = vm.inks, m = m)
+                            ColorMode.VALUE -> Value(c, compact = true, inks = vm.inks, m = m, startRgb = vm.rgbSliders)
                             ColorMode.HARMONY -> {
                                 HarmonyKindButton(vm, start = 14.dp, top = 0.dp, menuX = 0.dp)
                                 Harmony(vm, c, compact = true)
@@ -363,7 +363,7 @@ fun ColorPanel(vm: CanvasViewModel, arrowX: Dp, screenHeight: Dp, modifier: Modi
                 ColorMode.DISC -> Disc(c, short = short, m = m)
                 ColorMode.VALUE -> Value(c, short = short, inks = vm.inks, m = m)
                 ColorMode.HARMONY -> Harmony(vm, c, short = short)
-                else -> Classic(c, square = if (short) (screenHeight - ShortClassicRest).coerceIn(150.dp, 344.dp) else 344.dp, m = m)
+                else -> Classic(c, square = if (short) (screenHeight - ShortClassicRest).coerceIn(150.dp, 344.dp) else 344.dp, m = m, rgbSliders = vm.rgbSliders)
             }
             // the values page of the original carries neither the memory colours nor the base colours
             if (beside && vm.colorMode == ColorMode.VALUE) {
@@ -531,7 +531,7 @@ fun FloatingColors(vm: CanvasViewModel, maxWidth: Dp, maxHeight: Dp) {
                     }
                     ColorMode.VALUE -> {
                         Spacer(Modifier.height(4.dp))
-                        CompactValue(c, FloatingGroup, FloatingField)
+                        CompactValue(c, FloatingGroup, FloatingField, startRgb = vm.rgbSliders)
                     }
                     ColorMode.PALETTES -> FloatingPalettes(vm, c)
                 }
@@ -713,7 +713,7 @@ fun CompactColors(vm: CanvasViewModel, c: ColorPick, arrowX: Dp, modifier: Modif
 internal fun CompactBody(vm: CanvasViewModel, c: ColorPick, mode: ColorMode) {
     when (mode) {
         ColorMode.DISC -> Disc(c, compact = true)
-        ColorMode.VALUE -> Value(c, compact = true)
+        ColorMode.VALUE -> Value(c, compact = true, startRgb = vm.rgbSliders)
         ColorMode.HARMONY -> Harmony(vm, c, compact = true)
         ColorMode.PALETTES -> CompactPalettes(vm, c)
         else -> Classic(c, compact = true)
@@ -762,7 +762,7 @@ private fun CompactPalettes(vm: CanvasViewModel, c: ColorPick) {
 }
 
 @Composable
-private fun Classic(c: ColorPick, compact: Boolean = false, square: Dp = 344.dp, m: ModelColor? = null) {
+private fun Classic(c: ColorPick, compact: Boolean = false, square: Dp = 344.dp, m: ModelColor? = null, rgbSliders: Boolean = false) {
     if (m != null && m.model != ColourModel.HSB) {
         ModelClassic(m, compact, square)
         return
@@ -783,6 +783,16 @@ private fun Classic(c: ColorPick, compact: Boolean = false, square: Dp = 344.dp,
     }
     Column(Modifier.padding(horizontal = 20.dp)) {
         val pure = hsvColor(c.hue, 1f, 1f)
+        if (rgbSliders) {
+            val rgb = c.rgb()
+            val r = (rgb shr 16) and 0xFF
+            val g = (rgb shr 8) and 0xFF
+            val b = rgb and 0xFF
+            SliderRow(r / 255f, listOf(Color(0, g, b), Color(255, g, b)), 1f / 255f) { c.setRgb(((it * 255f).roundToInt() shl 16) or (g shl 8) or b) }
+            SliderRow(g / 255f, listOf(Color(r, 0, b), Color(r, 255, b)), 1f / 255f) { c.setRgb((r shl 16) or ((it * 255f).roundToInt() shl 8) or b) }
+            SliderRow(b / 255f, listOf(Color(r, g, 0), Color(r, g, 255)), 1f / 255f) { c.setRgb((r shl 16) or (g shl 8) or (it * 255f).roundToInt()) }
+            return@Column
+        }
         if (!ringed) SliderRow(huePosition(HueControl.SLIDER, c.hue), SliderHues.map { hsvColor(it / 360f, 1f, 1f) }, 1f / 360f) { c.setHsv(hueAt(HueControl.SLIDER, it), c.saturation, c.brightness) }
         SliderRow(c.saturation, listOf(Pc.SaturationGrey, pure)) { c.setHsv(c.hue, it, c.brightness) }
         SliderRow(c.brightness, BrightnessTrack) { c.setHsv(c.hue, c.saturation, it) }
@@ -1800,13 +1810,13 @@ class Inks(val of: (Int) -> FloatArray, val rgb: (FloatArray) -> Int)
  * the hex code.
  */
 @Composable
-private fun Value(c: ColorPick, compact: Boolean = false, short: Boolean = false, inks: Inks? = null, m: ModelColor? = null) {
+private fun Value(c: ColorPick, compact: Boolean = false, short: Boolean = false, inks: Inks? = null, m: ModelColor? = null, startRgb: Boolean = false) {
     val rgb = c.rgb()
     val r = (rgb shr 16) and 0xFF
     val g = (rgb shr 8) and 0xFF
     val b = rgb and 0xFF
     if (compact) {
-        CompactValue(c)
+        CompactValue(c, startRgb = startRgb)
         return
     }
     if (inks != null) {
@@ -1897,8 +1907,8 @@ private fun InkValue(c: ColorPick, inks: Inks, m: ModelColor?) {
 
 /** Value, compact: HSB or RGB (a switch picks), then the hex code; 240 wide. */
 @Composable
-private fun CompactValue(c: ColorPick, group: Color = CompactGroup, field: Color = CompactHexField) {
-    var rgbShown by remember { mutableStateOf(false) }
+private fun CompactValue(c: ColorPick, group: Color = CompactGroup, field: Color = CompactHexField, startRgb: Boolean = false) {
+    var rgbShown by remember(startRgb) { mutableStateOf(startRgb) }
     val rgb = c.rgb()
     val r = (rgb shr 16) and 0xFF
     val g = (rgb shr 8) and 0xFF

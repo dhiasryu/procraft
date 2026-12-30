@@ -68,6 +68,9 @@ class ArtworkStore(val root: File) {
     /** A copy under the same name, right after the original. */
     fun duplicate(a: Artwork): File = File(core.duplicate(a.dir.path))
 
+    /** [duplicate] by the artwork's folder, for the one that is open. */
+    fun duplicate(dir: File): File = File(core.duplicate(dir.path))
+
     /** Where deleted drafts wait (Recent Deleted): beside the gallery's folder, so the gallery never reads them as its own. */
     val trashRoot: File = File(root.parentFile ?: root, "artworks-trash")
     private val trashCore by lazy { CoreArtworkStore.open(trashRoot.path) }

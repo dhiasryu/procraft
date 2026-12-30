@@ -4,6 +4,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import android.widget.Toast
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -113,20 +118,26 @@ internal fun DividerLine() {
 @Composable
 internal fun ProfilePage(profileName: String, onBack: () -> Unit) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) {
+            scope.launch {
+                if (!withContext(Dispatchers.IO) { ProfilePhoto.keep(context, uri) }) {
+                    Toast.makeText(context, "Couldn't read that picture", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
     PageFrame("Profile", onBack) {
         Card {
             Row(
                 Modifier.fillMaxWidth().height(48.dp).clickable {
-                    Toast.makeText(context, "Not available yet", Toast.LENGTH_SHORT).show()
+                    pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                 }.padding(horizontal = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text("Profile photo", color = Ak.Normal, fontSize = 16.sp, modifier = Modifier.weight(1f))
-                Image(
-                    painter = painterResource(R.mipmap.default_head_image),
-                    contentDescription = null,
-                    modifier = Modifier.size(34.dp),
-                )
+                Avatar(Modifier.size(34.dp))
                 Box(Modifier.size(8.dp))
                 Image(
                     painter = painterResource(R.mipmap.ic_right),

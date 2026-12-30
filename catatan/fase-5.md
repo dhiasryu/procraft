@@ -97,3 +97,12 @@
 - Halaman Feedback (FAQ, Contact Us, Submit Feedback; butuh layanan online) disembunyikan.
 
 - Menu kanvas > View display: **Zoom interpolation** (mati bawaan = piksel tajam dari 100%, seperti dulu; nyala = dihaluskan) dan **Show grid when zoomed** (mati bawaan; garis antar piksel bila satu piksel kanvas >= 8 piksel layar). Di core: `zoom_smooth` lewat `crisp_from`, grid lewat jalur garis panduan (`frame.rs`, `pixel_grid_strokes`). Shader/GPU tidak diubah. Belum dikompilasi lokal, belum diuji di HP.
+
+## Menu redup, paket mudah (30 Des 2026)
+
+- Save as: simpan draft terbuka lalu gandakan di galeri (`saveCopy`), yang dibuka tetap yang lama.
+- Color panel mode HSV/RGB: slider Classic dan pemilih Value kecil ikut pilihan (`rgbSliders`).
+- Layer preview background: mati = latar thumbnail layer putih polos, bukan kotak-kotak (`layerChecker`).
+- Profile photo: pilih gambar dari HP, disalin kecil (512 px) ke berkas app (`ui/ProfilePhoto.kt`).
+- Quick slider Flow/Opacity belum: app belum punya pengatur flow langsung.
+- Belum dikompilasi lokal; cek lewat CI.

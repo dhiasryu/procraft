@@ -747,6 +747,24 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     var opacityResetOnPick by mutableStateOf(interfacePrefs.getBoolean("opacity_reset_on_pick", false))
         private set
 
+    /** Color panel mode: the sliders of Classic, and Value's small picker, in RGB rather than HSB. */
+    var rgbSliders by mutableStateOf(interfacePrefs.getBoolean("rgb_sliders", false))
+        private set
+
+    fun changeRgbSliders(on: Boolean) {
+        rgbSliders = on
+        interfacePrefs.edit().putBoolean("rgb_sliders", on).apply()
+    }
+
+    /** Whether layer thumbnails show the checkerboard behind their clear parts (else plain white). */
+    var layerChecker by mutableStateOf(interfacePrefs.getBoolean("layer_checker", true))
+        private set
+
+    fun changeLayerChecker(on: Boolean) {
+        layerChecker = on
+        interfacePrefs.edit().putBoolean("layer_checker", on).apply()
+    }
+
     fun changeUndoNotice(on: Boolean) {
         undoNotice = on
         interfacePrefs.edit().putBoolean("undo_notice", on).apply()
@@ -4969,6 +4987,24 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             told(runCatching { s.save(dir.path) }.map { true })
             // its new picture on the home screen's widget
             io.github.artcraftandroid.procraft.gallery.RecentArtworkWidget.refresh(getApplication<Application>())
+        }
+    }
+
+    /** Save as: the open artwork saved, then copied in the gallery; the one open stays open. */
+    fun saveCopy() {
+        val s = session ?: return
+        val dir = artworkDir ?: return showNotice("Couldn't save a copy")
+        noteTime()
+        keepChoices(s)
+        viewModelScope.launch {
+            val made = withContext(Dispatchers.IO) {
+                runCatching {
+                    s.save(dir.path)
+                    store.duplicate(dir)
+                }.isSuccess
+            }
+            showNotice(if (made) "Saved a copy to the gallery" else "Couldn't save a copy")
+            refreshGallery()
         }
     }
 

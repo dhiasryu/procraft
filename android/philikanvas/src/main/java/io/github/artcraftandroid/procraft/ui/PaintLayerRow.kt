@@ -298,7 +298,7 @@ internal fun PaintLayerRow(
                     val thumb = Modifier.size(43.dp).clip(RoundedCornerShape(4.dp))
                     // with a mask, a frame shows which of the two is painted on
                     val framed = if (itsMask != null && l.current) thumb.border(2.dp, Color.White, RoundedCornerShape(4.dp)) else thumb
-                    Box(framed.checker(), contentAlignment = Alignment.Center) {
+                    Box(if (vm.layerChecker) framed.checker() else framed.background(Color.White), contentAlignment = Alignment.Center) {
                         if (l.text) {
                             Icon(PcIcons.TextLayer, contentDescription = null, tint = Pc.TextLayerGlyph, modifier = Modifier.fillMaxHeight())
                         } else {
