@@ -167,6 +167,17 @@ pub const ROW_HOLD_SECONDS: f32 = 0.5;
 
 /// How long a dragged row must be held over another to let go onto it, seconds
 /// ([`ROW_HOLD_SECONDS`]).
+/// The id the colour labels' marks go by: the one labels were first kept under.
+const LABEL_MARKS: &str = "io.github.artcraftandroid.colour-labels";
+
+/// The labels' colours (0xRRGGBB), a layer's mark the place of its own, from 1.
+const LABEL_COLOURS: [u32; 8] = [0xE5484D, 0xF2862E, 0xEFC11F, 0x46A758, 0x14A6A0, 0x3E7BFA, 0x9A5CD0, 0x8B8D98];
+
+/// The colour a layer marked `mark` shows: none for a mark that is no label.
+fn own_label(mark: i64) -> Option<u32> {
+    usize::try_from(mark).ok()?.checked_sub(1).and_then(|at| LABEL_COLOURS.get(at)).copied()
+}
+
 #[uniffi::export]
 pub fn row_hold_seconds() -> f32 {
     ROW_HOLD_SECONDS
@@ -587,7 +598,11 @@ impl CanvasSession {
                         badge.unwrap_or_else(crate::PluginBadge::plug)
                     })
                     .or_else(|| l.filter.as_ref().map(|_| crate::PluginBadge::filter())),
-                label: st.hooks.as_ref().and_then(|hooks| hooks.layer_label(&l.marks)),
+                label: st
+                    .hooks
+                    .as_ref()
+                    .and_then(|hooks| hooks.layer_label(&l.marks))
+                    .or_else(|| own_label(l.mark(LABEL_MARKS))),
                 depth: u32::try_from(st.doc.depth(l.id)).unwrap_or(u32::MAX),
                 soloed_out: st.doc.soloed_out(l.id),
                 // as measured, not onto a locked layer: both left out of its menu then
@@ -1130,12 +1145,10 @@ impl CanvasSession {
 
     /// Opacity 0..1; `done` ends the drag (one undo step for the whole drag).
     pub fn set_layer_opacity(&self, id: u64, opacity: f32, done: bool) -> bool {
-        // a plugin moving picked layers together: each of them, if this is one
-        let hooks = self.shared.lock().hooks.clone();
-        let together = hooks.is_some_and(|hooks| hooks.opacity_together());
+        // one of several picked layers: each of them
         self.change_live_of("layer opacity", done, Some(LayerId(id)), |d| {
             let chosen = d.chosen();
-            if !(together && chosen.len() > 1 && chosen.contains(&LayerId(id))) {
+            if !(chosen.len() > 1 && chosen.contains(&LayerId(id))) {
                 return d.set_opacity(LayerId(id), opacity);
             }
             let layers: Vec<LayerId> =
@@ -1221,6 +1234,19 @@ impl CanvasSession {
     /// false if that changed nothing.
     pub(crate) fn set_layer_mark(&self, owner: &str, id: u64, mark: i64) -> bool {
         self.change("label layer", |d| d.set_mark(LayerId(id), owner, mark).then_some(())).is_some()
+    }
+
+    /// Labels layer `id` with colour `colour` (the place in [`LABEL_COLOURS`]; below 0, no label),
+    /// one step undo takes back; false if that changed nothing.
+    pub fn set_layer_label(&self, id: u64, colour: i32) -> bool {
+        let mark =
+            usize::try_from(colour).map_or(0, |at| if at < LABEL_COLOURS.len() { i64::from(colour) + 1 } else { 0 });
+        self.set_layer_mark(LABEL_MARKS, id, mark)
+    }
+
+    /// Whether ColorDrop finds its area on every layer seen, not the current or reference one.
+    pub fn set_drop_all_layers(&self, on: bool) {
+        self.shared.lock().drop_all_layers = on;
     }
 
     pub fn rename_layer(&self, id: u64, name: String) -> bool {

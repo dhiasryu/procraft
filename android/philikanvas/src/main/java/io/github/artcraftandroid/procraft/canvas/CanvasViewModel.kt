@@ -929,7 +929,10 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         private set
 
     // the interface's accent as the plugins give it
-    init { followPluginLooks() }
+    init {
+        io.github.artcraftandroid.procraft.ui.Pc.triangleChosen = interfacePrefs.getBoolean("colour_triangle", false)
+        followPluginLooks()
+    }
 
     /** What the plugins change in how the interface looks: its accent, Classic's picker and menu, the floating colours and panels, the notices; and whether strokes are heard. */
     private fun followPluginLooks() {
@@ -1223,18 +1226,10 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** The Colour label plugin's action [key] and the touch on its panel in one go ([colour] below 0: no label), its panel never shown. */
-    fun setColourLabel(key: String, colour: Int) {
-        val s = session ?: return
-        viewModelScope.launch {
-            withContext(Dispatchers.Default) {
-                plugins.runAction(key, s)
-                plugins.panelTouched(if (colour < 0) 1u else 0u, colour.coerceAtLeast(0).toFloat(), s)
-            }
-            pluginPanel = plugins.panel()
-            s.takeFailure()?.let { showNotice(it) }
-            refresh()
-        }
+    /** Labels layer [id] with the [colour]th label colour (below 0: no label). */
+    fun setColourLabel(id: ULong, colour: Int) {
+        session?.setLayerLabel(id, colour)
+        refresh()
     }
 
     fun closePluginPanel() {
@@ -1394,6 +1389,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** [s] goes by the plugins that reach a canvas. */
     private fun applyPlugins(s: CanvasSession) {
         s.usePlugins(plugins)
+        s.setDropAllLayers(dropAllLayers)
     }
 
     /** The interface shows at [size] now: what hit-tests its handles, and what clears its bars, go with it. */
@@ -1587,6 +1583,22 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     var bucketAdjust by mutableStateOf(true)
     /** The Brush modes' width, dp. */
     var bucketBrush by mutableStateOf(24)
+    /** Whether ColorDrop finds its area on every layer seen. */
+    var dropAllLayers by mutableStateOf(interfacePrefs.getBoolean("drop_all_layers", false))
+        private set
+
+    fun chooseDropAllLayers(on: Boolean) {
+        dropAllLayers = on
+        interfacePrefs.edit().putBoolean("drop_all_layers", on).apply()
+        session?.setDropAllLayers(on)
+    }
+
+    /** The square picker shown as a triangle, or back. */
+    fun toggleColourTriangle() {
+        val on = !io.github.artcraftandroid.procraft.ui.Pc.triangleChosen
+        io.github.artcraftandroid.procraft.ui.Pc.triangleChosen = on
+        interfacePrefs.edit().putBoolean("colour_triangle", on).apply()
+    }
     /** The last flood, in canvas pixels, while it can still be adjusted. */
     private var bucketSeed: Offset? = null
     private var bucketStep = ""

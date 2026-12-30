@@ -83,3 +83,10 @@
 ## OPT-15: peringatan ruang penyimpanan
 - Sebelum membuat kanvas dan sebelum ekspor: bila sisa ruang kurang dari ukuran mentah (lebar × tinggi × 4, dikali jumlah layer untuk PSD/TIFF) + 100 MB, tampil pesan "Storage is low". Hanya peringatan, tidak memblokir. Simpan otomatis tidak diubah.
 - Belum: saran ukuran kanvas lebih kecil, dan ekspor video dari Replay yang tidak lewat kartu ekspor.
+
+## OPT-06: fungsi plugin jadi bawaan (tahap 1)
+- Label warna layer: tampil dan bisa diganti tanpa plugin (`set_layer_label`). Disimpan sebagai mark lama (`colour-labels`), jadi label di karya lama tetap tampil. Saklar Colour labels di plugin tidak lagi menyembunyikan label.
+- Segitiga warna: tombol di pojok kanan bawah kotak warna (mode Classic), pilihan disimpan.
+- ColorDrop semua layer: saklar "ColorDrop: all layers" di pengaturan Paint bucket, disimpan.
+- Opacity banyak layer terpilih: selalu bersama, tanpa plugin.
+- Plugin belum disembunyikan/dihapus. Import kuas tidak disentuh.

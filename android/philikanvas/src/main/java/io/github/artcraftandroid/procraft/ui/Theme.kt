@@ -21,6 +21,8 @@ object Pc {
 
     /** A plugin has the colour panel's Classic show a triangle in place of its square. */
     var colourTriangle by mutableStateOf(false)
+    /** The person's own choice of the triangle, whatever plugins say. */
+    var triangleChosen by mutableStateOf(false)
 
     /** A plugin has the colour panel's sliders step one unit at a tap on either end. */
     var colourSteps by mutableStateOf(false)

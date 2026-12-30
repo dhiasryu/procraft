@@ -144,6 +144,7 @@ private fun BucketSettings(vm: CanvasViewModel) {
             vm.bucketAntialias = it
             vm.refillBucket()
         }
+        Toggle("ColorDrop: all layers", vm.dropAllLayers) { vm.chooseDropAllLayers(it) }
         Toggle("Adjust after fill", vm.bucketAdjust) {
             vm.bucketAdjust = it
             if (!it) vm.keepBucket()

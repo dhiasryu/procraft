@@ -764,6 +764,8 @@ pub(crate) struct State {
     pub(crate) brush_on_screen: bool,
     /// What samples go through on their way to a stroke, if anything.
     pub(crate) hooks: Option<Arc<hooks::Hooks>>,
+    /// ColorDrop finds its area on every layer seen ([`CanvasSession::set_drop_all_layers`]).
+    pub(crate) drop_all_layers: bool,
     /// A plugin's own artwork shown here, if this session shows one: its strokes go to it.
     pub(crate) plugin_artwork: Option<plugin_artwork::PluginArtwork>,
     /// Opened from a folder holding a plugin's artwork: its kind and its data, until the app opens
@@ -3435,6 +3437,7 @@ impl CanvasSession {
             selection_visibility: 0.25,
             brush_on_screen: false,
             hooks: None,
+            drop_all_layers: false,
             picker_program: None,
             plugin_artwork: None,
             plugin_opened: None,

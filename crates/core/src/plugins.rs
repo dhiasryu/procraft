@@ -5823,12 +5823,12 @@ mod tests {
         assert!(matches!(panel.rows[0], crate::PanelRow::Colours { chosen: Some(5), .. }));
         assert!(!plugins.panel_touched(1, 1.0, Arc::clone(&s)));
         assert_eq!(current().label, None);
-        // the other layers have none, and a label stays with the layer while the plugin is off
+        // the other layers have none, and a label shows with the plugin off too
         assert!(plugins.run_action(format!("{LABELS}.label"), Arc::clone(&s)));
         assert!(!plugins.panel_touched(0, 0.0, Arc::clone(&s)));
         assert!(s.layers().iter().filter(|l| l.id != layer).all(|l| l.label.is_none()));
         assert!(plugins.set_on(LABELS.to_owned(), false));
-        assert_eq!(current().label, None);
+        assert_eq!(current().label, Some(colours[0]));
         assert!(plugins.set_on(LABELS.to_owned(), true));
         assert_eq!(current().label, Some(colours[0]));
         // a group too, its row shown so
@@ -5843,9 +5843,10 @@ mod tests {
         assert!(s.set_layer_mark("io.github.artcraftandroid.colour-labels", earlier, 2));
         let row = s.layers().into_iter().find(|l| l.id == earlier).unwrap();
         assert_eq!(row.label, Some(colours[1]));
-        // with Colour labels off, none shows, and the marks stay
+        // with Colour labels off, the app shows the label itself
         assert!(plugins.set_switch(format!("{COLOUR_TOOLS}.colour_labels"), false));
-        assert!(s.layers().iter().all(|l| l.label.is_none()));
+        let row = s.layers().into_iter().find(|l| l.id == earlier).unwrap();
+        assert_eq!(row.label, Some(colours[1]));
         assert_eq!(s.layer_mark("io.github.artcraftandroid.colour-labels", earlier), 2);
         let _ = std::fs::remove_dir_all(&dir);
     }

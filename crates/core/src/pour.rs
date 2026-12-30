@@ -779,7 +779,7 @@ impl CanvasSession {
         // measured on every layer seen while a plugin says so (as they are over no background, as
         // a layer's own pixels are, so a faint line stops it there as it does on its own layer),
         // else on the reference layer when another layer is it
-        let all_layers = st.hooks.as_ref().is_some_and(|hooks| hooks.fill_all_layers());
+        let all_layers = st.drop_all_layers || st.hooks.as_ref().is_some_and(|hooks| hooks.fill_all_layers());
         let reference = st.doc.reference().filter(|&r| r != current);
         // first only the part of the canvas about the point (a fill that comes near its edge reads
         // the rest)
@@ -863,7 +863,7 @@ impl CanvasSession {
             if layer.plugin.is_some() || st.doc.is_locked(current) || layer.drawn_from_data() {
                 return None;
             }
-            if st.hooks.as_ref().is_some_and(|hooks| hooks.fill_all_layers()) {
+            if st.drop_all_layers || st.hooks.as_ref().is_some_and(|hooks| hooks.fill_all_layers()) {
                 return None;
             }
             let reference = st.doc.reference().filter(|&r| r != current);

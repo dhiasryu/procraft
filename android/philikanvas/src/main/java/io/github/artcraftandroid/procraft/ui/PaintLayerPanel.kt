@@ -111,7 +111,7 @@ private val PanelLine get() = if (Pc.light) Color(0xFFD9D9D9) else Color(0xFF424
 private val FieldFill get() = if (Pc.light) Color(0xFFE2E2E2) else Color(0xFF393939)
 private val CurrentFill get() = Pc.Accent
 
-/** The Colour label plugin's eight, in its order (plugins/colour-tools/src/labels.rs). */
+/** The eight label colours, in the core's order (crates/core/src/layers.rs). */
 private val LabelColours = listOf(0xFFE5484D, 0xFFF2862E, 0xFFEFC11F, 0xFF46A758, 0xFF14A6A0, 0xFF3E7BFA, 0xFF9A5CD0, 0xFF8B8D98).map { Color(it) }
 
 private val ArrowUp = GenericShape { size, _ ->
@@ -694,17 +694,13 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
     }
 
     var labelling by remember(l.id) { mutableStateOf(false) }
-    val labelKey = vm.plugins.actionsIn(io.github.artcraftandroid.procraft.core.PluginPlace.LAYER)
-        .firstOrNull { it.label == "Colour label" }?.key
 
     Column(Modifier.heightIn(max = SettingsMax).verticalScroll(rememberScrollState()).padding(bottom = 8.dp)) {
         Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 12.dp)) {
-            // tag_color_bg_view: the colour tools plugin's label, its panel of colours
+            // tag_color_bg_view: the layer's colour label, and its row of colours
             Row(
                 Modifier.size(50.dp, 30.dp).clip(RoundedCornerShape(4.dp)).background(FieldFill)
-                    .clickable {
-                        if (labelKey == null) vm.showNotice("Turn on the Colour label plugin") else labelling = !labelling
-                    },
+                    .clickable { labelling = !labelling },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 val label = l.label
@@ -728,7 +724,7 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
                 Image(painterResource(R.mipmap.ic_right), null, Modifier.padding(start = 3.dp).size(15.dp), colorFilter = ColorFilter.tint(PanelInk))
             }
         }
-        if (labelling && labelKey != null) {
+        if (labelling) {
             Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 10.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                 for (i in -1..LabelColours.lastIndex) {
                     val colour = LabelColours.getOrNull(i)
@@ -737,8 +733,7 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
                         Modifier.size(24.dp).clip(CircleShape).background(colour ?: FieldFill)
                             .border(2.dp, if (chosen) PanelInk else Color.Transparent, CircleShape)
                             .clickable {
-                                if (!l.current) vm.selectLayer(l.id)
-                                vm.setColourLabel(labelKey, i)
+                                vm.setColourLabel(l.id, i)
                                 labelling = false
                             },
                         contentAlignment = Alignment.Center,

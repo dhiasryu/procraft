@@ -363,7 +363,7 @@ fun ColorPanel(vm: CanvasViewModel, arrowX: Dp, screenHeight: Dp, modifier: Modi
                 ColorMode.DISC -> Disc(c, short = short, m = m)
                 ColorMode.VALUE -> Value(c, short = short, inks = vm.inks, m = m)
                 ColorMode.HARMONY -> Harmony(vm, c, short = short)
-                else -> Classic(c, square = if (short) (screenHeight - ShortClassicRest).coerceIn(150.dp, 344.dp) else 344.dp, m = m, rgbSliders = vm.rgbSliders)
+                else -> Classic(c, square = if (short) (screenHeight - ShortClassicRest).coerceIn(150.dp, 344.dp) else 344.dp, m = m, rgbSliders = vm.rgbSliders, onShape = vm::toggleColourTriangle)
             }
             // the values page of the original carries neither the memory colours nor the base colours
             if (beside && vm.colorMode == ColorMode.VALUE) {
@@ -762,7 +762,7 @@ private fun CompactPalettes(vm: CanvasViewModel, c: ColorPick) {
 }
 
 @Composable
-private fun Classic(c: ColorPick, compact: Boolean = false, square: Dp = 344.dp, m: ModelColor? = null, rgbSliders: Boolean = false) {
+private fun Classic(c: ColorPick, compact: Boolean = false, square: Dp = 344.dp, m: ModelColor? = null, rgbSliders: Boolean = false, onShape: (() -> Unit)? = null) {
     if (m != null && m.model != ColourModel.HSB) {
         ModelClassic(m, compact, square)
         return
@@ -771,6 +771,10 @@ private fun Classic(c: ColorPick, compact: Boolean = false, square: Dp = 344.dp,
         SaturationBrightness(c, compact, square)
         // plugins' menus, from a button in the square's lower left corner (the panel's, not a compact picker's)
         if (!compact) Pc.classicMenu?.let { ClassicMenuButton(it, Modifier.align(Alignment.BottomStart).padding(start = 16.dp)) }
+        // square or triangle, from the lower right corner (a plugin's picker, or its triangle, takes no choice)
+        if (!compact && onShape != null && Pc.picker == null && !Pc.colourTriangle) {
+            ShapeButton(onShape, Modifier.align(Alignment.BottomEnd).padding(end = 16.dp))
+        }
     }
     // a picker plugin's with the hue on a ring of its own takes the hue slider's place
     val ringed = Pc.picker?.huePoint?.invoke(c.hue) != null
@@ -806,6 +810,31 @@ private val ClassicMenuDisc = Color.Black.copy(alpha = 0.45f)
  * Plugins' menus at Classic's corner: three dots on a dark disc in the square's lower left corner, opening a small
  * menu above it of their choices' icons, the ones that stand now lit; picking one closes it.
  */
+/** The disc in the square's corner that turns it into a triangle, and back. */
+@Composable
+private fun ShapeButton(onClick: () -> Unit, modifier: Modifier) {
+    val triangle = Pc.triangleChosen
+    Box(modifier.size(36.dp).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.size(26.dp).clip(CircleShape).background(ClassicMenuDisc).drawBehind {
+                val half = 5.5.dp.toPx()
+                val line = Stroke(1.5.dp.toPx())
+                if (triangle) {
+                    drawRect(Color.White, Offset(center.x - half, center.y - half), androidx.compose.ui.geometry.Size(half * 2, half * 2), style = line)
+                } else {
+                    val path = androidx.compose.ui.graphics.Path().apply {
+                        moveTo(center.x, center.y - half)
+                        lineTo(center.x + half, center.y + half)
+                        lineTo(center.x - half, center.y + half)
+                        close()
+                    }
+                    drawPath(path, Color.White, style = line)
+                }
+            },
+        )
+    }
+}
+
 @Composable
 private fun ClassicMenuButton(menu: ClassicMenu, modifier: Modifier) {
     var open by remember { mutableStateOf(false) }
@@ -1328,7 +1357,7 @@ private fun DrawScope.knob(c: Offset, r: Float, fill: Color, alpha: Float = 1f) 
 @Composable
 private fun SaturationBrightness(c: ColorPick, compact: Boolean, height: Dp = 344.dp) {
     // a plugin's: its picker, or a triangle, in its place
-    if (Pc.colourTriangle || Pc.picker != null) {
+    if (Pc.colourTriangle || Pc.triangleChosen || Pc.picker != null) {
         ColourTriangle(c, compact, height)
         return
     }
