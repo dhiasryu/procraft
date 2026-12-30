@@ -125,3 +125,7 @@
 - Optimize canvas picking position: pipet dengan jari membaca warna 45dp di atas sentuhan, kaca pembesar tepat di titik itu. Default mati. Pena tidak berubah.
 - Disembunyikan atas permintaan Ias: Discard unsaved draft on leaving, Double tap to select layer, Stylus long press picks color, Eraser cursor, Stylus long press.
 - Belum dikompilasi lokal; cek lewat CI.
+
+## Menu yang disembunyikan (30 Des 2026)
+
+- Get Brushes, Lab, Template, File Compatibility: disembunyikan atas persetujuan Ias.

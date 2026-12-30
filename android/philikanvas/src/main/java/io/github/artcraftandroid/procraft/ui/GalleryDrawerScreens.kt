@@ -185,9 +185,6 @@ internal fun GeneralSettingsPage(onRestore: () -> Unit, onStorage: () -> Unit, o
     val context = LocalContext.current
     var sizing by remember { mutableStateOf(false) }
     if (sizing) FontSizeDialog(context) { sizing = false }
-    val soon = {
-        Toast.makeText(context, "Not available yet", Toast.LENGTH_SHORT).show()
-    }
     PageFrame("General Settings", onBack) {
         Card {
             MenuRow("Restore Pre-deleted Drafts", onClick = onRestore)
@@ -195,8 +192,6 @@ internal fun GeneralSettingsPage(onRestore: () -> Unit, onStorage: () -> Unit, o
             MenuRow("Font Size", value = FontSize.label(context)) { sizing = true }
             DividerLine()
             MenuRow("Draft Storage", onClick = onStorage)
-            DividerLine()
-            MenuRow("File Compatibility", value = "GIF", onClick = soon)
         }
     }
 }

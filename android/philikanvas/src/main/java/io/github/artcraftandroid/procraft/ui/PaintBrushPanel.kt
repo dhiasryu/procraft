@@ -421,15 +421,6 @@ private fun PaintBrushPanelBody(vm: CanvasViewModel, modifier: Modifier) {
         // brush_opt_layout
         Box(Modifier.fillMaxWidth().height(1.dp).background(LineInk))
         Box(Modifier.fillMaxWidth().height(FootHeight - 1.dp)) {
-            Row(
-                Modifier.align(Alignment.CenterStart).fillMaxHeight()
-                    .clickable { vm.showNotice("Get Brushes is not available yet") }
-                    .padding(start = 7.dp, end = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Image(painterResource(R.mipmap.ic_cloud_market), "Get Brushes", colorFilter = ColorFilter.tint(TitleInk))
-                Text("Get Brushes", color = ItemInk, fontSize = 12.sp, maxLines = 1, modifier = Modifier.padding(start = 8.dp))
-            }
             Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically) {
                 // create_new_brush_iv: a new brush in the set shown (the Recent set has no brushes of its own)
                 FootIcon(R.mipmap.brush_add, "New brush", 4.5.dp, 8.dp) {

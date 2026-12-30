@@ -132,35 +132,17 @@ internal fun CreateCanvasPage(vm: CanvasViewModel, onBack: () -> Unit) {
                 colorFilter = ColorFilter.tint(Ak.IconTint),
             )
             Text("Create New Canvas", color = Ak.Name, fontSize = 17.sp, modifier = Modifier.align(Alignment.Center))
-            Row(
-                Modifier.align(Alignment.CenterEnd).padding(end = 12.dp).fillMaxHeight().clickable { soon() }
-                    .padding(horizontal = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Image(
-                    painter = painterResource(R.mipmap.laborat),
-                    contentDescription = null,
-                    colorFilter = ColorFilter.tint(Ak.IconTint),
-                )
-                Text("Lab", color = Ak.Name, fontSize = 14.sp, modifier = Modifier.padding(start = 5.dp))
-            }
         }
-        // head_view: the four ways to start
+        // head_view: the ways to start
         Row(Modifier.fillMaxWidth().background(Ak.Bg).padding(top = 30.dp, bottom = 10.dp)) {
             CreateKind("Custom", R.mipmap.ic_custom_canvas, true, Modifier.weight(1f).padding(start = 30.dp, end = 16.dp)) {
                 editIndex = null
                 sizeForm = true
             }
             CreateKind("Animation", R.mipmap.ic_create_anim, true, Modifier.weight(1f).padding(horizontal = 16.dp)) { soon() }
-            CreateKind("Open Image", R.mipmap.ic_create_canvas_by_pic, true, Modifier.weight(1f).padding(horizontal = 16.dp)) {
+            CreateKind("Open Image", R.mipmap.ic_create_canvas_by_pic, true, Modifier.weight(1f).padding(start = 16.dp, end = 30.dp)) {
                 photo.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             }
-            CreateKind(
-                "Template",
-                if (Ak.dark) R.mipmap.ic_create_canvas_by_template_night else R.mipmap.ic_create_canvas_by_template,
-                false,
-                Modifier.weight(1f).padding(start = 16.dp, end = 30.dp),
-            ) { soon() }
         }
         PresetLists(vm, onEdit = { i -> editIndex = i; sizeForm = true })
     }
