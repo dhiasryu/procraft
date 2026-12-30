@@ -1,0 +1,249 @@
+=== 218783c6 2026-12-30 23:12:26 +0700 dhias: CI: rustfmt sekaligus clippy --fix dan catat riwayat commit
+
+ .github/workflows/rustfmt.yml | 24 ++++++++++++++++++++++--
+ 1 file changed, 22 insertions(+), 2 deletions(-)
+=== 7172b80c 2026-12-30 23:12:18 +0700 dhias: Clippy: ambang type_complexity dinaikkan
+
+ clippy.toml | 1 +
+ 1 file changed, 1 insertion(+)
+=== 7fa2d931 2026-12-30 21:22:52 +0700 Claude: Leaf tool: live lasso fill and erase, moved from the paint bucket
+
+ .../philikanvas/src/main/java/io/github/artcraftandroid/procraft/canvas/CanvasViewModel.kt   | 26 ++++++++++++++++++++++++--
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/PaintBucketBar.kt    | 40 ++++++++++++++++++++++++----------------
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/PaintChrome.kt       | 19 +++++++++++++++----
+ catatan/fase-5.md                                                                            |  8 ++++++++
+ crates/core/src/lasso_fill.rs                                                                |  5 ++++-
+ crates/core/src/lib.rs                                                                       |  3 +++
+ crates/core/src/selection.rs                                                                 |  6 ++++++
+ 7 files changed, 84 insertions(+), 23 deletions(-)
+=== a8cca954 2026-12-30 18:52:46 +0700 Claude: fix: tapping a picked layer opens its settings and keeps the picks
+
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/PaintLayerPanel.kt | 3 ++-
+ catatan/fase-9.md                                                                          | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+=== c41ddb02 2026-12-30 18:02:25 +0700 Claude: feat: colour labels, colour triangle, ColorDrop all layers and multi-layer opacity built in
+
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/canvas/CanvasViewModel.kt | 38 +++++++++++++++++++++++++-------------
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/ColorPanel.kt          | 35 ++++++++++++++++++++++++++++++++---
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/PaintBucketBar.kt      |  1 +
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/PaintLayerPanel.kt     | 15 +++++----------
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/Theme.kt               |  2 ++
+ catatan/fase-9.md                                                                              |  7 +++++++
+ crates/core/src/layers.rs                                                                      | 36 +++++++++++++++++++++++++++++++-----
+ crates/core/src/lib.rs                                                                         |  3 +++
+ crates/core/src/plugins.rs                                                                     |  9 +++++----
+ crates/core/src/pour.rs                                                                        |  4 ++--
+ 10 files changed, 113 insertions(+), 37 deletions(-)
+=== 75a7ac5c 2026-12-30 17:22:09 +0700 Claude: CI: catat berkas terbesar di APK (untuk mengukur ukuran mesin plugin)
+
+ .github/workflows/philikanvas.yml | 2 ++
+ 1 file changed, 2 insertions(+)
+=== 2718ed08 2026-12-30 16:38:10 +0700 Claude: OPT-15: peringatan ruang penyimpanan sebelum membuat kanvas dan ekspor
+
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/canvas/CanvasViewModel.kt   | 10 ++++++++++
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/canvas/StorageBudget.kt     | 14 ++++++++++++++
+ android/philikanvas/src/test/java/io/github/artcraftandroid/procraft/canvas/StorageBudgetTest.kt | 14 ++++++++++++++
+ catatan/fase-9.md                                                                                |  4 ++++
+ 4 files changed, 42 insertions(+)
+=== 8d46efd5 2026-12-30 16:26:22 +0700 Claude: Plugins: sembunyikan plugin yang tidak dipakai di Philia Kanvas
+
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/ActionsPanel.kt | 12 ++++++++++--
+ catatan/fase-9.md                                                                       |  3 +++
+ 2 files changed, 13 insertions(+), 2 deletions(-)
+=== ed995852 2026-12-30 15:57:53 +0700 Claude: Hide Get Brushes, Lab, Template and File Compatibility
+
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/GalleryCreate.kt        | 22 ++--------------------
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/GalleryDrawerScreens.kt |  5 -----
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/PaintBrushPanel.kt      |  9 ---------
+ catatan/fase-5.md                                                                               |  4 ++++
+ 4 files changed, 6 insertions(+), 34 deletions(-)
+=== 5df1da8d 2026-12-30 15:16:42 +0700 Claude: Settings: canvas background and picking position switches; hide unused rows
+
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/canvas/CanvasViewModel.kt | 26 +++++++++++++++++++++++---
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/PaintSettingsPages.kt  |  9 ++-------
+ catatan/fase-5.md                                                                              |  7 +++++++
+ 3 files changed, 32 insertions(+), 10 deletions(-)
+=== 82f5eec6 2026-12-30 14:56:53 +0700 Claude: Gestures: Keep pressure switch for shapes
+
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/canvas/CanvasViewModel.kt | 11 +++++++++++
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/PaintSettingsPages.kt  |  2 +-
+ catatan/fase-5.md                                                                              |  5 +++++
+ crates/core/src/lib.rs                                                                         |  3 +++
+ crates/core/src/quickshape.rs                                                                  |  9 ++++++++-
+ crates/core/src/selection.rs                                                                   |  5 +++++
+ 6 files changed, 33 insertions(+), 2 deletions(-)
+=== 630f4e0c 2026-12-30 14:27:39 +0700 Claude: Fix build: draft undo settings declared after interfacePrefs
+
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/canvas/CanvasViewModel.kt | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+=== f625e373 2026-12-30 14:05:21 +0700 Claude: Settings: draft undo switches and Stamp
+
+ .../src/main/java/io/github/artcraftandroid/procraft/canvas/CanvasViewModel.kt           | 57 +++++++++++++++++++++++++++++++++++++++++---
+ .../philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/PaintSettingsMenu.kt |  2 +-
+ .../src/main/java/io/github/artcraftandroid/procraft/ui/PaintSettingsPages.kt            |  4 ++--
+ catatan/fase-5.md                                                                        |  7 ++++++
+ 4 files changed, 64 insertions(+), 6 deletions(-)
+=== c3f0d67f 2026-12-30 13:44:06 +0700 Claude: Settings: Save as, color panel RGB sliders, layer preview background, profile photo
+
+ .../src/main/java/io/github/artcraftandroid/procraft/canvas/CanvasViewModel.kt           | 36 ++++++++++++++++++++
+ .../philikanvas/src/main/java/io/github/artcraftandroid/procraft/gallery/ArtworkStore.kt |  3 ++
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/ColorPanel.kt    | 28 +++++++++++-----
+ .../src/main/java/io/github/artcraftandroid/procraft/ui/GalleryDrawerScreens.kt          | 23 +++++++++----
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/PaintLayerRow.kt |  2 +-
+ .../philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/PaintSettingsMenu.kt |  2 +-
+ .../src/main/java/io/github/artcraftandroid/procraft/ui/PaintSettingsPages.kt            | 27 ++++++++++-----
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/ProfilePhoto.kt  | 78 ++++++++++++++++++++++++++++++++++++++++++++
+ catatan/fase-5.md                                                                        |  9 +++++
+ 9 files changed, 182 insertions(+), 26 deletions(-)
+=== 8a5d74f9 2026-12-30 10:48:14 +0700 Claude: View display: Zoom interpolation dan grid piksel saat diperbesar
+
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/canvas/CanvasViewModel.kt | 18 ++++++++++++++++++
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/PaintSettingsPages.kt  |  4 ++--
+ catatan/fase-5.md                                                                              |  2 ++
+ crates/core/src/frame.rs                                                                       | 34 ++++++++++++++++++++++++++++++++--
+ crates/core/src/lib.rs                                                                         |  6 ++++++
+ crates/core/src/selection.rs                                                                   | 15 +++++++++++++++
+ 6 files changed, 75 insertions(+), 4 deletions(-)
+=== 15fd7d76 2026-12-30 10:45:08 +0700 Claude: Laci galeri: sembunyikan halaman Feedback
+
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/GalleryDrawerScreens.kt | 24 ------------------------
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/GalleryMain.kt          |  4 +---
+ catatan/fase-5.md                                                                               |  2 ++
+ 3 files changed, 3 insertions(+), 27 deletions(-)
+=== 4ee502b5 2026-12-30 09:51:11 +0700 Claude: Drawing Settings: sembunyikan Brush Settings dan Quick Menu
+
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/GalleryDrawerScreens.kt | 7 -------
+ catatan/fase-5.md                                                                               | 2 ++
+ 2 files changed, 2 insertions(+), 7 deletions(-)
+=== d4fa8305 2026-12-30 08:05:14 +0700 Claude: Ekspor: satu dialog Export to (Gallery, Files, Share) dan pilihan format di draft
+
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/ActionsPanel.kt  | 11 ++-----
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/AppRoot.kt       |  2 ++
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/BrushLibrary.kt  |  4 +--
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/ColorPanel.kt    |  2 +-
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/GalleryDraft.kt  | 53 ++++++++++++++++++++++++++++----
+ .../philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/PaintBrushPanel.kt   |  2 +-
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/PaintChrome.kt   |  1 -
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/PaintDialogs.kt  | 72 +++++++++++---------------------------------
+ catatan/fase-5.md                                                                        |  2 ++
+ 9 files changed, 74 insertions(+), 75 deletions(-)
+=== cb75ce1d 2026-12-29 21:42:24 +0700 Claude: Laci galeri: sembunyikan baris online, sambungkan Gesture, Fast Keys, Draft Storage, Restore, Licenses
+
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/SettingsActivity.kt |  13 +++--
+ .../src/main/java/io/github/artcraftandroid/procraft/ui/GalleryDrawerScreens.kt          |  63 +++++++---------------
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/GalleryMain.kt   |  16 ++++--
+ .../philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/GalleryToolPages.kt  | 121 +++++++++++++++++++++++++++++++++++++++++++
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/WatermarkPage.kt |  14 ++---
+ catatan/fase-5.md                                                                        |   2 +
+ 6 files changed, 169 insertions(+), 60 deletions(-)
+=== ba33e8d2 2026-12-29 20:01:38 +0700 dhias: Color Balance dan Curves: simpan setelan untuk log goresan
+
+ crates/core/src/adjust.rs | 55 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+=== 572ba503 2026-12-29 20:01:28 +0700 dhias: Replay: hitung ulang filter dari setelannya
+
+ crates/core/src/stroke_replay.rs | 4 ++++
+ 1 file changed, 4 insertions(+)
+=== fd0416d1 2026-12-29 20:01:19 +0700 dhias: Log goresan: aksi Adjust (filter disimpan sebagai setelan)
+
+ crates/core/src/stroke_log.rs | 48 +++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 47 insertions(+), 1 deletion(-)
+=== 36cfabed 2026-12-29 19:18:46 +0700 dhias: Log goresan: catat ukuran tiap patch piksel per aksi (untuk mengukur)
+
+ crates/core/src/lib.rs | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+=== 4b0616cc 2026-12-29 18:48:59 +0700 dhias: Replay: goresan diputar sesuai waktu asli saat digambar
+
+ crates/core/src/stroke_replay.rs | 54 ++++++++++++++++++++++++++++++++++++++----------------
+ 1 file changed, 38 insertions(+), 16 deletions(-)
+=== 4a9e3257 2026-12-29 18:09:45 +0700 Claude: perf: saat buka karya hanya layer yang tampil naik ke GPU
+
+ catatan/fase-9.md                    |  5 +++++
+ crates/core/src/lib.rs               | 25 ++++++++++++++++++++-----
+ crates/core/src/open_memory_tests.rs | 15 +++++++++++++++
+ 3 files changed, 40 insertions(+), 5 deletions(-)
+=== 62fdd6ec 2026-12-29 17:29:21 +0700 Claude: perf: catat waktu sentuhan/goresan lambat; reset batas memori (EPOCH 3)
+
+ catatan/fase-9.md                 |  4 ++++
+ crates/core/src/lib.rs            | 28 ++++++++++++++++++++++++++++
+ crates/core/src/memory_ceiling.rs |  6 ++++--
+ crates/core/src/touch.rs          |  9 ++++++++-
+ 4 files changed, 44 insertions(+), 3 deletions(-)
+=== 9010811a 2026-12-29 16:14:08 +0700 Claude: perf: kode buka karya minimal 3 layer bersamaan (isi commit sebelumnya hanya catatan)
+
+ crates/core/src/lib.rs               | 11 ++++++++---
+ crates/core/src/open_memory_tests.rs |  7 +++++++
+ 2 files changed, 15 insertions(+), 3 deletions(-)
+=== 1b9ce1eb 2026-12-29 16:13:55 +0700 Claude: perf: buka karya memproses minimal 3 layer bersamaan
+
+ catatan/fase-9.md | 5 +++++
+ 1 file changed, 5 insertions(+)
+=== 92dda25f 2026-12-29 15:27:50 +0700 Claude: perf: waktu buka karya per tahap di log; ukuran tile dihapus
+
+ catatan/fase-9.md              |  4 ++++
+ crates/core/src/frame_tally.rs | 47 -----------------------------------------------
+ crates/core/src/lib.rs         | 50 +++++++++++++++++++++++++++++---------------------
+ 3 files changed, 33 insertions(+), 68 deletions(-)
+=== c9b3e08c 2026-12-29 15:22:21 +0700 Claude: Watermark juga di video dari Replay (log goresan)
+
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/canvas/CanvasViewModel.kt |  3 ++-
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/canvas/StrokeVideo.kt     | 16 ++++++++++++++--
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/WatermarkPage.kt       |  2 +-
+ catatan/fase-5.md                                                                              |  4 +++-
+ 4 files changed, 20 insertions(+), 5 deletions(-)
+=== 6f8026b6 2026-12-29 14:30:40 +0700 Claude: Watermark sendiri untuk timelapse dan ekspor PNG/JPEG
+
+ .../src/main/java/io/github/artcraftandroid/procraft/canvas/CanvasViewModel.kt           |  21 +++-
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/canvas/TimeLapse.kt |  26 +++--
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/canvas/Watermark.kt | 119 ++++++++++++++++++++++
+ .../src/main/java/io/github/artcraftandroid/procraft/ui/GalleryDrawerScreens.kt          |  12 +--
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/GalleryMain.kt   |   5 +-
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/WatermarkPage.kt | 237 +++++++++++++++++++++++++++++++++++++++++++
+ catatan/fase-5.md                                                                        |   2 +
+ 7 files changed, 405 insertions(+), 17 deletions(-)
+=== afdb174d 2026-12-29 14:00:31 +0700 Claude: Pengaturan: Font Size (85-120%) di laci galeri
+
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/MainActivity.kt     |  5 +++
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/SettingsActivity.kt |  4 ++
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/FontSize.kt      | 88 ++++++++++++++++++++++++++++++++++++++++++++
+ .../src/main/java/io/github/artcraftandroid/procraft/ui/GalleryDrawerScreens.kt          | 11 +++++-
+ catatan/fase-5.md                                                                        |  2 +
+ 5 files changed, 108 insertions(+), 2 deletions(-)
+=== ba661ade 2026-12-29 12:31:25 +0700 Claude: Pengaturan: halaman Draft storage (ukuran riwayat undo draft lain, tombol Clear cache)
+
+ .../src/main/java/io/github/artcraftandroid/procraft/canvas/CanvasViewModel.kt           | 20 ++++++++++++++++
+ .../philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/PaintSettingsMenu.kt |  1 +
+ .../src/main/java/io/github/artcraftandroid/procraft/ui/PaintSettingsPages.kt            | 55 ++++++++++++++++++++++++++++++++++++++++++++
+ catatan/fase-5.md                                                                        |  2 ++
+ 4 files changed, 78 insertions(+)
+=== e04be988 2026-12-29 09:17:51 +0700 Claude: Log goresan dimulai ulang bila isi awalnya terpotong
+
+ .github/workflows/gpu-layers-test.yml |  2 +-
+ catatan/fase-9.md                     |  5 +++++
+ crates/core/src/lib.rs                |  6 ++++++
+ crates/core/src/stroke_log.rs         | 51 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 63 insertions(+), 1 deletion(-)
+=== 94708155 2026-12-29 08:46:44 +0700 dhias: Log goresan: kuas disimpan tanpa gambar pratinjau
+
+ crates/core/src/brush_files.rs | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+=== d07e9f76 2026-12-29 08:41:21 +0700 dhias: Replay: render sekali per frame, bukan tiap potongan goresan
+
+ crates/core/src/stroke_replay.rs | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+=== 0056e626 2026-12-29 08:39:58 +0700 dhias: Add files via upload
+
+ timelapse2.txt | 1290 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 1290 insertions(+)
+=== 4068a46d 2026-12-29 08:11:37 +0700 dhias: Sorotan: jalankan perekam gerak layar di kanvas
+
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/ReplayScreen.kt | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+=== ccebfa57 2026-12-29 08:11:32 +0700 dhias: Sorotan mengikuti gerak layar yang direkam, bukan titik kuas
+
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/ui/ReplayScreen.kt | 60 ++++++++++++++++++++++-----------------------
+ 1 file changed, 29 insertions(+), 31 deletions(-)
+=== a9f1833e 2026-12-29 08:11:19 +0700 dhias: Sorotan: rekam gerak layar ke timelapse/camera.log
+
+ android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/canvas/CanvasViewModel.kt | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
