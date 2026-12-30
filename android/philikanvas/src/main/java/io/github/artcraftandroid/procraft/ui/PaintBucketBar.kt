@@ -32,7 +32,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
@@ -51,6 +50,7 @@ import io.github.artcraftandroid.procraft.R
 import io.github.artcraftandroid.procraft.canvas.BucketMode
 import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
 import io.github.artcraftandroid.procraft.core.GradientScope
+import io.github.artcraftandroid.procraft.core.ToolKind
 import kotlin.math.roundToInt
 
 private val Fill get() = if (Pc.light) Color(0xFFF0F0F0) else Color(0xFF2F2F2F)
@@ -88,7 +88,7 @@ fun PaintBucketBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                 }
                 Row(Modifier.fillMaxWidth().height(44.dp).padding(top = 4.dp)) {
                     BucketMode.entries.forEach { mode ->
-                        Button(mode.icon, mode.label, vm.bucketMode == mode, Modifier.weight(1f), looped = mode == BucketMode.LASSO || mode == BucketMode.LASSO_ERASE) {
+                        Button(mode.icon, mode.label, vm.bucketMode == mode, Modifier.weight(1f)) {
                             vm.keepBucket()
                             vm.bucketMode = mode
                         }
@@ -102,30 +102,38 @@ fun PaintBucketBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
 
 private val BucketMode.icon: Int
     get() = when (this) {
-        BucketMode.FILL, BucketMode.LASSO -> R.mipmap.ic_bucket
+        BucketMode.FILL -> R.mipmap.ic_bucket
         BucketMode.BRUSH -> R.mipmap.ic_brush
-        BucketMode.ERASE, BucketMode.LASSO_ERASE -> R.mipmap.ic_eraser
+        BucketMode.ERASE -> R.mipmap.ic_eraser
     }
 
-/** An icon over its name; [looped] rings the icon with dashes, for the modes that draw a loop. */
+/** An icon over its name. */
 @Composable
-private fun Button(icon: Int, label: String, on: Boolean, modifier: Modifier, looped: Boolean = false, onClick: () -> Unit) {
+private fun Button(icon: Int, label: String, on: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val ink = if (on) Pc.Accent else Text1
     Column(
         modifier.fillMaxSize().clickable(onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Box(Modifier.size(22.dp), contentAlignment = Alignment.Center) {
-            if (looped) {
-                Canvas(Modifier.fillMaxSize()) {
-                    val dashes = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 2.dp.toPx()))
-                    drawCircle(ink, size.minDimension / 2f, style = Stroke(1.dp.toPx(), pathEffect = dashes))
-                }
-            }
-            Image(painterResource(icon), contentDescription = null, colorFilter = ColorFilter.tint(ink), modifier = Modifier.size(if (looped) 13.dp else 20.dp))
-        }
+        Image(painterResource(icon), contentDescription = null, colorFilter = ColorFilter.tint(ink), modifier = Modifier.size(22.dp))
         Text(label, color = ink, fontSize = 9.sp, lineHeight = 11.sp, maxLines = 1, softWrap = false)
+    }
+}
+
+/** The leaf's bottom bar, as the original's: fill or erase. */
+@Composable
+fun PaintLeafBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
+    Box(modifier.fillMaxSize()) {
+        Row(
+            Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 21.dp)
+                .width(120.dp).height(60.dp).clip(RoundedCornerShape(8.dp)).background(Fill)
+                .pointerInput(Unit) { detectTapGestures { } },
+        ) {
+            val erasing = vm.tool == ToolKind.ERASE
+            Button(R.mipmap.ic_bucket, "Fill", !erasing, Modifier.weight(1f)) { vm.select(ToolKind.PAINT) }
+            Button(R.mipmap.ic_eraser, "Erase", erasing, Modifier.weight(1f)) { vm.select(ToolKind.ERASE) }
+        }
     }
 }
 
@@ -242,7 +250,7 @@ fun BucketTouch(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                         val mode = vm.bucketMode
                         if (!mode.stroked) {
                             path.firstOrNull()?.let { vm.bucketTap(it + origin) }
-                        } else if (mode == BucketMode.BRUSH || path.size > 2) {
+                        } else {
                             vm.bucketStroke(path.map { it + origin }, if (mode == BucketMode.BRUSH) radius else 0f)
                         }
                         path = emptyList()

@@ -667,7 +667,6 @@ impl State {
         pointer: PointerKind,
         layer: procraft_engine::document::LayerId,
     ) -> Option<FillShown> {
-        let hooks = self.hooks.as_ref()?;
         let number = match tool {
             ToolKind::Paint => 0,
             ToolKind::Erase => 1,
@@ -677,6 +676,10 @@ impl State {
         if self.pad_strokes.is_some() || self.adjusting || (plugin_layer && tool != ToolKind::Paint) {
             return None;
         }
+        if self.lasso_tool {
+            return Some(FillShown::Growing);
+        }
+        let hooks = self.hooks.as_ref()?;
         let pointer = crate::pressure::pointer_number(pointer);
         FillShown::of(hooks.stroke_fill(number, pointer, |keys| self.fill_brush(tool, keys)))
     }

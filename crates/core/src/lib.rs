@@ -975,6 +975,8 @@ pub(crate) struct State {
     pub(crate) pixel_grid: bool,
     /// Keep pressure: a shape made from a stroke presses as the stroke did, else evenly all along.
     pub(crate) keep_shape_pressure: bool,
+    /// The app's own lasso fill tool is up: paint and eraser strokes fill what they enclose.
+    pub(crate) lasso_tool: bool,
     /// The paper a plugin on the paper's hook gives, as it said then.
     pub(crate) plugin_paper: Option<procraft_gpu::CanvasPaper>,
     /// The set of brushes each plugin on holds, by its id, as the session last took them up (none
@@ -3516,6 +3518,7 @@ impl CanvasSession {
             plugin_smooth: false,
             zoom_smooth: false,
             keep_shape_pressure: true,
+            lasso_tool: false,
             pixel_grid: false,
             plugin_paper: None,
             plugin_sets: None,

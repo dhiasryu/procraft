@@ -419,6 +419,12 @@ impl CanvasSession {
         self.shared.frame(&mut st);
     }
 
+    /// The lasso fill tool: paint and eraser strokes fill (or erase) what they enclose, shown as
+    /// it grows, for as long as this is on.
+    pub fn set_lasso_tool(&self, on: bool) {
+        self.shared.lock().lasso_tool = on;
+    }
+
     /// Keep pressure: whether shapes made from now on press as their strokes did.
     pub fn set_keep_shape_pressure(&self, on: bool) {
         self.shared.lock().keep_shape_pressure = on;

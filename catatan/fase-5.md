@@ -129,3 +129,11 @@
 ## Menu yang disembunyikan (30 Des 2026)
 
 - Get Brushes, Lab, Template, File Compatibility: disembunyikan atas persetujuan Ias.
+
+## Alat Leaf = laso fill (30 Des 2026)
+
+- Tombol Willow Leaf: goresan mengisi daerah dari titik pertama ke jari, tampil selagi digores (`lasso_tool` di engine, memakai `FillShown::Growing`). Bar bawah: Fill / Erase.
+- Lasso fill dan Lasso erase dipindah dari alat ember ke Leaf.
+- Warna memakai kuas aktif (opacity dan grain ikut).
+- Kuas khusus laso fill dari apk-artwork belum dicek.
+- Belum dikompilasi lokal; cek lewat CI.

@@ -203,10 +203,8 @@ private fun isPicture(kinds: android.content.ClipDescription) = (0 until kinds.m
 /** What the paint bucket does with a touch. */
 enum class BucketMode(val label: String, val erases: Boolean = false, val stroked: Boolean = false) {
     FILL("Fill"),
-    LASSO("Lasso fill", stroked = true),
     BRUSH("Brush fill", stroked = true),
     ERASE("Erase", erases = true),
-    LASSO_ERASE("Lasso erase", erases = true, stroked = true),
 }
 
 /** Gradient Fill's own colours: the colour fading to see-through, or to white. */
@@ -1654,6 +1652,28 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         bucketSeed = null
     }
 
+    /** The leaf (lasso fill) tool is up: a stroke fills, or with the eraser erases, what it encloses. */
+    var leafOpen by mutableStateOf(false)
+        private set
+    /** The tool in hand as the leaf was taken up, taken up again as it is put down. */
+    private var toolBeforeLeaf = ToolKind.PAINT
+
+    fun openLeaf() {
+        val s = session ?: return
+        toolBeforeLeaf = tool
+        leafOpen = true
+        s.setLassoTool(true)
+        select(ToolKind.PAINT)
+    }
+
+    /** [restore] is false where another tool is being taken up anyway. */
+    fun closeLeaf(restore: Boolean = true) {
+        if (!leafOpen) return
+        leafOpen = false
+        session?.setLassoTool(false)
+        if (restore) select(toolBeforeLeaf)
+    }
+
     /** The eyedropper reads the current layer alone, or all the layers. */
     var pickCurrentLayer by mutableStateOf(false)
         private set
@@ -1665,6 +1685,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
 
     /** A tool of the left bar's own taken up: the fill tools' bars close. */
     fun closeFillTools() {
+        closeLeaf(restore = false)
         bucketOpen = false
         gradientOpen = false
     }
@@ -5256,6 +5277,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         freehand = emptyList()
         selectionOutlines = emptyList()
         tool = ToolKind.PAINT
+        leafOpen = false
         applyColor()
         readSliders()
         refresh()

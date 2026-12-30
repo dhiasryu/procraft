@@ -251,6 +251,7 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         // the gradient fill's bar (layout_gradient_opt)
         if (vm.gradientOpen && !vm.selecting && !vm.transforming && !vm.barsHidden) PaintGradientBar(vm)
         if (vm.bucketOpen && !vm.selecting && !vm.transforming && !vm.pickNext && !vm.barsHidden) PaintBucketBar(vm)
+        if (vm.leafOpen && !vm.selecting && !vm.transforming && !vm.barsHidden && !vm.symmetryBar && !vm.guideEditing && vm.panel == Panel.NONE) PaintLeafBar(vm)
         // the eyedropper's choice of what it reads
         if (vm.pickNext && !vm.barsHidden) PaintPickerBar(vm)
         if (layersOpen && !vm.barsHidden) {
@@ -393,6 +394,8 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
         // another tool picked (from the tools menu, say) shuts the filter list
         if (this != FILTER) paintFiltersOpen = false
         // another tool closes the fill tools' bars
+        // (the leaf stays for what helps it: picking a colour, a picture to look at, the guides)
+        if (this != LEAF && this != EYEDROPPER && this != REFERENCE && this != SYMMETRY && this != GUIDES) vm.closeLeaf()
         if (this != BUCKET) vm.bucketOpen = false
         if (this != GRADIENT) vm.gradientOpen = false
         when (this) {
@@ -423,7 +426,14 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
             IMPORT -> importPicture?.invoke()
             // a second tap closes the bar
             ANIMATION -> { vm.leaveAdjustment(); vm.closePanels(); vm.changeAnimationAssist(vm.animation?.pages != false) }
-            LEAF, THREE_D -> vm.showNotice("$label is not available yet")
+            LEAF -> if (vm.leafOpen) {
+                vm.closeLeaf()
+            } else {
+                vm.leaveAdjustment()
+                vm.closePanels()
+                vm.openLeaf()
+            }
+            THREE_D -> vm.showNotice("$label is not available yet")
         }
     }
 
@@ -433,6 +443,7 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
         REFERENCE -> vm.referenceOn
         GRADIENT -> vm.gradientOpen
         BUCKET -> vm.bucketOpen
+        LEAF -> vm.leafOpen
         SELECTION -> vm.selecting || vm.hasSelection
         // (liquify is an adjustment too, but it lights its own button, not the filter's)
         FILTER -> paintFiltersOpen || vm.panel == Panel.ADJUSTMENTS || (vm.adjustment != null && vm.adjustment != io.github.artcraftandroid.procraft.core.Adjustment.LIQUIFY) || vm.opacityLayer != null || vm.recoloring
@@ -497,7 +508,7 @@ private fun PaintLeftBar(vm: CanvasViewModel, shown: List<BarTool>, modifier: Mo
             Box(Modifier.fillMaxWidth()) {
                 LeftTool(
                     R.mipmap.ic_brush, null, "Paint",
-                    selected = vm.adjustPencil || (!panelOpen && vm.tool == ToolKind.PAINT),
+                    selected = vm.adjustPencil || (!panelOpen && !vm.leafOpen && vm.tool == ToolKind.PAINT),
                 ) {
                     paintFiltersOpen = false
                     vm.closeFillTools()
@@ -507,7 +518,7 @@ private fun PaintLeftBar(vm: CanvasViewModel, shown: List<BarTool>, modifier: Mo
                     painter = painterResource(R.mipmap.ic_left_setting_tag),
                     contentDescription = null,
                     modifier = Modifier.align(Alignment.BottomEnd).padding(end = 4.dp, bottom = 6.dp).size(5.dp),
-                    colorFilter = ColorFilter.tint(if (!panelOpen && vm.tool == ToolKind.PAINT) Pc.Accent else IconInk),
+                    colorFilter = ColorFilter.tint(if (!panelOpen && !vm.leafOpen && vm.tool == ToolKind.PAINT) Pc.Accent else IconInk),
                 )
             }
             LeftTool(
@@ -520,7 +531,7 @@ private fun PaintLeftBar(vm: CanvasViewModel, shown: List<BarTool>, modifier: Mo
             }
             LeftTool(
                 R.mipmap.ic_eraser, null, "Erase",
-                selected = !panelOpen && vm.tool == ToolKind.ERASE,
+                selected = !panelOpen && !vm.leafOpen && vm.tool == ToolKind.ERASE,
             ) {
                 paintFiltersOpen = false
                 vm.closeFillTools()
