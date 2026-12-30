@@ -411,6 +411,21 @@ impl CanvasSession {
         self.shared.frame(st);
     }
 
+    /// Zoom interpolation: smoothed between the canvas's pixels however far it is zoomed in, in
+    /// place of each as a square from 100%.
+    pub fn set_zoom_smooth(&self, on: bool) {
+        let mut st = self.shared.lock();
+        st.zoom_smooth = on;
+        self.shared.frame(&mut st);
+    }
+
+    /// Lines between the canvas's pixels once zoomed in far (the screen's view only).
+    pub fn set_pixel_grid(&self, on: bool) {
+        let mut st = self.shared.lock();
+        st.pixel_grid = on;
+        self.shared.frame(&mut st);
+    }
+
     /// Selection mask visibility, 0..1 (a quarter by default).
     pub fn set_selection_visibility(&self, visibility: f32) {
         let mut st = self.shared.lock();

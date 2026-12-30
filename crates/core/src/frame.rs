@@ -13,6 +13,9 @@ use crate::{
     STRIPE_SPEED_PT, State,
 };
 
+/// Window pixels to a canvas pixel from which the pixel grid shows.
+const PIXEL_GRID_FROM: f32 = 8.0;
+
 impl State {
     /// Whether the window's surface asks for wide colour (see [`configure`]): only for a canvas
     /// whose colours go past sRGB (Display P3, CMYK shown through Display P3, an imported profile),
@@ -29,7 +32,32 @@ impl State {
     /// smoothed however far it is zoomed in. Only what the screens show goes by it: the canvas,
     /// and all that is read, saved, exported or picked from it, stays as it is.
     pub(crate) fn crisp_from(&self, density: f32) -> f32 {
-        if self.plugin_smooth { f32::INFINITY } else { density }
+        if self.plugin_smooth || self.zoom_smooth { f32::INFINITY } else { density }
+    }
+
+    /// A line between each two canvas pixels in sight of a window of `size`, while the pixel grid
+    /// is on and a canvas pixel is [`PIXEL_GRID_FROM`] window pixels across or more (none before:
+    /// lines so close would only grey the picture, and be too many to draw).
+    fn pixel_grid_strokes(&self, size: (u32, u32)) -> Vec<procraft_gpu::GuideStroke> {
+        let Some(to_screen) = self.view.map(|v| v.to_screen()).filter(|_| self.pixel_grid) else { return Vec::new() };
+        if to_screen.scale_factor() < PIXEL_GRID_FROM {
+            return Vec::new();
+        }
+        let Some(back) = to_screen.inverse() else { return Vec::new() };
+        let (w, h) = (size.0 as f32, size.1 as f32);
+        let corners = [(0.0, 0.0), (w, 0.0), (0.0, h), (w, h)].map(|(x, y)| back.apply(Vec2::new(x, y)));
+        // the canvas pixels the window's corners span, kept to the canvas
+        let span = |of: [f32; 4], most: u32| {
+            let low = of.into_iter().fold(f32::INFINITY, f32::min).floor().clamp(0.0, most as f32);
+            let high = of.into_iter().fold(f32::NEG_INFINITY, f32::max).ceil().clamp(0.0, most as f32);
+            (low as u32, high as u32)
+        };
+        let (left, right) = span(corners.map(|p| p.x), self.doc.width());
+        let (top, bottom) = span(corners.map(|p| p.y), self.doc.height());
+        let color = [0.5, 0.5, 0.5, 0.45];
+        let down = (left..=right).map(|x| ([[x as f32, top as f32], [x as f32, bottom as f32]], 0.5, color));
+        let across = (top..=bottom).map(|y| ([[left as f32, y as f32], [right as f32, y as f32]], 0.5, color));
+        down.chain(across).collect()
     }
 
     /// Draws the whole canvas fitted and centred on black into `view` (`format`, `size` pixels,
@@ -191,8 +219,10 @@ impl State {
                 let [tx, ty] = s.turn[..] else { return None };
                 Some(([[x0, y0], [x1, y1], [x2, y2], [x3, y3], [rx, ry], [tx, ty]], density))
             });
-        let mut guide_lines = if flat { self.guide_strokes() } else { Vec::new() };
+        // (the pixel grid first: the guides lie over it)
+        let mut guide_lines = if flat { self.pixel_grid_strokes(size) } else { Vec::new() };
         if flat {
+            guide_lines.extend(self.guide_strokes());
             guide_lines.extend(self.gradient_strokes());
         }
         let (crop_fills, crop_lines) = if flat { self.crop_strokes() } else { Default::default() };

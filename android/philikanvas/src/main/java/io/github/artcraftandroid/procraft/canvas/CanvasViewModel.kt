@@ -1339,6 +1339,22 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** How strongly what isn't selected is banded, 0..1. */
+    // View display: smoothed when zoomed in, and lines between the pixels
+    var zoomSmooth by mutableStateOf(interfacePrefs.getBoolean("zoom_smooth", false))
+    var pixelGrid by mutableStateOf(interfacePrefs.getBoolean("pixel_grid", false))
+
+    fun changeZoomSmooth(on: Boolean) {
+        zoomSmooth = on
+        session?.setZoomSmooth(on)
+        interfacePrefs.edit().putBoolean("zoom_smooth", on).apply()
+    }
+
+    fun changePixelGrid(on: Boolean) {
+        pixelGrid = on
+        session?.setPixelGrid(on)
+        interfacePrefs.edit().putBoolean("pixel_grid", on).apply()
+    }
+
     var selectionVisibility by mutableStateOf(interfacePrefs.getFloat(SELECTION_VISIBILITY, 0.25f))
         private set
 
@@ -5042,6 +5058,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         // the canvas's colours are P3 or sRGB numbers: the colour panel and swatches follow
         refreshCanvasSpace(s)
         s.setSelectionVisibility(selectionVisibility)
+        s.setZoomSmooth(zoomSmooth)
+        s.setPixelGrid(pixelGrid)
         s.setBrushScaling(brushOnScreen)
         s.setLightInterface(lightInterface)
         s.setInterfaceSize(interfaceShown)

@@ -186,8 +186,8 @@ private fun ViewPage(vm: CanvasViewModel) {
     RadioRow(vm, "Quick slider", listOf("Flow", "Opacity"), 1)
     RadioRow(vm, "Color panel mode", listOf("HSV", "RGB"), 0)
     SwitchRow("Canvas rotatable", vm.gestures.isOn(GesturePurpose.GENERAL, "ROTATE")) { vm.gestures.set(GesturePurpose.GENERAL, "ROTATE", it) }
-    SwitchRow("Zoom interpolation", true, enabled = false, vm = vm)
-    SwitchRow("Show grid when zoomed", false, enabled = false, vm = vm)
+    SwitchRow("Zoom interpolation", vm.zoomSmooth) { vm.changeZoomSmooth(it) }
+    SwitchRow("Show grid when zoomed", vm.pixelGrid) { vm.changePixelGrid(it) }
     SwitchRow("Undo notification", vm.undoNotice) { vm.changeUndoNotice(it) }
     SwitchRow("Canvas background", false, enabled = false, vm = vm)
     SwitchRow("Layer preview background", true, enabled = false, vm = vm)
