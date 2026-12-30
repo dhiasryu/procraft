@@ -178,17 +178,10 @@ internal fun DrawingSettingsPage(vm: CanvasViewModel, onGestures: () -> Unit, on
     val context = LocalContext.current
     var sizing by remember { mutableStateOf(false) }
     if (sizing) FontSizeDialog(context) { sizing = false }
-    val onCanvas = {
-        Toast.makeText(context, "Open this from the canvas", Toast.LENGTH_SHORT).show()
-    }
     var shortcuts by remember { mutableStateOf(false) }
     if (shortcuts) ShortcutsDialog(vm) { shortcuts = false }
     PageFrame("Drawing Settings", onBack) {
         Card {
-            MenuRow("Brush Settings", onClick = onCanvas)
-            DividerLine()
-            MenuRow("Quick Menu", onClick = onCanvas)
-            DividerLine()
             MenuRow("Gesture Settings", onClick = onGestures)
             DividerLine()
             MenuRow("Fast Keys") { shortcuts = true }
