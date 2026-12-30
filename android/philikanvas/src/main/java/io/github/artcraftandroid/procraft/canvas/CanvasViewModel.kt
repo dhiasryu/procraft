@@ -787,6 +787,18 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         interfacePrefs.edit().putBoolean("rgb_sliders", on).apply()
     }
 
+    /** Optimize picking position: a finger's eyedropper reads [PICK_ABOVE_DP] above the touch, clear of it. */
+    var pickAboveFinger by mutableStateOf(interfacePrefs.getBoolean("pick_above_finger", false))
+        private set
+
+    fun changePickAboveFinger(on: Boolean) {
+        pickAboveFinger = on
+        interfacePrefs.edit().putBoolean("pick_above_finger", on).apply()
+    }
+
+    /** How far above the touch the eyedropper now open reads (window pixels), 0 at the touch itself. */
+    private var pickShift = 0f
+
     /** Keep pressure: a shape made from a stroke keeps the pen's pressure along it. */
     var keepShapePressure by mutableStateOf(interfacePrefs.getBoolean("keep_shape_pressure", true))
         private set
@@ -9209,9 +9221,15 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
      * happens off the main thread; points that arrive meanwhile replace each other.
      */
     fun pickAt(x: Float, y: Float, side: Int) {
-        pendingPick = x to y
-        // its loupe on a pen's tip, or clear above a finger, as the touches say it was opened
-        if (picking == null) picking = PickState(x, y, null, null, lift = session?.pickLoupeLift() ?: LOUPE_LIFT_DP)
+        // its loupe on a pen's tip, or clear above a finger, as the touches say it was opened;
+        // reading above the finger, the loupe's middle is on the point read
+        if (picking == null) {
+            val lift = session?.pickLoupeLift() ?: LOUPE_LIFT_DP
+            val above = pickAboveFinger && lift > 0f
+            pickShift = if (above) PICK_ABOVE_DP * getApplication<Application>().resources.displayMetrics.density else 0f
+            picking = PickState(x, y - pickShift, null, null, lift = if (above) 0f else lift)
+        }
+        pendingPick = x to y - pickShift
         if (pickJob?.isActive == true) return
         pickJob = viewModelScope.launch {
             while (true) {
@@ -12333,6 +12351,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     companion object {
+        private const val PICK_ABOVE_DP = 45f
+
         /** How many drafts keep undo history when that is limited. */
         private const val UNDO_DRAFTS = 10
 

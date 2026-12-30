@@ -118,3 +118,10 @@
 
 - Keep pressure: mati = bentuk dari Hold to shape ditekan rata (rata-rata tekanan goresan). Hanya terasa dengan pena bertekanan. Engine: `keep_shape_pressure`.
 - Belum dikompilasi lokal; cek lewat CI.
+
+## Menu redup, paket sedang 3 (30 Des 2026)
+
+- Canvas background: tampil/sembunyi layer latar (sama dengan `toggleBackground`).
+- Optimize canvas picking position: pipet dengan jari membaca warna 45dp di atas sentuhan, kaca pembesar tepat di titik itu. Default mati. Pena tidak berubah.
+- Disembunyikan atas permintaan Ias: Discard unsaved draft on leaving, Double tap to select layer, Stylus long press picks color, Eraser cursor, Stylus long press.
+- Belum dikompilasi lokal; cek lewat CI.

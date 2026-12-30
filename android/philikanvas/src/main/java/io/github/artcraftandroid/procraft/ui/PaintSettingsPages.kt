@@ -182,7 +182,6 @@ private fun DraftStoragePage(vm: CanvasViewModel) {
     Separator()
     SwitchRow("Keep undo data when leaving draft", vm.keepUndo) { vm.changeKeepUndo(it) }
     SwitchRow("Keep undo data for 10 newest drafts only", vm.limitUndoDrafts, enabled = vm.keepUndo, vm = vm) { vm.changeLimitUndoDrafts(it) }
-    SwitchRow("Discard unsaved draft on leaving", false, enabled = false, vm = vm)
 }
 
 private fun seconds(s: Float): String {
@@ -198,7 +197,7 @@ private fun ViewPage(vm: CanvasViewModel) {
     SwitchRow("Zoom interpolation", vm.zoomSmooth) { vm.changeZoomSmooth(it) }
     SwitchRow("Show grid when zoomed", vm.pixelGrid) { vm.changePixelGrid(it) }
     SwitchRow("Undo notification", vm.undoNotice) { vm.changeUndoNotice(it) }
-    SwitchRow("Canvas background", false, enabled = false, vm = vm)
+    SwitchRow("Canvas background", vm.background.visible) { vm.toggleBackground() }
     SwitchRow("Layer preview background", vm.layerChecker) { vm.changeLayerChecker(it) }
 }
 
@@ -213,7 +212,6 @@ private fun GesturesPage(vm: CanvasViewModel) {
     }
     // one switch in the engine covers both taps
     SwitchRow("Two / three-finger tap undo, redo", !g.isOn(GesturePurpose.GENERAL, "NO_UNDO")) { g.set(GesturePurpose.GENERAL, "NO_UNDO", !it) }
-    SwitchRow("Double tap to select layer", false, enabled = false, vm = vm)
     SwitchRow("Draw with finger", g.isOn(GesturePurpose.GENERAL, "FINGER_PAINT")) { g.set(GesturePurpose.GENERAL, "FINGER_PAINT", it) }
     Separator()
     val shape = g.isOn(GesturePurpose.QUICKSHAPE, "DRAW_HOLD")
@@ -224,7 +222,6 @@ private fun GesturesPage(vm: CanvasViewModel) {
     Separator()
     val pick = g.isOn(GesturePurpose.EYEDROPPER, "HOLD")
     SwitchRow("Finger long press picks color", pick) { g.set(GesturePurpose.EYEDROPPER, "HOLD", it) }
-    SwitchRow("Stylus long press picks color", false, enabled = false, vm = vm)
     val pickDelay = g.delay(GesturePurpose.EYEDROPPER)
     SliderRow("Pick delay", seconds(pickDelay), pickDelay, 0.1f..1.5f, pick) { g.setDelay(GesturePurpose.EYEDROPPER, it) }
     Separator()
@@ -311,10 +308,8 @@ private fun StylusPage(vm: CanvasViewModel) {
         vm.changeBrushCursor(it > 0)
         if (it > 0) vm.changeCursorShows(CanvasViewModel.CursorShows.entries[it - 1])
     }
-    Dropdown(vm, "Eraser cursor", "Same as brush cursor")
     val styles = listOf("Contrast", "Paint color", "Outline")
     Dropdown(vm, "Cursor style", styles[vm.cursorStyle.ordinal], styles) { vm.changeCursorStyle(CanvasViewModel.CursorStyle.entries[it]) }
-    Dropdown(vm, "Stylus long press", "Eyedropper tool")
     val choices = remember { io.github.artcraftandroid.procraft.core.penButtonChoices() }
     val names = choices.map { it?.label ?: "Gesture controls" }
     Dropdown(vm, "Stylus click", vm.penButtonActions.getOrNull(0)?.label ?: "Gesture controls", names) {
@@ -395,7 +390,7 @@ private fun MorePage(vm: CanvasViewModel) {
 
 @Composable
 private fun ToolsPage(vm: CanvasViewModel) {
-    SwitchRow("Optimize canvas picking position", true, enabled = false, vm = vm)
+    SwitchRow("Optimize canvas picking position", vm.pickAboveFinger) { vm.changePickAboveFinger(it) }
     SwitchRow("Reset brush opacity when picking", vm.opacityResetOnPick) { vm.changeOpacityResetOnPick(it) }
     SwitchRow("Add picked color to memory colors", vm.keepPicked) { vm.changeKeepPicked(it) }
     Separator()
