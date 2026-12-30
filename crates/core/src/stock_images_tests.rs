@@ -193,14 +193,14 @@ fn reopening_named_stock_images_replaces_stale_files_and_keeps_inversion() {
     assert_eq!(named.shape.source.as_ref(), Some(&shape));
     assert!(named.shape_file_now().is_none());
     let grain = named.grain_file_now().unwrap();
-    assert_eq!(grain.width, 1024);
+    assert_eq!(grain.width, 2048);
     assert!(grain.full.is_none());
     let metal = source(stock_key("OSB.jpg"), false).unwrap();
     let rough = source(stock_key("OSB.jpg"), true).unwrap();
     assert_eq!(named.metallic.source.as_ref(), Some(&metal));
     assert_eq!(named.roughness.source.as_ref(), Some(&rough));
-    assert_eq!(metal.pixels.most_side(), 1024);
-    assert_eq!(rough.pixels.most_side(), 1024);
+    assert_eq!(metal.pixels.most_side(), 2048);
+    assert_eq!(rough.pixels.most_side(), 2048);
     let (a, b) = (metal.pixels.shared(), rough.pixels.shared());
     assert!(a.iter().zip(b.iter()).all(|(a, b)| u16::from(*a) + u16::from(*b) >= 255));
     assert!(a.iter().zip(b.iter()).all(|(a, b)| u16::from(*a) + u16::from(*b) <= 256));
