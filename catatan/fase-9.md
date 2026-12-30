@@ -76,3 +76,6 @@
 - Dulu layer teratas sebanyak yang muat naik, tampil atau tidak (karya Ias: 3 dari 82 tampil, sekitar 29 naik; buka 9,5 dtk setelah batas memori direset).
 - Sekarang layer aktif lalu layer yang tampil; yang tersembunyi diparkir dan dibuka saat ditampilkan (jeda pertama kali).
 - Belum diukur di HP.
+
+## Sembunyikan plugin yang tidak dipakai (halaman Plugins)
+- Atas permintaan Ias: edit-layout, interface-look, keyboard-shortcuts, view-tools, pop-up-palette, radial-segments tidak tampil. Tidak dihapus. Yang masih menyala tetap tampil supaya bisa dimatikan.

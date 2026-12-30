@@ -703,7 +703,8 @@ private fun PluginsPage(vm: CanvasViewModel, onRemove: (PluginInfo) -> Unit, onB
             Text("Import", color = Pc.Accent, fontSize = 17.sp, maxLines = 1)
         }
     }
-    val shown = vm.pluginList
+    // (one left on stays listed, so that it can be turned off)
+    val shown = vm.pluginList.filter { it.on || it.id !in HIDDEN_PLUGINS }
     // a card held and dragged: whose, where the finger is and where on the card it took hold
     var dragged by remember { mutableStateOf<String?>(null) }
     var dragAt by remember { mutableStateOf(Offset.Zero) }
@@ -717,7 +718,9 @@ private fun PluginsPage(vm: CanvasViewModel, onRemove: (PluginInfo) -> Unit, onB
         val id = dragged ?: return
         dragged = null
         val to = shown.indexOfFirst { cardBounds[it.id]?.contains(dragAt) == true }
-        if (to >= 0 && shown.getOrNull(to)?.id != id) vm.movePlugin(id, to)
+        val target = shown.getOrNull(to)?.id ?: return
+        // (its place among all of them, the hidden ones too)
+        if (target != id) vm.movePlugin(id, vm.pluginList.indexOfFirst { it.id == target })
     }
     // (for a hold that began before the list last changed)
     val dropNow by rememberUpdatedState(::drop)
@@ -791,6 +794,11 @@ private fun PluginsPage(vm: CanvasViewModel, onRemove: (PluginInfo) -> Unit, onB
         }
     }
 }
+
+/** Bundled plugins left off the Plugins page: made for the older interface, or doing what Philia Kanvas does itself. */
+private val HIDDEN_PLUGINS = setOf(
+    "edit-layout", "interface-look", "keyboard-shortcuts", "view-tools", "pop-up-palette", "radial-segments",
+).map { "io.github.artcraftandroid.$it" }.toSet()
 
 /** Restricted mode at the top of the Plugins page: while it's on, plugins from outside the app don't run. Turning it off asks first. */
 @Composable
