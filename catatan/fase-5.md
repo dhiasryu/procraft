@@ -113,3 +113,8 @@
 - "Keep undo data for 10 newest drafts only" (dulu "Limit drafts with undo data"): draft lain dibersihkan riwayatnya saat keluar.
 - Stamp: hasil kanvas yang terlihat ditempel ke layer baru paling atas (`stampVisible`).
 - Belum dikompilasi lokal; cek lewat CI.
+
+## Menu redup, paket sedang 2 (30 Des 2026)
+
+- Keep pressure: mati = bentuk dari Hold to shape ditekan rata (rata-rata tekanan goresan). Hanya terasa dengan pena bertekanan. Engine: `keep_shape_pressure`.
+- Belum dikompilasi lokal; cek lewat CI.

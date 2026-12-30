@@ -971,6 +971,8 @@ pub(crate) struct State {
     pub(crate) zoom_smooth: bool,
     /// Lines between the canvas's pixels, shown once zoomed in far.
     pub(crate) pixel_grid: bool,
+    /// Keep pressure: a shape made from a stroke presses as the stroke did, else evenly all along.
+    pub(crate) keep_shape_pressure: bool,
     /// The paper a plugin on the paper's hook gives, as it said then.
     pub(crate) plugin_paper: Option<procraft_gpu::CanvasPaper>,
     /// The set of brushes each plugin on holds, by its id, as the session last took them up (none
@@ -3510,6 +3512,7 @@ impl CanvasSession {
             plugin_dim: 0.0,
             plugin_smooth: false,
             zoom_smooth: false,
+            keep_shape_pressure: true,
             pixel_grid: false,
             plugin_paper: None,
             plugin_sets: None,

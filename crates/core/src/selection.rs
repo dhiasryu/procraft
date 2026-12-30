@@ -419,6 +419,11 @@ impl CanvasSession {
         self.shared.frame(&mut st);
     }
 
+    /// Keep pressure: whether shapes made from now on press as their strokes did.
+    pub fn set_keep_shape_pressure(&self, on: bool) {
+        self.shared.lock().keep_shape_pressure = on;
+    }
+
     /// Lines between the canvas's pixels once zoomed in far (the screen's view only).
     pub fn set_pixel_grid(&self, on: bool) {
         let mut st = self.shared.lock();

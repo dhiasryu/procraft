@@ -220,7 +220,7 @@ private fun GesturesPage(vm: CanvasViewModel) {
     SwitchRow("Hold to shape", shape) { g.set(GesturePurpose.QUICKSHAPE, "DRAW_HOLD", it) }
     val shapeDelay = g.delay(GesturePurpose.QUICKSHAPE)
     SliderRow("Shape delay", seconds(shapeDelay), shapeDelay, 0.1f..1.5f, shape) { g.setDelay(GesturePurpose.QUICKSHAPE, it) }
-    SwitchRow("Keep pressure", true, enabled = false, vm = vm)
+    SwitchRow("Keep pressure", vm.keepShapePressure) { vm.changeKeepShapePressure(it) }
     Separator()
     val pick = g.isOn(GesturePurpose.EYEDROPPER, "HOLD")
     SwitchRow("Finger long press picks color", pick) { g.set(GesturePurpose.EYEDROPPER, "HOLD", it) }

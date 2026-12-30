@@ -739,7 +739,14 @@ impl State {
             .exact_path()
             .drawn_like(old);
         let builder = crate::pressure::pressed_like(builder, old);
-        let samples = edit.samples();
+        let mut samples = edit.samples();
+        if !self.keep_shape_pressure {
+            // one pressure all along: the stroke's on average
+            let mean = samples.iter().map(|s| s.pressure).sum::<f32>() / samples.len().max(1) as f32;
+            for s in &mut samples {
+                s.pressure = mean;
+            }
+        }
         // a dual brush's second drawn along it too, as the stroke drew it
         let second = edit.stroke.as_ref().and_then(|s| s.second.as_ref()).map(|s| {
             let fresh = &s.fresh;

@@ -787,6 +787,16 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         interfacePrefs.edit().putBoolean("rgb_sliders", on).apply()
     }
 
+    /** Keep pressure: a shape made from a stroke keeps the pen's pressure along it. */
+    var keepShapePressure by mutableStateOf(interfacePrefs.getBoolean("keep_shape_pressure", true))
+        private set
+
+    fun changeKeepShapePressure(on: Boolean) {
+        keepShapePressure = on
+        interfacePrefs.edit().putBoolean("keep_shape_pressure", on).apply()
+        session?.setKeepShapePressure(on)
+    }
+
     /** Whether layer thumbnails show the checkerboard behind their clear parts (else plain white). */
     var layerChecker by mutableStateOf(interfacePrefs.getBoolean("layer_checker", true))
         private set
@@ -5144,6 +5154,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         s.setSelectionVisibility(selectionVisibility)
         s.setZoomSmooth(zoomSmooth)
         s.setPixelGrid(pixelGrid)
+        s.setKeepShapePressure(keepShapePressure)
         s.setBrushScaling(brushOnScreen)
         s.setLightInterface(lightInterface)
         s.setInterfaceSize(interfaceShown)
