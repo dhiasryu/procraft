@@ -451,7 +451,8 @@ fun PaintLayerPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                                     onTap = {
                                         if (swiped != null) {
                                             swiped = null
-                                        } else if (selecting || !l.current) {
+                                        } else if (if (selecting) !(l.current || l.picked) else !l.current) {
+                                            // one of several picked opens the settings, the picks kept (their opacity goes together)
                                             vm.selectLayer(l.id)
                                         } else {
                                             settingFor = l.id

@@ -90,3 +90,4 @@
 - ColorDrop semua layer: saklar "ColorDrop: all layers" di pengaturan Paint bucket, disimpan.
 - Opacity banyak layer terpilih: selalu bersama, tanpa plugin.
 - Plugin belum disembunyikan/dihapus. Import kuas tidak disentuh.
+- Perbaikan: mengetuk layer yang sedang dipilih (saat banyak dipilih) kini membuka pengaturan layer tanpa membatalkan pilihan, supaya opacity bisa diubah bersama.
