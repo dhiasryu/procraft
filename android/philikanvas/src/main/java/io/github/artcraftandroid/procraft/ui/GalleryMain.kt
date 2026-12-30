@@ -105,7 +105,7 @@ internal object Ak {
 }
 
 /** The full-screen pages a drawer menu item opens. */
-internal enum class GalleryPage { PROFILE, FEEDBACK, DRAW_SETTINGS, GENERAL_SETTINGS, BACKUP, NOTIFICATIONS, ABOUT, CREATE, RECENT_DELETED, WATERMARK, GESTURES, DRAFT_STORAGE }
+internal enum class GalleryPage { PROFILE, DRAW_SETTINGS, GENERAL_SETTINGS, BACKUP, NOTIFICATIONS, ABOUT, CREATE, RECENT_DELETED, WATERMARK, GESTURES, DRAFT_STORAGE }
 
 /**
  * The main gallery from the apk-artwork MainActivity: the drawer, the bottom bar with the Create
@@ -175,7 +175,6 @@ fun GalleryMain(vm: CanvasViewModel) {
                         modifier = Modifier.padding(top = 5.dp).fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(40.dp)),
                     )
                     Box(Modifier.height(20.dp))
-                    DrawerItem("Feedback") { open(GalleryPage.FEEDBACK) }
                     DrawerItem("Drawing Settings") { open(GalleryPage.DRAW_SETTINGS) }
                     DrawerItem("General Settings") { open(GalleryPage.GENERAL_SETTINGS) }
                     DrawerItem("Data Backup") { open(GalleryPage.BACKUP) }
@@ -189,7 +188,6 @@ fun GalleryMain(vm: CanvasViewModel) {
             if (current != null) {
                 when (current) {
                     GalleryPage.PROFILE -> ProfilePage(profileName) { page = null }
-                    GalleryPage.FEEDBACK -> FeedbackPage { page = null }
                     GalleryPage.DRAW_SETTINGS -> DrawingSettingsPage(
                         vm,
                         onGestures = { page = GalleryPage.GESTURES },

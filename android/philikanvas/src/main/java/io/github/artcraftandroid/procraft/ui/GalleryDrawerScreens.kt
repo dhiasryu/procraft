@@ -150,30 +150,6 @@ internal fun ProfilePage(profileName: String, onBack: () -> Unit) {
 }
 
 @Composable
-internal fun FeedbackPage(onBack: () -> Unit) {
-    val context = LocalContext.current
-    val soon = {
-        Toast.makeText(context, "Not available yet", Toast.LENGTH_SHORT).show()
-    }
-    PageFrame("Feedback", onBack) {
-        Card {
-            MenuRow("FAQ", onClick = soon)
-            DividerLine()
-            MenuRow("Contact Us", onClick = soon)
-            DividerLine()
-            MenuRow("Submit Feedback", onClick = soon)
-        }
-        Box(Modifier.height(12.dp))
-        Text(
-            "Tell us what went wrong or what you want to see next. Your feedback helps Philia Kanvas improve.",
-            color = Ak.Normal,
-            fontSize = 13.sp,
-            modifier = Modifier.padding(horizontal = 6.dp),
-        )
-    }
-}
-
-@Composable
 internal fun DrawingSettingsPage(vm: CanvasViewModel, onGestures: () -> Unit, onWatermark: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     var sizing by remember { mutableStateOf(false) }

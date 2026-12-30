@@ -93,3 +93,5 @@
 - Ekspor disatukan: semua hasil ekspor (kanvas, galeri, draft, replay, layer, animasi, kuas, pustaka kuas, palet, backup) lewat `offerToShare` → dialog "Export to" (Gallery, Files, Share) di `AppRoot`. Gallery hanya untuk gambar/video. Share membuka lembar bagikan seperti dulu. Ekspor di mode pilih draft sekarang menanyakan format dulu (`DraftFormats` di `GalleryDraft.kt`; animasi dan video hanya untuk satu draft). Log app tidak diubah. Belum dikompilasi lokal, belum diuji di HP.
 
 - Drawing Settings: baris Brush Settings dan Quick Menu disembunyikan (hanya bisa dipakai dari kanvas).
+
+- Halaman Feedback (FAQ, Contact Us, Submit Feedback; butuh layanan online) disembunyikan.
