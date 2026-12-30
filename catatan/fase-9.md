@@ -79,3 +79,7 @@
 
 ## Sembunyikan plugin yang tidak dipakai (halaman Plugins)
 - Atas permintaan Ias: edit-layout, interface-look, keyboard-shortcuts, view-tools, pop-up-palette, radial-segments tidak tampil. Tidak dihapus. Yang masih menyala tetap tampil supaya bisa dimatikan.
+
+## OPT-15: peringatan ruang penyimpanan
+- Sebelum membuat kanvas dan sebelum ekspor: bila sisa ruang kurang dari ukuran mentah (lebar × tinggi × 4, dikali jumlah layer untuk PSD/TIFF) + 100 MB, tampil pesan "Storage is low". Hanya peringatan, tidak memblokir. Simpan otomatis tidak diubah.
+- Belum: saran ukuran kanvas lebih kecil, dan ekspor video dari Replay yang tidak lewat kartu ekspor.

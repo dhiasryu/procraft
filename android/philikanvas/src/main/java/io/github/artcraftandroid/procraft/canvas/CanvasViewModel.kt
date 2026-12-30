@@ -3189,10 +3189,16 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         if (index in canvasPresets.indices) savePresets(canvasPresets.filterIndexed { i, _ -> i != index })
     }
 
+    /** Says so if storage may not hold [layers] pictures of [width] × [height] more (see [storageWarning]); nothing is stopped. */
+    private fun warnStorage(width: Int, height: Int, layers: Int = 1) {
+        storageWarning(width, height, layers, getApplication<Application>().filesDir.usableSpace)?.let { message = it }
+    }
+
     /** A new artwork made as preset [p] says, opened on the canvas. */
     fun newPresetArtwork(p: CanvasPreset) {
         if (opening || session != null) return
         opening = true
+        warnStorage(p.width, p.height)
         val rgb = listOf(((p.background shr 16) and 255) / 255f, ((p.background shr 8) and 255) / 255f, (p.background and 255) / 255f)
         viewModelScope.launch {
             val s = withContext(Dispatchers.IO) {
@@ -3241,6 +3247,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     fun newArtwork(width: Int, height: Int, kind: String? = null) {
         if (opening || session != null) return
         opening = true
+        warnStorage(width, height)
         viewModelScope.launch {
             val s = withContext(Dispatchers.IO) {
                 val made = CanvasSession(width.coerceAtLeast(1).toUInt(), height.coerceAtLeast(1).toUInt()).also {
@@ -9382,6 +9389,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     ): T? {
         val s = session ?: return null
         if (exportShown != null || timeLapseExporting) return null
+        val (width, height) = canvasSize()
+        // (PSD and TIFF hold every layer)
+        warnStorage(width, height, if (what == "PSD" || what == "TIFF") layers.size else 1)
         s.resetExportProgress()
         return withCard(
             failed,
