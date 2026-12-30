@@ -1,0 +1,22 @@
+run 491  commit f625e3730f02546a14d493e887e0d07ab5bf7895  branch Philia-kanvas-New-UI
+e: file:///home/runner/work/procraft/procraft/android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/canvas/CanvasViewModel.kt:307:36 Variable 'interfacePrefs' must be initialized.
+e: file:///home/runner/work/procraft/procraft/android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/canvas/CanvasViewModel.kt:309:43 Variable 'interfacePrefs' must be initialized.
+
+> Task :philikanvas:compileReleaseKotlin FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798614388493.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':philikanvas:compileReleaseKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+--
+BUILD FAILED in 5m 33s
+33 actionable tasks: 33 executed
+Configuration cache entry stored.
