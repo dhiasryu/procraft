@@ -1515,6 +1515,10 @@ impl State {
         for patch in patches {
             // a step that changed the document too is one with its change, logged before it
             let ride = self.log_last_made == patch.made
+                || (patch.structural && patch.name.as_deref().is_some_and(|name| self.log_steps.contains(name)));
+            let side = |v: i32| u32::try_from(v).unwrap_or(0);
+            let (x, y) = (side(patch.rect.x0), side(patch.rect.y0));
+            let rect = [x, y, side(patch.rect.x1).saturating_sub(x), side(patch.rect.y1).saturating_sub(y)];
             // a filter whose settings are held: they stand for the pixels it left
             let adjusted = stroke_log::ADJUSTED
                 .lock()
@@ -1523,10 +1527,6 @@ impl State {
                 (Some(a), _) => log.add_adjust(a.layer, a.kind, ride, &a.data),
                 (None, Some(from)) => log.add_copy(from.0, patch.layer.0, ride),
                 (None, None) => {
-            let rect = [x, y, side(patch.rect.x1).saturating_sub(x), side(patch.rect.y1).saturating_sub(y)];
-            let logged = match patch.copy_of {
-                Some(from) => log.add_copy(from.0, patch.layer.0, ride),
-                None => {
                     // (only what changed is kept, none of it where nothing did)
                     let Some((rect, pixels)) = stroke_replay::changed_part(rect, patch.before.as_deref(), patch.pixels)
                     else {
