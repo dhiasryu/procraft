@@ -1,25 +1,15 @@
-run 4  commit ff3479c6a789f9541649e33e78ff7ccc596679a6  branch Philia-kanvas-New-UI
+run 6  commit 729f91ab802aac33555ff11a2b30128064db35d4  branch Philia-kanvas-New-UI
 ===== fmt
-Diff in /home/runner/work/procraft/procraft/crates/core/src/stroke_replay.rs:267:
+Diff in /home/runner/work/procraft/procraft/crates/core/src/stroke_replay.rs:289:
              .into_iter()
              .map(|(step, riders)| (step.clone(), riders.into_iter().cloned().collect()))
              .collect();
--        Replayer { bank, doc, steps, next: 0, shown: None, made: Replayed::default(), open: None, parts_done: 0, focus: None }
+-        Replayer { bank, doc, steps, next: 0, shown: None, made: Replayed::default(), open: None, parts_done: 0, focus: None, pen_time: 0.0 }
 +        Replayer {
 +            bank,
 +            doc,
 +            steps,
 ===== clippy
-error: very complex type used. Consider factoring parts into `type` definitions
-    --> crates/gpu/src/canvas.rs:3691:17
-     |
-3691 |     pub stores: Vec<(LayerId, Option<(u32, Vec<LayerId>)>)>,
-     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-     |
-     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#type_complexity
-     = note: `-D clippy::type-complexity` implied by `-D warnings`
-     = help: to override `-D warnings` add `#[allow(clippy::type_complexity)]`
---
 error: this `if` statement can be collapsed
      --> crates/gpu/src/canvas.rs:13829:9
       |
@@ -40,104 +30,21 @@ error: called `.iter().copied().collect()` on a slice to create a `Vec`
       = note: `-D clippy::iter-cloned-collect` implied by `-D warnings`
       = help: to override `-D warnings` add `#[allow(clippy::iter_cloned_collect)]`
 --
-error: could not compile `procraft-gpu` (lib) due to 3 previous errors
+error: could not compile `procraft-gpu` (lib) due to 2 previous errors
 warning: build failed, waiting for other jobs to finish...
 ===== test
-test brush_quality_tests::stock_grains_use_the_dimensions_of_the_recreated_artwork ... FAILED
-test brushes::tests::a_supplied_quick_look_is_kept_until_a_studio_edit_is_saved ... ok
-test brushes::tests::a_transparent_quick_look_is_used_as_supplied ... ok
-test brush_library::recent::combine_refuses_a_brush_the_app_comes_with_until_it_is_duplicated ... ok
-test brushes::tests::a_set_file_s_stand_in_preview_shows_the_stroke_drawn ... ok
-test brushes::tests::quick_looks_drawn_by_another_build_are_drawn_anew ... ok
-test brushes::tests::the_eraser_and_the_smudge_hover_with_no_fill_of_the_colour ... ok
-test brushes::tests::the_hover_fill_is_the_stamp_at_the_brushs_estimated_pressure ... ok
-test brushes::tests::the_library_keeps_strokes_by_the_device_s_memory ... ok
---
-test gallery::tests::a_folder_made_on_purpose_stays_empty_and_keeps_staying ... FAILED
-test gallery::tests::a_move_takes_the_entry_out_and_puts_it_back_at_its_new_place ... ok
-test gallery::tests::a_narrow_window_keeps_the_title_on_one_line_beside_fewer_buttons ... ok
-test gallery::tests::a_tablet_gallery_keeps_its_columns_and_a_narrow_window_gets_bigger_cells ... ok
-test gallery::tests::a_tablet_title_row_is_laid_out_as_it_always_was ... ok
-test gallery::tests::a_zip_file_is_told_by_its_names ... ok
-test gallery::tests::an_artwork_file_unzips_only_an_artworks_files ... ok
-test gallery::tests::an_artwork_taken_out_of_its_stack_goes_where_it_is_let_go ... ok
-test gallery::tests::artworks_are_listed_stacked_moved_duplicated_and_renamed ... ok
---
-test stock_images::tests::reopening_named_stock_images_replaces_stale_files_and_keeps_inversion ... FAILED
-test stock_images::tests::stock_brush_slots_resolve_as_the_catalog_names_them ... ok
-test stock_images::tests::studio_picker_uses_the_bundled_masks_and_keeps_them_by_name ... ok
-test stock_images::tests::the_bundled_artwork_decodes_and_resolves_by_stock_name ... FAILED
-test stock_images::tests::the_library_names_each_picture_its_own_way_once_per_tab ... ok
-test stock_library::tests::a_variant_moves_values_by_one_to_three_hundredths_and_keeps_ends_switches_and_none ... ok
-test stock_library::tests::brushes_standing_in_for_the_same_image_share_its_pixels ... ok
-test stock_library::tests::ours_from_before_ship_first_at_their_places_and_the_stock_sets_after ... ok
-test stock_library::tests::stock_brushes_carry_no_preview_maker_or_names_of_images ... ok
-test stock_library::tests::stock_brushes_on_the_blank_grain_or_none_draw_with_a_white_one ... ok
-test stock_library::tests::the_legacy_brushes_folder_holds_each_set_as_the_legacy_set_has_it ... ok
-test stock_library::tests::write_legacy_brushes ... ignored
---
-failures:
-
----- brush_quality_tests::stock_grains_use_the_dimensions_of_the_recreated_artwork stdout ----
-
-thread 'brush_quality_tests::stock_grains_use_the_dimensions_of_the_recreated_artwork' (17883) panicked at crates/core/src/brush_quality_tests.rs:300:5:
-assertion `left == right` failed
-  left: 2048
- right: 1024
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-
----- gallery::tests::a_folder_made_on_purpose_stays_empty_and_keeps_staying stdout ----
-
-thread 'gallery::tests::a_folder_made_on_purpose_stays_empty_and_keeps_staying' (23153) panicked at crates/core/src/gallery.rs:1710:9:
-assertion `left == right` failed
-  left: ["Other[A]"]
- right: ["A", "Other[]"]
-
----- stock_images::tests::reopening_named_stock_images_replaces_stale_files_and_keeps_inversion stdout ----
-
-thread 'stock_images::tests::reopening_named_stock_images_replaces_stale_files_and_keeps_inversion' (92700) panicked at crates/core/src/stock_images_tests.rs:196:5:
-assertion `left == right` failed
-  left: 2048
- right: 1024
-
----- stock_images::tests::the_bundled_artwork_decodes_and_resolves_by_stock_name stdout ----
-
-thread 'stock_images::tests::the_bundled_artwork_decodes_and_resolves_by_stock_name' (92981) panicked at crates/core/src/stock_images_tests.rs:6:5:
-assertion `left == right` failed
-  left: 258
- right: 288
-
-
-failures:
-    brush_quality_tests::stock_grains_use_the_dimensions_of_the_recreated_artwork
-    gallery::tests::a_folder_made_on_purpose_stays_empty_and_keeps_staying
-    stock_images::tests::reopening_named_stock_images_replaces_stale_files_and_keeps_inversion
-    stock_images::tests::the_bundled_artwork_decodes_and_resolves_by_stock_name
-
-test result: FAILED. 2044 passed; 4 failed; 104 ignored; 0 measured; 0 filtered out; finished in 138.97s
-
-error: test failed, to rerun pass `-p procraft-core --lib`
-     Running tests/big_artwork_memory.rs (target/debug/deps/big_artwork_memory-7919b3ef50b097b9)
-
-running 2 tests
-test an_a3_artwork_opens_and_shares_within_a_6_gb_tablet ... ok
-test a_big_artwork_opens_and_exports_within_its_budget ... ok
-
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-
---
 test a_library_is_written_a_brush_at_a_time ... FAILED
-test a_stopped_export_leaves_nothing ... ok
 test a_big_set_is_written_a_brush_at_a_time ... ok
+test a_stopped_export_leaves_nothing ... ok
 test writing_a_set_takes_little_more_than_making_its_pictures ... ok
 
 failures:
 
 ---- a_library_is_written_a_brush_at_a_time stdout ----
-library of 622 brushes: heap at its fullest 16630 KB, 2629986 allocations, 19755 ms; file 88871 KB
+library of 622 brushes: heap at its fullest 16630 KB, 2629986 allocations, 18633 ms; file 88871 KB
 the biggest stock picture read: heap at its fullest 3387 KB
 
-thread 'a_library_is_written_a_brush_at_a_time' (115138) panicked at crates/core/tests/brush_export_memory.rs:248:5:
+thread 'a_library_is_written_a_brush_at_a_time' (114920) panicked at crates/core/tests/brush_export_memory.rs:248:5:
 held 16630 KB writing a file of 88871 KB, reading pictures of 3387 KB at the most
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
@@ -145,7 +52,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 failures:
     a_library_is_written_a_brush_at_a_time
 
-test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 59.17s
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 56.07s
 
 error: test failed, to rerun pass `-p procraft-core --test brush_export_memory`
      Running tests/brush_file_memory.rs (target/debug/deps/brush_file_memory-0129f0cf033ce401)
@@ -155,41 +62,7 @@ test a_given_big_set_reads ... ok
 test a_reading_stopped_reads_as_nothing ... ok
 test a_big_set_is_read_a_few_brushes_at_a_time ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
 --
-test spirv_shapes::every_shaders_image_reads_take_their_images_straight_from_their_variables ... FAILED
-
-failures:
-
----- spirv_shapes::every_shaders_image_reads_take_their_images_straight_from_their_variables stdout ----
-1296 SPIR-V modules written, 64 faults
-
-thread 'spirv_shapes::every_shaders_image_reads_take_their_images_straight_from_their_variables' (150043) panicked at crates/gpu/src/spirv_shapes.rs:523:5:
-image reads in shapes a driver may not follow:
-composite: fs_layer (SPIR-V 1.3, robust true, named false): OpImageFetch in helper %1821: its image comes through a function's parameter (OpFunctionParameter)
-composite: fs_layer (SPIR-V 1.3, robust true, named false): OpImageFetch in helper %1821: its image comes through a function's parameter (OpFunctionParameter)
-composite: fs_layer (SPIR-V 1.3, robust true, named true): OpImageFetch in helper %load_in: its image comes through a function's parameter (OpFunctionParameter)
-composite: fs_layer (SPIR-V 1.3, robust true, named true): OpImageFetch in helper %load_in: its image comes through a function's parameter (OpFunctionParameter)
-composite: fs_layer (SPIR-V 1.3, robust false, named false): OpImageQueryLevels in helper %1877: its image comes through a function's parameter (OpFunctionParameter)
-composite: fs_layer (SPIR-V 1.3, robust false, named false): OpImageQuerySizeLod in helper %1877: its image comes through a function's parameter (OpFunctionParameter)
-composite: fs_layer (SPIR-V 1.3, robust false, named false): OpImageFetch in helper %1877: its image comes through a function's parameter (OpFunctionParameter)
---
-failures:
-    spirv_shapes::every_shaders_image_reads_take_their_images_straight_from_their_variables
-
-test result: FAILED. 141 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.94s
-
-error: test failed, to rerun pass `-p procraft-gpu --lib`
-     Running tests/canvas.rs (target/debug/deps/canvas-6c6ab4df5f572c89)
-
-running 183 tests
-test a_classic_normal_combine_keeps_the_first_s_colour_whole_beside_the_second_s_share ... ok
-test a_built_stroke_with_taper_and_clear ... ok
-test a_capped_stroke_builds_up_to_its_transfer ... ok
-test a_colour_table_moves_the_canvas_colours ... ok
-test a_device_of_little_memory_lays_dual_brushes_without_carrying_them ... ok
---
-error: 3 targets failed:
-    `-p procraft-core --lib`
+error: 1 target failed:
     `-p procraft-core --test brush_export_memory`
-    `-p procraft-gpu --lib`
