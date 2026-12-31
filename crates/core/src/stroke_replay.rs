@@ -708,8 +708,21 @@ impl CanvasSession {
             }
         }
         log::info!("stroke replay: a canvas of {}x{} made", size.0, size.1);
-        let replayer = std::sync::Mutex::new(Replayer::new(&session, &events));
-        log::info!("stroke replay: ready, {} steps", replayer.lock().map_or(0, |r| r.total()));
+        let replayer = Replayer::new(&session, &events);
+        // every brush taken up once before playing, so its pictures aren't first loaded mid-replay
+        let began = std::time::Instant::now();
+        for brush in replayer.bank.values() {
+            {
+                let mut st = session.shared.lock();
+                if let Some(slot) = st.library.get_mut(0).and_then(|set| set.brushes.get_mut(0)) {
+                    *slot = brush.clone();
+                }
+            }
+            session.select_brush(0, 0);
+            session.shared.lock().flush();
+        }
+        log::info!("stroke replay: {} brushes taken up in {} ms", replayer.bank.len(), began.elapsed().as_millis());
+        let replayer = std::sync::Mutex::new(replayer);
         Some(std::sync::Arc::new(StrokeReplay { session, replayer, size, window: std::sync::Mutex::new(None) }))
     }
 }
