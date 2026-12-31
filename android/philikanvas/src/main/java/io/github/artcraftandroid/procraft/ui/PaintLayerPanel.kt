@@ -769,7 +769,10 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
             SettingRow("Delete mask", trash) { delete() }
             Option(LayerOption.CLEAR, "Clear mask", R.mipmap.apk_ic_eraser_small)
             Option(LayerOption.INVERT, "Invert mask", R.mipmap.apk_reverse_layer_mask)
-            Option(LayerOption.MERGE_MASK, "Apply mask", R.mipmap.apk_combine_layer_mask)
+            // applying is offered on the layer the mask is on, so it is asked there
+            val owner = vm.layers.firstOrNull { it.id == l.parent }
+            val apply = remember(owner, vm.layers) { owner?.let { o -> vm.layerOptions(o).any { it.option == LayerOption.MERGE_MASK && it.enabled } } == true }
+            SettingRow("Apply mask", R.mipmap.apk_combine_layer_mask, enabled = apply) { owner?.let { vm.mergeMask(it) } }
             // for every mask: what is pasted with one current goes into it, by its brightness
             SettingRow("Paste into masks", R.mipmap.apk_layer_mask_flag, checked = vm.pasteIntoMasks) { vm.choosePasteIntoMasks(!vm.pasteIntoMasks) }
             SettingRow("Filter", R.mipmap.apk_ic_filter_small) { onFilter() }

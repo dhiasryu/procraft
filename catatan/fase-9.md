@@ -95,3 +95,4 @@
 ## OPT-06: fungsi plugin jadi bawaan (tahap 2)
 - ColorDrop tutup celah: slider "ColorDrop gap" (0-32 px) di pengaturan Paint bucket, disimpan. Bekerja saat jari diangkat. Memakai kode closer milik plugin colour-tools (`#[path]` di `pour.rs`); pindahkan berkasnya bila plugin dihapus.
 - Tempel ke mask: saklar "Paste into masks" di pengaturan layer mask (bawaan mati). Tanpa plugin, gambar masuk mask sesuai terangnya.
+- Perbaikan: tombol "Apply mask" di pengaturan layer mask redup (ditanyakan ke baris mask, bukan ke layer pemiliknya).
