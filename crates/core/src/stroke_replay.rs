@@ -145,6 +145,9 @@ pub(crate) fn as_laid(mut brush: Brush, made: &Made) -> Brush {
     }
     brush.max_size = made.sizes[0];
     brush.min_size = made.sizes[1];
+    // (a taper's tip isn't animated in a replay: it is worked out again at every part of the stroke,
+    // and the stroke as lifted is the same without it)
+    brush.set_setting("pen_tip_animation", 0.0);
     brush
 }
 
