@@ -91,3 +91,7 @@
 - Opacity banyak layer terpilih: selalu bersama, tanpa plugin.
 - Plugin belum disembunyikan/dihapus. Import kuas tidak disentuh.
 - Perbaikan: mengetuk layer yang sedang dipilih (saat banyak dipilih) kini membuka pengaturan layer tanpa membatalkan pilihan, supaya opacity bisa diubah bersama.
+
+## OPT-06: fungsi plugin jadi bawaan (tahap 2)
+- ColorDrop tutup celah: slider "ColorDrop gap" (0-32 px) di pengaturan Paint bucket, disimpan. Bekerja saat jari diangkat. Memakai kode closer milik plugin colour-tools (`#[path]` di `pour.rs`); pindahkan berkasnya bila plugin dihapus.
+- Tempel ke mask: saklar "Paste into masks" di pengaturan layer mask (bawaan mati). Tanpa plugin, gambar masuk mask sesuai terangnya.

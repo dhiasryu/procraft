@@ -766,6 +766,10 @@ pub(crate) struct State {
     pub(crate) hooks: Option<Arc<hooks::Hooks>>,
     /// ColorDrop finds its area on every layer seen ([`CanvasSession::set_drop_all_layers`]).
     pub(crate) drop_all_layers: bool,
+    /// The widest gap ColorDrop keeps out of, pixels; 0 for off ([`CanvasSession::set_drop_gap`]).
+    pub(crate) drop_gap: u32,
+    /// What is pasted with a mask current goes into it ([`CanvasSession::set_paste_into_masks`]).
+    pub(crate) paste_into_masks: bool,
     /// A plugin's own artwork shown here, if this session shows one: its strokes go to it.
     pub(crate) plugin_artwork: Option<plugin_artwork::PluginArtwork>,
     /// Opened from a folder holding a plugin's artwork: its kind and its data, until the app opens
@@ -3440,6 +3444,8 @@ impl CanvasSession {
             brush_on_screen: false,
             hooks: None,
             drop_all_layers: false,
+            drop_gap: 0,
+            paste_into_masks: false,
             picker_program: None,
             plugin_artwork: None,
             plugin_opened: None,

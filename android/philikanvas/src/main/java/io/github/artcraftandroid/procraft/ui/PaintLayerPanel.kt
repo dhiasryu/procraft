@@ -770,6 +770,8 @@ private fun LayerSettingPage(vm: CanvasViewModel, l: LayerInfo, onBack: () -> Un
             Option(LayerOption.CLEAR, "Clear mask", R.mipmap.apk_ic_eraser_small)
             Option(LayerOption.INVERT, "Invert mask", R.mipmap.apk_reverse_layer_mask)
             Option(LayerOption.MERGE_MASK, "Apply mask", R.mipmap.apk_combine_layer_mask)
+            // for every mask: what is pasted with one current goes into it, by its brightness
+            SettingRow("Paste into masks", R.mipmap.apk_layer_mask_flag, checked = vm.pasteIntoMasks) { vm.choosePasteIntoMasks(!vm.pasteIntoMasks) }
             SettingRow("Filter", R.mipmap.apk_ic_filter_small) { onFilter() }
         } else if (l.kind == LayerType.GROUP) {
             // a folder's own list, in the original's order

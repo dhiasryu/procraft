@@ -399,6 +399,13 @@ impl CanvasSession {
     }
 }
 
+/// A premultiplied pixel as its brightness, solid: what is clear counts as black, so it hides.
+fn by_brightness(px: &mut [u8; 4]) {
+    let [r, g, b, _] = px.map(u32::from);
+    let grey = ((54 * r + 183 * g + 19 * b + 128) >> 8).min(255) as u8;
+    *px = [grey, grey, grey, 255];
+}
+
 impl CanvasSession {
     /// A copy as it goes on this canvas, and whether it is fitted there ([`to_paste`]).
     fn to_paste(&self, image: ThumbnailImage) -> (ThumbnailImage, bool) {
@@ -409,25 +416,30 @@ impl CanvasSession {
         to_paste(image, w, h)
     }
 
-    /// The current layer, if it is a mask and a plugin says what is pasted goes into it.
+    /// The current layer, if it is a mask and what is pasted goes into it.
     fn mask_to_paste_into(&self) -> Option<LayerId> {
         let st = self.shared.lock();
         let current = st.doc.current();
         let is_mask = st.doc.layer(current).is_some_and(|l| l.kind == LayerKind::Mask);
-        let asked = is_mask && st.hooks.as_ref().is_some_and(|hooks| hooks.paste_mask());
+        let asked = is_mask && (st.paste_into_masks || st.hooks.as_ref().is_some_and(|hooks| hooks.paste_mask()));
         (asked && !st.doc.is_locked(current)).then_some(current)
     }
 
-    /// `mask` holds `image` as the plugin makes it, a row at a time: one undo step. None if it
+    /// `mask` holds `image` as the plugin makes it, or else by its brightness: one undo step. None if it
     /// couldn't. What takes a while is done with the session free.
     fn paste_into(&self, mask: LayerId, image: ThumbnailImage, fit: bool) -> Option<u64> {
         let (width, height, hooks) = {
             let st = self.shared.lock();
-            (st.doc.width(), st.doc.height(), st.hooks.clone()?)
+            (st.doc.width(), st.doc.height(), st.hooks.clone().filter(|hooks| hooks.paste_mask()))
         };
         let mut pixels = placed(image, width, height, fit)?;
-        if !hooks.paste_rows(&mut pixels, width as usize) {
-            return None;
+        match hooks {
+            Some(hooks) => {
+                if !hooks.paste_rows(&mut pixels, width as usize) {
+                    return None;
+                }
+            }
+            None => pixels.as_chunks_mut::<4>().0.iter_mut().for_each(by_brightness),
         }
         let mut guard = self.shared.lock();
         let st = &mut *guard;

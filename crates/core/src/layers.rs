@@ -1249,6 +1249,16 @@ impl CanvasSession {
         self.shared.lock().drop_all_layers = on;
     }
 
+    /// The widest gap in the lines ColorDrop keeps out of, in pixels; 0 for off.
+    pub fn set_drop_gap(&self, gap: u32) {
+        self.shared.lock().drop_gap = gap.min(32);
+    }
+
+    /// Whether what is pasted with a mask current goes into the mask, by its brightness.
+    pub fn set_paste_into_masks(&self, on: bool) {
+        self.shared.lock().paste_into_masks = on;
+    }
+
     pub fn rename_layer(&self, id: u64, name: String) -> bool {
         self.change("rename layer", |d| {
             changed(d, id, |l| l.name != name.trim()).then(|| d.rename(LayerId(id), &name)).filter(|ok| *ok).map(|_| ())

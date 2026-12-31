@@ -1388,6 +1388,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     private fun applyPlugins(s: CanvasSession) {
         s.usePlugins(plugins)
         s.setDropAllLayers(dropAllLayers)
+        s.setDropGap(dropGap.toUInt())
+        s.setPasteIntoMasks(pasteIntoMasks)
     }
 
     /** The interface shows at [size] now: what hit-tests its handles, and what clears its bars, go with it. */
@@ -1589,6 +1591,26 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         dropAllLayers = on
         interfacePrefs.edit().putBoolean("drop_all_layers", on).apply()
         session?.setDropAllLayers(on)
+    }
+
+    /** The widest gap ColorDrop keeps out of, canvas pixels; 0 for off. */
+    var dropGap by mutableStateOf(interfacePrefs.getInt("drop_gap", 0))
+        private set
+
+    fun chooseDropGap(gap: Int) {
+        dropGap = gap
+        interfacePrefs.edit().putInt("drop_gap", gap).apply()
+        session?.setDropGap(gap.toUInt())
+    }
+
+    /** Whether what is pasted with a mask current goes into the mask. */
+    var pasteIntoMasks by mutableStateOf(interfacePrefs.getBoolean("paste_into_masks", false))
+        private set
+
+    fun choosePasteIntoMasks(on: Boolean) {
+        pasteIntoMasks = on
+        interfacePrefs.edit().putBoolean("paste_into_masks", on).apply()
+        session?.setPasteIntoMasks(on)
     }
 
     /** The square picker shown as a triangle, or back. */

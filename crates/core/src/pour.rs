@@ -17,6 +17,11 @@ use crate::plugin_run::MOST_FILL;
 use crate::reveal::{Reveal, Shake};
 use crate::{CanvasSession, Shared, State};
 
+// the gap closer the colour tools plugin fills with, the same code for the app's own
+#[allow(clippy::indexing_slicing)]
+#[path = "../../../plugins/colour-tools/src/colordrop/closer.rs"]
+mod closer;
+
 /// What is said of a fill with more in it than can go through a plugin.
 const TOO_BIG: &str = "This fill is too big for a plugin: it stays as it is.";
 
@@ -330,13 +335,46 @@ fn area_rect([x, y, w, h]: [u32; 4]) -> IRect {
 /// a pixel round it, which, in the picture, is a pixel of no fill, and past the picture's edge
 /// nothing. None if they change nothing, or it is too big to go through. Takes a while: nothing
 /// is held while it does.
-pub(crate) fn closed_by(hooks: &Hooks, mut mask: Mask, seed: (u32, u32)) -> Option<Mask> {
+pub(crate) fn closed_by(hooks: &Hooks, mask: Mask, seed: (u32, u32)) -> Option<Mask> {
+    let say = || hooks.say(TOO_BIG);
+    through_bits(mask, seed, say, |rows, width, height, from| hooks.fill_rows(rows, width, height, from))
+}
+
+/// `mask` without what it reaches from `seed` only through gaps up to `gap` pixels; none if that
+/// takes nothing out.
+fn closed_to(mask: Mask, seed: (u32, u32), gap: u32) -> Option<Mask> {
+    through_bits(
+        mask,
+        seed,
+        || (),
+        |rows, width, height, from| {
+            let mut closer = closer::Closer::new(width, height, from, gap);
+            closer.filled.clone_from(rows);
+            if !closer.run() {
+                return false;
+            }
+            for (row, gone) in rows.iter_mut().zip(&closer.gone) {
+                *row &= !gone;
+            }
+            true
+        },
+    )
+}
+
+/// The box of `mask`, a pixel round it, as rows of a bit a pixel through `run`, and what it takes
+/// out taken out of `mask`; none if it takes nothing, or the box is too big (`too_big` told).
+fn through_bits(
+    mut mask: Mask,
+    seed: (u32, u32),
+    too_big: impl FnOnce(),
+    run: impl FnOnce(&mut Vec<u64>, usize, usize, (usize, usize)) -> bool,
+) -> Option<Mask> {
     let [x, y, w, h] = mask.bounds()?;
     let (left, top) = (x.saturating_sub(1), y.saturating_sub(1));
     let (right, bottom) = ((x + w + 1).min(mask.width), (y + h + 1).min(mask.height));
     let (width, height) = ((right - left) as usize, (bottom - top) as usize);
     if (width * height) as u64 > MOST_FILL {
-        hooks.say(TOO_BIG);
+        too_big();
         return None;
     }
     let (stride, words) = (mask.width as usize, width.div_ceil(64));
@@ -349,7 +387,7 @@ pub(crate) fn closed_by(hooks: &Hooks, mut mask: Mask, seed: (u32, u32)) -> Opti
         }
     }
     let from = (seed.0.checked_sub(left)? as usize, seed.1.checked_sub(top)? as usize);
-    if !hooks.fill_rows(&mut rows, width, height, from) {
+    if !run(&mut rows, width, height, from) {
         return None;
     }
     for (to, left_of) in mask.data.chunks_exact_mut(stride).skip(top as usize).zip(rows.chunks_exact(words)) {
@@ -911,7 +949,11 @@ impl CanvasSession {
     /// Hands the open pour to a thread of its own, to end when the plugins on the fill hook have
     /// had their say; false if none wants to, and it is to end now.
     fn finish_pour(&self, st: &mut State, name: &Option<String>) -> bool {
-        let Some(hooks) = st.hooks.clone().filter(|hooks| hooks.fill_mask()) else { return false };
+        let gap = st.drop_gap;
+        let hooks = st.hooks.clone().filter(|hooks| hooks.fill_mask());
+        if gap == 0 && hooks.is_none() {
+            return false;
+        }
         let Some(pour) = st.pour.as_mut() else { return false };
         let threshold = pour.shown as f32 / 1000.0;
         let Some(flood) = pour.flood.as_ref() else { return false };
@@ -919,7 +961,11 @@ impl CanvasSession {
         let finishing = Arc::new(Finishing::default());
         let (shared, ended, name) = (Arc::clone(&self.shared), Arc::clone(&finishing), name.clone());
         let work = move || {
-            let closed = closed_by(&hooks, mask, seed);
+            let own = (gap > 0).then(|| closed_to(mask.clone(), seed, gap)).flatten();
+            let closed = match &hooks {
+                Some(hooks) => closed_by(hooks, own.clone().unwrap_or(mask), seed).or(own),
+                None => own,
+            };
             let mut guard = shared.lock();
             let st = &mut *guard;
             if let (Some(pour), Some(closed)) = (st.pour.as_mut(), closed) {

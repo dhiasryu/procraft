@@ -153,6 +153,7 @@ private fun BucketSettings(vm: CanvasViewModel) {
             vm.refillBucket()
         }
         Toggle("ColorDrop: all layers", vm.dropAllLayers) { vm.chooseDropAllLayers(it) }
+        Setting(vm, "ColorDrop gap", if (vm.dropGap == 0) "Off" else "${vm.dropGap}px", vm.dropGap, 0..32) { vm.chooseDropGap(it) }
         Toggle("Adjust after fill", vm.bucketAdjust) {
             vm.bucketAdjust = it
             if (!it) vm.keepBucket()
