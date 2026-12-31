@@ -207,6 +207,11 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                 total = replay.steps().toInt()
                 canvas = replay.width().toInt() to replay.height().toInt()
                 var at = 0f
+                // (measured, to find why a replay starts slow: a line of the app's log a second)
+                var ticks = 0
+                var slowest = 0L
+                var spent = 0L
+                var saidAt = System.nanoTime()
                 // the camera: how far it is in, and how far the picture is moved (screen pixels)
                 var close = 1f
                 var lookX = replay.width().toInt() / 2f
@@ -261,7 +266,24 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                             }
                         }
                     }
+                    val began = System.nanoTime()
                     shown = current.advance(at.toInt().toUInt()).toInt()
+                    val took = (System.nanoTime() - began) / 1_000_000L
+                    ticks++
+                    spent += took
+                    slowest = maxOf(slowest, took)
+                    if (System.nanoTime() - saidAt >= 1_000_000_000L) {
+                        if (playing) {
+                            io.github.artcraftandroid.procraft.AppLog.i(
+                                "Philia Kanvas",
+                                "replay at $shown of $total: $ticks ticks, $spent ms laying, slowest $slowest ms, x$speed, highlight $highlight",
+                            )
+                        }
+                        ticks = 0
+                        spent = 0L
+                        slowest = 0L
+                        saidAt = System.nanoTime()
+                    }
                     val view = screen
                     val size = canvas
                     if (view != null && size != null && view.width > 0) {
