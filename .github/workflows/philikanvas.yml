@@ -173,6 +173,17 @@ jobs:
           echo "Biggest files in the APK (size, packed):"
           unzip -v dist/philia-kanvas-arm64-v8a.apk | awk 'NR>3 && NF>=8 {print $1, $3, $8}' | sort -rn | head -25
 
+      # what the Rust library is made of (the plugin engine's share); only printed, never fails the build
+      - name: Size of the Rust library
+        continue-on-error: true
+        run: |
+          bin="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          echo "Sections of the library as shipped:"
+          unzip -p dist/philia-kanvas-arm64-v8a.apk lib/arm64-v8a/libprocraft_core.so > "$RUNNER_TEMP/shipped.so"
+          "$bin/llvm-size" -A "$RUNNER_TEMP/shipped.so"
+          "$bin/llvm-nm" --print-size --defined-only -C target/aarch64-linux-android/release/libprocraft_core.so \
+            | python3 .github/scripts/so_size.py
+
       - uses: actions/upload-artifact@v4
         with:
           name: philia-kanvas-arm64-v8a${{ (inputs.side_by_side != false) && '-test' || '' }}
