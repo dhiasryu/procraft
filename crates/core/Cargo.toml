@@ -13,6 +13,10 @@ name = "procraft_core"
 # static library is built from it with `cargo rustc --crate-type staticlib`, ios/build-rust.sh)
 crate-type = ["cdylib", "lib"]
 
+[features]
+# the stock pictures built in (about 69 MB); off for the phone app
+stock-images = []
+
 [lints]
 workspace = true
 

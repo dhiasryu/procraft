@@ -96,3 +96,9 @@
 - ColorDrop tutup celah: slider "ColorDrop gap" (0-32 px) di pengaturan Paint bucket, disimpan. Bekerja saat jari diangkat. Memakai kode closer milik plugin colour-tools (`#[path]` di `pour.rs`); pindahkan berkasnya bila plugin dihapus.
 - Tempel ke mask: saklar "Paste into masks" di pengaturan layer mask (bawaan mati). Tanpa plugin, gambar masuk mask sesuai terangnya.
 - Perbaikan: tombol "Apply mask" di pengaturan layer mask redup (ditanyakan ke baris mask, bukan ke layer pemiliknya).
+
+## Ukuran APK: gambar kuas bawaan tidak ikut lagi
+- `assets/stock-sources` dan `assets/stock` (sekitar 69 MB) tidak dimasukkan ke pustaka aplikasi HP (fitur Cargo `stock-images`, mati secara bawaan; desktop dan tes tetap memakainya). Berkasnya tidak dihapus dari repo.
+- Kuas bawaan tetap ada: digambar oleh tiruan di `stand_ins.rs`. Impor `.brush`/`.brushset` dan impor gambar bentuk/tekstur di editor kuas tetap ada.
+- Empat brushset Ias (147 kuas) membawa gambarnya sendiri, tidak terpengaruh.
+- Source Library bawaan di editor kuas untuk gambar stok kosong. Build APK tablet lama (`android/app`) juga memakai pustaka tanpa gambar ini.
