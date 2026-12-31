@@ -196,10 +196,10 @@ fn writing_a_set_takes_little_more_than_making_its_pictures() {
     assert!(written <= pictures * 3 / 2 + Duration::from_millis(250), "{written:?} against {pictures:?}");
 }
 
-/// The heap at its fullest reading the biggest picture a stock brush draws with (a 2048 × 2048
-/// colour JPEG), as a brush's grain is read to be written (the core decodes it so).
+/// The heap at its fullest reading the biggest picture a stock brush draws with (OSB, the one still
+/// 2048 × 2048), as a brush's grain is read to be written (the core decodes it in colour).
 fn biggest_stock_picture_read() -> usize {
-    let bytes = include_bytes!("../../../assets/stock-sources/Wildgrass.jpg");
+    let bytes = include_bytes!("../../../assets/stock/OSB.jpg");
     counted(|| {
         let reader = image::ImageReader::with_format(std::io::Cursor::new(bytes), image::ImageFormat::Jpeg);
         std::hint::black_box(reader.decode().expect("the picture").into_rgb8());

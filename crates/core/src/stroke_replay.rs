@@ -289,7 +289,18 @@ impl Replayer {
             .into_iter()
             .map(|(step, riders)| (step.clone(), riders.into_iter().cloned().collect()))
             .collect();
-        Replayer { bank, doc, steps, next: 0, shown: None, made: Replayed::default(), open: None, parts_done: 0, focus: None, pen_time: 0.0 }
+        Replayer {
+            bank,
+            doc,
+            steps,
+            next: 0,
+            shown: None,
+            made: Replayed::default(),
+            open: None,
+            parts_done: 0,
+            focus: None,
+            pen_time: 0.0,
+        }
     }
 
     /// How many steps there are to lay.

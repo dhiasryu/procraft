@@ -13826,10 +13826,11 @@ impl Canvas {
         // range the caches were made around stays, and is made again around the layer only once it
         // is worked on (a chosen layer far down the stack remade both pictures, bringing back and
         // compositing every layer between, seconds on a phone, to show the same picture)
-        if worked.is_empty() && self.dragged.is_none() {
-            if let Some(kept) = self.kept_live(doc, &tops) {
-                return Some((tops, kept));
-            }
+        if worked.is_empty()
+            && self.dragged.is_none()
+            && let Some(kept) = self.kept_live(doc, &tops)
+        {
+            return Some((tops, kept));
         }
         Some((tops, start..end))
     }
@@ -13936,7 +13937,7 @@ impl Canvas {
                 .chain(tops.get(live.start).into_iter().flat_map(|first| clip_base_and_mask(doc, *first)))
                 .filter(|id| frames_shown.as_ref().is_none_or(|f| f.contains(id)))
                 .collect();
-            self.restore_all(gpu, shown.iter().copied().collect::<Vec<_>>(), false);
+            self.restore_all(gpu, shown.clone(), false);
             if let Some(r) = self.remake.as_mut() {
                 r.keep.extend(shown);
             }
