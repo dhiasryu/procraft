@@ -220,6 +220,14 @@ pub(crate) struct Replayer {
     pen_time: f64,
 }
 
+/// Says in the log what of a replay took long, at which step.
+fn slow(what: &str, step: usize, began: std::time::Instant) {
+    let ms = began.elapsed().as_millis();
+    if ms >= 100 {
+        log::warn!("stroke replay: {what} took {ms} ms at step {step}");
+    }
+}
+
 /// How long of a stroke's drawing one part of it is (ms): 60 parts a second of drawing.
 const PART_MS: f64 = 1000.0 / 60.0;
 
@@ -334,9 +342,15 @@ impl Replayer {
             let Some((step, _)) = self.steps.get(self.next) else { return false };
             let Event::Stroke(record) = step else {
                 self.parts_done += 1;
-                return self.lay_next(session).is_some();
+                let (at, began) = (self.next, std::time::Instant::now());
+                let laid = self.lay_next(session).is_some();
+                slow("a change that isn't a stroke", at, began);
+                return laid;
             };
-            match session.begin_replay_stroke(record, &self.bank, &mut self.shown) {
+            let began = std::time::Instant::now();
+            let begun = session.begin_replay_stroke(record, &self.bank, &mut self.shown);
+            slow("beginning a stroke", self.next, began);
+            match begun {
                 Some(rest) => self.open = Some((rest, cuts_of(step), 0)),
                 None => {
                     self.parts_done += parts_of(step);
@@ -367,12 +381,16 @@ impl Replayer {
         self.parts_done += 1;
         if finished {
             self.open = None;
+            let began = std::time::Instant::now();
             session.stroke_end(Vec::new());
+            slow("ending a stroke", self.next, began);
+            let began = std::time::Instant::now();
             if let Some((_, riders)) = self.steps.get(self.next) {
                 for rider in riders {
                     session.replay_patch(rider);
                 }
             }
+            slow("what rides on a stroke", self.next, began);
             self.next += 1;
             self.made.laid += 1;
         }
@@ -786,7 +804,9 @@ impl StrokeReplay {
         let upto = usize::try_from(upto).unwrap_or(usize::MAX);
         while replayer.parts_gone_through() < upto && replayer.lay_part(&self.session) {}
         // once for all the parts laid, not once a part
+        let began = std::time::Instant::now();
         self.session.shared.lock().flush();
+        slow("the flush", replayer.next, began);
         self.redraw();
         u32::try_from(replayer.parts_gone_through()).unwrap_or(u32::MAX)
     }
