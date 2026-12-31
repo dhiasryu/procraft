@@ -142,3 +142,10 @@
 
 - Tombol Animation membuka formulir ukuran yang sama; kanvas baru langsung terbuka dengan panel frame animasi (`animateNext`).
 - Belum dikompilasi lokal; cek lewat CI.
+
+## Setelan kuas: Flow smoothing dan Hollow opacity independent (31 Des)
+
+- "Flow smoothing" hidup (Pressure > Flow pressure): kunci `flow_smoothing` 0..1, bagian tekanan pada flow dihaluskan antar cap. 0 = sama persis seperti dulu. Ada tes di `stroke.rs`.
+- "Hollow opacity independent" hidup (Tip > Hollow): kunci `hollow_independent`; tengah lubang memakai "Hollow opacity" saja, tidak dikali opacity cap. Dikirim di bit 24 `tip_kind`.
+- Rumus keduanya perkiraan (arti persis di app asli belum diketahui). Belum dicoba di HP.
+- "Count" (Render) dan "Apply per nib" tetap redup: arti di app asli belum jelas. Philia sudah mengacak warna "Color dynamics" per nib.

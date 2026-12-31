@@ -328,10 +328,17 @@ fn stamp_paint(i: StampOut) -> vec4<f32> {
     }
     // a hollow tip: less paint in from the hole's edge, which is a pixel soft
     let hole = f32((su.tip_kind >> 8u) & 255u) / 255.0;
+    // the stamp's own opacity, which a hole with its own opacity does without
+    var paint = i.alpha;
     if (hole > 0.0) {
         let keep = f32((su.tip_kind >> 16u) & 255u) / 255.0;
         let soft = 1.0 / max(r, 1.0);
-        a = a * mix(keep, 1.0, smoothstep(hole - soft, hole + soft, length(i.q)));
+        let rim = smoothstep(hole - soft, hole + soft, length(i.q));
+        if (((su.tip_kind >> 24u) & 1u) == 1u) {
+            paint = mix(keep, i.alpha, rim);
+        } else {
+            a = a * mix(keep, 1.0, rim);
+        }
     }
     // the pressure's bleed, a contrast on the shape and its grain: none of the faint parts, all
     // of the strong ones, and more of both the harder the pen presses
@@ -347,6 +354,6 @@ fn stamp_paint(i: StampOut) -> vec4<f32> {
     }
     // paint keeps inside the selection
     let inside_selection = textureSampleLevel(selected, shape_smp, i.pos.xy / su.canvas_size, 0.0).r;
-    a = a * i.alpha * inside_selection;
+    a = a * paint * inside_selection;
     return vec4<f32>(colour * a, a);
 }

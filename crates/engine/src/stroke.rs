@@ -1060,6 +1060,8 @@ pub struct StrokeBuilder {
     pending_gap: Option<f32>,
     /// The whole stroke's colour shift, drawn once.
     stroke_shift: Tint,
+    /// The flow pressure's share as smoothed up to the last stamp (flow smoothing).
+    flow_smoothed: Option<f32>,
     /// The stroke's share of the secondary colour, picked as it starts.
     stroke_secondary: f32,
     /// The random turn every stamp of the stroke takes (a randomised shape), picked as it starts.
@@ -1656,6 +1658,7 @@ impl StrokeBuilder {
             first_direction: None,
             pending_gap: None,
             stroke_shift: Tint::NONE,
+            flow_smoothed: None,
             stroke_secondary: 0.0,
             stroke_turn: 0.0,
             screen_turn: 0.0,
@@ -3444,7 +3447,14 @@ impl StrokeBuilder {
         let start_span = self.start_span();
         let sw = x.tilt_switches;
         let diameter = self.diameter_at(p);
-        let (_, pressure_alpha) = self.pressed(p);
+        let (_, mut pressure_alpha) = self.pressed(p);
+        // flow smoothing: each stamp's share follows the pressure's only part of the way
+        let smoothing = self.brush.setting("flow_smoothing").clamp(0.0, 1.0);
+        if smoothing > 0.0 {
+            let last = self.flow_smoothed.unwrap_or(pressure_alpha);
+            pressure_alpha = last + (pressure_alpha - last) * (1.0 - 0.95 * smoothing);
+            self.flow_smoothed = Some(pressure_alpha);
+        }
         // leaning fades the stamp by the square root of how far it has gone
         let fade = self.leaning(p, x.tilt_angles.opacity).sqrt() * self.brush.tilt.opacity;
         let tilt_alpha = if fade >= 0.0 { 1.0 - fade } else { 1.0 - (fade + self.brush.tilt.opacity) };
@@ -7577,6 +7587,27 @@ mod tests {
             ("thinning", Brush { pressure_size: -0.5, pressure_opacity: -0.4, ..plain() }),
             ("capped", capped),
         ]
+    }
+
+    #[test]
+    fn flow_smoothing_evens_the_flow_and_none_leaves_it() {
+        let brush = Brush { pressure_opacity: 1.0, ..plain() };
+        let mut smoothed = brush.clone();
+        smoothed.set_setting("flow_smoothing", 0.9);
+        let mut off = brush.clone();
+        off.set_setting("flow_smoothing", 0.0);
+        let samples = swelling(1.0);
+        let most_step = |stamps: &[Stamp]| {
+            stamps
+                .windows(2)
+                .map(|w| w.iter().map(|s| s.alpha).reduce(|a, b| (b - a).abs()).unwrap())
+                .fold(0.0, f32::max)
+        };
+        let plain_laid = laid(brush, InputSettings::default(), &samples);
+        assert_eq!(digest(&laid(off, InputSettings::default(), &samples)), digest(&plain_laid));
+        let even = laid(smoothed, InputSettings::default(), &samples);
+        assert!(most_step(&even) <= most_step(&plain_laid));
+        assert_ne!(digest(&even), digest(&plain_laid));
     }
 
     /// A pen's stroke along a wave at 240 samples a second, its pressure swelling from light to

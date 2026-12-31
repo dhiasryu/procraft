@@ -55,7 +55,7 @@ internal val ASLI_PAGES: List<APage> by lazy {
                 s("scatter", "Rotation random", Shown.TWICE),
                 ARow.Pick("rotation_mode", "Rotation mode", listOf("Off", "Stroke direction", "Initial direction", "Pressure", "Stylus tilt")),
             )),
-            ASection("Hollow", listOf(s("hollow", "Hollowness"), s("hollow_opacity", "Hollow opacity"), missingToggle("Hollow opacity independent"))),
+            ASection("Hollow", listOf(s("hollow", "Hollowness"), s("hollow_opacity", "Hollow opacity"), t("hollow_independent", "Hollow opacity independent"))),
             ASection("More", listOf(
                 ARow.Pick("shape_filtering", "Shape filtering", FILTER_OPTIONS),
                 ARow.Pick("input_style", "Input style", listOf("Touch only", "Azimuth", "Azimuth and barrel roll")),
@@ -155,7 +155,7 @@ internal val ASLI_PAGES: List<APage> by lazy {
                 s("min_size", "Minimum diameter", Shown.SIZE), s("pressure_size", "Pressure influence", Shown.BOTH),
             ), drives = ASwitch(listOf("pressure_size"), 0.5f)),
             ASection("Flow pressure", listOf(
-                s("min_opacity", "Minimum"), s("pressure_opacity", "Pressure influence", Shown.BOTH), missingToggle("Flow smoothing"),
+                s("min_opacity", "Minimum"), s("pressure_opacity", "Pressure influence", Shown.BOTH), s("flow_smoothing", "Flow smoothing"),
             )),
             ASection("Transfer", listOf(s("pressure_flow", "Minimum opacity")), drives = ASwitch(listOf("pressure_flow"), 0.5f)),
             ASection("Finger pressure", listOf(s("hover_pressure", "Strength"), t("finger_fade", "Fade in and out"))),
