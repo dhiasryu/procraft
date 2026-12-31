@@ -3231,6 +3231,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     fun newPresetArtwork(p: CanvasPreset) {
         if (opening || session != null) return
         opening = true
+        val animate = animateNext
+        animateNext = false
         warnStorage(p.width, p.height)
         val rgb = listOf(((p.background shr 16) and 255) / 255f, ((p.background shr 8) and 255) / 255f, (p.background and 255) / 255f)
         viewModelScope.launch {
@@ -3248,6 +3250,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             start(s, folder, brushesLoaded = true)
             timeLapse?.settings = p.timeLapse
             startedNew()
+            if (animate) changeAnimationAssist(true)
         }
     }
 
