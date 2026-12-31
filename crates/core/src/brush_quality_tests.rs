@@ -297,7 +297,7 @@ fn stock_grains_use_the_dimensions_of_the_recreated_artwork() {
         let b = &st.library[i as usize].brushes[j as usize];
         b.grain.source.as_ref().map_or(0, |g| g.pixels.most_side())
     };
-    assert_eq!(side("Oils", "Lestrade"), 1024);
+    assert_eq!(side("Oils", "Lestrade"), 2048);
     assert_eq!(side("Inking", "Quicksilver"), 1024);
     assert_eq!(side("Sketching", "HB Pencil"), 1024);
 }
