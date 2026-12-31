@@ -332,24 +332,63 @@ fn with_stroke(c0: vec4<f32>, p: vec2<i32>) -> vec4<f32> {
     return c;
 }
 
-// a pixel of a texture that is the canvas's size, or only `r` of it (nothing outside)
-fn load_in(tex: texture_2d<f32>, r: vec4<i32>, p: vec2<i32>) -> vec4<f32> {
+// a pixel of a texture that is the canvas's size, or only `r` of it (nothing outside); one function
+// a texture, as an image passed to a function is a shape some drivers' compilers can't follow (see
+// `spirv_shapes`)
+fn load_layer(p: vec2<i32>) -> vec4<f32> {
+    let r = lu.layer_rect;
     if (r.z <= 0) {
-        return textureLoad(tex, p, 0);
+        return textureLoad(layer_tex, p, 0);
     }
     let q = p - r.xy;
     if (q.x < 0 || q.y < 0 || q.x >= r.z || q.y >= r.w) {
         return vec4<f32>(0.0);
     }
-    return textureLoad(tex, q, 0);
+    return textureLoad(layer_tex, q, 0);
+}
+
+fn load_mask(p: vec2<i32>) -> vec4<f32> {
+    let r = lu.mask_rect;
+    if (r.z <= 0) {
+        return textureLoad(mask_tex, p, 0);
+    }
+    let q = p - r.xy;
+    if (q.x < 0 || q.y < 0 || q.x >= r.z || q.y >= r.w) {
+        return vec4<f32>(0.0);
+    }
+    return textureLoad(mask_tex, q, 0);
+}
+
+fn load_clip(p: vec2<i32>) -> vec4<f32> {
+    let r = lu.clip_rect;
+    if (r.z <= 0) {
+        return textureLoad(clip_tex, p, 0);
+    }
+    let q = p - r.xy;
+    if (q.x < 0 || q.y < 0 || q.x >= r.z || q.y >= r.w) {
+        return vec4<f32>(0.0);
+    }
+    return textureLoad(clip_tex, q, 0);
+}
+
+fn load_clip_mask(p: vec2<i32>) -> vec4<f32> {
+    let r = lu.clip_mask_rect;
+    if (r.z <= 0) {
+        return textureLoad(clip_mask_tex, p, 0);
+    }
+    let q = p - r.xy;
+    if (q.x < 0 || q.y < 0 || q.x >= r.z || q.y >= r.w) {
+        return vec4<f32>(0.0);
+    }
+    return textureLoad(clip_mask_tex, q, 0);
 }
 
 // a layer as it composites: stroke, mask, clipping, opacity
 fn layer_color(p: vec2<i32>) -> vec4<f32> {
-    var c = load_in(layer_tex, lu.layer_rect, p);
+    var c = load_layer(p);
     var m = vec4<f32>(1.0);
     if (lu.masked > 0.5) {
-        m = load_in(mask_tex, lu.mask_rect, p);
+        m = load_mask(p);
     }
     // the stroke goes into the layer, or into its mask: one place for it (its blend written once)
     let into_mask = lu.stroke_on_mask > 0.5;
@@ -364,10 +403,10 @@ fn layer_color(p: vec2<i32>) -> vec4<f32> {
         c = c * clamp(dot(m.rgb, vec3<f32>(0.299, 0.587, 0.114)), 0.0, 1.0);
     }
     if (lu.clipped == CLIP_BY_BASE) {
-        var base = load_in(clip_tex, lu.clip_rect, p).a;
+        var base = load_clip(p).a;
         if (lu.clip_masked > 0.5) {
             // the base as its mask shows it
-            base = base * clamp(dot(load_in(clip_mask_tex, lu.clip_mask_rect, p).rgb, vec3<f32>(0.299, 0.587, 0.114)), 0.0, 1.0);
+            base = base * clamp(dot(load_clip_mask(p).rgb, vec3<f32>(0.299, 0.587, 0.114)), 0.0, 1.0);
         }
         c = c * base;
     }

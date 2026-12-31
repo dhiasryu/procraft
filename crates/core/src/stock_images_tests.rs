@@ -3,7 +3,8 @@ use procraft_engine::brushfile::Pick;
 
 #[test]
 fn the_bundled_artwork_decodes_and_resolves_by_stock_name() {
-    assert_eq!(IMAGES.len(), 288);
+    // 30 unused pictures were left out of the bundle to make the APK smaller
+    assert_eq!(IMAGES.len(), 258);
     assert_eq!(BY_KEY.len(), IMAGES.len());
     for &(name, bytes) in IMAGES {
         let key = stock_key(&format!("Folder/{}", name.to_uppercase()));

@@ -1706,7 +1706,9 @@ mod tests {
         // an artwork put in, then taken out: the folder stays
         store.put_onto(a.clone(), folder.clone());
         assert_eq!(shown(&store, None), names(&["Other[A]"]));
-        store.move_entry(a, 0, None);
+        // (it is in the folder now, and taken out to the gallery by name: none keeps it where it is)
+        let inside = store.list(Some(folder.clone())).remove(0).dir().to_owned();
+        store.move_entry(inside, 0, Some(root.to_string_lossy().into_owned()));
         assert_eq!(shown_sorted(&store), names(&["A", "Other[]"]));
         // a copy of it is empty too; a stack made by stacking still goes once empty
         let copy = store.duplicate(folder.clone());
