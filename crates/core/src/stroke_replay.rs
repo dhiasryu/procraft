@@ -394,6 +394,7 @@ impl Replayer {
             self.next += 1;
             self.made.laid += 1;
         }
+        session.shared.lock().flush();
         true
     }
 
