@@ -3276,10 +3276,15 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         io.github.artcraftandroid.procraft.core.layersFor(width.coerceAtLeast(1).toUInt(), height.coerceAtLeast(1).toUInt())
             .coerceAtMost(Int.MAX_VALUE.toUInt()).toInt()
 
+    /** Set by Create Canvas's Animation: the next new artwork opens with its animation frames. */
+    var animateNext = false
+
     /** A new artwork of `width` × `height` pixels (the screen's size), in Display P3, opened on the canvas; of a plugin's [kind] (`<id>.<key>`), its plugin keeping it. */
     fun newArtwork(width: Int, height: Int, kind: String? = null) {
         if (opening || session != null) return
         opening = true
+        val animate = animateNext
+        animateNext = false
         warnStorage(width, height)
         viewModelScope.launch {
             val s = withContext(Dispatchers.IO) {
@@ -3310,6 +3315,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             }
             start(s, folder, brushesLoaded = true)
             startedNew()
+            if (animate) changeAnimationAssist(true)
         }
     }
 

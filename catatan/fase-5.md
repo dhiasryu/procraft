@@ -137,3 +137,8 @@
 - Warna memakai kuas aktif (opacity dan grain ikut).
 - Kuas khusus laso fill dari apk-artwork belum dicek.
 - Belum dikompilasi lokal; cek lewat CI.
+
+## Buat Kanvas: Animation (31 Des 2026)
+
+- Tombol Animation membuka formulir ukuran yang sama; kanvas baru langsung terbuka dengan panel frame animasi (`animateNext`).
+- Belum dikompilasi lokal; cek lewat CI.

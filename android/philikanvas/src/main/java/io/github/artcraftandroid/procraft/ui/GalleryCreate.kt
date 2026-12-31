@@ -97,7 +97,7 @@ private fun CanvasPreset.isOldStandard() = when (name) {
 /**
  * The Create Canvas page from activity_create_canvas_2.xml: the top bar, the four ways to start,
  * the Preset Canvas and My Canvas lists, and (from Custom) the size form with the paper background.
- * Laboratory, Animation, Template and papers are the original's, with no engine behind them yet.
+ * The original's Laboratory, Template and papers are left out: nothing behind them yet.
  */
 @Composable
 internal fun CreateCanvasPage(vm: CanvasViewModel, onBack: () -> Unit) {
@@ -110,11 +110,11 @@ internal fun CreateCanvasPage(vm: CanvasViewModel, onBack: () -> Unit) {
             onBack()
         }
     }
-    fun soon() = Toast.makeText(context, "Not available yet", Toast.LENGTH_SHORT).show()
     fun back() {
         if (sizeForm) {
             sizeForm = false
             editIndex = null
+            vm.animateNext = false
         } else {
             onBack()
         }
@@ -136,10 +136,16 @@ internal fun CreateCanvasPage(vm: CanvasViewModel, onBack: () -> Unit) {
         // head_view: the ways to start
         Row(Modifier.fillMaxWidth().background(Ak.Bg).padding(top = 30.dp, bottom = 10.dp)) {
             CreateKind("Custom", R.mipmap.ic_custom_canvas, true, Modifier.weight(1f).padding(start = 30.dp, end = 16.dp)) {
+                vm.animateNext = false
                 editIndex = null
                 sizeForm = true
             }
-            CreateKind("Animation", R.mipmap.ic_create_anim, true, Modifier.weight(1f).padding(horizontal = 16.dp)) { soon() }
+            CreateKind("Animation", R.mipmap.ic_create_anim, true, Modifier.weight(1f).padding(horizontal = 16.dp)) {
+                // the same size form; the canvas made opens with its animation frames
+                vm.animateNext = true
+                editIndex = null
+                sizeForm = true
+            }
             CreateKind("Open Image", R.mipmap.ic_create_canvas_by_pic, true, Modifier.weight(1f).padding(start = 16.dp, end = 30.dp)) {
                 photo.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             }
@@ -151,7 +157,7 @@ internal fun CreateCanvasPage(vm: CanvasViewModel, onBack: () -> Unit) {
             vm,
             start = editIndex?.let { vm.canvasPresets.getOrNull(it) } ?: vm.customCanvasStart(),
             editIndex = editIndex,
-            onClose = { sizeForm = false; editIndex = null },
+            onClose = { sizeForm = false; editIndex = null; vm.animateNext = false },
         )
     }
 }
