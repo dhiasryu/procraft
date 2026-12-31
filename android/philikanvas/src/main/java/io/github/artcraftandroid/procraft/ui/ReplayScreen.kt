@@ -227,7 +227,7 @@ internal fun ReplayScreen(dir: File, onBack: () -> Unit, onExport: () -> Unit) {
                 while (true) {
                     val now = System.nanoTime()
                     // by the clock, so a slow tick doesn't slow the drawing down
-                    val passed = ((now - before) / 1e9f).coerceAtMost(0.25f)
+                    val passed = ((now - before) / 1e9f).coerceAtMost(0.05f)
                     before = now
                     val wanted = seek
                     if (wanted >= 0) {
