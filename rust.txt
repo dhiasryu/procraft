@@ -1,154 +1,35 @@
-run 8  commit 88dfba33f706479ce6fdd3e429e7816f92cb16ad  branch Philia-kanvas-New-UI
+run 9  commit 5c9d2bd8d16ffd67299a9b7162268a9c73948597  branch Philia-kanvas-New-UI
 ===== fmt
 ===== clippy
-error: operator precedence might not be obvious
-   --> crates/core/src/log_notes.rs:435:13
-    |
-435 |             painted * 4 >> 20,
-    |             ^^^^^^^^^^^^^^^^^ help: consider parenthesizing your expression: `(painted * 4) >> 20`
-    |
-    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#precedence
-    = note: `-D clippy::precedence` implied by `-D warnings`
-    = help: to override `-D warnings` add `#[allow(clippy::precedence)]`
+error: using `chunks_exact_mut` with a constant chunk size
+  --> crates/core/src/open_memory_tests.rs:21:22
+   |
+21 |     for (i, p) in px.chunks_exact_mut(4).enumerate() {
+   |                      ^^^^^^^^^^^^^^^^^^^ help: consider using `as_chunks_mut` instead: `as_chunks_mut::<4>().0.iter_mut()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#chunks_exact_to_as_chunks
+   = note: `-D clippy::chunks-exact-to-as-chunks` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::chunks_exact_to_as_chunks)]`
 --
-error: operator precedence might not be obvious
-   --> crates/core/src/log_notes.rs:436:13
-    |
-436 |             whole * 4 >> 20,
-    |             ^^^^^^^^^^^^^^^ help: consider parenthesizing your expression: `(whole * 4) >> 20`
-    |
-    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#precedence
-
-error: operator precedence might not be obvious
-   --> crates/core/src/log_notes.rs:447:17
-    |
-447 |                 with_paint * tile * tile * 4 >> 20
-    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider parenthesizing your expression: `(with_paint * tile * tile * 4) >> 20`
-    |
-    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#precedence
-
-error: unused import: `cmyk_profiles`
- --> crates/core/src/presets.rs:5:21
-  |
-5 | use crate::colour::{cmyk_profiles, is_cmyk_profile};
-  |                     ^^^^^^^^^^^^^
-  |
-  = note: `-D unused-imports` implied by `-D warnings`
-  = help: to override `-D warnings` add `#[allow(unused_imports)]`
-
+error: manual implementation of `.is_multiple_of()`
+  --> crates/core/src/open_memory_tests.rs:23:12
+   |
+23 |         if (x / 16 + y / 16 + k) % 3 != 0 {
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: replace with: `!(x / 16 + y / 16 + k).is_multiple_of(3)`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#manual_is_multiple_of
+   = note: `-D clippy::manual-is-multiple-of` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::manual_is_multiple_of)]`
 --
-error: method `opacity_together` is never used
-   --> crates/core/src/hooks.rs:414:19
+error: accessing last element with `cut.get(cut.len() - 1)`
+   --> crates/core/src/stroke_replay.rs:998:20
     |
-155 | impl Hooks {
-    | ---------- method in this implementation
-...
-414 |     pub(crate) fn opacity_together(&self) -> bool {
-    |                   ^^^^^^^^^^^^^^^^
+998 |         assert_eq!(cut.get(cut.len() - 1), Some(&1));
+    |                    ^^^^^^^^^^^^^^^^^^^^^^ help: try: `cut.last()`
     |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#get_last_with_len
+    = note: `-D clippy::get-last-with-len` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::get_last_with_len)]`
 --
-error: field `opacity_together` is never read
-    --> crates/core/src/plugin_run.rs:1160:5
-     |
-1145 | pub(crate) struct Running {
-     |                   ------- field in this struct
-...
-1160 |     opacity_together: Option<TypedFunc<(), i32>>,
-     |     ^^^^^^^^^^^^^^^^
-
-error: method `opacity_together` is never used
-    --> crates/core/src/plugin_run.rs:2861:19
-     |
-1251 | impl Running {
-     | ------------ method in this implementation
-...
-2861 |     pub(crate) fn opacity_together(&mut self) -> Result<bool, Stop> {
-     |                   ^^^^^^^^^^^^^^^^
-
---
-error: indexing may panic
-   --> crates/core/src/guide.rs:324:39
-    |
-324 |             symmetry_color: bar_color(g.looks[GuideKind::Symmetry as usize].color).to_vec(),
-    |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    |
-    = help: consider using `.get(n)` or `.get_mut(n)` instead
-    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#indexing_slicing
-    = note: requested on the command line with `-D clippy::indexing-slicing`
---
-error: indexing may panic
-   --> crates/core/src/guide.rs:326:27
-    |
-326 |             symmetry_hue: g.looks[GuideKind::Symmetry as usize].color,
-    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    |
-    = help: consider using `.get(n)` or `.get_mut(n)` instead
-    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#indexing_slicing
-
---
-error: manual checked division
-   --> crates/core/src/log_notes.rs:441:12
-    |
-441 |         if in_rects > 0 {
-    |            ^^^^^^^^^^^^ check performed here
-...
-446 |                 with_paint * 100 / in_rects,
-    |                 --------------------------- division performed here
-    |
---
-error: this let-binding has unit value
-   --> crates/core/src/stroke_replay.rs:730:9
-    |
-730 |         let _ = self.session.resize_window(width, height);
-    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    |
-    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#let_unit_value
-    = note: `-D clippy::let-unit-value` implied by `-D warnings`
-    = help: to override `-D warnings` add `#[allow(clippy::let_unit_value)]`
---
-error: this let-binding has unit value
-   --> crates/core/src/stroke_replay.rs:736:9
-    |
-736 |         let _ = self.session.detach_window();
-    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    |
-    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#let_unit_value
-help: omit the `let` binding
-    |
---
-error: indexing may panic
-   --> crates/core/src/text.rs:114:81
-    |
-114 |             outline_color: r.outline_color.and_then(|v| if v.len() == 3 { Some([v[0], v[1], v[2]]) } else { None }),
-    |                                                                                 ^^^^
-    |
-    = help: consider using `.get(n)` or `.get_mut(n)` instead
-    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#indexing_slicing
-
-error: indexing may panic
-   --> crates/core/src/text.rs:114:87
-    |
-114 |             outline_color: r.outline_color.and_then(|v| if v.len() == 3 { Some([v[0], v[1], v[2]]) } else { None }),
-    |                                                                                       ^^^^
-    |
-    = help: consider using `.get(n)` or `.get_mut(n)` instead
-    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#indexing_slicing
-
-error: indexing may panic
-   --> crates/core/src/text.rs:114:93
-    |
-114 |             outline_color: r.outline_color.and_then(|v| if v.len() == 3 { Some([v[0], v[1], v[2]]) } else { None }),
-    |                                                                                             ^^^^
-    |
-    = help: consider using `.get(n)` or `.get_mut(n)` instead
-    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#indexing_slicing
-
-error: indexing may panic
-   --> crates/core/src/text.rs:183:81
-    |
-183 |             outline_color: t.outline_color.and_then(|v| if v.len() == 3 { Some([v[0], v[1], v[2]]) } else { None }),
-    |                                                                                 ^^^^
-    |
-    = help: consider using `.get(n)` or `.get_mut(n)` instead
-    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#indexing_slicing
+error: could not compile `procraft-core` (lib test) due to 3 previous errors
 ===== test
