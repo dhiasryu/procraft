@@ -995,7 +995,7 @@ mod tests {
         assert_eq!(cut.len(), 3 * 3 * 4);
         // (the pixel at its top left, and the one at its bottom right)
         assert_eq!(cut.first(), Some(&9));
-        assert_eq!(cut.get(cut.len() - 1), Some(&1));
+        assert_eq!(cut.last(), Some(&1));
         // nothing changed: nothing; unknown before: all of it
         assert_eq!(changed_part([0, 0, w, h], Some(&before), before.clone()), None);
         assert_eq!(changed_part([0, 0, w, h], None, after.clone()), Some(([0, 0, w, h], after.clone())));
