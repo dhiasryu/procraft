@@ -785,6 +785,38 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         interfacePrefs.edit().putBoolean("rgb_sliders", on).apply()
     }
 
+    /** Quick slider: the second side slider moves the brush's flow in place of the opacity. */
+    var quickFlow by mutableStateOf(interfacePrefs.getBoolean("quick_flow", false))
+        private set
+
+    fun changeQuickFlow(on: Boolean) {
+        quickFlow = on
+        if (on) sliderPanel = null
+        interfacePrefs.edit().putBoolean("quick_flow", on).apply()
+    }
+
+    private var flowMoves by mutableStateOf(0)
+
+    /** The current brush's flow (0..1); read again as the brush, the tool or the studio changes. */
+    val flow: Float
+        get() {
+            flowMoves
+            currentBrush
+            tool
+            studioOpen
+            return session?.currentBrushSetting("flow") ?: 1f
+        }
+
+    fun changeFlow(value: Float) {
+        session?.setCurrentBrushSetting("flow", value)
+        flowMoves++
+    }
+
+    /** What the second side slider shows and moves. */
+    val quickValue: Float get() = if (quickFlow) flow else opacity
+
+    fun changeQuick(value: Float) = if (quickFlow) changeFlow(value) else changeOpacity(value)
+
     /** Optimize picking position: a finger's eyedropper reads [PICK_ABOVE_DP] above the touch, clear of it. */
     var pickAboveFinger by mutableStateOf(interfacePrefs.getBoolean("pick_above_finger", false))
         private set

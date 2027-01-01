@@ -504,7 +504,7 @@ fun SideBar(
                 },
             )
         }
-        BrushSlider(vm.opacity, vm::changeOpacity, Modifier.offset(x(SliderLeft, Pc.SliderWidth), opacityTop).then(track?.let { rememberFrost(Pc.SliderCorner, it) } ?: Modifier), panel(vm, CanvasViewModel.SliderPanel.OPACITY), vm.opacityNotches, trackHeight)
+        BrushSlider(vm.quickValue, vm::changeQuick, Modifier.offset(x(SliderLeft, Pc.SliderWidth), opacityTop).then(track?.let { rememberFrost(Pc.SliderCorner, it) } ?: Modifier), if (vm.quickFlow) null else panel(vm, CanvasViewModel.SliderPanel.OPACITY), if (vm.quickFlow) emptyList() else vm.opacityNotches, trackHeight)
         // beside the slider it belongs to, a little above it, outside the bar
         vm.sliderPanel?.let { which ->
             val top = if (which == CanvasViewModel.SliderPanel.SIZE) SizeTrackTop else opacityTop
@@ -954,7 +954,7 @@ fun PhoneActionButtons(vm: CanvasViewModel) {
 @Composable
 fun PhoneSideControls(vm: CanvasViewModel) {
     BrushSlider(vm.size, vm::changeSize, Modifier, panel(vm, CanvasViewModel.SliderPanel.SIZE), vm.sizeNotches)
-    BrushSlider(vm.opacity, vm::changeOpacity, Modifier, panel(vm, CanvasViewModel.SliderPanel.OPACITY), vm.opacityNotches)
+    BrushSlider(vm.quickValue, vm::changeQuick, Modifier, if (vm.quickFlow) null else panel(vm, CanvasViewModel.SliderPanel.OPACITY), if (vm.quickFlow) emptyList() else vm.opacityNotches)
     SideButton(PcIcons.Undo, "Undo", vm.canUndo, Modifier, repeats = true) { vm.undo() }
     SideButton(PcIcons.Redo, "Redo", vm.canRedo, Modifier, repeats = true) { vm.redo() }
 }

@@ -191,7 +191,7 @@ private fun seconds(s: Float): String {
 
 @Composable
 private fun ViewPage(vm: CanvasViewModel) {
-    RadioRow(vm, "Quick slider", listOf("Flow", "Opacity"), 1)
+    RadioRow(vm, "Quick slider", listOf("Flow", "Opacity"), if (vm.quickFlow) 0 else 1) { vm.changeQuickFlow(it == 0) }
     RadioRow(vm, "Color panel mode", listOf("HSV", "RGB"), if (vm.rgbSliders) 1 else 0) { vm.changeRgbSliders(it == 1) }
     SwitchRow("Canvas rotatable", vm.gestures.isOn(GesturePurpose.GENERAL, "ROTATE")) { vm.gestures.set(GesturePurpose.GENERAL, "ROTATE", it) }
     SwitchRow("Zoom interpolation", vm.zoomSmooth) { vm.changeZoomSmooth(it) }

@@ -641,6 +641,17 @@ impl CanvasSession {
         st.brush(st.tool).setting(&key)
     }
 
+    /// Sets control `key` of the current tool's brush from outside the studio (the quick slider);
+    /// the brush keeps it.
+    pub fn set_current_brush_setting(&self, key: String, value: f32) {
+        let mut st = self.shared.lock();
+        let tool = st.tool;
+        if let Some(brush) = st.brush_mut(tool) {
+            brush.set_setting(&key, value);
+            brush.thumbnail = None;
+        }
+    }
+
     /// The stamp diameter, in canvas pixels, the current tool's brush draws with its size slider at
     /// `slider` (0..1): what the size panel shows for a saved size.
     pub fn slider_size_pixels(&self, slider: f32) -> f32 {

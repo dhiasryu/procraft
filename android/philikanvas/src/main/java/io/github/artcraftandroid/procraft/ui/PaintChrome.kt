@@ -580,7 +580,7 @@ private fun PaintLeftBar(vm: CanvasViewModel, shown: List<BarTool>, modifier: Mo
             BrushSlider(vm.size, vm::changeSize, Modifier, sliderHooks(vm, CanvasViewModel.SliderPanel.SIZE), vm.sizeNotches, SeekFrame - SeekPad, "S")
         }
         Box(Modifier.size(24.dp, SeekFrame).padding(bottom = SeekPad)) {
-            BrushSlider(vm.opacity, vm::changeOpacity, Modifier, sliderHooks(vm, CanvasViewModel.SliderPanel.OPACITY), vm.opacityNotches, SeekFrame - SeekPad, "O")
+            BrushSlider(vm.quickValue, vm::changeQuick, Modifier, if (vm.quickFlow) null else sliderHooks(vm, CanvasViewModel.SliderPanel.OPACITY), if (vm.quickFlow) emptyList() else vm.opacityNotches, SeekFrame - SeekPad, if (vm.quickFlow) "F" else "O")
         }
     }
 }

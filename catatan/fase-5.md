@@ -149,3 +149,9 @@
 - "Hollow opacity independent" hidup (Tip > Hollow): kunci `hollow_independent`; tengah lubang memakai "Hollow opacity" saja, tidak dikali opacity cap. Dikirim di bit 24 `tip_kind`.
 - Rumus keduanya perkiraan (arti persis di app asli belum diketahui). Belum dicoba di HP.
 - "Count" (Render) dan "Apply per nib" tetap redup: arti di app asli belum jelas. Philia sudah mengacak warna "Color dynamics" per nib.
+
+## Quick slider Flow/Opacity (1 Jan)
+
+- Pengaturan > View > "Quick slider" hidup. "Flow": slider samping kedua (tablet, HP, dan gaya baru) mengubah flow kuas yang sedang dipakai; tersimpan di kuasnya. "Opacity" (bawaan): seperti dulu.
+- Saat Flow: tanpa panel preset dan notch (keduanya milik opacity). Core: `set_current_brush_setting`.
+- Belum di-compile di lokal dan belum dicoba di HP.
