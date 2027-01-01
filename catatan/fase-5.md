@@ -155,3 +155,11 @@
 - Pengaturan > View > "Quick slider" hidup. "Flow": slider samping kedua (tablet, HP, dan gaya baru) mengubah flow kuas yang sedang dipakai; tersimpan di kuasnya. "Opacity" (bawaan): seperti dulu.
 - Saat Flow: tanpa panel preset dan notch (keduanya milik opacity). Core: `set_current_brush_setting`.
 - Belum di-compile di lokal dan belum dicoba di HP.
+
+## Pixel Canvas (1 Jan)
+
+- Buat Kanvas > tab "Pixel Canvas": ukuran 16 sampai 512 (bisa diketik). Kanvas dibuat dengan kuas "Pixel" bawaan di ukuran terkecil, zoom tajam, dan grid.
+- Ditandai berkas `pixel-canvas` di folder karya, jadi tetap tajam dan bergrid saat dibuka lagi.
+- Setelan kuas baru `pixel_snap` (engine): cap berukuran bulat dan nempel di tepi piksel. Disimpan di kuas Pixel; kuas lain tidak ikut. Ada tes di `stroke.rs`.
+- Belum: semua kuas jadi piksel seperti app asli; garis "pixel perfect" (sudut dobel masih mungkin).
+- Belum di-compile di lokal dan belum dicoba di HP.

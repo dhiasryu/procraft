@@ -3840,10 +3840,18 @@ impl StrokeBuilder {
         } else {
             (p.grain_read * tile, p.grain_turn, (tile / self.brush.grain.scale.max(1.0)).max(1e-3))
         };
+        // a shape goes on showing on the quad that reaches past it however small it gets
+        let mut radius = (p.diameter * thinned * 0.5).max(if self.brush.round_tip() { 0.25 } else { 0.01 });
+        let mut center = center;
+        // pixel snap: a whole number of pixels across, its edges on the pixels' edges
+        if self.brush.setting("pixel_snap") >= 0.5 {
+            radius = (radius * 2.0).round().max(1.0) * 0.5;
+            let on_grid = |c: f32| (c - radius).round() + radius;
+            center = Vec2::new(on_grid(center.x), on_grid(center.y));
+        }
         Stamp {
             center,
-            // a shape goes on showing on the quad that reaches past it however small it gets
-            radius: (p.diameter * thinned * 0.5).max(if self.brush.round_tip() { 0.25 } else { 0.01 }),
+            radius,
             alpha: (p.alpha * alpha).clamp(0.0, 1.0),
             angle: p.angle,
             roundness,
@@ -7608,6 +7616,21 @@ mod tests {
         let even = laid(smoothed, InputSettings::default(), &samples);
         assert!(most_step(&even) <= most_step(&plain_laid));
         assert_ne!(digest(&even), digest(&plain_laid));
+    }
+
+    #[test]
+    fn pixel_snap_lays_whole_pixels_on_the_grid() {
+        let mut brush = plain();
+        brush.set_setting("pixel_snap", 1.0);
+        let stamps = laid(brush, InputSettings::default(), &swelling(1.0));
+        assert!(!stamps.is_empty());
+        for s in stamps {
+            let side = s.radius * 2.0;
+            assert!((side - side.round()).abs() < 1e-3);
+            for edge in [s.center.x - s.radius, s.center.y - s.radius] {
+                assert!((edge - edge.round()).abs() < 1e-3);
+            }
+        }
     }
 
     /// A pen's stroke along a wave at 240 samples a second, its pressure swelling from light to

@@ -356,6 +356,7 @@ private fun SizeForm(vm: CanvasViewModel, start: CanvasPreset, editIndex: Int?, 
     var profileMenu by remember { mutableStateOf(false) }
     var nameDialog by remember { mutableStateOf(false) }
     var name by remember { mutableStateOf(start.name) }
+    var pixelTab by remember { mutableStateOf(false) }
 
     fun current(): CanvasPreset? {
         val w = width.toFloatOrNull()?.takeIf { it > 0f } ?: return null
@@ -401,39 +402,69 @@ private fun SizeForm(vm: CanvasViewModel, start: CanvasPreset, editIndex: Int?, 
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 20.dp, top = 24.dp, end = 20.dp, bottom = 24.dp)) {
         // ll_title: Normal Canvas and Pixel Canvas
         Row {
-            ListTab("Normal Canvas", true, 14.sp) {}
-            Box(Modifier.width(40.dp))
-            ListTab("Pixel Canvas", false, 14.sp) { Toast.makeText(context, "Not available yet", Toast.LENGTH_SHORT).show() }
+            ListTab("Normal Canvas", !pixelTab, 14.sp) { pixelTab = false }
+            // (not while a saved size is edited: it keeps no kind)
+            if (editIndex == null) {
+                Box(Modifier.width(40.dp))
+                ListTab("Pixel Canvas", pixelTab, 14.sp) {
+                    if (!pixelTab) {
+                        pixelTab = true
+                        unit = SizeUnit.PIXELS
+                        width = "64"
+                        height = "64"
+                    }
+                }
+            }
         }
         Column(Modifier.padding(horizontal = 20.dp)) {
-            // rv_paper: six papers, 66dp each, the picked one framed in the accent colour
-            Row(Modifier.padding(top = 28.dp).horizontalScroll(rememberScrollState()).offset(x = (-4).dp)) {
-                Papers.forEachIndexed { i, p ->
-                    Column(Modifier.width(75.dp).padding(horizontal = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            if (pixelTab) {
+                // the usual pixel art sizes, square
+                Row(Modifier.padding(top = 28.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf(16, 32, 64, 128, 256, 512).forEach { side ->
+                        val picked = width == "$side" && height == "$side"
                         Box(
-                            Modifier.size(66.dp).clip(RowShape).background(Color.White).clickable {
-                                paper = i
-                                if (i != 0) Toast.makeText(context, "Paper textures need the engine; plain paper is used", Toast.LENGTH_SHORT).show()
+                            Modifier.size(52.dp).clip(RowShape).background(InputBg).clickable {
+                                unit = SizeUnit.PIXELS
+                                width = "$side"
+                                height = "$side"
                             },
+                            contentAlignment = Alignment.Center,
                         ) {
-                            p.image?.let {
-                                Image(
-                                    painter = painterResource(it),
-                                    contentDescription = p.label,
-                                    contentScale = androidx.compose.ui.layout.ContentScale.FillBounds,
-                                    modifier = Modifier.fillMaxSize().padding(0.5.dp),
-                                )
-                            }
-                            if (paper == i) Box(Modifier.fillMaxSize().border(1.5.dp, Ak.Accent, RowShape))
+                            Text("$side", color = InputText, fontSize = 13.sp)
+                            if (picked) Box(Modifier.fillMaxSize().border(1.5.dp, Ak.Accent, RowShape))
                         }
-                        Text(
-                            p.label,
-                            color = Words,
-                            fontSize = 12.sp,
-                            textAlign = TextAlign.Center,
-                            maxLines = 2,
-                            modifier = Modifier.padding(top = 9.dp),
-                        )
+                    }
+                }
+            } else {
+                // rv_paper: six papers, 66dp each, the picked one framed in the accent colour
+                Row(Modifier.padding(top = 28.dp).horizontalScroll(rememberScrollState()).offset(x = (-4).dp)) {
+                    Papers.forEachIndexed { i, p ->
+                        Column(Modifier.width(75.dp).padding(horizontal = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Box(
+                                Modifier.size(66.dp).clip(RowShape).background(Color.White).clickable {
+                                    paper = i
+                                    if (i != 0) Toast.makeText(context, "Paper textures need the engine; plain paper is used", Toast.LENGTH_SHORT).show()
+                                },
+                            ) {
+                                p.image?.let {
+                                    Image(
+                                        painter = painterResource(it),
+                                        contentDescription = p.label,
+                                        contentScale = androidx.compose.ui.layout.ContentScale.FillBounds,
+                                        modifier = Modifier.fillMaxSize().padding(0.5.dp),
+                                    )
+                                }
+                                if (paper == i) Box(Modifier.fillMaxSize().border(1.5.dp, Ak.Accent, RowShape))
+                            }
+                            Text(
+                                p.label,
+                                color = Words,
+                                fontSize = 12.sp,
+                                textAlign = TextAlign.Center,
+                                maxLines = 2,
+                                modifier = Modifier.padding(top = 9.dp),
+                            )
+                        }
                     }
                 }
             }
@@ -511,6 +542,7 @@ private fun SizeForm(vm: CanvasViewModel, start: CanvasPreset, editIndex: Int?, 
                             Toast.makeText(context, "Saved", Toast.LENGTH_SHORT).show()
                             onSaved()
                         } else {
+                            vm.pixelNext = pixelTab
                             vm.createCustomCanvas(p)
                         }
                     },
@@ -518,7 +550,7 @@ private fun SizeForm(vm: CanvasViewModel, start: CanvasPreset, editIndex: Int?, 
             ) {
                 Text(if (editIndex != null) "Save" else "Create", color = Color(0xFFFEFEFE), fontSize = 15.sp, fontWeight = FontWeight.Bold)
             }
-            if (editIndex == null) {
+            if (editIndex == null && !pixelTab) {
                 Text(
                     "Save This Canvas",
                     color = InputText,
