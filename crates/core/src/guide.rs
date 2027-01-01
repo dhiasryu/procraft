@@ -321,9 +321,12 @@ impl State {
             hue: look.color,
             color: bar_color(look.color).to_vec(),
             ruler_color: bar_color(g.ruler.color).to_vec(),
-            symmetry_color: bar_color(g.looks[GuideKind::Symmetry as usize].color).to_vec(),
+            symmetry_color: bar_color(
+                g.looks.get(GuideKind::Symmetry as usize).copied().unwrap_or_else(|| g.look()).color,
+            )
+            .to_vec(),
             ruler_hue: g.ruler.color,
-            symmetry_hue: g.looks[GuideKind::Symmetry as usize].color,
+            symmetry_hue: g.looks.get(GuideKind::Symmetry as usize).copied().unwrap_or_else(|| g.look()).color,
             symmetry: match g.symmetry {
                 SymmetryKind::Vertical => SymmetryType::Vertical,
                 SymmetryKind::Horizontal => SymmetryType::Horizontal,

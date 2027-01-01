@@ -762,13 +762,13 @@ impl StrokeReplay {
     }
 
     pub fn resize_window(&self, width: u32, height: u32) {
-        let _ = self.session.resize_window(width, height);
+        self.session.resize_window(width, height);
         self.fit(width, height);
     }
 
     pub fn detach_window(&self) {
         *self.window.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = None;
-        let _ = self.session.detach_window();
+        self.session.detach_window();
     }
 
     /// Where the pen last was (x, y in canvas pixels) and the zoom its stroke was drawn at; empty

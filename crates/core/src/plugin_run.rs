@@ -1157,6 +1157,7 @@ pub(crate) struct Running {
     interface_colour: Option<TypedFunc<i32, i32>>,
     pin_panels: Option<TypedFunc<(), i32>>,
     keep_clear: Option<TypedFunc<(), i32>>,
+    #[cfg_attr(not(test), allow(dead_code))]
     opacity_together: Option<TypedFunc<(), i32>>,
     randomise: Option<TypedFunc<(i32, i32), f32>>,
     colour_triangle: Option<TypedFunc<(), i32>>,
@@ -2858,6 +2859,7 @@ impl Running {
     }
 
     /// Whether it says picked layers' opacity changes together.
+    #[cfg_attr(not(test), allow(dead_code))]
     pub(crate) fn opacity_together(&mut self) -> Result<bool, Stop> {
         let Running { store, opacity_together, .. } = self;
         let Some(opacity_together) = opacity_together else { return Ok(false) };

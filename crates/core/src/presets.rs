@@ -2,7 +2,7 @@
 //! name, size in its unit, DPI, background, time-lapse video and colour profile; the list a new
 //! gallery starts with; and the list as each app keeps it (a JSON array).
 
-use crate::colour::{cmyk_profiles, is_cmyk_profile};
+use crate::colour::is_cmyk_profile;
 
 /// The longest side a canvas can have, pixels.
 pub const MAX_SIDE: u32 = 16384;
@@ -211,6 +211,7 @@ pub fn custom_canvas_kept(made: CanvasPreset) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::colour::cmyk_profiles;
 
     #[test]
     fn custom_canvas_opens_with_the_last_size_dpi_and_profile_made_there() {

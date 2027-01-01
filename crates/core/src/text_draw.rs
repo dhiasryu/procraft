@@ -807,14 +807,14 @@ fn letters(f: &mut Fonts, laid: &Laid, out: &mut Picture, at: (f32, f32), inside
             let Some(look) = laid.looks.get(glyph.metadata) else { continue };
             // an outline: the letters' edges stroked wide, half of it kept outside their fill
             // (which is drawn over the inner half, so the band surrounds the letters)
-            if let Some(width) = look.stroke {
-                if let Some((image, x0, y0)) = glyph_image(f, glyph, at.0, y - look.raise, Some(width * 2.0)) {
-                    each_pixel(&image, x0, y0, |x, y, c| {
-                        if inside(x, y) {
-                            out.over(x, y, look.stroke_colour, c * look.opacity);
-                        }
-                    });
-                }
+            if let Some(width) = look.stroke
+                && let Some((image, x0, y0)) = glyph_image(f, glyph, at.0, y - look.raise, Some(width * 2.0))
+            {
+                each_pixel(&image, x0, y0, |x, y, c| {
+                    if inside(x, y) {
+                        out.over(x, y, look.stroke_colour, c * look.opacity);
+                    }
+                });
             }
             let Some((image, x0, y0)) = glyph_image(f, glyph, at.0, y - look.raise, None) else { continue };
             each_pixel(&image, x0, y0, |x, y, c| {

@@ -432,19 +432,18 @@ pub(crate) fn sparse_note(canvas: &procraft_gpu::Canvas) {
         log::info!(
             "the {} layers kept compressed paint {} MB of the {} MB their whole textures would take ({}%)",
             canvas.parked_layers(),
-            painted * 4 >> 20,
-            whole * 4 >> 20,
+            (painted * 4) >> 20,
+            (whole * 4) >> 20,
             painted * 100 / whole
         );
         log::info!("{} of those layers are empty", canvas.parked_empty_layers());
         let (with_paint, in_rects) = procraft_gpu::parked_tile_counts();
-        if in_rects > 0 {
+        if let Some(percent) = (with_paint * 100).checked_div(in_rects) {
             let tile = u64::from(procraft_gpu::SPARSE_TILE_SIDE);
             log::info!(
-                "of the tiles of {tile}×{tile} in those rectangles {with_paint} of {in_rects} hold paint ({}%): \
+                "of the tiles of {tile}×{tile} in those rectangles {with_paint} of {in_rects} hold paint ({percent}%): \
                  {} MB as tiles",
-                with_paint * 100 / in_rects,
-                with_paint * tile * tile * 4 >> 20
+                (with_paint * tile * tile * 4) >> 20
             );
         }
     }

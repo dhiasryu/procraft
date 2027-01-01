@@ -111,7 +111,7 @@ impl From<TextRunInfo> for TextRun {
             opacity: r.opacity,
             underline: r.underline,
             outline: r.outline,
-            outline_color: r.outline_color.and_then(|v| if v.len() == 3 { Some([v[0], v[1], v[2]]) } else { None }),
+            outline_color: r.outline_color.and_then(|v| <[_; 3]>::try_from(v).ok()),
             outline_width: r.outline_width,
             color: [r.r, r.g, r.b],
         }
@@ -180,7 +180,7 @@ impl From<TextInfo> for LayerText {
             },
             underline: t.underline,
             outline: t.outline,
-            outline_color: t.outline_color.and_then(|v| if v.len() == 3 { Some([v[0], v[1], v[2]]) } else { None }),
+            outline_color: t.outline_color.and_then(|v| <[_; 3]>::try_from(v).ok()),
             outline_width: t.outline_width,
             vertical: t.vertical,
             all_caps: t.all_caps,

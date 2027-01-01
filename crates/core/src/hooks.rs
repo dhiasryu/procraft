@@ -411,6 +411,8 @@ impl Hooks {
 
     /// The opacity hook: whether a layer's opacity changed while it is one of several picked sets
     /// every picked layer's.
+    // not asked by the app yet: only the tests call it
+    #[cfg_attr(not(test), allow(dead_code))]
     pub(crate) fn opacity_together(&self) -> bool {
         (self.has(Hook::OpacityTogether)
             && self.through(Hook::OpacityTogether, false, |running, said| Ok(said | running.opacity_together()?)))
