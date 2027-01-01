@@ -107,3 +107,4 @@
   - `stroke start:` (Kotlin, tiap goresan): telat datangnya sentuhan, lama `touchDown`, telat input berikutnya.
   - `perf stroke: writing the brush...` (Rust): lama menulis berkas kuas ke log goresan, di jalur input.
   - Belum ada perubahan perilaku. Sementara; dihapus setelah sebab lag ketemu.
+- Sebab ketemu (dari log): goresan pertama dengan kuas tanpa gambar pratinjau menggambar pratinjau di GPU (kanvas 1060×324) saat menulis kuas ke log goresan, di jalur input pena, lalu hasilnya dibuang (`brush_file_bytes`). Terukur 490 ms. Sekarang gambar 1 piksel dipasang sebelum pratinjau sempat digambar.

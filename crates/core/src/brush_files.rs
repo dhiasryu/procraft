@@ -897,9 +897,12 @@ impl CanvasSession {
     pub(crate) fn brush_file_bytes(&self, set: u32, index: u32) -> Option<Vec<u8>> {
         // (without the sliders folded in: the same brush is the same bytes, whatever its sliders say)
         let brush = self.shared.lock().library.get(set as usize)?.brushes.get(index as usize)?.clone();
-        let mut made = self.brush_pictures(&brush, set, index);
-        // (no replay shows a brush's preview: a picture of one pixel stands in for it)
-        made.thumbnail = sized_gray_png(1, 1, &[0]);
+        // (no replay shows a brush's preview: a picture of one pixel stands in for it, given before
+        // the pictures are made, or a brush without one had its preview drawn here on the GPU, on
+        // the thread the pen's input waits for, only to be thrown away)
+        let mut unshown = brush.clone();
+        unshown.thumbnail = Some(sized_gray_png(1, 1, &[0]).into());
+        let made = self.brush_pictures(&unshown, set, index);
         let brush = self.as_written(brush);
         brushfile::write_to(Vec::new(), &brush, author_name(&brush), &made.pictures()).ok()
     }
