@@ -146,17 +146,27 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                 .onGloballyPositioned { it.positionInWindow().let { at -> boxAt[0] = at.x; boxAt[1] = at.y } }
                 // a slider's panel stays up after its slider is let go, and goes with the next
                 // touch anywhere but on it and the side bar; that touch goes on to do what it
-                // does there (a stroke on the canvas is drawn), so it is only seen here
+                // does there (a stroke on the canvas is drawn), so it is only seen here. It goes
+                // when that touch lifts: taken down as a stroke began, the stroke's first paint
+                // blinked out and back on a slow phone
                 .pointerInput(vm) {
                     awaitPointerEventScope {
+                        var leaving = false
                         while (true) {
                             val event = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
-                            if (vm.sliderPanel == null) continue
+                            if (vm.sliderPanel == null) {
+                                leaving = false
+                                continue
+                            }
                             val off = event.changes.any { c ->
                                 c.changedToDownIgnoreConsumed() &&
                                     !vm.keepsSliderPanel(androidx.compose.ui.geometry.Offset(boxAt[0] + c.position.x, boxAt[1] + c.position.y))
                             }
-                            if (off) vm.sliderPanel = null
+                            if (off) leaving = true
+                            if (leaving && event.changes.none { it.pressed }) {
+                                leaving = false
+                                vm.sliderPanel = null
+                            }
                         }
                     }
                 },
