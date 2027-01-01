@@ -102,3 +102,8 @@
 - Kuas bawaan tetap ada: digambar oleh tiruan di `stand_ins.rs`. Impor `.brush`/`.brushset` dan impor gambar bentuk/tekstur di editor kuas tetap ada.
 - Empat brushset Ias (147 kuas) membawa gambarnya sendiri, tidak terpengaruh.
 - Source Library bawaan di editor kuas untuk gambar stok kosong. Build APK tablet lama (`android/app`) juga memakai pustaka tanpa gambar ini.
+
+- Lag goresan pertama (set "ias ryu", setelah ubah size/opacity/kuas): tambah pencatat waktu di log.
+  - `stroke start:` (Kotlin, tiap goresan): telat datangnya sentuhan, lama `touchDown`, telat input berikutnya.
+  - `perf stroke: writing the brush...` (Rust): lama menulis berkas kuas ke log goresan, di jalur input.
+  - Belum ada perubahan perilaku. Sementara; dihapus setelah sebab lag ketemu.
