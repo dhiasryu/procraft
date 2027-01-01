@@ -5754,10 +5754,6 @@ impl Canvas {
     pub fn begin_stroke(&mut self, layer: LayerId, style: StrokeStyle) {
         self.end_stroke();
         self.drawn_replaced = false;
-        // (the last stroke's render not yet looked at would count the pen's rest since into its
-        // while, and the GPU be taken far slower than it is: this stroke's first render goes by the
-        // rates as they were, and is the first looked at)
-        (self.in_place_sent, self.dry_sent) = (None, None);
         // (another brush's renders tell nothing of how this one's work goes beside a render's own)
         self.in_place_seen = Seen::default();
         self.dry_seen = Seen::default();
