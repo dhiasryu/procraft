@@ -1,34 +1,26 @@
-run 514  commit 0fe45f2e5981736f189eb16abbace545b779b8bd  branch Philia-kanvas-New-UI
-error: this file contains an unclosed delimiter
-    --> crates/core/src/lib.rs:5432:3
-     |
-1212 | impl State {
-     |            - unclosed delimiter
-...
-1508 |     fn log_patches(&mut self) {
-     |                               - unclosed delimiter
-...
---
-error: could not compile `procraft-core` (lib) due to 1 previous error
-note: If the build failed due to a missing target, you can run this command:
-note: 
-note:     rustup target install aarch64-linux-android
+run 534  commit 9d93e89a9a03b279c8c39866d79e4408dfa4a4f0  branch freebuff/320f990f2f736c843e550590
+e: file:///home/runner/work/procraft/procraft/android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/canvas/CanvasViewModel.kt:2036:9 Platform declaration clash: The following declarations have the same JVM signature (setChromaAngle(F)V):
+    fun `<set-chromaAngle>`(`<set-?>`: Float): Unit defined in io.github.artcraftandroid.procraft.canvas.CanvasViewModel
+    fun setChromaAngle(value: Float): Unit defined in io.github.artcraftandroid.procraft.canvas.CanvasViewModel
+e: file:///home/runner/work/procraft/procraft/android/philikanvas/src/main/java/io/github/artcraftandroid/procraft/canvas/CanvasViewModel.kt:10739:5 Platform declaration clash: The following declarations have the same JVM signature (setChromaAngle(F)V):
+    fun `<set-chromaAngle>`(`<set-?>`: Float): Unit defined in io.github.artcraftandroid.procraft.canvas.CanvasViewModel
+    fun setChromaAngle(value: Float): Unit defined in io.github.artcraftandroid.procraft.canvas.CanvasViewModel
 
-> Task :philikanvas:cargoBuildRelease FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798694446750.json
+> Task :philikanvas:compileReleaseKotlin FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798852272665.json
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':philikanvas:cargoBuildRelease' (registered by plugin 'com.android.internal.application').
-> Process 'command '/home/runner/.cargo/bin/cargo'' finished with non-zero exit value 101
+Execution failed for task ':philikanvas:compileReleaseKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Compilation error. See log for more details
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
 > Run with --info or --debug option to get more log output.
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
 --
-BUILD FAILED in 2m 13s
-25 actionable tasks: 25 executed
+BUILD FAILED in 10m 35s
+33 actionable tasks: 33 executed
 Configuration cache entry stored.
