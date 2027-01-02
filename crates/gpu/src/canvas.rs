@@ -527,6 +527,8 @@ pub struct StrokeStyle {
     pub hollow_opacity: f32,
     /// The hole keeps its own opacity, whatever the stamp's.
     pub hollow_independent: bool,
+    /// Its stamps are hard squares of whole pixels (pixel snap): no shape picture, no soft edge.
+    pub pixel_stamp: bool,
     /// No shape filtering: the shape image read pixel by pixel, its edges and specks hard.
     pub shape_sharp: bool,
     /// The coarsest mip level a small stamp reads its shape from, so a thin shape keeps its
@@ -666,6 +668,7 @@ impl StrokeStyle {
             hollow: 0.0,
             hollow_opacity: 0.0,
             hollow_independent: false,
+            pixel_stamp: false,
             shape_sharp: false,
             shape_lod_cap: SHAPE_LOD_CAP,
             secondary: [1.0, 1.0, 1.0],
@@ -746,6 +749,7 @@ impl StrokeStyle {
             hollow: brush.setting("hollow").clamp(0.0, 1.0),
             hollow_opacity: brush.setting("hollow_opacity").clamp(0.0, 1.0),
             hollow_independent: brush.setting("hollow_independent") >= 0.5,
+            pixel_stamp: brush.setting("pixel_snap") >= 0.5,
             shape_sharp: brush.setting("shape_filtering") < 0.5,
             shape_lod_cap: if brush.setting("shape_filtering").round() == 1.0 {
                 SHAPE_LOD_CAP_CLASSIC
@@ -10283,7 +10287,8 @@ impl Canvas {
                         tip_kind: style.tip_kind as u32
                             | (((style.hollow * 255.0).round() as u32) << 8)
                             | (((style.hollow_opacity * 255.0).round() as u32) << 16)
-                            | (u32::from(style.hollow_independent) << 24),
+                            | (u32::from(style.hollow_independent) << 24)
+                            | (u32::from(style.pixel_stamp) << 25),
                         secondary: [style.secondary[0], style.secondary[1], style.secondary[2], 1.0],
                     });
                     let load = if clear { wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT) } else { wgpu::LoadOp::Load };

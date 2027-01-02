@@ -168,3 +168,8 @@
 
 - Dari SS HP: goresan masih berpinggir pudar. Sekarang di kanvas bertanda `pixel-canvas`, kuas apa pun (cat dan hapus) diganti versi piksel (`Brush::pixelled`): kotak penuh, nempel ke piksel, mulai 1 px. Warna, ukuran, opacity tetap dari slider.
 - Smudge, isi, bentuk lain tidak berubah. Belum di-compile di lokal dan belum dicoba di HP.
+
+## Pixel Canvas: pinggiran abu (2 Jan)
+
+- Sebabnya: gambar bentuk kotak digambar lebih lebar dari capnya lalu dihaluskan. Cap `pixel_snap` sekarang dihitung kotak keras di shader (bit 25 `tip_kind`), tanpa membaca gambar bentuk.
+- Goresan yang sudah terlanjur pudar tidak berubah. Ada tes GPU di `crates/gpu/tests/canvas.rs`.

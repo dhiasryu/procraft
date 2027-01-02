@@ -276,6 +276,10 @@ fn stamp_paint(i: StampOut) -> vec4<f32> {
         }
         a = select(0.0, s, inside);
     }
+    // a pixel stamp: its square's edges lie on the pixels' edges, so a pixel is all in or all out
+    if (((su.tip_kind >> 25u) & 1u) == 1u) {
+        a = select(0.0, 1.0, max(abs(i.q.x), abs(i.q.y)) <= 1.0);
+    }
     // made sharp: what is over the threshold paints fully, what is well under it not at all
     if (i.finish.y > 0.0) {
         let tolerance = 1.0 - i.finish.y;

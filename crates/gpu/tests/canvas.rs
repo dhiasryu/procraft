@@ -9016,3 +9016,26 @@ fn a_plain_grain_is_read_as_it_is_even_sharp() {
     let (_, sharp) = laid(Some((0..n * n).map(|i| if i % 2 == 0 { 255 } else { 128 }).collect()));
     assert!(sharp, "a grain with detail is still read sharp");
 }
+
+#[test]
+fn a_pixel_stamp_lays_its_square_and_nothing_past_it() {
+    let Some(gpu) = gpu() else { return };
+    let _check = NoErrors(&gpu);
+    let mut doc = Document::new(16, 16);
+    let mut canvas = Canvas::new(&gpu, &doc).unwrap();
+    let brush = Brush::round_pen().pixelled();
+    let mut s = StrokeStyle::for_brush(&brush, StrokeTool::Paint, [0.0, 0.0, 0.0], 1.0, false);
+    canvas.use_sources(&gpu, &mut s, &brush);
+    canvas.begin_stroke(doc.current(), s);
+    // 2 px across, its edges on the pixels' edges: pixels 7 and 8 each way
+    canvas.add_stamps(&[dot(Vec2::new(8.0, 8.0), 1.0)]);
+    canvas.end_stroke();
+    canvas.render(&gpu, &mut doc, None);
+    let layer = canvas.read_layer(&gpu, doc.current()).unwrap();
+    for y in 4..12 {
+        for x in 4..12 {
+            let inside = (7..9).contains(&x) && (7..9).contains(&y);
+            assert_eq!(pixel(&layer, 16, x, y)[3], if inside { 255 } else { 0 }, "{x} {y}");
+        }
+    }
+}
