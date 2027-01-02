@@ -1542,7 +1542,7 @@ fun ChromaticPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                 val v = values.getOrElse(k) { 0f }
                 OptionSlider(name, v, shown(v, max = true), if (displace) 200.dp else 300.dp) { vm.setChromaValue(k, it) }
             }
-            if (displace) OptionSlider("Angle", vm.chromaAngle, "${(vm.chromaAngle * 360f).roundToInt()}\u00B0", 200.dp) { vm.setChromaAngle(it) }
+            if (displace) OptionSlider("Angle", vm.chromaAngle, "${(vm.chromaAngle * 360f).roundToInt()}\u00B0", 200.dp) { vm.setChromaDisplaceAngle(it) }
         }
     }
 }

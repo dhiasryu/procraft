@@ -10736,7 +10736,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Chromatic aberration displacing: the direction of the offset, 0..1 (one full turn). */
-    fun setChromaAngle(value: Float) {
+    fun setChromaDisplaceAngle(value: Float) {
         session?.adjustmentChromaAngle(value)
         readAdjust()
     }

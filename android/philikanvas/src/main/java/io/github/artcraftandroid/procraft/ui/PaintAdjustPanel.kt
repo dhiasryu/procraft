@@ -323,7 +323,7 @@ private fun AdjBody(vm: CanvasViewModel, a: Adjustment) {
             }
             if (vm.chromaKind == ChromaticKind.DISPLACE) {
                 AdjSlider("Angle", vm.chromaAngle, Modifier.fillMaxWidth(), shown = "${(vm.chromaAngle * 360f).roundToInt()}\u00B0") {
-                    vm.setChromaAngle(it)
+                    vm.setChromaDisplaceAngle(it)
                 }
             }
         }
