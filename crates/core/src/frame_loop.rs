@@ -405,12 +405,14 @@ pub(crate) fn draw_loop<S: Screen>(shared: &Shared, screen: &mut S, mut presente
                 let mb = |bytes: u64| bytes >> 20;
                 log::info!(
                     target: "perf",
-                    "{line}; {} MB resident, canvas textures {} MB, undo {} MB on the GPU and {} MB compressed, {} layers parked",
+                    "{line}; {} MB resident, canvas textures {} MB, undo {} MB on the GPU and {} MB compressed, {} layers parked; brush images {} KB in memory (at most), {} KB on the GPU",
                     crate::log_notes::resident_mb().unwrap_or(0),
                     mb(canvas.map_or(0, |c| c.texture_bytes())),
                     mb(canvas.map_or(0, |c| c.history_bytes())),
                     mb(canvas.map_or(0, |c| c.history_packed_bytes())),
                     canvas.map_or(0, procraft_gpu::Canvas::parked_layers),
+                    procraft_engine::brush::Pixels::held_bytes() >> 10,
+                    canvas.map_or(0, |c| c.full_image_bytes()) >> 10,
                 );
             }
             // among the run's worst moments, if it is one (see `worst.rs`)

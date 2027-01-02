@@ -112,3 +112,7 @@
 - Tes Ias: menaikkan spacing dan mematikan grain mengurangi sendatan, tetapi goresan pertama setelah ubah size/opacity tetap lebih lambat. Ditambah pencatat sementara `perf stroke frames` (6 frame pertama tiap goresan).
 - Percobaan kecepatan GPU (`begin_stroke`) tidak mengubah apa pun di HP: dibatalkan. Kedip goresan pertama masih terbuka.
 - Lag goresan pertama: Ias melaporkan sudah hilang (sebab tidak diketahui). Pencatat sementara (`stroke start`, `writing the brush`, `stroke frames`) dihapus.
+
+## Cache aset (OPT-02 bagian 2): diukur dulu
+- Dicek ke kode: gambar shape/grain ukuran penuh di GPU dibatasi (3 tiap jenis), di memori 4; pratinjau kuas dibatasi menurut RAM dan dibuang saat memori menipis. Yang tidak berbatas: gambar shape/grain 256 px (64 KB) yang tetap dipegang kuas setelah dipakai.
+- Log `perf` frame sekarang juga menulis `brush images ... KB`. Batas cache baru dibuat hanya bila angkanya besar di HP.

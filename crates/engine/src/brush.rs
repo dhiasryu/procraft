@@ -5,6 +5,7 @@
 
 use std::collections::BTreeMap;
 use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 use crate::curve::Curve;
 use crate::textures::TEXTURE_SIZE;
@@ -35,6 +36,17 @@ struct PixelCell {
     most: usize,
 }
 
+/// The bytes of sources' pixels drawn and held now (see [`Pixels::held_bytes`]).
+static HELD_BYTES: AtomicUsize = AtomicUsize::new(0);
+
+impl Drop for PixelCell {
+    fn drop(&mut self) {
+        if let Some(pixels) = self.drawn.get() {
+            HELD_BYTES.fetch_sub(pixels.len(), Ordering::Relaxed);
+        }
+    }
+}
+
 /// What draws a source's pixels at a side it is given.
 type DrawAt = dyn Fn(usize) -> Option<Vec<u8>> + Send + Sync;
 
@@ -42,8 +54,15 @@ impl Pixels {
     /// Pixels drawn already.
     pub fn drawn(pixels: Arc<Vec<u8>>) -> Pixels {
         let drawn = std::sync::OnceLock::new();
+        HELD_BYTES.fetch_add(pixels.len(), Ordering::Relaxed);
         let _ = drawn.set(pixels);
         Pixels(Arc::new(PixelCell { drawn, draw: None, most: TEXTURE_SIZE }))
+    }
+
+    /// The bytes of all sources' pixels drawn and held now, for the log. At most: pixels shared
+    /// between holders made apart are counted for each.
+    pub fn held_bytes() -> usize {
+        HELD_BYTES.load(Ordering::Relaxed)
     }
 
     /// Pixels `draw` draws the first time they are read (`TEXTURE_SIZE` square; blank if it can't).
@@ -108,7 +127,9 @@ impl Pixels {
         self.0.drawn.get_or_init(|| {
             let side = TEXTURE_SIZE * TEXTURE_SIZE;
             let drawn = self.0.draw.as_ref().and_then(|draw| draw(TEXTURE_SIZE)).filter(|p| p.len() == side);
-            Arc::new(drawn.unwrap_or_else(|| vec![0; side]))
+            let drawn = drawn.unwrap_or_else(|| vec![0; side]);
+            HELD_BYTES.fetch_add(drawn.len(), Ordering::Relaxed);
+            Arc::new(drawn)
         })
     }
 }
