@@ -179,3 +179,5 @@
 - Saat digeser: panel pratinjau (selebar panel template) menampilkan titik sebesar kuas, atau titik tembus pandang di atas kotak-kotak untuk opacity/flow. Hilang saat jari diangkat.
 - Panel template hanya muncul saat thumb S/O ditekan (tekan lagi untuk menutup); geser atau tahan-geser tidak lagi memunculkannya.
 - Belum di-compile di lokal dan belum dicoba di HP.
+
+- Panel pratinjau disamakan dengan SS acuan: kotak abu 112dp, angka di pojok kiri atas, titik warna kuas; opacity/flow memudarkan titik. Tanpa judul dan kotak-kotak.

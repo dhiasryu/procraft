@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -42,6 +43,8 @@ private val CellFill get() = if (Pc.light) Color(0xFFE2E2E2) else Color(0xFF3333
 private val Ink get() = if (Pc.light) Color(0xFF444444) else Color(0xFFEEEEEE)
 
 private val PanelWidth = 160.dp
+private val PreviewSide = 112.dp
+private val PreviewFill = Color(0xFF4B4B4B)
 private val HeaderHeight = 34.dp
 private val CellHeight = 53.dp
 
@@ -118,62 +121,28 @@ internal fun SliderPresetPanel(vm: CanvasViewModel, which: CanvasViewModel.Slide
     }
 }
 
-/** While a slider is dragged: a dot as big as the brush shows, or as see-through as it paints. */
+/**
+ * While a slider is dragged: a small dark square, the value in its corner and a dot of the brush's
+ * colour, as big as the size shows, or as see-through as the opacity (or flow) paints.
+ */
 @Composable
 internal fun SliderPreview(vm: CanvasViewModel, which: CanvasViewModel.SliderPanel, modifier: Modifier) {
     val size = which == CanvasViewModel.SliderPanel.SIZE
-    val flow = !size && vm.quickFlow
     val value = if (size) vm.size else vm.quickValue
-    val shown = if (size) (vm.sizePixels(value) ?: sideSliderShownPercent(true, value)) else sideSliderShownPercent(false, value)
-    val title = when {
-        size -> "Size $shown"
-        flow -> "Flow $shown%"
-        else -> "Opacity $shown%"
+    val words = if (size) {
+        vm.sizePixels(value)?.let { "${it}px" } ?: "${sideSliderShownPercent(true, value)}%"
+    } else {
+        "${sideSliderShownPercent(false, value)}%"
     }
     val onScreen = androidx.compose.runtime.remember(vm.size) { vm.brushScreenDiameter() }
-    val density = androidx.compose.ui.platform.LocalDensity.current
-    // the size: as many pixels across as the brush shows; the opacity: one size, easy to see
-    val diameter = with(density) { (if (size) onScreen else 80.dp.toPx()).coerceIn(3f, 140.dp.toPx()) }
-    val side = diameter.toInt().coerceAtLeast(2)
-    val stamp = androidx.compose.runtime.remember(vm.size, side) { vm.brushStamp(side) }
-    Column(modifier.width(PanelWidth).clip(RoundedCornerShape(topEnd = 8.dp, bottomEnd = 8.dp)).background(PanelFill)) {
-        Box(Modifier.fillMaxWidth().height(HeaderHeight), contentAlignment = Alignment.Center) {
-            Text(title, color = Ink, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+    val colour = CanvasSpace.color(vm.colorRgb())
+    Box(modifier.padding(start = 1.dp).size(PreviewSide).clip(RoundedCornerShape(5.dp)).background(PreviewFill)) {
+        androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+            // the size: as many pixels across as the brush shows; the rest: one size
+            val diameter = if (size) onScreen.coerceIn(2f, PreviewSide.toPx() - 12.dp.toPx()) else 77.dp.toPx()
+            drawCircle(colour.copy(alpha = if (size) 1f else value.coerceIn(0f, 1f)), diameter / 2f, center)
         }
-        androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(CellHeight * 3)) {
-            // squares behind the opacity, so how much shows through is seen
-            if (!size) {
-                val cell = 10.dp.toPx()
-                var y = 0f
-                var row = 0
-                while (y < this.size.height) {
-                    var x = 0f
-                    var column = 0
-                    while (x < this.size.width) {
-                        drawRect(
-                            if ((row + column) % 2 == 0) androidx.compose.ui.graphics.Color.White else androidx.compose.ui.graphics.Color(0xFFCCCCCC),
-                            androidx.compose.ui.geometry.Offset(x, y),
-                            androidx.compose.ui.geometry.Size(cell, cell),
-                        )
-                        x += cell
-                        column++
-                    }
-                    y += cell
-                    row++
-                }
-            }
-            val dot = (if (size) Ink else androidx.compose.ui.graphics.Color.Black)
-                .copy(alpha = if (size) 1f else value.coerceIn(0f, 1f))
-            if (stamp == null) {
-                drawCircle(dot, side / 2f, center)
-            } else {
-                drawImage(
-                    stamp,
-                    topLeft = androidx.compose.ui.geometry.Offset(center.x - side / 2f, center.y - side / 2f),
-                    colorFilter = ColorFilter.tint(dot),
-                )
-            }
-        }
+        Text(words, color = androidx.compose.ui.graphics.Color.White, fontSize = 9.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 6.dp, top = 5.dp))
     }
 }
 
