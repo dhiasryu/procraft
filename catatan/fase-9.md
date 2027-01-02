@@ -121,3 +121,5 @@
 - Ditambah catatan log: lama menulis kuas ke log goresan, hanya bila 100 ms atau lebih (dugaan sebab sentuhan tertahan sesudah ganti kuas).
 - Log HP (commit 6d3dba62d) membuktikan: sentuhan pertama sesudah ganti kuas tertahan 207-422 ms karena berkas kuas ditulis ke log goresan di jalur input. Penulisan kini di thread sendiri; membaca log (replay) menunggunya selesai. Belum diuji di HP.
 - Dilaporkan: beberapa kuas set "symbolic" tidak muncul saat digores (salah satunya 大雁1). Sebab belum diketahui.
+- Lag sentuhan pertama dan replay: Ias konfirmasi aman di HP.
+- Kuas set "symbolic" kosong (墨汁条状甩出, 泼薄水, 大雁1, 滴水): ditambah tes `symbolic_brush_tests` (berkas di `crates/core/testdata`, kuas gratis, izin Ias), jalan di `gpu-layers-test.yml` pada Vulkan dan OpenGL ES.

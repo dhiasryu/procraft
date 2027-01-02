@@ -208,6 +208,8 @@ mod stroke_sound;
 mod studio;
 mod surround;
 #[cfg(test)]
+mod symbolic_brush_tests;
+#[cfg(test)]
 mod tests;
 mod text;
 mod text_draw;

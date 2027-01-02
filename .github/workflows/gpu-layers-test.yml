@@ -43,3 +43,16 @@ jobs:
         env:
           WGPU_BACKEND: vulkan
         run: cargo test -p procraft-core --lib -- open_memory_tests the_gpu_s_memory_is_told stroke_log::tests
+      - name: Blank brush test (Vulkan)
+        if: success() || failure()
+        env:
+          WGPU_BACKEND: vulkan
+        run: cargo test -p procraft-core --lib -- symbolic_brush_tests --nocapture
+      - name: Blank brush test (OpenGL ES, as the phone)
+        if: success() || failure()
+        env:
+          WGPU_BACKEND: gl
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgles2 libgl1-mesa-dri
+          cargo test -p procraft-core --lib -- symbolic_brush_tests --nocapture
