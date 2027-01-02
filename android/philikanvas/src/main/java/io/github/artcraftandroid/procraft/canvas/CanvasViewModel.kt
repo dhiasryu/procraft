@@ -1925,6 +1925,11 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         private set
     var brightness50 by mutableFloatStateOf(0.5f)
         private set
+    var contrast50 by mutableFloatStateOf(0.5f)
+        private set
+    /** Colour balance keeps the original brightness. */
+    var balancePreserve by mutableStateOf(true)
+        private set
     /** The liquify brush: its way and sliders (0..1), and how much of it shows. */
     var liquifyKind by mutableStateOf(LiquifyKind.PUSH)
         private set
@@ -2025,6 +2030,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     var chromaKind by mutableStateOf(ChromaticKind.PERSPECTIVE)
         private set
     var chromaValues by mutableStateOf(mapOf(ChromaticKind.PERSPECTIVE to listOf(0f, 0f), ChromaticKind.DISPLACE to listOf(0f, 0f)))
+        private set
+    /** Displacing: the direction the fringes move, 0..1 (one full turn). */
+    var chromaAngle by mutableFloatStateOf(0f)
         private set
     /** Perspective blur: positional or directional, and (on the layer) its puck and a point along its arrow (canvas pixels). */
     var perspectiveKind by mutableStateOf(PerspectiveKind.POSITIONAL)
@@ -2716,6 +2724,32 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         private set
     var background by mutableStateOf(BackgroundInfo(1f, 1f, 1f, true))
         private set
+    /** The history panel's entries, oldest to newest (steps undone after the current one are not done yet). */
+    var historyEntries by mutableStateOf<List<io.github.artcraftandroid.procraft.core.HistoryEntry>>(emptyList())
+        private set
+    var historyOpen by mutableStateOf(false)
+
+    /** Reads the undo history for its panel. */
+    fun refreshHistory() {
+        val s = session ?: return
+        historyEntries = s.historyEntries()
+    }
+
+    /** Goes back or forward to the history entry [index] (0 is before the first step). */
+    fun jumpHistory(index: Int) {
+        val s = session ?: return
+        feedback()
+        keepGradient()
+        keepBucket()
+        if (s.historyJump(index.coerceAtLeast(0).toUInt())) {
+            refresh()
+            if (layersShown) refreshThumbnails()
+            refreshModelThumbnails()
+            followAdjustmentStep()
+            refreshHistory()
+        }
+    }
+
     var canUndo by mutableStateOf(false)
         private set
     var canRedo by mutableStateOf(false)
@@ -10269,8 +10303,10 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         hue50 = a.hsb.getOrElse(0) { 0.5f }
         saturation50 = a.hsb.getOrElse(1) { 0.5f }
         brightness50 = a.hsb.getOrElse(2) { 0.5f }
+        contrast50 = (a.contrast / 2f + 0.5f).coerceIn(0f, 1f)
         balanceTone = a.balanceTone.toInt()
         balance = a.balance
+        balancePreserve = a.balancePreserve
         curveChannel = a.curveChannel.toInt()
         curveChannels = a.curveChannels.toInt()
         curves = a.curves.map { c -> List(c.size / 2) { Offset(c[it * 2], c[it * 2 + 1]) } }
@@ -10287,6 +10323,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         halftoneKind = a.halftoneKind
         chromaKind = a.chromaKind
         chromaValues = chromaValues + (a.chromaKind to a.chroma)
+        chromaAngle = a.chromaAngle
         glitchKind = a.glitchKind
         glitchValues = glitchValues + (a.glitchKind to a.glitch)
         liquifyKind = a.liquifyKind
@@ -10529,6 +10566,23 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** Takes a stop out; a gradient keeps two. */
     fun deleteGradientStop(i: Int) = changeEdited { gradientLibrary.deleteStop(it, i.toUInt()) }
 
+    /** The gradient library as `.gradient.json` text. */
+    fun exportGradients(): String = gradientLibrary.exportText()
+
+    /** Adds the gradients in `.gradient.json` [text]; the first new one is chosen. */
+    fun importGradients(text: String) {
+        val before = gradients.size
+        val added = gradientLibrary.importText(text).toInt()
+        if (added <= 0) {
+            showNotice("No gradients in that file", warning = true)
+            return
+        }
+        gradients = readGradients()
+        gradientIndex = before.coerceIn(0, gradients.size - 1)
+        chooseGradientColours(gradientIndex)
+        showDone("Imported $added gradient" + if (added == 1) "" else "s")
+    }
+
     // noise, bloom, halftone and chromatic aberration's toolbars
 
     fun chooseNoiseKind(kind: NoiseKind) {
@@ -10669,6 +10723,24 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         readAdjust()
     }
 
+    /** Contrast, 0..1 with 0.5 leaving the layer as it is. */
+    fun setContrast(value: Float) {
+        session?.adjustmentContrast(value)
+        readAdjust()
+    }
+
+    /** Colour balance keeps (or drops) the original brightness. */
+    fun toggleBalancePreserve(on: Boolean) {
+        session?.adjustmentBalancePreserve(on)
+        readAdjust()
+    }
+
+    /** Chromatic aberration displacing: the direction of the offset, 0..1 (one full turn). */
+    fun setChromaAngle(value: Float) {
+        session?.adjustmentChromaAngle(value)
+        readAdjust()
+    }
+
     /** The Adjustments button: ends Layer Opacity, Recolor or the open adjustment, else opens its menu. */
     fun adjustmentsPressed() {
         if (switchModes(ModeButton.Adjustments)) toggle(Panel.ADJUSTMENTS)
@@ -10677,6 +10749,17 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** A tool's button pressed while an adjustment (Liquify, say) is open: the adjustment ends, keeping its work, and the tool goes on. */
     fun leaveAdjustment() {
         if (adjustment != null) endAdjustment(true)
+    }
+
+    /** The 3D button: opens the model's 3D controls when painting on a model. */
+    fun open3D() {
+        if (!modelOpen) return
+        leaveAdjustment()
+        closeLeaf()
+        closePanels()
+        actionsTab = 3
+        allActionsPage = null
+        panel = Panel.ACTIONS
     }
 
     /** The Liquify button: closes Liquify when it is open, otherwise opens it (ending any other mode). */

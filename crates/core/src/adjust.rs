@@ -23,6 +23,13 @@ pub enum SwipeAdjustment {
     ChromaticAberration,
     Halftone,
     Bloom,
+    GridLineArt,
+    Grain,
+    FindEdges,
+    BrightnessToOpacity,
+    Mosaic,
+    OilPaint,
+    Emboss,
 }
 
 /// The kinds of noise.
@@ -430,13 +437,14 @@ impl CanvasSession {
         let filter = match kind {
             crate::stroke_log::ADJUST_BALANCE => {
                 let (values, _) = data.as_chunks::<4>();
-                if values.len() != 9 {
+                if values.len() != 9 && values.len() != 10 {
                     return false;
                 }
                 let three = |from: usize| -> [f32; 3] {
                     std::array::from_fn(|i| values.get(from + i).map_or(0.0, |&b| f32::from_le_bytes(b)))
                 };
-                Filter::ColorBalance { shadows: three(0), midtones: three(3), highlights: three(6) }
+                let preserve = values.get(9).is_none_or(|&b| f32::from_le_bytes(b) > 0.5);
+                Filter::ColorBalance { shadows: three(0), midtones: three(3), highlights: three(6), preserve }
             }
             crate::stroke_log::ADJUST_CURVES => {
                 if data.len() != 1024 {
@@ -517,11 +525,22 @@ impl CanvasSession {
     /// the colour up to half a turn either way, saturation scales it from grey to twice as strong,
     /// brightness lightens or darkens it all the way.
     pub fn adjust_hsb(&self, hue: f32, saturation: f32, brightness: f32) {
+        self.adjust_hsb_contrast(hue, saturation, brightness, 0.0);
+    }
+
+    /// [`CanvasSession::adjust_hsb`] with contrast, −1..1 around the middle grey.
+    pub(crate) fn adjust_hsb_contrast(&self, hue: f32, saturation: f32, brightness: f32, contrast: f32) {
         let [h, s, b] =
             [hue, saturation, brightness].map(|v| if v.is_finite() { (v.clamp(0.0, 1.0) - 0.5) * 2.0 } else { 0.0 });
+        let c = if contrast.is_finite() { contrast.clamp(-1.0, 1.0) } else { 0.0 };
         let mut guard = self.shared.lock();
         let st = &mut *guard;
-        st.adjust(Filter::Hsb { hue: h * std::f32::consts::PI, saturation: 1.0 + s, brightness: b });
+        st.adjust(Filter::Hsb {
+            hue: h * std::f32::consts::PI,
+            saturation: 1.0 + s,
+            brightness: b,
+            contrast: c,
+        });
         self.shared.frame(st);
     }
 
@@ -544,6 +563,13 @@ impl CanvasSession {
             }
             SwipeAdjustment::Halftone => Filter::Halftone { pitch: halftone_pitch(a), kind: 0 },
             SwipeAdjustment::Bloom => bloom(a, 1.0, BLOOM_SIZE, BLOOM_BURN),
+            SwipeAdjustment::GridLineArt => Filter::GridLineArt { amount: a },
+            SwipeAdjustment::Grain => Filter::Grain { amount: a },
+            SwipeAdjustment::FindEdges => Filter::FindEdges { amount: a },
+            SwipeAdjustment::BrightnessToOpacity => Filter::BrightnessToOpacity { amount: a },
+            SwipeAdjustment::Mosaic => Filter::Mosaic { amount: a },
+            SwipeAdjustment::OilPaint => Filter::OilPaint { amount: a },
+            SwipeAdjustment::Emboss => Filter::Emboss { amount: a },
         };
         st.adjust(filter);
         self.shared.frame(st);
@@ -628,16 +654,35 @@ impl CanvasSession {
     /// the drag (`dx`, `dy`, window pixels). `a` and `b` are its two sliders (0..1): perspective's
     /// transition and fall off, displace's blur and transparency.
     pub fn adjust_chromatic(&self, kind: ChromaticKind, amount: f32, dx: f32, dy: f32, a: f32, b: f32) {
+        self.adjust_chromatic_angle(kind, amount, dx, dy, a, b, 0.0);
+    }
+
+    /// [`CanvasSession::adjust_chromatic`] with the displacing offset turned by `angle` turns
+    /// (0..1, one full turn).
+    pub(crate) fn adjust_chromatic_angle(
+        &self,
+        kind: ChromaticKind,
+        amount: f32,
+        dx: f32,
+        dy: f32,
+        a: f32,
+        b: f32,
+        angle: f32,
+    ) {
         let mut guard = self.shared.lock();
         let st = &mut *guard;
         let centre = [st.doc.width() as f32 / 2.0, st.doc.height() as f32 / 2.0];
         // the drag on the canvas, through the view's scale and turn
-        let offset = st
+        let mut offset = st
             .view
             .and_then(|v| v.to_screen().inverse())
             .map(|inv| inv.apply(Vec2::new(dx, dy)) - inv.apply(Vec2::new(0.0, 0.0)))
             .filter(|o| o.is_finite())
             .map_or([0.0; 2], |o| [o.x, o.y]);
+        if kind == ChromaticKind::Displace {
+            let turn = unit(angle) * std::f32::consts::TAU;
+            offset = [offset[0] * turn.cos() - offset[1] * turn.sin(), offset[0] * turn.sin() + offset[1] * turn.cos()];
+        }
         st.adjust(chromatic(centre, kind, unit(amount), offset, unit(a), unit(b)));
         self.shared.frame(st);
     }
@@ -666,21 +711,34 @@ impl CanvasSession {
     /// Colour balance: for the shadows, midtones and highlights, how far each of red (against
     /// cyan), green (against magenta) and blue (against yellow) moves, each −1..1.
     pub fn adjust_color_balance(&self, shadows: Vec<f32>, midtones: Vec<f32>, highlights: Vec<f32>) {
+        self.adjust_color_balance_keep(shadows, midtones, highlights, true);
+    }
+
+    /// [`CanvasSession::adjust_color_balance`], keeping (`preserve`) or not the original brightness.
+    pub(crate) fn adjust_color_balance_keep(
+        &self,
+        shadows: Vec<f32>,
+        midtones: Vec<f32>,
+        highlights: Vec<f32>,
+        preserve: bool,
+    ) {
         let three = |v: &[f32]| -> [f32; 3] {
             std::array::from_fn(|i| v.get(i).copied().filter(|x| x.is_finite()).unwrap_or(0.0).clamp(-1.0, 1.0))
         };
         let mut guard = self.shared.lock();
         let st = &mut *guard;
-        let kept: Vec<u8> = [three(&shadows), three(&midtones), three(&highlights)]
+        let mut kept: Vec<u8> = [three(&shadows), three(&midtones), three(&highlights)]
             .iter()
             .flatten()
             .flat_map(|v| v.to_le_bytes())
             .collect();
+        kept.extend(f32::from(u8::from(preserve)).to_le_bytes());
         *crate::stroke_log::ADJUSTING.lock() = Some((crate::stroke_log::ADJUST_BALANCE, kept));
         st.adjust(Filter::ColorBalance {
             shadows: three(&shadows),
             midtones: three(&midtones),
             highlights: three(&highlights),
+            preserve,
         });
         self.shared.frame(st);
     }

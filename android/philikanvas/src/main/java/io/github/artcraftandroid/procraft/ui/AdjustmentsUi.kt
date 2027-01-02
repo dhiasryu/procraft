@@ -255,6 +255,13 @@ private fun Adjustment.icon() = when (this) {
     Adjustment.GLITCH -> PcIcons.AdjustGlitch
     Adjustment.HALFTONE -> PcIcons.AdjustHalftone
     Adjustment.CHROMATIC_ABERRATION -> PcIcons.AdjustChromatic
+    Adjustment.GRID_LINE_ART -> PcIcons.AdjustHalftone
+    Adjustment.GRAIN -> PcIcons.AdjustNoise
+    Adjustment.FIND_EDGES -> PcIcons.AdjustSharpen
+    Adjustment.BRIGHTNESS_TO_OPACITY -> PcIcons.AdjustGradient
+    Adjustment.MOSAIC -> PcIcons.AdjustHalftone
+    Adjustment.OIL_PAINT -> PcIcons.AdjustBloom
+    Adjustment.EMBOSS -> PcIcons.AdjustPerspective
     Adjustment.LIQUIFY -> PcIcons.AdjustLiquify
     Adjustment.CLONE -> PcIcons.AdjustClone
     Adjustment.PLUGIN -> PcIcons.Adjustments
@@ -392,6 +399,7 @@ fun ColorBalancePanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                     BALANCE_TONES.forEachIndexed { i, name ->
                         OptionsChoice(name, tone == i, 40.dp, first = i == 0) { vm.chooseBalanceTone(i) }
                     }
+                    OptionsChoice("Preserve luminosity", vm.balancePreserve, 40.dp, first = false) { vm.toggleBalancePreserve(!vm.balancePreserve) }
                 }
             }
         }
@@ -406,6 +414,13 @@ fun ColorBalancePanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             BalanceRow(left, right, value, Brush.horizontalGradient(colours), Modifier.fillMaxWidth()) { vm.setBalance(k, it) }
         }
         Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            val preserve = vm.balancePreserve
+            Box(
+                Modifier.weight(1f).height(40.dp).clip(RoundedCornerShape(20.dp)).background(if (preserve) Pc.Accent else PanelButton).tap { vm.toggleBalancePreserve(!preserve) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text("Preserve luminosity", color = if (preserve) Color.White else PanelButtonText, fontSize = 14.sp, maxLines = 1)
+            }
             BALANCE_TONES.forEachIndexed { i, name ->
                 val chosen = tone == i
                 Box(
@@ -1521,11 +1536,13 @@ fun ChromaticPanel(vm: CanvasViewModel, modifier: Modifier = Modifier) {
         Spacer(Modifier.height(12.dp))
         val names = if (vm.chromaKind == ChromaticKind.PERSPECTIVE) listOf("Transition", "Fall off") else listOf("Blur", "Transparency")
         val values = vm.chromaValues[vm.chromaKind].orEmpty()
+        val displace = vm.chromaKind == ChromaticKind.DISPLACE
         Row(Modifier.width(620.dp), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
             names.forEachIndexed { k, name ->
                 val v = values.getOrElse(k) { 0f }
-                OptionSlider(name, v, shown(v, max = true), 300.dp) { vm.setChromaValue(k, it) }
+                OptionSlider(name, v, shown(v, max = true), if (displace) 200.dp else 300.dp) { vm.setChromaValue(k, it) }
             }
+            if (displace) OptionSlider("Angle", vm.chromaAngle, "${(vm.chromaAngle * 360f).roundToInt()}\u00B0", 200.dp) { vm.setChromaAngle(it) }
         }
     }
 }

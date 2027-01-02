@@ -44,7 +44,7 @@ Tanda: `[x]` selesai, `[ ]` belum, `[~]` sebagian atau perkiraan.
 - [x] Menu tool (ketuk tool = jalan) dengan titik tiga (`ic_dailog_setting`) yang membuka panel "Customize Toolbar Shortcuts" (switch per tool, tombol X, seret tahan untuk urut). Pilihan tersimpan di prefs `paint_bar` (`order`, `on`). Default aktif: Import, Symmetry, Guides, 3D.
 - [x] Slider ukuran (S) dan opacity (O) ala asli (lintasan 24dp, jempol cincin berhuruf), panel preset (ketuk angka; tombol + simpan/hapus; berlaku juga untuk opacity); panah ◀ ▶ ukuran = 1 piksel.
 - [x] Tombol empat kotak di luar guliran; jarak seragam 12dp; aksi tahan lama dihapus (asli tidak punya).
-- [ ] Tool yang baru tampil pesan "not available yet": Willow Leaf, Animation, Import, 3D. Dikerjakan bersama sub-fase terkait (Willow Leaf: 4b; Animation dan Import: 4i; 3D: 4j).
+- [~] Tool yang dulu tampil "not available yet": 3D sudah tersambung (buka tab 3D atau pemilih model OBJ/USDZ/USDC); Import dan Animation sudah tersambung sebelumnya; Willow Leaf masih butuh engine.
 - [~] Ikon Symmetry (`ic_symmetry_lock`) dan Guides (`ic_persp_grid`) hanya tebakan; cocokkan dengan app asli. Ikon Shape digambar kotak karena tidak ada file ikon.
 - [x] Angka ukuran = diameter dalam piksel kanvas (`slider_size_pixels`); ikut zoom hanya bila Brush scaling = Screen (default Canvas). Kesamaan dengan app asli belum dibandingkan di HP (dicek 2026-12-26).
 - [ ] Mode lain top bar (`bg_left_view`), bar sudah ada tetapi varian terang belum dicek penuh.
@@ -105,7 +105,7 @@ Belum:
 - [~] Daftar ikut menggulung saat layer diseret ke ujung: dibuat 2026-12-26, belum dikonfirmasi di HP.
 - [~] Tombol + untuk layer plugin dan layer filter: tahan tombol + membuka daftar (2026-12-26). Belum dites.
 - [ ] Angkat layer ke luar panel; jepit dua baris untuk gabung.
-- [ ] Panel riwayat (belum dicek apakah engine punya daftar riwayat). Fix macet panel layer 70+ ada di Polish.
+- [~] Panel riwayat (`PaintHistoryPanel.kt`, Settings > History) dan API `history_entries`/`history_jump` dibuat 2027-01-01; belum dites di HP. Fix macet panel layer 70+ ada di Polish.
 
 Butuh engine (baru tampilan):
 - [~] Disable/Enable mask (Kotlin, tanpa ubah engine) dan menu setelan folder sesuai app asli: dibuat 2026-12-26. Belum dites.
@@ -132,7 +132,8 @@ Sisa:
 - [ ] Transformasi terasa lambat (Fase 9).
 
 ### Fase 4f: filter dan kurva
-- [ ] `FilterActivity`, `layout_filter_setting`, `layout_filter_pattern`.
+- [~] `FilterActivity`, `layout_filter_setting`, `layout_filter_pattern`.
+- [~] Mode kuas filter, Angle Chromatic Displace, 7 filter baru (Grid/Line Art, Grain, Find Edges, Brightness to Opacity, Mosaic, Oil Paint, Emboss), kontras HSB, Preserve luminosity Color Balance, impor/ekspor gradien: dibuat 2027-01-01; Rust `cargo check` lolos, kompilasi Kotlin/Gradle belum selesai (batas resource VM), belum dites di HP. Lihat `catatan/fase-4f.md`.
 
 ### Fase 4g: teks
 - [~] Panel teks gaya apk-artwork (`ui/TextPanel.kt`), dibuat 2026-12-25; lihat `catatan/fase-4g.md`.
@@ -147,7 +148,7 @@ Sisa:
 - [ ] Replay/timelapse akan mengikuti sistem apk-artwork (log goresan); rencana di `rencana-timelapse-stroke.md` (branch `timelapse-stroke`). Ikon replay sudah ada di draft, fungsinya belum.
 
 ### Fase 4j: 3D
-- [ ] Hanya bila engine mendukung (`crates/engine` punya `gltf`, `mesh`, `usd`); jika belum, UI ditandai butuh engine. Sumber: `layout_preview_3d`, `top_3d_setting_view`.
+- [~] Tombol 3D tersambung ke `CanvasViewModel.open3D()` (tab 3D) atau pemilih model bila belum ada model; sisa layar 3D mengikuti `layout_preview_3d`, `top_3d_setting_view`.
 
 ### Fase 5: pengaturan
 - [ ] Semua layar di plan bagian 3.6. Tema manual terang/gelap di sini (default ikut sistem; app asli juga punya hitam gelap manual; sistem gelap = default gelap tapi tetap bisa diganti).

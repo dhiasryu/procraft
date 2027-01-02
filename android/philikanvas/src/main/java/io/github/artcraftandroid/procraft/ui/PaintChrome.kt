@@ -110,6 +110,8 @@ internal const val PAINT_FRAME = true
 private var paintFiltersOpen by mutableStateOf(false)
 /** Opens the photo picker for the bar's Import button; set while PaintChrome is shown. */
 private var importPicture: (() -> Unit)? = null
+/** Opens the file picker for the bar's 3D button when no model is open yet. */
+private var openModelFile: (() -> Unit)? = null
 
 /** A tool's panel or bar is up: the animation bar steps aside until it closes (the mode stays on). */
 internal var animationBarCovered by mutableStateOf(false)
@@ -188,6 +190,16 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
             )
         }
         onDispose { importPicture = null }
+    }
+    // 3D: a model file (OBJ, USDZ, USDC) opened to paint on
+    val modelPicker = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri != null) vm.importFiles(listOf(uri))
+    }
+    DisposableEffect(modelPicker) {
+        openModelFile = { modelPicker.launch(arrayOf("*/*")) }
+        onDispose { openModelFile = null }
     }
     // the list does not stay open for the next artwork
     DisposableEffect(Unit) { onDispose { paintFiltersOpen = false } }
@@ -433,7 +445,7 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
                 vm.closePanels()
                 vm.openLeaf()
             }
-            THREE_D -> vm.showNotice("$label is not available yet")
+            THREE_D -> if (vm.modelOpen) vm.open3D() else openModelFile?.invoke()
         }
     }
 

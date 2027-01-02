@@ -227,8 +227,7 @@ private fun AdjBody(vm: CanvasViewModel, a: Adjustment) {
             )
             AdjPair(
                 { m -> AdjSlider("Brightness", b, m, listOf(Color.Black, Color.White)) { vm.setHsb(h, s, it) } },
-                // the engine has no contrast yet
-                { m -> AdjSlider("Contrast (needs engine)", 0.5f, m) {} },
+                { m -> AdjSlider("Contrast", vm.contrast50, m, listOf(Color(0xFF808080), Color(0xFF808080))) { vm.setContrast(it) } },
             )
         }
         Adjustment.COLOR_BALANCE -> {
@@ -244,6 +243,7 @@ private fun AdjBody(vm: CanvasViewModel, a: Adjustment) {
                     AdjSlider(name, vm.balance[tone * 3 + k], Modifier.weight(1f), listOf(from, to)) { vm.setBalance(k, it) }
                 }
             }
+            AdjChoices(listOf("Preserve luminosity"), if (vm.balancePreserve) 0 else -1) { vm.toggleBalancePreserve(it == 0) }
         }
         Adjustment.CURVES -> AdjCurves(vm)
         Adjustment.GRADIENT_MAP -> {
@@ -321,6 +321,11 @@ private fun AdjBody(vm: CanvasViewModel, a: Adjustment) {
                     AdjSlider(name, values.getOrElse(k) { 0f }, Modifier.weight(1f)) { vm.setChromaValue(k, it) }
                 }
             }
+            if (vm.chromaKind == ChromaticKind.DISPLACE) {
+                AdjSlider("Angle", vm.chromaAngle, Modifier.fillMaxWidth(), shown = "${(vm.chromaAngle * 360f).roundToInt()}\u00B0") {
+                    vm.setChromaAngle(it)
+                }
+            }
         }
         else -> {}
     }
@@ -351,6 +356,8 @@ private fun AdjAmount(vm: CanvasViewModel, a: Adjustment) {
         }
         Adjustment.GAUSSIAN_BLUR, Adjustment.SHARPEN, Adjustment.NOISE, Adjustment.BLOOM, Adjustment.HALFTONE,
         Adjustment.GRADIENT_MAP, Adjustment.GLITCH, Adjustment.PERSPECTIVE_BLUR, Adjustment.CHROMATIC_ABERRATION,
+        Adjustment.GRID_LINE_ART, Adjustment.GRAIN, Adjustment.FIND_EDGES, Adjustment.BRIGHTNESS_TO_OPACITY,
+        Adjustment.MOSAIC, Adjustment.OIL_PAINT, Adjustment.EMBOSS,
         -> {
             val displace = a == Adjustment.CHROMATIC_ABERRATION && vm.chromaKind == ChromaticKind.DISPLACE
             AdjSlider("Amount", vm.adjustAmount, Modifier.fillMaxWidth()) {

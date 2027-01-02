@@ -696,6 +696,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             GuideEditor(vm)
             LightingStudio(vm)
             BrushStudio(vm)
+            if (vm.historyOpen) PaintHistoryPanel(vm)
             PadMenu(vm, maxWidth)
             // a colour dragged out goes over everything
             DropDot(vm)
@@ -853,6 +854,8 @@ internal fun ImportTroubleAlert(vm: CanvasViewModel) {
 private val BottomPanels = setOf(
     Adjustment.HSB, Adjustment.COLOR_BALANCE, Adjustment.CURVES, Adjustment.GRADIENT_MAP, Adjustment.GLITCH, Adjustment.NOISE,
     Adjustment.BLOOM, Adjustment.HALFTONE, Adjustment.CHROMATIC_ABERRATION, Adjustment.PERSPECTIVE_BLUR, Adjustment.LIQUIFY,
+    Adjustment.GRID_LINE_ART, Adjustment.GRAIN, Adjustment.FIND_EDGES, Adjustment.BRIGHTNESS_TO_OPACITY, Adjustment.MOSAIC,
+    Adjustment.OIL_PAINT, Adjustment.EMBOSS,
     Adjustment.PLUGIN,
 )
 

@@ -251,6 +251,7 @@ private fun SettingsTab(vm: CanvasViewModel, onPage: (SettingsPage) -> Unit, onS
     MenuRow(null, "Gestures") { onPage(SettingsPage.GESTURES) }
     Divider()
     MenuRow(null, "Stylus settings") { onPage(SettingsPage.STYLUS) }
+    MenuRow(null, "History") { vm.historyOpen = true }
     MenuRow(null, "Shortcuts", onClick = onShortcuts)
     MenuRow(null, "Tool settings") { onPage(SettingsPage.TOOLS) }
     MenuRow(null, "Draft storage") { onPage(SettingsPage.DRAFTS) }

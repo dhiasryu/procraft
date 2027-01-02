@@ -2019,12 +2019,12 @@ fn adjustments_redraw_the_layer_and_keep_to_the_selection() {
 
     // no chroma left: the grey of red's luma
     canvas.begin_transform(layer);
-    canvas.set_filter(procraft_gpu::Filter::Hsb { hue: 0.0, saturation: 0.0, brightness: 0.0 });
+    canvas.set_filter(procraft_gpu::Filter::Hsb { hue: 0.0, saturation: 0.0, brightness: 0.0, contrast: 0.0 });
     canvas.render(&gpu, &mut doc, None);
     let [r, g, b, a] = pixel(&canvas.read_layer(&gpu, layer).unwrap(), 64, 32, 32);
     assert!(r.abs_diff(g) <= 1 && g.abs_diff(b) <= 1 && r.abs_diff(76) <= 2 && a == 255, "{r} {g} {b}");
     // half a turn: the opposite of red
-    canvas.set_filter(procraft_gpu::Filter::Hsb { hue: std::f32::consts::PI, saturation: 1.0, brightness: 0.0 });
+    canvas.set_filter(procraft_gpu::Filter::Hsb { hue: std::f32::consts::PI, saturation: 1.0, brightness: 0.0, contrast: 0.0 });
     canvas.render(&gpu, &mut doc, None);
     let [r, g, b, _] = pixel(&canvas.read_layer(&gpu, layer).unwrap(), 64, 32, 32);
     assert!(g > r && b > r, "{r} {g} {b}");
@@ -2437,7 +2437,7 @@ fn curves_gradient_maps_and_colour_balance_draw() {
     canvas.render(&gpu, &mut doc, None);
     assert_eq!(pixel(&canvas.read_layer(&gpu, layer).unwrap(), 32, 16, 16), [255, 0, 0, 255]);
     // more red in the midtones: redder, as bright
-    canvas.set_filter(Filter::ColorBalance { shadows: [0.0; 3], midtones: [1.0, 0.0, 0.0], highlights: [0.0; 3] });
+    canvas.set_filter(Filter::ColorBalance { shadows: [0.0; 3], midtones: [1.0, 0.0, 0.0], highlights: [0.0; 3], preserve: true });
     canvas.render(&gpu, &mut doc, None);
     let [r, g, _, _] = pixel(&canvas.read_layer(&gpu, layer).unwrap(), 32, 16, 16);
     assert!(r > g + 40, "{r} {g}");
@@ -2708,7 +2708,7 @@ fn an_adjustment_painted_on_shows_only_where_painted_and_clone_copies() {
     canvas.begin_pencil_stroke(layer, white);
     canvas.add_stamps(&[dot(Vec2::new(10.0, 32.0), 4.0)]);
     canvas.end_stroke();
-    canvas.set_filter(Filter::Hsb { hue: 0.0, saturation: 1.0, brightness: -1.0 });
+    canvas.set_filter(Filter::Hsb { hue: 0.0, saturation: 1.0, brightness: -1.0, contrast: 0.0 });
     canvas.render(&gpu, &mut doc, None);
     let px = canvas.read_layer(&gpu, layer).unwrap();
     assert_eq!(pixel(&px, 64, 10, 32), [0, 0, 0, 255]);
@@ -2744,7 +2744,7 @@ fn strokes_painting_an_adjustment_on_share_one_mask_and_step_one_at_a_time() {
     canvas.end_stroke();
     canvas.render(&gpu, &mut doc, None);
     let steps = canvas.undo_steps();
-    let darker = |brightness| Filter::Hsb { hue: 0.0, saturation: 1.0, brightness };
+    let darker = |brightness| Filter::Hsb { hue: 0.0, saturation: 1.0, brightness, contrast: 0.0 };
     let mut white = StrokeStyle::new(StrokeTool::Paint, [1.0, 1.0, 1.0], 1.0);
     white.hardness = 1.0;
     let both = |canvas: &mut Canvas, doc: &mut Document, brightness| {

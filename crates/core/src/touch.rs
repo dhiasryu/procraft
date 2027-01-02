@@ -2801,7 +2801,9 @@ impl CanvasSession {
         }
         self.end_shape_with(t, out);
         let adjusting = self.shared.lock().adjust.open();
-        let draws = is_pen(kind) || (kind == PointerKind::Mouse && !t.settings.pointer_follows_touch);
+        let draws = is_pen(kind)
+            || (kind == PointerKind::Mouse && !t.settings.pointer_follows_touch)
+            || (as_finger(kind, &t.settings) && t.settings.finger_paint);
         if let Some((open, pencil)) = adjusting
             && (open == Adjustment::Clone || (pencil && draws))
         {

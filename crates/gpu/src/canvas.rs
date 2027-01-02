@@ -3401,9 +3401,9 @@ impl Filter {
 /// An adjustment drawn into the layer being edited (begun as a transform is), from its copy.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Filter {
-    /// In luma and chroma: the chroma turned by `hue` (radians) and scaled by `saturation`, and
-    /// `brightness` added to the luma.
-    Hsb { hue: f32, saturation: f32, brightness: f32 },
+    /// In luma and chroma: the chroma turned by `hue` (radians) and scaled by `saturation`,
+    /// `brightness` added to the luma, and `contrast` (−1..1) around the middle grey.
+    Hsb { hue: f32, saturation: f32, brightness: f32, contrast: f32 },
     /// A Gaussian blur of `sigma` canvas pixels.
     Blur { sigma: f32 },
     /// A Gaussian blur painted on: each pixel a level of [`PYRAMID_LEVELS`] ever wider blurs (the
@@ -3447,8 +3447,9 @@ pub enum Filter {
     Curves,
     /// The gradient set with [`Canvas::set_table`] by brightness, `amount` of the way.
     GradientMap { amount: f32 },
-    /// Each channel (red, green, blue) shifted in its shadows, midtones and highlights (−1..1).
-    ColorBalance { shadows: [f32; 3], midtones: [f32; 3], highlights: [f32; 3] },
+    /// Each channel (red, green, blue) shifted in its shadows, midtones and highlights (−1..1);
+    /// with `preserve`, the original brightness is kept.
+    ColorBalance { shadows: [f32; 3], midtones: [f32; 3], highlights: [f32; 3], preserve: bool },
     /// The copy moved by the liquify field (begun with [`Canvas::begin_liquify`]), `amount` of it.
     Liquify { amount: f32 },
     /// The copy from `offset` (canvas pixels) away: cloning, painted on.
@@ -3459,6 +3460,20 @@ pub enum Filter {
     /// the block size (0..1), wave the amplitude and frequency (0..1), diverge the red, green and
     /// blue shifts (−1..1). `zoom` (0..1) scales the pattern; `seed` varies it.
     Glitch { kind: u32, amount: f32, values: [f32; 3], zoom: f32, seed: f32 },
+    /// Grid / line art drawn from the picture's edges, `amount` (0..1) strong.
+    GridLineArt { amount: f32 },
+    /// Monochrome film grain, `amount` (0..1) strong.
+    Grain { amount: f32 },
+    /// White edges found in the picture, `amount` (0..1) strong.
+    FindEdges { amount: f32 },
+    /// Brightness turned into opacity, `amount` (0..1) of the way.
+    BrightnessToOpacity { amount: f32 },
+    /// Square mosaic blocks, `amount` (0..1) larger.
+    Mosaic { amount: f32 },
+    /// Oil-paint smoothing, `amount` (0..1) strong.
+    OilPaint { amount: f32 },
+    /// Embossed relief, `amount` (0..1) strong.
+    Emboss { amount: f32 },
 }
 
 /// How a liquify stamp moves what is under it.
@@ -5560,6 +5575,14 @@ impl Canvas {
     /// The open stroke's tool, if a stroke is open.
     pub fn stroke_tool(&self) -> Option<StrokeTool> {
         self.active.map(|a| a.style.tool)
+    }
+
+    /// The undo history oldest to newest, with each step's name and whether it is still applied
+    /// (`true` for steps done, `false` for those undone that redo would bring back).
+    pub fn history_entries(&self) -> Vec<(Option<String>, bool)> {
+        let done = self.undo.iter().map(|s| (s.name.clone(), true));
+        let undone = self.redo.iter().rev().map(|s| (s.name.clone(), false));
+        done.chain(undone).collect()
     }
 
     /// How many steps undo and redo have, counting queued work.
@@ -12915,8 +12938,8 @@ impl Canvas {
         let values = |a: [f32; 4], b: [f32; 4]| FilterUniform { a, b, size: full, c: [0.0; 4] };
         // most adjustments are one pass from the copy into the layer
         let (pass, uniform) = match filter {
-            Filter::Hsb { hue, saturation, brightness } => {
-                ("fs_hsb", values([hue, saturation, brightness, 0.0], [0.0; 4]))
+            Filter::Hsb { hue, saturation, brightness, contrast } => {
+                ("fs_hsb", values([hue, saturation, brightness, contrast], [0.0; 4]))
             }
             Filter::Sharpen { amount } => ("fs_sharpen", values([amount, 0.0, 0.0, 0.0], [0.0; 4])),
             Filter::Noise { amount, frequency, octaves, turbulence, kind, multi, added } => {
@@ -12956,10 +12979,17 @@ impl Canvas {
                 ("fs_glitch", values([kind.min(3) as f32, amount, v0, v1], [v2, zoom, seed, 0.0]))
             }
             Filter::GradientMap { amount } => ("fs_gradient", values([amount, 0.0, 0.0, 0.0], [0.0; 4])),
-            Filter::ColorBalance { shadows: [s0, s1, s2], midtones: [m0, m1, m2], highlights: [h0, h1, h2] } => (
+            Filter::ColorBalance { shadows: [s0, s1, s2], midtones: [m0, m1, m2], highlights: [h0, h1, h2], preserve } => (
                 "fs_balance",
-                FilterUniform { a: [s0, s1, s2, 0.0], b: [m0, m1, m2, 0.0], size: full, c: [h0, h1, h2, 0.0] },
+                FilterUniform { a: [s0, s1, s2, 0.0], b: [m0, m1, m2, 0.0], size: full, c: [h0, h1, h2, f32::from(u8::from(preserve))] },
             ),
+            Filter::GridLineArt { amount } => ("fs_grid", values([amount, 0.0, 0.0, 0.0], [0.0; 4])),
+            Filter::Grain { amount } => ("fs_grain", values([amount, 0.0, 0.0, 0.0], [0.0; 4])),
+            Filter::FindEdges { amount } => ("fs_edges", values([amount, 0.0, 0.0, 0.0], [0.0; 4])),
+            Filter::BrightnessToOpacity { amount } => ("fs_bto", values([amount, 0.0, 0.0, 0.0], [0.0; 4])),
+            Filter::Mosaic { amount } => ("fs_mosaic", values([amount, 0.0, 0.0, 0.0], [0.0; 4])),
+            Filter::OilPaint { amount } => ("fs_oil", values([amount, 0.0, 0.0, 0.0], [0.0; 4])),
+            Filter::Emboss { amount } => ("fs_emboss", values([amount, 0.0, 0.0, 0.0], [0.0; 4])),
         };
         // a motion or perspective blur drawn smaller: the last pass scales it back up
         let smaller = if divisor > 1 { self.smaller_streaks(gpu, encoder, uniforms, filter, divisor) } else { None };
@@ -18397,7 +18427,7 @@ pub fn pyramid_levels(width: u32, height: u32) -> u32 {
     halvings.clamp(1, PYRAMID_LEVELS)
 }
 
-const FILTER_PASSES: [&str; 18] = [
+const FILTER_PASSES: [&str; 25] = [
     "fs_glitch",
     "fs_clone",
     "fs_liquified",
@@ -18416,6 +18446,13 @@ const FILTER_PASSES: [&str; 18] = [
     "fs_curves",
     "fs_gradient",
     "fs_balance",
+    "fs_grid",
+    "fs_grain",
+    "fs_edges",
+    "fs_bto",
+    "fs_mosaic",
+    "fs_oil",
+    "fs_emboss",
 ];
 
 /// A full-screen pipeline (no vertex buffers) with its blending.

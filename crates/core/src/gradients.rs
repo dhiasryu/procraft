@@ -204,6 +204,27 @@ impl Gradients {
             }
         });
     }
+
+    /// The whole library as `.gradient.json` text.
+    pub fn export_text(&self) -> String {
+        write(&self.kept())
+    }
+
+    /// Adds the gradients in `.gradient.json` [text] after the kept ones; returns how many were added.
+    pub fn import_text(&self, text: String) -> u32 {
+        let Some(added) = read(&text) else { return 0 };
+        let count = added.len() as u32;
+        self.change(|list| {
+            for mut g in added {
+                g.name = g.name.trim().to_owned();
+                if g.name.is_empty() {
+                    g.name = "Gradient".to_owned();
+                }
+                list.push(g);
+            }
+        });
+        count
+    }
 }
 
 impl Gradients {
@@ -278,6 +299,27 @@ mod tests {
         // what was written comes back
         let again = Gradients::open(path.to_string_lossy().into_owned());
         assert_eq!(again.list(), lib.list());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_library_round_trips_through_export_and_import() {
+        let dir = std::env::temp_dir().join(format!("procraft-gradients-export-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&dir);
+        let path = dir.join("gradients.json");
+        let _ = std::fs::remove_file(&path);
+        let lib = Gradients::open(path.to_string_lossy().into_owned());
+        let text = lib.export_text();
+        let before = lib.list().len();
+        assert!(lib.import_text("not json".into()) == 0);
+        assert_eq!(lib.list().len(), before);
+        assert_eq!(lib.import_text(text.clone()), before as u32);
+        let all = lib.list();
+        assert_eq!(all.len(), before * 2);
+        assert_eq!(all[0], all[before]);
+        assert_eq!(all[before].stops, all[0].stops);
+        let again = Gradients::open(path.to_string_lossy().into_owned());
+        assert_eq!(again.list(), all);
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

@@ -67,7 +67,7 @@ fn from_yuv(c: vec3<f32>) -> vec3<f32> {
     return vec3<f32>(r, g, b);
 }
 
-// the chroma turned by a.x (radians) and scaled by a.y, a.z added to the luma
+// the chroma turned by a.x (radians) and scaled by a.y, a.z added to the luma, a.w contrast
 @fragment
 fn fs_hsb(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
     let i = vec2<i32>(pos.xy);
@@ -79,7 +79,8 @@ fn fs_hsb(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
     let cs = cos(fu.a.x);
     let sn = sin(fu.a.x);
     let uv = vec2<f32>(yuv.y * cs - yuv.z * sn, yuv.y * sn + yuv.z * cs) * fu.a.y;
-    let rgb = clamp(from_yuv(vec3<f32>(yuv.x + fu.a.z, uv)), vec3<f32>(0.0), vec3<f32>(1.0));
+    let turned = clamp(from_yuv(vec3<f32>(yuv.x + fu.a.z, uv)), vec3<f32>(0.0), vec3<f32>(1.0));
+    let rgb = clamp((turned - vec3<f32>(0.5)) * (1.0 + fu.a.w) + vec3<f32>(0.5), vec3<f32>(0.0), vec3<f32>(1.0));
     return kept(i, vec4<f32>(rgb * c.a, c.a));
 }
 
@@ -444,9 +445,12 @@ fn fs_balance(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
         let w = tones(rgb[k]);
         shifted[k] = clamp(rgb[k] + 0.7 * (w.x * fu.a[k] + w.y * fu.b[k] + w.z * fu.c[k]), 0.0, 1.0);
     }
-    let kept_y = to_yuv(rgb).x;
-    let moved = to_yuv(shifted);
-    let out = clamp(from_yuv(vec3<f32>(kept_y, moved.y, moved.z)), vec3<f32>(0.0), vec3<f32>(1.0));
+    var out = shifted;
+    if (fu.c.w > 0.5) {
+        let kept_y = to_yuv(rgb).x;
+        let moved = to_yuv(shifted);
+        out = clamp(from_yuv(vec3<f32>(kept_y, moved.y, moved.z)), vec3<f32>(0.0), vec3<f32>(1.0));
+    }
     return kept(i, vec4<f32>(out * c.a, c.a));
 }
 
@@ -593,5 +597,136 @@ fn fs_glitch(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
         out = vec4<f32>(red.r, green.g, blue.b, max(max(red.a, green.a), blue.a));
     }
     return kept(i, valid(out));
+}
+
+// luminance of a premultiplied colour
+fn luma(c: vec4<f32>) -> f32 {
+    return dot(c.rgb, vec3<f32>(0.299, 0.587, 0.114));
+}
+
+// grid / line art: dark lines where the picture's edges are, a.x strong
+@fragment
+fn fs_grid(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
+    let i = vec2<i32>(pos.xy);
+    let c = textureLoad(src, i, 0);
+    if (c.a <= 0.0) {
+        return kept(i, c);
+    }
+    let tl = luma(near(i, vec2<i32>(-1, -1)));
+    let tc = luma(near(i, vec2<i32>(0, -1)));
+    let tr = luma(near(i, vec2<i32>(1, -1)));
+    let ml = luma(near(i, vec2<i32>(-1, 0)));
+    let mr = luma(near(i, vec2<i32>(1, 0)));
+    let bl = luma(near(i, vec2<i32>(-1, 1)));
+    let bc = luma(near(i, vec2<i32>(0, 1)));
+    let br = luma(near(i, vec2<i32>(1, 1)));
+    let gx = (tr + 2.0 * mr + br) - (tl + 2.0 * ml + bl);
+    let gy = (bl + 2.0 * bc + br) - (tl + 2.0 * tc + tr);
+    let edge = clamp(length(vec2<f32>(gx, gy)) * (1.0 + 5.0 * fu.a.x), 0.0, 1.0);
+    // keep the line art on the original shape, colour turning to ink
+    let ink = vec3<f32>(1.0) - vec3<f32>(edge) * fu.a.x;
+    let was = c.rgb / c.a;
+    let out = mix(was, ink, clamp(fu.a.x * 1.5, 0.0, 1.0));
+    return kept(i, vec4<f32>(out * c.a, c.a));
+}
+
+// film grain: a.x strength
+@fragment
+fn fs_grain(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
+    let i = vec2<i32>(pos.xy);
+    let c = textureLoad(src, i, 0);
+    if (c.a <= 0.0) {
+        return kept(i, c);
+    }
+    let grain = cell_random(floor(pos.xy), 17.0) - 0.5;
+    let rgb = clamp(c.rgb / c.a + vec3<f32>(grain * 0.45 * fu.a.x), vec3<f32>(0.0), vec3<f32>(1.0));
+    return kept(i, vec4<f32>(rgb * c.a, c.a));
+}
+
+// find edges: white lines where the picture's edges are, on black within the shape, a.x strong
+@fragment
+fn fs_edges(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
+    let i = vec2<i32>(pos.xy);
+    let c = textureLoad(src, i, 0);
+    if (c.a <= 0.0) {
+        return kept(i, c);
+    }
+    let gx = luma(near(i, vec2<i32>(1, 0))) - luma(near(i, vec2<i32>(-1, 0)));
+    let gy = luma(near(i, vec2<i32>(0, 1))) - luma(near(i, vec2<i32>(0, -1)));
+    let edge = clamp(length(vec2<f32>(gx, gy)) * (1.5 + 8.0 * fu.a.x), 0.0, 1.0);
+    let out = vec3<f32>(edge * fu.a.x);
+    return kept(i, vec4<f32>(out * c.a, c.a));
+}
+
+// brightness to opacity: a.x of the way, keeping the colour
+@fragment
+fn fs_bto(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
+    let i = vec2<i32>(pos.xy);
+    let c = textureLoad(src, i, 0);
+    if (c.a <= 0.0) {
+        return kept(i, c);
+    }
+    let lum = clamp(luma(c.rgb / c.a), 0.0, 1.0);
+    let a = c.a * mix(1.0, lum, fu.a.x);
+    let rgb = mix(c.rgb, (c.rgb / c.a) * a, fu.a.x);
+    return kept(i, valid(vec4<f32>(rgb, a)));
+}
+
+// mosaic: square blocks, a.x larger
+@fragment
+fn fs_mosaic(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
+    let i = vec2<i32>(pos.xy);
+    let block = floor(2.0 + fu.a.x * 62.0);
+    let q = (floor(pos.xy / block) + 0.5) * block;
+    let c = textureLoad(src, clamp(vec2<i32>(q), vec2<i32>(0), vec2<i32>(textureDimensions(src)) - 1), 0);
+    return kept(i, c);
+}
+
+// oil paint: the mean of the most even 3x3 quadrant around each pixel, a.x of the way
+@fragment
+fn fs_oil(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
+    let i = vec2<i32>(pos.xy);
+    let c = textureLoad(src, i, 0);
+    if (c.a <= 0.0) {
+        return kept(i, c);
+    }
+    var best_mean = vec4<f32>(0.0);
+    var best_var = 1e9;
+    for (var qy = -1; qy <= 0; qy++) {
+        for (var qx = -1; qx <= 0; qx++) {
+            var sum = vec4<f32>(0.0);
+            var sum2 = 0.0;
+            for (var y = 0; y < 2; y++) {
+                for (var x = 0; x < 2; x++) {
+                    let s = near(i, vec2<i32>(qx + x, qy + y));
+                    let l = luma(s);
+                    sum += s;
+                    sum2 += l * l;
+                }
+            }
+            let mean = sum * 0.25;
+            let ml = luma(mean);
+            let variance = sum2 * 0.25 - ml * ml;
+            if (variance < best_var) {
+                best_var = variance;
+                best_mean = mean;
+            }
+        }
+    }
+    return kept(i, mix(c, valid(best_mean), fu.a.x));
+}
+
+// emboss: diagonal relief lit from the top left, a.x strong
+@fragment
+fn fs_emboss(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
+    let i = vec2<i32>(pos.xy);
+    let c = textureLoad(src, i, 0);
+    if (c.a <= 0.0) {
+        return kept(i, c);
+    }
+    let d = luma(near(i, vec2<i32>(-1, -1))) - luma(near(i, vec2<i32>(1, 1)));
+    let grey = clamp(0.5 + d * (1.0 + 3.0 * fu.a.x), 0.0, 1.0);
+    let out = mix(c.rgb / c.a, vec3<f32>(grey), clamp(fu.a.x * 1.25, 0.0, 1.0));
+    return kept(i, vec4<f32>(out * c.a, c.a));
 }
 

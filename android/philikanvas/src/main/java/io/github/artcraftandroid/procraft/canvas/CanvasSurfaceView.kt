@@ -65,6 +65,8 @@ class CanvasSurfaceView(context: Context, private val vm: CanvasViewModel) : Sur
         Adjustment.GAUSSIAN_BLUR, Adjustment.MOTION_BLUR, Adjustment.PERSPECTIVE_BLUR, Adjustment.SHARPEN,
         Adjustment.NOISE, Adjustment.BLOOM, Adjustment.HALFTONE, Adjustment.GRADIENT_MAP,
         Adjustment.GLITCH, Adjustment.CHROMATIC_ABERRATION,
+        Adjustment.GRID_LINE_ART, Adjustment.GRAIN, Adjustment.FIND_EDGES, Adjustment.BRIGHTNESS_TO_OPACITY,
+        Adjustment.MOSAIC, Adjustment.OIL_PAINT, Adjustment.EMBOSS,
     )
 
     private val pickSide get() = (CanvasViewModel.PICK_WINDOW_DP * vm.density).toInt() or 1

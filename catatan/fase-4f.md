@@ -8,10 +8,16 @@ Branch: Philia-kanvas-New-UI. Acuan: `docs/screenshots/asli/f4f-*.jpg`.
 - `AppRoot.kt`: bar kiri dan atas hilang saat filter terbuka.
 - `CanvasSurfaceView.kt`: usapan satu jari tidak lagi mengubah jumlah filter yang punya slider (sudah dites pengguna).
 
-## BELUM SELESAI (untuk AI lain)
-- **Mode kuas tidak bekerja.** Ikon berubah jadi kuas, tetapi goresan tidak memberi efek apa pun (semua filter). Belum pernah diuji di panel lama, jadi belum tahu salah di UI atau mesin. Petunjuk: `CanvasViewModel.chooseAdjustMode`, `crates/core/src/adjusting.rs` (`adjustment_pencil`, `pencil_stroke`), penanganan sentuh di `crates/core`.
-- Chromatic Displace: slider hanya menggeser ke samping (belum ada Angle).
+## Ditambah 2027-01-01 (belum dites di HP)
+- **Mode kuas filter:** `crates/core/src/touch.rs` sekarang menghitung `draws` untuk jari saat `finger_paint` menyala, jadi goresan jari ikut memberi efek filter.
+- **Chromatic Displace Angle:** `chroma_angle` (0..1 turn) di core, sliders, dan shader; offset diputar di `adjust_chromatic_angle`.
+- **7 filter baru:** Grid / Line Art, Grain, Find Edges, Brightness to Opacity, Mosaic, Oil Paint, Emboss. Masing-masing punya varian `Filter`, pass shader (`fs_grid`, `fs_grain`, `fs_edges`, `fs_bto`, `fs_mosaic`, `fs_oil`, `fs_emboss`), adjustment, ikon, slider Amount, dan baris menu aktif.
+- **HSB Contrast:** field `contrast` di core/GPU/slider (0.5 = tanpa perubahan).
+- **Color Balance:** toggle "Preserve luminosity" (default nyala).
+- **Impor/ekspor gradien:** `Gradients.export_text` / `import_text` format `.gradient.json` + tombol Import/Export di panel Gradient Settings.
+- **Riwayat:** `CanvasSession.history_entries` / `history_jump` + panel `PaintHistoryPanel` dari Settings > History (masih belum diuji di HP).
+- **Lain-lain:** tombol 3D membuka tab 3D atau pemilih model; edit Nick/Gender/Region/Signature di profil lokal.
 
-## Butuh mesin
-- Grid/Line Art, Grain, Find Edges, Brightness to Opacity, Mosaic, Oil Paint, Emboss.
-- Kontras di HSB, jaga kecerahan di Color Balance, impor/ekspor gradient.
+## Butuh mesin / belum
+- Baris kuas redup yang belum didukung: Ribbon, Count (Render), Apply per nib, Brush engine, Shape assist color.
+- Mode kuas baru dicek lewat `cargo check` Rust; kompilasi Gradle lokal terhenti karena batas resource VM, jadi binding Kotlin + UI perlu dicek lewat build CI.

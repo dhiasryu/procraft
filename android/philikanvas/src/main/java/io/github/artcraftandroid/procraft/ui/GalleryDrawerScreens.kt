@@ -119,6 +119,23 @@ internal fun DividerLine() {
 internal fun ProfilePage(profileName: String, onBack: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val prefs = remember(context) { context.getSharedPreferences("profile", android.content.Context.MODE_PRIVATE) }
+    var nick by remember { mutableStateOf(prefs.getString("nick", profileName.ifEmpty { "Philia Kanvas" }) ?: "Philia Kanvas") }
+    var gender by remember { mutableStateOf(prefs.getString("gender", "Not set") ?: "Not set") }
+    var region by remember { mutableStateOf(prefs.getString("region", "Not set") ?: "Not set") }
+    var signature by remember { mutableStateOf(prefs.getString("signature", "Not set") ?: "Not set") }
+    var editing by remember { mutableStateOf<Pair<String, String>?>(null) }
+    fun save(key: String, title: String, value: String, limit: Int) {
+        val clean = value.trim().take(limit).ifEmpty { "Not set" }
+        prefs.edit().putString(key, clean).apply()
+        when (key) {
+            "nick" -> nick = clean
+            "gender" -> gender = clean
+            "region" -> region = clean
+            "signature" -> signature = clean
+        }
+        editing = null
+    }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) {
             scope.launch {
@@ -149,14 +166,35 @@ internal fun ProfilePage(profileName: String, onBack: () -> Unit) {
         }
         Box(Modifier.height(12.dp))
         Card {
-            MenuRow("Nick", profileName.ifEmpty { "Philia Kanvas" })
+            MenuRow("Nick", nick) { editing = "nick" to nick }
             DividerLine()
-            MenuRow("Gender", "Male")
+            MenuRow("Gender", gender) { editing = "gender" to gender }
             DividerLine()
-            MenuRow("Region", "Not set")
+            MenuRow("Region", region) { editing = "region" to region }
             DividerLine()
-            MenuRow("Signature", "Not set")
+            MenuRow("Signature", signature) { editing = "signature" to signature }
         }
+    }
+    editing?.let { (key, current) ->
+        var text by remember(key) { mutableStateOf(current) }
+        val title = when (key) {
+            "nick" -> "Nickname"
+            "gender" -> "Gender"
+            "region" -> "Region"
+            else -> "Signature"
+        }
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { editing = null },
+            title = { Text(title) },
+            text = {
+                androidx.compose.material3.OutlinedTextField(
+                    text, { text = it.take(80) }, singleLine = key != "signature",
+                    label = { Text(title) },
+                )
+            },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = { save(key, title, text, 80) }) { Text("Save") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { editing = null }) { Text("Cancel") } },
+        )
     }
 }
 

@@ -20,6 +20,13 @@ pub enum Adjustment {
     Glitch,
     Halftone,
     ChromaticAberration,
+    GridLineArt,
+    Grain,
+    FindEdges,
+    BrightnessToOpacity,
+    Mosaic,
+    OilPaint,
+    Emboss,
     Liquify,
     Clone,
     /// A plugin's filter: open only from its row, and named after it.
@@ -27,7 +34,7 @@ pub enum Adjustment {
 }
 
 /// Each adjustment: its name, whether its amount is swiped, and its amount when first painted on.
-const ADJUSTMENTS: [(Adjustment, &str, bool, Option<f32>); 16] = [
+const ADJUSTMENTS: [(Adjustment, &str, bool, Option<f32>); 23] = [
     (Adjustment::Hsb, "Hue, Saturation, Brightness", false, None),
     (Adjustment::ColorBalance, "Color Balance", false, None),
     (Adjustment::Curves, "Curves", false, None),
@@ -41,6 +48,13 @@ const ADJUSTMENTS: [(Adjustment, &str, bool, Option<f32>); 16] = [
     (Adjustment::Glitch, "Glitch", true, Some(0.5)),
     (Adjustment::Halftone, "Halftone", true, Some(0.12)),
     (Adjustment::ChromaticAberration, "Chromatic Aberration", true, Some(1.0)),
+    (Adjustment::GridLineArt, "Grid / Line Art", true, Some(0.6)),
+    (Adjustment::Grain, "Grain", true, Some(0.5)),
+    (Adjustment::FindEdges, "Find Edges", true, Some(0.5)),
+    (Adjustment::BrightnessToOpacity, "Brightness to Opacity", true, Some(1.0)),
+    (Adjustment::Mosaic, "Mosaic", true, Some(0.35)),
+    (Adjustment::OilPaint, "Oil Paint", true, Some(0.7)),
+    (Adjustment::Emboss, "Emboss", true, Some(0.5)),
     (Adjustment::Liquify, "Liquify", false, None),
     (Adjustment::Clone, "Clone", false, None),
     (Adjustment::Plugin, "Plugin", false, None),
@@ -81,7 +95,7 @@ pub fn adjustment_groups() -> Vec<Vec<Adjustment>> {
     vec![
         vec![A::Hsb, A::ColorBalance, A::Curves, A::GradientMap],
         vec![A::GaussianBlur, A::MotionBlur, A::PerspectiveBlur],
-        vec![A::Noise, A::Sharpen, A::Bloom, A::Glitch, A::Halftone, A::ChromaticAberration],
+        vec![A::Noise, A::Sharpen, A::Bloom, A::Glitch, A::Halftone, A::ChromaticAberration, A::GridLineArt, A::Grain, A::FindEdges, A::BrightnessToOpacity, A::Mosaic, A::OilPaint, A::Emboss],
         vec![A::Liquify, A::Clone],
     ]
 }

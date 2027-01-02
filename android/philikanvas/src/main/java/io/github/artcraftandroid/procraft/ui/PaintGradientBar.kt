@@ -1,6 +1,9 @@
 package io.github.artcraftandroid.procraft.ui
 
 import android.view.MotionEvent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.offset
 import kotlin.math.roundToInt
 import androidx.compose.ui.window.PopupPositionProvider
@@ -145,6 +148,23 @@ fun PaintGradientBar(vm: CanvasViewModel, modifier: Modifier = Modifier) {
 private fun GradientSettings(vm: CanvasViewModel, modifier: Modifier = Modifier) {
     val editing = vm.gradientEditing
     val picked = vm.gradientFillChoice
+    val context = LocalContext.current
+    val importPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            val text = runCatching {
+                context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+            }.getOrNull()
+            if (text != null) vm.importGradients(text) else vm.showNotice("Could not read that file", warning = true)
+        }
+    }
+    val exportPicker = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) {
+            val ok = runCatching {
+                context.contentResolver.openOutputStream(uri)?.bufferedWriter()?.use { it.write(vm.exportGradients()) }
+            }.isSuccess
+            if (ok) vm.showDone("Gradients exported") else vm.showNotice("Could not save that file", warning = true)
+        }
+    }
     var held by remember { mutableStateOf<Int?>(null) }
     val colour = Color(0xFF000000 or vm.colorRgb().toLong())
     val name = when (picked) {
@@ -194,17 +214,29 @@ private fun GradientSettings(vm: CanvasViewModel, modifier: Modifier = Modifier)
             }
         }
         Opacity(vm.colorRgb() to vm.gradientOpacity) { vm.gradientOpacity = it }
-        Box(
-            Modifier.size(60.dp, 26.dp).clip(RoundedCornerShape(4.dp)).background(TabFill).clickable {
-                if (editing != null) {
-                    vm.endGradientEdit()
-                } else {
-                    vm.newGradient()
-                    vm.chooseGradientColours(vm.gradientIndex)
-                }
-            },
-            contentAlignment = Alignment.Center,
-        ) { Text(if (editing != null) "Done" else "New", color = Ink, fontSize = 12.sp) }
+        Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Box(
+                Modifier.size(60.dp, 26.dp).clip(RoundedCornerShape(4.dp)).background(TabFill)
+                    .clickable { importPicker.launch(arrayOf("application/json", "text/plain", "*/*")) },
+                contentAlignment = Alignment.Center,
+            ) { Text("Import", color = Ink, fontSize = 12.sp) }
+            Box(
+                Modifier.size(60.dp, 26.dp).clip(RoundedCornerShape(4.dp)).background(TabFill)
+                    .clickable { exportPicker.launch("gradients.gradient.json") },
+                contentAlignment = Alignment.Center,
+            ) { Text("Export", color = Ink, fontSize = 12.sp) }
+            Box(
+                Modifier.size(60.dp, 26.dp).clip(RoundedCornerShape(4.dp)).background(TabFill).clickable {
+                    if (editing != null) {
+                        vm.endGradientEdit()
+                    } else {
+                        vm.newGradient()
+                        vm.chooseGradientColours(vm.gradientIndex)
+                    }
+                },
+                contentAlignment = Alignment.Center,
+            ) { Text(if (editing != null) "Done" else "New", color = Ink, fontSize = 12.sp) }
+        }
     }
 }
 

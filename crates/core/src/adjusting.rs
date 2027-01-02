@@ -68,7 +68,10 @@ pub(crate) const STEP_GAP: std::time::Duration = std::time::Duration::from_milli
 enum Control {
     Amount,
     Hsb(usize),
+    Contrast,
     Balance(usize),
+    BalancePreserve,
+    ChromaAngle,
     /// A curve's point (its channel and place), put down or dragged; or one taken off.
     Curve(usize, usize),
     CurvePointOff,
@@ -95,7 +98,10 @@ impl Control {
             self,
             Control::Amount
                 | Control::Hsb(_)
+                | Control::Contrast
                 | Control::Balance(_)
+                | Control::BalancePreserve
+                | Control::ChromaAngle
                 | Control::Curve(..)
                 | Control::Noise(_)
                 | Control::Bloom(_)
@@ -111,7 +117,9 @@ impl Control {
 struct Values {
     amount: f32,
     hsb: [f32; 3],
+    contrast: f32,
     balance: [f32; 9],
+    balance_preserve: bool,
     curves: [Vec<(f32, f32)>; CURVES],
     gradient: usize,
     noise_kind: NoiseKind,
@@ -123,6 +131,7 @@ struct Values {
     chroma_kind: ChromaticKind,
     chroma: [[f32; 2]; 2],
     chroma_offset: (f32, f32),
+    chroma_angle: f32,
     glitch_kind: GlitchKind,
     glitch: [Vec<f32>; 4],
     motion: (f32, f32),
@@ -144,10 +153,14 @@ pub struct AdjustShown {
     pub preview: bool,
     /// Hue, saturation and brightness, each 0..1 (0.5 none).
     pub hsb: Vec<f32>,
+    /// Contrast, 0..1 (0.5 none).
+    pub contrast: f32,
     /// Colour balance: the tone shown (0 shadows, 1 midtones, 2 highlights) and its nine sliders,
     /// red, green and blue for each tone (0..1, 0.5 none).
     pub balance_tone: u32,
     pub balance: Vec<f32>,
+    /// Whether colour balance keeps the original brightness.
+    pub balance_preserve: bool,
     /// Curves: the channel shown (0 all, 1 red, 2 green, 3 blue) and each channel's points as
     /// x, y pairs (0..1).
     pub curve_channel: u32,
@@ -169,6 +182,8 @@ pub struct AdjustShown {
     pub chroma_kind: ChromaticKind,
     /// The chromatic kind shown's two sliders.
     pub chroma: Vec<f32>,
+    /// Displacing: the direction the offset turns, 0..1 (one full turn).
+    pub chroma_angle: f32,
     pub glitch_kind: GlitchKind,
     /// The glitch kind shown's sliders (0..1, or −1..1 for diverge's shifts; the last its zoom).
     pub glitch: Vec<f32>,
@@ -196,8 +211,10 @@ pub(crate) struct Adjusting {
     pencil: bool,
     preview: bool,
     hsb: [f32; 3],
+    contrast: f32,
     balance_tone: usize,
     balance: [f32; 9],
+    balance_preserve: bool,
     curve_channel: usize,
     curves: [Vec<(f32, f32)>; CURVES],
     curve_channels: usize,
@@ -214,6 +231,7 @@ pub(crate) struct Adjusting {
     /// Displacing: how far the fringes moved (window pixels), and from where this drag began.
     chroma_offset: (f32, f32),
     chroma_from: (f32, f32),
+    chroma_angle: f32,
     glitch_kind: GlitchKind,
     glitch: [Vec<f32>; 4],
     /// A motion blur's drag (window pixels), its way and length.
@@ -267,8 +285,10 @@ impl Default for Adjusting {
             pencil: false,
             preview: false,
             hsb: [0.5; 3],
+            contrast: 0.0,
             balance_tone: 1,
             balance: [0.5; 9],
+            balance_preserve: true,
             curve_channel: 0,
             curves: std::array::from_fn(|_| straight()),
             curve_channels: 4,
@@ -284,6 +304,7 @@ impl Default for Adjusting {
             chroma: [[0.0; 2]; 2],
             chroma_offset: (0.0, 0.0),
             chroma_from: (0.0, 0.0),
+            chroma_angle: 0.0,
             glitch_kind: GlitchKind::Artifact,
             glitch: glitch_defaults(),
             motion: (0.0, 0.0),
@@ -470,7 +491,9 @@ impl Adjusting {
         Values {
             amount: self.amount,
             hsb: self.hsb,
+            contrast: self.contrast,
             balance: self.balance,
+            balance_preserve: self.balance_preserve,
             curves: self.curves.clone(),
             gradient: self.gradient,
             noise_kind: self.noise_kind,
@@ -482,6 +505,7 @@ impl Adjusting {
             chroma_kind: self.chroma_kind,
             chroma: self.chroma,
             chroma_offset: self.chroma_offset,
+            chroma_angle: self.chroma_angle,
             glitch_kind: self.glitch_kind,
             glitch: self.glitch.clone(),
             motion: self.motion,
@@ -491,7 +515,9 @@ impl Adjusting {
     fn set_values(&mut self, v: Values) {
         self.amount = v.amount;
         self.hsb = v.hsb;
+        self.contrast = v.contrast;
         self.balance = v.balance;
+        self.balance_preserve = v.balance_preserve;
         self.curves = v.curves;
         self.gradient = v.gradient;
         self.noise_kind = v.noise_kind;
@@ -503,6 +529,7 @@ impl Adjusting {
         self.chroma_kind = v.chroma_kind;
         self.chroma = v.chroma;
         self.chroma_offset = v.chroma_offset;
+        self.chroma_angle = v.chroma_angle;
         self.glitch_kind = v.glitch_kind;
         self.glitch = v.glitch;
         self.motion = v.motion;
@@ -527,8 +554,8 @@ impl Adjusting {
 
     fn changed(&self) -> bool {
         match self.open {
-            Some(Adjustment::Hsb) => self.hsb.iter().any(|&v| v != 0.5),
-            Some(Adjustment::ColorBalance) => self.balance.iter().any(|&v| v != 0.5),
+            Some(Adjustment::Hsb) => self.hsb.iter().any(|&v| v != 0.5) || self.contrast != 0.0,
+            Some(Adjustment::ColorBalance) => self.balance.iter().any(|&v| v != 0.5) || !self.balance_preserve,
             Some(Adjustment::Curves) => self.curves.iter().any(|c| *c != straight()),
             Some(Adjustment::GradientMap | Adjustment::Plugin) => true,
             Some(Adjustment::PerspectiveBlur) => self.amount > 0.0 || !self.perspective_before.is_empty(),
@@ -543,8 +570,10 @@ impl Adjusting {
             pencil: self.pencil,
             preview: self.preview,
             hsb: self.hsb.to_vec(),
+            contrast: self.contrast,
             balance_tone: self.balance_tone as u32,
             balance: self.balance.to_vec(),
+            balance_preserve: self.balance_preserve,
             curve_channel: self.curve_channel as u32,
             curves: self.curves.iter().map(|c| c.iter().flat_map(|&(x, y)| [x, y]).collect()).collect(),
             curve_channels: self.curve_channels as u32,
@@ -557,6 +586,7 @@ impl Adjusting {
             halftone_kind: self.halftone_kind,
             chroma_kind: self.chroma_kind,
             chroma: self.chroma.get(self.chroma_kind as usize).map_or_else(Vec::new, |c| c.to_vec()),
+            chroma_angle: self.chroma_angle,
             glitch_kind: self.glitch_kind,
             glitch: self.glitch.get(self.glitch_kind as usize).cloned().unwrap_or_default(),
             liquify_kind: self.liquify_kind,
@@ -590,14 +620,14 @@ impl Adjusting {
 enum Redraw {
     None,
     Swipe(SwipeAdjustment, f32),
-    Hsb([f32; 3]),
-    Balance([f32; 9]),
+    Hsb([f32; 4]),
+    Balance([f32; 9], bool),
     Curves([Vec<f32>; CURVES]),
     Gradient(Vec<f32>, f32),
     Noise(NoiseKind, f32, [f32; 3], bool, bool),
     Bloom(f32, [f32; 3]),
     Halftone(HalftoneKind, f32),
-    Chroma(ChromaticKind, f32, (f32, f32), [f32; 2]),
+    Chroma(ChromaticKind, f32, (f32, f32), [f32; 2], f32),
     Glitch(GlitchKind, f32, Vec<f32>),
     Perspective(PerspectiveKind, f32, Option<[f32; 2]>, f32),
     /// A motion blur's drag (window pixels).
@@ -618,8 +648,8 @@ impl Adjusting {
                 self.perspective.origin.map(|o| [o.x, o.y]),
                 self.perspective.arrow,
             ),
-            Some(Adjustment::Hsb) => Redraw::Hsb(self.hsb),
-            Some(Adjustment::ColorBalance) => Redraw::Balance(self.balance),
+            Some(Adjustment::Hsb) => Redraw::Hsb([self.hsb[0], self.hsb[1], self.hsb[2], self.contrast]),
+            Some(Adjustment::ColorBalance) => Redraw::Balance(self.balance, self.balance_preserve),
             Some(Adjustment::Curves) => {
                 Redraw::Curves(self.curves.clone().map(|c| c.iter().flat_map(|&(x, y)| [x, y]).collect()))
             }
@@ -638,8 +668,15 @@ impl Adjusting {
             Some(Adjustment::ChromaticAberration) => {
                 let offset = if self.chroma_kind == ChromaticKind::Displace { self.chroma_offset } else { (0.0, 0.0) };
                 let values = self.chroma.get(self.chroma_kind as usize).copied().unwrap_or_default();
-                Redraw::Chroma(self.chroma_kind, a, offset, values)
+                Redraw::Chroma(self.chroma_kind, a, offset, values, self.chroma_angle)
             }
+            Some(Adjustment::GridLineArt) => Redraw::Swipe(SwipeAdjustment::GridLineArt, a),
+            Some(Adjustment::Grain) => Redraw::Swipe(SwipeAdjustment::Grain, a),
+            Some(Adjustment::FindEdges) => Redraw::Swipe(SwipeAdjustment::FindEdges, a),
+            Some(Adjustment::BrightnessToOpacity) => Redraw::Swipe(SwipeAdjustment::BrightnessToOpacity, a),
+            Some(Adjustment::Mosaic) => Redraw::Swipe(SwipeAdjustment::Mosaic, a),
+            Some(Adjustment::OilPaint) => Redraw::Swipe(SwipeAdjustment::OilPaint, a),
+            Some(Adjustment::Emboss) => Redraw::Swipe(SwipeAdjustment::Emboss, a),
             Some(Adjustment::Glitch) => Redraw::Glitch(
                 self.glitch_kind,
                 a,
@@ -768,11 +805,11 @@ impl CanvasSession {
         match redraw {
             Redraw::None => {}
             Redraw::Swipe(kind, amount) => self.adjust_swipe(kind, amount),
-            Redraw::Hsb([h, s, b]) => self.adjust_hsb(h, s, b),
-            Redraw::Balance(v) => {
+            Redraw::Hsb([h, s, b, c]) => self.adjust_hsb_contrast(h, s, b, c),
+            Redraw::Balance(v, preserve) => {
                 let v: Vec<f32> = v.iter().map(|x| (x - 0.5) * 2.0).collect();
                 let tone = |k: usize| v.get(k * 3..k * 3 + 3).map(<[f32]>::to_vec).unwrap_or_default();
-                self.adjust_color_balance(tone(0), tone(1), tone(2));
+                self.adjust_color_balance_keep(tone(0), tone(1), tone(2), preserve);
             }
             Redraw::Curves([all, red, green, blue, _]) => self.adjust_curves(all, red, green, blue),
             Redraw::Gradient(stops, amount) => self.adjust_gradient_map(stops, amount),
@@ -781,7 +818,9 @@ impl CanvasSession {
             }
             Redraw::Bloom(amount, [transition, size, burn]) => self.adjust_bloom(amount, transition, size, burn),
             Redraw::Halftone(kind, amount) => self.adjust_halftone(kind, amount),
-            Redraw::Chroma(kind, amount, (dx, dy), [a, b]) => self.adjust_chromatic(kind, amount, dx, dy, a, b),
+            Redraw::Chroma(kind, amount, (dx, dy), [a, b], angle) => {
+                self.adjust_chromatic_angle(kind, amount, dx, dy, a, b, angle)
+            }
             Redraw::Glitch(kind, amount, mut values) => {
                 let zoom = values.pop().unwrap_or(1.0);
                 self.adjust_glitch(kind, amount, values, zoom);
@@ -863,10 +902,13 @@ impl CanvasSession {
             a.pencil = adjustment == Adjustment::Clone;
             a.preview = false;
             a.hsb = [0.5; 3];
+            a.contrast = 0.0;
             a.balance = [0.5; 9];
+            a.balance_preserve = true;
             a.curves = std::array::from_fn(|_| straight());
             a.curve_channels = 4;
             a.chroma_offset = (0.0, 0.0);
+            a.chroma_angle = 0.0;
             a.motion = (0.0, 0.0);
             a.liquified = false;
             a.touched = false;
@@ -951,6 +993,30 @@ impl CanvasSession {
             let moved = a.hsb.iter().zip(&hsb).position(|(was, now)| was != now).unwrap_or(0);
             a.hsb = hsb;
             Control::Hsb(moved)
+        });
+    }
+
+    /// Contrast, 0..1 with 0.5 leaving the layer as it is.
+    pub fn adjustment_contrast(&self, value: f32) {
+        self.change_adjustment(|a, _| {
+            a.contrast = (value.clamp(0.0, 1.0) - 0.5) * 2.0;
+            Control::Contrast
+        });
+    }
+
+    /// Colour balance keeps (`on`) or drops the original brightness.
+    pub fn adjustment_balance_preserve(&self, on: bool) {
+        self.change_adjustment(|a, _| {
+            a.balance_preserve = on;
+            Control::BalancePreserve
+        });
+    }
+
+    /// Displacing: the direction the fringes move, 0..1 (one full turn).
+    pub fn adjustment_chroma_angle(&self, value: f32) {
+        self.change_adjustment(|a, _| {
+            a.chroma_angle = value.clamp(0.0, 1.0);
+            Control::ChromaAngle
         });
     }
 

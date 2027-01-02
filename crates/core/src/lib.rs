@@ -511,6 +511,14 @@ pub(crate) const SELECTION_TINT: [f32; 3] = [1.0 / 255.0, 120.0 / 255.0, 1.0];
 #[cfg_attr(not(target_os = "android"), allow(dead_code))]
 pub(crate) const SELECTION_FILL: [f32; 3] = [50.0 / 255.0, 117.0 / 255.0, 247.0 / 255.0];
 
+/// One step of the undo history, as its panel lists it.
+#[derive(Clone, Debug, PartialEq, uniffi::Record)]
+pub struct HistoryEntry {
+    pub name: String,
+    /// Still applied (else undone and waiting for redo).
+    pub done: bool,
+}
+
 /// One input sample in window pixels.
 #[derive(Clone, Copy, Debug, uniffi::Record)]
 pub struct PenSample {
@@ -5038,6 +5046,54 @@ impl CanvasSession {
     pub fn set_secondary_color(&self, r: f32, g: f32, b: f32) {
         let c = [r, g, b].map(|v| if v.is_finite() { v.clamp(0.0, 1.0) } else { 1.0 });
         self.shared.lock().secondary = c;
+    }
+
+    /// The undo history, oldest to newest: each step's name and whether it is applied.
+    pub fn history_entries(&self) -> Vec<HistoryEntry> {
+        self.shared
+            .lock()
+            .canvas
+            .as_deref()
+            .map(|c| {
+                c.history_entries()
+                    .into_iter()
+                    .map(|(name, done)| HistoryEntry { name: name.unwrap_or_else(|| "Edit".to_owned()), done })
+                    .collect()
+            })
+            .unwrap_or_default()
+    }
+
+    /// Goes to the history position with `keep` steps applied (0 is before the first step).
+    /// Returns whether the history moved.
+    pub fn history_jump(&self, keep: u32) -> bool {
+        let target = keep as usize;
+        let before = self.steps_ahead();
+        let mut moved = false;
+        for _ in 0..4096 {
+            let (undo, redo) = self.steps_ahead();
+            if undo == target {
+                break;
+            }
+            if undo > target {
+                let _ = self.undo_now();
+                if self.steps_ahead().0 >= undo {
+                    break;
+                }
+                moved = true;
+            } else if undo + redo > target {
+                let _ = self.redo_now();
+                if self.steps_ahead().0 <= undo {
+                    break;
+                }
+                moved = true;
+            } else {
+                break;
+            }
+        }
+        if moved {
+            self.note_step(trail::Act::Undo, before, Some("Undo history"));
+        }
+        moved
     }
 
     /// Undoes the last step; returns what it was called, if it was named.

@@ -1575,7 +1575,7 @@ fn transforms_and_adjustments_on_the_layer_worked_on_keep_the_caches() {
     // an adjustment on it, cancelled
     t.each(|_, canvas| {
         canvas.begin_transform(middle);
-        canvas.set_filter(Filter::Hsb { hue: 1.0, saturation: 0.5, brightness: 0.1 });
+        canvas.set_filter(Filter::Hsb { hue: 1.0, saturation: 0.5, brightness: 0.1, contrast: 0.0 });
     });
     t.same(&gpu, 2, "adjusted");
     assert!(t.canvases[0].composites_cached(), "kept while adjusting");
