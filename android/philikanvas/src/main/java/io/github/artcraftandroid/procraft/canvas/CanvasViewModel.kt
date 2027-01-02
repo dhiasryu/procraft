@@ -6709,6 +6709,94 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** While Repair asks before it starts. */
+    var repairAsking by mutableStateOf(false)
+        private set
+
+    /** How far Repair has come (0..1), while it runs. */
+    var repairShown by mutableStateOf<Float?>(null)
+        private set
+
+    @Volatile
+    private var repairCancelled = false
+
+    fun askRepair() {
+        val dir = artworkDir ?: return
+        if (!strokeLogReady() || File(dir, "timelapse/strokes.log").length() == 0L) {
+            showNotice("Repair needs a stroke log. Turn on \"Stroke log recording\" for this artwork.", warning = true)
+            return
+        }
+        repairAsking = true
+    }
+
+    fun cancelRepair() {
+        repairAsking = false
+        repairCancelled = true
+    }
+
+    /**
+     * Draws the artwork again from its stroke log into a new artwork beside it. The one open is
+     * never written over: what the log lacks would be lost.
+     */
+    fun repairArtwork() {
+        repairAsking = false
+        val s = session ?: return
+        val dir = artworkDir ?: return
+        if (repairShown != null || exportShown != null || timeLapseExporting) return
+        repairCancelled = false
+        repairShown = 0f
+        // (writes what the log still holds back)
+        s.strokeLogStrokes()
+        val name = s.name()
+        viewModelScope.launch {
+            val left = withContext(Dispatchers.IO) {
+                var made: File? = null
+                var kept = false
+                try {
+                    val replay = s.openStrokeReplay(File(dir, "timelapse/strokes.log").path)
+                        ?: return@withContext null
+                    replay.use {
+                        val parts = it.steps().toInt()
+                        if (parts == 0) return@withContext null
+                        var gone = 0
+                        while (gone < parts && !repairCancelled) {
+                            val next = it.advance((gone + maxOf(1, parts / 100)).toUInt()).toInt()
+                            if (next <= gone) break
+                            gone = next
+                            repairShown = gone.toFloat() / parts
+                        }
+                        if (repairCancelled) return@withContext null
+                        val copy = store.newFolder(dir.parentFile ?: store.root)
+                        made = copy
+                        it.saveArtwork(copy.path)
+                        // what the artwork keeps beside its layers
+                        for (extra in listOf("paper", "pixel-canvas")) {
+                            val from = File(dir, extra)
+                            if (from.isFile) from.copyTo(File(copy, extra), overwrite = true)
+                        }
+                        File(dir, "timelapse").takeIf { t -> t.isDirectory }?.copyRecursively(File(copy, "timelapse"), overwrite = true)
+                        store.rename(Artwork(copy, name, 0, 0, 0L), "$name (repaired)")
+                        kept = true
+                        it.leftOut().toInt()
+                    }
+                } catch (e: Exception) {
+                    AppLog.e(TAG, "repairing the artwork", e)
+                    null
+                } finally {
+                    if (!kept) made?.deleteRecursively()
+                }
+            }
+            repairShown = null
+            when {
+                repairCancelled -> {}
+                left == null -> showNotice("Couldn't repair this artwork from its stroke log.", warning = true)
+                left > 0 -> showNotice("Repaired copy saved to the gallery. $left steps couldn't be redrawn.", warning = true)
+                else -> showNotice("Repaired copy saved to the gallery")
+            }
+            refreshGallery()
+        }
+    }
+
     /** The stroke log's size as the menu shows it. */
     fun strokeLogSizeText(): String {
         val dir = artworkDir ?: return "-"

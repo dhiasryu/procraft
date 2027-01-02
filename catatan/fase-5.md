@@ -200,3 +200,9 @@
 - Keypad ukuran grid, keypad Buat Kanvas, dan keypad hex memakai warna yang sama.
 - Kode warna hex: tahan untuk Cut, Copy, Paste, Select all.
 - Belum dikompilasi lokal; cek di HP.
+
+## Repair (2027-01-02)
+
+- Pengaturan > Repair: tanya dulu, lalu gambar ulang dari log goresan ke **salinan baru** "(repaired)". Kanvas asli tidak ditimpa. Ada kartu progres "Repairing" dan Cancel.
+- Butuh "Stroke log recording" aktif. Yang tidak tercatat di log (mis. saat rekaman mati) tidak ada di salinan.
+- Belum dikompilasi lokal dan belum dicoba di HP.

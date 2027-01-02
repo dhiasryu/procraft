@@ -241,6 +241,25 @@ fun RecoveryProgress(progress: Float?, done: Boolean) = ProgressCard(
     progress?.let { CardShown(it, done, "Looking for lost or corrupted artworks") }, "Gallery Recovery", PcIcons.TabImport, null,
 )
 
+/** Repair: the question before it starts, then its card while the log is drawn again. */
+@Composable
+fun RepairAlerts(vm: io.github.artcraftandroid.procraft.canvas.CanvasViewModel) {
+    Alert(
+        if (vm.repairAsking) Unit else null,
+        title = { "Repair artwork?" },
+        message = {
+            "Use this only if the artwork looks wrong. It is drawn again from its stroke log into a new copy; " +
+                "this one stays as it is. Anything the log didn't record will be missing from the copy."
+        },
+        action = "Start",
+        onCancel = vm::cancelRepair,
+        onAction = { vm.repairArtwork() },
+        icon = PcIcons.Page,
+        destructive = false,
+    )
+    ProgressCard(vm.repairShown?.let { CardShown(it, false) }, "Repairing", PcIcons.TabImport, vm::cancelRepair)
+}
+
 @Composable
 private fun ProgressCard(shown: CardShown?, title: String, glyph: ImageVector, onCancel: (() -> Unit)?) {
     val last = remember { arrayOfNulls<CardShown>(1) }

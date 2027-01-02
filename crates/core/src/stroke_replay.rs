@@ -815,6 +815,11 @@ impl StrokeReplay {
         u32::try_from(replayer.parts_gone_through()).unwrap_or(u32::MAX)
     }
 
+    /// Saves the canvas as it is now into `dir`, as an artwork of its own (what Repair keeps).
+    pub fn save_artwork(&self, dir: String) -> Result<(), crate::MobileError> {
+        self.session.save(dir)
+    }
+
     /// The canvas as it is, no larger than `max_side` a side, without its private layers (premultiplied
     /// RGBA, rows top to bottom).
     pub fn picture(&self, max_side: u32) -> Option<ThumbnailImage> {

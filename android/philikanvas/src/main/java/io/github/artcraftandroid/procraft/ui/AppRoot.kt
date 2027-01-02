@@ -624,6 +624,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
             }
             ExportProgress(vm.exportShown, vm::cancelExport)
             ImportProgress(vm.importShown, vm::cancelImport)
+            RepairAlerts(vm)
             // a passing message goes in the band under the top bar, as what undo and redo did
             vm.message?.let { text ->
                 androidx.compose.runtime.LaunchedEffect(text) {
