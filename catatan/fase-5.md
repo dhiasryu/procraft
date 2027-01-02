@@ -182,3 +182,8 @@
 
 - Panel pratinjau disamakan dengan SS acuan: kotak abu 112dp, angka di pojok kiri atas, titik warna kuas; opacity/flow memudarkan titik. Tanpa judul dan kotak-kotak.
 - Panel pratinjau kini sebesar panel template; titik selebar ukuran kuas (kuas besar memenuhi kotak), juga saat menggeser opacity/flow.
+
+## Ikon aplikasi dari icon.png baru (2 Jan)
+
+- Semua ukuran `ic_launcher_foreground` dan `procraft_mark.png` dibuat ulang dari `icon.png` unggahan terbaru.
+- Di ikon launcher gambar dikecilkan ke 80 dari 108dp di atas warna latarnya, supaya bentuk bulat/kotak launcher tidak memotong. Atur `ART_DP` di `tools/app-icon/philikanvas-icon.py` kalau mau lebih besar atau kecil.
