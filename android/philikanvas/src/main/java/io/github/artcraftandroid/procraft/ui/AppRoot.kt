@@ -708,6 +708,9 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                 }
                 // slider panel popup on phones: the side bar (where it normally hangs) is hidden,
                 // so show it above the bottom bar instead
+                vm.sliderDrag?.let { which ->
+                    SliderPreview(vm, which, Modifier.align(Alignment.BottomCenter).offset(y = -(Pc.SliderHeight + 140.dp)))
+                }
                 vm.sliderPanel?.let { which ->
                     SliderPanel(vm, which, Modifier.align(Alignment.BottomCenter).offset(y = -(Pc.SliderHeight + 140.dp)))
                 }

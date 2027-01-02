@@ -173,3 +173,9 @@
 
 - Sebabnya: gambar bentuk kotak digambar lebih lebar dari capnya lalu dihaluskan. Cap `pixel_snap` sekarang dihitung kotak keras di shader (bit 25 `tip_kind`), tanpa membaca gambar bentuk.
 - Goresan yang sudah terlanjur pudar tidak berubah. Ada tes GPU di `crates/gpu/tests/canvas.rs`.
+
+## Slider ukuran dan opacity: pratinjau saat digeser (2 Jan)
+
+- Saat digeser: panel pratinjau (selebar panel template) menampilkan titik sebesar kuas, atau titik tembus pandang di atas kotak-kotak untuk opacity/flow. Hilang saat jari diangkat.
+- Panel template hanya muncul saat thumb S/O ditekan (tekan lagi untuk menutup); geser atau tahan-geser tidak lagi memunculkannya.
+- Belum di-compile di lokal dan belum dicoba di HP.

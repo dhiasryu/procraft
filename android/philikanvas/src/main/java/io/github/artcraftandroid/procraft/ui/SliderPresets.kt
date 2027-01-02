@@ -118,6 +118,65 @@ internal fun SliderPresetPanel(vm: CanvasViewModel, which: CanvasViewModel.Slide
     }
 }
 
+/** While a slider is dragged: a dot as big as the brush shows, or as see-through as it paints. */
+@Composable
+internal fun SliderPreview(vm: CanvasViewModel, which: CanvasViewModel.SliderPanel, modifier: Modifier) {
+    val size = which == CanvasViewModel.SliderPanel.SIZE
+    val flow = !size && vm.quickFlow
+    val value = if (size) vm.size else vm.quickValue
+    val shown = if (size) (vm.sizePixels(value) ?: sideSliderShownPercent(true, value)) else sideSliderShownPercent(false, value)
+    val title = when {
+        size -> "Size $shown"
+        flow -> "Flow $shown%"
+        else -> "Opacity $shown%"
+    }
+    val onScreen = androidx.compose.runtime.remember(vm.size) { vm.brushScreenDiameter() }
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    // the size: as many pixels across as the brush shows; the opacity: one size, easy to see
+    val diameter = with(density) { (if (size) onScreen else 80.dp.toPx()).coerceIn(3f, 140.dp.toPx()) }
+    val side = diameter.toInt().coerceAtLeast(2)
+    val stamp = androidx.compose.runtime.remember(vm.size, side) { vm.brushStamp(side) }
+    Column(modifier.width(PanelWidth).clip(RoundedCornerShape(topEnd = 8.dp, bottomEnd = 8.dp)).background(PanelFill)) {
+        Box(Modifier.fillMaxWidth().height(HeaderHeight), contentAlignment = Alignment.Center) {
+            Text(title, color = Ink, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+        }
+        androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(CellHeight * 3)) {
+            // squares behind the opacity, so how much shows through is seen
+            if (!size) {
+                val cell = 10.dp.toPx()
+                var y = 0f
+                var row = 0
+                while (y < this.size.height) {
+                    var x = 0f
+                    var column = 0
+                    while (x < this.size.width) {
+                        drawRect(
+                            if ((row + column) % 2 == 0) androidx.compose.ui.graphics.Color.White else androidx.compose.ui.graphics.Color(0xFFCCCCCC),
+                            androidx.compose.ui.geometry.Offset(x, y),
+                            androidx.compose.ui.geometry.Size(cell, cell),
+                        )
+                        x += cell
+                        column++
+                    }
+                    y += cell
+                    row++
+                }
+            }
+            val dot = (if (size) Ink else androidx.compose.ui.graphics.Color.Black)
+                .copy(alpha = if (size) 1f else value.coerceIn(0f, 1f))
+            if (stamp == null) {
+                drawCircle(dot, side / 2f, center)
+            } else {
+                drawImage(
+                    stamp,
+                    topLeft = androidx.compose.ui.geometry.Offset(center.x - side / 2f, center.y - side / 2f),
+                    colorFilter = ColorFilter.tint(dot),
+                )
+            }
+        }
+    }
+}
+
 @Composable
 private fun Arrow(glyph: String, onClick: () -> Unit) {
     Box(Modifier.size(28.dp).clickable(onClick = onClick), contentAlignment = Alignment.Center) {

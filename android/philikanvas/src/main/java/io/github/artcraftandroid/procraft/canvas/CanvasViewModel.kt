@@ -9293,6 +9293,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
      */
     var sliderPanel by mutableStateOf<SliderPanel?>(null)
 
+    /** The slider being dragged now: its preview shows while it is (and no longer). */
+    var sliderDrag by mutableStateOf<SliderPanel?>(null)
+
     /** Where the side bar and a slider's panel last were on the window (its own pixels, from its corner). */
     var sideBarOnWindow = androidx.compose.ui.geometry.Rect.Zero
     var sliderPanelOnWindow = androidx.compose.ui.geometry.Rect.Zero

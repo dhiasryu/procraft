@@ -358,6 +358,14 @@ fun PaintChrome(vm: CanvasViewModel, modifier: Modifier = Modifier) {
                 side = ArrowSide.LEFT,
             )
         }
+        // the preview while a slider is dragged, where its saved values' panel sits
+        vm.sliderDrag?.let { which ->
+            val below = if (which == CanvasViewModel.SliderPanel.SIZE) SeekFrame else 0.dp
+            SliderPreview(
+                vm, which,
+                Modifier.align(Alignment.BottomStart).offset(x = LeftWidth, y = -(BarBottomMargin + SeekPad + below)),
+            )
+        }
         // a slider's panel sits by its slider, its foot on the track's foot
         vm.sliderPanel?.let { which ->
             val below = if (which == CanvasViewModel.SliderPanel.SIZE) SeekFrame else 0.dp
@@ -580,7 +588,7 @@ private fun PaintLeftBar(vm: CanvasViewModel, shown: List<BarTool>, modifier: Mo
             BrushSlider(vm.size, vm::changeSize, Modifier, sliderHooks(vm, CanvasViewModel.SliderPanel.SIZE), vm.sizeNotches, SeekFrame - SeekPad, "S")
         }
         Box(Modifier.size(24.dp, SeekFrame).padding(bottom = SeekPad)) {
-            BrushSlider(vm.quickValue, vm::changeQuick, Modifier, if (vm.quickFlow) null else sliderHooks(vm, CanvasViewModel.SliderPanel.OPACITY), if (vm.quickFlow) emptyList() else vm.opacityNotches, SeekFrame - SeekPad, if (vm.quickFlow) "F" else "O")
+            BrushSlider(vm.quickValue, vm::changeQuick, Modifier, if (vm.quickFlow) flowPreview(vm) else sliderHooks(vm, CanvasViewModel.SliderPanel.OPACITY), if (vm.quickFlow) emptyList() else vm.opacityNotches, SeekFrame - SeekPad, if (vm.quickFlow) "F" else "O")
         }
     }
 }
@@ -741,4 +749,5 @@ private fun sliderHooks(vm: CanvasViewModel, which: CanvasViewModel.SliderPanel)
     show = { vm.sliderPanel = which },
     hide = { vm.sliderPanel = null },
     up = { vm.sliderPanel != null },
+    drag = { on -> vm.sliderDrag = if (on) which else null },
 )

@@ -6,7 +6,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.foundation.layout.wrapContentHeight
-import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -63,13 +62,11 @@ import androidx.compose.ui.unit.sp
 import io.github.artcraftandroid.procraft.canvas.CanvasViewModel
 import io.github.artcraftandroid.procraft.canvas.Panel
 import io.github.artcraftandroid.procraft.core.ShadowStep
-import io.github.artcraftandroid.procraft.core.SideSliderTap
 import io.github.artcraftandroid.procraft.core.ToolKind
 import io.github.artcraftandroid.procraft.core.sideSliderDragShare
 import io.github.artcraftandroid.procraft.core.sideSliderShownPercent
 import io.github.artcraftandroid.procraft.core.sideSliderDrags
 import io.github.artcraftandroid.procraft.core.sideSliderLand
-import io.github.artcraftandroid.procraft.core.sideSliderLift
 import io.github.artcraftandroid.procraft.core.sideThumbShadow
 
 private val SliderLeft = 5.dp
@@ -504,8 +501,12 @@ fun SideBar(
                 },
             )
         }
-        BrushSlider(vm.quickValue, vm::changeQuick, Modifier.offset(x(SliderLeft, Pc.SliderWidth), opacityTop).then(track?.let { rememberFrost(Pc.SliderCorner, it) } ?: Modifier), if (vm.quickFlow) null else panel(vm, CanvasViewModel.SliderPanel.OPACITY), if (vm.quickFlow) emptyList() else vm.opacityNotches, trackHeight)
+        BrushSlider(vm.quickValue, vm::changeQuick, Modifier.offset(x(SliderLeft, Pc.SliderWidth), opacityTop).then(track?.let { rememberFrost(Pc.SliderCorner, it) } ?: Modifier), if (vm.quickFlow) flowPreview(vm) else panel(vm, CanvasViewModel.SliderPanel.OPACITY), if (vm.quickFlow) emptyList() else vm.opacityNotches, trackHeight)
         // beside the slider it belongs to, a little above it, outside the bar
+        vm.sliderDrag?.let { which ->
+            val top = if (which == CanvasViewModel.SliderPanel.SIZE) SizeTrackTop else opacityTop
+            SliderPreview(vm, which, Modifier.offset(x(SliderLeft + Pc.SliderWidth + SliderPanelGap, SliderPanelSide), top - SliderPanelRise))
+        }
         vm.sliderPanel?.let { which ->
             val top = if (which == CanvasViewModel.SliderPanel.SIZE) SizeTrackTop else opacityTop
             SliderPanel(vm, which, Modifier.offset(x(SliderLeft + Pc.SliderWidth + SliderPanelGap, SliderPanelSide), top - SliderPanelRise))
@@ -532,12 +533,21 @@ private fun SideButton(icon: ImageVector, label: String, enabled: Boolean, modif
  * What a slider does with its panel: [show] it (dragged or held, it comes up and stays up when the
  * slider is let go, for its + to be tapped), [hide] it, and whether a slider's panel is [up].
  */
-class SliderPanelHooks(val show: () -> Unit, val hide: () -> Unit, val up: () -> Boolean)
+class SliderPanelHooks(val show: () -> Unit, val hide: () -> Unit, val up: () -> Boolean, val drag: (Boolean) -> Unit)
 
 private fun panel(vm: CanvasViewModel, which: CanvasViewModel.SliderPanel) = SliderPanelHooks(
     show = { vm.sliderPanel = which },
     hide = { vm.sliderPanel = null },
     up = { vm.sliderPanel != null },
+    drag = { on -> vm.sliderDrag = if (on) which else null },
+)
+
+/** The flow slider: a preview while dragged, no saved values. */
+internal fun flowPreview(vm: CanvasViewModel) = SliderPanelHooks(
+    show = {},
+    hide = { vm.sliderPanel = null },
+    up = { false },
+    drag = { on -> vm.sliderDrag = if (on) CanvasViewModel.SliderPanel.OPACITY else null },
 )
 
 private val SliderPanelSide = 190.dp
@@ -619,9 +629,9 @@ internal fun SliderPanel(vm: CanvasViewModel, which: CanvasViewModel.SliderPanel
  * An upright slider, 1 at the top, as the core's side slider rules say: a touch landing well off
  * the thumb takes it there at once (and its [panel] away), the pen's from closer by than a
  * finger's; one gone a few points along drags it from there, finer the farther out to the side the
- * finger goes, and so does one that lands on or near the thumb, from where the thumb is. Dragged
- * or held still, its panel comes up, and stays up when the finger lifts; its thumb tapped quickly
- * brings the panel up, or takes it away. Its [notches] (saved values) show as marks on the track;
+ * finger goes, and so does one that lands on or near the thumb, from where the thumb is. While it
+ * is dragged a preview shows; its saved values come up only for a press on the thumb, and go at
+ * the next. Its [notches] (saved values) show as marks on the track;
  * a value dragged near one is pulled onto it, and a touch landing on one goes there. On a notch,
  * the thumb shows a blue bar.
  */
@@ -669,10 +679,7 @@ fun BrushSlider(value: Float, onChange: (Float) -> Unit, modifier: Modifier = Mo
                     }
                     val jumped = landed != null
                     var last = down.position.y
-                    var lastAt = down.position
-                    var liftedAt = down.uptimeMillis
                     var dragged = false
-                    var held = false
                     var lifted = false
                     // the system took the touch back (the pen coming near takes the screen from a
                     // finger): it wasn't lifted, so the panel stays up for the pen to tap its +
@@ -681,9 +688,7 @@ fun BrushSlider(value: Float, onChange: (Float) -> Unit, modifier: Modifier = Mo
                     // pen hovering in) isn't this touch's.
                     suspend fun AwaitPointerEventScope.follow(): Boolean {
                         val c = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: return true
-                        lastAt = c.position
                         if (!c.pressed) {
-                            liftedAt = c.uptimeMillis
                             // a cancelled touch ends already consumed; a lift doesn't
                             taken = c.isConsumed
                             return false
@@ -692,7 +697,8 @@ fun BrushSlider(value: Float, onChange: (Float) -> Unit, modifier: Modifier = Mo
                         // it landed (a finger's wobble as it taps moves nothing)
                         if (!dragged && sideSliderDrags((c.position.y - down.position.y).toDp().value)) {
                             dragged = true
-                            hooks?.show()
+                            hooks?.hide()
+                            hooks?.drag?.invoke(true)
                         }
                         val dy = c.position.y - last
                         if (dragged && dy != 0f) {
@@ -705,27 +711,15 @@ fun BrushSlider(value: Float, onChange: (Float) -> Unit, modifier: Modifier = Mo
                         c.consume()
                         return true
                     }
-                    withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
-                        while (!lifted && !dragged) lifted = !follow()
+                    try {
+                        while (!lifted) lifted = !follow()
+                    } finally {
+                        hooks?.drag?.invoke(false)
                     }
-                    // held still: the panel comes up
-                    if (!lifted && !dragged) {
-                        held = true
-                        hooks?.show()
-                    }
-                    while (!lifted) lifted = !follow()
-                    // let go, the panel stays up for its + (and so does it for a touch the pen took)
-                    if (taken) {
-                        hooks?.show()
-                    } else if (!held) {
-                        // a quick tap on the thumb brings the panel up or takes it away (a jump
-                        // was done as it landed)
-                        val seconds = (liftedAt - down.uptimeMillis) / 1000.0
-                        when (sideSliderLift(valueAt(lastAt.y), from, reach, jumped, dragged, seconds, panelWasUp)) {
-                            is SideSliderTap.Panel -> hooks?.show()
-                            is SideSliderTap.ClosePanel -> hooks?.hide()
-                            else -> Unit
-                        }
+                    // the saved values come up only for a press on the thumb (the S or O), and go at
+                    // the next one
+                    if (!taken && !dragged && !jumped) {
+                        if (panelWasUp) hooks?.hide() else hooks?.show()
                     }
                 }
             }
@@ -954,7 +948,7 @@ fun PhoneActionButtons(vm: CanvasViewModel) {
 @Composable
 fun PhoneSideControls(vm: CanvasViewModel) {
     BrushSlider(vm.size, vm::changeSize, Modifier, panel(vm, CanvasViewModel.SliderPanel.SIZE), vm.sizeNotches)
-    BrushSlider(vm.quickValue, vm::changeQuick, Modifier, if (vm.quickFlow) null else panel(vm, CanvasViewModel.SliderPanel.OPACITY), if (vm.quickFlow) emptyList() else vm.opacityNotches)
+    BrushSlider(vm.quickValue, vm::changeQuick, Modifier, if (vm.quickFlow) flowPreview(vm) else panel(vm, CanvasViewModel.SliderPanel.OPACITY), if (vm.quickFlow) emptyList() else vm.opacityNotches)
     SideButton(PcIcons.Undo, "Undo", vm.canUndo, Modifier, repeats = true) { vm.undo() }
     SideButton(PcIcons.Redo, "Redo", vm.canRedo, Modifier, repeats = true) { vm.redo() }
 }
