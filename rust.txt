@@ -1,35 +1,25 @@
-run 9  commit 5c9d2bd8d16ffd67299a9b7162268a9c73948597  branch Philia-kanvas-New-UI
+run 11  commit b9c42b78ae93a65b85dc7d2fc5e7c6fcb1edfc9a  branch Philia-kanvas-New-UI
 ===== fmt
 ===== clippy
 error: using `chunks_exact_mut` with a constant chunk size
-  --> crates/core/src/open_memory_tests.rs:21:22
-   |
-21 |     for (i, p) in px.chunks_exact_mut(4).enumerate() {
-   |                      ^^^^^^^^^^^^^^^^^^^ help: consider using `as_chunks_mut` instead: `as_chunks_mut::<4>().0.iter_mut()`
-   |
-   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#chunks_exact_to_as_chunks
-   = note: `-D clippy::chunks-exact-to-as-chunks` implied by `-D warnings`
-   = help: to override `-D warnings` add `#[allow(clippy::chunks_exact_to_as_chunks)]`
---
-error: manual implementation of `.is_multiple_of()`
-  --> crates/core/src/open_memory_tests.rs:23:12
-   |
-23 |         if (x / 16 + y / 16 + k) % 3 != 0 {
-   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: replace with: `!(x / 16 + y / 16 + k).is_multiple_of(3)`
-   |
-   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#manual_is_multiple_of
-   = note: `-D clippy::manual-is-multiple-of` implied by `-D warnings`
-   = help: to override `-D warnings` add `#[allow(clippy::manual_is_multiple_of)]`
---
-error: accessing last element with `cut.get(cut.len() - 1)`
-   --> crates/core/src/stroke_replay.rs:998:20
+   --> crates/engine/src/layer3d.rs:178:36
     |
-998 |         assert_eq!(cut.get(cut.len() - 1), Some(&1));
-    |                    ^^^^^^^^^^^^^^^^^^^^^^ help: try: `cut.last()`
+178 |             for (i, pixel) in rows.chunks_exact_mut(4).enumerate() {
+    |                                    ^^^^^^^^^^^^^^^^^^^ help: consider using `as_chunks_mut` instead: `as_chunks_mut::<4>().0.iter_mut()`
     |
-    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#get_last_with_len
-    = note: `-D clippy::get-last-with-len` implied by `-D warnings`
-    = help: to override `-D warnings` add `#[allow(clippy::get_last_with_len)]`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#chunks_exact_to_as_chunks
+    = note: `-D clippy::chunks-exact-to-as-chunks` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::chunks_exact_to_as_chunks)]`
 --
-error: could not compile `procraft-core` (lib test) due to 3 previous errors
+error: could not compile `procraft-engine` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: using `chunks_exact` with a constant chunk size
+   --> crates/engine/src/layer3d.rs:326:33
+    |
+326 |         for (row, line) in part.chunks_exact(80 * 4).enumerate() {
+    |                                 ^^^^^^^^^^^^^^^^^^^^ help: consider using `as_chunks` instead: `as_chunks::<{ 80 * 4 }>().0.iter()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#chunks_exact_to_as_chunks
+
+error: could not compile `procraft-engine` (lib test) due to 2 previous errors
 ===== test
