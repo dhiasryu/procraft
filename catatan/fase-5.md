@@ -193,3 +193,10 @@
 - Buat Kanvas: lima kertas kini berfungsi. Nomornya disimpan di berkas `paper` di folder karya; tile 256 px ada di `assets/paper` (dibuat dari `apk-artwork/assets/paper`).
 - Engine yang sudah ada (`CanvasPaper`): kuat 0,35, skala 2, kedalaman 0,12. Kertas dari plugin menutupinya.
 - Belum: ganti kertas setelah kanvas dibuat; kertas di replay timelapse; belum dicek apakah ikut di hasil ekspor. Belum di-compile di lokal dan belum dicoba di HP.
+
+## Panel angka dan menu kode warna (2027-01-02)
+
+- Panel angka parameter (pil persen/angka) dipasang di bawah atau atas pil, selalu di dalam layar (`InsideWindow`). Warna ikut tema terang/gelap, aksen pink, ada kolom angka dan tombol Done.
+- Keypad ukuran grid, keypad Buat Kanvas, dan keypad hex memakai warna yang sama.
+- Kode warna hex: tahan untuk Cut, Copy, Paste, Select all.
+- Belum dikompilasi lokal; cek di HP.

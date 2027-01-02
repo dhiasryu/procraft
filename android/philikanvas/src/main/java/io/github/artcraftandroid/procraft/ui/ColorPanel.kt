@@ -1,5 +1,7 @@
 package io.github.artcraftandroid.procraft.ui
 
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.draw.shadow
 import android.graphics.BlurMaskFilter
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
@@ -2022,25 +2024,67 @@ private fun ValueRow(letter: String, value: Float, colours: List<Color>, shown: 
  * The colour as a hex code: a tap opens the hex keypad beside the panel, and the code typed on it
  * (six digits) sets the colour.
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun HexRow(rgb: Int, fill: Color = Pc.HexRow, field: Color = Pc.HexField, top: Dp = 6.dp, height: Dp = 44.dp, onSet: (Int) -> Unit) {
     // the digits typed since the keypad opened; null while it is shut
     var typed by remember { mutableStateOf<String?>(null) }
+    // the long-press menu, whether the code is selected in it, and whether it was cut away
+    var menu by remember { mutableStateOf(false) }
+    var selected by remember { mutableStateOf(false) }
+    var cut by remember { mutableStateOf(false) }
+    val clipboard = LocalClipboardManager.current
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val code = "#" + (typed?.takeIf { it.isNotEmpty() } ?: if (cut) "" else "%06X".format(rgb))
+    fun shut() {
+        menu = false
+        selected = false
+    }
     Box(Modifier.padding(top = top).fillMaxWidth().height(height).clip(RoundedCornerShape(10.dp)).background(fill)) {
         Text("Hexadecimal", color = Pc.PanelTitle, fontSize = 16.sp, modifier = Modifier.align(Alignment.CenterStart).padding(start = 13.dp))
         val editing = typed != null
         Box(
             Modifier.align(Alignment.CenterEnd).padding(end = 8.dp).size(84.5.dp, 28.dp).clip(RoundedCornerShape(7.dp)).background(field)
-                .then(if (editing) Modifier.border(1.dp, Pc.Accent, RoundedCornerShape(7.dp)) else Modifier)
-                .clickable { typed = "" },
+                .then(if (editing || menu) Modifier.border(1.dp, Pc.Accent, RoundedCornerShape(7.dp)) else Modifier)
+                .combinedClickable(onLongClick = { typed = null; cut = false; menu = true }) {
+                    typed = ""
+                    cut = false
+                },
             contentAlignment = Alignment.Center,
         ) {
-            Text("#" + (typed?.takeIf { it.isNotEmpty() } ?: "%06X".format(rgb)), color = Pc.PanelTitle, fontSize = 14.sp, maxLines = 1)
+            Text(code, color = if (selected) Color.White else Pc.PanelTitle, fontSize = 14.sp, maxLines = 1, modifier = Modifier.background(if (selected) Pc.Accent else Color.Transparent))
+            if (menu) {
+                val place = with(LocalDensity.current) { remember(this) { InsideWindow(8.dp.roundToPx(), 8.dp.roundToPx(), above = true) } }
+                PcPopup(popupPositionProvider = place, onDismissRequest = { shut() }, properties = PopupProperties(focusable = true)) {
+                    HexMenu(
+                        onCut = {
+                            clipboard.setText(androidx.compose.ui.text.AnnotatedString("#%06X".format(rgb)))
+                            shut()
+                            cut = true
+                            typed = ""
+                        },
+                        onCopy = {
+                            clipboard.setText(androidx.compose.ui.text.AnnotatedString("#%06X".format(rgb)))
+                            shut()
+                        },
+                        onPaste = {
+                            val colour = pastedColour(clipboard.getText()?.text)
+                            shut()
+                            if (colour != null) {
+                                onSet(colour)
+                            } else {
+                                android.widget.Toast.makeText(context, "No color code to paste", android.widget.Toast.LENGTH_SHORT).show()
+                            }
+                        },
+                        onSelectAll = { selected = true },
+                    )
+                }
+            }
         }
         if (editing) {
             // beside the panel, its middle level with this row
             val gap = with(LocalDensity.current) { HexPadGap.roundToPx() }
-            PcPopup(popupPositionProvider = remember(gap) { BesidePanel(gap) }, onDismissRequest = { typed = null }, properties = PopupProperties(focusable = true)) {
+            PcPopup(popupPositionProvider = remember(gap) { BesidePanel(gap) }, onDismissRequest = { typed = null; cut = false }, properties = PopupProperties(focusable = true)) {
                 HexPad(
                     onKey = { c ->
                         // a seventh digit starts a new code
@@ -2050,6 +2094,31 @@ private fun HexRow(rgb: Int, fill: Color = Pc.HexRow, field: Color = Pc.HexField
                     },
                     onBack = { typed = typed?.dropLast(1) },
                 )
+            }
+        }
+    }
+}
+
+/** The colour in [text]: six hex digits, or three, with or without "#" or "0x" before them. */
+private fun pastedColour(text: String?): Int? {
+    val digits = text?.trim()?.removePrefix("#")?.removePrefix("0x") ?: return null
+    if (digits.any { it.digitToIntOrNull(16) == null }) return null
+    val six = when (digits.length) {
+        6 -> digits
+        3 -> digits.map { "$it$it" }.joinToString("")
+        else -> return null
+    }
+    return six.toIntOrNull(16)
+}
+
+/** The hex code's long-press menu. */
+@Composable
+private fun HexMenu(onCut: () -> Unit, onCopy: () -> Unit, onPaste: () -> Unit, onSelectAll: () -> Unit) {
+    val shape = RoundedCornerShape(12.dp)
+    Row(Modifier.shadow(12.dp, shape).clip(shape).background(Pc.PopoverFill).border(1.dp, Pc.GlassMenuEdge, shape)) {
+        for ((label, act) in listOf("Cut" to onCut, "Copy" to onCopy, "Paste" to onPaste, "Select all" to onSelectAll)) {
+            Box(Modifier.height(40.dp).clickable(onClick = act).padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
+                Text(label, color = Pc.PanelTitle, fontSize = 14.sp, maxLines = 1)
             }
         }
     }
@@ -2107,12 +2176,12 @@ private fun HexKey(modifier: Modifier, onClick: () -> Unit, label: @Composable (
     ) { label() }
 }
 
-private val HexPadFill = Color(0xFF616161)
-private val HexPadEdge = Color(0xFF262626)
-private val HexKeyFill = Color(0xFF6C6C6C)
-private val HexKeyHeld = Color(0xFF8A8A8A)
-private val HexKeyInk = Color(0xFFEEEEEE)
-private val HexBackInk = Color(0xFFBABABA)
+private val HexPadFill get() = Pc.PopoverFill
+private val HexPadEdge get() = Pc.GlassMenuEdge
+private val HexKeyFill get() = Pc.HexField
+private val HexKeyHeld get() = Pc.Accent
+private val HexKeyInk get() = Pc.PanelTitle
+private val HexBackInk get() = Pc.PanelTitle
 
 /** The colour at [t] (0..1) along evenly spaced [colours]. */
 private fun colourAlong(colours: List<Color>, t: Float): Color {

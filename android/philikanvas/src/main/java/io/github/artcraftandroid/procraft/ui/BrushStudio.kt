@@ -1,5 +1,7 @@
 package io.github.artcraftandroid.procraft.ui
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -1268,21 +1270,20 @@ internal fun StudioSlider(
     // a tap on the value types it on a keypad beside it (the pill blue meanwhile)
     val typed = typedNumber(shown, most)
     var typing by remember { mutableStateOf(false) }
-    var pill by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
     Column(Modifier.fillMaxWidth().height(55.dp)) {
         // the name and value 2 below the top half's middle
         Row(Modifier.offset(y = 2.dp).fillMaxWidth().height(28.dp).padding(start = 10.dp, end = 3.5.dp), verticalAlignment = Alignment.CenterVertically) {
             FittedLabel(label, Modifier.weight(1f).padding(end = 12.dp))
             // as wide as its words need, 13 either side, and never narrower than 73
             Box(
-                Modifier.height(28.dp).widthIn(min = 73.dp).onGloballyPositioned { pill = it.boundsInWindow() }.clip(RoundedCornerShape(14.dp))
+                Modifier.height(28.dp).widthIn(min = 73.dp).clip(RoundedCornerShape(14.dp))
                     .background(if (typing) Pc.Accent else if (enabled) StudioPill else StudioPillOff)
                     .then(if (enabled) Modifier.tap { typing = true } else Modifier)
                     .padding(horizontal = 13.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(shownValue(value, shown, most), color = if (typing) Color.White else if (enabled) StudioLabel else StudioValueOff, fontSize = 16.sp, maxLines = 1, softWrap = false)
-                if (typing) SliderKeypad(label, pill, typed, { change(it) }, extras) { typing = false }
+                if (typing) SliderKeypad(label, typed, { change(it) }, extras) { typing = false }
             }
         }
         Box(
@@ -1355,29 +1356,18 @@ private fun typedNumber(shown: Shown, most: Float): Typed = when (shown) {
     Shown.SIZE -> Typed((most * 100f).roundToInt(), false) { n -> ((n / 100f) / most.coerceAtLeast(1e-3f)).coerceIn(0f, 1f).toDouble().pow(1.0 / 2.2).toFloat() }
 }
 
-/** The keypad of a slider's value pill, for sliders drawn elsewhere (the brush settings panel); [pill] is the pill's bounds in the window. */
+/** The keypad of a slider's value pill, for sliders drawn elsewhere (the brush settings panel); it belongs inside the pill's box. */
 @Composable
-internal fun PillKeypad(label: String, pill: androidx.compose.ui.geometry.Rect, shown: Shown, most: Float, extras: KeypadExtras?, onChange: (Float) -> Unit, onDismiss: () -> Unit) {
-    SliderKeypad(label, pill, typedNumber(shown, most), onChange, extras, onDismiss)
+internal fun PillKeypad(label: String, shown: Shown, most: Float, extras: KeypadExtras?, onChange: (Float) -> Unit, onDismiss: () -> Unit) {
+    SliderKeypad(label, typedNumber(shown, most), onChange, extras, onDismiss)
 }
 
-private val KeypadFill get() = if (Pc.light) Color(0xFFD5D5D5) else Color(0xFF2E2E2E)
-private val KeypadKey get() = if (Pc.light) Color(0xFFE6E6E6) else Color(0xFF3C3C3C)
-private val KeypadInk get() = if (Pc.light) Color(0xFF1D1D1D) else Color(0xFFEDEDED)
+private val KeypadFill get() = Pc.PopoverFill
+private val KeypadKey get() = Pc.HexField
+private val KeypadInk get() = Pc.PanelTitle
 private val KeypadWidth = 275.dp
-private val KeypadHeight = 360.dp
-/**
- * With pages to choose between, the tabs under the title push the keys down, 64 tall: the popover
- * is 410 tall with two tabs, 386 with three (as measured).
- */
-private fun keypadHeight(tabs: Int) = when (tabs) {
-    1 -> KeypadHeight
-    2 -> 410.dp
-    else -> 386.dp
-}
-private fun keypadKeyHeight(tabs: Int) = if (tabs > 1) 64.dp else 66.dp
 private val KeypadTabs get() = if (Pc.light) Color(0xFFC1C1C1) else Color(0xFF3A3A3A)
-private val KeypadTabChosen = Color(0xFF0A8CFD)
+private val KeypadTabChosen get() = Pc.Accent
 private val KeypadTabInk get() = if (Pc.light) Color(0xFF393939) else Color(0xFFDDDDDD)
 private val KeypadGraph get() = if (Pc.light) Color(0xFFE2E2E2) else Color(0xFF333333)
 private val KeypadGraphEdge get() = if (Pc.light) Color(0xFF999999) else Color(0xFF6A6A6A)
@@ -1388,16 +1378,14 @@ private val KeypadSwitchOff get() = if (Pc.light) Color(0xFFC2C1C5) else Color(0
 private enum class KeypadPage { NUMERIC, PRESSURE, TILT }
 
 /**
- * A slider's keypad, a light popover to the right of its value ([pill], window pixels), its arrow
- * at the value: the slider's name, then 7 8 9 / 4 5 6 / 1 2 3 / 0 and backspace (81 x 66 keys),
- * "-" 0 and backspace for a value that may be negative. Each key sets the value at once: the digits
- * typed so far are the number (beyond the most, the most); "-" makes it negative; backspace takes
- * the last one off (none left: nothing).
+ * A slider's keypad, a panel under (or over) the value it was opened from, always inside the
+ * window: the slider's name and the number typed, then 7 8 9 / 4 5 6 / 1 2 3 / 0 and backspace,
+ * "-" for a value that may be negative, and Done. Each key sets the value at once: the digits
+ * typed so far are the number (beyond the most, the most); backspace takes the last one off.
  */
 @Composable
 private fun SliderKeypad(
     title: String,
-    pill: androidx.compose.ui.geometry.Rect,
     typed: Typed,
     onValue: (Float) -> Unit,
     extras: KeypadExtras?,
@@ -1410,7 +1398,6 @@ private fun SliderKeypad(
         if (extras?.tilt == true) add(KeypadPage.TILT)
     }
     var page by remember { mutableStateOf(KeypadPage.NUMERIC) }
-    val height = keypadHeight(pages.size)
     var text by remember { mutableStateOf("") }
     fun type(next: String) {
         // a sign alone waits for its digits
@@ -1422,40 +1409,54 @@ private fun SliderKeypad(
         text = if (next.isEmpty()) "" else n.toString()
         onValue(typed.toValue(n))
     }
-    val density = LocalDensity.current
-    val screen = with(density) { androidx.compose.ui.platform.LocalView.current.rootView.height.toDp() }
-    val (top, arrowAt) = with(density) {
-        val middle = (pill.top + pill.height / 2f).toDp()
-        val top = (middle - height / 2).coerceIn(2.dp, (screen - height - 2.dp).coerceAtLeast(2.dp))
-        top to (middle - top)
-    }
-    // the arrow's tip a little into the pill, the body 3 past its end
-    val offset = with(density) { androidx.compose.ui.unit.IntOffset((pill.width - (Pc.ArrowHeight - 3.dp).toPx()).roundToInt(), (top.toPx() - pill.top).roundToInt()) }
+    val place = with(LocalDensity.current) { remember(this) { InsideWindow(6.dp.roundToPx(), 8.dp.roundToPx()) } }
+    val tallest = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp - 16).coerceAtLeast(200).dp
     PcPopup(
-        offset = offset,
+        popupPositionProvider = place,
         onDismissRequest = onDismiss,
-        properties = androidx.compose.ui.window.PopupProperties(focusable = true, clippingEnabled = false),
+        properties = androidx.compose.ui.window.PopupProperties(focusable = true),
     ) {
-        Popover(KeypadWidth, arrowAt, Modifier.height(height), fill = KeypadFill, corner = 22.dp, side = ArrowSide.LEFT) {
-            Text(title, color = KeypadInk, fontSize = 22.sp, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.padding(start = 25.dp, top = 19.dp).height(if (pages.size > 1) 43.dp else 51.dp))
+        val shape = RoundedCornerShape(22.dp)
+        Column(
+            Modifier.width(KeypadWidth).heightIn(max = tallest).shadow(16.dp, shape).clip(shape).background(KeypadFill)
+                .border(1.dp, Pc.GlassMenuEdge, shape)
+                // a page with a curve to draw on scrolls only where the window is too short for it
+                .verticalScroll(rememberScrollState()).padding(bottom = 12.dp),
+        ) {
+            Row(Modifier.fillMaxWidth().height(52.dp).padding(start = 16.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(title, color = KeypadInk, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f))
+                if (page == KeypadPage.NUMERIC) {
+                    Box(
+                        Modifier.size(84.dp, 32.dp).clip(RoundedCornerShape(8.dp)).background(KeypadKey).border(1.dp, Pc.Accent, RoundedCornerShape(8.dp)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(text.ifEmpty { "–" }, color = KeypadInk, fontSize = 16.sp, maxLines = 1)
+                    }
+                }
+            }
             if (pages.size > 1) {
                 KeypadTabRow(pages, page) { page = it }
                 Spacer(Modifier.height(12.dp))
             }
             when (page) {
                 KeypadPage.NUMERIC -> Column(Modifier.padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    val keyHeight = keypadKeyHeight(pages.size)
                     for (row in listOf(listOf("7", "8", "9"), listOf("4", "5", "6"), listOf("1", "2", "3"))) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { for (k in row) KeypadKey(k, 81.dp, keyHeight) { type(text + k) } }
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { for (k in row) KeypadKey(k, 81.dp) { type(text + k) } }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         if (typed.signed) {
-                            KeypadKey("-", 81.dp, keyHeight) { type(if (text.startsWith("-")) text.drop(1) else "-$text") }
-                            KeypadKey("0", 81.dp, keyHeight) { type(text + "0") }
+                            KeypadKey("-", 81.dp) { type(if (text.startsWith("-")) text.drop(1) else "-$text") }
+                            KeypadKey("0", 81.dp) { type(text + "0") }
                         } else {
-                            KeypadKey("0", 166.dp, keyHeight) { type(text + "0") }
+                            KeypadKey("0", 166.dp) { type(text + "0") }
                         }
-                        KeypadKey("⌫", 81.dp, keyHeight) { type(text.dropLast(1)) }
+                        KeypadKey("⌫", 81.dp) { type(text.dropLast(1)) }
+                    }
+                    Box(
+                        Modifier.padding(top = 3.dp).size(251.dp, 40.dp).clip(RoundedCornerShape(12.dp)).background(Pc.Accent).tap(onClick = onDismiss),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("Done", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
                 KeypadPage.PRESSURE -> if (extras != null) KeypadPressure(extras)
@@ -1547,12 +1548,12 @@ private fun KeypadTilt(extras: KeypadExtras) {
 }
 
 @Composable
-private fun KeypadKey(label: String, width: Dp, height: Dp = 66.dp, onClick: () -> Unit) {
+private fun KeypadKey(label: String, width: Dp, height: Dp = 50.dp, onClick: () -> Unit) {
     Box(Modifier.size(width, height).clip(RoundedCornerShape(12.dp)).background(KeypadKey).tap(onClick = onClick), contentAlignment = Alignment.Center) {
         if (label == "⌫") {
             Icon(PcIcons.Backspace, contentDescription = "Back space", tint = KeypadInk, modifier = Modifier.size(26.dp))
         } else {
-            Text(label, color = KeypadInk, fontSize = 29.sp)
+            Text(label, color = KeypadInk, fontSize = 22.sp)
         }
     }
 }

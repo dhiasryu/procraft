@@ -68,12 +68,12 @@ private val GuideNodeTurn = Color(0xFF30D158)
  * the digits #525252; over the white canvas #2E2E30, #38383A, #59595B). Light, as Custom Canvas's,
  * and opaque.
  */
-private val SheetFill get() = if (Pc.light) Color(0xFFD1D3D8) else Color(0xE91A1A1A)
-private val SheetKey get() = if (Pc.light) Color(0xFFABB2BB) else Color(0x514E4E4E)
-private val SheetDigit get() = if (Pc.light) Color(0xFFFFFFFF) else Color(0x9A757575)
-private val SheetUnit get() = if (Pc.light) Color(0xFF818C96) else Color(0xFFA0A0A1)
-private val SheetUnitInk get() = if (Pc.light) Color.White else Color(0xFF141414)
-private val SheetInk get() = if (Pc.light) Color(0xFF3E3E3E) else Color(0xFFAAAAAA)
+private val SheetFill get() = Pc.PopoverFill
+private val SheetKey get() = Pc.HexRow
+private val SheetDigit get() = Pc.HexField
+private val SheetUnit get() = Pc.Accent
+private val SheetUnitInk get() = Color.White
+private val SheetInk get() = Pc.PanelTitle
 
 /** The keypad's keys, 79.5 tall, 9 apart; 30 between the units, the digits and the right-hand keys. */
 private val KeyHeight = 79.5.dp
@@ -268,7 +268,7 @@ private fun GridSizeKeypad(k: SizeKeypad, screenWidth: Dp, modifier: Modifier, o
             }
             Column(verticalArrangement = Arrangement.spacedBy(KeyGap)) {
                 PadKey("Backspace", SheetKey, SheetInk, 16.sp, w, KeyHeight) { onKey('⌫') }
-                PadKey("Done", SheetKey, SheetInk, 16.sp, w, KeyHeight * 3 + KeyGap * 2) { onDone() }
+                PadKey("Done", Pc.Accent, Color.White, 16.sp, w, KeyHeight * 3 + KeyGap * 2) { onDone() }
             }
         }
     }

@@ -307,3 +307,31 @@ fun PcPopup(
         CompositionLocalProvider(LocalDensity provides density, LocalPartScale provides menus, LocalConfiguration provides screen, content = content)
     }
 }
+
+/**
+ * Puts a popup over or under its anchor, centred on it, and always wholly inside the window:
+ * on the side asked for where it fits, else the other, else as far as the window lets it.
+ */
+internal class InsideWindow(private val gap: Int, private val margin: Int, private val above: Boolean = false) : androidx.compose.ui.window.PopupPositionProvider {
+    override fun calculatePosition(
+        anchorBounds: androidx.compose.ui.unit.IntRect,
+        windowSize: androidx.compose.ui.unit.IntSize,
+        layoutDirection: androidx.compose.ui.unit.LayoutDirection,
+        popupContentSize: androidx.compose.ui.unit.IntSize,
+    ): androidx.compose.ui.unit.IntOffset {
+        val maxX = (windowSize.width - popupContentSize.width - margin).coerceAtLeast(0)
+        val maxY = (windowSize.height - popupContentSize.height - margin).coerceAtLeast(0)
+        val x = (anchorBounds.center.x - popupContentSize.width / 2).coerceIn(minOf(margin, maxX), maxX)
+        val over = anchorBounds.top - gap - popupContentSize.height
+        val under = anchorBounds.bottom + gap
+        val fitsOver = over >= margin
+        val fitsUnder = under <= maxY
+        val y = when {
+            above && fitsOver -> over
+            fitsUnder -> under
+            fitsOver -> over
+            else -> under
+        }
+        return androidx.compose.ui.unit.IntOffset(x, y.coerceIn(minOf(margin, maxY), maxY))
+    }
+}

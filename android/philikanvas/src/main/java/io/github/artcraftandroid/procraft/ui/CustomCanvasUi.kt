@@ -56,11 +56,11 @@ private val ScreenFill get() = if (Pc.light) Color(0xFFF2F2F2) else Color(0xFF1F
 private val PanelFill get() = if (Pc.light) Color(0xFFDFDFDF) else Color(0xFF282828)
 private val Ink get() = if (Pc.light) Color(0xFF3E3E3E) else Color(0xFFAAAAAA)
 private val IdleInk get() = if (Pc.light) Color(0xFF3E3E3E) else Color(0xFF797979)
-private val Editing = Color(0xFF436BF0)
-private val KeypadFill get() = if (Pc.light) Color(0xFFD1D3D8) else Color(0xFF1A1A1A)
-private val DigitFill get() = if (Pc.light) Color(0xFFFFFFFF) else Color(0xFF525252)
-private val KeyFill get() = if (Pc.light) Color(0xFFABB2BB) else Color(0xFF2B2B2B)
-private val UnitChosen get() = if (Pc.light) Color(0xFF818C96) else Color(0xFFA1A1A1)
+private val Editing get() = Pc.Accent
+private val KeypadFill get() = Pc.PopoverFill
+private val DigitFill get() = Pc.HexField
+private val KeyFill get() = Pc.HexRow
+private val UnitChosen get() = Pc.Accent
 private val SwitchTrack get() = if (Pc.light) Color(0xFFD5D5D5) else Color(0xFF353535)
 private val SwitchIdle get() = if (Pc.light) Color(0xFF3B3B3B) else Color(0xFFC1C1C1)
 private val CapsuleFill get() = if (Pc.light) Color(0xFFFBFBFB) else Color(0xFF1A1A1A)
@@ -477,7 +477,7 @@ private fun Keypad(modifier: Modifier, fit: KeypadFit, unit: SizeUnit, onUnit: (
         Row(horizontalArrangement = Arrangement.spacedBy(fit.groups)) {
             Column(verticalArrangement = Arrangement.spacedBy(down)) {
                 for (u in listOf(SizeUnit.MILLIMETERS, SizeUnit.CENTIMETERS, SizeUnit.INCHES, SizeUnit.PIXELS)) {
-                    val ink = if (u != unit) Ink else if (Pc.light) Color.White else Color(0xFF1F1F1F)
+                    val ink = if (u != unit) Ink else Color.White
                     Key(if (fit.compact) u.short else u.label, if (u == unit) UnitChosen else KeyFill, ink, words, w, h) { onUnit(u) }
                 }
             }
@@ -495,7 +495,7 @@ private fun Keypad(modifier: Modifier, fit: KeypadFit, unit: SizeUnit, onUnit: (
                 Spacer(Modifier.height(fit.commandGap))
                 Key("Next", KeyFill, Ink, commands, w, fit.nextHeight) { onNext() }
                 Spacer(Modifier.height(down))
-                Key("Done", KeyFill, Ink, commands, w, h * 2 + down) { onDone() }
+                Key("Done", Pc.Accent, Color.White, commands, w, h * 2 + down) { onDone() }
             }
         }
     }

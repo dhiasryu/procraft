@@ -162,20 +162,19 @@ private fun RowView(vm: CanvasViewModel, row: ARow) {
 private fun SliderRow(label: String, value: Float, shown: Shown, most: Float, enabled: Boolean, extras: KeypadExtras?, text: String? = null, typable: Boolean = true, onChange: (Float) -> Unit) {
     val both = shown == Shown.BOTH || shown == Shown.FOLLOW || shown == Shown.GRADE
     var typing by remember { mutableStateOf(false) }
-    var pill by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
     Column(Modifier.fillMaxWidth().height(60.dp)) {
         Row(Modifier.fillMaxWidth().height(32.dp).padding(start = 2.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(label, color = if (enabled) NameInk else OffInk, fontSize = 13.sp, maxLines = 1, modifier = Modifier.weight(1f))
             // a tap on the value types it on a keypad beside it (the pill in the accent colour meanwhile)
             Box(
-                Modifier.defaultMinSize(minWidth = 58.dp).height(24.dp).onGloballyPositioned { pill = it.boundsInWindow() }.clip(RoundedCornerShape(12.dp))
+                Modifier.defaultMinSize(minWidth = 58.dp).height(24.dp).clip(RoundedCornerShape(12.dp))
                     .background(if (typing) Pc.Accent else PillFill)
                     .then(if (enabled && typable) Modifier.clickable { typing = true } else Modifier).padding(horizontal = 10.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 val shownText = text ?: if (enabled || value != 0f) shownValue(value, shown, most) else "—"
                 Text(shownText, color = if (typing) Color.White else if (enabled) PillInk else OffInk, fontSize = 11.sp, maxLines = 1)
-                if (typing) PillKeypad(label, pill, shown, most, extras, { onChange(it) }) { typing = false }
+                if (typing) PillKeypad(label, shown, most, extras, { onChange(it) }) { typing = false }
             }
         }
         ThinSlider(value, both, enabled, Modifier.fillMaxWidth(), onChange)
