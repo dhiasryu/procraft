@@ -3825,13 +3825,7 @@ impl CanvasSession {
         let brushes_due = !guard.log_brushes_due.is_empty();
         drop(guard);
         if brushes_due {
-            // (on the thread the pen's next input waits for: said when slow)
-            let from = std::time::Instant::now();
-            log_brushes_due(self);
-            let took = from.elapsed().as_millis();
-            if took >= 100 {
-                log::info!("perf stroke: writing the brush to the stroke log took {took} ms");
-            }
+            write_brushes_due(self);
         }
     }
 
@@ -4412,24 +4406,70 @@ impl Shared {
     }
 }
 
-/// The brushes the stroke log is to be given are written to it, as brush files (with the state
-/// unlocked, which writing one needs).
-fn log_brushes_due(session: &CanvasSession) {
-    let due = std::mem::take(&mut session.shared.lock().log_brushes_due);
-    for (id, set, index) in due {
-        let (Ok(set), Ok(index)) = (u32::try_from(set), u32::try_from(index)) else { continue };
-        let Some(file) = session.brush_file_bytes(set, index) else { continue };
-        let print = crate::stroke_log::fingerprint(&file);
+/// Writes the brushes the stroke log hasn't had yet to it, on a thread of their own: making a
+/// brush's file takes up to half a second on a slow phone, and the pen's input waited for it. The
+/// log may so have a brush after the strokes it drew, which a replay takes in first all the same.
+fn write_brushes_due(session: &CanvasSession) {
+    // (the brushes as they are now, and the log they are for)
+    let (log, due) = {
         let mut st = session.shared.lock();
+        let Some(log) = st.stroke_log.clone() else { return };
+        let due: Vec<_> = std::mem::take(&mut st.log_brushes_due)
+            .into_iter()
+            .filter_map(|(id, set, index)| {
+                let brush = st.library.get(set)?.brushes.get(index)?.clone();
+                Some((id, brush, u32::try_from(set).ok()?, u32::try_from(index).ok()?))
+            })
+            .collect();
+        (log, due)
+    };
+    if due.is_empty() {
+        return;
+    }
+    let writing = crate::stroke_log::BrushWriting::new();
+    let Some(session) = session.me.upgrade() else {
+        log_brushes(session, &log, due);
+        return;
+    };
+    let write = move || {
+        // one at a time, so a brush named after an earlier one comes after it in the file
+        static ONE: parking_lot::Mutex<()> = parking_lot::Mutex::new(());
+        let _one = ONE.lock();
+        log_brushes(&session, &log, due);
+        drop(writing);
+    };
+    if let Err(e) = std::thread::Builder::new().name("procraft-log-brush".to_owned()).spawn(write) {
+        log::warn!("logging a brush: {e}");
+    }
+}
+
+/// Each brush of `due` (its number in the log, the brush, its set and place there) written to
+/// `log`.
+fn log_brushes(
+    session: &CanvasSession,
+    log: &crate::stroke_log::Log,
+    due: Vec<(u32, procraft_engine::brush::Brush, u32, u32)>,
+) {
+    for (id, brush, set, index) in due {
+        let Some(file) = session.brush_file_of(brush, set, index) else { continue };
+        let print = crate::stroke_log::fingerprint(&file);
         // a brush the log has the file of already (from an earlier time the app was open) is only named
-        let same = st.log_brush_files.iter().find(|(_, kept)| *kept == print).map(|(of, _)| *of);
-        let Some(log) = &st.stroke_log else { continue };
+        let same = {
+            let st = session.shared.lock();
+            let current = st.stroke_log.as_ref().is_some_and(|now| now.same_file(log));
+            st.log_brush_files.iter().find(|(_, kept)| current && *kept == print).map(|(of, _)| *of)
+        };
         let written = match same {
             Some(of) => log.add_brush_same(id, of),
             None => log.add_brush(id, &file),
         };
         match written {
-            Ok(()) if same.is_none() => st.log_brush_files.push((id, print)),
+            Ok(()) if same.is_none() => {
+                let mut st = session.shared.lock();
+                if st.stroke_log.as_ref().is_some_and(|now| now.same_file(log)) {
+                    st.log_brush_files.push((id, print));
+                }
+            }
             Ok(()) => {}
             Err(e) => log::warn!("logging a brush: {e}"),
         }
@@ -4560,6 +4600,8 @@ impl CanvasSession {
 
     /// Logs each stroke kept to the file at `path` (it is added to), or stops logging with none.
     pub fn set_stroke_log(&self, path: Option<String>) {
+        // (the numbers the file's brushes have are read below, those still being written too)
+        crate::stroke_log::BrushWriting::wait();
         let mut st = self.shared.lock();
         st.log_patches();
         st.stroke_log = path.map(|p| crate::stroke_log::Log::new(std::path::Path::new(&p)));

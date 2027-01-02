@@ -119,3 +119,5 @@
 - Hasil log HP (commit b94d3e727, sekitar 15 kuas dipilih): gambar kuas paling banyak 1,5 MB di memori dan 10,9 MB di GPU; aplikasi 132-206 MB resident. Batas cache baru tidak dibuat. OPT-02 selesai.
 - Terlihat di log itu: sentuhan turun 283 ms dan 595 ms (668 ms menurut catatan macet) sesudah ganti kuas. Belum diperiksa.
 - Ditambah catatan log: lama menulis kuas ke log goresan, hanya bila 100 ms atau lebih (dugaan sebab sentuhan tertahan sesudah ganti kuas).
+- Log HP (commit 6d3dba62d) membuktikan: sentuhan pertama sesudah ganti kuas tertahan 207-422 ms karena berkas kuas ditulis ke log goresan di jalur input. Penulisan kini di thread sendiri; membaca log (replay) menunggunya selesai. Belum diuji di HP.
+- Dilaporkan: beberapa kuas set "symbolic" tidak muncul saat digores (salah satunya 大雁1). Sebab belum diketahui.

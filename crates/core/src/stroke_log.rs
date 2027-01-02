@@ -561,6 +561,36 @@ static ADDING: parking_lot::Mutex<()> = parking_lot::Mutex::new(());
 static BASES: (parking_lot::Mutex<u32>, parking_lot::Condvar) =
     (parking_lot::Mutex::new(0), parking_lot::Condvar::new());
 
+/// How many [`BrushWriting`]s are still at work, and the wake as one ends.
+static BRUSHES: (parking_lot::Mutex<u32>, parking_lot::Condvar) =
+    (parking_lot::Mutex::new(0), parking_lot::Condvar::new());
+
+/// Held while brushes are being written to a log off the pen's thread: reading a log waits for
+/// them, as its strokes name them.
+pub(crate) struct BrushWriting;
+
+impl BrushWriting {
+    pub(crate) fn new() -> BrushWriting {
+        *BRUSHES.0.lock() += 1;
+        BrushWriting
+    }
+
+    /// Waits until none is at work. Not with the canvas held: writing one takes it.
+    pub(crate) fn wait() {
+        let mut at_work = BRUSHES.0.lock();
+        while *at_work > 0 {
+            BRUSHES.1.wait(&mut at_work);
+        }
+    }
+}
+
+impl Drop for BrushWriting {
+    fn drop(&mut self) {
+        *BRUSHES.0.lock() -= 1;
+        BRUSHES.1.notify_all();
+    }
+}
+
 /// A log in a file, only ever added to.
 #[derive(Clone)]
 pub(crate) struct Log {
@@ -573,6 +603,11 @@ pub(crate) struct Log {
 impl Log {
     pub(crate) fn new(path: &Path) -> Log {
         Log { path: path.to_path_buf(), stopped: Default::default() }
+    }
+
+    /// Whether `other` is in the same file.
+    pub(crate) fn same_file(&self, other: &Log) -> bool {
+        self.path == other.path
     }
 
     /// Adds `record` to the end of the log.
@@ -715,6 +750,7 @@ impl Log {
     /// The events the file holds (none if it can't be read), once what the layers held as it
     /// began is all in it.
     pub(crate) fn read(&self) -> Vec<Event> {
+        BrushWriting::wait();
         let mut at_work = BASES.0.lock();
         while *at_work > 0 {
             BASES.1.wait(&mut at_work);

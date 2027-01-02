@@ -893,10 +893,9 @@ impl CanvasSession {
         Some(brushfile::write_to(out, &brush, author_name(&brush), &made.pictures()))
     }
 
-    /// Brush `index` of set `set` as a brush file.
-    pub(crate) fn brush_file_bytes(&self, set: u32, index: u32) -> Option<Vec<u8>> {
+    /// `brush`, taken from set `set` at `index`, as a brush file for the stroke log.
+    pub(crate) fn brush_file_of(&self, brush: Brush, set: u32, index: u32) -> Option<Vec<u8>> {
         // (without the sliders folded in: the same brush is the same bytes, whatever its sliders say)
-        let brush = self.shared.lock().library.get(set as usize)?.brushes.get(index as usize)?.clone();
         // (no replay shows a brush's preview: a picture of one pixel stands in for it, given before
         // the pictures are made, or a brush without one had its preview drawn here on the GPU, on
         // the thread the pen's input waits for, only to be thrown away)
