@@ -3821,7 +3821,13 @@ impl CanvasSession {
         let brushes_due = !guard.log_brushes_due.is_empty();
         drop(guard);
         if brushes_due {
+            // (on the thread the pen's next input waits for: said when slow)
+            let from = std::time::Instant::now();
             log_brushes_due(self);
+            let took = from.elapsed().as_millis();
+            if took >= 100 {
+                log::info!("perf stroke: writing the brush to the stroke log took {took} ms");
+            }
         }
     }
 
