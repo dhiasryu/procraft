@@ -187,3 +187,9 @@
 
 - Semua ukuran `ic_launcher_foreground` dan `procraft_mark.png` dibuat ulang dari `icon.png` unggahan terbaru.
 - Di ikon launcher gambar dikecilkan ke 80 dari 108dp di atas warna latarnya, supaya bentuk bulat/kotak launcher tidak memotong. Atur `ART_DP` di `tools/app-icon/philikanvas-icon.py` kalau mau lebih besar atau kecil.
+
+## Tekstur kertas (2 Jan)
+
+- Buat Kanvas: lima kertas kini berfungsi. Nomornya disimpan di berkas `paper` di folder karya; tile 256 px ada di `assets/paper` (dibuat dari `apk-artwork/assets/paper`).
+- Engine yang sudah ada (`CanvasPaper`): kuat 0,35, skala 2, kedalaman 0,12. Kertas dari plugin menutupinya.
+- Belum: ganti kertas setelah kanvas dibuat; kertas di replay timelapse; belum dicek apakah ikut di hasil ekspor. Belum di-compile di lokal dan belum dicoba di HP.

@@ -344,6 +344,7 @@ fn carry_over(st: &mut State, old: &mut State) {
     swap(&mut st.plugin_look, &mut old.plugin_look);
     swap(&mut st.plugin_dim, &mut old.plugin_dim);
     swap(&mut st.plugin_paper, &mut old.plugin_paper);
+    swap(&mut st.art_paper, &mut old.art_paper);
     swap(&mut st.plugin_sets, &mut old.plugin_sets);
     swap(&mut st.brushes_dir, &mut old.brushes_dir);
     swap(&mut st.paper_picture, &mut old.paper_picture);

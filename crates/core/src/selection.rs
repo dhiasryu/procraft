@@ -430,6 +430,22 @@ impl CanvasSession {
         self.shared.lock().keep_shape_pressure = on;
     }
 
+    /// The paper the artwork was made on: a 256 × 256 tile of heights, repeated over the
+    /// canvas, which strokes take and the background shows; any other length: none.
+    pub fn set_canvas_paper(&self, tile: Vec<u8>) {
+        let mut st = self.shared.lock();
+        let side = procraft_engine::textures::TEXTURE_SIZE;
+        st.art_paper = (tile.len() == side * side).then(|| procraft_gpu::CanvasPaper {
+            tile,
+            strength: 0.35,
+            scale: 2.0,
+            depth: 0.12,
+            tooth: 0.0,
+            colour: None,
+        });
+        st.apply_paper();
+    }
+
     /// Pixel canvas: whether every brush paints and erases in whole pixels.
     pub fn set_pixel_canvas(&self, on: bool) {
         self.shared.lock().pixel_canvas = on;

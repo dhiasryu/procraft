@@ -698,7 +698,7 @@ impl State {
     /// The canvas takes the paper the plugins give now, if it is made yet.
     pub(crate) fn apply_paper(&mut self) {
         if let (Some(canvas), Some(gpu)) = (self.canvas.as_mut(), self.gpu.as_ref()) {
-            canvas.set_paper(gpu, self.plugin_paper.as_ref());
+            canvas.set_paper(gpu, self.plugin_paper.as_ref().or(self.art_paper.as_ref()));
         }
     }
 
@@ -985,6 +985,8 @@ pub(crate) struct State {
     pub(crate) lasso_tool: bool,
     /// The paper a plugin on the paper's hook gives, as it said then.
     pub(crate) plugin_paper: Option<procraft_gpu::CanvasPaper>,
+    /// The paper the artwork was made on, which a plugin's paper covers.
+    pub(crate) art_paper: Option<procraft_gpu::CanvasPaper>,
     /// The set of brushes each plugin on holds, by its id, as the session last took them up (none
     /// until it is told the plugins), and the folder the brushes were opened from (none until they
     /// are): the library is given each set once it is open, and a set given goes again with the
@@ -3538,6 +3540,7 @@ impl CanvasSession {
             lasso_tool: false,
             pixel_grid: false,
             plugin_paper: None,
+            art_paper: None,
             plugin_sets: None,
             brushes_dir: None,
             paper_picture: None,

@@ -3289,6 +3289,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         animateNext = false
         val pixels = pixelNext
         pixelNext = false
+        val paper = paperNext
+        paperNext = 0
         warnStorage(p.width, p.height)
         val rgb = listOf(((p.background shr 16) and 255) / 255f, ((p.background shr 8) and 255) / 255f, (p.background and 255) / 255f)
         viewModelScope.launch {
@@ -3305,6 +3307,8 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
             runCatching { File(File(folder, "timelapse").apply { mkdirs() }, "strokes-on").createNewFile() }
             // marked as a pixel canvas, so it opens sharp and gridded from now on
             if (pixels) runCatching { folder.mkdirs(); File(folder, PIXEL_CANVAS).createNewFile() }
+            // its paper, by number (assets/paper), kept with it
+            if (paper > 0) runCatching { folder.mkdirs(); File(folder, PAPER_FILE).writeText("$paper") }
             start(s, folder, brushesLoaded = true)
             timeLapse?.settings = p.timeLapse
             startedNew()
@@ -3343,6 +3347,9 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Set by the size form's Pixel Canvas tab: the next new artwork is a pixel canvas. */
     var pixelNext = false
+
+    /** The paper picked in the size form for the next new artwork (0: none). */
+    var paperNext = 0
 
     /** A new artwork of `width` × `height` pixels (the screen's size), in Display P3, opened on the canvas; of a plugin's [kind] (`<id>.<key>`), its plugin keeping it. */
     fun newArtwork(width: Int, height: Int, kind: String? = null) {
@@ -3471,6 +3478,15 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** A new artwork just started: without time-lapse if it is turned off. */
+    /** The heights of the paper the artwork in [dir] was made on; empty: none. */
+    private fun paperTile(dir: File): ByteArray = runCatching {
+        val number = File(dir, PAPER_FILE).takeIf { it.exists() }?.readText()?.trim()?.toInt() ?: return ByteArray(0)
+        val picture = getApplication<Application>().assets.open("paper/$number.png").use { android.graphics.BitmapFactory.decodeStream(it) }
+        val pixels = IntArray(picture.width * picture.height)
+        picture.getPixels(pixels, 0, picture.width, 0, 0, picture.width, picture.height)
+        ByteArray(pixels.size) { (pixels[it] and 0xFF).toByte() }
+    }.getOrDefault(ByteArray(0))
+
     /** The stock Pixel brush, at its smallest size. */
     private fun takePixelBrush() {
         val brush = brushSets.firstOrNull { it.name == "Pixel" }?.brushes?.firstOrNull { it.name == "Pixel" } ?: return
@@ -5286,6 +5302,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         s.setPixelGrid(pixelGrid)
         // a pixel canvas shows its pixels sharp and on a grid, whatever the settings say
         s.setPixelCanvas(File(dir, PIXEL_CANVAS).exists())
+        s.setCanvasPaper(paperTile(dir))
         if (File(dir, PIXEL_CANVAS).exists()) {
             s.setZoomSmooth(false)
             s.setPixelGrid(true)
@@ -12484,6 +12501,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     companion object {
         private const val PICK_ABOVE_DP = 45f
         private const val PIXEL_CANVAS = "pixel-canvas"
+        private const val PAPER_FILE = "paper"
 
         /** How many drafts keep undo history when that is limited. */
         private const val UNDO_DRAFTS = 10

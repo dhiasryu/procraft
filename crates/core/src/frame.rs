@@ -265,7 +265,7 @@ impl State {
             (self.shown_look(), self.canvas.as_mut(), self.gpu.as_ref(), to_screen)
         {
             // the paper the plugins give, which a canvas made since hasn't taken yet
-            canvas.set_paper(gpu, self.plugin_paper.as_ref());
+            canvas.set_paper(gpu, self.plugin_paper.as_ref().or(self.art_paper.as_ref()));
             // and how much they dim the layers but the current one, likewise
             canvas.set_dim_others(self.plugin_dim);
             // and the picture round it, likewise

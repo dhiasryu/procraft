@@ -97,7 +97,7 @@ private fun CanvasPreset.isOldStandard() = when (name) {
 /**
  * The Create Canvas page from activity_create_canvas_2.xml: the top bar, the four ways to start,
  * the Preset Canvas and My Canvas lists, and (from Custom) the size form with the paper background.
- * The original's Laboratory, Template and papers are left out: nothing behind them yet.
+ * The original's Laboratory and Template are left out: nothing behind them yet.
  */
 @Composable
 internal fun CreateCanvasPage(vm: CanvasViewModel, onBack: () -> Unit) {
@@ -443,7 +443,6 @@ private fun SizeForm(vm: CanvasViewModel, start: CanvasPreset, editIndex: Int?, 
                             Box(
                                 Modifier.size(66.dp).clip(RowShape).background(Color.White).clickable {
                                     paper = i
-                                    if (i != 0) Toast.makeText(context, "Paper textures need the engine; plain paper is used", Toast.LENGTH_SHORT).show()
                                 },
                             ) {
                                 p.image?.let {
@@ -543,6 +542,7 @@ private fun SizeForm(vm: CanvasViewModel, start: CanvasPreset, editIndex: Int?, 
                             onSaved()
                         } else {
                             vm.pixelNext = pixelTab
+                            vm.paperNext = if (pixelTab) 0 else paper
                             vm.createCustomCanvas(p)
                         }
                     },
