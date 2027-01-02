@@ -445,6 +445,9 @@ pub struct Layer {
     /// A text layer's text, until its pixels are changed some other way.
     #[serde(default)]
     pub text: Option<LayerText>,
+    /// A 3D layer's solids and camera, until its pixels are changed some other way.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub layer3d: Option<Box<crate::layer3d::Layer3d>>,
     /// Left out of the gallery's thumbnail, the file's preview and the time-lapse's frames (put
     /// in by a private insert or paste).
     #[serde(default)]
@@ -576,6 +579,7 @@ impl Layer {
             parent,
             collapsed: false,
             text: None,
+            layer3d: None,
             private: false,
             assisted: false,
             plugin: None,
@@ -593,7 +597,7 @@ impl Layer {
     /// or it has none (a filter layer): only that changes them, so edits to its pixels alone (a
     /// fill, an adjustment, a transform) wait until it is rasterized.
     pub fn drawn_from_data(&self) -> bool {
-        self.text.is_some() || self.plugin.is_some() || self.filter.is_some()
+        self.text.is_some() || self.layer3d.is_some() || self.plugin.is_some() || self.filter.is_some()
     }
 
     /// A group as groups are made (normal, fully opaque): its members blend with what is below
@@ -1635,13 +1639,32 @@ impl Document {
         true
     }
 
+    /// Adds a 3D layer above the current one (in its group) and makes it current.
+    pub fn add_3d_layer(&mut self, scene: crate::layer3d::Layer3d) -> LayerId {
+        let id = self.add_layer();
+        if let Some(l) = self.layer_mut(id) {
+            l.name = "3D".to_owned();
+            l.layer3d = Some(Box::new(scene.sanitized()));
+        }
+        id
+    }
+
+    /// Changes a 3D layer's solids and camera; false if it isn't one or nothing changed.
+    pub fn set_3d(&mut self, id: LayerId, scene: crate::layer3d::Layer3d) -> bool {
+        let Some(old) = self.layer_mut(id).and_then(|l| l.layer3d.as_mut()) else { return false };
+        let changed = **old != scene;
+        **old = scene;
+        changed
+    }
+
     /// Makes a text layer, or a layer of a plugin's kind, an ordinary one, its pixels kept; false
     /// if it wasn't one.
     pub fn rasterize(&mut self, id: LayerId) -> bool {
         self.layer_mut(id).is_some_and(|l| {
             let text = l.text.take().is_some();
             let plugin = l.plugin.take().is_some();
-            text || plugin
+            let solids = l.layer3d.take().is_some();
+            text || plugin || solids
         })
     }
 

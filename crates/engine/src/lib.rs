@@ -30,6 +30,7 @@ pub mod input;
 pub mod jpeg;
 pub mod keyed;
 pub mod krita;
+pub mod layer3d;
 pub mod library;
 pub mod lzo;
 pub mod mesh;

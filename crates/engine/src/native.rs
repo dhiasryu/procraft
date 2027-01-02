@@ -652,6 +652,7 @@ fn add_item(
                 assisted: false,
                 plugin: None,
                 filter: None,
+                layer3d: None,
                 marks: Default::default(),
             });
         }
@@ -686,6 +687,7 @@ fn add_item(
                 assisted: item.bool("perspectiveAssisted").unwrap_or(false),
                 plugin: None,
                 filter: None,
+                layer3d: None,
                 marks: Default::default(),
             });
             if !uuid.is_empty() {
@@ -712,6 +714,7 @@ fn add_item(
                     assisted: false,
                     plugin: None,
                     filter: None,
+                    layer3d: None,
                     marks: Default::default(),
                 });
                 if let Some(m) = mask.string("UUID") {

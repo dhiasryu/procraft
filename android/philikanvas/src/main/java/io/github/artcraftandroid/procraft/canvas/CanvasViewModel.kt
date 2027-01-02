@@ -1712,6 +1712,64 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     /** The tool in hand as the leaf was taken up, taken up again as it is put down. */
     private var toolBeforeLeaf = ToolKind.PAINT
 
+    /** The 3D layer's camera and light while it is edited; null out of 3D mode. */
+    var layer3d by mutableStateOf<io.github.artcraftandroid.procraft.core.Layer3dView?>(null)
+        private set
+
+    private var barsBefore3d = false
+
+    fun openLayer3d() {
+        val s = session ?: return
+        leaveAdjustment()
+        closePanels()
+        closeLeaf()
+        val view = s.layer3dBegin() ?: return showNotice("A 3D layer can't be added or edited here", warning = true)
+        barsBefore3d = barsHidden
+        barsHidden = true
+        layer3d = view
+        refresh()
+    }
+
+    private fun changeLayer3d(view: io.github.artcraftandroid.procraft.core.Layer3dView) {
+        layer3d = session?.layer3dSet(view) ?: return
+    }
+
+    /** A drag across [dx], [dy] of the screen's width turns the camera, or the light. */
+    fun turnLayer3d(dx: Float, dy: Float, light: Boolean) {
+        val v = layer3d ?: return
+        changeLayer3d(
+            if (light) {
+                v.copy(lightYaw = v.lightYaw + dx * 4f, lightPitch = v.lightPitch - dy * 4f)
+            } else {
+                v.copy(yaw = v.yaw + dx * 4f, pitch = v.pitch + dy * 4f)
+            },
+        )
+    }
+
+    /** Two fingers: sized by [zoom], moved by [dx], [dy] screen pixels. */
+    fun moveLayer3d(zoom: Float, dx: Float, dy: Float) {
+        val s = session ?: return
+        val v = layer3d ?: return
+        // the canvas's shorter side as the screen shows it
+        val info = s.info()
+        val side = (s.viewNow().getOrNull(2) ?: 1f) * minOf(info.width.toInt(), info.height.toInt())
+        if (side <= 0f) return
+        changeLayer3d(v.copy(zoom = v.zoom * zoom, panX = v.panX + dx / side, panY = v.panY + dy / side))
+    }
+
+    fun resetLayer3d() = changeLayer3d(
+        io.github.artcraftandroid.procraft.core.Layer3dView(0.6f, 0.45f, 1f, 0f, 0f, -0.5f, 0.7f),
+    )
+
+    fun closeLayer3d(keep: Boolean) {
+        if (layer3d == null) return
+        session?.layer3dEnd(keep)
+        layer3d = null
+        barsHidden = barsBefore3d
+        refresh()
+        if (layersShown) refreshThumbnails()
+    }
+
     fun openLeaf() {
         val s = session ?: return
         toolBeforeLeaf = tool
@@ -5293,6 +5351,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun start(s: CanvasSession, dir: File, brushesLoaded: Boolean = false) {
+        layer3d = null
         // Gradient Map maps by the library
         s.useGradients(gradientLibrary)
         // the canvas's colours are P3 or sRGB numbers: the colour panel and swatches follow

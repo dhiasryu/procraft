@@ -99,9 +99,11 @@ mod lasso_fill;
 mod lasso_fill_tests;
 #[cfg(target_os = "ios")]
 mod layer;
+mod layer3d;
 mod layer_bundle;
 mod layer_ops;
 mod layer_store;
+pub use layer3d::Layer3dView;
 mod layers;
 mod layout;
 #[cfg(test)]
@@ -791,6 +793,7 @@ pub(crate) struct State {
     /// The text layer being edited, the document as the edit began, and the width changes made
     /// inside it.
     text_edit: Option<text::TextEdit>,
+    layer3d_edit: Option<layer3d::Layer3dEdit>,
     /// Where the edit last drew its text into the layer (none: not yet, on a layer already there,
     /// so the next draw takes the whole layer).
     text_drawn: Option<procraft_engine::geom::IRect>,
@@ -3433,6 +3436,7 @@ impl CanvasSession {
             tool: ToolKind::Paint,
             previous_tool: None,
             text_edit: None,
+            layer3d_edit: None,
             text_drawn: None,
             text_steps: Vec::new(),
             recording: None,
@@ -5344,6 +5348,7 @@ impl CanvasSession {
         let ahead = |st: &State| st.canvas.as_deref().map(Canvas::steps_ahead);
         // text being edited is kept first: it is the step undone
         self.text_end(true);
+        self.layer3d_end(true);
         let mut guard = self.shared.lock();
         let st = &mut *guard;
         st.finish_stroke();

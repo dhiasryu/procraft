@@ -622,6 +622,7 @@ private fun ScreensShown(vm: CanvasViewModel, keptClear: Clearance) {
                     },
                 )
             }
+            Layer3dMode(vm)
             ExportProgress(vm.exportShown, vm::cancelExport)
             ImportProgress(vm.importShown, vm::cancelImport)
             RepairAlerts(vm)

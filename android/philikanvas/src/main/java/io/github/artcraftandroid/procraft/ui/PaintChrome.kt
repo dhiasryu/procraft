@@ -441,7 +441,7 @@ private enum class BarTool(val label: String, val icon: Int?, val pinned: Boolea
                 vm.closePanels()
                 vm.openLeaf()
             }
-            THREE_D -> vm.showNotice("$label is not available yet")
+            THREE_D -> vm.openLayer3d()
         }
     }
 

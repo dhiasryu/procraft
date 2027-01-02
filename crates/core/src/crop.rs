@@ -148,6 +148,7 @@ impl CanvasSession {
         new_height: u32,
     ) -> bool {
         self.text_end(true);
+        self.layer3d_end(true);
         let mut guard = self.shared.lock();
         let st = &mut *guard;
         st.finish_stroke();
@@ -324,6 +325,7 @@ impl CanvasSession {
     pub fn change_profile(&self, name: String) -> bool {
         let Some((to, icc)) = crate::colour::resolve(&name) else { return false };
         self.text_end(true);
+        self.layer3d_end(true);
         self.change(&format!("Set color profile \"{name}\""), |d| {
             (d.profile_name() != name).then(|| d.assign_profile(to, icc))
         })
@@ -385,6 +387,7 @@ impl CanvasSession {
             }
         }
         self.text_end(true);
+        self.layer3d_end(true);
         let mut guard = self.shared.lock();
         let st = &mut *guard;
         st.finish_stroke();

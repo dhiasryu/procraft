@@ -1311,6 +1311,7 @@ fn paint_layer(id: LayerId, name: String, parent: Option<LayerId>) -> Layer {
         assisted: false,
         plugin: None,
         filter: None,
+        layer3d: None,
         marks: Default::default(),
     }
 }

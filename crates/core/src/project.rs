@@ -489,6 +489,7 @@ impl crate::State {
         self.transform.is_none()
             && !self.adjusting
             && self.text_edit.is_none()
+            && self.layer3d_edit.is_none()
             && self.pending_doc.is_none()
             && self.feather_base.is_none()
             && self.selection_before.is_none()
@@ -3423,6 +3424,7 @@ pub fn import_pages(
             assisted: false,
             plugin: None,
             filter: None,
+            layer3d: None,
             marks: Default::default(),
         });
     }

@@ -45,3 +45,7 @@ Tahap (tiap tahap dicoba di HP dulu):
 4. Import OBJ (lalu USD), batas jumlah segitiga, pesan jelas bila ditolak.
 5. Polesan: lantai kotak-kotak, garis tepi, arah lampu, angka lewat panel angka, reset.
 6. Opsional: boneka pose.
+
+### Status tahap 1 (2027-01-02)
+Dibuat: `engine/src/layer3d.rs` (gambar kubus di CPU, ada tes), `core/src/layer3d.rs` (edit = satu langkah undo), `ui/Layer3dUi.kt` (Rotate, Light, Reset, Cancel, Done).
+Belum: satu kanvas baru satu layer 3D (tombol 3D membuka yang ada), bar layer di mode 3D, kubus mengikuti crop/flip kanvas. Belum dikompilasi lokal, belum diuji di HP.
