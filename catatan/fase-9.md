@@ -111,3 +111,4 @@
 - Percobaan "panel slider menutup saat jari diangkat" tidak mengubah apa pun di HP: dibatalkan. Sebab kedip goresan pertama belum ketemu; kuas berbentuk daun/rumput/hati tidak mengalaminya.
 - Tes Ias: menaikkan spacing dan mematikan grain mengurangi sendatan, tetapi goresan pertama setelah ubah size/opacity tetap lebih lambat. Ditambah pencatat sementara `perf stroke frames` (6 frame pertama tiap goresan).
 - Percobaan kecepatan GPU (`begin_stroke`) tidak mengubah apa pun di HP: dibatalkan. Kedip goresan pertama masih terbuka.
+- Lag goresan pertama: Ias melaporkan sudah hilang (sebab tidak diketahui). Pencatat sementara (`stroke start`, `writing the brush`, `stroke frames`) dihapus.

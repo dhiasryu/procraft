@@ -193,18 +193,8 @@ class CanvasSurfaceView(context: Context, private val vm: CanvasViewModel) : Sur
     private fun isPalm(e: MotionEvent, i: Int): Boolean =
         palmContact(e.getToolType(i), kindOf(e, i), e.getTouchMajor(i), resources.displayMetrics.xdpi)
 
-    /** How late the touch going down came and how long it took (ms), until its first move tells the line. */
-    private var downTimes: Pair<Long, Long>? = null
-
     /** Hands [e] to the shared touches and does what they ask. */
     private fun route(e: MotionEvent, s: CanvasSession) {
-        val came = android.os.SystemClock.uptimeMillis()
-        // (measured, to find the lag of a stroke after a change: see the log's "stroke start" lines)
-        val down = downTimes
-        if (down != null && e.actionMasked != MotionEvent.ACTION_DOWN) {
-            downTimes = null
-            AppLog.i(TAG, "stroke start: down came ${down.first} ms late, took ${down.second} ms; the next input came ${came - e.eventTime} ms late")
-        }
         val out = when (e.actionMasked) {
             MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> {
                 val i = e.actionIndex
@@ -267,9 +257,6 @@ class CanvasSurfaceView(context: Context, private val vm: CanvasViewModel) : Sur
                 s.touchCancel()
             }
             else -> emptyList()
-        }
-        if (e.actionMasked == MotionEvent.ACTION_DOWN) {
-            downTimes = (came - e.eventTime) to (android.os.SystemClock.uptimeMillis() - came)
         }
         if (e.actionMasked == MotionEvent.ACTION_MOVE) predict(s)
         obey(out)

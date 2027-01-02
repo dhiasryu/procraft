@@ -22,9 +22,6 @@ use std::time::{Duration, Instant};
 /// minutes).
 pub(crate) const KEPT_MOST: usize = 1 << 16;
 
-/// The first frames of a stroke told one by one.
-const FIRST_FRAMES: usize = 6;
-
 /// The most arrivals kept waiting for a frame (should frames stop while a stroke goes on).
 const WAITING_MOST: usize = 1 << 16;
 
@@ -88,9 +85,6 @@ pub(crate) struct StrokeLag {
     /// When the frame being drawn took its input, if one is being drawn during the stroke.
     frame_began: Option<Instant>,
     delays: Times,
-    /// The first frames of the stroke, each: when it was shown after the stroke began and how long
-    /// it took (ms), and the samples it showed. Measured to find a lag at a stroke's start.
-    first: Vec<(f32, f32, usize)>,
     frames: Times,
     shown: u64,
     waiting_most: usize,
@@ -151,10 +145,6 @@ impl StrokeLag {
     /// The frame was shown at `now`, having waited `gpu` for the GPU.
     pub(crate) fn shown(&mut self, now: Instant, gpu: Duration) {
         let Some(began) = self.frame_began.take().filter(|_| self.on) else { return };
-        if self.first.len() < FIRST_FRAMES {
-            let after = self.began.map_or(0.0, |b| ms_of(now.saturating_duration_since(b)));
-            self.first.push((after, ms_of(now.saturating_duration_since(began)), self.gathered));
-        }
         for _ in 0..self.gathered {
             let Some(at) = self.waiting.pop_front() else { break };
             self.delays.add(ms_of(now.saturating_duration_since(at)));
@@ -172,11 +162,6 @@ impl StrokeLag {
             return None;
         }
         let line = self.said(now);
-        if !self.first.is_empty() {
-            let frames: Vec<String> =
-                self.first.iter().map(|&(at, took, n)| format!("+{} ({} ms, {n})", ms(at), ms(took))).collect();
-            log::info!(target: "perf", "perf stroke frames, shown at (took, samples): {}", frames.join(", "));
-        }
         self.off();
         Some(line)
     }
