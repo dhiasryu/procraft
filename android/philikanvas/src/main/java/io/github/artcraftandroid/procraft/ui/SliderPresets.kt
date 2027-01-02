@@ -43,7 +43,6 @@ private val CellFill get() = if (Pc.light) Color(0xFFE2E2E2) else Color(0xFF3333
 private val Ink get() = if (Pc.light) Color(0xFF444444) else Color(0xFFEEEEEE)
 
 private val PanelWidth = 160.dp
-private val PreviewSide = 112.dp
 private val PreviewFill = Color(0xFF4B4B4B)
 private val HeaderHeight = 34.dp
 private val CellHeight = 53.dp
@@ -122,8 +121,9 @@ internal fun SliderPresetPanel(vm: CanvasViewModel, which: CanvasViewModel.Slide
 }
 
 /**
- * While a slider is dragged: a small dark square, the value in its corner and a dot of the brush's
- * colour, as big as the size shows, or as see-through as the opacity (or flow) paints.
+ * While a slider is dragged: a dark box as big as the saved values' panel, the value in its corner
+ * and a dot of the brush's colour, as many screen pixels across as the brush's size (a big one fills
+ * the box), as see-through as the opacity (or flow) paints.
  */
 @Composable
 internal fun SliderPreview(vm: CanvasViewModel, which: CanvasViewModel.SliderPanel, modifier: Modifier) {
@@ -134,13 +134,11 @@ internal fun SliderPreview(vm: CanvasViewModel, which: CanvasViewModel.SliderPan
     } else {
         "${sideSliderShownPercent(false, value)}%"
     }
-    val onScreen = androidx.compose.runtime.remember(vm.size) { vm.brushScreenDiameter() }
+    val across = androidx.compose.runtime.remember(vm.size) { vm.sizePixels(vm.size)?.toFloat() ?: vm.brushScreenDiameter() }
     val colour = CanvasSpace.color(vm.colorRgb())
-    Box(modifier.padding(start = 1.dp).size(PreviewSide).clip(RoundedCornerShape(5.dp)).background(PreviewFill)) {
+    Box(modifier.padding(start = 1.dp).size(PanelWidth, HeaderHeight + CellHeight * 3).clip(RoundedCornerShape(5.dp)).background(PreviewFill)) {
         androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
-            // the size: as many pixels across as the brush shows; the rest: one size
-            val diameter = if (size) onScreen.coerceIn(2f, PreviewSide.toPx() - 12.dp.toPx()) else 77.dp.toPx()
-            drawCircle(colour.copy(alpha = if (size) 1f else value.coerceIn(0f, 1f)), diameter / 2f, center)
+            drawCircle(colour.copy(alpha = if (size) 1f else value.coerceIn(0f, 1f)), across.coerceAtLeast(2f) / 2f, center)
         }
         Text(words, color = androidx.compose.ui.graphics.Color.White, fontSize = 9.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 6.dp, top = 5.dp))
     }

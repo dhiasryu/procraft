@@ -181,3 +181,4 @@
 - Belum di-compile di lokal dan belum dicoba di HP.
 
 - Panel pratinjau disamakan dengan SS acuan: kotak abu 112dp, angka di pojok kiri atas, titik warna kuas; opacity/flow memudarkan titik. Tanpa judul dan kotak-kotak.
+- Panel pratinjau kini sebesar panel template; titik selebar ukuran kuas (kuas besar memenuhi kotak), juga saat menggeser opacity/flow.
