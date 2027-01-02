@@ -206,3 +206,4 @@
 - Pengaturan > Repair: tanya dulu, lalu gambar ulang dari log goresan ke **salinan baru** "(repaired)". Kanvas asli tidak ditimpa. Ada kartu progres "Repairing" dan Cancel.
 - Butuh "Stroke log recording" aktif. Yang tidak tercatat di log (mis. saat rekaman mati) tidak ada di salinan.
 - Belum dikompilasi lokal dan belum dicoba di HP.
+- Repair juga ada di galeri: pilih satu draft > Repair (kanvas tidak dibuka). Belum diuji di HP.

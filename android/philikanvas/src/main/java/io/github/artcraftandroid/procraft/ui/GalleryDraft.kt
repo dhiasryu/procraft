@@ -469,6 +469,10 @@ internal fun DraftTab(
                         null -> Unit
                     }
                 }
+                DraftAction(R.mipmap.ic_fix_2, "Repair", enabled = pick.entries.singleOrNull() is Artwork) {
+                    (pick.entries.singleOrNull() as? Artwork)?.let { vm.askRepairOf(it) }
+                    endSelect()
+                }
                 DraftAction(R.mipmap.ic_main_delete, "Delete", enabled = pick.entries.isNotEmpty()) { deleteAsk = pick }
             }
         }

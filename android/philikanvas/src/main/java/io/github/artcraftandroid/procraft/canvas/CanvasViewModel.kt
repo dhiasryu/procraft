@@ -6720,7 +6720,22 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     @Volatile
     private var repairCancelled = false
 
+    /** The gallery's artwork Repair was asked for; none when it is the one open. */
+    private var repairFrom: Artwork? = null
+
+    /** Repair from the gallery, for an artwork that looks wrong or won't open: it isn't opened. */
+    fun askRepairOf(artwork: Artwork) {
+        if (session != null) return
+        if (File(artwork.dir, "timelapse/strokes.log").length() == 0L) {
+            showNotice("Repair needs a stroke log, and this artwork has none.", warning = true)
+            return
+        }
+        repairFrom = artwork
+        repairAsking = true
+    }
+
     fun askRepair() {
+        repairFrom = null
         val dir = artworkDir ?: return
         if (!strokeLogReady() || File(dir, "timelapse/strokes.log").length() == 0L) {
             showNotice("Repair needs a stroke log. Turn on \"Stroke log recording\" for this artwork.", warning = true)
@@ -6740,14 +6755,16 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun repairArtwork() {
         repairAsking = false
-        val s = session ?: return
-        val dir = artworkDir ?: return
         if (repairShown != null || exportShown != null || timeLapseExporting) return
+        val from = repairFrom
+        val dir = from?.dir ?: artworkDir ?: return
+        // (from the gallery, a session of no artwork: it only gives the replay the app's device)
+        val s = if (from != null) CanvasSession(1u, 1u) else session ?: return
         repairCancelled = false
         repairShown = 0f
         // (writes what the log still holds back)
-        s.strokeLogStrokes()
-        val name = s.name()
+        if (from == null) s.strokeLogStrokes()
+        val name = from?.name ?: s.name()
         viewModelScope.launch {
             val left = withContext(Dispatchers.IO) {
                 var made: File? = null
@@ -6786,6 +6803,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
                     if (!kept) made?.deleteRecursively()
                 }
             }
+            if (from != null) runCatching { s.destroy() }
             repairShown = null
             when {
                 repairCancelled -> {}
