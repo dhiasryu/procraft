@@ -116,3 +116,5 @@
 ## Cache aset (OPT-02 bagian 2): diukur dulu
 - Dicek ke kode: gambar shape/grain ukuran penuh di GPU dibatasi (3 tiap jenis), di memori 4; pratinjau kuas dibatasi menurut RAM dan dibuang saat memori menipis. Yang tidak berbatas: gambar shape/grain 256 px (64 KB) yang tetap dipegang kuas setelah dipakai.
 - Log `perf` frame sekarang juga menulis `brush images ... KB`. Batas cache baru dibuat hanya bila angkanya besar di HP.
+- Hasil log HP (commit b94d3e727, sekitar 15 kuas dipilih): gambar kuas paling banyak 1,5 MB di memori dan 10,9 MB di GPU; aplikasi 132-206 MB resident. Batas cache baru tidak dibuat. OPT-02 selesai.
+- Terlihat di log itu: sentuhan turun 283 ms dan 595 ms (668 ms menurut catatan macet) sesudah ganti kuas. Belum diperiksa.
