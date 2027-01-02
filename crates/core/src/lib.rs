@@ -979,6 +979,8 @@ pub(crate) struct State {
     pub(crate) pixel_grid: bool,
     /// Keep pressure: a shape made from a stroke presses as the stroke did, else evenly all along.
     pub(crate) keep_shape_pressure: bool,
+    /// A pixel canvas: every brush paints and erases in whole pixels.
+    pub(crate) pixel_canvas: bool,
     /// The app's own lasso fill tool is up: paint and eraser strokes fill what they enclose.
     pub(crate) lasso_tool: bool,
     /// The paper a plugin on the paper's hook gives, as it said then.
@@ -1690,6 +1692,9 @@ impl State {
         preview: bool,
     ) -> (Brush, StrokeStyle, f32) {
         let mut brush = brush;
+        if self.pixel_canvas && !preview && matches!(tool.stroke_tool(), StrokeTool::Paint | StrokeTool::Erase) {
+            brush = brush.pixelled();
+        }
         brush.touch_opacity = sliders.opacity.clamp(0.0, 1.0);
         // a blending brush's opacity lightens each stamp, as its flow does, so its strokes still
         // build up to full; a glaze's caps the stroke
@@ -3529,6 +3534,7 @@ impl CanvasSession {
             plugin_smooth: false,
             zoom_smooth: false,
             keep_shape_pressure: true,
+            pixel_canvas: false,
             lasso_tool: false,
             pixel_grid: false,
             plugin_paper: None,

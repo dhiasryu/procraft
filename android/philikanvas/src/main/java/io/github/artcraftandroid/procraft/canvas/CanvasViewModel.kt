@@ -3471,11 +3471,10 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** A new artwork just started: without time-lapse if it is turned off. */
-    /** The stock Pixel brush at its smallest, its stamps snapped to the pixels. */
+    /** The stock Pixel brush, at its smallest size. */
     private fun takePixelBrush() {
         val brush = brushSets.firstOrNull { it.name == "Pixel" }?.brushes?.firstOrNull { it.name == "Pixel" } ?: return
         chooseBrush(brush)
-        session?.setCurrentBrushSetting("pixel_snap", 1f)
         changeSize(0f)
     }
 
@@ -5286,6 +5285,7 @@ class CanvasViewModel(app: Application) : AndroidViewModel(app) {
         s.setZoomSmooth(zoomSmooth)
         s.setPixelGrid(pixelGrid)
         // a pixel canvas shows its pixels sharp and on a grid, whatever the settings say
+        s.setPixelCanvas(File(dir, PIXEL_CANVAS).exists())
         if (File(dir, PIXEL_CANVAS).exists()) {
             s.setZoomSmooth(false)
             s.setPixelGrid(true)

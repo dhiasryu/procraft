@@ -430,6 +430,11 @@ impl CanvasSession {
         self.shared.lock().keep_shape_pressure = on;
     }
 
+    /// Pixel canvas: whether every brush paints and erases in whole pixels.
+    pub fn set_pixel_canvas(&self, on: bool) {
+        self.shared.lock().pixel_canvas = on;
+    }
+
     /// Lines between the canvas's pixels once zoomed in far (the screen's view only).
     pub fn set_pixel_grid(&self, on: bool) {
         let mut st = self.shared.lock();

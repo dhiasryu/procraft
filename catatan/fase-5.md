@@ -163,3 +163,8 @@
 - Setelan kuas baru `pixel_snap` (engine): cap berukuran bulat dan nempel di tepi piksel. Disimpan di kuas Pixel; kuas lain tidak ikut. Ada tes di `stroke.rs`.
 - Belum: semua kuas jadi piksel seperti app asli; garis "pixel perfect" (sudut dobel masih mungkin).
 - Belum di-compile di lokal dan belum dicoba di HP.
+
+## Pixel Canvas: semua kuas jadi piksel (2 Jan)
+
+- Dari SS HP: goresan masih berpinggir pudar. Sekarang di kanvas bertanda `pixel-canvas`, kuas apa pun (cat dan hapus) diganti versi piksel (`Brush::pixelled`): kotak penuh, nempel ke piksel, mulai 1 px. Warna, ukuran, opacity tetap dari slider.
+- Smudge, isi, bentuk lain tidak berubah. Belum di-compile di lokal dan belum dicoba di HP.

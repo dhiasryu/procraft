@@ -1120,6 +1120,30 @@ impl Brush {
     }
 
     /// Stamp diameter (canvas px) for a size slider at 0..1: the slider to the power
+    /// The brush as a pixel canvas paints with it, whatever it is: a flat square of whole pixels,
+    /// snapped to them, from one pixel up; no grain, taper, pressure or jitter.
+    pub fn pixelled(&self) -> Brush {
+        let mut b = Brush {
+            name: self.name.clone(),
+            spacing: 0.05,
+            streamline: 0.0,
+            hardness: 1.0,
+            min_size: 1.0,
+            max_size: 32.0,
+            flow: 1.0,
+            touch_opacity: self.touch_opacity,
+            pressure_size: 0.0,
+            pressure_opacity: 0.0,
+            shape: Shape { image: Some(crate::textures::shape::SQUARE), ..Shape::default() },
+            rendering: Rendering::Strongest,
+            pen_taper: Taper::NONE,
+            touch_taper: Taper::NONE,
+            ..Brush::round_pen()
+        };
+        b.set_setting("pixel_snap", 1.0);
+        b
+    }
+
     /// [`SIZE_CURVE`] (so small sizes get most of it), from the least size to the most.
     pub fn diameter(&self, slider: f32) -> f32 {
         let s = if slider.is_finite() { slider.clamp(0.0, 1.0) } else { 0.5 };
